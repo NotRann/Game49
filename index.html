@@ -8734,6 +8734,34 @@ try{(function(){const T={'โรบินอู๊ด':'Canteen Guy','อาท 
 const ap=()=>{for(const n in T)if(BR_K[n])BR_K[n].t=T[n];if(typeof BR_TITLE!=='undefined')Object.assign(BR_TITLE,T)};ap();addEventListener('load',()=>setTimeout(ap,0))})()}catch(e){}
 </script>
 <script>
+/* 🌐 online brawl: host picks map + speed, host-authoritative desync correction (8 Dec) */
+try{(function(){NET.map=NET.map||'rnd';NET.spd=NET.spd||1;
+const _hp=netHostPub;netHostPub=function(){_hp.apply(this,arguments);if(NET.role==='host')netP({map:NET.map,spd:NET.spd})};
+const _d=netDraw;netDraw=function(){const r=_d.apply(this,arguments);try{if(NET.ph!=='lobby'||NET.game!=='br')return r;const host=NET.role==='host',P=NET.P||{},mp=host?NET.map:(P.map||'rnd'),sp=host?NET.spd:(P.spd||1);
+ const anc=[...arBody.querySelectorAll('p.ar-sub')].find(e=>/เลือกทีมคนละเครื่อง/.test(e.textContent));if(!anc||arBody.querySelector('.net-map'))return r;
+ const w=document.createElement('div');w.className='net-map';
+ w.innerHTML=`<p class="mv-s">🗺️ แผนที่ ${host?'':'<small>(หัวห้องเลือก)</small>'}</p><div class="ac-btns main" style="flex-wrap:wrap">${['rnd',...Object.keys(BR_MAPS)].map(k=>`<button data-mp="${k}" class="${mp===k?'on':''}" ${host?'':'disabled'}>${k==='rnd'?'🎲 สุ่ม':BR_MAPS[k].ic+' '+BR_MAPS[k].n}</button>`).join('')}</div>
+ <p class="mv-s">⏩ ความเร็ว ${host?'':'<small>(หัวห้องเลือก)</small>'}</p><div class="ac-btns main">${[1,2,3,4].map(k=>`<button data-sp="${k}" class="${sp===k?'on':''}" ${host?'':'disabled'}>×${k}</button>`).join('')}</div>`;
+ anc.before(w);
+ w.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{NET.map=b.dataset.mp;netHostPub();netDraw()});
+ w.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{NET.spd=+b.dataset.sp;netHostPub();netDraw()})}catch(e){console.warn('netmap',e)}return r};
+const _s=netStart;netStart=function(){const o=BR_MAP;BR_MAP=NET.map||'rnd';try{return _s.apply(this,arguments)}finally{BR_MAP=o}};
+const _b=netBegin;netBegin=function(st){const r=_b.apply(this,arguments);try{if(st&&st.game==='br'){const P=NET.P||{};BR_SPEED=NET.role==='host'?(NET.spd||1):(P.spd||1)}}catch(e){}return r};
+const _h=netBrHook;netBrHook=function(run){_h.apply(this,arguments);const host=NET.role==='host';
+ const bar=document.querySelector('.br-bar'),old=bar&&bar.querySelector('[data-b="spd"]');
+ if(old){const b=old.cloneNode(true);old.replaceWith(b);b.hidden=false;b.removeAttribute('data-b');b.textContent='⏩ ×'+BR_SPEED;if(host){b.onclick=()=>{BR_SPEED=BR_SPEED>=4?1:BR_SPEED+1;NET.spd=BR_SPEED;b.textContent='⏩ ×'+BR_SPEED;netP({spd:BR_SPEED})}}else{b.disabled=true;b.title='หัวห้องคุมความเร็ว'};run.spdBtn=b}
+ clearInterval(NET.tm2);let lastSn=-1;
+ NET.tm2=setInterval(()=>{if(run.dead||BR!==run){clearInterval(NET.tm2);return}const P=NET.P;
+  if(host){netP({sn:{t:Math.round(run.time*100)/100,o:run.over?1:0,f:run.f.map(f=>[Math.round(f.hp*10)/10,Math.round(f.x),Math.round(f.y),Math.round(f.ult||0),Math.round(f.sh||0)])}})}
+  else if(P){if(P.spd&&P.spd!==BR_SPEED){BR_SPEED=P.spd;if(run.spdBtn)run.spdBtn.textContent='⏩ ×'+BR_SPEED}
+   const sn=P.sn;if(sn&&Array.isArray(sn.f)&&sn.t!==lastSn&&sn.f.length===run.f.length&&!run.over&&(Math.abs(run.time-sn.t)<.35||sn.o)){lastSn=sn.t;let fix=0;
+    run.f.forEach((f,i)=>{const a=sn.f[i];if(!a)return;if(Math.abs(f.hp-a[0])>1){f.hp=a[0];fix++}if(Math.hypot(f.x-a[1],f.y-a[2])>12){f.x=a[1];f.y=a[2];fix++}f.ult=a[3];f.sh=a[4]});
+    if(fix)run.netFix=(run.netFix||0)+fix}}
+ },250)};
+const _c=netCleanup;netCleanup=function(){clearInterval(NET.tm2);return _c.apply(this,arguments)};
+})()}catch(e){console.warn('netfix',e)}
+</script>
+<script>
 /* ---------- 🔑 code-only characters banner ---------- */
 function cbList(){return (window.SEC_DEC6||[]).map(n=>RGP.find(q=>q.name===n)).filter(Boolean)}
 function cbBanner(){const L=cbList();if(!L.length)return;let u=[];try{u=secUnlocked()}catch(e){}const got=L.filter(p=>u.includes(p.name)).length;let d=document.getElementById('cbBan');
