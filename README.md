@@ -2,10 +2,8 @@
 
 ## Upload
 1. github.com → **New repository** → name it `game49` → Public → Create.
-2. Unzip `game49-github.zip`. Upload **everything inside** (index.html, *.js, img/, .nojekyll).
-   - The web uploader takes max **100 files per drop**, and img/ has ~330. Either:
-     - use **GitHub Desktop** (drag the folder in → Commit → Push), or
-     - upload in batches: root files first, then `img/` in chunks, then `img/t/`.
+2. Unzip. There are **no folders**: every file sits at the top level (thumbnails = `t_*.jpg`, quiz crops = `c_*.jpg`).
+   Add file → Upload files → drag files in (max **100 per drop**, so ~4 batches) → Commit.
 3. Repo → **Settings → Pages** → Source: *Deploy from a branch* → `main` / `(root)` → Save.
 4. Wait ~1 min. Game is at `https://<your-username>.github.io/game49/`.
 
@@ -25,4 +23,9 @@ Some networks (school/hospital Wi-Fi, some 4G) block direct connections. Fix: ad
 - Saves/unlocks are per browser, so players start fresh on the new link (BETA49 still works).
 
 ## Updating later
-Replace `index.html` (and changed images) in the repo; Pages redeploys automatically.
+1. Repo page → **Add file → Upload files**.
+2. Drag in only the changed files (usually just `index.html`, plus any new `x__.jpg` / `t_x__.jpg`).
+3. Same name = overwrite. Scroll down → **Commit changes**.
+4. Wait ~1 min (Actions tab shows a green ✓ when live).
+5. Open the game in a private/incognito tab or hard-refresh — browsers cache the old version for ~10 min.
+Small text fix? Click the file → ✏️ pencil → edit → Commit.

@@ -1077,7 +1077,7 @@ const PEOPLE=[
  ["อิทธิพัทธ์ ธีราวัฒนานนท์",[4,4,4.5,3.5,3.7],{pros:["เป็นงานเป็นการ คุยง่าย ทำงานด้วยดี"],cons:["ขี้เล่น"]}],
  ["ภูดิศ แก้วภักดี",[4,3.7,4,4,4.2],{pros:["คุยด้วยง่าย ประสานงานเก่ง"],cons:["ไม่ทราบ"]}],
  ["หฤษฎ์ คงคาหลวง",[3,3.6,4,4.2,3.8],{pros:["คุยเล่นเก่ง"],cons:["ขี้โม้"]}],
-].map(([name,s,notes],i)=>({i,name,s,notes:notes||{},cat:JO.includes(name)?'จ':'ง',img:`img/p${String(i+1).padStart(2,'0')}.jpg?v=3`,ov:Math.round(s.reduce((a,b)=>a+b,0)/5*100)/100}));
+].map(([name,s,notes],i)=>({i,name,s,notes:notes||{},cat:JO.includes(name)?'จ':'ง',img:`p${String(i+1).padStart(2,'0')}.jpg?v=3`,ov:Math.round(s.reduce((a,b)=>a+b,0)/5*100)/100}));
 
 const gradeO=x=>Math.round(x*10)/10>=10?'∞':Math.round(x*10)/10>=5?'S+':grade(x);
 const grade=x=>{const v=Math.round(x*10)/10;return v>=10?'Ω':v>=5?'S':v>=4?'A':v>=3.5?'B':v>=3?'C':v>=2?'D':'E'};
@@ -1211,7 +1211,7 @@ function inCat(p,c){if(c==='48')return p.cat==='ก'||p.cat==='ข'||(!!p.pcm&&!
 function setCat(c){cat=c;cur=null;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c));
   try{history.replaceState(null,'',c==='จ'?'#jo':'#ng')}catch(e){}render()}
 window.addEventListener('hashchange',()=>{const c=location.hash==='#jo'?'จ':'ง';if(c!==cat)setCat(c)});
-function thumbSrc(p){const m=/^img\/([^/?]+)\.(jpg|png)(\?.*)?$/.exec(p.img||'');return m?'img/t/'+m[1]+'.jpg':p.img}
+function thumbSrc(p){const m=/^([^/?]+)\.(jpg|png)(\?.*)?$/.exec(p.img||'');return m?'t_'+m[1]+'.jpg':p.img}
 function thumbHTML(p,dup){
   return `<button class="thumb" data-i="${p.i}" ${dup?'tabindex="-1" aria-hidden="true"':''} aria-label="${esc(p.name)}">
     <span class="ti"><img src="${thumbSrc(p)}" alt="" draggable="false" loading="lazy" decoding="async">${O.favs.includes(p.i)?'<span class="star">⭐</span>':''}</span>
@@ -2358,7 +2358,7 @@ function codex(tab='f',sel=null){try{achHit('cx')}catch(e){}arRound.textContent=
      ${sec('🎁 โบนัสทีม')}<div class="tr-path"><div>🌈 <b>ทีมสมดุล</b><br><small>3 คลาสต่างกัน: ทุกคนลงสนามพร้อมโล่ 100</small></div><div>🛏️ <b>รูมเมท</b><br><small>รูมเมท 2 คน ดาเมจ/HP +10% · 3 คน +20%</small></div><div>🤝 <b>เพื่อนซี้ทีมเดียวกัน</b><br><small>ดาเมจ +15%</small></div>${BR_TEAM.map(T=>`<div>${T.ic} <b>${T.n}</b> · ${T.mem.map(cxName).join(' + ')}<br><small>${T.d}</small></div>`).join('')}</div>
      ${sec('🏷️ คลาสทั้งหมด')}<div class="tr-path">${Object.values(ROLES).map(r=>`<div>${r.ic} <b>${r.n}</b><br><small>${r.d}</small></div>`).join('')}</div>`;
   else if(tab==='fb'){body=fbCodexHTML(sec)}
-  else if(tab==='b'){const sn=bossSeen(),bt=bossBeat();body=`${sec('👹 Bestiary · ร่างบอส',`${Object.keys(bt).length}/${BOSSF.length} ปราบแล้ว`)}<p class="ar-sub">ร่างบอสของเพื่อนร่วมรุ่น เล่นไม่ได้ · เจอใน Boss Rush (รอบ 5 · บางทีรอบ 3) · Survival · Daily บางวัน</p><div class="bx-l">${BOSSF.map(D=>sn[D.k]?`<div class="bx"><img src="img/${D.img}.jpg?v=1" alt=""><span><b>${D.ic} ${esc(D.n)}${bt[D.k]?' ✅':''}</b><small>❤️ ${D.hp} · ${esc(D.d)}</small><em>💡 ${esc(D.tip)}</em></span></div>`:`<div class="bx lk"><span class="bxq">❓</span><span><b>???</b><small>ยังไม่เคยเจอ${D.k==='copy'?' · ปรากฏเมื่อปราบบอสอื่นครบ 9 ร่าง':''}</small></span></div>`).join('')}</div>`}
+  else if(tab==='b'){const sn=bossSeen(),bt=bossBeat();body=`${sec('👹 Bestiary · ร่างบอส',`${Object.keys(bt).length}/${BOSSF.length} ปราบแล้ว`)}<p class="ar-sub">ร่างบอสของเพื่อนร่วมรุ่น เล่นไม่ได้ · เจอใน Boss Rush (รอบ 5 · บางทีรอบ 3) · Survival · Daily บางวัน</p><div class="bx-l">${BOSSF.map(D=>sn[D.k]?`<div class="bx"><img src="${D.img}.jpg?v=1" alt=""><span><b>${D.ic} ${esc(D.n)}${bt[D.k]?' ✅':''}</b><small>❤️ ${D.hp} · ${esc(D.d)}</small><em>💡 ${esc(D.tip)}</em></span></div>`:`<div class="bx lk"><span class="bxq">❓</span><span><b>???</b><small>ยังไม่เคยเจอ${D.k==='copy'?' · ปรากฏเมื่อปราบบอสอื่นครบ 9 ร่าง':''}</small></span></div>`).join('')}</div>`}
   else if(tab==='m'){const M=Object.values(BR_MAPS),big=M.filter(m=>m.sz),nor=M.filter(m=>!m.sz);const row=m=>`<div>${m.ic} <b>${m.n}</b><br><small>${m.d}</small></div>`;
     body=`${sec('🗺️ สนามปกติ',nor.length)}<div class="tr-path">${nor.map(row).join('')}</div>${big.length?sec('🏟️ สนามใหญ่',big.length)+`<div class="tr-path">${big.map(row).join('')}</div>`:''}${sec('☠️ กฎทุกสนาม')}<div class="tr-path"><div>☠️ <b>Sudden Death</b><br><small>หลังเวลาที่ตั้งไว้ สนามหดตัว ทุกคนเสียเลือด</small></div></div>`}
   else{const sub=tab.split(':')[1]||'rush',ST=[['rush','👑 Boss Rush'],['surv','🧟 Survival']];
@@ -4590,7 +4590,7 @@ const SECRET_RAW=[
 const SEC_REAL={"Steven เจอร์ลื่น":"วรภพ สุขผล","อู๊จี้ ทมิฬ":"ลักษณ์อธิป บัณฑิตอาภรณ์","โรบินอู๊ด":"ก้องภพ ศรีเพ็ชรดานนท์","อาท รังสิต":"ชนาธิป ภู่เกลี้ยง","ตงโฟโต้":"ณชนก เสรีสุภัคกุล","นายเซมเบ้":"ฐิติวัชร์ ตันชนะประดิษฐ์","วชิรล้าน":"วชิรพัฒน์ งามคำพร้อม","ปกรณ์ตี้":"ปกรณ์สิทธิ์ สิทธิเวชไทย","ลุงบูณปืนใหญ่อามสตรอง":"ธนาบูรณ์ สีนะวัฒน์","จารม่อนนมจปร":"พลวิชญ์ ธีรพันธุวัฒน์","บังจีฮานโรตีสกิบิดี้":"จีฮาน สองเมือง"};
 function pcmOn(){try{return localStorage.getItem('pcm48')==='1'}catch(e){return false}}
 const SEC_BASE=29;
-const SECRET=SECRET_RAW.filter((r,k)=>k<SEC_BASE||pcmOn()).map(([name,s,rar,pros,cons],k)=>({i:PEOPLE.length+k,name,s,rar,secret:true,pcm:k>=SEC_BASE,cat:'ลับ',real:SEC_REAL[name],notes:{pros,cons},img:`img/s${String(k+1).padStart(2,'0')}.jpg?v=2`,ov:s.reduce((a,b)=>a+b,0)/5}));
+const SECRET=SECRET_RAW.filter((r,k)=>k<SEC_BASE||pcmOn()).map(([name,s,rar,pros,cons],k)=>({i:PEOPLE.length+k,name,s,rar,secret:true,pcm:k>=SEC_BASE,cat:'ลับ',real:SEC_REAL[name],notes:{pros,cons},img:`s${String(k+1).padStart(2,'0')}.jpg?v=2`,ov:s.reduce((a,b)=>a+b,0)/5}));
 const RGP=PEOPLE.concat(SECRET);
 const CAT_N={'ง':'ทุน ทบ.','จ':'ทุน สธ.','ญ':'หญิงแห่ง 49'};const SEC_CAT={"กันตพิชญ์": "จ", "พชร": "จ", "บูรพา": "ง", "ภูชิสส์กานต์": "จ", "ปรินทร์": "จ", "ภาสวุฒิ": "จ", "สิริกร": "จ", "ปาลินธน์": "จ", "นันทวัชร์": "ง", "ศตายุ": "จ", "บุญกัญจน์": "จ", "ปณิธิ": "จ", "ธีระวิศว์": "ง", "ปัณณธร": "จ", "นที": "ง", "ณัฐพล": "จ", "กิตติธาดา": "จ", "ดุลยวัต": "จ", "ศุภกฤต": "ง", "สมิทธิ์": "จ", "ทศธรรมรังสี": "ง", "ขจรศักดิ์": "จ", "รัญชน์": "จ", "สรวิชญ์": "จ", "ธิติพงศ์": "จ", "ภคณจิตต์": "จ", "ชัยวัฒน์": "จ", "อมลิน": "ญ", "ศศิกานต์": "ญ"};
 SECRET.forEach(p=>{const c=SEC_CAT[p.name.split(' ')[0]];if(!c)return;p.cat=c;p.secret=false;p.wasSec=1;PEOPLE.push(p)});for(let k=SECRET.length-1;k>=0;k--)if(SECRET[k].wasSec)SECRET.splice(k,1);
@@ -4601,13 +4601,13 @@ const ADD_RAW=[
  ['ปาณัสม์ หอมบุตร',[4.2,4,3.7,4,4.2],'จ',['เรียนเก่ง','ขยัน'],['ไม่ทราบ'],'sd03'],
  ['ชัยวุฒิ เกียรติผดุงกุล',[4.3,3.5,3.1,4,4.2],'จ',['เต้น (ability)','แร็ปได้','เตะฟุตบอลได้'],['เตี้ย'],'sd04'],
  ['ทศพล แท่นหยู',[4.6,3.8,3.4,3.2,4.4],'จ',['เรียนเก่งจัด','ทำงานกลุ่มดี'],['🐰'],'sd05']];
-const ADDP=ADD_RAW.map(([name,s,cat,pros,cons,img,real])=>{const p={i:RGP.length,name,s,cat,added:1,real,notes:{pros,cons},img:`img/${img}.jpg?v=3`,ov:Math.round(s.reduce((a,b)=>a+b,0)/5*100)/100};RGP.push(p);PEOPLE.push(p);return p});
+const ADDP=ADD_RAW.map(([name,s,cat,pros,cons,img,real])=>{const p={i:RGP.length,name,s,cat,added:1,real,notes:{pros,cons},img:`${img}.jpg?v=3`,ov:Math.round(s.reduce((a,b)=>a+b,0)/5*100)/100};RGP.push(p);PEOPLE.push(p);return p});
 
-const SUPER={i:RGP.length,name:'อัศวินทมิฬ พชร',s:[10,10,10,10,10],rar:3,secret:true,superS:1,cat:'ลับ',notes:{pros:['อัศวินแห่งรัตติกาล','ไร้เทียมทาน'],cons:['—']},img:'img/x01.jpg?v=2',ov:10};RGP.push(SUPER);
-const FARM={i:RGP.length,name:'ชาวนา พชร',s:[4.2,5,4,4.5,4.6],rar:3,secret:true,farmS:1,cat:'ลับ',notes:{pros:['ขยันทำนา','แข็งแรง'],cons:['ตากแดดทั้งวัน']},img:'img/x02.jpg?v=2',ov:4.46};RGP.push(FARM);
+const SUPER={i:RGP.length,name:'อัศวินทมิฬ พชร',s:[10,10,10,10,10],rar:3,secret:true,superS:1,cat:'ลับ',notes:{pros:['อัศวินแห่งรัตติกาล','ไร้เทียมทาน'],cons:['—']},img:'x01.jpg?v=2',ov:10};RGP.push(SUPER);
+const FARM={i:RGP.length,name:'ชาวนา พชร',s:[4.2,5,4,4.5,4.6],rar:3,secret:true,farmS:1,cat:'ลับ',notes:{pros:['ขยันทำนา','แข็งแรง'],cons:['ตากแดดทั้งวัน']},img:'x02.jpg?v=2',ov:4.46};RGP.push(FARM);
 
 /* ---------- 💣 ระเบิดยักษ์: boss cameo + random map event ---------- */
-const GB_NAME='ระเบิดยักษ์';const GB_IMG=new Image();GB_IMG.src='img/ev01.jpg';
+const GB_NAME='ระเบิดยักษ์';const GB_IMG=new Image();GB_IMG.src='ev01.jpg';
 function gbSpawn(B,o){B.gb=B.gb||[];B.gb.push(Object.assign({x:BR_W/2,y:BR_W/2,t:7,need:1.6,prog:0,dmg:90,r:140,drop:.7,done:0},o));B.shake=Math.max(B.shake||0,.5);try{snd('hz')}catch(e){}}
 function gbStep(B,dt,L){B.gb=B.gb||[];
   if(!B.sim&&!B.over){B.gbT=(B.gbT??(30+Math.random()*25))-dt;if(B.gbT<=0){B.gbT=40+Math.random()*30;if(!B.gb.some(g=>!g.done)){const m=70;gbSpawn(B,{x:m+Math.random()*(BR_W-2*m),y:m+Math.random()*(BR_W-2*m),t:7});brBan('💣 '+GB_NAME+'ตกลงมา! ยืนข้างๆ เพื่อตัดสาย','#fde68a')}}}
@@ -4644,12 +4644,12 @@ const BOSSF=[
  {k:'dev',b:'รัญชน์ เทวาขลาอังกูร',n:'รัญชน์·Dev Mode',ic:'📸',img:'b08',hp:950,dm:0.5,d:'ออกแพตช์ทุก 10 วิ: บัฟตัวเอง / ทุกคนช้า / ปล่อยบั๊ก / เนิร์ฟคุณ · HP ต่ำกว่า 20%: Hotfix ฟื้นเป็น 50% ครั้งเดียว',tip:'เก็บอัลติไว้ปิดงานหลัง Hotfix'},
  {k:'cut',b:'ชัยวัฒน์ แซ่ตั้ง',n:'ชัยวัฒน์·ศัลยแพทย์ใหญ่',ic:'🩺',img:'b09',hp:1000,dm:0.6,d:'ขีดเส้นผ่าตัดบนพื้น 1 วิแล้วฟัน · เฟส 3: เส้นไขว้ X',tip:'ดูเส้นแดงแล้วก้าวออก'},
  {k:'luck',b:'ปาลินธน์ โชคจินดาชัย',n:'ปาลินธน์·ราชาดวงซวย',ic:'🎲',img:'b10',hp:1000,dm:0.7,d:'คำสาปดวงซวย: ตีโดนสุ่ม ×1.5 หรือ ×0 · ยืนบน 🍀 หายซวย 6 วิ · สล็อตทุก 12 วิ แจ็กพอตเป็นของคุณ',tip:'เก็บใบโคลเวอร์ก่อนอัดหนัก'}];
-BOSSF.forEach(D=>{const base=RGP.find(p=>p.name===D.b);D.base=base;const p={i:RGP.length,name:D.n,s:base?base.s.slice():[4,4,4,4,4],rar:3,npc:1,bossK:D.k,cat:'บอส',notes:{pros:['👹 ร่างบอส'],cons:['เล่นไม่ได้']},img:`img/${D.img}.jpg?v=1`,ov:4.5};D.p=p;RGP.push(p)});
-const AGENT={i:RGP.length,name:'สายลับ กันตพิชญ์',s:[4.3,4.4,4.6,4.0,4.5],rar:3,secret:true,cat:'ลับ',notes:{pros:['สายลับมาดนิ่ง ยิงแม่น','ชุดทักซิโด้ไม่เคยยับ'],cons:['ยังแอบชอบเบส']},img:'img/x03.jpg?v=1',ov:4.36,agentS:1};RGP.push(AGENT);
-const DOC={i:RGP.length,name:'จอห์นนี่ เรือ',s:[4.6,4.3,4.2,4.4,4.5],rar:3,secret:true,cat:'ลับ',notes:{pros:['หมอขวัญใจคนไข้','ไหว้สวยทุกครั้ง 🙏'],cons:['หัวสะท้อนแสงไฟห้องผ่าตัด','ยังหิวข้าวบ่อย']},img:'img/x04.jpg?v=1',ov:4.4,docS:1};RGP.push(DOC);
-const BOO={i:RGP.length,name:'บูตัวจริง',s:[3.6,4.6,4.2,4.0,4.4],rar:3,secret:true,cat:'ลับ',notes:{pros:['ตกใจเก่งที่สุดในรุ่น','วิ่งเร็วมาก'],cons:['ขอบตัวไม่เรียบ']},img:'img/x05.jpg?v=1',ov:4.16,cxS:1};RGP.push(BOO);
-const SAB={i:RGP.length,name:'The special 21 ภารุจ',s:[4.4,4.5,4.6,3.8,4.3],rar:3,secret:true,cat:'ลับ',notes:{pros:['มีพลังเดอะฟอร์ซ','ตาเลเซอร์'],cons:['กลายพันธุ์แล้วหน้าตาน่ากลัว']},img:'img/x06.jpg?v=1',ov:4.32,cxS:1};RGP.push(SAB);
-const PLN={i:RGP.length,name:'LGTV ปาลิน',s:[4.0,3.6,3.9,4.8,4.4],rar:3,secret:true,cat:'ลับ',notes:{pros:['เสน่ห์ล้นเหลือ','ถือกุหลาบตลอดเวลา'],cons:['ผมชมพูหลุดบ่อย']},img:'img/x07.jpg?v=1',ov:4.14,cxS:1};RGP.push(PLN);
+BOSSF.forEach(D=>{const base=RGP.find(p=>p.name===D.b);D.base=base;const p={i:RGP.length,name:D.n,s:base?base.s.slice():[4,4,4,4,4],rar:3,npc:1,bossK:D.k,cat:'บอส',notes:{pros:['👹 ร่างบอส'],cons:['เล่นไม่ได้']},img:`${D.img}.jpg?v=1`,ov:4.5};D.p=p;RGP.push(p)});
+const AGENT={i:RGP.length,name:'สายลับ กันตพิชญ์',s:[4.3,4.4,4.6,4.0,4.5],rar:3,secret:true,cat:'ลับ',notes:{pros:['สายลับมาดนิ่ง ยิงแม่น','ชุดทักซิโด้ไม่เคยยับ'],cons:['ยังแอบชอบเบส']},img:'x03.jpg?v=1',ov:4.36,agentS:1};RGP.push(AGENT);
+const DOC={i:RGP.length,name:'จอห์นนี่ เรือ',s:[4.6,4.3,4.2,4.4,4.5],rar:3,secret:true,cat:'ลับ',notes:{pros:['หมอขวัญใจคนไข้','ไหว้สวยทุกครั้ง 🙏'],cons:['หัวสะท้อนแสงไฟห้องผ่าตัด','ยังหิวข้าวบ่อย']},img:'x04.jpg?v=1',ov:4.4,docS:1};RGP.push(DOC);
+const BOO={i:RGP.length,name:'บูตัวจริง',s:[3.6,4.6,4.2,4.0,4.4],rar:3,secret:true,cat:'ลับ',notes:{pros:['ตกใจเก่งที่สุดในรุ่น','วิ่งเร็วมาก'],cons:['ขอบตัวไม่เรียบ']},img:'x05.jpg?v=1',ov:4.16,cxS:1};RGP.push(BOO);
+const SAB={i:RGP.length,name:'The special 21 ภารุจ',s:[4.4,4.5,4.6,3.8,4.3],rar:3,secret:true,cat:'ลับ',notes:{pros:['มีพลังเดอะฟอร์ซ','ตาเลเซอร์'],cons:['กลายพันธุ์แล้วหน้าตาน่ากลัว']},img:'x06.jpg?v=1',ov:4.32,cxS:1};RGP.push(SAB);
+const PLN={i:RGP.length,name:'LGTV ปาลิน',s:[4.0,3.6,3.9,4.8,4.4],rar:3,secret:true,cat:'ลับ',notes:{pros:['เสน่ห์ล้นเหลือ','ถือกุหลาบตลอดเวลา'],cons:['ผมชมพูหลุดบ่อย']},img:'x07.jpg?v=1',ov:4.14,cxS:1};RGP.push(PLN);
 const CX3=[BOO,SAB,PLN];
 const bossOf=p=>p&&p.npc?BOSSF.find(D=>D.n===p.name):null;
 function bossSeen(){return achGet('bossSeen',{})}function bossBeat(){return achGet('bossBeat',{})}
@@ -4866,7 +4866,7 @@ function hxMashDraw(c,n,opt={}){const x=c.getContext('2d'),src=rgShuf(hxPool()).
 function hxBeep(f,d=.08,type='square',v=.05){try{if(!SND.on||!HX)return;sndInit();const A=SND.ctx;if(!A)return;const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.value=v*(HX.vol||1);g.gain.exponentialRampToValueAtTime(.0001,A.currentTime+d);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+d+.02)}catch(e){}}
 function hxStep(echo){hxBeep(90,.05,'triangle',.06);if(echo)setTimeout(()=>hxBeep(80,.05,'triangle',.05),190)}
 function hxKnock(){hxBeep(120,.07,'square',.12);setTimeout(()=>hxBeep(110,.07,'square',.12),230)}
-let HX_IMG=null;function hxPhoto(){if(!HX_IMG){HX_IMG=new Image();HX_IMG.src='img/x08.png?v=1'}return HX_IMG}
+let HX_IMG=null;function hxPhoto(){if(!HX_IMG){HX_IMG=new Image();HX_IMG.src='x08.png?v=1'}return HX_IMG}
 function hxOpen(){if(document.querySelector('.hx'))return;try{if(BR&&!BR.over)BR.paused=true}catch(e){}hxPhoto();
  const o=document.createElement('div');o.className='hx';o.innerHTML='<div class="hx-scr"><canvas width="384" height="640"></canvas><div class="hx-crt"></div><div class="hx-cap"></div><div class="hx-msg"></div></div><div class="hx-ctl"></div><button class="hx-q" aria-label="ออก">✕</button>';document.body.appendChild(o);document.documentElement.classList.add('eye-lock');
  const lo=document.createElement('canvas');lo.width=HX_W*2;lo.height=HX_H*2;
@@ -6039,7 +6039,7 @@ const KB_RAW=[
  ['ข','รสัณฌพ รุ่งสิริเมธากุล',[4,3.5,3,3.5,3.5],['ช่วยเหลือ'],[],'kb04'],
  ['ข','มิ่งวรัชญ์ อุดมศรี',[4.6,4.6,4.6,4.6,4.6],['ฟันเรียงสวย','ใจดี','พร้อมช่วยเหลือ','พระพุทธศาสนา'],['ขี้กลัว'],'kb05']];
 const KB_ON=pcmOn();
-const KB=(KB_ON?KB_RAW:[]).map(([cat,name,s,pros,cons,img])=>{const p={i:RGP.length,name,s,cat,kb:1,notes:{pros,cons},img:`img/${img}.jpg?v=1`,ov:Math.round(s.reduce((a,b)=>a+b,0)/5*100)/100};RGP.push(p);PEOPLE.push(p);return p});
+const KB=(KB_ON?KB_RAW:[]).map(([cat,name,s,pros,cons,img])=>{const p={i:RGP.length,name,s,cat,kb:1,notes:{pros,cons},img:`${img}.jpg?v=1`,ov:Math.round(s.reduce((a,b)=>a+b,0)/5*100)/100};RGP.push(p);PEOPLE.push(p);return p});
 Object.assign(BR_K,{
  'ณัฐพจน์ จูฑะพันธุ์':{t:'Muscle Guy',wp:{n:'หมัดกล้ามโต',ic:'💪',k:'melee',d:44,fx:{knock:1,ls:.1}},ab:{n:'กล้วยโปรตีน',ic:'🍌',cd:8,e:{heal:100,grow:3}},ul:{n:'ปั๊มกล้าม',ic:'💪',e:{grow:5,dmgUp:[1.5,5],shield:80}}},
  'ธนาสิน เหล่าจารุวงศ์':{t:'Helper Guy',wp:{n:'ยื่นมือช่วย',ic:'🤝',k:'gun',d:26,cd:1,homing:1},ab:{n:'พร้อมช่วยเหลือ',ic:'🤝',cd:8,e:{heal:90,shield:60}},ul:{n:'หล่อพร้อมช่วย',ic:'✨',e:{healPct:.3,charm:2}}},
@@ -6756,7 +6756,7 @@ function baOpen(){arena.hidden=false;document.body.style.overflow='hidden';sndIn
 function baSetup(){BAX=null;document.getElementById('arTitle').textContent='🧱 Boss Assault';arRound.textContent='';const pool=ALLP(),R=baRec(),S=BAS;if(S.me!=null&&!pool.some(p=>p.i===S.me))S.me=null;const me=S.me!=null?RGP[S.me]:null,u=me?baUlt(me):null,st=R.st||{};
   arBody.innerHTML=`<div class="ar-wrap fb-set"><p class="ar-sub">ลากนิ้วเพื่อเลื่อนแป้น · แตะเพื่อปล่อยลูก · ทำลายกำแพงแล้วตีบอส · บอสสวนกลับตามท่าของตัวเอง · ทุบบล็อกชาร์จ ⚡</p>
    <div class="fb-tg"><button data-v="mcamp" aria-pressed="${S.mode==='camp'}">🗺️ Campaign</button><button data-v="mend" aria-pressed="${S.mode==='end'}">♾️ Endless${R.eb?` (${R.eb})`:''}</button></div>
-   ${S.mode==='camp'?`<div class="ba-st">${BOSSF.map((D,i)=>{const ok=i===0||st[BOSSF[i-1].k];return `<button data-v="s${i}" ${ok?'':'disabled'} aria-pressed="${S.stage===i}"><img src="img/${D.img}.jpg?v=1" alt="">${ok?'':'<i>🔒</i>'}<b>${D.ic}</b><small>${'⭐'.repeat(st[D.k]||0)||'—'}</small></button>`}).join('')}</div>`:''}
+   ${S.mode==='camp'?`<div class="ba-st">${BOSSF.map((D,i)=>{const ok=i===0||st[BOSSF[i-1].k];return `<button data-v="s${i}" ${ok?'':'disabled'} aria-pressed="${S.stage===i}"><img src="${D.img}.jpg?v=1" alt="">${ok?'':'<i>🔒</i>'}<b>${D.ic}</b><small>${'⭐'.repeat(st[D.k]||0)||'—'}</small></button>`}).join('')}</div>`:''}
    ${me?`<div class="fb-sl"><img src="${me.img}" alt=""><span><b>${esc(nm1(me.name))}</b><small>ดาเมจ ${(1.5+me.s[1]*.18).toFixed(1)} · ความเร็วแป้น ${Math.round(500+me.s[2]*35)} · แป้นกว้าง ${Math.round(66+me.s[4]*5)} · คอมโบ ×${(1+me.s[3]*.04).toFixed(2)}</small><small class="fb-u">⚡ ${u.ic} ${esc(u.n)} · ${u.d}</small></span></div>`:'<p class="ar-sub" style="text-align:center">👇 เลือกแป้นของคุณ</p>'}
    <div class="fb-grid">${pool.map(p=>`<button class="fb-pk${S.me===p.i?' on':''}" data-v="a${p.i}"><img src="${p.img}" alt="" loading="lazy"><b>${esc(pkN(p))}</b></button>`).join('')}</div>
    <div class="fb-bar"><button class="ar-btn" data-v="back">←</button><button class="ar-btn fb-go" data-v="go" ${me?'':'disabled'}>🧱 เริ่ม</button></div></div>`;
@@ -6768,7 +6768,7 @@ function baBlockXY(b){return {x:2+b.c*(BA_BW+4)+4,y:BA_TOP+b.r*(BA_BH+4)}}
 function baStart(stage){const me=RGP[BAS.me],D=BAS.mode==='camp'?BOSSF[stage]:BOSSF[Math.floor(Math.random()*BOSSF.length)];const s=me.s;
   const X=BAX={stage,mode:BAS.mode,me,D,u:baUlt(me),dmg:1.5+s[1]*.18,pspd:500+s[2]*35,pw0:66+s[4]*5,cmb:1+s[3]*.04,drop:.09+s[0]*.008,px:BA_W/2,pw:66+s[4]*5,balls:[],blocks:[],drops:[],hazards:[],lives:3,ult:0,score:0,combo:0,phase:1,bhp:60+stage*4,bmx:60+stage*4,bT:4,st:'ready',t:0,fx:[],wob:0,shrink:0,frzP:0,net:0,fire:0,mag:0,laser:0,rev:0,ratsW:[]};
   if(X.mode==='end'){X.bhp=X.bmx=1e9}baRows(X,4,1);X.balls.push({x:BA_W/2,y:BA_PY-14,vx:0,vy:0,stuck:1});
-  X.img=new Image();X.img.src=me.img;X.bimg=new Image();X.bimg.src=`img/${D.img}.jpg?v=1`;
+  X.img=new Image();X.img.src=me.img;X.bimg=new Image();X.bimg.src=`${D.img}.jpg?v=1`;
   document.getElementById('arTitle').textContent='🧱 Boss Assault';arRound.textContent=X.mode==='camp'?`🗺️ ${stage+1}/10`:'♾️ Endless';
   arBody.innerHTML=`<div class="fb-wrap"><div class="fb-hd"><span class="fb-sc" id="baSc"></span><span class="fb-tm" id="baTm"></span></div><div class="fb-cv"><canvas id="baCv"></canvas><div id="fbOv" hidden></div></div><div class="fb-ub n1"><button class="fb-ul" id="baU"><span class="fb-ring" id="baR"><img src="${me.img}" alt=""></span><span class="fb-ut"><b>${X.u.ic} ${esc(X.u.n)}</b><small>${X.u.d}</small></span></button></div><div class="fb-ctl"><button class="ar-btn" data-v="pause">⏸️</button><button class="ar-btn" data-v="quit">✕ ออก</button></div></div>`;
   arBody.scrollTop=0;const cv=document.getElementById('baCv'),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=BA_W*dpr;cv.height=BA_H*dpr;cv.style.aspectRatio=`${BA_W}/${BA_H}`;cv.style.touchAction='none';X.cx=cv.getContext('2d');X.dpr=dpr;
@@ -7304,7 +7304,7 @@ async function p2Finale(replay){const o=document.createElement('div');o.classNam
   const S=p2S();S.act=6;S.ending=E;S.doneAt=Date.now();delete S.replay;p2W(S);if(E==='A'){try{localStorage.setItem('hxEx','1')}catch(e){}}if(P2H){P2H.o.stop();P2H=null}document.title='เกม 49'}}
 /* epilogue + pachara card line */
 function p2Epi(){const s=p2S();if(s.act<5)return;try{const P=RGP.find(p=>p.name===P2_PAC);if(P&&P.notes&&!P.p2h){P.p2h=1;P.notes.cons=P.notes.cons.map(c=>c.startsWith('ถ้าไม่ใช่เพื่อน')?'heard.':c)}}catch(e){}
- if(s.ending==='A'&&Date.now()<s.doneAt+P2_DAY&&!document.getElementById('p2ep')){const d=document.createElement('div');d.id='p2ep';d.className='p2-ep';d.innerHTML='<img src="img/x08.png?v=1" alt=""><span><b>All present. '+(hxN()+1)+'/'+(hxN()+1)+'.</b><small>found you.</small></span>';const h=document.getElementById('annBan')||document.getElementById('winBan')||document.querySelector('header');h&&h.after(d)}}
+ if(s.ending==='A'&&Date.now()<s.doneAt+P2_DAY&&!document.getElementById('p2ep')){const d=document.createElement('div');d.id='p2ep';d.className='p2-ep';d.innerHTML='<img src="x08.png?v=1" alt=""><span><b>All present. '+(hxN()+1)+'/'+(hxN()+1)+'.</b><small>found you.</small></span>';const h=document.getElementById('annBan')||document.getElementById('winBan')||document.querySelector('header');h&&h.after(d)}}
 /* main loop */
 setInterval(()=>{if(document.hidden||!document.body.classList.contains('started'))return;p2Epi();const a=p2Act();if(!a)return;
  if(a===1){p2A1();const c=document.getElementById('count');if(c){try{c.textContent=(ALLP().filter(p=>inCat(p,cat)).length+1)+' คน'}catch(e){}}}
@@ -7895,7 +7895,7 @@ function m3End(g,win){if(g.ended)return;g.ended=true;const S=M3S;let nb=false;
 const NET={api:undefined,room:null,code:'',role:null,game:'card',n:1,pitch:'c',modOn:true,evOn:true,picks:[],ready:false,ph:'off',P:null,peerId:null,startId:null,cur:null,side:0,mine:[],applied:0,remote:0,fi:[],q:'',tm:null,saved:null};
 const NET_D=20,NET_ST=1/60,NET_AL='abcdefghjkmnpqrstuvwxyz23456789';
 function netNick(){try{return (localStorage.getItem('netNick')||'').slice(0,16)}catch(e){return ''}}
-function netPool(){return PEOPLE.filter(p=>!p.npc&&!p.my)}
+function netPool(){let u=[];try{u=secUnlocked()}catch(e){}return RGP.filter(p=>p&&!p.npc&&!p.my&&!p.kb&&(BR_K[p.name]||!p.secret)&&(!SECRET.includes(p)||p.pcm||u.includes(p.name)))}
 function netIdx(names){const out=[];for(const nm of (names||[])){const i=RGP.findIndex(q=>q&&q.name===nm);if(i<0)return null;out.push(i)}return out}
 function netP(patch){if(!NET.room)return;try{NET.room.presence(Object.assign({code:NET.code},patch)).catch(e=>{NET.err=(e&&e.code)||'presence';})}catch(e){}}
 async function netApi(){if(NET.api!==undefined)return NET.api;try{NET.api=(window.claude&&claude.use)?await claude.use('room'):null}catch(e){NET.api=null}return NET.api}
@@ -7927,8 +7927,8 @@ function netDraw(){const W=s=>arBody.innerHTML=`<div class="ar-wrap net">${s}</d
   const host=NET.role==='host',P=NET.P,g=host?NET.game:(P&&P.game)||NET.game,n=host?NET.n:(P&&P.n)||1,pitch=host?NET.pitch:(P&&P.pitch)||'c';
   const pool=netPool(),opp=(P&&Array.isArray(P.picks))?P.picks:[],mine=NET.picks;
   const sizes=g==='fb'?[3,5]:[1,2,3];
-  const pk=p=>{const on=mine.includes(p.name),op=opp.includes(p.name);return `<button class="net-pk${on?' on':''}${op?' op':''}" data-p="${esc(p.name)}" ${op?'disabled':''}><img src="${p.img}" alt="" loading="lazy"><b>${esc(pkN(p))}</b>${op?'<i>เพื่อน</i>':''}</button>`};
-  const list=pool.filter(p=>!NET.q||p.name.includes(NET.q));
+  const cd=g==='card'?1:0,pk=p=>{const on=mine.includes(p.name),op=opp.includes(p.name);return `<button class="sp${on?' on':''}${op?' op':''}" data-p="${esc(p.name)}" data-v="${p.i}" ${pkAttrs(p,cd)} ${op?'disabled':''}>${cd?pkRoleC(p):pkRole(p)}<img src="${thumbSrc(p)}" alt="" loading="lazy"><b>${esc(secDN(p).split(' • ')[0])}</b><small>${esc(SECRET.includes(p)||p.real?secDN(p).split(' • ').slice(1).join(' ')||pkN(p):(BR_K[p.name]?brKit(p).t:''))}</small>${op?'<i class="net-op">เพื่อน</i>':''}</button>`};
+  const list=pool;
   const bothReady=NET.ready&&P&&P.ready&&opp.length===n&&mine.length===n;
   W(`<p class="ar-sub" style="font-size:11px;margin:0 0 4px">${(()=>{let c=false;try{c=NET.room.connected()}catch(e){}return (c?'🟢 เชื่อมต่อแล้ว':'🔴 ยังไม่เชื่อมต่อ')+(NET.lobby?' · โหมดสำรอง':'')+(NET.err?' · '+esc(String(NET.err)):'')+' · คนในห้อง '+(()=>{try{return NET.room.peers().filter(p=>p.presence&&p.presence.code===NET.code).length}catch(e){return '?'}})()})()}</p><div class="net-hd"><div><small>โค้ดห้อง</small><b class="net-cd">${NET.code.toUpperCase()}</b></div><button class="ar-btn" id="netCp">📋 คัดลอก</button></div>
    <div class="net-ps"><span class="me">${host?'🟡':'🔴'} ${esc(netNick()||'คุณ')} <small>(คุณ${host?' · หัวห้อง':''})</small>${NET.ready?' ✅':''}</span>
@@ -7941,10 +7941,9 @@ function netDraw(){const W=s=>arBody.innerHTML=`<div class="ar-wrap net">${s}</d
    ${g==='br'?'<p class="ar-sub" style="font-size:12px">เลือกทีมคนละเครื่อง แล้วดูไฟต์เดียวกันพร้อมกัน</p>':''}
    <p class="mv-s">👤 ทีมคุณ ${mine.length}/${n}</p>
    <div class="net-tm">${mine.map(nm=>{const p=pool.find(q=>q.name===nm);return p?`<span><img src="${p.img}" alt="">${esc(pkN(p))}</span>`:''}).join('')||'<small>แตะรายชื่อด้านล่าง</small>'}</div>
-   <input id="netQ" type="search" class="net-q" placeholder="🔍 ค้นหาชื่อ…" value="${esc(NET.q)}">
-   <div class="net-grid">${list.map(pk).join('')}</div>
+   ${pkBar(cd)}<div class="sim-pick" data-nolk>${list.map(pk).join('')}</div>
    <div class="net-bar"><button class="ar-btn" id="netLv">ออก</button><button class="ar-btn${NET.ready?'':' pri'}" id="netRd" ${mine.length===n?'':'disabled'}>${NET.ready?'↩️ แก้ทีม':'✅ พร้อม'}</button>${host?`<button class="ar-btn pri" id="netGo" ${bothReady?'':'disabled'}>▶️ เริ่ม</button>`:''}</div>`);
-  const q=document.getElementById('netQ');q.oninput=()=>{NET.q=q.value.trim();const y=q.selectionStart;netDraw();const q2=document.getElementById('netQ');q2.focus();try{q2.setSelectionRange(y,y)}catch(e){}};
+  try{pkWire(arBody)}catch(e){}
   document.getElementById('netCp').onclick=()=>{try{navigator.clipboard.writeText(NET.code.toUpperCase());toast('คัดลอกโค้ดแล้ว')}catch(e){toast(NET.code.toUpperCase())}};
   arBody.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{NET.game=b.dataset.g;NET.n=NET.game==='fb'?3:1;netReset();netHostPub();netDraw()});
   arBody.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{NET.n=+b.dataset.s;netReset();netHostPub();netDraw()});
@@ -7973,7 +7972,7 @@ function netPeers(ch){if(!NET.room)return;const want=NET.role==='host'?'guest':'
   if(P&&NET.role==='guest'){if(P.n&&NET.picks.length>P.n){NET.picks.length=P.n;NET.ready=false;netP({picks:NET.picks.slice(),ready:false})}
     if(prev&&(prev.game!==P.game||prev.n!==P.n)&&NET.ready){NET.ready=false;netP({ready:false})}
     if(P.start&&P.start.id&&P.start.id!==NET.startId&&P.ph==='play'&&NET.ph==='lobby')netBegin(P.start)}
-  if(NET.ph==='lobby'&&!document.activeElement?.matches?.('#netQ')){clearTimeout(netDrawT);netDrawT=setTimeout(()=>{if(NET.ph==='lobby'&&arBody.querySelector('.net'))netDraw()},60)}}
+  if(NET.ph==='lobby'&&!document.activeElement?.matches?.('#netQ,.pk-q')){clearTimeout(netDrawT);netDrawT=setTimeout(()=>{if(NET.ph==='lobby'&&arBody.querySelector('.net'))netDraw()},60)}}
 function netPeerGone(){const el=document.createElement('div');el.className='net-gone';el.innerHTML=`<b>📡 เพื่อนหลุดจากห้อง</b><small>รอให้กลับมา หรือกลับไปห้อง</small><button class="ar-btn">🌐 กลับห้อง</button>`;el.querySelector('button').onclick=()=>{el.remove();netBack()};document.body.appendChild(el);setTimeout(()=>{if(NET.P)el.remove()},100);const iv=setInterval(()=>{if(NET.P||!document.body.contains(el)){el.remove();clearInterval(iv)}},800)}
 function netStart(){const P=NET.P;if(!P||!P.ready||!NET.ready)return;const n=NET.n,opp=(P.picks||[]).slice(0,n);
   if(opp.length!==n||NET.picks.length!==n)return toast('ทีมยังไม่ครบ');if(opp.some(x=>NET.picks.includes(x)))return toast('มีตัวซ้ำกับเพื่อน เปลี่ยนก่อน');
@@ -8061,14 +8060,14 @@ function netLeave(){netCleanup();const r=NET.room;NET.room=null;NET.ph='off';NET
 <script>
 /* 😈 คู่ใจเกเร ภูมิพัฒน์ · variant via BLACKESTKNIGHT + duo with ปาลิน */
 try{(function(){const N='ปาลิน X ภูมิพัฒน์';
- const P={i:RGP.length,name:N,s:[5,3.8,3.6,4.4,4.2],rar:3,secret:true,cat:'ลับ',notes:{pros:['สมองระดับ S','คู่ใจเกเรตัวจริง'],cons:['ชอบพาเพื่อนป่วนนิดๆ']},img:'img/x09.jpg?v=2',ov:4.28,cxS:1};
+ const P={i:RGP.length,name:N,s:[5,3.8,3.6,4.4,4.2],rar:3,secret:true,cat:'ลับ',notes:{pros:['สมองระดับ S','คู่ใจเกเรตัวจริง'],cons:['ชอบพาเพื่อนป่วนนิดๆ']},img:'x09.jpg?v=2',ov:4.28,cxS:1};
  RGP.push(P);CX3.push(P);window.PHX=P;
  RGFX[N]={pa:{n:'คู่ใจเกเร',d:'ดาเมจ +10%',dmgUp:.1},ul:{n:'แสบคู่',d:'ดาเมจ 26 + Academic×3 และศัตรูมึน 1 เทิร์น',dmg:[26,0,3],stun:1},qk:{n:'ป่วนนิดๆ',d:'10% เสียเทิร์นไปแกล้งเพื่อน',skip:.1},
   sk:[{n:'แกล้งเนียน',d:'ศัตรูสับสน 2 เทิร์น',mp:25,cd:4,e:{conf:2}},{n:'S ทั้งที่ไม่อ่าน',d:'ดาเมจ 14 + Academic×2',mp:30,cd:3,e:{dmg:[14,0,2]}}]};
  TRUMP[N]={n:'คู่ใจเกเรเข้าสิง',ic:'😈',d:'ดาเมจ 30+Academic×4 · ศัตรูสับสน 2 เทิร์น · ถ้ามีปาลินในทีม ปาลินได้ Ult เต็ม'};
  BR_K[N]={t:'Chained Duo',ps:{k:'chain',ic:'⛓️',n:'คู่ใจเกเร',d:'ภูมิพัฒน์นำ ปาลินห้อยโซ่ตามหลัง · ปาลินเหวี่ยงโดนศัตรูทอยเต๋า 11–36 ยิ่งเร็วยิ่งแรง ทอยได้ 6 ×2 · ศัตรูข้ามโซ่โดน 5 และช้าลง · ลูกหลังโดนตีรับดาเมจ 70% · มีภูมิพัฒน์หรือปาลินตัวจริงในทีม โซ่ยาวขึ้นและเหวี่ยงแรงขึ้น'},wp:{n:'ปากระดาษ',ic:'📄',k:'gun',d:18,cd:1.1,homing:1},ab:{n:'สลับคู่',ic:'🔁',cd:7,e:{chainSwap:1}},ul:{n:'หมุนคู่',ic:'🌀',e:{chainSpin:3,invuln:.5}}};BR_HP[N]=980;
  window.duoBoost=f=>BR.f.some(o=>o!==f&&o.s===f.s&&!o.bench&&o.hp>0&&/ภูมิพัฒน์|ปาลิน/.test(o.p.name));
- const IA=new Image();IA.src='img/x09a.jpg?v=1';const IB=new Image();IB.src='img/x09b.jpg?v=1';
+ const IA=new Image();IA.src='x09a.jpg?v=1';const IB=new Image();IB.src='x09b.jpg?v=1';
  const _brF=brF;brF=function(p,...a){const f=_brF(p,...a);if(p&&p.name===N){f.img=IA;f.timg=IB}return f};
  const segD=(e,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy||1;let t=((e.x-x1)*dx+(e.y-y1)*dy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(e.x-(x1+dx*t),e.y-(y1+dy*t))};
  let CH_OM=3.6,CH_D=1.25;window.chTune=(o,d)=>{CH_OM=o;CH_D=d};const chLen=f=>{const R=f.r*(f.st.grow?1.5:1);return R*2+(duoBoost(f)?46:32)};
@@ -8099,7 +8098,7 @@ try{(function(){const N='ปาลิน X ภูมิพัฒน์';
 <script>
 /* 👷 โฟร์แมน ขจรศักดิ์ · secret variant, owns the tape kit */
 try{(function(){const N='โฟร์แมน ขจรศักดิ์';
- const P={i:RGP.length,name:N,s:[3.8,4.4,3.8,3.6,4.6],rar:2,secret:true,cat:'ลับ',real:'ขจรศักดิ์ ดาวเรือง',notes:{pros:['คุมไซต์งานเป๊ะ','กั้นเขตด้วยเทปได้ทุกที่'],cons:['แอบงีบกลางไซต์']},img:'img/x10.jpg?v=1',ov:4.04};
+ const P={i:RGP.length,name:N,s:[3.8,4.4,3.8,3.6,4.6],rar:2,secret:true,cat:'ลับ',real:'ขจรศักดิ์ ดาวเรือง',notes:{pros:['คุมไซต์งานเป๊ะ','กั้นเขตด้วยเทปได้ทุกที่'],cons:['แอบงีบกลางไซต์']},img:'x10.jpg?v=1',ov:4.04};
  RGP.push(P);SECRET.push(P);window.KJV=P;
  RGFX[N]={pa:{n:'ปิดไซต์งาน',d:'รับดาเมจ −10%',inMul:.9},ul:{n:'กั้นเขตทั้งไซต์',d:'ดาเมจ 22 + Workskill×3 และศัตรูใบ้ 2 เทิร์น',dmg:[22,4,3],silence:2},qk:{n:'งีบกลางไซต์',d:'10% เสียเทิร์นไปงีบ',skip:.1},
   sk:[{n:'เทปห้ามข้าม',d:'ศัตรูใบ้ 2 เทิร์น (ใช้สกิลไม่ได้)',mp:30,cd:4,e:{silence:2}},{n:'ตลับเมตรฟาด',d:'ดาเมจ 14 + Workskill×2',mp:25,cd:3,e:{dmg:[14,4,2]}}]};
@@ -8110,28 +8109,28 @@ try{(function(){const N='โฟร์แมน ขจรศักดิ์';
 /* 🎖️ four new secret variants (BLACKESTKNIGHT) · Night Ops พชร · EOD อิทธิพัทธ์ · Alex the XVI · ทะเลทราย ปวีร์ */
 try{(function(){
  const V=[
-  {name:'หน่วยรบพิเศษ พชร',real:'พชร เพชรโชติ',sup:['🔫 NIGHT OPS','เคลียร์ห้อง 10 วิ 🌙','nops'],img:'img/x11.jpg?v=1',s:[3.6,4.5,4.8,3.4,4.2],rar:3,notes:{pros:['มองเห็นในที่มืด','เคลียร์ห้องได้ในสิบวินาที'],cons:['ไฟฉายติดปืนลืมปิด','กลางวันแสบตา']},
+  {name:'หน่วยรบพิเศษ พชร',real:'พชร เพชรโชติ',sup:['🔫 NIGHT OPS','เคลียร์ห้อง 10 วิ 🌙','nops'],img:'x11.jpg?v=1',s:[3.6,4.5,4.8,3.4,4.2],rar:3,notes:{pros:['มองเห็นในที่มืด','เคลียร์ห้องได้ในสิบวินาที'],cons:['ไฟฉายติดปืนลืมปิด','กลางวันแสบตา']},
    fx:{pa:{n:'มองเห็นในที่มืด',d:'หลบการโจมตี 15% · คริติคอล +8%',dodge:.15,crit:.08},ul:{n:'บุกเคลียร์ห้อง',d:'ยิง 5 นัด นัดละ 9',hits:[5,9]},qk:{n:'แสบตากลางวัน',d:'10% โจมตีพลาด',miss:.1},
     sk:[{n:'แฟลชแบง',d:'ศัตรูพลาด 50% 2 เทิร์น',mp:25,cd:4,e:{blind:[2,.5]}},{n:'ยิงคุ้มกัน',d:'ดาเมจ 12 + Military×2',mp:25,cd:2,e:{dmg:[12,2,2]}}]},
    br:{t:'Night Ops',wp:{n:'M4 ติดไฟฉาย',ic:'🔫',k:'beam',d:13,cd:.5,col:'#fef08a'},ab:{n:'แฟลชแบง',ic:'💥',cd:8,e:{freeze:1.1,dash:2}},ul:{n:'บุกเคลียร์ห้อง',ic:'🌙',e:{night:4,dmgUp:[1.35,4],shoot:[8,22]}}}},
-  {name:'EOD อิทธิพัทธ์',real:'อิทธิพัทธ์ ธีราวัฒนานนท์',sup:['🦺 EOD','ตัดสายแดง… หรือสายน้ำเงิน? ✂️','eod'],img:'img/x12.jpg?v=1',s:[4.3,3.8,4.4,3.5,4.8],rar:3,notes:{pros:['ตัดสายถูกเส้นทุกครั้ง','ใจเย็นที่สุดในรุ่น'],cons:['ชุดหนักจนเดินช้า','เห็นบูรพาแล้วรีบเปิดกล่องเครื่องมือ']},
+  {name:'EOD อิทธิพัทธ์',real:'อิทธิพัทธ์ ธีราวัฒนานนท์',sup:['🦺 EOD','ตัดสายแดง… หรือสายน้ำเงิน? ✂️','eod'],img:'x12.jpg?v=1',s:[4.3,3.8,4.4,3.5,4.8],rar:3,notes:{pros:['ตัดสายถูกเส้นทุกครั้ง','ใจเย็นที่สุดในรุ่น'],cons:['ชุดหนักจนเดินช้า','เห็นบูรพาแล้วรีบเปิดกล่องเครื่องมือ']},
    fx:{pa:{n:'ชุดกันสะเก็ด',d:'รับดาเมจ −15% · 💣 แพ้ทางบูรพาทุกร่าง: รับ −50% ตี +40%',inMul:.85,vs:{re:'บูรพา|บูตัวจริง',out:1.4,in:.5}},ul:{n:'จุดระเบิดควบคุม',d:'ดาเมจ 26 + Workskill×3 ทะลุการ์ด',dmg:[26,4,3],pierce:1},qk:{n:'ชุดหนัก',d:'10% เสียเทิร์นเพราะชุดหนัก',skip:.1},
     sk:[{n:'ตัดสายชนวน',d:'ทั้งทีมฟื้น 10% และล้างสถานะ',mp:25,cd:4,e:{healTeam:.1,cleanse:1}},{n:'ระเบิดลวง',d:'ดาเมจ 8 และศัตรูมึน 1 เทิร์น',mp:35,cd:4,e:{dmg:[8],stun:1}}]},
    br:{t:'Bomb Tech',wp:{n:'เครื่องตัดชนวนเลเซอร์',ic:'🧨',k:'beam',d:18,cd:1.3,col:'#fca5a5'},ab:{n:'ตัดสายชนวน',ic:'✂️',cd:7,e:{cleanse:1,dr:[.5,3]}},ul:{n:'จุดระเบิดควบคุม',ic:'💥',e:{bomb:[3,380,160,0],invuln:1.5}},
     ps:{k:'armor',ic:'🦺',n:'ชุดกันสะเก็ด EOD',d:'เริ่มพร้อมโล่ 80 · 💣 แพ้ทางบูรพาทุกร่าง: ดาเมจจากบูรพา −60% และตีบูรพา +60% · ตัดสายระเบิดของบอสบูรพาได้จากระยะไกล'}}},
-  {name:'Alex the XVI',real:'ภูชิสส์กานต์ ปานพรม',sup:['✝️ ALEX THE XVI','ขอพรจงสถิตกับท่าน 🕯️','bish'],img:'img/x13.jpg?v=1',s:[4.4,3.2,3.0,4.8,3.8],rar:3,notes:{pros:['อวยพรแล้วทั้งทีมฮึด','เสียงเทศน์ก้องทั้งหอ'],cons:['ชุดยาวจนสะดุดบันได','ตื่นเช้ามาสวดทุกวัน']},
+  {name:'Alex the XVI',real:'ภูชิสส์กานต์ ปานพรม',sup:['✝️ ALEX THE XVI','ขอพรจงสถิตกับท่าน 🕯️','bish'],img:'x13.jpg?v=1',s:[4.4,3.2,3.0,4.8,3.8],rar:3,notes:{pros:['อวยพรแล้วทั้งทีมฮึด','เสียงเทศน์ก้องทั้งหอ'],cons:['ชุดยาวจนสะดุดบันได','ตื่นเช้ามาสวดทุกวัน']},
    fx:{pa:{n:'ศรัทธา',d:'ไฟต์ละครั้ง: โดนตีจนจะ K.O. จะรอดด้วย 1 HP · ฟื้น HP 2 ทุกเทิร์น',faith:1,regen:2},ul:{n:'มิสซาใหญ่',d:'ฟื้น HP 45% และรีเซ็ตคูลดาวน์',healPct:.45,resetCd:1},qk:{n:'เทศน์ยาว',d:'12% เสียเทิร์นไปเทศน์',skip:.12},
     sk:[{n:'อวยพร',d:'ทั้งทีมฟื้น 12% และล้างสถานะ',mp:25,cd:4,e:{healTeam:.12,cleanse:1}},{n:'แสงศักดิ์สิทธิ์',d:'ดาเมจ 10 + Social×2 ทะลุการ์ด',mp:30,cd:3,e:{dmg:[10,3,2],pierce:1}}]},
    br:{t:'His Grace',wp:{n:'คทาไม้กางเขน',ic:'✝️',k:'beam',d:16,cd:1.3,col:'#fde68a'},ab:{n:'อวยพร',ic:'🙏',cd:8,e:{holy:[28,26]}},ul:{n:'มิสซาใหญ่',ic:'🕯️',e:{revive:.3,healPct:.12,shield:60}}}},
-  {name:'ทะเลทราย ปวีร์',real:'ปวีร์ วิลาศชัยเจริญ',sup:['🎯 DESERT GUNNER','ลมแรงแค่ไหนก็แม่น 🏜️','desg'],img:'img/x14.jpg?v=1',s:[3.4,4.6,4.5,3.6,4.0],rar:3,notes:{pros:['ทนแดดได้ทั้งวัน','แม่นปืนแม้ลมแรง'],cons:['ทรายเข้ารองเท้าทุกครั้ง','หาร่มไม่เจอ']},
+  {name:'ทะเลทราย ปวีร์',real:'ปวีร์ วิลาศชัยเจริญ',sup:['🎯 DESERT GUNNER','ลมแรงแค่ไหนก็แม่น 🏜️','desg'],img:'x14.jpg?v=1',s:[3.4,4.6,4.5,3.6,4.0],rar:3,notes:{pros:['ทนแดดได้ทั้งวัน','แม่นปืนแม้ลมแรง'],cons:['ทรายเข้ารองเท้าทุกครั้ง','หาร่มไม่เจอ']},
    fx:{pa:{n:'ทนแดด',d:'ฟื้น HP 2 ทุกเทิร์น · โจมตีหนัก +3',regen:2,heavyAdd:3},ul:{n:'กระสุนรัว',d:'ยิง 4 นัด นัดละ 11',hits:[4,11]},qk:{n:'ทรายเข้าตา',d:'12% โจมตีพลาด',miss:.12},
     sk:[{n:'พายุทราย',d:'ศัตรูพลาด 50% 2 เทิร์น',mp:25,cd:4,e:{blind:[2,.5]}},{n:'ยิงไกล',d:'ดาเมจ 14 + Muscle×2',mp:25,cd:2,e:{dmg:[14,1,2]}}]},
    br:{t:'Desert Gunner',wp:{n:'ไรเฟิลทะเลทราย',ic:'🎯',k:'beam',d:24,cd:.85,col:'#fdba74'},ab:{n:'พายุทราย',ic:'🌪️',cd:8,e:{confuse:2,slow:3}},ul:{n:'กระสุนรัว',ic:'🔥',e:{shoot:[12,26],dmgUp:[1.35,4],dr:[.7,4]}}}},
-  {name:'หน่วยจู่โจมทางน้ำ อิทธิพัทธ์',real:'อิทธิพัทธ์ ธีราวัฒนานนท์',img:'img/x15.jpg?v=1',s:[3.8,4.6,4.7,3.4,4.3],rar:3,notes:{pros:['ซุ่มในน้ำได้ทั้งวัน','ปืนไม่เปียกเลยสักนัด'],cons:['รองเท้ามีน้ำขังตลอด','ทาสีพรางหน้าแล้วลบไม่ออก']},
+  {name:'หน่วยจู่โจมทางน้ำ อิทธิพัทธ์',real:'อิทธิพัทธ์ ธีราวัฒนานนท์',img:'x15.jpg?v=1',s:[3.8,4.6,4.7,3.4,4.3],rar:3,notes:{pros:['ซุ่มในน้ำได้ทั้งวัน','ปืนไม่เปียกเลยสักนัด'],cons:['รองเท้ามีน้ำขังตลอด','ทาสีพรางหน้าแล้วลบไม่ออก']},
    fx:{pa:{n:'พรางตัวในน้ำ',d:'หลบการโจมตี 20%',dodge:.2},ul:{n:'ซุ่มโจมตีจากน้ำ',d:'ดาเมจ 24 + Military×3 คริติคอลแน่นอน',dmg:[24,2,3],critSure:1},qk:{n:'เปียกทั้งวัน',d:'8% โจมตีพลาด',miss:.08},
     sk:[{n:'ดำน้ำหลบ',d:'หลบการโจมตีครั้งถัดไป และ Mana +15',mp:20,cd:3,e:{dodgeNext:1,mana:15}},{n:'ยิงจากพุ่มไม้',d:'ดาเมจ 12 + Muscle×2',mp:25,cd:2,e:{dmg:[12,1,2]}}]},
    br:{t:'Riverine Recon',wp:{n:'คาร์บินพรางน้ำ',ic:'🔫',k:'beam',d:13,cd:.7,col:'#a7f3d0'},ab:{n:'ดำน้ำ',ic:'🌊',cd:8,e:{hide:2,heal:40}},ul:{n:'ซุ่มโจมตีจากน้ำ',ic:'🎯',e:{wave:[30,90],dmgUp:[1.3,4]}}}},
-  {name:'ผบ.สนาม วิศเวศ',real:'วิศเวศ ตรีวิกรม',img:'img/x16.jpg?v=1',s:[4.6,3.8,4.6,4.4,4.5],rar:3,notes:{pros:['อ่านแผนที่ได้ไม่ต้องหมุน','สั่งการเสียงชัดทุกวิทยุ'],cons:['แท็บเล็ตแบตหมดตอนสำคัญ','ตะโกนใส่ไมค์จนหูอื้อ']},
+  {name:'ผบ.สนาม วิศเวศ',real:'วิศเวศ ตรีวิกรม',img:'x16.jpg?v=1',s:[4.6,3.8,4.6,4.4,4.5],rar:3,notes:{pros:['อ่านแผนที่ได้ไม่ต้องหมุน','สั่งการเสียงชัดทุกวิทยุ'],cons:['แท็บเล็ตแบตหมดตอนสำคัญ','ตะโกนใส่ไมค์จนหูอื้อ']},
    fx:{pa:{n:'สั่งการ',d:'ทั้งทีมรับดาเมจ −5% (แม้อยู่สำรอง)',aura:{inMul:.95}},ul:{n:'เรียกปืนใหญ่',d:'ดาเมจ 18 + Military×2.5 และทั้งทีมฟื้น 12%',dmg:[18,2,2.5],healTeam:.12},qk:{n:'แบตแท็บเล็ตหมด',d:'8% เสียเทิร์น',skip:.08},
     sk:[{n:'วางแผนยุทธวิธี',d:'ทั้งทีมฟื้น 10% และ Mana +20',mp:25,cd:4,e:{healTeam:.1,mana:20}},{n:'ปฐมพยาบาลสนาม',d:'ทั้งทีมฟื้น 12% และล้างสถานะ',mp:25,cd:4,e:{healTeam:.12,cleanse:1}}]},
    br:{t:'Field Command',wp:{n:'ปืนสั้นนายทหาร',ic:'🔫',k:'beam',d:14,cd:.75,col:'#93c5fd'},ab:{n:'ปฐมพยาบาลสนาม',ic:'⛑️',cd:8,e:{heal:110,cleanse:1}},ul:{n:'เรียกปืนใหญ่',ic:'📡',e:{quake:55,shield:90}}}}];
@@ -8150,47 +8149,47 @@ try{(function(){
 /* 🌟 eleven new secret variants (6 Dec) */
 try{(function(){
  const V=[
-  {name:'ซุปตาร์ รุ่งรดิศ',real:'รุ่งรดิศ บุญพงษ์',img:'img/x17.jpg?v=1',s:[3.8,3.6,3.6,4.8,4.0],cls:'ctrl',notes:{pros:['จมูกสวยที่สุดในโลก มีรางวัลยืนยัน','โพสท่าได้ทุกแฟลช'],cons:['ชี้จมูกตัวเองทุกรูป','เดินพรมแดงนานจนงานเริ่มไปแล้ว']},
+  {name:'ซุปตาร์ รุ่งรดิศ',real:'รุ่งรดิศ บุญพงษ์',img:'x17.jpg?v=1',s:[3.8,3.6,3.6,4.8,4.0],cls:'ctrl',notes:{pros:['จมูกสวยที่สุดในโลก มีรางวัลยืนยัน','โพสท่าได้ทุกแฟลช'],cons:['ชี้จมูกตัวเองทุกรูป','เดินพรมแดงนานจนงานเริ่มไปแล้ว']},
    fx:{pa:{n:'ดาวพรมแดง',d:'หลบการโจมตี 12% · ศัตรูพลาด 5%',dodge:.12},ul:{n:'Best Nose in the World',d:'ศัตรูพลาด 50% 2 เทิร์น และดาเมจ 16 + Social×2',dmg:[16,3,2],blind:[2,.5]},qk:{n:'โพสท่านาน',d:'10% เสียเทิร์นไปโพส',skip:.1},
     sk:[{n:'แฟลชกล้อง',d:'ศัตรูพลาด 50% 2 เทิร์น',mp:25,cd:4,e:{blind:[2,.5]}},{n:'ชี้จมูก',d:'ศัตรูมึน 1 เทิร์น',mp:35,cd:4,e:{stun:1}}]},
    br:{t:'Best Nose Guy',wp:{n:'แฟลชปาปารัสซี่',ic:'📸',k:'cone',d:26,cd:1.5,r:260,a:.6,burst:2,fx:{frz:[.3,.5]}},ab:{n:'ชี้จมูก',ic:'👃',cd:7,e:{charm:1.5}},ul:{n:'รางวัลจมูกสวยที่สุดในโลก',ic:'🏆',e:{freeze:1.5,nuke:90}}}},
-  {name:'ดิ่งพสุธา พีรณัฐ',real:'พีรณัฐ เดชสุทธาชีพ',img:'img/x18.jpg?v=1',s:[3.6,4.4,4.8,3.6,4.0],cls:'assn',notes:{pros:['กระโดดจากเครื่องบินได้ไม่กระพริบตา','ลงจุดแม่นทุกครั้ง'],cons:['แว่นกันลมฝ้าตลอด','ลงจอดแล้วยังเวียนหัว']},
+  {name:'ดิ่งพสุธา พีรณัฐ',real:'พีรณัฐ เดชสุทธาชีพ',img:'x18.jpg?v=1',s:[3.6,4.4,4.8,3.6,4.0],cls:'assn',notes:{pros:['กระโดดจากเครื่องบินได้ไม่กระพริบตา','ลงจุดแม่นทุกครั้ง'],cons:['แว่นกันลมฝ้าตลอด','ลงจอดแล้วยังเวียนหัว']},
    fx:{pa:{n:'ดิ่งพสุธา',d:'คริติคอล +12%',crit:.12},ul:{n:'ฟรีฟอล',d:'ดาเมจ 26 + Military×3 คริติคอลแน่นอน',dmg:[26,2,3],critSure:1},qk:{n:'แว่นฝ้า',d:'10% โจมตีพลาด',miss:.1},
     sk:[{n:'ลงจุดหลังแนว',d:'หลบการโจมตีครั้งถัดไป และ Mana +15',mp:20,cd:3,e:{dodgeNext:1,mana:15}},{n:'ยิงระหว่างดิ่ง',d:'ดาเมจ 12 + Military×2',mp:25,cd:2,e:{dmg:[12,2,2]}}]},
    br:{t:'Skydive Guy',wp:{n:'ปืนพกพลร่ม',ic:'🔫',k:'gun',d:20,cd:.7},ab:{n:'ดิ่งลงจุด',ic:'🪂',cd:6,e:{tele:1,quake:35}},ul:{n:'ฟรีฟอล',ic:'✈️',e:{dash:2.5,dmgUp:[1.5,4]}}}},
-  {name:'หมอสมอง ปาลินธน์',real:'ปาลินธน์ โชคจินดาชัย',img:'img/x19.jpg?v=1',s:[4.9,3.4,3.6,4.0,4.4],cls:'sup',notes:{pros:['ผ่าตัดสมองมือนิ่งที่สุด','อ่าน CT ไวกว่าใคร'],cons:['ค้อนเคาะเข่าติดกระเป๋าตลอด','อยู่เวรจนลืมวันลืมคืน']},
+  {name:'หมอสมอง ปาลินธน์',real:'ปาลินธน์ โชคจินดาชัย',img:'x19.jpg?v=1',s:[4.9,3.4,3.6,4.0,4.4],cls:'sup',notes:{pros:['ผ่าตัดสมองมือนิ่งที่สุด','อ่าน CT ไวกว่าใคร'],cons:['ค้อนเคาะเข่าติดกระเป๋าตลอด','อยู่เวรจนลืมวันลืมคืน']},
    fx:{pa:{n:'มือนิ่ง',d:'ฟื้น HP 2 ทุกเทิร์น · ฮีลแรงขึ้น',regen:2},ul:{n:'ผ่าตัดสมองเปิด',d:'ฟื้น HP 45% และรีเซ็ตคูลดาวน์',healPct:.45,resetCd:1},qk:{n:'อยู่เวรยาว',d:'10% เสียเทิร์นไปงีบ',skip:.1},
     sk:[{n:'ผ่าตัดด่วน',d:'ทั้งทีมฟื้น 12% และล้างสถานะ',mp:25,cd:4,e:{healTeam:.12,cleanse:1}},{n:'เคาะเข่า',d:'ดาเมจ 8 และศัตรูมึน 1 เทิร์น',mp:35,cd:4,e:{dmg:[8],stun:1}}]},
    br:{t:'Brain Surgeon Guy',wp:{n:'เลเซอร์ผ่าตัด',ic:'🧠',k:'beam',d:14,cd:.8,col:'#a5f3fc'},ab:{n:'ผ่าตัดด่วน',ic:'🩺',cd:8,e:{heal:110,cleanse:1}},ul:{n:'ผ่าตัดสมองเปิด',ic:'🧠',e:{revive:.3,healPct:.15,freeze:1}}}},
-  {name:'โดดร่ม ภารุจ',real:'ภารุจ ตั้งเทียนทอง',img:'img/x20.jpg?v=1',s:[3.6,4.2,4.6,4.2,3.8],cls:'summ',notes:{pros:['ได้ปีกร่มทองแล้ว!','ตะโกนเรียกเพื่อนกระโดดตามได้ทั้งลำ'],cons:['หน้าตกใจทุกครั้งที่ประตูเครื่องเปิด','เก็บร่มไม่เป็น']},
+  {name:'โดดร่ม ภารุจ',real:'ภารุจ ตั้งเทียนทอง',img:'x20.jpg?v=1',s:[3.6,4.2,4.6,4.2,3.8],cls:'summ',notes:{pros:['ได้ปีกร่มทองแล้ว!','ตะโกนเรียกเพื่อนกระโดดตามได้ทั้งลำ'],cons:['หน้าตกใจทุกครั้งที่ประตูเครื่องเปิด','เก็บร่มไม่เป็น']},
    fx:{pa:{n:'ปีกร่มทอง',d:'รับดาเมจ −10%',inMul:.9},ul:{n:'กระโดดทั้งลำ',d:'ยิง 5 นัด นัดละ 9',hits:[5,9]},qk:{n:'ตกใจประตูเปิด',d:'10% เสียเทิร์น',skip:.1},
     sk:[{n:'เรียกพลร่ม',d:'ดาเมจ 12 + Military×2',mp:25,cd:2,e:{dmg:[12,2,2]}},{n:'ตั้งแถว',d:'ทั้งทีมฟื้น 10% และ Mana +20',mp:25,cd:4,e:{healTeam:.1,mana:20}}]},
    br:{t:'Jump Wings Guy',wp:{n:'ปืนพลร่ม',ic:'🔫',k:'gun',d:24,cd:.7},ab:{n:'เรียกพลร่ม',ic:'🪂',cd:7,e:{summon:[2,6,22]}},ul:{n:'กระโดดทั้งลำ',ic:'🎖️',e:{summon:[3,7,22],shield:80}}}},
-  {name:'คอนเสิร์ต ธีระวิศว์',real:'ธีระวิศว์ พันธ์มีเชาว์',img:'img/x21.jpg?v=1',s:[3.6,3.6,3.4,4.9,4.2],cls:'blast',notes:{pros:['ร้องเต็มสนามคนเป็นหมื่น','ยกมือทีเดียวทั้งสนามตาม'],cons:['เสียงแหบหลังคอนเสิร์ต','ลืมเนื้อท่อนที่สอง']},
+  {name:'คอนเสิร์ต ธีระวิศว์',real:'ธีระวิศว์ พันธ์มีเชาว์',img:'x21.jpg?v=1',s:[3.6,3.6,3.4,4.9,4.2],cls:'blast',notes:{pros:['ร้องเต็มสนามคนเป็นหมื่น','ยกมือทีเดียวทั้งสนามตาม'],cons:['เสียงแหบหลังคอนเสิร์ต','ลืมเนื้อท่อนที่สอง']},
    fx:{pa:{n:'แสงสี',d:'โจมตีหนัก +3',heavyAdd:3},ul:{n:'เอนคอร์',d:'ดาเมจ 24 + Social×3',dmg:[24,3,3]},qk:{n:'เสียงแหบ',d:'10% โจมตีพลาด',miss:.1},
     sk:[{n:'ยกมือทั้งสนาม',d:'ทั้งทีมฟื้น 10% และ Mana +20',mp:25,cd:4,e:{healTeam:.1,mana:20}},{n:'ไฮโน้ต',d:'ดาเมจ 14 + Social×2',mp:25,cd:2,e:{dmg:[14,3,2]}}]},
    br:{t:'Stadium Guy',wp:{n:'เสียงร้องเต็มสนาม',ic:'🎤',k:'pulse',d:40,cd:1.5,r:115,fx:{slow:.6}},ab:{n:'ยกมือทั้งสนาม',ic:'🙌',cd:7,e:{quake:45}},ul:{n:'เอนคอร์',ic:'🎆',e:{nuke:160,confuse:1.5}}}},
-  {name:'นักเดินป่า ศุภกฤต',real:'ศุภกฤต เนียมน้อม',img:'img/x22.jpg?v=1',s:[4.0,4.4,4.2,3.6,4.2],cls:'mark',notes:{pros:['ส่องกล้องเห็นนกไกลสุดลูกหูลูกตา','เดินขึ้นเขาไม่หอบ'],cons:['รองเท้าเปียกตลอดทาง','หลงทางแต่ไม่ยอมรับ']},
+  {name:'นักเดินป่า ศุภกฤต',real:'ศุภกฤต เนียมน้อม',img:'x22.jpg?v=1',s:[4.0,4.4,4.2,3.6,4.2],cls:'mark',notes:{pros:['ส่องกล้องเห็นนกไกลสุดลูกหูลูกตา','เดินขึ้นเขาไม่หอบ'],cons:['รองเท้าเปียกตลอดทาง','หลงทางแต่ไม่ยอมรับ']},
    fx:{pa:{n:'สายตานักส่อง',d:'คริติคอล +10%',crit:.1},ul:{n:'น้ำตกถล่ม',d:'ยิง 4 นัด นัดละ 11',hits:[4,11]},qk:{n:'หลงทาง',d:'10% เสียเทิร์น',skip:.1},
     sk:[{n:'ส่องกล้อง',d:'ดาเมจ 14 + Muscle×2',mp:25,cd:2,e:{dmg:[14,1,2]}},{n:'พักริมลำธาร',d:'หลบการโจมตีครั้งถัดไป และ Mana +15',mp:20,cd:3,e:{dodgeNext:1,mana:15}}]},
    br:{t:'Trekker Guy',wp:{n:'หนังสติ๊กนักเดินป่า',ic:'🎯',k:'beam',d:22,cd:.7,col:'#86efac'},ab:{n:'ส่องกล้อง',ic:'🔭',cd:7,e:{dmgUp:[1.4,3]}},ul:{n:'น้ำตกถล่ม',ic:'🌊',e:{wave:[30,90],shoot:[8,24]}}}},
-  {name:'มาราธอน นันทวัชร์',real:'นันทวัชร์ บุญเฮง',img:'img/x23.jpg?v=1',s:[3.6,4.8,4.2,3.6,4.0],cls:'assn',hp:1150,notes:{pros:['วิ่งครบ 42 กิโลไม่หยุด','ยิ่งวิ่งยิ่งเร็ว'],cons:['ขาตึงสามวันหลังแข่ง','ซื้อรองเท้าวิ่งคู่ใหม่ทุกเดือน']},
+  {name:'มาราธอน นันทวัชร์',real:'นันทวัชร์ บุญเฮง',img:'x23.jpg?v=1',s:[3.6,4.8,4.2,3.6,4.0],cls:'assn',hp:1150,notes:{pros:['วิ่งครบ 42 กิโลไม่หยุด','ยิ่งวิ่งยิ่งเร็ว'],cons:['ขาตึงสามวันหลังแข่ง','ซื้อรองเท้าวิ่งคู่ใหม่ทุกเดือน']},
    fx:{pa:{n:'สายอึด',d:'ฟื้น HP 2 ทุกเทิร์น · หลบ 8%',regen:2,dodge:.08},ul:{n:'กิโลที่ 42',d:'ดาเมจ 26 + Muscle×3',dmg:[26,1,3]},qk:{n:'ขาตึง',d:'8% เสียเทิร์น',skip:.08},
     sk:[{n:'สปรินต์',d:'หลบการโจมตีครั้งถัดไป และ Mana +15',mp:20,cd:3,e:{dodgeNext:1,mana:15}},{n:'แซงเข้าเส้น',d:'ดาเมจ 12 + Muscle×2',mp:25,cd:2,e:{dmg:[12,1,2]}}]},
    br:{t:'Marathon Guy',sp:1.25,wp:{n:'วิ่งชน',ic:'👟',k:'melee',d:46,fx:{knock:1}},ab:{n:'สปรินต์',ic:'💨',cd:6,e:{dash:2.5,heal:60}},ul:{n:'กิโลที่ 42',ic:'🏅',e:{dmgUp:[1.4,5],dr:[.7,5],dash:2}}}},
-  {name:'มือเบส จุฑาภัทร',real:'จุฑาภัทร ดวงจินดา',img:'img/x24.jpg?v=1',s:[3.8,4.0,3.6,4.4,4.6],cls:'trap',trapIc:'🎸',notes:{pros:['เบสหนักจนพื้นสั่น','เล่นสดไม่หลุดจังหวะ'],cons:['สายแจ็คพันขาตัวเองบ่อย','หูอื้อหลังเล่น']},
+  {name:'มือเบส จุฑาภัทร',real:'จุฑาภัทร ดวงจินดา',img:'x24.jpg?v=1',s:[3.8,4.0,3.6,4.4,4.6],cls:'trap',trapIc:'🎸',notes:{pros:['เบสหนักจนพื้นสั่น','เล่นสดไม่หลุดจังหวะ'],cons:['สายแจ็คพันขาตัวเองบ่อย','หูอื้อหลังเล่น']},
    fx:{pa:{n:'กรูฟหนัก',d:'รับดาเมจ −8% · โจมตีหนัก +2',inMul:.92,heavyAdd:2},ul:{n:'โซโล่เบส',d:'ดาเมจ 20 + Workskill×3 และศัตรูใบ้ 2 เทิร์น',dmg:[20,4,3],silence:2},qk:{n:'สายพันขา',d:'10% เสียเทิร์น',skip:.1},
     sk:[{n:'สายแจ็คพันขา',d:'ศัตรูใบ้ 2 เทิร์น (ใช้สกิลไม่ได้)',mp:30,cd:4,e:{silence:2}},{n:'สแลปเบส',d:'ดาเมจ 14 + Workskill×2',mp:25,cd:3,e:{dmg:[14,4,2]}}]},
    br:{t:'Bassist Guy',wp:{n:'เบสหนัก',ic:'🎸',k:'pulse',d:46,cd:1.5,r:110,fx:{slow:1}},ab:{n:'สายแจ็คพันขา',ic:'🔌',cd:11,e:{trapRing:2}},ul:{n:'โซโล่เบส',ic:'🔊',e:{quake:50,slow:3}}}},
-  {name:'Pachara Pedro',real:'พชร เพชรโชติ',img:'img/x25.jpg?v=1',s:[4.6,3.6,3.8,4.8,4.0],cls:'sup',notes:{pros:['เด็กๆ รักทั้งชุมชน','กระเป๋ายาเตรียมพร้อมทุกเคส'],cons:['ตุ๊กตาหมีหายทุกครั้งที่ออกหน่วย','เล่านิทานจนลืมตรวจ']},
+  {name:'Pachara Pedro',real:'พชร เพชรโชติ',img:'x25.jpg?v=1',s:[4.6,3.6,3.8,4.8,4.0],cls:'sup',notes:{pros:['เด็กๆ รักทั้งชุมชน','กระเป๋ายาเตรียมพร้อมทุกเคส'],cons:['ตุ๊กตาหมีหายทุกครั้งที่ออกหน่วย','เล่านิทานจนลืมตรวจ']},
    fx:{pa:{n:'หมอใจดี',d:'ฟื้น HP 2 ทุกเทิร์น',regen:2},ul:{n:'หน่วยแพทย์อาสา',d:'ทั้งทีมฟื้น 25% และล้างสถานะ',healTeam:.25,cleanse:1},qk:{n:'เล่านิทานเพลิน',d:'10% เสียเทิร์น',skip:.1},
     sk:[{n:'สอนล้างมือ',d:'ทั้งทีมฟื้น 12% และล้างสถานะ',mp:25,cd:4,e:{healTeam:.12,cleanse:1}},{n:'ฉีดวัคซีน',d:'ดาเมจ 10 + Academic×2',mp:25,cd:2,e:{dmg:[10,0,2]}}]},
    br:{t:'Pedro Guy',wp:{n:'ไฟฉายตรวจคอ',ic:'🔦',k:'beam',d:12,cd:.75,col:'#fef3c7'},ab:{n:'สอนเด็กๆ',ic:'🧸',cd:8,e:{summon:[2,6,14],heal:50}},ul:{n:'หน่วยแพทย์อาสา',ic:'🩺',e:{healPct:.2,cleanse:1,shield:80}}}},
-  {name:'เชียงใหม่ ศตายุ',real:'ศตายุ ไพรจรุงสิทธิ์',img:'img/x26.jpg?v=1',s:[3.8,3.6,3.6,4.6,4.4],cls:'mark',notes:{pros:['ปล่อยโคมลอยสวยที่สุดในงาน','แต่งชุดล้านนาหล่อทุกปี'],cons:['โคมลอยไหม้มือ','อู้ภาษาเหนือจนเพื่อนฟังบ่ออก']},
+  {name:'เชียงใหม่ ศตายุ',real:'ศตายุ ไพรจรุงสิทธิ์',img:'x26.jpg?v=1',s:[3.8,3.6,3.6,4.6,4.4],cls:'mark',notes:{pros:['ปล่อยโคมลอยสวยที่สุดในงาน','แต่งชุดล้านนาหล่อทุกปี'],cons:['โคมลอยไหม้มือ','อู้ภาษาเหนือจนเพื่อนฟังบ่ออก']},
    fx:{pa:{n:'ยี่เป็ง',d:'ฟื้น HP 2 ทุกเทิร์น · คริติคอล +6%',regen:2,crit:.06},ul:{n:'โคมลอยพันดวง',d:'ยิง 5 นัด นัดละ 9',hits:[5,9]},qk:{n:'โคมไหม้มือ',d:'10% โจมตีพลาด',miss:.1},
     sk:[{n:'ปล่อยโคม',d:'ดาเมจ 12 + Social×2',mp:25,cd:2,e:{dmg:[12,3,2]}},{n:'อธิษฐาน',d:'ทั้งทีมฟื้น 10% และ Mana +20',mp:25,cd:4,e:{healTeam:.1,mana:20}}]},
    br:{t:'Chiangmai Guy',wp:{n:'โคมลอย',ic:'🏮',k:'beam',d:20,cd:.9,col:'#fdba74'},ab:{n:'ปล่อยโคม',ic:'🏮',cd:7,e:{shoot:[6,20]}},ul:{n:'ยี่เป็ง',ic:'🎇',e:{shoot:[14,22],heal:60}}}},
-  {name:'นักกิน กันตพิชญ์',real:'กันตพิชญ์ ศุภนุกูลสมัย',img:'img/x27.jpg?v=1',s:[3.6,4.8,3.8,4.2,4.0],cls:'front',hp:1450,notes:{pros:['กินหมดโต๊ะในสิบนาที','ยิ่งกินยิ่งแข็งแรง'],cons:['สั่งเผื่อทุกมื้อ','ตู้เย็นว่างทุกเช้า']},
+  {name:'นักกิน กันตพิชญ์',real:'กันตพิชญ์ ศุภนุกูลสมัย',img:'x27.jpg?v=1',s:[3.6,4.8,3.8,4.2,4.0],cls:'front',hp:1450,notes:{pros:['กินหมดโต๊ะในสิบนาที','ยิ่งกินยิ่งแข็งแรง'],cons:['สั่งเผื่อทุกมื้อ','ตู้เย็นว่างทุกเช้า']},
    fx:{pa:{n:'ท้องเหล็ก',d:'รับดาเมจ −12% · ฟื้น HP 2 ทุกเทิร์น',inMul:.88,regen:2},ul:{n:'โต๊ะจีนทั้งโต๊ะ',d:'ฟื้น HP 45% และรีเซ็ตคูลดาวน์',healPct:.45,resetCd:1},qk:{n:'อิ่มจนง่วง',d:'12% เสียเทิร์น',skip:.12},
     sk:[{n:'กินรวดเดียว',d:'ทั้งทีมฟื้น 10% และ Mana +20',mp:25,cd:4,e:{healTeam:.1,mana:20}},{n:'ตะเกียบฟาด',d:'ดาเมจ 14 + Muscle×2',mp:25,cd:2,e:{dmg:[14,1,2]}}]},
    br:{t:'Mukbang Guy',wp:{n:'ตะเกียบ',ic:'🥢',k:'melee',d:30,fx:{knock:1}},ab:{n:'กินรวดเดียว',ic:'🍜',cd:8,e:{heal:140,dr:[.6,3]}},ul:{n:'โต๊ะจีนทั้งโต๊ะ',ic:'🍗',e:{invuln:1.5,shield:200,quake:40}}}}];
@@ -8538,7 +8537,7 @@ const R=Math.random,T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f
 const foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e)),pals=f=>BR.f.filter(e=>e.s===f.s&&live(e)),near=(o,L,r)=>L.filter(e=>D(e,o)<r);
 const pop=(f,t,c='#fde68a',z=15)=>brPop(f.x,f.y-f.r-30,t,c,z),cl=v=>Math.max(30,Math.min(BR_W-30,v));
 const V=[
- {name:'หัวหน้ากลุ่ม ปณิกต์',real:'ปณิกต์ เกียรติยุทธชาติ',img:'img/x28.jpg?v=1',s:[4.6,3.6,3.8,4.6,4.4],cls:'sup',aura:['#64748b','📋','ring'],
+ {name:'หัวหน้ากลุ่ม ปณิกต์',real:'ปณิกต์ เกียรติยุทธชาติ',img:'x28.jpg?v=1',s:[4.6,3.6,3.8,4.6,4.4],cls:'sup',aura:['#64748b','📋','ring'],
   notes:{pros:['แบ่งงานเก่ง ทุกคนรู้หน้าที่','ประชุมได้ทั้งวัน'],cons:['ประชุมนานจนทุกคนหลับ','งานกลุ่มทำคนเดียวตลอด']},
   fx:{pa:{n:'หัวหน้ากลุ่ม',d:'ทั้งทีมคริติคอล +5%',crit:.05},ul:{n:'ประชุมด่วน',d:'ทั้งทีมฟื้น 15% และ Mana +25',healTeam:.15,mana:25},qk:{n:'ประชุมยาว',d:'10% เสียเทิร์น',skip:.1},sk:[{n:'แบ่งงาน',d:'ทั้งทีมฟื้น 8% และ Mana +20',mp:25,cd:4,e:{healTeam:.08,mana:20}},{n:'ตามงาน',d:'ดาเมจ 12 + Social×2',mp:25,cd:2,e:{dmg:[12,3,2]}}]},
   br:{t:'Group Leader Guy',wp:{n:'ปากกาเลเซอร์ชี้สไลด์',ic:'🖊️',k:'beam',d:13,cd:.75,col:'#fca5a5'},ab:{n:'แบ่งงาน',ic:'📋',cd:9,e:{}},ul:{n:'ประชุมด่วน',ic:'🗣️',e:{}}},
@@ -8548,7 +8547,7 @@ const V=[
    ab:f=>pals(f).forEach(a=>{const j=Math.floor(R()*3);if(j===0)a.st.dmgUp=[1.2,5];else if(j===1){a.st.slow=0;a.sp*=1.0;a.st.dash=Math.max(a.st.dash||0,1)}else brHeal(a,a.mx*.12);brPop(a.x,a.y-a.r-16,['📈 งานยาก','🏃 งานด่วน','☕ งานสบาย'][j],'#fde68a',13)}),
    ult:f=>{const cx=BR_W/2,cy=BR_W/2;foes(f).forEach(e=>{e.x=cx+(e.x-cx)*.25;e.y=cy+(e.y-cy)*.25;e.st.frz=Math.max(e.st.frz||0,1.5)});brBan('🗣️ ประชุมด่วน! ทุกคนเข้าห้อง','#e5e7eb')},
    drawAll:(f,x)=>{const m=f.g.mk;if(m&&f.g.mu>T()&&live(m))x.fillText('📌',m.x,m.y-m.r-14)}}},
- {name:'ขี้เกียจ กันตพิชญ์',real:'กันตพิชญ์ ศุภนุกูลสมัย',img:'img/x29.jpg?v=1',s:[3.6,4.6,3.6,4.0,3.8],cls:'front',hp:1150,aura:['#94a3b8','💤','flame'],
+ {name:'ขี้เกียจ กันตพิชญ์',real:'กันตพิชญ์ ศุภนุกูลสมัย',img:'x29.jpg?v=1',s:[3.6,4.6,3.6,4.0,3.8],cls:'front',hp:1150,aura:['#94a3b8','💤','flame'],
   notes:{pros:['นอนได้ทุกที่ทุกเวลา','ตื่นมาแล้วโหดมาก'],cons:['ปลุกยังไงก็ไม่ตื่น','น้ำลายไหลบนหมอนทุกคืน']},
   fx:{pa:{n:'หลับลึก',d:'รับดาเมจ −12% · ฟื้น HP 2 ทุกเทิร์น',inMul:.88,regen:2},ul:{n:'นาฬิกาปลุก',d:'ดาเมจ 22 + Muscle×3 และศัตรูมึน 1 เทิร์น',dmg:[22,1,3],stun:1},qk:{n:'งีบ',d:'15% เสียเทิร์นไปนอน',skip:.15},sk:[{n:'งีบ 5 นาที',d:'ฟื้น HP 20%',mp:20,cd:3,e:{healPct:.2}},{n:'หมอนฟาด',d:'ดาเมจ 14 + Muscle×2',mp:25,cd:2,e:{dmg:[14,1,2]}}]},
   br:{t:'Lazy Guy',sp:.85,wp:{n:'หมอนฟาด',ic:'🛏️',k:'melee',d:30},ab:{n:'งีบ 5 นาที',ic:'😴',cd:10,e:{}},ul:{n:'นาฬิกาปลุกดัง',ic:'⏰',e:{}}},
@@ -8556,7 +8555,7 @@ const V=[
    ab:f=>{f.st.inv=Math.max(f.st.inv||0,2.5);f.st.frz=Math.max(f.st.frz||0,2.5);f.g.zz=T()+2.5;brHeal(f,f.mx*.15);pop(f,'😴 ZZZ','#cbd5e1',16)},
    in:(f,s,a)=>{if(f.g.zz>T()||f.st.inv){f.g.rage=Math.min(160,(f.g.rage||0)+25)}else f.g.rage=Math.min(160,(f.g.rage||0)+a*.15);return a},
    ult:f=>{const r=40+(f.g.rage||0);f.g.rage=0;near(f,foes(f),220).forEach(e=>{brDmg(f,e,r,'ult');e.st.conf=Math.max(e.st.conf||0,1.5)});BR.shake=.8;pop(f,'⏰ ตื่นแล้วโว้ย!! '+Math.round(r),'#f87171',18)}}},
- {name:'ผบ.รถถัง บูรพา',real:'บูรพา อาชากุลวาณิช',img:'img/x30.jpg?v=1',s:[3.8,4.6,4.8,3.6,4.0],cls:'blast',hp:1400,aura:['#a16207','⚙️','ring'],
+ {name:'ผบ.รถถัง บูรพา',real:'บูรพา อาชากุลวาณิช',img:'x30.jpg?v=1',s:[3.8,4.6,4.8,3.6,4.0],cls:'blast',hp:1400,aura:['#a16207','⚙️','ring'],
   notes:{pros:['ขับรถถังได้นิ่งที่สุด','นั่งบนป้อมปืนเท่ทุกรูป'],cons:['รถถังเลี้ยวช้ามาก','ถอยหลังชนทุกอย่าง']},
   fx:{pa:{n:'เกราะหน้า',d:'รับดาเมจ −15%',inMul:.85},ul:{n:'ยิงเต็มป้อม',d:'ดาเมจ 30 + Military×3',dmg:[30,2,3]},qk:{n:'เลี้ยวช้า',d:'10% เสียเทิร์น',skip:.1},sk:[{n:'บรรจุกระสุน',d:'โจมตีครั้งถัดไปคริติคอลแน่นอน',mp:25,cd:3,e:{dodgeNext:1,mana:10}},{n:'ยิงป้อม',d:'ดาเมจ 16 + Military×2',mp:30,cd:2,e:{dmg:[16,2,2]}}]},
   br:{t:'Tank Commander Guy',sp:.8,wp:{n:'ปืนใหญ่ป้อม',ic:'💣',k:'lob',d:58,cd:2.6,r:70},ab:{n:'หมุนป้อมปืน',ic:'🔄',cd:8,e:{}},ul:{n:'เต็มสายพาน',ic:'🛞',e:{}}},
@@ -8564,7 +8563,7 @@ const V=[
    in:(f,s,a)=>a*.75,
    ab:f=>{for(let i=0;i<8;i++){const an=i*.785;const p={x:f.x+Math.cos(an)*110,y:f.y+Math.sin(an)*110};near(p,foes(f),50).forEach(e=>brDmg(f,e,22,'ps'));brPop(p.x,p.y,'💥','#fdba74',14)}},
    ult:f=>{const e=brFoe(f);if(!e)return;const an=Math.atan2(e.y-f.y,e.x-f.x),sx=f.x,sy=f.y;f.x=cl(f.x+Math.cos(an)*260);f.y=cl(f.y+Math.sin(an)*260);foes(f).forEach(g=>{const t=((g.x-sx)*Math.cos(an)+(g.y-sy)*Math.sin(an));const dd=Math.abs(-(g.x-sx)*Math.sin(an)+(g.y-sy)*Math.cos(an));if(t>0&&t<280&&dd<g.r+30){brDmg(f,g,90,'ult');g.x=cl(g.x-Math.sin(an)*60);g.y=cl(g.y+Math.cos(an)*60)}});BR.shake=.7;pop(f,'🛞 เต็มสายพาน!','#fdba74',17)}}},
- {name:'ทหารเรือ พร้อม',real:'พร้อม สุขกิจบำรุง',img:'img/x31.jpg?v=1',s:[3.8,4.4,4.8,4.0,3.8],cls:'mark',aura:['#1e3a8a','⚓','orbit'],
+ {name:'ทหารเรือ พร้อม',real:'พร้อม สุขกิจบำรุง',img:'x31.jpg?v=1',s:[3.8,4.4,4.8,4.0,3.8],cls:'mark',aura:['#1e3a8a','⚓','orbit'],
   notes:{pros:['สั่งการบนดาดฟ้าเสียงดังที่สุด','ยืนนิ่งกลางคลื่นได้'],cons:['เมาเรือบ้างบางวัน','ตะโกนจนเสียงแหบ']},
   fx:{pa:{n:'ขาเรือ',d:'หลบ 8% · คริติคอล +6%',dodge:.08,crit:.06},ul:{n:'ปืนใหญ่เรือรบ',d:'ยิง 5 นัด นัดละ 10',hits:[5,10]},qk:{n:'เมาคลื่น',d:'8% โจมตีพลาด',miss:.08},sk:[{n:'สั่งยิง',d:'ดาเมจ 14 + Military×2',mp:25,cd:2,e:{dmg:[14,2,2]}},{n:'คลื่นซัด',d:'ศัตรูพลาด 50% 2 เทิร์น',mp:25,cd:4,e:{blind:[2,.5]}}]},
   br:{t:'Navy Guy',wp:{n:'ปืนกลเรือ',ic:'🔫',k:'gun',d:8,cd:.28},ab:{n:'คลื่นซัดดาดฟ้า',ic:'🌊',cd:8,e:{}},ul:{n:'ปืนใหญ่เรือรบ',ic:'🚢',e:{}}},
@@ -8572,7 +8571,7 @@ const V=[
    step:(f,dt)=>{const m=Math.hypot(f.x-(f.g.px??f.x),f.y-(f.g.py??f.y));f.g.px=f.x;f.g.py=f.y;f.g.st=m<dt*25?(f.g.st||0)+dt:0;if(f.g.cd0==null)f.g.cd0=f.k.wp.cd;f.k.wp.cd=f.g.st>1.5?f.g.cd0/1.4:f.g.cd0},
    ab:f=>foes(f).forEach(e=>{const d=D(e,f)||1;e.x=cl(e.x+(e.x-f.x)/d*120);e.y=cl(e.y+(e.y-f.y)/d*120);e.st.slow=Math.max(e.st.slow||0,2)}),
    ult:f=>{const L=foes(f);for(let i=0;i<6;i++){const e=L[i%Math.max(1,L.length)];if(!e)break;const p={x:e.x+(R()-.5)*80,y:e.y+(R()-.5)*80};near(p,foes(f),55).forEach(g=>brDmg(f,g,30,'ult'));BR.booms&&BR.booms.push({x:p.x,y:p.y,r:55,life:.4})}BR.shake=.6;brBan('🚢 ยิงสนับสนุนจากเรือ!','#93c5fd')}}},
- {name:'คริสต์มาส ภูมิ',real:'ภูมิ แสงทอง',img:'img/x32.jpg?v=1',s:[4.0,3.6,3.6,4.8,4.2],cls:'trap',hp:1150,aura:['#dc2626','🎄','spark'],
+ {name:'คริสต์มาส ภูมิ',real:'ภูมิ แสงทอง',img:'x32.jpg?v=1',s:[4.0,3.6,3.6,4.8,4.2],cls:'trap',hp:1150,aura:['#dc2626','🎄','spark'],
   notes:{pros:['ห่อของขวัญสวยที่สุด','ร้องเพลงคริสต์มาสได้ทุกเพลง'],cons:['ซื้อของขวัญจนเงินหมด','เปิดเพลงคริสต์มาสตั้งแต่ตุลา']},
   fx:{pa:{n:'จิตใจแห่งการให้',d:'ฟื้น HP 2 ทุกเทิร์น',regen:2},ul:{n:'ซานต้ามาแล้ว',d:'ทั้งทีมฟื้น 20% และล้างสถานะ',healTeam:.2,cleanse:1},qk:{n:'แกะของขวัญ',d:'10% เสียเทิร์น',skip:.1},sk:[{n:'แจกของขวัญ',d:'ทั้งทีมฟื้น 10% และ Mana +20',mp:25,cd:4,e:{healTeam:.1,mana:20}},{n:'ปากล่องของขวัญ',d:'ดาเมจ 12 + Social×2',mp:25,cd:2,e:{dmg:[12,3,2]}}]},
   br:{t:'Christmas Guy',wp:{n:'ปากล่องของขวัญ',ic:'🎁',k:'lob',d:52,cd:1.4,r:50},ab:{n:'วางกองของขวัญ',ic:'🎁',cd:9,e:{}},ul:{n:'เลื่อนซานต้า',ic:'🛷',e:{}}},
@@ -8581,7 +8580,7 @@ const V=[
    step:f=>{f.g.gift=(f.g.gift||[]).filter(o=>{if(T()>o.u)return false;const e=near(o,foes(f),28)[0];if(e){brDmg(f,e,40,'ps');brPop(o.x,o.y,'💥🎁','#f87171',15);return false}const a=near(o,pals(f),28)[0];if(a){const j=Math.floor(R()*3);if(j===0)brHeal(a,a.mx*.15);else if(j===1)a.st.dmgUp=[1.25,5];else a.sh=Math.min(300,(a.sh||0)+60);brPop(o.x,o.y,['💚 ฮีล','💪 แรงขึ้น','🛡️ โล่'][j],'#86efac',14);return false}return true})},
    ult:f=>{const y=(brFoe(f)||f).y;for(let i=0;i<5;i++){const p={x:BR_W*(i+.5)/5,y};near(p,foes(f),60).forEach(e=>brDmg(f,e,45,'ult'));BR.booms&&BR.booms.push({x:p.x,y:p.y,r:60,life:.4})}brBan('🛷 โฮ่ โฮ่ โฮ่!','#fca5a5')},
    draw:(f,x)=>(f.g.gift||[]).forEach(o=>x.fillText('🎁',o.x,o.y))}},
- {name:'เมด ปณิธิ',real:'ปณิธิ โกวานิชย์',img:'img/x33.jpg?v=1',s:[3.8,3.6,3.6,4.9,4.4],cls:'sup',aura:['#f9a8d4','🎀','orbit'],
+ {name:'เมด ปณิธิ',real:'ปณิธิ โกวานิชย์',img:'x33.jpg?v=1',s:[3.8,3.6,3.6,4.9,4.4],cls:'sup',aura:['#f9a8d4','🎀','orbit'],
   notes:{pros:['เสิร์ฟโอมุไรซ์พร้อมวาดหัวใจ','ทำมินิฮาร์ตได้ทุกมุม'],cons:['ชุดเมดรีดนานมาก','เขินทุกครั้งที่ลูกค้าขอถ่ายรูป']},
   fx:{pa:{n:'บริการดีเยี่ยม',d:'ฟื้น HP 2 ทุกเทิร์น · หลบ 6%',regen:2,dodge:.06},ul:{n:'โมเอะ โมเอะ คิว!',d:'ทั้งทีมฟื้น 20% และ Mana +20',healTeam:.2,mana:20},qk:{n:'เขิน',d:'10% เสียเทิร์น',skip:.1},sk:[{n:'โอมุไรซ์',d:'ทั้งทีมฟื้น 12% และล้างสถานะ',mp:25,cd:4,e:{healTeam:.12,cleanse:1}},{n:'ถาดเสิร์ฟ',d:'ดาเมจ 10 + Social×2',mp:20,cd:2,e:{dmg:[10,3,2]}}]},
   br:{t:'Maid Guy',wp:{n:'ถาดเสิร์ฟบูมเมอแรง',ic:'🍽️',k:'boom',d:20,cd:1},ab:{n:'โอมุไรซ์หัวใจ',ic:'🍳',cd:8,e:{}},ul:{n:'โมเอะ โมเอะ คิว!',ic:'💕',e:{}}},
@@ -8589,7 +8588,7 @@ const V=[
    step:(f,dt)=>{f.g.t=(f.g.t||0)+dt;if(f.g.t>10){f.g.t=0;const L=pals(f),a=L[Math.floor(R()*L.length)];if(a){brHeal(a,a.mx*.06);a.st.frz=a.st.conf=a.st.dis=0;brPop(a.x,a.y-a.r-16,'🧋','#f9a8d4',15)}}},
    ab:f=>{const a=pals(f).sort((p,q)=>p.hp/p.mx-q.hp/q.mx)[0];if(a){brHeal(a,a.mx*.25);a.st.dmgUp=[1.15,5];brPop(a.x,a.y-a.r-16,'🍳❤️','#f9a8d4',16)}},
    ult:f=>{foes(f).forEach(e=>e.st.dis=Math.max(e.st.dis||0,2));pals(f).forEach(a=>a.st.dash=Math.max(a.st.dash||0,1.5));brBan('💕 โมเอะ โมเอะ คิว!','#f9a8d4')}}},
- {name:'อัศวินดาบแดง ภารุจ',real:'ภารุจ ตั้งเทียนทอง',img:'img/x34.jpg?v=1',s:[3.8,4.6,4.6,3.6,4.0],cls:'assn',aura:['#b91c1c','🗡️','flame'],
+ {name:'อัศวินดาบแดง ภารุจ',real:'ภารุจ ตั้งเทียนทอง',img:'x34.jpg?v=1',s:[3.8,4.6,4.6,3.6,4.0],cls:'assn',aura:['#b91c1c','🗡️','flame'],
   notes:{pros:['ดาบแสงสีแดงคมที่สุด','จ้องเขม็งจนห้องเงียบ'],cons:['ขี้โมโห','ชอบยืนในที่มืด']},
   fx:{pa:{n:'ความโกรธ',d:'คริติคอล +12%',crit:.12},ul:{n:'ด้านมืด',d:'ดาเมจ 26 + Muscle×3 คริติคอลแน่นอน',dmg:[26,1,3],critSure:1},qk:{n:'ขี้โมโห',d:'8% โจมตีพลาด',miss:.08},sk:[{n:'ดึงด้วยพลัง',d:'ศัตรูมึน 1 เทิร์น',mp:35,cd:4,e:{stun:1}},{n:'ฟันดาบแดง',d:'ดาเมจ 14 + Muscle×2',mp:25,cd:2,e:{dmg:[14,1,2]}}]},
   br:{t:'Fallen Saber Guy',wp:{n:'ดาบแสงแดง',ic:'🗡️',k:'melee',d:34},ab:{n:'ดึงด้วยพลัง',ic:'🫳',cd:7,e:{}},ul:{n:'บีบลมหายใจ',ic:'✊',e:{}}},
@@ -8599,7 +8598,7 @@ const V=[
    ult:f=>{const L=near(f,foes(f),240);L.forEach(e=>{e.st.frz=Math.max(e.st.frz||0,2)});f.g.ch={L,u:T()+2};brBan('✊ บีบลมหายใจ','#f87171')},
    step:(f,dt)=>{const c=f.g.ch;if(c&&c.u>T())c.L.forEach(e=>{if(live(e))brDmg(f,e,20*dt,'dot')})},
    drawAll:(f,x)=>{const c=f.g.ch;if(c&&c.u>T())c.L.forEach(e=>{if(live(e))x.fillText('✊',e.x,e.y-e.r-12)})}}},
- {name:'ผู้กำกับ ปรินทร์',real:'ปรินทร์ นวลศิริ',img:'img/x35.jpg?v=1',s:[4.6,3.4,3.6,4.6,4.6],cls:'ctrl',hp:1150,aura:['#0f172a','🎬','ring'],
+ {name:'ผู้กำกับ ปรินทร์',real:'ปรินทร์ นวลศิริ',img:'x35.jpg?v=1',s:[4.6,3.4,3.6,4.6,4.6],cls:'ctrl',hp:1150,aura:['#0f172a','🎬','ring'],
   notes:{pros:['สั่ง "คัท!" แล้วทุกคนหยุดจริง','มองเห็นทุกช็อตในหัว'],cons:['ถ่ายซ้ำจนนักแสดงเหนื่อย','ทุบเก้าอี้ผู้กำกับบ่อย']},
   fx:{pa:{n:'มองทุกมุมกล้อง',d:'หลบ 8% · คริติคอล +6%',dodge:.08,crit:.06},ul:{n:'เทคใหม่',d:'ฟื้น HP 40% และรีเซ็ตคูลดาวน์',healPct:.4,resetCd:1},qk:{n:'ถ่ายซ้ำ',d:'10% เสียเทิร์น',skip:.1},sk:[{n:'คัท!',d:'ศัตรูมึน 1 เทิร์น',mp:35,cd:4,e:{stun:1}},{n:'สปอตไลต์',d:'ศัตรูพลาด 50% 2 เทิร์น',mp:25,cd:4,e:{blind:[2,.5]}}]},
   br:{t:'Movie Director Guy',wp:{n:'สปอตไลต์',ic:'💡',k:'beam',d:19,cd:.6,col:'#fef9c3'},ab:{n:'คัท!',ic:'🎬',cd:9,e:{}},ul:{n:'เทคใหม่',ic:'🎞️',e:{}}},
@@ -8607,7 +8606,7 @@ const V=[
    step:(f,dt)=>{f.g.t=(f.g.t||0)+dt;if(f.g.t>15){f.g.t=0;pals(f).forEach(a=>a.st.dmgUp=[1.15,3]);pop(f,'🎬 แอ็กชัน!','#fef9c3',15)}f.g.h=f.g.h||[];f.g.ht=(f.g.ht||0)+dt;if(f.g.ht>.5){f.g.ht=0;f.g.h.push(foes(f).map(e=>[e,e.x,e.y]));if(f.g.h.length>8)f.g.h.shift()}},
    ab:f=>{foes(f).forEach(e=>e.st.frz=Math.max(e.st.frz||0,1.2));brBan('🎬 คัท!','#fef9c3')},
    ult:f=>{const e=brFoe(f),H=(f.g.h||[])[0];if(!e||!H)return;const r=H.find(z=>z[0]===e);if(r){e.x=r[1];e.y=r[2]}e.st.dmgUp=null;e.sh=0;brPop(e.x,e.y-e.r-20,'🎞️ เทคใหม่','#fef9c3',16)}}},
- {name:'อีสาน ณัฐพล',real:'ณัฐพล อุทรักษ์',img:'img/x36.jpg?v=1',s:[3.6,4.6,4.0,4.4,4.2],cls:'trap',aura:['#ca8a04','🌾','orbit'],
+ {name:'อีสาน ณัฐพล',real:'ณัฐพล อุทรักษ์',img:'x36.jpg?v=1',s:[3.6,4.6,4.0,4.4,4.2],cls:'trap',aura:['#ca8a04','🌾','orbit'],
   notes:{pros:['ตากข้าวเก่งที่สุดในหมู่บ้าน','กินข้าวเหนียวแล้วมีแรง'],cons:['อู้ภาษาอีสานจนเพื่อนงง','ตื่นตีห้าทุกวัน']},
   fx:{pa:{n:'ข้าวเหนียวพลัง',d:'ฟื้น HP 2 ทุกเทิร์น · รับดาเมจ −8%',regen:2,inMul:.92},ul:{n:'ลาบก้อยพลังอีสาน',d:'ฟื้น HP 40% และรีเซ็ตคูลดาวน์',healPct:.4,resetCd:1},qk:{n:'อู้อีสาน',d:'8% เสียเทิร์น',skip:.08},sk:[{n:'ตากข้าว',d:'ศัตรูพลาด 50% 2 เทิร์น',mp:25,cd:4,e:{blind:[2,.5]}},{n:'ไม้คราดข้าว',d:'ดาเมจ 14 + Muscle×2',mp:25,cd:2,e:{dmg:[14,1,2]}}]},
   br:{t:'Esan Guy',wp:{n:'สาดข้าวเปลือก',ic:'🌾',k:'cone',d:16,cd:1.1,r:200,a:.7},ab:{n:'ตากข้าวลื่น',ic:'🟫',cd:9,e:{}},ul:{n:'ลาบก้อยพลังอีสาน',ic:'🥗',e:{}}},
@@ -8617,7 +8616,7 @@ const V=[
    ab:f=>{f.g.z={x:f.x,y:f.y,u:T()+7}},
    ult:f=>{brHeal(f,f.mx*.3);near(f,foes(f),170).forEach(e=>{brDmg(f,e,70,'ult');e.st.frz=Math.max(e.st.frz||0,.6)});BR.shake=.6;pop(f,'🥗 แซ่บ! โดดเลย!','#fde68a',17)},
    draw:(f,x)=>{const z=f.g.z;if(z&&z.u>T()){x.globalAlpha=.25;x.fillStyle='#ca8a04';x.beginPath();x.arc(z.x,z.y,110,0,6.28);x.fill();x.globalAlpha=1}}}},
- {name:'เหรัญญิก อิทธิพัทธ์',real:'อิทธิพัทธ์ ธีราวัฒนานนท์',img:'img/x37.jpg?v=1',s:[4.6,3.6,3.8,4.2,4.6],cls:'mark',aura:['#eab308','🪙','spark'],
+ {name:'เหรัญญิก อิทธิพัทธ์',real:'อิทธิพัทธ์ ธีราวัฒนานนท์',img:'x37.jpg?v=1',s:[4.6,3.6,3.8,4.2,4.6],cls:'mark',aura:['#eab308','🪙','spark'],
   notes:{pros:['บัญชีรุ่นไม่เคยขาดสักบาท','เงินไหลมาเทมา'],cons:['ทวงเงินค่ารุ่นทุกวัน','นับเหรียญจนดึก']},
   fx:{pa:{n:'งบประมาณ',d:'Mana +5 ทุกเทิร์น · คริติคอล +6%',crit:.06,regen:1},ul:{n:'ฝนทอง',d:'ยิง 6 นัด นัดละ 8',hits:[6,8]},qk:{n:'นับเงิน',d:'10% เสียเทิร์น',skip:.1},sk:[{n:'ทวงค่ารุ่น',d:'ดาเมจ 12 + Workskill×2',mp:25,cd:2,e:{dmg:[12,4,2]}},{n:'อนุมัติงบ',d:'ทั้งทีมฟื้น 8% และ Mana +25',mp:25,cd:4,e:{healTeam:.08,mana:25}}]},
   br:{t:'Treasurer Guy',wp:{n:'เหรียญทองเด้ง',ic:'🪙',k:'gun',d:23,cd:.65},ab:{n:'ทวงค่ารุ่น',ic:'🧾',cd:9,e:{}},ul:{n:'ฝนทอง',ic:'💰',e:{}}},
@@ -8626,7 +8625,7 @@ const V=[
    ab:f=>{let s=0;near(f,foes(f),220).forEach(e=>{const v=e.hp*.08;brDmg(f,e,v,'ps',{raw:1});s+=v});f.sh=Math.min(300,(f.sh||0)+s);pop(f,'🧾 +'+Math.round(s)+' โล่','#fde68a',14)},
    ult:f=>{f.g.rain=T()+4;pals(f).forEach(a=>{if(a!==f)a.ult=Math.min(100,(a.ult||0)+20)});brBan('💰 ฝนทอง!','#fde68a')},
    step:(f,dt)=>{if(f.g.rain>T())foes(f).forEach(e=>{if(R()<dt*2.5){brDmg(f,e,10,'ps');brPop(e.x,e.y-e.r-12,'🪙','#fde68a',14)}})}}},
- {name:'นักแข่ง จุฑาภัทร',real:'จุฑาภัทร ดวงจินดา',img:'img/x38.jpg?v=1',s:[3.8,4.4,4.2,3.8,4.6],cls:'assn',hp:1450,aura:['#ef4444','🏁','flame'],
+ {name:'นักแข่ง จุฑาภัทร',real:'จุฑาภัทร ดวงจินดา',img:'x38.jpg?v=1',s:[3.8,4.4,4.2,3.8,4.6],cls:'assn',hp:1450,aura:['#ef4444','🏁','flame'],
   notes:{pros:['เข้าโค้งได้ไวที่สุด','ใส่แว่นกันแดดแล้วเท่'],cons:['ขับเร็วไปทุกที่','เปลี่ยนยางบ่อยจนกระเป๋าแบน']},
   fx:{pa:{n:'เข้าโค้ง',d:'หลบ 12%',dodge:.12},ul:{n:'ไนตรัส',d:'ดาเมจ 26 + Workskill×3',dmg:[26,4,3]},qk:{n:'ยางแตก',d:'8% เสียเทิร์น',skip:.08},sk:[{n:'ดริฟต์',d:'หลบการโจมตีครั้งถัดไป และ Mana +15',mp:20,cd:3,e:{dodgeNext:1,mana:15}},{n:'ชนท้าย',d:'ดาเมจ 14 + Workskill×2',mp:25,cd:2,e:{dmg:[14,4,2]}}]},
   br:{t:'Racing Guy',sp:1.2,wp:{n:'ชนท้ายไอเสียร้อน',ic:'🔥',k:'melee',d:42},ab:{n:'ดริฟต์',ic:'🏎️',cd:6,e:{}},ul:{n:'ไนตรัส',ic:'🚀',e:{}}},
@@ -8649,7 +8648,7 @@ const _s=b49Sec;b49Sec=function(){_s();try{const u=secUnlocked();(window.SEC_DEC
 /* 📉 stock guy (8 Dec) */
 try{(function(){const R=Math.random,T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off,foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e));
 const n='นักเทรด ทศธรรมรังสี',real='ทศธรรมรังสี รัตนเสถียร';
-const P={i:RGP.length,name:n,s:[4.6,3.4,3.6,4.2,4.6],rar:3,secret:true,cat:'ลับ',real,img:'img/x39.jpg?v=1',notes:{pros:['อ่านกราฟได้ทุกแท่งเทียน','ตัดสินใจไวเวลาตลาดแตก'],cons:['ขายหมูทุกครั้ง','เสื้อเปื้อนกาแฟตอนตลาดร่วง']}};P.ov=Math.round(P.s.reduce((a,b)=>a+b,0)/5*100)/100;
+const P={i:RGP.length,name:n,s:[4.6,3.4,3.6,4.2,4.6],rar:3,secret:true,cat:'ลับ',real,img:'x39.jpg?v=1',notes:{pros:['อ่านกราฟได้ทุกแท่งเทียน','ตัดสินใจไวเวลาตลาดแตก'],cons:['ขายหมูทุกครั้ง','เสื้อเปื้อนกาแฟตอนตลาดร่วง']}};P.ov=Math.round(P.s.reduce((a,b)=>a+b,0)/5*100)/100;
 RGP.push(P);SECRET.push(P);
 RGFX[n]={pa:{n:'อ่านกราฟ',d:'คริติคอล +10%',crit:.1},ul:{n:'ตลาดแตก',d:'ดาเมจ 26 + Workskill×3 และศัตรูใบ้ 2 เทิร์น',dmg:[26,4,3],silence:2},qk:{n:'แพนิก',d:'10% เสียเทิร์น',skip:.1},sk:[{n:'แพนิกเซล',d:'ดาเมจ 16 + Academic×2',mp:25,cd:2,e:{dmg:[16,0,2]}},{n:'ถัวเฉลี่ย',d:'ฟื้น HP 20%',mp:20,cd:3,e:{healPct:.2}}]};
 BR_K[n]={t:'Stock Guy',wp:{n:'ลูกศรแดงขาลง',ic:'📉',k:'gun',d:19,cd:.6},ab:{n:'แพนิกเซล',ic:'🔻',cd:8,e:{}},ul:{n:'ตลาดแตก',ic:'💥',e:{}},sig:{ic:'✨',n:'ราคาผันผวน',d:'ดาเมจขึ้นลงเหมือนราคาหุ้นทุก 5 วิ (−20% ถึง +45%) มีกราฟเล็กบนหัว · ลูกศรแดง 30% เด้งไปโดนศัตรูอีกตัว · สกิลแพนิกเซล: ตัดเลือดตัวเอง 20% แล้วยิงศัตรูทุกตัวด้วยดาเมจเท่าที่เสียไป · Ult ตลาดแตก 4 วิ ศัตรูตีเบาลง 30% เขาแรงขึ้น 30% กราฟแดงวิ่งบนจอ'}};
@@ -8672,7 +8671,7 @@ const _d=brDmg;brDmg=function(src,tgt,amt,kind,o){try{if(src&&tgt&&src.s!==tgt.s
 /* 🩺 surgeon (8 Dec) */
 try{(function(){const R=Math.random,T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off,foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e)),pals=f=>BR.f.filter(e=>e.s===f.s&&live(e));
 const n='ศัลยแพทย์ พีรภาพ',real='พีรภาพ เข็มทอง';
-const P={i:RGP.length,name:n,s:[4.8,3.8,3.8,4.0,4.6],rar:3,secret:true,cat:'ลับ',real,img:'img/x40.jpg?v=1',notes:{pros:['มือนิ่งที่สุดในห้องผ่าตัด','เย็บแผลสวยเป็นระเบียบ'],cons:['ยืนผ่าตัดจนลืมกินข้าว','แว่นฝ้าเพราะหน้ากาก']}};P.ov=Math.round(P.s.reduce((a,b)=>a+b,0)/5*100)/100;
+const P={i:RGP.length,name:n,s:[4.8,3.8,3.8,4.0,4.6],rar:3,secret:true,cat:'ลับ',real,img:'x40.jpg?v=1',notes:{pros:['มือนิ่งที่สุดในห้องผ่าตัด','เย็บแผลสวยเป็นระเบียบ'],cons:['ยืนผ่าตัดจนลืมกินข้าว','แว่นฝ้าเพราะหน้ากาก']}};P.ov=Math.round(P.s.reduce((a,b)=>a+b,0)/5*100)/100;
 RGP.push(P);SECRET.push(P);
 RGFX[n]={pa:{n:'มือนิ่ง',d:'คริติคอล +12%',crit:.12},ul:{n:'ผ่าตัดใหญ่',d:'ดาเมจ 26 + Academic×3 คริติคอลแน่นอน',dmg:[26,0,3],critSure:1},qk:{n:'แว่นฝ้า',d:'8% โจมตีพลาด',miss:.08},sk:[{n:'ปลูกผิวหนัง',d:'ทั้งทีมฟื้น 12% และล้างสถานะ',mp:25,cd:4,e:{healTeam:.12,cleanse:1}},{n:'กรีดแม่นยำ',d:'ดาเมจ 14 + Academic×2',mp:25,cd:2,e:{dmg:[14,0,2]}}]};
 BR_K[n]={t:'Surgeon Guy',wp:{n:'มีดผ่าตัด',ic:'🔪',k:'melee',d:38},ab:{n:'ปลูกผิวหนัง',ic:'🩹',cd:9,e:{}},ul:{n:'ผ่าตัดใหญ่',ic:'🩺',e:{}},sig:{ic:'✨',n:'มือนิ่ง',d:'ทุกการโจมตีครั้งที่ 3 เป็น "กรีดแม่นยำ" ดาเมจ ×2 · สกิลปลูกผิวหนังให้เพื่อนที่เลือดน้อยสุด 5 วิ ดาเมจที่โดนครึ่งหนึ่งกลายเป็นฮีล · Ult ผ่าตัดใหญ่: ยืนผ่าตัด 1 วิ แล้วตัดเลือดศัตรูที่ใกล้สุด 25% ของเลือดที่เหลือ และลบโล่กับบัฟ'}};
@@ -8699,6 +8698,7 @@ try{(function(){const D={"พรหมพิริยะ อัครเศร�
 .sim-pick .sp b{font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sim-pick .sp small{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fam-h{display:none!important}
+.net-op{position:absolute;left:3px;bottom:3px;font-size:9px;font-style:normal;background:#ef4444;color:#fff;border-radius:6px;padding:1px 5px}.sim-pick .sp.op{opacity:.45}
 .fam-c{position:absolute;top:3px;right:3px;z-index:3;font-size:10px;font-weight:700;padding:2px 6px;border-radius:9px;background:#fbbf24;color:#1a1206;box-shadow:0 1px 4px rgba(0,0,0,.5);cursor:pointer}
 .lk-n{position:absolute;inset:auto 0 30% 0;font-size:15px;font-weight:800;color:#e5e7eb}
 </style>
@@ -8710,7 +8710,7 @@ const base=n=>(typeof FAM_OF!=='undefined'&&FAM_OF[n])||n;
 function stack(root){const q=PK.q.trim(),flat=!!q||PK.role!=='all';
  root.querySelectorAll('.sim-pick,.dr-grid').forEach(g=>{
   const T=[...g.querySelectorAll('[data-pn]')];
-  T.forEach(t=>{const i=ix(t),p=RGP[i];if(p&&!t.dataset.th){t.dataset.th=1;const im=t.querySelector('img');if(im&&typeof thumbSrc==='function'&&/^img\/(?!t\/)/.test(im.getAttribute('src')||''))im.src=thumbSrc(p)}});
+  T.forEach(t=>{const i=ix(t),p=RGP[i];if(p&&!t.dataset.th){t.dataset.th=1;const im=t.querySelector('img');if(im&&typeof thumbSrc==='function'&&/^(?!t_)[^/]+\.(jpg|png)/.test(im.getAttribute('src')||''))im.src=thumbSrc(p)}});
   g.querySelectorAll('.fam-c').forEach(b=>b.remove());T.forEach(t=>t.classList.remove('fam-h'));
   const L=[...g.querySelectorAll('[data-lk]')];L.forEach((t,k)=>t.classList.toggle('fam-h',k>0));g.querySelectorAll('.lk-n').forEach(b=>b.remove());
   if(L.length>1&&!flat)L[0].insertAdjacentHTML('beforeend',`<span class="lk-n">×${L.length}</span>`);
