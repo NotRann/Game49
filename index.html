@@ -982,7 +982,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
       <option value="4">Workskill ↓</option>
     </select>
     <button class="gear" id="gear" aria-label="ตัวเลือก" aria-haspopup="dialog">⚙️ ตัวเลือก</button>
-    <button class="gear battle-btn" id="battleBtn">⚔️ แบทเทิล</button><button class="gear battle-btn" id="medBtn">🩺 ทบทวนความรู้</button><a class="gear battle-btn" id="lwBtn" href="lanewar.html" style="text-decoration:none">⚔️ Lane War <small style="background:#ef4444;color:#fff;border-radius:5px;padding:1px 5px;font-size:9px;vertical-align:middle">BETA</small></a><a class="gear battle-btn" id="dgBtn" href="dungeon.html" style="text-decoration:none">🗝️ ดันเจี้ยน <small style="background:#ef4444;color:#fff;border-radius:5px;padding:1px 5px;font-size:9px;vertical-align:middle">BETA</small></a><button class="gear" id="profBtn" aria-label="บัตร นพท. 49">🪪</button><button class="gear" id="achBtn">🏅</button><button class="gear" id="codeBtn" aria-label="ใส่รหัสลับ">🔑</button>
+    <button class="gear battle-btn" id="battleBtn">⚔️ แบทเทิล</button><button class="gear battle-btn" id="medBtn">🩺 ทบทวนความรู้</button><button class="gear" id="profBtn" aria-label="บัตร นพท. 49">🪪</button><button class="gear" id="achBtn">🏅</button><button class="gear" id="codeBtn" aria-label="ใส่รหัสลับ">🔑</button>
   </div>
 </header>
 <div id="instOv" hidden role="dialog" aria-modal="true" aria-labelledby="instH"><div id="instBox"><h2 id="instH">📲 ติดตั้งบนมือถือ</h2><p class="nt">เพิ่มไอคอนไว้หน้าจอโฮม เปิดได้ในแตะเดียว และได้เวอร์ชันล่าสุดเสมอ</p><div class="it" role="group" aria-label="เลือกระบบ"><button data-os="ios" aria-pressed="true">🍎 iPhone / iPad</button><button data-os="and" aria-pressed="false">🤖 Android</button></div><ol data-os="ios"><li>เปิดลิงก์นี้ใน <b>Safari</b> (ถ้าเปิดอยู่ในแอป Claude/LINE ให้กด “เปิดใน Safari” ก่อน)</li><li>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น)</li><li>เลื่อนลงแล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b></li><li>ตั้งชื่อ เช่น “เกม 49” แล้วแตะ <b>เพิ่ม</b></li></ol><ol data-os="and" hidden><li>เปิดลิงก์นี้ใน <b>Chrome</b></li><li>แตะเมนู <b>⋮</b> มุมขวาบน</li><li>แตะ <b>เพิ่มลงในหน้าจอหลัก</b></li><li>แตะ <b>เพิ่ม</b></li></ol><p class="nt">ไอคอนจะเป็นของ Claude และยังมีแถบเบราว์เซอร์อยู่ · ต้องต่อเน็ตตอนเปิด · เซฟในเครื่องยังอยู่ครบ</p><button class="cl" id="instX">เข้าใจแล้ว</button></div></div>
@@ -2246,6 +2246,10 @@ function svResult(B,el){setTimeout(()=>{try{achCheck()}catch(e){}},800);const sv
 /* ---------- per-mode patch notes ---------- */
 const PN_TAG={battle:'⚔️ แบทเทิล',adv:'🗺️ ผจญภัย',mini:'🎮 มินิเกม',story:'📖 เนื้อเรื่อง',review:'🩺 ทบทวน',fix:'🛠️ ระบบ/บาลานซ์'};
 const PN_LIST=[
+ {v:'2.6.1',d:'10 ธ.ค. 2569',ic:'🪪',t:'ด้ายสุดท้าย: ทวงชื่อคืน',tag:['story'],l:['🪪 ทุกคนในด้ายสุดท้ายลืมชื่อจริง เหลือแค่โค้ดเนมสไตล์ทหาร 121 ชื่อ ตั้งจากตัวตนของแต่ละคน','🧩 เก็บเศษชื่อจากการรอดจบรัน ปิดบอส คุยกันในห้องโถง และประตูทวงชื่อ ครบ 3 เศษได้ชื่อคืน + เลือด +10% ดาเมจ +5% ถาวร','🌫️ รูปเพื่อนในห้องโถงเบลอจนกว่าจะได้ชื่อคืน · ด้ายขาดเสียเศษชื่อ 1','🚪 บทต่างๆ และประตูสุดท้ายนับจากจำนวนชื่อที่ได้คืน (40 ชื่อ) · เนื้อเรื่องราว 4–5 ชั่วโมง','🎖️ CLASS OF 49 เหลือแค่ PCM49 · รุ่น 48 และ PCM48 (24 คน) ย้ายไปส่วน SENIORS มาช่วยในฐานะแขก ไม่นับใน 40 ชื่อ']},
+ {v:'2.6',d:'10 ธ.ค. 2569',ic:'🧵',t:'โหมดใหม่ 3 โหมด (BETA) · ด้ายสุดท้าย',tag:['story','battle'],l:['🧵 ด้ายสุดท้าย · The Last Thread (เนื้อเรื่อง): ภาคต่อหลัง Kardia ตอนจบ "ปากกาของแทลลี่" คุณคือผู้สร้าง · 4 บท · บอสสุดท้ายแทลลี่ 3 ช่วง · 3 ตอนจบ','🏛️ ห้องโถงเตาผิงแบบ Hades: เดินคุยกับแทลลี่ ครูลูเมน คนจุดตะเกียง · อัปเกรด · คุยกับเพื่อนเก็บ ❤','👥 เพื่อนครบ 123 คน รวมตัวลับ 40 และ PCM48 · ตัวลับโผล่มาเป็นร่างถูกกลืน ชนะเพื่อพากลับมา','🤝 คู่หู · คู่ปรับ · งอนเมื่อสั่งซ้ำ · ทางแยกให้เลือก · ใบเกรดก่อนเริ่ม · สมุดบันทึกแทลลี่ 11 หน้า','🔗 ปลดตัวลับในเกม 49 แล้วปลดในด้ายสุดท้ายด้วย · จบด้ายสุดท้ายได้เหรียญตราในเกม 49','🗝️ ดันเจี้ยน (BETA): ตะลุยห้องแบบ Soul Knight · 13 ฮีโร่ · 3 โซน 3 บอส','🛡️ Lane War (BETA): ส่งเพื่อนลง 3 เลน ยึดจุด A B C ทุบฐาน AI','🧪 โหมด BETA อยู่ใน ⚔️ แบทเทิล ส่วนด้ายสุดท้ายอยู่ใน 📖 เนื้อเรื่อง']},
+ {v:'2.5.2',d:'8 ธ.ค. 2569',ic:'🌐',t:'ออนไลน์: เลือกแมพ · ความเร็ว · กันหลุดซิงก์',tag:['battle'],l:['🗺️ หัวห้องเลือกแมพ Brawl ออนไลน์ได้','⏩ หัวห้องปรับความเร็ว ×1–×4 ได้ทั้งในล็อบบี้และระหว่างไฟต์','🔄 เครื่องเพื่อนซิงก์เลือดและตำแหน่งตามหัวห้องทุก 0.25 วิ ไม่หลุดซิงก์','👥 หน้าเลือกทีมออนไลน์ใช้หน้าใหม่ มีตัวลับและร่างแยกครบ','🌍 เล่นออนไลน์บน GitHub ได้ (PeerJS)']},
+ {v:'2.5.1',d:'8 ธ.ค. 2569',ic:'🩺',t:'ศัลยแพทย์ พีรภาพ · ตัวลับแรงขึ้น · หน้าเลือกตัวใหม่',tag:['battle'],l:['🩺 ตัวลับใหม่: ศัลยแพทย์ พีรภาพ (Surgeon Guy) · กรีดแม่นยำ · ปลูกผิวหนัง · ผ่าตัดใหญ่','💪 ตัวลับแรงขึ้น: เลือด +40% ดาเมจ +30% ชนะตัวปกติราว 89%','📉 แก้นักเทรดกระตุก (ราคาเด้งทุกเฟรม)','📖 โค้ดเด็กซ์อธิบายสกิลและอัลติครบทุกคน','🗂️ หน้าเลือกตัวกระชับขึ้น: ร่างแยกรวมเป็นช่องเดียวกด ⇄ สลับ · 5 ช่องต่อแถว','🎓 PCM48 แสดงชื่อจริง ชื่อเล่นอยู่ข้างล่าง · ทุกคนเป็น ___ Guy']},
  {v:'2.5',d:'7 ธ.ค. 2569',ic:'🎬',t:'ตัวลับใหม่ 11 ร่าง',tag:['battle'],l:['🎬 ตัวลับใหม่: หัวหน้ากลุ่ม ปณิกต์ · ขี้เกียจ กันตพิชญ์ · ผบ.รถถัง บูรพา · ทหารเรือ พร้อม · คริสต์มาส ภูมิ · เมด ปณิธิ · อัศวินดาบแดง ภารุจ · ผู้กำกับ ปรินทร์ · อีสาน ณัฐพล · เหรัญญิก อิทธิพัทธ์ · นักแข่ง จุฑาภัทร','🆕 สกิลและ Ult ของทั้ง 11 ร่างเป็นของใหม่ทั้งหมด ไม่ซ้ำใคร เช่น รถถังบดสายพาน · ดึงด้วยพลัง · คัท! · ฝนทอง · ดริฟต์ทิ้งรอยยาง','📉 + นักเทรด ทศธรรมรังสี (Stock Guy): ดาเมจผันผวนตามราคาหุ้น · แพนิกเซล · ตลาดแตก','🩺 + ศัลยแพทย์ พีรภาพ (Surgeon Guy): กรีดแม่นยำ · ปลูกผิวหนัง · ผ่าตัดใหญ่','🏅 ได้จากเหรียญตราหรือ BETA49 เหมือนตัวลับอื่น']},
  {v:'2.4.1',d:'6 ธ.ค. 2569',ic:'🌈',t:'ออร่าตัวลับ',tag:['battle'],l:['🌈 ตัวลับทุกตัวมีออร่าของตัวเอง ทั้งในการ์ด ในแถบรูป และใน Brawl (เปลวไฟ · วงแหวน · ของลอยรอบตัว · ประกาย) เช่น อัศวินทมิฬไฟดำ 🖤 · Alex แสงทอง ✝️ · เชียงใหม่โคมลอย 🏮']},
  {v:'2.4',d:'6 ธ.ค. 2569',ic:'✨',t:'ซิกเนเจอร์ทุกคน · ตัวลับได้จากรางวัล',tag:['battle'],l:['✨ ตัวละคร Brawl ทั้ง 85 คนมีซิกเนเจอร์ของตัวเอง 1 อย่าง ดูได้ในโค้ดเด็กซ์ (บางคนทะลุจอ 🧱 เช่น Alt+F4 ของสิริกร · เมียโทรมาของศิวัจน์ · Load Game ของปรินทร์)','🏅 ตัวลับได้จากเหรียญตราหรือรหัส BETA49 เท่านั้น ไม่ดรอปจาก Brawl หรือโหมดอื่นแล้ว · ทุกเหรียญตราประมาณ 2 อันปลดตัวลับ 1 ตัว (ดูได้ในแท็บตัวลับว่าต้องมีกี่อัน) · ยกเลิกรหัส BLACKESTKNIGHT','🏆 ตัวลับทุกตัวแข็งแกร่งขึ้นใน Brawl เพื่อให้คุ้มกับการฟาร์ม: HP +15% ดาเมจ +12%','🧪 BETA49 นับว่า he.exe จบเรื่องครบแล้ว เอฟเฟกต์หลอนหายหมด · เปิดโหมดเบต้า แล้วเลือกปลดล็อกได้เอง: ตัวละครทั้งหมด · รุ่น 48 · ตัวลับทั้งหมด (มีในเมนู 🧪 ด้วย)','🎸 มือเบส จุฑาภัทร เปลี่ยนชื่อเป็น Bassist Guy']},
@@ -8760,6 +8764,30 @@ const _h=netBrHook;netBrHook=function(run){_h.apply(this,arguments);const host=N
  },250)};
 const _c=netCleanup;netCleanup=function(){clearInterval(NET.tm2);return _c.apply(this,arguments)};
 })()}catch(e){console.warn('netfix',e)}
+</script>
+<script>
+/* 🧪 BETA modes live inside ⚔️ แบทเทิล (10 Dec) */
+try{(function(){const B='<b style="display:inline-block;width:auto;background:#ef4444;color:#fff;border-radius:5px;padding:0 5px;font-size:9px;line-height:15px;margin-left:5px;vertical-align:middle;font-weight:800">BETA</b>';
+ const a=(id,ic,n,d,href)=>`<a class="ar-btn mv-c" id="${id}" href="${href}" style="text-decoration:none;color:inherit"><span class="ic">${ic}</span><span>${n}${B}<small>${d}</small></span></a>`;
+ const _mb=menuBtns;menuBtns=function(){return Object.assign(_mb.apply(this,arguments),{
+  mBetaLT:a('mBetaLT','🧵','ด้ายสุดท้าย · The Last Thread','ยิงทะลุรอยต่อ · พาเพื่อน 49 คนกลับบ้าน · ห้องโถงเตาผิงแบบ Hades','lastthread.html'),
+  mBetaDg:a('mBetaDg','🗝️','ดันเจี้ยน','ตะลุยห้อง · 13 ฮีโร่ · 3 โซน 3 บอส','dungeon.html'),
+  mBetaLw:a('mBetaLw','🛡️','Lane War','ส่งเพื่อนลง 3 เลน · ยึดจุด A B C · ทุบฐาน','lanewar.html')})};
+ MENU_GROUPS.battle.ids.push('h:🧪 BETA · กำลังพัฒนา','mBetaDg','mBetaLw');MENU_GROUPS.story.ids.push('h:🧵 ด้ายสุดท้าย · หลัง Kardia','mBetaLT');MENU_GROUPS.story.d+=' · 🧵 ด้ายสุดท้าย';
+ MENU_GROUPS.battle.d+=' · 🧪 BETA';
+})()}catch(e){console.warn('beta menu',e)}
+</script>
+<script>
+/* 🧵 shared progress with The Last Thread (10 Dec) */
+try{(function(){const pub=()=>{try{localStorage.setItem('g49_shared',JSON.stringify({sec:secUnlocked(),pcm:localStorage.getItem('pcm48')==='1'?1:0,t:Date.now()}))}catch(e){}};pub();setInterval(pub,15000);addEventListener('visibilitychange',pub);
+ const LT=()=>{try{return JSON.parse(localStorage.getItem('g49_lt')||'{}')}catch(e){return{}}};
+ if(typeof ACH!=='undefined'){ACH.push(['lt_act2','🧵','ด้ายสุดท้าย: บทที่ 2','The Last Thread · ถึงห้องสอบ (reunion 10)',()=>[Math.min(2,LT().act||0),2]]);
+  ACH.push(['lt_act4','🚪','ด้ายสุดท้าย: ประตูสุดท้าย','The Last Thread · reunion 40',()=>[Math.min(4,LT().act||0),4]]);
+  ACH.push(['lt_end1','✒️','ด้ายสุดท้าย: ตอนจบแรก','The Last Thread · ดูตอนจบใดก็ได้',()=>[Math.min(1,(LT().endings||[]).length),1]]);
+  ACH.push(['lt_end3','🃏','ด้ายสุดท้าย: ครบทุกตอนจบ','The Last Thread · ดูครบ 3 ตอนจบ',()=>[(LT().endings||[]).length,3]]);
+  ACH.push(['lt_diary','📓','สมุดบันทึกแทลลี่','The Last Thread · เจอสมุดบันทึกครบ 11 หน้า',()=>[LT().diary||0,11]]);
+  setTimeout(()=>{try{achCheck(true);secGrant&&secGrant(true)}catch(e){}},2500)}
+})()}catch(e){console.warn('lt share',e)}
 </script>
 <script>
 /* ---------- 🔑 code-only characters banner ---------- */
