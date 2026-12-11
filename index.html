@@ -5952,10 +5952,11 @@ function uncStyleRand(){return rgPick(UNC_S)}
 function uncFaceURL(p,kind,style){try{const c=document.createElement('canvas');c.width=240;c.height=300;uncDraw(c,hfImg(p),kind||uncRand(),.8,style||uncStyleRand());return c.toDataURL()}catch(e){return null}}
 
 /* ---------- 📆 calendar distortion: intro + main menu (Mon 23 → Sun 29) ---------- */
-function hdDay(){try{const v=localStorage.getItem('heDayF');if(v!=null&&v!=='')return +v}catch(e){}return heDay()}
-function hdOff(){try{return localStorage.getItem('hxEx')==='1'}catch(e){return false}}
+function hxDone6(){try{return (hxProg().n||0)>=6}catch(e){return false}}
+function hdDay(){try{const v=localStorage.getItem('heDayF');if(v!=null&&v!=='')return +v}catch(e){}const d=heDay();return d>=6&&!hxDone6()?4:d}
+function hdOff(){try{return localStorage.getItem('hxEx')==='1'||hxDone6()}catch(e){return false}}
 const HD_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function hdIntroFx(intro,log,title,go,prog){const d=hdDay();if(d<0||d>=6||hdOff())return;intro.classList.add('hd');for(let i=1;i<=d;i++)intro.classList.add('hd'+i);
+function hdIntroFx(intro,log,title,go,prog){return;const d=hdDay();if(d<0||d>=6||hdOff())return;intro.classList.add('hd');for(let i=1;i<=d;i++)intro.classList.add('hd'+i);
  const cls=intro.querySelector('.cls.top'),cls0=cls&&cls.textContent,go0=go.textContent;let alive=1;
  const swap=()=>{const w=document.createTreeWalker(log,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())if(w.currentNode.nodeValue.trim().length>3)ns.push(w.currentNode);if(!ns.length)return;const n=rgPick(ns),s=n.nodeValue,k=Math.floor(Math.random()*s.length),G='ฦฎฬ▮░αλΣΞ#@%';n.nodeValue=s.slice(0,k)+rgPick(G.split(''))+s.slice(k+1);setTimeout(()=>{if(n.nodeValue.length===s.length)n.nodeValue=s},d>=1?260:140)};
  const tick=()=>{if(!alive||!intro.isConnected||getComputedStyle(intro).display==='none'||intro.hidden){alive=0;return}
@@ -6005,7 +6006,7 @@ function heWho(){try{const w=JSON.parse(localStorage.getItem('brWins')||'{}');co
 function heVisits(){let v=0;try{v=(+localStorage.getItem('heV')||0)+1;localStorage.setItem('heV',v)}catch(e){}return v}
 const HE_ART=['      ▄██▄','     █▀  ▀█','     █ ●● █','     ▀█▄▄█▀','      ████','     ██████','    ██ ██ ██','      █  █'];
 const HE_CAB=['   ┌──────────┐','   │ ▓▓▓▓▓▓▓▓ │','   │ ▓ he.exe ▓│','   │ ▓▓▓▓▓▓▓▓ │','   ├──────────┤','   │  ◉   ▪ ▪ │','   └┬────────┬┘','    └────────┘'];
-function heIntro(L){const d=heDay();if(d<0)return;const pk=a=>a[Math.floor(Math.random()*a.length)],A=(a,b='',c='',k='')=>L.push([a,b,c,k,'he']),who=heWho(),v=heVisits(),hr=new Date().getHours(),cam=pk(['03:13','03:13','03:13','03:12','03:14']);
+function heIntro(L){return;const d=heDay();if(d<0)return;const pk=a=>a[Math.floor(Math.random()*a.length)],A=(a,b='',c='',k='')=>L.push([a,b,c,k,'he']),who=heWho(),v=heVisits(),hr=new Date().getHours(),cam=pk(['03:13','03:13','03:13','03:12','03:14']);
  const dup=nm1(rgPick(PEOPLE).name),CB={roster:()=>A(`  ${hxId()}  ${dup}`,'  ','[DUPLICATE]','warn'),chat:()=>A('[02:47] admin: who is '+hxId()),cam:()=>A('cam 4 dorm','    ... ',`[MOTION] ${cam}`,'warn'),hex:()=>A('  48 45 27 53 ?? ??')};
  if(d===0){/* flashes handled in heFx */}
  if(d===1){A('> ตรวจรายชื่อผู้สมัคร','... ','[OK]','ok');CB.roster();A('> load he.exe','... ','[DENIED]','warn');A('  48 45 ?? ?? ?? ??')}
@@ -6016,7 +6017,7 @@ function heIntro(L){const d=heDay();if(d<0)return;const pk=a=>a[Math.floor(Math.
  if(d===6){A('> he.exe','  ','████████ 100% [READY]','warn');A('> 8-BIT MODE DETECTED');HE_CAB.forEach(s=>A(s));A('> INSERT COIN_')}
  if(hr===3)A("> you're up late too.",'','','warn');
  L.forEach(r=>{if(r[4]==='he'&&r[3]==='')r[3]='he'})}
-function heFx(o){const d=heDay();if(d<0)return;const {L,log,title,go,intro,render}=o,cnt=`${PEOPLE.length} ราย`;
+function heFx(o){return;const d=heDay();if(d<0)return;const {L,log,title,go,intro,render}=o,cnt=`${PEOPLE.length} ราย`;
  if(d===0){const i=L.findIndex(r=>r[2]===cnt);if(i>=0){L[i][2]=`${PEOPLE.length+1} ราย`;render();setTimeout(()=>{L[i][2]=cnt;render()},900)}L.push(['> ████',' ... ','[ERR]','warn']);render();setTimeout(()=>{L.pop();render()},500)}
  if(d===1||d===2){const r=L.find(r=>r[0].includes(hxId()));if(r){let n=0;const iv=setInterval(()=>{r[2]=n%2?'[DUPLICATE]':'';n++;render();if(n>6){clearInterval(iv);if(d===1){L.splice(L.indexOf(r),1);render()}}},260)}}
  if(d===3){const ck=document.getElementById('clock');setTimeout(()=>{ck.textContent='03:13:00';ck.classList.add('he-ck')},1200);setTimeout(()=>ck.classList.remove('he-ck'),2200);const e=document.createElement('div');e.className='he-eyes';e.textContent='●  ●';log.parentNode.appendChild(e);setTimeout(()=>e.remove(),1000)}
