@@ -8790,6 +8790,20 @@ try{(function(){const pub=()=>{try{localStorage.setItem('g49_shared',JSON.string
 })()}catch(e){console.warn('lt share',e)}
 </script>
 <script>
+/* 🎄 Christmas: banner to the tree + falling snow (Dec 2026) */
+try{(function(){const d=new Date(),on=(d.getFullYear()===2026&&d.getMonth()===11)||location.search.includes('xmas=1');if(!on)return;
+ const css=document.createElement('style');css.textContent='#xmBan{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;padding:12px 14px;border:0;border-radius:16px;background:linear-gradient(110deg,#14532d,#1f7a43 55%,#b91c1c);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}#xmBan .i{font-size:30px}#xmBan b{display:block;font-size:16px}#xmBan small{opacity:.85}#xmBan .go{margin-left:auto;font-weight:800;white-space:nowrap}#xmSnow{position:fixed;inset:0;pointer-events:none;z-index:50}#xmSnowT{margin-left:6px;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:4px 7px;cursor:pointer}';document.head.appendChild(css);
+ const b=document.createElement('button');b.id='xmBan';b.type='button';const x=d.getDate()===25;
+ b.innerHTML='<span class="i">🎄</span><span><b>'+(x?'สุขสันต์วันคริสต์มาส! เปิดของขวัญได้แล้ว':'ต้นคริสต์มาสรุ่น 49')+'</b><small>แขวนของขวัญพร้อมข้อความให้เพื่อน ทุกคนเห็นทันที</small></span><span class="go">ไปที่ต้นไม้ ▶</span><span id="xmSnowT" role="button" title="หิมะ">❄️</span>';
+ b.onclick=e=>{if(e.target.id==='xmSnowT'){e.stopPropagation();const off=localStorage.getItem('g49snow')==='off';localStorage.setItem('g49snow',off?'on':'off');cv.style.display=off?'':'none';return}location.href='xmas.html'};
+ const place=()=>{const h=document.getElementById('kdBan')||document.querySelector('header');if(h&&!document.getElementById('xmBan'))h.after(b)};place();setTimeout(place,1500);
+ const cv=document.createElement('canvas');cv.id='xmSnow';document.body.appendChild(cv);if(localStorage.getItem('g49snow')==='off')cv.style.display='none';
+ const g=cv.getContext('2d');let F=[];const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;F=Array.from({length:Math.min(90,innerWidth/9|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.5,v:Math.random()*.5+.25,w:Math.random()*6}))};addEventListener('resize',rs);rs();
+ (function loop(){if(cv.style.display!=='none'&&!document.hidden){g.clearRect(0,0,cv.width,cv.height);g.fillStyle='rgba(255,255,255,.8)';F.forEach(f=>{f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.25;if(f.y>cv.height){f.y=-3;f.x=Math.random()*cv.width}g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()})}requestAnimationFrame(loop)})();
+})()}catch(e){console.warn('xmas',e)}
+</script>
+<script type="module" src="chat.js"></script>
+<script>
 /* ---------- 🔑 code-only characters banner ---------- */
 function cbList(){return (window.SEC_DEC6||[]).map(n=>RGP.find(q=>q.name===n)).filter(Boolean)}
 function cbBanner(){const L=cbList();if(!L.length)return;let u=[];try{u=secUnlocked()}catch(e){}const got=L.filter(p=>u.includes(p.name)).length;let d=document.getElementById('cbBan');

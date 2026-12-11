@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เกม 49 · ต้นคริสต์มาส</title>
+<style>
+:root{--bg:#0b1324;--ink:#f6f1e7;--mut:#9fb0c8;--gold:#ffd75e;--red:#d94040;--green:#2f9e5a;--card:#14203a;--ln:#26365a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#1d2f55 0%,#0b1324 60%,#070c18 100%);color:var(--ink);font:15px/1.5 system-ui,"Noto Sans Thai",sans-serif}
+body.gold{background:radial-gradient(ellipse at 50% 10%,#5a4310 0%,#1a1406 60%,#0b0904 100%)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:16px 14px 120px}
+.top{display:flex;align-items:center;gap:10px}.top a{color:var(--mut);text-decoration:none;font-size:14px}
+h1{margin:6px 0 2px;font-size:clamp(24px,6vw,34px);letter-spacing:.01em}
+.sub{color:var(--mut);margin:0 0 12px}
+.count{font-weight:700;color:var(--gold)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.chip{border:1px solid var(--ln);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+select.chip{appearance:none;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.hang{display:block;width:100%;margin:12px 0 0;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe08a,#f2b829);color:#2a1a00;font:inherit;font-size:17px;font-weight:800;padding:14px;cursor:pointer;box-shadow:0 4px 0 #9c6d0c}
+.hang:active{transform:translateY(2px);box-shadow:0 2px 0 #9c6d0c}
+#treeWrap{position:relative;margin:18px auto 0;width:min(560px,100%);aspect-ratio:560/640}
+#tree{position:absolute;inset:0;width:100%;height:100%}
+.light{animation:tw 1.6s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+#gifts{position:absolute;inset:0}
+.gift{position:absolute;transform:translate(-50%,-50%);width:7.2%;aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;transition:transform .15s}
+.gift:hover,.gift:focus-visible{transform:translate(-50%,-50%) scale(1.25);z-index:3}
+.gift .bx{position:absolute;inset:18% 6% 0 6%;border-radius:3px;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.gift .lid{position:absolute;left:0;right:0;top:12%;height:22%;border-radius:3px;filter:brightness(1.12)}
+.gift .rv{position:absolute;top:12%;bottom:0;left:44%;width:12%}.gift .rh{position:absolute;left:6%;right:6%;top:46%;height:12%}
+.gift .bow{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:min(14px,2.6vw);line-height:1}
+.gift.new{animation:drop .7s cubic-bezier(.3,1.6,.5,1)}@keyframes drop{from{transform:translate(-50%,-260%)}}
+.gift.dim{opacity:.18}
+#pileNote{text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
+#host{position:absolute;bottom:2%;left:0;width:13%;cursor:pointer;transition:left 3s linear}
+#host img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #d94040;box-shadow:0 0 0 3px #fff3}
+#host .hat{position:absolute;top:-34%;left:12%;font-size:min(30px,6vw)}
+#host .say{position:absolute;bottom:108%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#222;border-radius:10px;padding:4px 9px;font-size:12px;opacity:0;transition:opacity .3s;pointer-events:none}
+#host .say.on{opacity:1}
+dialog{border:1px solid var(--ln);background:#101a30;color:var(--ink);border-radius:18px;padding:0;width:min(440px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(3,6,14,.75)}
+.dlg{padding:18px}
+.dlg h2{margin:0 0 4px;font-size:19px}.dlg .mut{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+textarea,.inp{width:100%;border:1px solid var(--ln);background:#0a1222;color:var(--ink);border-radius:12px;padding:10px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+.cnt{text-align:right;font-size:12px;color:var(--mut)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:38px;height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer}.sw button[aria-pressed=true]{border-color:#fff;transform:scale(1.08)}
+.row{display:flex;gap:8px;margin-top:16px}.row button{flex:1;border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--ln);background:var(--card);color:var(--ink)}
+.row .ok{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.err{color:#ff8080;font-size:13px;min-height:18px;margin-top:6px}
+.open{text-align:center;padding:22px 18px 18px}
+.big{position:relative;width:120px;height:120px;margin:0 auto 10px}
+.big .bx{position:absolute;left:10px;right:10px;bottom:0;height:78px;border-radius:6px}
+.big .lid{position:absolute;left:4px;right:4px;top:22px;height:24px;border-radius:6px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.big .rv{position:absolute;left:53px;width:14px;top:22px;bottom:0}.big.opened .lid{transform:translateY(-46px) rotate(-14deg)}
+.msg{font-size:18px;line-height:1.55;margin:8px 0 10px;white-space:pre-wrap;opacity:0;transform:translateY(8px);transition:all .45s .35s}.big.opened~.msg{opacity:1;transform:none}
+.meta{color:var(--mut);font-size:13px}
+.del{margin-top:10px;border:1px solid #ff8080;background:none;color:#ff8080;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+#allList{max-height:60vh;overflow-y:auto;text-align:left}#allList .it{border-bottom:1px solid var(--ln);padding:9px 2px}
+footer{margin-top:26px;color:#5f7090;font-size:12px;text-align:center}
+#status{font-size:12px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.light,.gift.new{animation:none}}
+</style></head><body>
+<canvas id="snow"></canvas>
+<main>
+ <div class="top"><a href="index.html">← เกม 49</a><span style="flex:1"></span><span id="status">กำลังเชื่อมต่อ…</span></div>
+ <h1>🎄 ต้นคริสต์มาสรุ่น 49</h1>
+ <p class="sub">แขวนของขวัญพร้อมข้อความให้เพื่อน ทุกคนเห็นทันที · <span class="count" id="count">🎁 0</span></p>
+ <button class="hang" id="hangBtn" type="button">🎁 แขวนของขวัญ</button>
+ <div class="bar" role="group" aria-label="ตัวกรอง">
+  <button class="chip" data-f="all" aria-pressed="true">ทั้งหมด</button>
+  <button class="chip" data-f="me" aria-pressed="false">ถึงฉัน</button>
+  <select class="chip" id="toSel" aria-label="ถึงเพื่อนคนไหน"><option value="">ถึงเพื่อน…</option></select>
+  <button class="chip" id="allBtn" type="button" hidden>🌟 เปิดทั้งหมด</button>
+ </div>
+ <div id="treeWrap">
+  <svg id="tree" viewBox="0 0 560 640" aria-hidden="true">
+   <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2fae64"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+   <linearGradient id="lgG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6d365"/><stop offset="1" stop-color="#9a6b12"/></linearGradient></defs>
+   <rect x="250" y="520" width="60" height="70" rx="6" fill="#6b3f22"/>
+   <g id="tiers"></g><g id="garland"></g><g id="lights"></g>
+   <polygon id="star" points="280,22 291,52 323,52 297,70 307,100 280,82 253,100 263,70 237,52 269,52" fill="#ffd75e" stroke="#fff3c4" stroke-width="2"/>
+  </svg>
+  <div id="gifts"></div>
+  <div id="host" role="button" tabindex="0" aria-label="คริสต์มาส ภูมิ"><span class="hat">🎅</span><img src="img/t/x32.jpg" alt=""><span class="say"></span></div>
+ </div>
+ <p id="pileNote"></p>
+ <footer>ข้อความยาวไม่เกิน 120 ตัวอักษร · วันละ 5 ชิ้น · ห้ามใส่ลิงก์ · ต้นไม้เปิดถึง 31 ธ.ค. และดูได้ถึง 1 ม.ค. 2027<br><span id="uid"></span></footer>
+</main>
+
+<dialog id="dHang"><form class="dlg" method="dialog" id="fHang">
+ <h2>🎁 แขวนของขวัญ</h2><p class="mut" id="fromLine"></p>
+ <label for="fTo">ถึง</label><select id="fTo" class="inp"><option value="all">🎄 ทุกคน</option></select>
+ <label for="fMsg">ข้อความ</label><textarea id="fMsg" maxlength="120" placeholder="เมอร์รี่คริสต์มาสนะ…" required></textarea><div class="cnt"><span id="fCnt">0</span>/120</div>
+ <label>สีกล่อง</label><div class="sw" id="fBox"></div>
+ <label>ริบบิ้น</label><div class="sw" id="fRib"></div>
+ <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="fAnon"> 🎭 ไม่ระบุชื่อ (ชื่อจะถูกซ่อน)</label>
+ <div class="err" id="fErr"></div>
+ <div class="row"><button value="cancel" type="button" id="fX">ยกเลิก</button><button class="ok" id="fOk" type="submit">แขวนเลย</button></div>
+</form></dialog>
+<dialog id="dOpen"><div class="open"><div class="big" id="bigBox"><div class="bx"></div><div class="lid"></div><div class="rv"></div></div><div class="msg" id="oMsg"></div><div class="meta" id="oMeta"></div><button class="del" id="oDel" hidden>ลบของขวัญนี้</button><div class="row"><button type="button" onclick="this.closest('dialog').close()">ปิด</button></div></div></dialog>
+<dialog id="dAll"><div class="dlg"><h2>🌟 ของขวัญทั้งหมด</h2><p class="mut" id="allSum"></p><div id="allList"></div><div class="row"><button type="button" onclick="this.closest('dialog').close()">ปิด</button></div></div></dialog>
+
+<script type="module">
+import ready from "./g49net.js";
+import {pickName} from "./chat.js";
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL={red:["#d94040","#a82828"],green:["#2f9e5a","#1d6b3b"],gold:["#f2c14e","#b8871f"],blue:["#3b82f6","#1e4fb0"]},RIB={gold:"#ffd75e",silver:"#e5e7eb",red:"#ef4444",white:"#ffffff"};
+const now=new Date(),XMAS=now.getMonth()===11&&now.getDate()===25,GOLD=XMAS||location.search.includes("xmas=1");
+if(GOLD){document.body.classList.add("gold");$("allBtn").hidden=false;}
+/* tree drawing */
+const tiers=[[280,70,120,190],[280,150,175,300],[280,240,225,410],[280,330,265,530]];
+$("tiers").innerHTML=tiers.map(([x,y,w,b])=>`<path d="M${x} ${y} L${x+w} ${b} Q${x} ${b+26} ${x-w} ${b} Z" fill="url(#${GOLD?"lgG":"lg"})" stroke="#0d3b20" stroke-width="2"/>`).join("");
+$("garland").innerHTML=tiers.map(([x,y,w,b])=>`<path d="M${x-w*.75} ${b-12} Q${x} ${b+10} ${x+w*.8} ${b-26}" fill="none" stroke="${GOLD?"#fff3c4":"#ffd75e"}" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`).join("");
+const LC=["#ff5a5a","#ffd75e","#5ad1ff","#9cff7a","#ff8af0"];let L="";for(let i=0;i<46;i++){const t=tiers[i%4],y=t[1]+30+Math.random()*(t[3]-t[1]-30),hw=(y-t[1])/(t[3]-t[1])*t[2]*.9,x=t[0]+(Math.random()*2-1)*hw;L+=`<circle class="light" cx="${x|0}" cy="${y|0}" r="4" fill="${LC[i%5]}" style="animation-delay:${(Math.random()*1.6).toFixed(2)}s"/>`;}$("lights").innerHTML=L;
+/* slots on the tree (percent of wrapper), then a pile under it */
+function slots(){const out=[];const rows=[[150,2],[200,3],[245,4],[290,5],[335,5],[380,6],[425,7],[470,7],[505,8]];
+ rows.forEach(([y,n])=>{const t=tiers.find(t=>y>=t[1]+20&&y<=t[3])||tiers[3],hw=(y-t[1])/(t[3]-t[1])*t[2]*.82;for(let i=0;i<n;i++){const x=n===1?280:280-hw+i*(2*hw/(n-1));out.push([x/560*100,y/640*100]);}});
+ for(let r=0;r<4;r++)for(let i=0;i<10;i++)out.push([(14+i*8+(r%2)*4)/1,(92-r*3.2)]);return out;}
+const SL=slots();
+/* snow */
+const sc=$("snow"),sx=sc.getContext("2d");let F=[];function rs(){sc.width=innerWidth;sc.height=innerHeight;F=Array.from({length:Math.min(140,innerWidth/6|0)},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2.4+.6,v:Math.random()*.6+.3,w:Math.random()*6.28}))}addEventListener("resize",rs);rs();
+(function snow(){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle="rgba(255,255,255,.85)";F.forEach(f=>{f.y+=f.v;f.w+=.02;f.x+=Math.sin(f.w)*.3;if(f.y>sc.height){f.y=-4;f.x=Math.random()*sc.width}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()});requestAnimationFrame(snow)})();
+/* host */
+const host=$("host"),say=host.querySelector(".say"),LINES=["โฮ่ โฮ่ โฮ่! 🎅","แขวนของขวัญให้เพื่อนสักชิ้นสิ","ห่อสวยไหม ห่อเองนะ","25 ธ.ค. ต้นไม้จะเป็นสีทอง ✨","ใครยังไม่ได้ของขวัญ มาเอาจากผมได้"];
+setInterval(()=>{host.style.left=(Math.random()*80)+"%"},3500);host.onclick=()=>{say.textContent=LINES[Math.random()*LINES.length|0];say.classList.add("on");setTimeout(()=>say.classList.remove("on"),2200)};
+/* data */
+let api=null,gifts=[],shown=new Set(),filter="all",toName="";
+const giftHTML=(g,i,cls)=>{const c=COL[g.box]||COL.red,r=RIB[g.ribbon]||RIB.gold,[x,y]=SL[i%SL.length];
+ return`<button class="gift ${cls}" style="left:${x}%;top:${y}%" data-id="${g.id}" aria-label="ของขวัญ${g.to==="all"?"ถึงทุกคน":"ถึง "+esc(g.to)}"><span class="bx" style="background:${c[1]}"></span><span class="lid" style="background:${c[0]}"></span><span class="rv" style="background:${r}"></span><span class="rh" style="background:${r}"></span><span class="bow">🎀</span></button>`};
+function render(){const mine=api&&api.me.get();const vis=g=>filter==="me"?(mine&&!mine.anon&&g.to===mine.name):filter==="to"?g.to===toName:true;
+ $("gifts").innerHTML=gifts.map((g,i)=>giftHTML(g,i,(shown.has(g.id)?"":"new")+(vis(g)?"":" dim"))).join("");gifts.forEach(g=>shown.add(g.id));
+ const people=new Set(gifts.map(g=>g.uid)).size;$("count").textContent=`🎁 ${gifts.length} ชิ้น จาก ${people} คน`;
+ $("pileNote").textContent=gifts.length>SL.length?`+ อีก ${gifts.length-SL.length} ชิ้นซ้อนอยู่ใต้ต้นไม้`:"";}
+$("gifts").onclick=e=>{const b=e.target.closest(".gift");if(!b)return;const g=gifts.find(x=>x.id===b.dataset.id);if(g)openGift(g);};
+function openGift(g){const c=COL[g.box]||COL.red,r=RIB[g.ribbon]||RIB.gold,bb=$("bigBox");bb.classList.remove("opened");bb.querySelector(".bx").style.background=c[1];bb.querySelector(".lid").style.background=c[0];bb.querySelector(".rv").style.background=r;
+ $("oMsg").textContent=g.msg;$("oMeta").textContent=`จาก ${g.anon?"🎭 ไม่ระบุชื่อ":g.from} · ถึง ${g.to==="all"?"ทุกคน":g.to} · ${new Date(g.at).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`;
+ $("oDel").hidden=!(api&&api.admin);$("oDel").onclick=async()=>{if(confirm("ลบของขวัญนี้?")){await api.del("gifts",g.id);$("dOpen").close();}};
+ $("dOpen").showModal();setTimeout(()=>bb.classList.add("opened"),250);}
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;toName="";$("toSel").value="";document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
+$("toSel").onchange=e=>{toName=e.target.value;filter=toName?"to":"all";document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",!toName&&x.dataset.f==="all"));render();};
+$("allBtn").onclick=()=>{$("allSum").textContent=`${gifts.length} ชิ้น · ${new Set(gifts.filter(g=>!g.anon).map(g=>g.from)).size} ชื่อบนต้นไม้`;$("allList").innerHTML=gifts.slice().reverse().map(g=>`<div class="it"><b>${g.anon?"🎭":esc(g.from.split(" ")[0])}</b> → ${g.to==="all"?"ทุกคน":esc(g.to.split(" ")[0])}<br>${esc(g.msg)}</div>`).join("");$("dAll").showModal();};
+/* hang form */
+let box="red",rib="gold";
+function sw(el,map,cur,set){el.innerHTML=Object.entries(map).map(([k,v])=>`<button type="button" data-k="${k}" aria-label="${k}" aria-pressed="${k===cur}" style="background:${Array.isArray(v)?v[0]:v}"></button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.k);el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));};}
+sw($("fBox"),COL,box,k=>box=k);sw($("fRib"),RIB,rib,k=>rib=k);
+$("fMsg").oninput=e=>$("fCnt").textContent=e.target.value.length;$("fX").onclick=()=>$("dHang").close();
+$("hangBtn").onclick=async()=>{if(!api||api.offline){alert("ยังเชื่อมต่อไม่ได้");return;}if(new Date()>=new Date(2026,11,32)){alert("ต้นไม้ปิดรับของขวัญแล้ว ดูได้อย่างเดียว");return;}
+ let v=api.me.get();if(!v){v=await pickName(api);if(!v)return;}$("fromLine").textContent=v.anon?"ส่งแบบไม่ระบุชื่อ":"จาก "+v.name;$("fAnon").checked=!!v.anon;$("fErr").textContent="";$("dHang").showModal();$("fMsg").focus();};
+$("fHang").onsubmit=async e=>{e.preventDefault();const v=api.me.get()||{};$("fOk").disabled=true;
+ try{await api.postGift({msg:$("fMsg").value,to:$("fTo").value,from:v.name,anon:$("fAnon").checked||v.anon,box,ribbon:rib});$("fMsg").value="";$("fCnt").textContent="0";$("dHang").close();}
+ catch(err){$("fErr").textContent="⚠ "+err.message;}finally{$("fOk").disabled=false;}};
+ready.then(a=>{api=a;
+ if(a.offline){$("status").textContent="⚠ ออฟไลน์ · เปิดเวอร์ชัน GitHub";return;}
+ $("status").textContent=a.mode==="mock"?"โหมดทดสอบ":"🟢 ออนไลน์";$("uid").textContent="device ID: "+a.uid+(a.admin?" · 👑 owner":"");
+ const opts=a.roster.map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join("");$("fTo").insertAdjacentHTML("beforeend",opts);$("toSel").insertAdjacentHTML("beforeend",opts);
+ a.watchGifts(list=>{gifts=list;render();});});
+</script>
+<script type="module" src="chat.js"></script>
+</body></html>
