@@ -403,10 +403,15 @@ const _fight=brFight;
 brFight=function(ids,o){o=o||{};const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0;
  if(big){mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*3.5)}
  let r;try{r=_fight.call(this,ids,o)}finally{if(big)BR_MAPS[mk].sz=sz0}
- try{const run=BR;if(run){if(big){run.big=1;run.cam=1;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×3.5 · กล้องตามลูกแรกของคุณ · มินิแมพมุมขวาบน')}catch(e){}}vsShow(run,o)}}catch(e){console.warn('vs',e)}return r};
+ try{const run=BR;if(run){if(big){run.big=1;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×3.5 · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
+   const cv=run.cv;cv.addEventListener('click',e=>{if(BR!==run||run.paused)return;e.stopImmediatePropagation();
+    if(run.cam){run.cam=0;run.camF=null;return}
+    const r=cv.getBoundingClientRect(),wx=(e.clientX-r.left)/r.width*BR_W,wy=(e.clientY-r.top)/r.height*BR_W;
+    let best=null,bd=1e9;run.f.forEach(f=>{if(f.hp<=0||f.bench)return;const d=Math.hypot(f.x-wx,f.y-wy);if(d<bd){bd=d;best=f}});
+    if(best&&bd<Math.max(90,best.r*2.5)){run.camF=best;run.cam=1;try{brPop(best.x,best.y-best.r-20,'🎥','#fff',18)}catch(er){}}},true)}vsShow(run,o)}}catch(e){console.warn('vs',e)}return r};
 const _draw=brDraw;
-brDraw=function(){const r=_draw.apply(this,arguments);try{const B=BR;if(B&&B.big&&B.cx){const x=B.cx,c=B.cv,s=Math.min(c.width,c.height)*.26,m=8*(window.devicePixelRatio||1);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=.85;x.fillStyle='rgba(2,6,23,.7)';x.fillRect(c.width-s-m,m,s,s);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.strokeRect(c.width-s-m,m,s,s);
-  B.f.forEach((f,k)=>{if(f.hp<=0)return;x.fillStyle=f.s?'#f87171':'#facc15';const px=c.width-s-m+f.x/BR_W*s,py=m+f.y/BR_W*s;x.beginPath();x.arc(px,py,k===0?5:3.5,0,6.28);x.fill()});x.restore()}}catch(e){}return r};
+brDraw=function(){const B0=BR;let sw=-1;if(B0&&B0.big){if(B0.cam&&(!B0.camF||B0.camF.hp<=0)){B0.cam=0;B0.camF=null}if(B0.cam&&B0.camF){sw=B0.f.indexOf(B0.camF);if(sw>0){const t=B0.f[0];B0.f[0]=B0.camF;B0.f[sw]=t}}}let r;try{r=_draw.apply(this,arguments)}finally{if(sw>0){const t=B0.f[0];B0.f[0]=B0.f[sw];B0.f[sw]=t}}try{const B=BR;if(B&&B.big&&B.cx&&B.cam){const x=B.cx,c=B.cv,s=Math.min(c.width,c.height)*.26,m=8*(window.devicePixelRatio||1);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=.85;x.fillStyle='rgba(2,6,23,.7)';x.fillRect(c.width-s-m,m,s,s);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.strokeRect(c.width-s-m,m,s,s);
+  B.f.forEach((f,k)=>{if(f.hp<=0)return;x.fillStyle=f.s?'#f87171':'#facc15';const px=c.width-s-m+f.x/BR_W*s,py=m+f.y/BR_W*s;x.beginPath();x.arc(px,py,f===B.camF?5.5:3.5,0,6.28);x.fill();if(f===B.camF){x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke()}});x.restore()}}catch(e){}return r};
 /* hold the clock while the VS screen is up (fight loop already respects run.hold) */
 
 /* ================= 9 · quest board · mastery · daily free ================= */
