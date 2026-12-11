@@ -54,7 +54,7 @@ box.querySelector("header button").onclick=()=>btn.onclick();
 function badge(){const n=msgs.filter(m=>m.at>seen&&!hidden.has(m.id)).length;const i=btn.querySelector("i");i.style.display=n&&!open?"block":"none";i.textContent=n>99?"99+":n;}
 ready.then(api=>{
  if(api.offline){stat.textContent="ออฟไลน์";log.innerHTML=`<p style="color:#8f84b5;font-size:13px">เชื่อมต่อแชทไม่ได้ในหน้านี้ ลองเปิดเวอร์ชัน GitHub</p>`;box.querySelector("#g49form").style.display="none";return;}
- stat.textContent=api.mode==="mock"?"โหมดทดสอบ":"ออนไลน์";
+ stat.textContent=(api.mode==="mock"?"โหมดทดสอบ":"ออนไลน์")+" · ล้างแชททุกวัน 00:00";
  const drawWho=()=>{const v=api.me.get();who.innerHTML=v?`ส่งในชื่อ <b>${v.anon?"🎭 ไม่ระบุชื่อ":esc(v.name)}</b> <button type="button">เปลี่ยน</button>`:`ยังไม่ได้เลือกชื่อ <button type="button">เลือกชื่อ</button>`;who.querySelector("button").onclick=()=>pickName(api).then(drawWho);};drawWho();
  const draw=()=>{const near=log.scrollHeight-log.scrollTop-log.clientHeight<60;log.innerHTML=msgs.filter(m=>!hidden.has(m.id)).map(m=>{const im=!m.anon&&api.img[m.name];
   return`<div class="g49m${m.uid===api.uid?" mine":""}">${im?`<img src="${IMGBASE+im}" alt="">`:`<div class="av">${m.anon?"🎭":"👤"}</div>`}<div class="bd"><div class="nm">${m.anon?"ไม่ระบุชื่อ":esc(m.name.split(" ")[0])}${gifters.has(m.uid)?" 🎄":""}<span>${ago(m.at)}</span> <button class="x" data-h="${m.id}" title="ซ่อนสำหรับฉัน">ซ่อน</button>${api.admin?` <button class="x" data-d="${m.id}">ลบ</button>`:""}</div><div class="tx">${esc(m.msg)}</div></div></div>`}).join("")||`<p style="color:#8f84b5;font-size:13px">ยังไม่มีข้อความ ทักทายเป็นคนแรกเลย 👋</p>`;
@@ -62,6 +62,6 @@ ready.then(api=>{
  log.onclick=e=>{const h=e.target.dataset.h,d=e.target.dataset.d;if(h){hidden.add(h);localStorage.setItem("g49hide",JSON.stringify([...hidden]));draw();}if(d&&confirm("ลบข้อความนี้?"))api.del("chat",d);};
  api.watchChat(a=>{msgs=a;draw();});api.watchGifts(a=>{gifters=new Set(a.map(g=>g.uid));draw();});
  box.querySelector("#g49form").onsubmit=async e=>{e.preventDefault();let v=api.me.get();if(!v){v=await pickName(api);drawWho();if(!v)return;}
-  const t=inp.value;if(!t.trim())return;try{await api.postChat({msg:t,name:v.name,anon:v.anon});inp.value="";}catch(err){stat.textContent="⚠ "+err.message;setTimeout(()=>stat.textContent=api.mode==="mock"?"โหมดทดสอบ":"ออนไลน์",3000);}};
+  const t=inp.value;if(!t.trim())return;try{await api.postChat({msg:t,name:v.name,anon:v.anon});inp.value="";}catch(err){stat.textContent="⚠ "+err.message;setTimeout(()=>stat.textContent=(api.mode==="mock"?"โหมดทดสอบ":"ออนไลน์")+" · ล้างแชททุกวัน 00:00",3000);}};
  setInterval(()=>{if(open)draw()},30000);
 });

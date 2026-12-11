@@ -13,6 +13,8 @@ function dailyCount(kind){try{const o=JSON.parse(localStorage.getItem("g49daily_
 function bumpDaily(kind){try{localStorage.setItem("g49daily_"+kind,JSON.stringify({d:dayKey(),n:dailyCount(kind)+1}))}catch(e){}}
 
 /* ---------- mock adapter (local only, for testing) ---------- */
+/* chat resets every day at 00:00 Bangkok time */
+const DAY=864e5,TZ=7*36e5;function dayStart(t){t=t||Date.now();return t-((t+TZ)%DAY)}
 function mockAdapter(){const bc=("BroadcastChannel" in self)?new BroadcastChannel("g49mock"):null,subs={gifts:[],chat:[]};
  const rd=c=>{try{return JSON.parse(localStorage.getItem("g49mock_"+c)||"[]")}catch(e){return[]}};
  const wr=(c,a)=>{localStorage.setItem("g49mock_"+c,JSON.stringify(a));subs[c].forEach(f=>f(rd(c)));bc&&bc.postMessage(c);};
@@ -22,7 +24,8 @@ function mockAdapter(){const bc=("BroadcastChannel" in self)?new BroadcastChanne
  return{uid,admin:location.search.includes("admin=1"),
   watch:(c,cb)=>{subs[c].push(cb);cb(rd(c));return()=>{subs[c]=subs[c].filter(f=>f!==cb)}},
   add:async(c,o,gap)=>{const k=c[0];if(last[k]&&Date.now()-last[k]<gap*1000)throw new Error("wait "+gap+"s between posts");last[k]=Date.now();const a=rd(c);a.push(Object.assign({id:Math.random().toString(36).slice(2),uid,at:Date.now()},o));wr(c,a);},
-  del:async(c,id)=>wr(c,rd(c).filter(x=>x.id!==id))};}
+  del:async(c,id)=>wr(c,rd(c).filter(x=>x.id!==id)),
+  sweep:async()=>{const a=rd("chat"),d0=dayStart(),k=a.filter(x=>!(x.at<d0));if(k.length<a.length)wr("chat",k)}};}
 
 /* ---------- Firebase adapter (Realtime Database) ---------- */
 async function fbAdapter(){
@@ -35,14 +38,15 @@ async function fbAdapter(){
   add:async(c,o,gap)=>{const f=c==="gifts"?"g":"c",key=rt.push(rt.ref(db,c)).key,up={};
    up[c+"/"+key]=Object.assign({},o,{uid:user.uid,at:rt.serverTimestamp()});up["limits/"+user.uid+"/"+f]=rt.serverTimestamp();
    try{await rt.update(rt.ref(db),up)}catch(e){throw new Error(/permission/i.test(e.message)?"please wait "+gap+"s between posts (or you are blocked)":e.message)}},
-  del:(c,id)=>rt.remove(rt.ref(db,c+"/"+id))};}
+  del:(c,id)=>rt.remove(rt.ref(db,c+"/"+id)),
+  sweep:async()=>{try{const sn=await rt.get(rt.query(rt.ref(db,"chat"),rt.orderByChild("at"),rt.endBefore(dayStart()),rt.limitToFirst(50)));const up={};sn.forEach(ch=>{up["chat/"+ch.key]=null});if(Object.keys(up).length)await rt.update(rt.ref(db),up)}catch(e){console.warn("g49net sweep",e)}}};}
 
 /* ---------- public API ---------- */
 const ready=(async()=>{let a,mode="firebase";
  if(location.search.includes("mock=1")){a=mockAdapter();mode="mock";}
  else{try{a=await fbAdapter();}catch(e){console.warn("g49net offline",e);return{offline:true,error:String(e&&e.message||e),roster:ROSTER,img:IMG,me};}}
  const api={mode,roster:ROSTER,img:IMG,me,uid:a.uid,admin:a.admin,
-  watchGifts:cb=>a.watch("gifts",cb,400),watchChat:cb=>a.watch("chat",cb,100),
+  watchGifts:cb=>a.watch("gifts",cb,400),watchChat:cb=>{let last=[],tm=0;const f=()=>{clearTimeout(tm);const d0=dayStart();cb(last.filter(m=>typeof m.at!=="number"||m.at>=d0));tm=setTimeout(()=>{f();a.sweep&&a.sweep()},d0+DAY-Date.now()+1500)};const off=a.watch("chat",l=>{last=l;f()},100);a.sweep&&a.sweep();return()=>{clearTimeout(tm);off&&off()}},
   postGift:async o=>{if(new Date()>=new Date(2027,0,1))throw new Error("the tree is closed");if(dailyCount("g")>=5)throw new Error("5 gifts a day max");
    const an=!!o.anon||!o.from;const g={msg:clean(o.msg,120),to:String(o.to||"all").slice(0,60),from:an?"anon":String(o.from).slice(0,60),anon:an,box:["red","green","gold","blue"].includes(o.box)?o.box:"red",ribbon:["gold","silver","red","white"].includes(o.ribbon)?o.ribbon:"gold"};
    await a.add("gifts",g,30);bumpDaily("g");},

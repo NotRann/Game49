@@ -8,6 +8,9 @@ Firebase console → project `game49-b9e97` → **Build → Authentication → G
 ## 2. Paste the security rules
 **Build → Realtime Database → Rules** tab → delete everything → paste the whole of `database.rules.json` → **Publish**.
 
+Chat clears itself every day at 00:00 Bangkok time: the first visitor after midnight deletes yesterday's messages (allowed by the rules). Gifts on the tree are kept.
+If you already pasted the rules before, paste the new `database.rules.json` again and Publish.
+
 ## 3. Allow your GitHub site
 **Authentication → Settings → Authorized domains → Add domain** → `notrann.github.io`.
 
