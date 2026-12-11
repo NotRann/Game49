@@ -95,7 +95,15 @@ const HEROES=[
   ab:{n:'ลานตากข้าว',ic:'🌾',cd:10,d:'ลานรอบตัว 6 วิ ศัตรูในลานช้า ตัวเองฟื้นเกราะ',up:['ลานกว้างขึ้น','ศัตรูในลานโดนดาเมจ','ฟื้น HP ด้วย']}},
  {id:'knight',n:'อัศวินดาบแดง ภารุจ',img:'x34',hp:7,ar:5,en:180,sp:3,w:'saber',lock:120,
   ab:{n:'ดึงพลัง',ic:'🔴',cd:9,d:'ดึงศัตรูรอบตัวเข้ามาแล้วฟันวงกลม ดาเมจ 18',up:['ระยะดึงไกลขึ้น','ศัตรูลอยหยุด 1.5 วิ','ฟันสองรอบ']}},
-];
+];;
+(function(){let sec=[];try{sec=(JSON.parse(localStorage.getItem('g49_shared')||'{}').sec)||[]}catch(e){}
+ const H=(o)=>Object.assign(o,{lock:sec.includes(o.n)?0:80});
+ HEROES.push(
+  H({id:'shaolin',aid:'knight',n:'Shaolin อิทธิพัทธ์',img:'x49',hp:6,ar:5,en:200,sp:3.1,w:'saber',ab:{n:'ฝ่ามือพุทธะ',ic:'🙏',cd:6,d:'ฟันรอบตัวแรง + อมตะสั้นๆ',up:['รัศมีกว้างขึ้น','สะท้อนกระสุน','ฟื้น 1 HP']}}),
+  H({id:'mage',aid:'dir',n:'จอมเวทสายฟ้า ปัณณธร',img:'x46',hp:4,ar:5,en:240,sp:2.9,w:'spot',ab:{n:'สายฟ้าหยุดเวลา',ic:'⚡',cd:11,d:'หยุดศัตรูและกระสุนทั้งห้อง 2.5 วิ',up:['นาน 4 วิ','ศัตรูที่หยุดโดนดาเมจ ×2','กระสุนศัตรูหายไป']}}),
+  H({id:'boxer',aid:'race',n:'นักมวย นที',img:'x53',hp:6,ar:4,en:200,sp:3.3,w:'smg',ab:{n:'ฟุตเวิร์ก',ic:'🥊',cd:5,d:'พุ่งไปข้างหน้า อมตะระหว่างพุ่ง',up:['พุ่งได้ 2 ครั้ง','ทิ้งรอยกว้างขึ้น','ชนศัตรูดาเมจ 8']}}),
+  H({id:'titan',aid:'tank',n:'Titan ดุลยวัต',img:'x52',hp:8,ar:6,en:180,sp:2.5,w:'cannon',ab:{n:'ทลายกำแพง',ic:'💥',cd:7,d:'ยิงรอบตัว 8 ทิศ',up:['12 ทิศ','ลุกไฟบนพื้น','หมุนสองรอบ']}}));
+})();
 // weapons: k=gun|melee|spread|lob|beam|bounce ; e=energy ; r=rarity 0..4
 const WEAP={
  pistol:{n:'ปืนฝึก',ic:'🔫',k:'gun',d:3,cd:.32,e:0,sp:9,r:0},
@@ -320,7 +328,7 @@ function interact(fromFire){
 }
 
 /* ================= skills ================= */
-function useSkill(){if(!P||P.cdS>0||G.paused)return;const h=P.h,L=P.abL,A=h.ab;let cd=A.cd;
+function useSkill(){if(!P||P.cdS>0||G.paused)return;const h=P.h.aid?Object.assign({},P.h,{id:P.h.aid}):P.h,L=P.abL,A=h.ab;let cd=A.cd;
  const tgt=nearestE(P.x,P.y);
  if(h.id==='tank'){const n=L.includes(0)?12:8,go=k=>{for(let i=0;i<n;i++){const a=i*Math.PI*2/n+k*.2;G.pb.push({x:P.x,y:P.y,vx:Math.cos(a)*8,vy:Math.sin(a)*8,d:8*P.dm,life:1.2,r:6,c:'#f97316',burn:L.includes(1)})}};go(0);if(L.includes(2))setTimeout(()=>G&&go(1),350)}
  if(h.id==='maid'){P.hp=Math.min(P.hpM,P.hp+2);if(L.includes(0))P.ar=P.arM;P.dBuff=L.includes(2)?8:5;if(L.includes(1))drop('heart',P.x+30,P.y,2);fx(P.x,P.y,'🍳')}

@@ -2008,5 +2008,35 @@ if(typeof CODEX!=="undefined"){CODEX.push({id:"seniors",t:L("THE SENIORS","ร�
 refresh();
 })();
 </script>
+<script>
+/* ---------- v2.7 · he.exe link: 41?, the arcade cabinet, #58, the Grader's office ---------- */
+(function(){
+var SHX=function(){try{return JSON.parse(localStorage.getItem("g49_shared")||"{}")}catch(e){return{}}};
+function hx(){return !!SHX().hx}
+var ST=window.__ST;if(!ST)return;
+var CAB={id:"cab",x:1560,y:170,r:70,sr:34,l:"ARCADE · ???",th:"ตู้เกมดับ",c:"#ff3d5a",k:"desk"};
+function syncCab(){var has=ST.indexOf(CAB)>=0;if(hx()&&!has)ST.push(CAB);if(!hx()&&has)ST.splice(ST.indexOf(CAB),1);
+ CAB.l=META.graderDone?L("GRADER'S OFFICE · closed","ห้องผู้ตัดเกรด · ปิดแล้ว"):META.hx58?L("GRADER'S OFFICE","ห้องผู้ตัดเกรด"):L("ARCADE · INSERT COIN_","ตู้เกม · INSERT COIN_");}
+syncCab();setInterval(syncCab,3000);
+/* 41? */
+var _rf=refresh;refresh=function(){_rf.apply(this,arguments);try{if(hx()&&META.nameDone.length>=40){var t=$("reuT");if(t&&t.textContent.indexOf("41?")<0)t.textContent+=" · 41?";}}catch(e){}};
+function ltSave(){try{localStorage.setItem("g49_lt2",JSON.stringify({hx58:!!META.hx58,grader:!!META.graderDone}));}catch(e){}}
+function seq(lines,end){var i=0;function nx(){if(i>=lines.length){end&&end();return}var l=lines[i++];dlg(l[0],l[1],l[2],l[3],l[4],[{t:i>=lines.length&&end?l[5]||"▶":"▶",f:function(){hideDlg();setTimeout(nx,120)}}]);}nx();}
+var _int=interact;interact=function(){var s=LB&&LB.near;if(!s||s.id!=="cab")return _int.apply(this,arguments);sTalk();
+ if(META.graderDone){dlg("R.",L("the office","ห้องทำงาน"),"#ef4444","🟥",L("The desk is empty. A single sheet: #58 — counted.","โต๊ะว่าง มีกระดาษแผ่นเดียว: #58 — counted."),[{t:L("CLOSE","ปิด"),f:hideDlg}]);return}
+ if(!SEL.length){toast(L("choose a squad first · ROLL CALL","เลือกทีมก่อน · กระดานขานชื่อ"));return}
+ if(!META.hx58){seq([["he.exe","",'#ff3d5a',"🕹️",L("The cabinet hums. On the screen: 58 names. One of them isn't anyone.","ตู้เกมสั่นเบาๆ บนจอมี 58 ชื่อ หนึ่งในนั้นไม่ใช่ใคร")],
+   ["he.exe","",'#ff3d5a',"🕹️",L("> INSERT COIN_ · he is wearing the faces you brought home.","> INSERT COIN_ · เขาใส่หน้าของคนที่คุณพากลับบ้านแล้ว"),"INSERT COIN"]],function(){window.LT_SP="hx";beginRun(false);});return}
+ seq([["R.",L("the grader","ผู้ตัดเกรด"),"#ef4444","🟥",L("You made it to my office. Sit. I won't fail you yet.","มาถึงห้องผมแล้ว นั่งสิ ผมยังไม่ตัดเกรดคุณหรอก")],
+   ["R.",L("the grader","ผู้ตัดเกรด"),"#ef4444","🟥",L("Survive ninety seconds. That's the whole exam.","อยู่รอด 90 วินาที ข้อสอบมีแค่นั้น"),L("BEGIN","เริ่มสอบ")]],function(){window.LT_SP="grader";beginRun(false);});};
+var _nr=newRun;newRun=function(){var r=_nr.apply(this,arguments);try{if(window.LT_SP==="hx"){G.hx58=1;banner("#58","he.exe · "+L("clear room 3","ผ่านห้อง 3"));}if(window.LT_SP==="grader"){G.grader=1;G.gT=0;banner("THE GRADER",L("survive 90 seconds","อยู่รอด 90 วินาที"));}}catch(e){}window.LT_SP=null;return r};
+var _sw=startWave;startWave=function(n){_sw.apply(this,arguments);try{if(G.hx58&&n>=3&&G.queue.indexOf("boss")<0)G.queue.push("boss");if(G.grader){for(var i=0;i<6;i++)G.queue.push(G.rng()<.5?"brute":"runner");}}catch(e){}};
+var _up=update;update=function(st){_up.apply(this,arguments);try{if(!G||MODE!=="battle")return;
+ if(G.hx58&&!G.v27done&&G.wave>=3&&G.bossDown){G.v27done=1;META.hx58=true;save();ltSave();setTimeout(function(){enterLobby();seq([["#58","",'#ff3d5a',"👤",L("The faces slide off him one by one. Underneath, nothing. Just a red stamp: F.","หน้าหลุดออกจากเขาทีละหน้า ข้างใต้ไม่มีอะไรเลย มีแค่ตราสีแดง: F")],["#58","",'#ff3d5a',"👤",L("Behind the cabinet, a door you never saw. A nameplate: R.","หลังตู้เกม มีประตูที่ไม่เคยเห็น ป้ายชื่อเขียนว่า R.")]]);},900);}
+ if(G.grader&&!G.v27done){G.gT+=st/60;if(G.gT>=90){G.v27done=1;META.graderDone=true;save();ltSave();setTimeout(function(){enterLobby();seq([["R.",L("the grader","ผู้ตัดเกรด"),"#ef4444","🟥",L("Ninety seconds. You passed.","เก้าสิบวินาที คุณผ่าน")],["R.",L("the grader","ผู้ตัดเกรด"),"#ef4444","🟥",L("He reaches for one more sheet. #58 · F. He crosses it out and writes: counted.","เขาหยิบกระดาษอีกแผ่น #58 · F แล้วขีดฆ่า เขียนใหม่ว่า: counted")],["📓","",'#ffd75e',"📓",L("Everyone passes eventually. Even him.","สุดท้ายทุกคนก็ผ่าน แม้แต่เขา")]]);},900);}
+  else if(G.grader&&((G.t|0)%60===0))try{toast("⏱ "+Math.max(0,90-Math.floor(G.gT))+"s");}catch(e){}}
+}catch(e){}};
+})();
+</script>
 </body>
 </html>

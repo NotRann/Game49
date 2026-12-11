@@ -49,7 +49,7 @@ const ready=(async()=>{let a,mode="firebase";
   watchGifts:cb=>a.watch("gifts",cb,400),watchChat:cb=>{let last=[],tm=0;const f=()=>{clearTimeout(tm);const d0=dayStart();cb(last.filter(m=>typeof m.at!=="number"||m.at>=d0));tm=setTimeout(()=>{f();a.sweep&&a.sweep()},d0+DAY-Date.now()+1500)};const off=a.watch("chat",l=>{last=l;f()},100);a.sweep&&a.sweep();return()=>{clearTimeout(tm);off&&off()}},
   postGift:async o=>{if(new Date()>=new Date(2027,0,1))throw new Error("the tree is closed");if(dailyCount("g")>=5)throw new Error("5 gifts a day max");
    const an=!!o.anon||!o.from;const g={msg:clean(o.msg,120),to:String(o.to||"all").slice(0,60),from:an?"anon":String(o.from).slice(0,60),anon:an,box:["red","green","gold","blue"].includes(o.box)?o.box:"red",ribbon:["gold","silver","red","white"].includes(o.ribbon)?o.ribbon:"gold"};
-   await a.add("gifts",g,30);bumpDaily("g");},
+   await a.add("gifts",g,30);try{localStorage.setItem("g49giftN",String((+localStorage.getItem("g49giftN")||0)+1))}catch(e){}bumpDaily("g");},
   postChat:async o=>{const an=!!o.anon||!o.name;const m={msg:clean(o.msg,200),name:an?"anon":String(o.name).slice(0,60),anon:an};if(api._lastChat===m.msg)throw new Error("same message twice");await a.add("chat",m,5);api._lastChat=m.msg;},
   del:(c,id)=>a.del(c,id)};
  return api;})();

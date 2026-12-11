@@ -1,0 +1,582 @@
+/* เกม 49 · v2.7 "ร่าง" update (11 Dec 2026)
+   forms on classmate tiles · 13 new forms · Grader · Tally · quests · quest board · daily free form · mastery
+   rivals & synergies for all 58 · versus screen · AI focus · Team Brawl (big map) · advent calendar · he.exe link */
+(function(){
+'use strict';
+const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N1=n=>String(n||'').split(' ').slice(-1)[0];
+const T=()=>BR?BR.time:0,live=f=>f&&f.hp>0&&!f.bench&&!f.off,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e)),pals=f=>BR.f.filter(e=>e.s===f.s&&live(e)&&e!==f);
+const pop=(f,t,c,s)=>{try{brPop(f.x,f.y-f.r-18,t,c||'#fde68a',s||14)}catch(e){}};
+const BKK=()=>new Date(Date.now()+7*36e5);const dayKey=()=>BKK().toISOString().slice(0,10);
+const GRADER='Grader รัญชน์',TALLY='Tally';
+window.V27={};
+
+/* ================= 1 · new forms ================= */
+const NF=[
+ {n:'ซานต้า ภูดิศ',real:'ภูดิศ แก้วภักดี',img:41,t:'Santa Guy',cls:'sup',s:[4.2,4.4,4.2,4.8,4.3],hp:1180,
+  wp:{n:'ปาของขวัญ',ic:'🎁',k:'gun',d:22,cd:1.2,homing:1},ab:{n:'แจกของขวัญ',ic:'🎄',cd:9,e:{healPct:.08}},ul:{n:'ลากเลื่อน',ic:'🛷',e:{dash:2,shoot:[6,18],heal:60}},
+  sg:'แจกของขวัญ: วางกล่องของขวัญ 2 กล่องข้างเพื่อนที่เลือดน้อยสุด ใครเก็บก็ฟื้น',line:'โฮ่ โฮ่… มีของมาส่ง 🎁',th:['#0b3d2e','#b91c1c','❄️'],
+  rg:{pa:{n:'ถุงของขวัญ',d:'ฟื้นทั้งทีม 4% ทุกเทิร์น',regen:.04},sk:[{n:'แจกของขวัญ',d:'ทั้งทีมฟื้น 14%',mp:25,cd:3,e:{healTeam:.14}},{n:'ปาของขวัญ',d:'ดาเมจ 14 + Social×2',mp:20,cd:2,e:{dmg:[14,0,2]}}],ul:{n:'ลากเลื่อน',d:'ดาเมจ 24 + ทั้งทีมฟื้น 10%',dmg:[24,0,3],healTeam:.1}}},
+ {n:'กำนัน หฤษฎ์',real:'หฤษฎ์ คงคาหลวง',img:42,t:'Village Chief Guy',cls:'ctrl',s:[4.3,4.5,4.4,4.6,4.2],hp:1220,
+  wp:{n:'ไม้เท้ากำนัน',ic:'🦯',k:'melee',d:34,fx:{knock:1}},ab:{n:'ประกาศเสียงตามสาย',ic:'📢',cd:8,e:{confuse:1.5}},ul:{n:'ประชุมหมู่บ้าน',ic:'🏛️',e:{pull:1,slow:3,shield:90}},
+  sg:'ผู้ใหญ่ในหมู่บ้าน: ตีศัตรูที่มึนหรือช้า ดาเมจ +25%',line:'ประกาศ ๆ ลูกบ้านทุกท่าน…',th:['#3f2d16','#d4a24c','📢'],
+  rg:{pa:{n:'ผู้ใหญ่บ้าน',d:'คริติคอล +8%',crit:.08},sk:[{n:'ประกาศ',d:'ศัตรูรับดาเมจ +15%',mp:25,cd:3,e:{vuln:.15}},{n:'ไม้เท้า',d:'ดาเมจ 16 + Military×2',mp:20,cd:2,e:{dmg:[16,0,2]}}],ul:{n:'ประชุมหมู่บ้าน',d:'ดาเมจ 26 + โล่ทั้งทีม',dmg:[26,0,3],teamShield:40}}},
+ {n:'ตัวตลก พชร',real:'พชร เพชรโชติ',img:43,t:'Jester Guy',cls:'blast',s:[4.4,4.0,4.2,4.7,4.3],hp:1080,
+  wp:{n:'ลูกไฟจั๊กกลิ้ง',ic:'🔥',k:'orbit',d:10,c:3,spin:4.2},ab:{n:'ตลกร้าย',ic:'🤡',cd:7,e:{confuse:2}},ul:{n:'โชว์ไฟ',ic:'🎪',e:{burst:[10,15],dmgUp:[1.4,4]}},
+  sg:'มุกตลก: ทุกการโจมตีมีโอกาส 15% ทำให้ศัตรูมึน 1 วิ',line:'ขำไหม? ไม่ขำก็ต้องขำ 🤡',th:['#4a0d2b','#eab308','🎉'],
+  rg:{pa:{n:'มุกตลก',d:'15% ศัตรูพลาด',miss:-.15},sk:[{n:'ตลกร้าย',d:'ศัตรูมึน',mp:25,cd:3,e:{vuln:.12}},{n:'ลูกไฟ',d:'ดาเมจ 15 + Social×2',mp:20,cd:2,e:{dmg:[15,0,2]}}],ul:{n:'โชว์ไฟ',d:'ดาเมจ 30 + Social×3',dmg:[30,0,3]}}},
+ {n:'นักมายากล คุณานนท์',real:'คุณานนท์ เริงทรง',img:44,t:'Magician Guy',cls:'ctrl',s:[4.3,4.3,4.1,4.6,4.5],hp:1120,
+  wp:{n:'ไพ่บิน',ic:'🃏',k:'gun',d:20,cd:1.1,homing:1},ab:{n:'หายตัว',ic:'🎩',cd:8,e:{tele:1,invuln:1}},ul:{n:'นกพิราบ',ic:'🕊️',e:{shoot:[6,16],confuse:1.5}},
+  sg:'ภาพลวงตา: หลบการโจมตีได้ 20%',line:'ดูไพ่ใบนี้ไว้นะ… หายไปแล้ว 🎩',th:['#1a0b14','#b91c1c','🃏'],
+  rg:{pa:{n:'ภาพลวงตา',d:'หลบ 12%',dodge:.12},sk:[{n:'หายตัว',d:'หลบการโจมตีถัดไป',mp:20,cd:3,e:{dodgeNext:1}},{n:'ไพ่บิน',d:'ดาเมจ 15 + Workskill×2',mp:20,cd:2,e:{dmg:[15,0,2]}}],ul:{n:'นกพิราบ',d:'ดาเมจ 28 + Workskill×3',dmg:[28,0,3]}}},
+ {n:'White King ภูมิพัฒน์',real:'ภูมิพัฒน์ จิตการค้า',img:45,t:'White King Guy',cls:'front',s:[4.5,4.8,4.5,4.4,4.4],hp:1380,
+  wp:{n:'คทาน้ำแข็ง',ic:'❄️',k:'melee',d:36,fx:{slow:1}},ab:{n:'บัลลังก์น้ำแข็ง',ic:'🧊',cd:9,e:{shield:130}},ul:{n:'ราชโองการ',ic:'👑',e:{freeze:1.6,slow:3,shield:80}},
+  sg:'เกราะน้ำแข็ง: รับดาเมจ −15% · ตี 10% แช่แข็ง 0.4 วิ',line:'คุกเข่าต่อหน้าราชาซะ ❄️',th:['#cbd5e1','#f8fafc','❄️'],
+  rg:{pa:{n:'เกราะน้ำแข็ง',d:'รับดาเมจ −12%',def:.12},sk:[{n:'บัลลังก์',d:'โล่ทั้งทีม 30',mp:25,cd:3,e:{teamShield:30}},{n:'คทา',d:'ดาเมจ 16 + Military×2',mp:20,cd:2,e:{dmg:[16,0,2]}}],ul:{n:'ราชโองการ',d:'ดาเมจ 28 + Military×3',dmg:[28,0,3]}}},
+ {n:'จอมเวทสายฟ้า ปัณณธร',real:'ปัณณธร ยุคันตพรพงษ์',img:46,t:'Lightning Mage Guy',cls:'mark',s:[4.7,4.0,4.0,4.2,4.6],hp:1040,
+  wp:{n:'สายฟ้า',ic:'⚡',k:'gun',d:26,cd:1.2,spd:420},ab:{n:'วงเวท',ic:'🔯',cd:8,e:{slow:2,shoot:[3,16]}},ul:{n:'สายฟ้าฟาด',ic:'🌩️',e:{nuke:65}},
+  sg:'ฟ้าต่อเนื่อง: ทุกการโจมตีที่ 4 สายฟ้ากระโดดไปโดนศัตรูอีกคน 50%',line:'ฟ้าจะผ่าเธอ… ตามตำรา ⚡',th:['#0c1a33','#60a5fa','⚡'],
+  rg:{pa:{n:'ฟ้าต่อเนื่อง',d:'คริติคอล +12%',crit:.12},sk:[{n:'วงเวท',d:'ดาเมจ 18 + Academic×2',mp:25,cd:2,e:{dmg:[18,0,2]}},{n:'สายฟ้า',d:'ดาเมจ 12 ×2',mp:20,cd:2,e:{dmg:[12,0,1],hits:2}}],ul:{n:'สายฟ้าฟาด',d:'ดาเมจ 34 + Academic×3',dmg:[34,0,3]}}},
+ {n:'HR สิรภพ',real:'สิรภพ อัฒพันธ์',img:47,t:'HR Guy',cls:'sup',s:[4.2,4.3,4.2,4.8,4.6],hp:1160,
+  wp:{n:'แฟ้มประวัติ',ic:'📋',k:'melee',d:26},ab:{n:'ปฐมนิเทศ',ic:'🪪',cd:8,e:{shield:60,heal:40}},ul:{n:'จ้างงาน',ic:'🤝',e:{summon:[2,7,9],healPct:.12}},
+  sg:'สวัสดิการ: เพื่อนร่วมทีมรับดาเมจ −10%',line:'Welcome aboard. เอกสารอยู่บนโต๊ะนะครับ',th:['#0f172a','#38bdf8','🪪'],
+  rg:{pa:{n:'สวัสดิการ',d:'ทั้งทีมรับดาเมจ −6%',def:.06},sk:[{n:'ปฐมนิเทศ',d:'ทั้งทีมฟื้น 10%',mp:25,cd:3,e:{healTeam:.1}},{n:'แฟ้ม',d:'ดาเมจ 14 + Social×2',mp:20,cd:2,e:{dmg:[14,0,2]}}],ul:{n:'จ้างงาน',d:'ดาเมจ 22 + ทั้งทีมฟื้น 12%',dmg:[22,0,3],healTeam:.12}}},
+ {n:'Game Master บุญกัญจน์',real:'บุญกัญจน์ อร่ามรุ่งโรจน์',img:48,t:'Game Master Guy',cls:'ctrl',s:[4.4,4.2,4.1,4.6,4.6],hp:1120,
+  wp:{n:'ลูกเต๋า d20',ic:'🎲',k:'gun',d:20,cd:1.2},ab:{n:'ทอยเต๋า',ic:'🎲',cd:8,e:{coin:[{nuke:45},{heal:60}]}},ul:{n:'Nat 20',ic:'🐉',e:{dmgUp:[1.8,4],shoot:[4,22]}},
+  sg:'เริ่มเกม: ทอย d20 ให้ทั้งทีม · 20 = ดาเมจ +25% ทั้งแมตช์ · 1 = ซวย',line:'Roll for initiative. 🎲',th:['#2a1608','#f59e0b','🎲'],
+  rg:{pa:{n:'ทอยเต๋า',d:'คริติคอล +10%',crit:.1},sk:[{n:'ทอยเต๋า',d:'ดาเมจสุ่ม',mp:20,cd:2,e:{dmg:[10,0,3]}},{n:'กติกาใหม่',d:'ศัตรูรับดาเมจ +15%',mp:25,cd:3,e:{vuln:.15}}],ul:{n:'Nat 20',d:'ดาเมจ 30 คริติคอลแน่นอน',dmg:[30,0,3],critSure:1}}},
+ {n:'Shaolin อิทธิพัทธ์',real:'อิทธิพัทธ์ ธีราวัฒนานนท์',img:49,t:'Shaolin Guy',cls:'assn',s:[4.4,4.6,4.8,4.1,4.4],hp:1200,
+  wp:{n:'ฝ่ามือ',ic:'🤚',k:'melee',d:36},ab:{n:'ฝ่ามือพุทธะ',ic:'🙏',cd:7,e:{dash:1.5,multiHit:[3,12]}},ul:{n:'ระฆังทอง',ic:'🔔',e:{invuln:1.5,reflect:3}},
+  sg:'ปัดป้อง: 20% สะท้อนการโจมตี 60% กลับไปหาคนตี',line:'จิตนิ่ง… กายนิ่ง… 🙏',th:['#3b1d0a','#f59e0b','🔔'],
+  rg:{pa:{n:'ปัดป้อง',d:'สวนกลับ 15%',counter:.15},sk:[{n:'ฝ่ามือพุทธะ',d:'ดาเมจ 12 ×3',mp:25,cd:2,e:{dmg:[12,0,1],hits:3}},{n:'สมาธิ',d:'ฟื้น 15%',mp:20,cd:3,e:{heal:.15}}],ul:{n:'ระฆังทอง',d:'ดาเมจ 26 + Muscle×3',dmg:[26,0,3]}}},
+ {n:GRADER,real:'รัญชน์ เทวาขลาอังกูร',img:50,t:'The Grader',cls:'assn',s:[5,5,5,5,5],hp:1500,
+  wp:{n:'ตราประทับ',ic:'🖍️',k:'gun',d:40,cd:.9,homing:1},ab:{n:'ตัดเกรด',ic:'📝',cd:6,e:{dmgUp:[1.3,3]}},ul:{n:'REJECTED',ic:'🟥',e:{nuke:90}},
+  sg:'Grading: ตัดเกรดศัตรูทุก 3 วิ · F = รับดาเมจ +50% และใช้สกิลไม่ได้ · Ult REJECTED: ทุกคนที่ได้ F โดนเพิ่ม 80 · เกือบตาย: re-evaluate ฟื้น 40% ครั้งเดียว · ค่าพลังสูงกว่าตัวที่แรงที่สุดในเกมเสมอ',line:'Evaluating…',th:['#020617','#ef4444','🟥'],
+  rg:{pa:{n:'Grading',d:'คริติคอล +30% · รับดาเมจ −20%',crit:.3,def:.2},sk:[{n:'ตัดเกรด',d:'ดาเมจ 30 + Academic×3',mp:20,cd:2,e:{dmg:[30,0,3]}},{n:'F',d:'ศัตรูรับดาเมจ +30%',mp:20,cd:2,e:{vuln:.3}}],ul:{n:'REJECTED',d:'ดาเมจ 70 + Academic×5 คริติคอลแน่นอน',dmg:[70,0,5],critSure:1}}},
+ {n:'ดีว่า พรหมพิริยะ',real:'พรหมพิริยะ อัครเศรษฐโชติ',img:51,t:'Diva Guy',cls:'blast',s:[4.5,4.1,4.2,4.8,4.3],hp:1100,
+  wp:{n:'แฟลชกล้อง',ic:'✨',k:'gun',d:22,cd:1.1},ab:{n:'สปอตไลต์',ic:'🔦',cd:8,e:{dmgUp:[1.5,4],dash:2}},ul:{n:'แฟลชรัว',ic:'📸',e:{freeze:1.2,burst:[8,14]}},
+  sg:'ตัวแม่: HP มากกว่า 80% ดาเมจ +20%',line:'Darling, this is MY spotlight 💅',th:['#3b0a2a','#ec4899','💖'],
+  rg:{pa:{n:'ตัวแม่',d:'ดาเมจ +10%',atk:.1},sk:[{n:'สปอตไลต์',d:'ดาเมจ 16 + Social×2',mp:20,cd:2,e:{dmg:[16,0,2]}},{n:'แฟลช',d:'ศัตรูรับดาเมจ +12%',mp:20,cd:3,e:{vuln:.12}}],ul:{n:'แฟลชรัว',d:'ดาเมจ 30 + Social×3',dmg:[30,0,3]}}},
+ {n:'Titan ดุลยวัต',real:'ดุลยวัต เสรีวัฒนา',img:52,t:'Titan Guy',cls:'front',s:[4.2,4.9,4.9,4.0,4.2],hp:1520,
+  wp:{n:'มือยักษ์',ic:'✊',k:'melee',d:46,fx:{knock:1}},ab:{n:'คว้ากำแพง',ic:'🧱',cd:9,e:{shield:150,grow:4}},ul:{n:'ทลายกำแพง',ic:'💥',e:{knock:1,nuke:70}},
+  sg:'ร่างยักษ์: ตัวใหญ่ขึ้น · ไม่โดนสตันครั้งแรก',line:'กำแพงนี้… ไม่พอหรอก',th:['#2a0e05','#f97316','🔥'],
+  rg:{pa:{n:'ร่างยักษ์',d:'HP +15%',hp:.15},sk:[{n:'คว้ากำแพง',d:'โล่ทั้งทีม 35',mp:25,cd:3,e:{teamShield:35}},{n:'มือยักษ์',d:'ดาเมจ 18 + Muscle×2',mp:20,cd:2,e:{dmg:[18,0,2]}}],ul:{n:'ทลายกำแพง',d:'ดาเมจ 32 + Muscle×3',dmg:[32,0,3]}}},
+ {n:'นักมวย นที',real:'นที ศรีหิรัญพัลลภ',img:53,t:'Boxer Guy',cls:'assn',s:[4.3,4.6,4.8,4.2,4.2],hp:1200,
+  wp:{n:'หมัดตรง',ic:'🥊',k:'melee',d:40},ab:{n:'จ๊ะ-ฮุก',ic:'👊',cd:6,e:{dash:1,multiHit:[2,18]}},ul:{n:'น็อกเอาต์',ic:'🔔',e:{freeze:1.5,nuke:55}},
+  sg:'คอมโบ: ทุกหมัดที่ 3 ทำให้มึน 0.4 วิ',line:'ขึ้นเวทีแล้ว ห้ามร้องไห้นะ 🥊',th:['#0a0a0a','#e5e7eb','🥊'],
+  rg:{pa:{n:'คอมโบ',d:'คริติคอล +10%',crit:.1},sk:[{n:'จ๊ะ-ฮุก',d:'ดาเมจ 14 ×2',mp:20,cd:2,e:{dmg:[14,0,1],hits:2}},{n:'การ์ดสูง',d:'โล่ 30',mp:20,cd:3,e:{shield:30}}],ul:{n:'น็อกเอาต์',d:'ดาเมจ 32 + Muscle×3',dmg:[32,0,3]}}},
+ {n:TALLY,real:null,img:54,t:'The One in the Chair',cls:'ctrl',s:[4.6,4.6,4.0,4.4,4.6],hp:1320,uniq:1,
+  wp:{n:'ปากกา',ic:'✒️',k:'gun',d:22,cd:1.3,homing:1},ab:{n:'The Pen',ic:'🖋️',cd:9,e:{slow:3}},ul:{n:'Un-remember',ic:'👁️',e:{}},
+  sg:'Count: ทุกการโจมตีขีดเส้นนับ ┼ · ครบ 5 = "ถูกนับ" ช้า + รับดาเมจ +20% · The Pen: ศัตรูรอบตัวหยุด 1 วิ · Un-remember: ศัตรูที่ถูกนับมากสุดหายไป 4 วิ (ตีไม่ได้) · ช้าที่สุดในเกม',line:'I count them.',th:['#120c1c','#fcd34d','┼'],
+  rg:{pa:{n:'Count',d:'ศัตรูรับดาเมจ +10%',vulnAll:.1},sk:[{n:'The Pen',d:'ศัตรูรับดาเมจ +20%',mp:25,cd:3,e:{vuln:.2}},{n:'ขีด',d:'ดาเมจ 16 + Academic×2',mp:20,cd:2,e:{dmg:[16,0,2]}}],ul:{n:'Un-remember',d:'ดาเมจ 30 + Academic×3',dmg:[30,0,3]}}}
+];
+const NEWP={};
+NF.forEach(v=>{const P={i:RGP.length,name:v.n,s:v.s,rar:3,secret:true,cat:'ลับ',real:v.real||undefined,img:`img/x${v.img}.jpg?v=1`,notes:{pros:[v.sg.split(':')[0],v.line],cons:v.n===GRADER?['ไม่มีจุดอ่อน','—']:['ต้องทำเควสต์ก่อนถึงจะได้ใช้','ร่างพิเศษ']},v27:1};
+ if(v.uniq)P.uniq=1;P.ov=Math.round(P.s.reduce((a,b)=>a+b,0)/5*100)/100;
+ RGP.push(P);SECRET.push(P);NEWP[v.n]=P;
+ try{RGFX[v.n]=Object.assign({qk:{n:'—',d:'—'}},v.rg)}catch(e){}
+ BR_K[v.n]={t:v.t,wp:v.wp,ab:v.ab,ul:v.ul,sp:v.n===TALLY?.62:undefined,sig:{ic:'✨',n:v.sg.split(':')[0],d:v.sg}};
+ BR_HP[v.n]=v.hp;try{BR_CLASS[v.n]=v.cls}catch(e){}
+ if(v.real){(FAMS[v.real]=FAMS[v.real]||[]);if(!FAMS[v.real].includes(v.n))FAMS[v.real].push(v.n);FAM_OF[v.n]=v.real}
+ try{if(typeof AURA!=='undefined')AURA[v.n]=[v.th[1],v.th[2],'ring']}catch(e){}
+});
+V27.NF=NF;
+/* achievement forms that were missing a family */
+[['บูตัวจริง','บูรพา อาชากุลวาณิช'],['จอห์นนี่ เรือ','นที ศรีหิรัญพัลลภ'],['LGTV ปาลิน','ปาลินธน์ โชคจินดาชัย'],['สายลับ กันตพิชญ์','กันตพิชญ์ ศุภนุกูลสมัย'],['คู่ใจเกเร ภูมิพัฒน์','ภูมิพัฒน์ จิตการค้า']].forEach(([n,b])=>{if(!FAM_OF[n]){(FAMS[b]=FAMS[b]||[]).push(n);FAM_OF[n]=b}});
+try{if(typeof N51!=='undefined')N51.uniq=1}catch(e){}
+
+/* ================= 2 · helpers: forms, unlocks ================= */
+const base=n=>FAM_OF[n]||n;
+const EXTRA=()=>{const o=[];try{o.push(SUPER,FARM,AGENT,DOC,...CX3)}catch(e){}return o.filter(Boolean)};
+const byName=n=>RGP.find(p=>p.name===n)||EXTRA().find(p=>p.name===n)||null;
+const _ALLP=ALLP,_draft=draftPool;
+let _avail=null,_availT=0;
+function availSet(){const now=Date.now();if(_avail&&now-_availT<800)return _avail;_avail=new Set(_ALLP().map(p=>p.name));_availT=now;return _avail}
+const isUn=n=>availSet().has(n);
+V27.isUn=isUn;
+
+/* ================= 3 · quest stats ================= */
+const QS=LSg('g49q',{b:{},f:{},used:[],days:[],dec:[],gifts:0,rivW:0});
+const qsave=()=>LSs('g49q',QS);
+const BS=b=>QS.b[b]=QS.b[b]||{};
+(function markDay(){const k=dayKey();if(!QS.days.includes(k)){QS.days.push(k);if(QS.days.length>60)QS.days=QS.days.slice(-60)}if(k.slice(5,7)==='12'&&!QS.dec.includes(k))QS.dec.push(k);qsave()})();
+const ext=()=>{let g=0;try{g=+localStorage.getItem('g49giftN')||0}catch(e){}return{
+ tw:(()=>{try{return towerBest()}catch(e){return 0}})(),
+ rg:(()=>{try{return (rgBest()||{}).won?1:0}catch(e){return 0}})(),
+ dg:LSg('g49dungeon',{}),lw:LSg('g49lane',{}),kd:LSg('kdEndings',{}),kd1:LSg('kd1',{}),lt:LSg('g49_lt',{}),
+ hx:(()=>{try{return (hxProg().n||0)>=6}catch(e){return false}})(),gifts:Math.max(g,QS.gifts||0),
+ daily:(()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith('daily:')).length}catch(e){return 0}})()}};
+const v=(B,k)=>+(B[k]||0);
+/* quest table: form → [description, (B,X)=>[cur,need], menu id] */
+const Q={
+ 'ซานต้า ภูดิศ':['แขวนของขวัญบนต้นคริสต์มาส 3 ชิ้น · หรือชนะ Brawl 25 ครั้งด้วยภูดิศ',(B,X)=>[Math.max(Math.min(X.gifts,3)/3*25,v(B,'w')),25],'xmas'],
+ 'กำนัน หฤษฎ์':['ชนะ Lane War 2 ครั้ง',(B,X)=>[+(X.lw.wins||0),2],'lw'],
+ 'ตัวตลก พชร':['แพ้ Brawl 10 ครั้งด้วยพชร (มุกนี้ขำคนอื่น)',B=>[v(B,'l'),10],'mBrawl'],
+ 'นักมายากล คุณานนท์':['หลบการโจมตี 30 ครั้งด้วยคุณานนท์',B=>[v(B,'dodge'),30],'mBrawl'],
+ 'White King ภูมิพัฒน์':['ชนะ Brawl ติดกัน 10 ครั้งด้วยภูมิพัฒน์',B=>[v(B,'best'),10],'mBrawl'],
+ 'จอมเวทสายฟ้า ปัณณธร':['ไปถึงชั้น 3 ในดันเจี้ยน',(B,X)=>[+(X.dg.best||0),3],'dg'],
+ 'HR สิรภพ':['ใช้ตัวละครต่างกัน 20 ตัวใน Brawl',()=>[QS.used.length,20],'mBrawl'],
+ 'Game Master บุญกัญจน์':['จบ Kardia ฉากจบใดก็ได้',(B,X)=>[Object.keys(X.kd).length?1:0,1],'mRPG'],
+ 'Shaolin อิทธิพัทธ์':['ชนะ Brawl โดยโดนดาเมจไม่เกิน 10% ของ HP',B=>[v(B,'clean'),1],'mBrawl'],
+ 'ดีว่า พรหมพิริยะ':['ชนะ 5 ครั้งโดยจบด้วย HP มากกว่า 80%',B=>[v(B,'hp80'),5],'mBrawl'],
+ 'Titan ดุลยวัต':['ทำดาเมจรวม 10,000 ด้วยดุลยวัต',B=>[v(B,'dmg'),10000],'mBrawl'],
+ 'นักมวย นที':['ชนะ 10 ครั้งโดยไม่ได้ใช้อัลติ',B=>[v(B,'ultless'),10],'mBrawl'],
+ 'โฟร์แมน ขจรศักดิ์':['ทำดาเมจรวม 3,000 ด้วยขจรศักดิ์',B=>[v(B,'dmg'),3000],'mBrawl'],
+ 'หน่วยจู่โจมทางน้ำ อิทธิพัทธ์':['ชนะ Brawl ภายใน 60 วินาที',B=>[v(B,'fast'),1],'mBrawl'],
+ 'ผบ.สนาม วิศเวศ':['ชนะ Brawl แบบทีม 3 ครั้ง',B=>[v(B,'team'),3],'mBrawl'],
+ 'ซุปตาร์ รุ่งรดิศ':['ดาเมจสูงสุดในแมตช์ (MVP) 5 ครั้ง',B=>[v(B,'mvp'),5],'mBrawl'],
+ 'ดิ่งพสุธา พีรณัฐ':['ไปถึง Tower ชั้น 10',(B,X)=>[X.tw,10],'mTower'],
+ 'หมอสมอง ปาลินธน์':['ฟื้นเลือดรวม 2,000 ด้วยปาลินธน์',B=>[v(B,'heal'),2000],'mBrawl'],
+ 'โดดร่ม ภารุจ':['ชนะหลังเหลือเลือดต่ำกว่า 10%',B=>[v(B,'low'),1],'mBrawl'],
+ 'อัศวินดาบแดง ภารุจ':['ไปถึง Tower ชั้น 15',(B,X)=>[X.tw,15],'mTower'],
+ 'คอนเสิร์ต ธีระวิศว์':['ชนะ Brawl ติดกัน 3 ครั้งด้วยธีระวิศว์',B=>[v(B,'best'),3],'mBrawl'],
+ 'นักเดินป่า ศุภกฤต':['เล่นดันเจี้ยน 5 รอบ',(B,X)=>[+(X.dg.runs||0),5],'dg'],
+ 'มาราธอน นันทวัชร์':['ลง Brawl 30 แมตช์ด้วยนันทวัชร์',B=>[v(B,'n'),30],'mBrawl'],
+ 'มือเบส จุฑาภัทร':['ชนะ Brawl 2v2',B=>[v(B,'duo'),1],'mBrawl'],
+ 'นักแข่ง จุฑาภัทร':['ชนะ Brawl ที่ความเร็ว ×2 ขึ้นไป',B=>[v(B,'x2'),1],'mBrawl'],
+ 'Pachara Pedro':['ชนะ Brawl ออนไลน์',B=>[v(B,'online'),1],'mNetB'],
+ 'เชียงใหม่ ศตายุ':['เปิดเกม 7 วันที่ต่างกัน',()=>[QS.days.length,7],null],
+ 'นักกิน กันตพิชญ์':['เก็บไอเทมในสนาม 50 ชิ้นด้วยกันตพิชญ์',B=>[v(B,'pu'),50],'mBrawl'],
+ 'ขี้เกียจ กันตพิชญ์':['ชนะโดยยืนนิ่งรวม 20 วินาที',B=>[v(B,'still'),1],'mBrawl'],
+ 'หัวหน้ากลุ่ม ปณิกต์':['ชนะ Lane War',(B,X)=>[+(X.lw.wins||0),1],'lw'],
+ 'ผบ.รถถัง บูรพา':['รับดาเมจรวม 5,000 ด้วยบูรพา',B=>[v(B,'taken'),5000],'mBrawl'],
+ 'ทหารเรือ พร้อม':['ไปถึงชั้น 5 ในดันเจี้ยน',(B,X)=>[+(X.dg.best||0),5],'dg'],
+ 'คริสต์มาส ภูมิ':['เปิดเกมในเดือนธันวาคม 5 วัน',()=>[QS.dec.length,5],null],
+ 'เมด ปณิธิ':['ทำโพยรายวัน 5 ครั้ง',(B,X)=>[X.daily,5],null],
+ 'ผู้กำกับ ปรินทร์':['เล่น Kardia ถึงบทที่ 2',(B,X)=>[Math.min(2,+(X.kd1.ch||0)),2],'mRPG'],
+ 'อีสาน ณัฐพล':['ชนะ Brawl 10 ครั้งด้วยณัฐพล',B=>[v(B,'w'),10],'mBrawl'],
+ 'เหรัญญิก อิทธิพัทธ์':['ชนะ Brawl 15 ครั้งด้วยอิทธิพัทธ์',B=>[v(B,'w'),15],'mBrawl'],
+ 'นักเทรด ทศธรรมรังสี':['ชนะหลังจากเลือดตามหลังคู่แข่ง',B=>[v(B,'behind'),1],'mBrawl'],
+ 'ศัลยแพทย์ พีรภาพ':['จบ Roguelite 1 รอบ',(B,X)=>[X.rg,1],'mRogue'],
+ 'หน่วยรบพิเศษ พชร':['ชนะ 5 ครั้งในแมพไฟดับ (หรือใช้รหัส)',B=>[v(B,'dark'),5],'mBrawl'],
+ 'EOD อิทธิพัทธ์':['รอดจากสกิล/อัลติศัตรู 40 ครั้ง (หรือใช้รหัส)',B=>[v(B,'abHit'),40],'mBrawl'],
+ 'Alex the XVI':['ชนะติดกัน 3 ครั้งด้วยภูชิสส์กานต์ (หรือใช้รหัส)',B=>[v(B,'best'),3],'mBrawl'],
+ 'ทะเลทราย ปวีร์':['อยู่รอดใน Brawl แมตช์เดียวนาน 3 นาที (หรือใช้รหัส)',B=>[v(B,'long'),1],'mBrawl']
+};
+const QK=()=>Object.keys(Q).filter(n=>byName(n));
+Q[GRADER]=['ปลดล็อกทุกร่าง + Tower ชั้น 20 + จบ Roguelite + จบ The Last Thread + จบ he.exe',(B,X)=>{const others=QK().filter(n=>n!==GRADER),un=others.filter(isUn).length;const ach=(()=>{try{return [superOn(),farmOn(),agentOn(),docOn(),cxOn()].filter(Boolean).length}catch(e){return 0}})();
+ const parts=[un/others.length,ach/5,Math.min(1,X.tw/20),X.rg,(X.lt.endings&&Object.keys(X.lt.endings).length)?1:0,X.hx?1:0];return [Math.floor(parts.reduce((a,b)=>a+b,0)/parts.length*100),100]},null];
+Q[TALLY]=['ไปถึงฉากจบ "Pen" ของ Kardia',(B,X)=>[X.kd.pen?1:0,1],'mRPG'];
+V27.Q=Q;
+function qProg(n){const q=Q[n];if(!q)return null;let r=[0,1];try{r=q[1](BS(base(n)),ext())}catch(e){}return {d:q[0],c:Math.min(r[0],r[1]),m:r[1],ok:r[0]>=r[1],go:q[2]}}
+V27.qProg=qProg;
+/* achievement-form descriptions */
+const ACHF={'อัศวินทมิฬ พชร':'ได้ครบทุกเหรียญตรา','ชาวนา พชร':'ได้เหรียญตราตามจำนวน (ชาวนา)','สายลับ กันตพิชญ์':'ได้เหรียญตรา 30 อัน','จอห์นนี่ เรือ':'รางวัลตัวลับ (การ์ดแพทย์)','บูตัวจริง':'รางวัลตัวลับ (Codex)','The special 21 ภารุจ':'รางวัลตัวลับ (Codex)','LGTV ปาลิน':'รางวัลตัวลับ (Codex)','คู่ใจเกเร ภูมิพัฒน์':'รหัสลับ BLACKESTKNIGHT'};
+const lockTxt=n=>{const p=qProg(n);if(p)return p;return {d:ACHF[n]||'รางวัลพิเศษ',c:0,m:1,ok:false,go:null}};
+
+/* unlock + reveal queue */
+const RVQ=[];let rvOn=0;
+function unlockForm(n,quiet){try{const u=secRaw();if(!u.includes(n)){secSave(u.concat([n]),1);const s=achGet('secNat',[]);if(!s.includes(n)){s.push(n);achSet('secNat',s)}}}catch(e){console.warn(e)}_avail=null;if(!quiet){RVQ.push(n);rvNext()}}
+function qCheck(quiet){let any=0;for(const n of Object.keys(Q)){if(!byName(n)||isUn(n))continue;const p=qProg(n);if(p&&p.ok){unlockForm(n,quiet);any=1}}if(any)try{achCheck(1)}catch(e){}return any}
+V27.qCheck=qCheck;
+
+/* ================= 4 · secret page = uniques only; forms join their classmate ================= */
+/* new forms come from quests, not from the achievement-count drip */
+try{const _so=secOrder;secOrder=function(){return _so.apply(this,arguments).filter(n=>!Q[n])}}catch(e){}
+const _inCat=inCat;
+inCat=function(p,c){if(!p)return false;if(c==='ลับ')return !!p.uniq;if(p.uniq)return false;const b=FAM_OF[p.name];if(b&&b!==p.name)return false;return _inCat(p,c)};
+/* character card screen: classmates show their forms as tabs above the card (like the old secret tab) */
+Object.keys(FAMS).forEach(b=>{if(!FAM_OF[b])FAM_OF[b]=b});
+famOpen=function(){return new Set(ALLP().map(p=>p.name))};
+try{const _fh=famHint;famHint=function(p){try{if(p){const L=lockTxt(p.name);if(L)return (Q[p.name]?'📜 เควสต์: ':'🏅 ')+L.d+(L.m>1?` · ${L.m>=100?Math.floor(L.c)+'%':Math.floor(L.c).toLocaleString()+'/'+L.m.toLocaleString()}`:'')}}catch(e){}return _fh.apply(this,arguments)}}catch(e){}
+const _tc=tabCounts;tabCounts=function(){const r=_tc.apply(this,arguments);try{const b=tabs.find(x=>x.dataset.c==='ลับ');if(b)b.querySelector('small').textContent='('+ALLP().filter(p=>p.uniq).length+' คน)'}catch(e){}return r};
+/* daily free form + advent trial */
+function trialForms(){const L=QK().filter(n=>n!==GRADER&&n!==TALLY&&!isUn(n));const out=[];if(L.length){const d=Math.floor((Date.now()+7*36e5)/864e5);out.push(L[d%L.length])}
+ const A=advTrial();if(A&&!isUn(A)&&!out.includes(A))out.push(A);return out}
+V27.trial=trialForms;
+function order(list){const pos={};list.forEach((p,i)=>{pos[p.name]=i});const key=p=>{const b=FAM_OF[p.name];return b&&pos[b]!=null?pos[b]+.5:pos[p.name]};return list.slice().sort((a,b)=>key(a)-key(b))}
+ALLP=function(){const L=_ALLP.apply(this,arguments);try{trialForms().forEach(n=>{const p=byName(n);if(p&&!L.includes(p)){p.trial=1;L.push(p)}});return order(L)}catch(e){return L}};
+draftPool=function(){const L=_draft.apply(this,arguments);try{trialForms().forEach(n=>{const p=byName(n);if(p&&!L.includes(p)){p.trial=1;L.push(p)}})}catch(e){}return L};
+
+/* ================= 5 · pick tiles: ⇄ cycle incl. locked forms, last pick remembered ================= */
+const REM=LSg('g49form',{}),CYC={};
+const idx=t=>{const m=/(\d+)$/.exec(t.dataset.v||t.dataset.i||'');return m?+m[1]:-1};
+const stars=n=>{const w=+(QS.f[n]||0);return w>=75?3:w>=30?2:w>=10?1:0};
+V27.stars=stars;
+function restack(root){if(!root||!root.querySelectorAll)return;const flat=(PK.q||'').trim()||PK.role!=='all';
+ root.querySelectorAll('.sim-pick,.dr-grid').forEach(g=>{
+  const Tl=[...g.querySelectorAll('[data-pn]')];g.querySelectorAll('.fam-c,.v27lk,.v27st,.v27tr').forEach(b=>b.remove());Tl.forEach(t=>{t.classList.remove('fam-h','v27-locked')});
+  Tl.forEach(t=>{const p=RGP[idx(t)];if(!p)return;if(p.trial&&!isUn(p.name))t.insertAdjacentHTML('beforeend','<span class="v27tr">🌟 ทดลองวันนี้</span>');const s=stars(p.name);if(s)t.insertAdjacentHTML('beforeend',`<span class="v27st">${'⭐'.repeat(s)}</span>`)});
+  if(flat)return;
+  const G={};Tl.forEach(t=>{const p=RGP[idx(t)];if(!p||p.uniq)return;const b=base(p.name);(G[b]=G[b]||[]).push(t)});
+  const lockedOK=!g.closest('[data-nolk]');
+  for(const b in G){const M=G[b].sort((x,y)=>(+x.style.order||0)-(+y.style.order||0));
+   const have=new Set(M.map(t=>RGP[idx(t)].name));const LK=lockedOK?(FAMS[b]||[]).filter(n=>!have.has(n)&&byName(n)):[];
+   const C=M.map(t=>({t})).concat(LK.map(n=>({lk:n})));if(C.length<2)continue;
+   let v=M.findIndex(t=>t.classList.contains('on'));
+   if(v<0){if(CYC[b]!=null)v=Math.min(CYC[b],C.length-1);else{const r=C.findIndex(c=>c.t&&RGP[idx(c.t)].name===REM[b]);v=r>=0?r:0}}
+   const show=C[v].t||M[0];M.forEach(t=>{if(t!==show)t.classList.add('fam-h')});show.style.order=M[0].style.order;
+   if(C[v].lk){const n=C[v].lk,p=byName(n),L=lockTxt(n);show.classList.add('v27-locked');show.dataset.lk27=n;
+    show.insertAdjacentHTML('beforeend',`<span class="v27lk"><img src="${E(thumbSrc(p))}" alt=""><b>🔒 ${E(secDN(p)||n)}</b><small>${E(L.d)}</small><i><u style="width:${Math.round(L.c/L.m*100)}%"></u></i></span>`)}else{delete show.dataset.lk27}
+   const c=document.createElement('span');c.className='fam-c';c.textContent='⇄ '+(v+1)+'/'+C.length;c.setAttribute('role','button');c.setAttribute('aria-label','สลับร่าง');
+   c.onclick=e=>{e.stopPropagation();e.preventDefault();CYC[b]=(v+1)%C.length;restack(root)};show.appendChild(c)}
+ })}
+const _pk=pkApply;pkApply=function(root){const r=_pk.apply(this,arguments);try{restack(root)}catch(e){console.warn('v27 stack',e)}return r};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-pn]');if(!t)return;
+ if(t.classList.contains('v27-locked')&&!e.target.closest('.fam-c')){e.stopPropagation();e.preventDefault();qbOpen(t.dataset.lk27);return}
+ const p=RGP[idx(t)];if(p&&FAM_OF[p.name]!==undefined||p&&FAMS[p.name]){const b=base(p.name);REM[b]=p.name;delete CYC[b];LSs('g49form',REM)}},true);
+
+/* ================= 6 · Brawl hooks: stats, kits, pairs, AI, big map ================= */
+const SIGX={};
+const _dmg=brDmg;
+brDmg=function(src,tgt,amt,kind,o){
+ try{if(BR&&src&&tgt&&src!==tgt&&src.s!==tgt.s&&amt>0){
+  const sn=src.p.name,tn=tgt.p.name;src.q=src.q||{};tgt.q=tgt.q||{};
+  if(tgt.st&&tgt.st.inv>0){tgt.q.dodge=(tgt.q.dodge||0)+1}
+  if(kind==='ab'||kind==='ult')tgt.q.abHit=(tgt.q.abHit||0)+1;
+  if(tgt.v27F>T())amt*=1.5;
+  if(tgt.v27cnt>T())amt*=1.2;
+  if(SIGX[sn]&&SIGX[sn].out&&kind!=='dot'&&kind!=='self')amt=SIGX[sn].out(src,tgt,amt,kind);
+  if(SIGX[tn]&&SIGX[tn].in&&kind!=='self'){const a2=SIGX[tn].in(tgt,src,amt,kind);if(a2===0){tgt.q.dodge=(tgt.q.dodge||0)+1;return}amt=a2}
+  pals(tgt).forEach(h=>{if(h.p.name==='HR สิรภพ')amt*=.9});
+  /* pair interactions */
+  const bs=base(sn),bt=base(tn);
+  if(src.v27riv===tgt)amt*=1.1;
+  if(sn==='Shaolin อิทธิพัทธ์'&&src.v27combo&&src.v27combo.t===tgt&&T()-src.v27combo.at<1)amt*=1.3;
+  if(sn==='นักมวย นที'){const sh=BR.f.find(h=>h.s===src.s&&h.p.name==='Shaolin อิทธิพัทธ์'&&live(h));if(sh)sh.v27combo={t:tgt,at:T()}}
+  if(sn==='จอมเวทสายฟ้า ปัณณธร'&&tgt.st&&tgt.st.frz>0&&BR.f.some(h=>h.s===src.s&&h.p.name==='White King ภูมิพัฒน์'&&live(h))){amt*=1.4;pop(tgt,'💎 แตก!','#bae6fd',13)}
+  if(tn==='Shaolin อิทธิพัทธ์'&&bs==='ปัณณธร ยุคันตพรพงษ์'&&Math.random()<.5){pop(tgt,'🙏 ปัดสายฟ้า','#fde68a',13);_dmg.call(this,tgt,src,amt*.8,'refl',{raw:1});return}
+  /* Grader re-evaluation */
+  if(tn===GRADER&&!tgt.v27rev&&amt>=tgt.hp){tgt.v27rev=1;tgt.hp=Math.round(tgt.mx*.4);tgt.st.inv=Math.max(tgt.st.inv||0,1.2);pop(tgt,'📝 re-evaluating…','#fca5a5',16);return}
+ }}catch(e){console.warn('v27 dmg',e)}
+ return _dmg.apply(this,[src,tgt,amt,kind,o])};
+const _eff=brEff;
+brEff=function(f,e,m){const r=_eff.apply(this,arguments);try{if(BR&&f&&f.k){const n=f.p.name;f.q=f.q||{};if(e===f.k.ul.e){f.q.ult=(f.q.ult||0)+1;SIGX[n]&&SIGX[n].ult&&SIGX[n].ult(f)}if(e===f.k.ab.e){SIGX[n]&&SIGX[n].ab&&SIGX[n].ab(f)}}}catch(er){console.warn('v27 eff',er)}return r};
+const _heal=brHeal;brHeal=function(f,n){if(BR&&BR.big)n*=.75;return _heal.call(this,f,n)};
+const _foe=brFoe;brFoe=function(f){const g=_foe.apply(this,arguments);try{const r=f.v27riv;if(r&&live(r)&&g&&r!==g&&D(f,r)<D(f,g)*2.2)return r}catch(e){}return g};
+/* per-form signatures */
+const hitN=(f)=>{f.q=f.q||{};f.q.hn=(f.q.hn||0)+1;return f.q.hn};
+SIGX['ซานต้า ภูดิศ']={ab:f=>{const a=pals(f).concat([f]).sort((p,q)=>p.hp/p.mx-q.hp/q.mx)[0];for(let i=0;i<2;i++)BR.pu.push({x:Math.max(30,Math.min(BR_W-30,a.x+(Math.random()-.5)*90)),y:Math.max(30,Math.min(BR_W-30,a.y+(Math.random()-.5)*90)),k:'food'});pop(a,'🎁 ของขวัญ!','#86efac')}};
+SIGX['กำนัน หฤษฎ์']={out:(f,t,a)=>t.st&&(t.st.conf||t.st.slow||t.st.sl3)?a*1.25:a};
+SIGX['ตัวตลก พชร']={out:(f,t,a)=>{if(Math.random()<.15&&t.st){t.st.conf=Math.max(t.st.conf||0,1);pop(t,'🤡','#fde047',18)}return a}};
+SIGX['นักมายากล คุณานนท์']={in:(f,s,a)=>{if(Math.random()<.2){pop(f,'🎩 หลบ!','#f0abfc');return 0}return a}};
+SIGX['White King ภูมิพัฒน์']={in:(f,s,a)=>a*.85,out:(f,t,a)=>{if(Math.random()<.1&&t.st&&!t.st.inv){t.st.frz=Math.max(t.st.frz||0,.4);pop(t,'❄️','#e0f2fe',16)}return a}};
+SIGX['จอมเวทสายฟ้า ปัณณธร']={out:(f,t,a,k)=>{if(hitN(f)%4===0){const o=foes(f).filter(e=>e!==t).sort((p,q)=>D(p,t)-D(q,t))[0];if(o){_dmg.call(null,f,o,a*.5,'ps',{raw:1});pop(o,'⚡ ต่อ!','#93c5fd',13)}}return a}};
+SIGX['Game Master บุญกัญจน์']={};
+SIGX['Shaolin อิทธิพัทธ์']={in:(f,s,a,k)=>{if(k!=='ult'&&Math.random()<.2){pop(f,'🙏 ปัด!','#fde68a');try{_dmg.call(null,f,s,a*.6,'refl',{raw:1})}catch(e){}return 0}return a}};
+SIGX['ดีว่า พรหมพิริยะ']={out:(f,t,a)=>f.hp/f.mx>.8?a*1.2:a};
+SIGX['นักมวย นที']={out:(f,t,a)=>{if(hitN(f)%3===0&&t.st&&!t.st.inv){t.st.frz=Math.max(t.st.frz||0,.4);pop(t,'🥊 มึน','#fca5a5')}return a}};
+SIGX['Titan ดุลยวัต']={ult:f=>{foes(f).forEach(e=>{if(base(e.p.name)==='นที ศรีหิรัญพัลลภ'){f.st.frz=Math.max(f.st.frz||0,1);pop(e,'🥊 สวนกลับ!','#fca5a5',15)}else if(D(f,e)<220&&!e.st.inv){e.st.frz=Math.max(e.st.frz||0,1);}})}};
+SIGX[GRADER]={out:(f,t,a)=>a*(BR.big?1.1:1.25),ult:f=>{foes(f).forEach(e=>{if(e.v27F>T()){_dmg.call(null,f,e,80,'ps',{raw:1});pop(e,'🟥 REJECTED','#ef4444',16)}else{e.v27F=T()+4;pop(e,'F','#ef4444',22)}})}};
+SIGX[TALLY]={out:(f,t,a)=>{t.v27tl=(t.v27tl||0)+1;if(t.v27tl%5===0){t.v27cnt=T()+5;t.st.slow=Math.max(t.st.slow||0,3);pop(t,'┼┼┼┼ counted','#fcd34d',13)}return a},
+ ab:f=>{foes(f).forEach(e=>{if(D(f,e)<170&&!e.st.inv){e.st.frz=Math.max(e.st.frz||0,1);pop(e,'🖋️','#fcd34d')}})},
+ ult:f=>{const e=foes(f).sort((p,q)=>(q.v27tl||0)-(p.v27tl||0))[0];if(e){e.st.frz=Math.max(e.st.frz||0,4);e.st.inv=Math.max(e.st.inv||0,4);e.v27fade=T()+4;pop(e,'👁️ un-remembered','#e5e7eb',14)}}};
+function graderScale(f){if(BR.big)return;let mh=0,md=0,ms=1;for(const n in BR_K){if(n===GRADER)continue;const k=BR_K[n];if(k&&k.wp&&+k.wp.d)md=Math.max(md,+k.wp.d);if(k&&+k.sp)ms=Math.max(ms,+k.sp)}
+ for(const n in BR_HP)if(n!==GRADER)mh=Math.max(mh,+BR_HP[n]||0);try{RGP.forEach(p=>{if(p.name!==GRADER&&!p.npc)mh=Math.max(mh,brHP0(p))})}catch(e){}
+ const cm=f.mx/(BR_HP[GRADER]||1500);f.mx=Math.round(Math.max(f.mx,mh*1.15*cm));f.hp=f.mx;f.sp=Math.min(1.7,Math.max(f.sp||1,ms*1.15));f.w=Object.assign({},f.w,{d:Math.round(Math.max(f.w.d,md*1.15))})}
+/* step */
+const _step=brStep;
+brStep=function(dt){const B=BR;const pu0=B&&B.pu?B.pu.slice():null;const r=_step.apply(this,arguments);
+ try{if(!B||B!==BR||B.sim)return r;
+  if(!B.v27i){B.v27i=1;v27init(B)}
+  B.f.forEach(f=>{if(!f.p)return;f.q=f.q||{};if(f.hp>0){const rt=f.hp/f.mx;f.q.min=Math.min(f.q.min==null?1:f.q.min,rt);
+   const mv=f.q.lx==null?9:Math.hypot(f.x-f.q.lx,f.y-f.q.ly);f.q.lx=f.x;f.q.ly=f.y;if(mv<.15)f.q.still=(f.q.still||0)+dt;
+   const fo=B.f.filter(e=>e.s!==f.s&&e.hp>0);if(fo.length&&fo.every(e=>e.hp/e.mx>rt+.3))f.q.behind=1}
+   const n=f.p.name;
+   if(n===GRADER&&live(f)){f.q.gT=(f.q.gT||0)-dt;if(f.q.gT<=0){f.q.gT=3;const e=brFoe(f);if(e&&live(e)){const g=['A','B','C','D','F','F'][Math.floor(Math.random()*6)];
+     if(g==='F'){if(base(e.p.name)==='บุญกัญจน์ อร่ามรุ่งโรจน์'&&Math.random()<.35){pop(e,'🎲 NAT 20 · overruled → A','#fde68a',13);e.bDmg=(e.bDmg||1)*1.05}else{e.v27F=T()+4;e.abT=Math.max(e.abT||0,3);pop(e,'F','#ef4444',22)}}else pop(e,g,'#e5e7eb',16)}}}
+   if(n==='Titan ดุลยวัต'&&live(f)){f.r=Math.max(f.r,36);if(f.st.frz>0&&!f.q.imm){f.q.imm=1;f.st.frz=0;pop(f,'🧱 ไม่สะเทือน','#fdba74')}}
+   if(f.v27syn&&live(f)&&live(f.v27syn)){const p=f.v27syn,d=D(f,p);if(d>240){const ax=(p.x-f.x)/d,ay=(p.y-f.y)/d;f.vx=f.vx*.97+ax*.03;f.vy=f.vy*.97+ay*.03;const L=Math.hypot(f.vx,f.vy)||1;f.vx/=L;f.vy/=L}}
+  });
+  if(pu0&&B.pu&&B.pu.length<pu0.length){pu0.filter(u=>!B.pu.includes(u)).forEach(u=>{let b=null,bd=1e9;B.f.forEach(f=>{if(f.hp>0){const d=Math.hypot(f.x-u.x,f.y-u.y);if(d<bd){bd=d;b=f}}});if(b&&bd<90){b.q=b.q||{};b.q.pu=(b.q.pu||0)+1}})}
+  if(B.big){['fx','pj','booms','rings'].forEach(k=>{const a=B[k];if(Array.isArray(a)&&a.length>(B.lite?90:160))a.splice(0,a.length-(B.lite?90:160))})}
+ }catch(e){console.warn('v27 step',e)}return r};
+function v27init(B){
+ B.f.forEach(f=>{f.q=f.q||{};if(f.p.name===GRADER)graderScale(f);
+  if(f.p.name==='Game Master บุญกัญจน์'&&!B.v27roll){B.v27roll=1;const d=1+Math.floor(Math.random()*20);const mul=d===20?1.25:d===1?.95:1+d/200;B.f.filter(h=>h.s===f.s).forEach(h=>h.bDmg=(h.bDmg||1)*mul);try{brBan(`🎲 d20 = ${d}${d===20?' · NAT 20!':d===1?' · nat 1…':''}`,'#fde68a')}catch(e){}}
+  if(B.big){f.mx=Math.round(f.mx*1.3);f.hp=f.mx;if(f.bench){f.bench=false}}});
+ if(B.big){[0,1].forEach(s=>{const L=B.f.filter(f=>f.s===s);L.forEach((f,k)=>{f.x=BR_W*(s?.78:.22);f.y=BR_W*(.3+.4*(L.length>1?k/(L.length-1):.5))})});try{B.f.forEach(f=>f.abT=Math.min(f.abT||0,2))}catch(e){}}
+ B.f.forEach(f=>{const b=base(f.p.name);const rv=RIV27[b];if(rv){const o=B.f.find(e=>e.s!==f.s&&base(e.p.name)===rv);if(o)f.v27riv=o}const sy=SYN27[b];if(sy){const o=B.f.find(e=>e.s===f.s&&e!==f&&base(e.p.name)===sy);if(o)f.v27syn=o}});
+}
+/* results */
+const _end=brEnd;
+brEnd=function(w){const B=BR,was=B&&B.over;const r=_end.apply(this,arguments);
+ try{if(!B||was||B.sim||B.replay||!B.f)return r;const dbl=advBoost()?2:1;
+  const mvp=B.f.slice().sort((a,b)=>(b.dealt||0)-(a.dealt||0))[0];
+  B.f.forEach(f=>{if(!f.p||f.p.npc)return;const n=f.p.name,b=base(n),S=BS(b),q=f.q||{};const won=w===f.s;
+   const add=(k,x)=>{S[k]=(S[k]||0)+(x==null?1:x)*dbl};
+   S.n=(S.n||0)+1;add('dmg',Math.round(f.dealt||0));add('heal',Math.round(f.healed||0));add('taken',Math.round(f.taken||0));add('dodge',q.dodge||0);add('pu',q.pu||0);if(f.hp>0)add('abHit',q.abHit||0);
+   if(B.time>=180&&f.hp>0)add('long');
+   if(!QS.used.includes(n))QS.used.push(n);
+   if(won){add('w');S.str=(S.str||0)+1;S.best=Math.max(S.best||0,S.str);QS.f[n]=(QS.f[n]||0)+1;
+    if((q.min??1)<.1)add('low');if(!q.ult)add('ultless');if((f.taken||0)<=f.mx*.1)add('clean');if(B.time<60)add('fast');if(f.hp/f.mx>.8)add('hp80');
+    if(B.opt&&B.opt.net)add('online');if(B.n===2)add('duo');if(B.n>1)add('team');if(B.map==='dark')add('dark');if(BR_SPEED>=2)add('x2');if(q.behind)add('behind');if((q.still||0)>=20)add('still');
+    if(f.v27riv&&f.v27riv.hp<=0)QS.rivW=(QS.rivW||0)+1;
+    const st=stars(n),pv=(QS.f[n]-1)>=75?3:(QS.f[n]-1)>=30?2:(QS.f[n]-1)>=10?1:0;if(st>pv)setTimeout(()=>{try{uiToast(`${'⭐'.repeat(st)} Mastery · ${secDN(f.p)||n}${st===3?' · กรอบทอง':''}`)}catch(e){}},1800)}
+   else if(w===0||w===1){S.str=0;add('l')}
+   if(f===mvp&&won)add('mvp')});
+  qsave();setTimeout(()=>{qCheck();try{achCheck()}catch(e){}},2400)}catch(e){console.warn('v27 end',e)}return r};
+
+/* ================= 7 · rivals & synergies for all 58 ================= */
+const RV=[
+ ['รัญชน์ เทวาขลาอังกูร','บุญกัญจน์ อร่ามรุ่งโรจน์',{n:'ตัดเกรดกลางกระดาน',ic:'📝',e:{dmgUp:[1.5,4],confuse:1}},{n:'ทอยหนีเกรด F',ic:'🎲',e:{coin:[{invuln:1.5},{nuke:40}]}},'Grade: F.','Roll for initiative.'],
+ ['ดุลยวัต เสรีวัฒนา','นที ศรีหิรัญพัลลภ',{n:'ทำงานไม่พัก',ic:'💼',e:{dmgUp:[1.4,5],shield:60}},{n:'มุกกลางประชุม',ic:'😂',e:{confuse:1.5,slow:2}},'งานยังไม่เสร็จ อย่ามาเล่น','เครียดไปไหมพี่ หัวเราะหน่อย'],
+ ['ภูมิพัฒน์ จิตการค้า','พรหมพิริยะ อัครเศรษฐโชติ',{n:'แสงเย็น',ic:'❄️',e:{freeze:1,slow:2}},{n:'ปรอทแตก',ic:'😤',e:{dmgUp:[1.6,3],dash:1.5}},'ใจเย็นๆ ก่อนนะ','เย็นอะไร ร้อนจะตายอยู่แล้ว!'],
+ ['คุณานนท์ เริงทรง','พชร เพชรโชติ',{n:'เล่นกลหนี',ic:'🎩',e:{tele:1,invuln:1}},{n:'โผล่จากเงา',ic:'🌑',e:{dash:1.5,multiHit:[3,12]}},'ฉันรอดทุกครั้งแหละ','รอดจากเงาไม่ได้หรอก'],
+ ['อิทธิพัทธ์ ธีราวัฒนานนท์','ปัณณธร ยุคันตพรพงษ์',{n:'ฝ่ามือจริงจัง',ic:'🤚',e:{multiHit:[3,14]}},{n:'ปิดกล้องร่ายเวท',ic:'🔯',e:{tele:1,shoot:[4,16]}},'ตั้งใจหน่อย','ขอไม่เปิดกล้องนะ'],
+ ['ภูดิศ แก้วภักดี','ภูมิ แสงทอง',{n:'ประสานงานด่วน',ic:'📞',e:{dash:2,heal:60}},{n:'งานล้นโต๊ะ',ic:'📄',e:{slow:3,shoot:[5,14]}},'เดี๋ยวผมประสานให้','งานผมยังไม่เสร็จเลย!'],
+ ['สิรภพ อัฒพันธ์','ปรินทร์ นวลศิริ',{n:'ทำงานเป็นทีม',ic:'🤝',e:{shield:80,dmgUp:[1.3,4]}},{n:'ย้อนเวลา',ic:'⏳',e:{rewind:3,invuln:1}},'ทีมเราต้องไปด้วยกัน','เดี๋ยวผมย้อนไปแก้ก่อน'],
+ ['หฤษฎ์ คงคาหลวง','ปณิกต์ เกียรติยุทธชาติ',{n:'บลัฟ',ic:'🃏',e:{confuse:1.5,nuke:40}},{n:'OT ไม่เลิก',ic:'⏰',e:{dmgUp:[1.4,5]}},'เชื่อผมสิ ผมไม่โกหก','คืนนี้ทำต่ออีกนิด'],
+ ['ภารุจ ตั้งเทียนทอง','พีรณัฐ เดชสุทธาชีพ',{n:'ว่ายแซง',ic:'🏊',e:{dash:2.5,invuln:1}},{n:'ทำตัวเป็นแบบอย่าง',ic:'🎖️',e:{shield:90,heal:50}},'ตามน้ำมาให้ทันนะ','ดูเป็นตัวอย่างไว้'],
+ ['พีรภาพ เข็มทอง','ชัยวัฒน์ แซ่ตั้ง',{n:'จำทุกเคส',ic:'🧠',e:{copyAb:1,dmgUp:[1.4,3]}},{n:'หัวหน้าทีมผ่าตัด',ic:'🩺',e:{healPct:.15,nuke:40}},'เคสนี้ผมจำได้','ห้องผ่าตัดนี้ใครคุม?'],
+ ['ศิวัจน์ วัฒนะศรีพงษ์','สิริกร ปิติเจริญกุล',{n:'แฮ็กผ่านมือถือ',ic:'📱',e:{confuse:1.5,shoot:[3,16]}},{n:'ปิดเครื่องรีสตาร์ท',ic:'💻',e:{freeze:1,nuke:35}},'มือถือผมแรงกว่า','ลอง Ctrl+Alt+Del ดูไหม'],
+ ['ปวีร์ วิลาศชัยเจริญ','สรวิชญ์ เอื้อสุกิจวัฒนา',{n:'เป็นกลางทุกฝ่าย',ic:'⚖️',e:{equalize:1,invuln:1}},{n:'อัจฉริยะขี้โมโห',ic:'🔥',e:{dmgUp:[1.8,3],selfDmg:15}},'ผมไม่เลือกข้างนะ','เลือกสักทีได้ไหม!'],
+ ['ยศกร ชวรัตนานันท์','ภัทรวิชญ์ คุ้มเปลี่ยน',{n:'เรียกแก๊ง',ic:'👬',e:{summon:[2,6,8]}},{n:'ล็อกประตูห้อง',ic:'🚪',e:{freeze:1,shield:70}},'แก๊งผมมาแล้ว','ห้องนี้ของผม'],
+ ['จุฑาภัทร ดวงจินดา','ศศิกานต์ แหวนสัมฤทธิ์',{n:'กระโดดสูง',ic:'🦘',e:{dash:1.2,multiHit:[2,16]}},{n:'ทิ้งดิ่ง',ic:'🪂',e:{tele:1,nuke:40}},'กระโดดได้สูงกว่านี้อีก','ฟ้าเป็นของฉัน'],
+ ['กัญจน์ กลินวิทยา','ฐิรกร เณรยอด',{n:'อารมณ์แปรปรวน',ic:'😤',e:{dmgUp:[1.6,3],selfDmg:10}},{n:'สงบสติ',ic:'🕊️',e:{freeze:1,healPct:.08}},'อย่ามายุ่ง วันนี้ไม่มูด','หายใจลึกๆ นะ'],
+ ['โชติพัฒน์ ศยามพรรณราย','ปาณัสม์ หอมบุตร',{n:'บัตรพ่อ',ic:'💳',e:{dmgUp:[1.5,4],shoot:[3,20]}},{n:'ขยันกว่า',ic:'📚',e:{shield:70,dmgUp:[1.3,5]}},'เดี๋ยวจ้างคนทำ','ผมทำเองเสร็จแล้ว'],
+ ['ณดณ บุญบุตตะ','สมิทธิ์ ปทุมสูติ',{n:'หล่อหยุดโลก',ic:'😎',e:{confuse:1.5,invuln:1}},{n:'แย่งซีน',ic:'💘',e:{dash:2,dmgUp:[1.4,4]}},'กล้องหันมาทางนี้','ซีนนี้ของผม'],
+ ['พร้อม สุขกิจบำรุง','ขจรศักดิ์ ดาวเรือง',{n:'แถวตรง!',ic:'🗣️',e:{freeze:1,slow:2}},{n:'ตื่นมาตบ',ic:'🏐',e:{dmgUp:[1.3,4],shoot:[2,30]}},'ตื่น! แถวตรง!','ขออีกห้านาที… แล้วตบ'],
+ ['รุ่งรดิศ บุญพงษ์','จิรรัตน์ พิสารวัฒนา',{n:'เคนโปสวน',ic:'🥋',e:{multiHit:[4,12],reflect:1}},{n:'ยิงไกล',ic:'⚽',e:{shoot:[2,36],knock:1}},'เข้ามาใกล้ๆ สิ','ยิงจากตรงนี้ก็ถึง'],
+ ['วิศเวศ ตรีวิกรม','ทศธรรมรังสี รัตนเสถียร',{n:'ไอเดียใหม่',ic:'💡',e:{shoot:[5,16],slow:2}},{n:'ไร้ที่ติ',ic:'🗿',e:{reflect:2,shield:80}},'ผมมีไอเดีย!','ไอเดียต้องเพอร์เฟกต์'],
+ ['กันตพิชญ์ ศุภนุกูลสมัย','ธีระวิศว์ พันธ์มีเชาว์',{n:'เบสกลบ',ic:'🎸',e:{slow:3,burst:[10,14]}},{n:'ร้องข่ม',ic:'🎤',e:{confuse:1.5,shoot:[4,16]}},'เบสต้องดังกว่า','เสียงร้องต้องนำ'],
+ ['บูรพา อาชากุลวาณิช','กิตติธาดา โสมรรค',{n:'ระเบิดโต้',ic:'💣',e:{bomb:[1.2,130,60]}},{n:'ระเบิดตัวเอง',ic:'💥',e:{nuke:55,selfDmg:20}},'ใครระเบิดดังกว่า','ฉันนี่แหละระเบิด'],
+ ['ภูชิสส์กานต์ ปานพรม','ปาลินธน์ โชคจินดาชัย',{n:'สวดให้ซวย',ic:'🙏',e:{confuse:1.5,healPct:.08}},{n:'ดวงกลับ',ic:'🎲',e:{coin:[{nuke:50},{selfDmg:20}]}},'ขอให้วันนี้ดวงตก','ดวงผมตกทุกวันอยู่แล้ว'],
+ ['ภาสวุฒิ ณ นคร','ภคณจิตต์ ทัศนประเสริฐ',{n:'ยิงจุดโทษ',ic:'⚽',e:{shoot:[2,38],knock:1}},{n:'ปล่อยเบลด',ic:'🌀',e:{multiHit:[4,12],dash:1}},'ประตูอยู่ตรงนั้น','Let it rip!'],
+ ['นันทวัชร์ บุญเฮง','ณัฐพล อุทรักษ์',{n:'เถียงไม่หยุด',ic:'🗯️',e:{confuse:1.5,dmgUp:[1.3,3]}},{n:'เหน่อใส่',ic:'🗣️',e:{confuse:1.5,slow:2}},'ผมยังไม่จบประโยค','ฟังสำเนียงข้อยก่อน'],
+ ['ศตายุ ไพรจรุงสิทธิ์','ศุภกฤต เนียมน้อม',{n:'พาเที่ยวกับดัก',ic:'🗺️',e:{slow:3,bomb:[1.5,110,45]}},{n:'ใจเย็นในป่า',ic:'🌲',e:{healPct:.12,shield:60}},'ไปเที่ยวกัน ตรงนี้วิวสวย','ป่าเงียบกว่าเยอะ'],
+ ['ปณิธิ โกวานิชย์','ทศพล แท่นหยู',{n:'กองทัพหนู',ic:'🐀',e:{summon:[3,4,6]}},{n:'กระต่ายกระโดด',ic:'🐰',e:{dash:2,multiHit:[3,10]}},'หนูของผมหิว','กระต่ายวิ่งเร็วกว่า'],
+ ['ธิติพงศ์ เสถียรสัมฤทธิ์','ชัยวุฒิ เกียรติผดุงกุล',{n:'ใส่เฝือก',ic:'🦴',e:{freeze:1,shield:70}},{n:'เต้นสะบัด',ic:'💃',e:{dash:2,confuse:1}},'อยู่นิ่งๆ เดี๋ยวกระดูกเคลื่อน','ห้ามฉันเต้นไม่ได้หรอก'],
+ ['อมลิน พิชญังกูร','นายเซมเบ้',{n:'พระราชเสาวนีย์',ic:'👑',e:{shield:90,dmgUp:[1.3,4]}},{n:'อ่านใจ',ic:'🧠',e:{invuln:1,confuse:1.5}},'ราชินีพูดแล้ว','ผมอ่านใจคุณออกนะ']
+];
+const SY=[
+ ['รัญชน์ เทวาขลาอังกูร','สิรภพ อัฒพันธ์','📝','ฝ่ายบุคคลกับผู้ตัดเกรด','ดาเมจ +10% · HP +10%',{dmg:1.1,hp:1.1}],
+ ['บุญกัญจน์ อร่ามรุ่งโรจน์','คุณานนท์ เริงทรง','🃏','กลไพ่ + ทอยใหม่','ชาร์จ Ult +25%',{ult:1.25}],
+ ['ดุลยวัต เสรีวัฒนา','อิทธิพัทธ์ ธีราวัฒนานนท์','🧱','ยักษ์โยนพระ','HP +15% · โล่ 60',{hp:1.15,sh:60}],
+ ['นที ศรีหิรัญพัลลภ','รุ่งรดิศ บุญพงษ์','🥋','คอมโบต่อเนื่อง','ดาเมจ +15%',{dmg:1.15}],
+ ['ภูมิพัฒน์ จิตการค้า','ปัณณธร ยุคันตพรพงษ์','💎','น้ำแข็งแตก','ดาเมจ +10% · ศัตรูรับดาเมจ +8%',{dmg:1.1},.08],
+ ['พรหมพิริยะ อัครเศรษฐโชติ','ธีระวิศว์ พันธ์มีเชาว์','🎤','Headliner','ดาเมจ +12% · ชาร์จ Ult +15%',{dmg:1.12,ult:1.15}],
+ ['ภูดิศ แก้วภักดี','ปณิธิ โกวานิชย์','🎁','ของขวัญล้างพิษ','HP +12% · โล่ 50',{hp:1.12,sh:50}],
+ ['พชร เพชรโชติ','หฤษฎ์ คงคาหลวง','🌾','หมู่บ้าน','HP +10% · ดาเมจ +8%',{hp:1.1,dmg:1.08}],
+ ['ภูมิ แสงทอง','ปณิกต์ เกียรติยุทธชาติ','⏰','ครันช์','ดาเมจ +15%',{dmg:1.15}],
+ ['ปรินทร์ นวลศิริ','ณดณ บุญบุตตะ','🎬','พระเอกของผู้กำกับ','ชาร์จ Ult +25%',{ult:1.25}],
+ ['ภารุจ ตั้งเทียนทอง','พร้อม สุขกิจบำรุง','⚓','ราชนาวี','HP +10% · ดาเมจ +10%',{hp:1.1,dmg:1.1}],
+ ['พีรณัฐ เดชสุทธาชีพ','ปาณัสม์ หอมบุตร','🎓','นักเรียนตัวอย่าง','ชาร์จ Ult +20% · โล่ 40',{ult:1.2,sh:40}],
+ ['พีรภาพ เข็มทอง','ปาลินธน์ โชคจินดาชัย','🩺','ทีมแพทย์','HP +15%',{hp:1.15}],
+ ['ชัยวัฒน์ แซ่ตั้ง','ธิติพงศ์ เสถียรสัมฤทธิ์','🦴','ออร์โธ','HP +12% · โล่ 50',{hp:1.12,sh:50}],
+ ['ศิวัจน์ วัฒนะศรีพงษ์','ศตายุ ไพรจรุงสิทธิ์','📍','GPS','ศัตรูรับดาเมจ +10%',{},.1],
+ ['สิริกร ปิติเจริญกุล','ทศธรรมรังสี รัตนเสถียร','📈','อัลกอเทรด','ดาเมจ +12%',{dmg:1.12}],
+ ['ปวีร์ วิลาศชัยเจริญ','ฐิรกร เณรยอด','🕊️','หยุดยิง','HP +12% · โล่ 60',{hp:1.12,sh:60}],
+ ['สรวิชญ์ เอื้อสุกิจวัฒนา','วิศเวศ ตรีวิกรม','💡','ระดมสมอง','ชาร์จ Ult +20% · ดาเมจ +8%',{ult:1.2,dmg:1.08}],
+ ['ยศกร ชวรัตนานันท์','ภาสวุฒิ ณ นคร','👬','สควอด','ดาเมจ +10% · HP +8%',{dmg:1.1,hp:1.08}],
+ ['ภัทรวิชญ์ คุ้มเปลี่ยน','ขจรศักดิ์ ดาวเรือง','🛏️','รูมเมทคุ้มกัน','HP +15%',{hp:1.15}],
+ ['จุฑาภัทร ดวงจินดา','ภคณจิตต์ ทัศนประเสริฐ','🏎️','สปีดรัน','ดาเมจ +12%',{dmg:1.12}],
+ ['ศศิกานต์ แหวนสัมฤทธิ์','บูรพา อาชากุลวาณิช','💣','ทิ้งระเบิดจากฟ้า','ดาเมจ +10% · ศัตรูรับดาเมจ +6%',{dmg:1.1},.06],
+ ['กัญจน์ กลินวิทยา','ชัยวุฒิ เกียรติผดุงกุล','💃','ไวบ์ดี','ชาร์จ Ult +20%',{ult:1.2}],
+ ['โชติพัฒน์ ศยามพรรณราย','กันตพิชญ์ ศุภนุกูลสมัย','🛋️','คู่ขี้เกียจ','HP +15%',{hp:1.15}],
+ ['สมิทธิ์ ปทุมสูติ','อมลิน พิชญังกูร','💘','ราชินีกับคนแอบชอบ','โล่ 70 · ดาเมจ +8%',{sh:70,dmg:1.08}],
+ ['จิรรัตน์ พิสารวัฒนา','กิตติธาดา โสมรรค','💥','ยิงจุดระเบิด','ดาเมจ +15%',{dmg:1.15}],
+ ['ภูชิสส์กานต์ ปานพรม','ศุภกฤต เนียมน้อม','🧘','เซน','HP +12% · โล่ 40',{hp:1.12,sh:40}],
+ ['นันทวัชร์ บุญเฮง','ทศพล แท่นหยู','🐇','มาราธอนกระต่าย','ดาเมจ +10% · HP +8%',{dmg:1.1,hp:1.08}],
+ ['ณัฐพล อุทรักษ์','นายเซมเบ้','🛋️','ห้องบำบัด','ชาร์จ Ult +15% · โล่ 50',{ult:1.15,sh:50}]
+];
+const RIV27={},SYN27={},RLINE={};
+RV.forEach(r=>{RIV27[r[0]]=r[1];RIV27[r[1]]=r[0];RLINE[r[0]+'|'+r[1]]=[r[4],r[5]];if(!BR_RIV.some(x=>(x[0]===r[0]&&x[1]===r[1])||(x[0]===r[1]&&x[1]===r[0])))BR_RIV.push([r[0],r[1],r[2],r[3],undefined,'v27'])});
+SY.forEach(s=>{SYN27[s[0]]=s[1];SYN27[s[1]]=s[0];if(!BR_TEAM.some(T=>T.mem.includes(s[0])&&T.mem.includes(s[1])))BR_TEAM.push({mem:[s[0],s[1]],ic:s[2],n:s[3],d:s[4],all:s[5],vul:s[6]||0,v27:1})});
+V27.RIV=RIV27;V27.SYN=SYN27;
+/* forms inherit their classmate's rivals & synergies */
+const _riv=brRival;brRival=function(){const r=_riv.apply(this,arguments);try{let add=0;for(const x of BR_RIV){if(BR.rivs.some(v=>v.r===x))continue;const a=BR.f.find(f=>base(f.p.name)===x[0]),b=a&&BR.f.find(f=>base(f.p.name)===x[1]&&f.s!==a.s);if(a&&b&&!(a.p.name===x[0]&&b.p.name===x[1])){BR.rivs.push({A:a,B:b,r:x,shown:0});add=1}}if(add)brRivChk()}catch(e){}return r};
+const _sl=brSynList;brSynList=function(ps){const o=_sl.apply(this,arguments);try{for(const T of BR_TEAM){if(o.some(y=>y.T===T||(y.T&&y.T.src===T)))continue;const m=T.mem.map(n=>ps.find(p=>base(p.name)===n));if(m.every(Boolean)&&m.some((p,i)=>p.name!==T.mem[i])){const per={};if(T.per)T.mem.forEach((n,i)=>{if(T.per[n])per[m[i].name]=T.per[n]});const T2=Object.assign({},T,{mem:m.map(p=>p.name),per,src:T});o.push({k:'team',lv:1,T:T2,mem:T2.mem,ic:T.ic,n:T.n,d:T.d})}}}catch(e){}return o};
+
+/* ================= 8 · versus screen ================= */
+const GEN={front:['ยืนตรงนี้แหละ ผ่านไปไม่ได้','รับได้ทุกดอก'],assn:['เร็วกว่าที่คิดนะ','หันหลังเมื่อไหร่ จบ'],mark:['เล็งไว้แล้ว','อยู่นิ่งๆ นะ'],blast:['บึ้มเดียวจบ','ถอยไปหน่อย'],ctrl:['เล่นตามเกมฉันนะ','งงหรือยัง?'],sup:['ทีมฉันไม่ล้มง่ายๆ','เดี๋ยวดูแลเอง'],summ:['ฉันไม่ได้มาคนเดียว','เรียกเพื่อนก่อน'],trap:['ระวังเท้านะ','เหยียบแล้วแหละ']};
+function lineFor(f,i){const n=f.p.name;const nf=NF.find(x=>x.n===n);if(nf)return nf.line;let c='front';try{c=brClassOf(f.p)}catch(e){}const L=GEN[c]||GEN.front;return L[i%L.length]}
+function vsShow(run,o){if(!run||run.sim||run.replay||(o&&o.surv))return;if(LSg('g49vsOff',0))return;
+ const A=run.f.filter(f=>f.s===0),B=run.f.filter(f=>f.s===1);if(!A.length||!B.length)return;
+ let lines=[];const a=A[0],b=B[0];const ab=base(a.p.name),bb=base(b.p.name);const k1=RLINE[ab+'|'+bb],k2=RLINE[bb+'|'+ab];
+ if(k1)lines=[[a,k1[0]],[b,k1[1]]];else if(k2)lines=[[a,k2[1]],[b,k2[0]]];else lines=[[a,lineFor(a,0)],[b,lineFor(b,1)]];
+ const g=run.f.find(f=>f.p.name===GRADER);if(g)lines.push([g,'Evaluating. Grade: F.']);else{const t=run.f.find(f=>f.p.name===TALLY);if(t)lines.push([t,'I count them.'])}
+ const hold=!(o&&o.net);if(hold)run.hold=1;
+ const ov=document.createElement('div');ov.className='v27vs';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Versus');
+ const side=(L,s)=>`<div class="vs-side s${s}">${L.slice(0,3).map((f,i)=>`<div class="vs-p" style="--i:${i}"><img src="${E(f.p.img)}" alt=""><span><b>${E(secDN(f.p)||f.p.name)}</b><small>${E((BR_K[f.p.name]||{}).t||'')}</small></span></div>`).join('')}</div>`;
+ ov.innerHTML=`${side(A,0)}<div class="vs-mid"><b>VS</b></div>${side(B,1)}<div class="vs-talk"></div><small class="vs-skip">แตะเพื่อข้าม</small>`;
+ document.body.appendChild(ov);const talk=ov.querySelector('.vs-talk');let i=0,done=0;
+ const fin=()=>{if(done)return;done=1;ov.classList.add('out');setTimeout(()=>ov.remove(),260);run.hold=0};
+ const nx=()=>{if(done)return;if(i>=lines.length){setTimeout(fin,700);return}const [f,t]=lines[i++];const el=document.createElement('p');el.className='vs-b s'+f.s;el.innerHTML=`<b>${E(N1(secDN(f.p)||f.p.name))}</b> ${E(t)}`;talk.appendChild(el);setTimeout(nx,1050)};
+ ov.onclick=fin;setTimeout(nx,550);setTimeout(fin,6500)}
+/* Team Brawl big map + VS */
+let TB_BIG=0;V27.tb=n=>{TB_BIG=1;BR_N=n;try{brPick()}catch(e){console.warn(e)}};
+const _fight=brFight;
+brFight=function(ids,o){o=o||{};const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0;
+ if(big){mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*3.5)}
+ let r;try{r=_fight.call(this,ids,o)}finally{if(big)BR_MAPS[mk].sz=sz0}
+ try{const run=BR;if(run){if(big){run.big=1;run.cam=1;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×3.5 · กล้องตามลูกแรกของคุณ · มินิแมพมุมขวาบน')}catch(e){}}vsShow(run,o)}}catch(e){console.warn('vs',e)}return r};
+const _draw=brDraw;
+brDraw=function(){const r=_draw.apply(this,arguments);try{const B=BR;if(B&&B.big&&B.cx){const x=B.cx,c=B.cv,s=Math.min(c.width,c.height)*.26,m=8*(window.devicePixelRatio||1);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=.85;x.fillStyle='rgba(2,6,23,.7)';x.fillRect(c.width-s-m,m,s,s);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.strokeRect(c.width-s-m,m,s,s);
+  B.f.forEach((f,k)=>{if(f.hp<=0)return;x.fillStyle=f.s?'#f87171':'#facc15';const px=c.width-s-m+f.x/BR_W*s,py=m+f.y/BR_W*s;x.beginPath();x.arc(px,py,k===0?5:3.5,0,6.28);x.fill()});x.restore()}}catch(e){}return r};
+/* hold the clock while the VS screen is up (fight loop already respects run.hold) */
+
+/* ================= 9 · quest board · mastery · daily free ================= */
+function qbOpen(focus){const old=document.getElementById('v27qb');if(old)old.remove();qCheck(1);
+ const all=Object.keys(Q).filter(n=>byName(n)).concat(Object.keys(ACHF).filter(n=>byName(n)&&!Q[n]));
+ const tr=trialForms();let tab=focus?'all':'near';
+ const ov=document.createElement('div');ov.id='v27qb';ov.className='v27m';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','กระดานเควสต์');
+ const row=n=>{const p=byName(n),un=isUn(n),L=lockTxt(n),pc=Math.round(L.c/L.m*100);const st=stars(n);
+  return `<div class="qb-r${un?' un':''}${n===focus?' foc':''}" data-n="${E(n)}"><img src="${E(thumbSrc(p))}" alt=""><span class="qb-t"><b>${un?'✅':'🔒'} ${E(secDN(p)||n)}${tr.includes(n)&&!un?' <em>🌟 ทดลองวันนี้</em>':''}</b><small>${un?(st?`${'⭐'.repeat(st)} · ชนะ ${QS.f[n]||0} ครั้ง`:`Mastery: ชนะ ${QS.f[n]||0}/10 · 30 · 75`):E(L.d)}</small>${un?'':`<i><u style="width:${pc}%"></u></i><small>${L.m>=100?L.c+'%':Math.floor(L.c).toLocaleString()+' / '+L.m.toLocaleString()}</small>`}</span>${!un&&L.go?`<button type="button" data-go="${E(L.go)}">▶ ไปเล่น</button>`:''}</div>`};
+ const draw=()=>{let L=all.slice();if(tab==='near')L=L.filter(n=>!isUn(n)).sort((a,b)=>{const A=lockTxt(a),B2=lockTxt(b);return B2.c/B2.m-A.c/A.m});if(tab==='free')L=L.filter(n=>tr.includes(n));if(tab==='mas')L=L.filter(isUn).sort((a,b)=>(QS.f[b]||0)-(QS.f[a]||0));if(tab==='all'&&focus){L.sort((a,b)=>(b===focus)-(a===focus))}
+  const un=all.filter(isUn).length;
+  ov.innerHTML=`<div class="v27m-in"><header><b>📜 กระดานเควสต์ร่าง</b><small>ปลดล็อกแล้ว ${un}/${all.length}</small><button type="button" data-x aria-label="ปิด">✕</button></header>
+   <nav>${[['near','ใกล้ได้'],['all','ทั้งหมด'],['free','🌟 วันนี้ฟรี'],['mas','⭐ Mastery']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav>
+   <div class="qb-l">${L.map(row).join('')||'<p class="qb-e">ยังไม่มีในหมวดนี้ · ลองหมวดอื่น</p>'}</div></div>`};
+ draw();document.body.appendChild(ov);
+ ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw();return}
+  const g=e.target.closest('[data-go]');if(g){ov.remove();goMode(g.dataset.go)}};
+ if(focus)setTimeout(()=>{const f=ov.querySelector('.qb-r.foc');f&&f.scrollIntoView({block:'center'})},50)}
+V27.qb=qbOpen;
+function goMode(id){if(id==='xmas'){location.href='xmas.html';return}if(id==='lw'){location.href='lanewar.html';return}if(id==='dg'){location.href='dungeon.html';return}
+ try{if(arena&&arena.hidden){arena.hidden=false;document.body.style.overflow='hidden'}menu()}catch(e){}setTimeout(()=>{const b=document.getElementById(id);b&&b.click()},60)}
+
+/* reveal */
+function rvNext(){if(rvOn||!RVQ.length)return;const n=RVQ.shift(),p=byName(n);if(!p){rvNext();return}rvOn=1;
+ const nf=NF.find(x=>x.n===n),th=nf?nf.th:['#111827','#fde68a','✨'],bp=PEOPLE.find(q=>q.name===base(n))||p,L=lockTxt(n);
+ const isG=n===GRADER;
+ const ov=document.createElement('div');ov.className='v27rv'+(isG?' grader':'');ov.style.setProperty('--a',th[0]);ov.style.setProperty('--b',th[1]);ov.setAttribute('role','dialog');ov.setAttribute('aria-label','ปลดล็อกร่างใหม่');
+ const rain=Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%7)*.25}s">${th[2]}</i>`).join('');
+ const stamps=isG?`<div class="rv-st">${QK().filter(x=>x!==GRADER).slice(0,18).map((x,i)=>{const q=byName(x);return q?`<img src="${E(thumbSrc(q))}" alt="" style="animation-delay:${.15*i}s">`:''}).join('')}</div>`:'';
+ ov.innerHTML=`<div class="rv-rain">${rain}</div>${stamps}<div class="rv-in"><p class="rv-q">✅ QUEST CLEAR · ${E(L.d)}</p>
+  <div class="rv-card"><img class="rv-a" src="${E(bp.img)}" alt=""><img class="rv-b" src="${E(p.img)}" alt=""></div>
+  <h2>${isG?'GRADE: F · REJECTED':'ร่างใหม่!'}</h2><h3>${E(secDN(p)||n)}</h3><p class="rv-l">${E(isG?'the last one. no one comes after him.':(nf?nf.line:'ปลดล็อกแล้ว'))}</p>
+  <div class="rv-bt"><button type="button" data-p>⚔️ เล่นเลย</button><button type="button" data-r>ดูในโรสเตอร์</button></div></div>`;
+ document.body.appendChild(ov);
+ const close=()=>{ov.remove();rvOn=0;setTimeout(rvNext,300)};
+ ov.querySelector('[data-p]').onclick=()=>{REM[base(n)]=n;LSs('g49form',REM);close();goMode('mBrawl')};ov.querySelector('[data-r]').onclick=()=>{REM[base(n)]=n;LSs('g49form',REM);close()}}
+V27.reveal=n=>{RVQ.push(n);rvNext()};
+
+/* ================= 10 · advent calendar ================= */
+const ADV=LSg('g49adv',{});
+function advDay(){const d=BKK();if(d.getUTCFullYear()!==2026||d.getUTCMonth()!==11)return /[?&]xmas=1/.test(location.search)?25:0;return d.getUTCDate()}
+function advBoost(){return (ADV.boost||0)>Date.now()}
+function advTrial(){const d=advDay();if(!d||!ADV[d])return null;if(d===21)return 'ซานต้า ภูดิศ';if([7,14,25].includes(d))return null;const L=QK().filter(n=>n!==GRADER&&n!==TALLY&&!isUn(n));return L.length?L[(d*7)%L.length]:null}
+const ADVR=d=>d===7?['🗺️','แมพคริสต์มาส','ลานคริสต์มาสใน Brawl (น้ำแข็งลื่น + ของขวัญหล่น) ปลดล็อกถาวร']:d===14?['⏫','ความคืบหน้าเควสต์ ×2','24 ชั่วโมง']:d===21?['🎅','ซานต้า ภูดิศ เล่นฟรีทั้งวัน','']:d===25?['🌟','ตัวละครใหม่','ของขวัญวันคริสต์มาส · กำลังเตรียม']:['🎁','ทดลองร่างลับ 1 ตัว','เล่นได้ทั้งวัน'];
+function advOpen(){const old=document.getElementById('v27adv');if(old)old.remove();const td=advDay();
+ const ov=document.createElement('div');ov.id='v27adv';ov.className='v27m';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','ปฏิทินคริสต์มาส');
+ const draw=()=>{const got=Object.keys(ADV).filter(k=>/^\d+$/.test(k)).length;ov.innerHTML=`<div class="v27m-in adv"><header><b>🗓️ ปฏิทินคริสต์มาส</b><small>เปิดแล้ว ${got}/25${td?'':' · เปิดได้ 1–25 ธ.ค.'}</small><button type="button" data-x aria-label="ปิด">✕</button></header>
+  <div class="adv-g">${Array.from({length:25},(_,i)=>{const d=i+1,o=!!ADV[d],can=td&&d<=td&&!o,R=ADVR(d);return `<button type="button" class="adv-d${o?' o':''}${can?' can':''}${d===25?' big':''}" data-d="${d}" ${can?'':'aria-disabled="true"'}><b>${d}</b>${o?`<span>${R[0]}</span><small>${E(R[1])}</small>`:can?'<span>🎁</span>':'<span>🔒</span>'}</button>`}).join('')}</div>
+  <p class="adv-n">${advBoost()?'⏫ เควสต์ ×2 กำลังทำงาน · ':''}${advTrial()?'🌟 ร่างทดลองวันนี้: '+E(advTrial()):''}</p></div>`};
+ draw();document.body.appendChild(ov);
+ ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}const b=e.target.closest('.adv-d.can');if(!b)return;const d=+b.dataset.d;ADV[d]=Date.now();
+  if(d===7)ADV.map=1;if(d===14)ADV.boost=Date.now()+864e5;LSs('g49adv',ADV);_avail=null;addXmasMap();const R=ADVR(d);try{uiToast(`${R[0]} วันที่ ${d}: ${R[1]}${d!==25&&d!==7&&d!==14&&d!==21&&advTrial()?' · '+advTrial():''}`)}catch(e){}draw();try{achCheck()}catch(e){}}}
+V27.adv=advOpen;
+function addXmasMap(){if(!ADV.map||BR_MAPS.xmas)return;BR_MAPS.xmas={n:'ลานคริสต์มาส',ic:'🎄',bg:'#1e3a5f',d:'❄️ พื้นน้ำแข็งลื่น · 🎁 ของขวัญหล่นจากฟ้าทุก 8 วินาที',deco:'🎄'}}
+addXmasMap();
+const _mi=brMapInit;brMapInit=function(B,k){const x=k==='xmas';const r=_mi.call(this,B,x?'ice':k);if(x){B.map='ice';B.xmas=1;B.v27gift=8}return r};
+const _st2=brStep;brStep=function(dt){const r=_st2.apply(this,arguments);try{const B=BR;if(B&&B.xmas&&!B.over){B.v27gift-=dt;if(B.v27gift<=0){B.v27gift=8;B.pu.push({x:40+Math.random()*(BR_W-80),y:40+Math.random()*(BR_W-80),k:'food'})}}}catch(e){}return r};
+
+/* ================= 11 · achievements · shared progress · menu ================= */
+try{const nU=()=>QK().filter(isUn).length;
+ ACH.push(['v27a','🧬','นักสะสมร่าง','ปลดล็อกร่างจากเควสต์ 10 แบบ',()=>[Math.min(10,nU()),10]],
+  ['v27b','🧬','ตู้เสื้อผ้าเต็ม','ปลดล็อกร่างจากเควสต์ 25 แบบ',()=>[Math.min(25,nU()),25]],
+  ['v27c','⭐','Mastery สามดาว','ชนะด้วยร่างเดียว 75 ครั้ง',()=>[Math.min(75,Math.max(0,...Object.values(QS.f).map(Number))),75]],
+  ['v27d','⚔️','ล้างแค้นคู่ปรับ','ชนะตอนน็อกคู่ปรับได้ 10 ครั้ง',()=>[Math.min(10,QS.rivW||0),10]],
+  ['v27e','🎄','Gift Giver','แขวนของขวัญบนต้นคริสต์มาส',()=>[ext().gifts?1:0,1]],
+  ['v27f','🗓️','Advent Complete','เปิดปฏิทินครบ 25 ช่อง',()=>[Object.keys(ADV).filter(k=>/^\d+$/.test(k)).length,25]],
+  ['v27g','🟥','Graded','ปลดล็อก Grader',()=>[isUn(GRADER)?1:0,1],1])}catch(e){console.warn(e)}
+setInterval(()=>{try{localStorage.setItem('g49_shared',JSON.stringify({sec:secUnlocked(),pcm:localStorage.getItem('pcm48')==='1'?1:0,hx:ext().hx?1:0,grader:isUn(GRADER)?1:0,tally:isUn(TALLY)?1:0,t:Date.now()}))}catch(e){}},15000);
+/* menu buttons */
+try{const _mb=menuBtns;menuBtns=function(){return Object.assign(_mb.apply(this,arguments),{
+  mQB:`<button class="ar-btn mv-c" id="mQB"><span class="ic">📜</span><span>กระดานเควสต์ร่าง<small>ทุกร่างลับได้จากเควสต์ · ⭐ Mastery · 🌟 ร่างฟรีวันนี้</small></span></button>`,
+  mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×3.5 · มินิแมพ</small></span></button>`,
+  mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3.5</small></span></button>`,
+  mAdv:advDay()?`<button class="ar-btn mv-c" id="mAdv"><span class="ic">🗓️</span><span>ปฏิทินคริสต์มาส<small>เปิดวันละช่อง · 1–25 ธ.ค.</small></span></button>`:''})};
+ MENU_GROUPS.battle.ids.splice(0,0,'h:🧬 ร่าง · เควสต์ · ทีม','mQB','mTB2','mTB3','mAdv');
+ const _menu=menu;menu=function(){TB_BIG=0;const r=_menu.apply(this,arguments);try{const b=id=>document.getElementById(id);b('mQB')&&(b('mQB').onclick=()=>qbOpen());b('mTB2')&&(b('mTB2').onclick=()=>V27.tb(2));b('mTB3')&&(b('mTB3').onclick=()=>V27.tb(3));b('mAdv')&&(b('mAdv').onclick=advOpen);ledger()}catch(e){}return r};
+}catch(e){console.warn('v27 menu',e)}
+/* he.exe ⇄ Kardia ledger (shown once, after any Kardia ending) */
+function ledger(){if(LSg('v27ledger',0)||!Object.keys(ext().kd).length)return;LSs('v27ledger',1);
+ const ov=document.createElement('div');ov.className='v27led';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','สมุดบัญชีของแทลลี่');
+ const ls=['สมุดบัญชีของแทลลี่ เปิดค้างไว้บนเก้าอี้','57 ชื่อ · มีเกรดกำกับครบทุกชื่อ','บรรทัดที่ 58 ไม่มีชื่อ','มีแค่ตราประทับสีแดง: F','มุมล่างของตรา มีอักษรตัวเดียว','R.'];
+ ov.innerHTML=`<div class="led-p">${ls.map((l,i)=>`<p style="animation-delay:${i*1.1}s"${i===ls.length-1?' class="r"':''}>${E(l)}</p>`).join('')}<button type="button" style="animation-delay:${ls.length*1.1}s">ปิดสมุด</button></div>`;
+ document.body.appendChild(ov);ov.querySelector('button').onclick=()=>ov.remove()}
+/* he.exe tile: counted · R. */
+try{const _pn=pnSecret;pnSecret=function(){let h=_pn.apply(this,arguments);try{if(LSg('g49_lt2',{}).grader)h=h.replace('counted.','counted · R.')}catch(e){}return h}}catch(e){}
+/* Tower: new forms guard boss floors, the Grader waits at the top */
+window.twBossHook=function(T){if(!T.boss)return null;const f=T.floor;if(f>=20&&f%10===0){const g=NEWP[GRADER];return g?[g.i]:null}if(f>=10){const L=NF.filter(x=>x.n!==GRADER&&x.n!==TALLY).map(x=>NEWP[x.n]);return [L[(f/5)%L.length].i]}return null};
+
+
+/* patch notes */
+try{PN_LIST.unshift({v:'2.7',d:'11 ธ.ค. 2569',ic:'🧬',t:'ร่าง · เควสต์ · Grader · Team Brawl',tag:['battle'],l:[
+ '🧬 ร่างลับทุกร่างย้ายไปอยู่บนการ์ดของเพื่อนคนนั้น กด ⇄ เพื่อสลับร่าง · ร่างที่ยังไม่ได้แสดง 🔒 พร้อมเควสต์ · การ์ดจำร่างที่เลือกล่าสุด',
+ '🆕 13 ร่างใหม่: ซานต้า ภูดิศ · กำนัน หฤษฎ์ · ตัวตลก พชร · นักมายากล คุณานนท์ · White King ภูมิพัฒน์ · จอมเวทสายฟ้า ปัณณธร · HR สิรภพ · Game Master บุญกัญจน์ · Shaolin อิทธิพัทธ์ · Grader รัญชน์ · ดีว่า พรหมพิริยะ · Titan ดุลยวัต · นักมวย นที',
+ '🟥 Grader รัญชน์: ค่าพลังสูงกว่าตัวที่แรงที่สุดในเกมเสมอ · ปลดล็อกได้หลังทำทุกอย่างครบ · รอที่ Tower ชั้น 20',
+ '📜 กระดานเควสต์: ทุกร่างได้จากเควสต์ (ร่างรหัสใช้รหัสได้เหมือนเดิม) · 🌟 ร่างทดลองฟรีวันละ 1 ร่าง · ⭐ Mastery 10/30/75 ชัยชนะ',
+ '✨ ปลดล็อกร่างแล้วมีฉากเปิดตัวของตัวเอง',
+ '⚔️🤝 ทุกคนใน 58 คนมีคู่ปรับ 1 คนและคู่หู 1 คน · ร่างทุกร่างได้คู่ปรับ/คู่หูตามเจ้าของ · มีท่าพิเศษเมื่อเจอกัน · บอทไล่ตีคู่ปรับและอยู่ใกล้คู่หู',
+ '🆚 หน้า VS ก่อนเริ่ม Brawl แบบเกมต่อสู้ มีบทพูดโต้กัน (แตะเพื่อข้าม)',
+ '👥 Team Brawl 2v2 / 3v3: ลงสนามพร้อมกันทุกลูก แมพใหญ่ ×3.5 กล้องตาม มินิแมพ',
+ '🗓️ ปฏิทินคริสต์มาส 1–25 ธ.ค. · วันที่ 7 ได้แมพลานคริสต์มาส',
+ '👁️ Tally เข้าแท็บตัวลับ (ได้จากฉากจบ Pen ของ Kardia) · แท็บตัวลับเหลือแค่ตัวที่ไม่ใช่ร่างของเพื่อน',
+ '🧵 he.exe เชื่อมกับ Kardia และ ด้ายสุดท้าย']})}catch(e){}
+
+/* style */
+const css=document.createElement('style');css.textContent=`
+.v27lk{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px;border-radius:inherit;background:linear-gradient(180deg,rgba(15,23,42,.15),rgba(15,23,42,.92));color:#f8fafc;text-align:center;font-size:11px;line-height:1.25;overflow:hidden}
+.v27lk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.45);z-index:-1}
+.v27lk b{font-size:12px}.v27lk small{opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v27lk i{display:block;width:90%;height:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.v27lk u{display:block;height:100%;background:#fbbf24}
+[data-pn]{position:relative}.v27st{position:absolute;top:4px;left:4px;z-index:2;font-size:10px;text-shadow:0 1px 2px #000}
+.v27tr{position:absolute;top:4px;right:4px;z-index:2;font:700 9px/1.4 inherit;background:#fbbf24;color:#422006;border-radius:6px;padding:1px 5px}
+.fam-c{z-index:4}
+.v27vs{position:fixed;inset:0;z-index:2147482000;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#05030a;color:#fff;cursor:pointer;animation:vsIn .25s ease-out;overflow:hidden}
+.v27vs.out{opacity:0;transition:opacity .25s}
+@keyframes vsIn{from{opacity:0}to{opacity:1}}
+.vs-side{display:flex;flex-direction:column;gap:10px;padding:16px;height:100%;justify-content:center}
+.vs-side.s0{background:linear-gradient(100deg,#a16207 0,#facc15 60%,transparent 60.5%);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.vs-side.s1{background:linear-gradient(-80deg,#991b1b 0,#ef4444 60%,transparent 60.5%);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);align-items:flex-end}
+.vs-p{display:flex;align-items:center;gap:10px;animation:vsSlide .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*.12s)}
+.s1 .vs-p{flex-direction:row-reverse;text-align:right;animation-name:vsSlideR}
+.vs-p img{width:clamp(64px,22vw,150px);aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.vs-p b{display:block;font-size:clamp(14px,3.6vw,22px);text-shadow:0 2px 0 #000}.vs-p small{font-size:11px;opacity:.9;text-shadow:0 1px 0 #000}
+@keyframes vsSlide{from{transform:translateX(-120%)}to{transform:none}}@keyframes vsSlideR{from{transform:translateX(120%)}to{transform:none}}
+.vs-mid b{font:900 clamp(44px,14vw,110px)/1 Impact,'Arial Black',sans-serif;color:#fff;-webkit-text-stroke:3px #000;text-shadow:0 0 24px #f97316;display:block;animation:vsPop .5s .3s both}
+@keyframes vsPop{from{transform:scale(3);opacity:0}to{transform:none;opacity:1}}
+.vs-talk{position:absolute;left:0;right:0;bottom:56px;display:flex;flex-direction:column;gap:8px;padding:0 14px;pointer-events:none}
+.vs-b{max-width:76%;margin:0;padding:8px 12px;border-radius:14px;background:#fff;color:#111;font-size:14px;line-height:1.35;animation:vsB .25s ease-out;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.vs-b.s0{align-self:flex-start;border-bottom-left-radius:3px}.vs-b.s1{align-self:flex-end;border-bottom-right-radius:3px}.vs-b b{color:#b45309;margin-right:4px}
+@keyframes vsB{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:640px){.vs-p,.s1 .vs-p{flex-direction:column;align-items:center;text-align:center}.vs-side.s1{align-items:center}.vs-side.s0{align-items:center}.vs-p b{font-size:15px}.vs-p span{max-width:34vw}}
+.vs-skip{position:absolute;bottom:16px;left:0;right:0;text-align:center;opacity:.6;font-size:12px}
+.v27m{position:fixed;inset:0;z-index:2147481000;background:rgba(2,6,23,.72);display:flex;align-items:flex-end;justify-content:center}
+.v27m-in{width:min(560px,100%);max-height:88vh;display:flex;flex-direction:column;background:#0f172a;color:#e2e8f0;border-radius:18px 18px 0 0;overflow:hidden;border:1px solid #334155}
+@media(min-width:700px){.v27m{align-items:center}.v27m-in{border-radius:18px}}
+.v27m-in header{position:static;margin:0;background:#0f172a!important;color:#e2e8f0!important;box-shadow:none;display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #1e293b}.v27m-in header b{font-size:17px}.v27m-in header small{opacity:.7;flex:1}
+.v27m-in header button{background:none;border:0;color:inherit;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+.v27m-in nav{display:flex;gap:6px;padding:10px 12px;overflow-x:auto}.v27m-in nav button{flex:0 0 auto;border:1px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;min-height:36px;cursor:pointer}
+.v27m-in nav button[aria-pressed=true]{background:#fbbf24;color:#422006;border-color:#fbbf24}
+.qb-l{overflow-y:auto;padding:4px 12px 16px;display:flex;flex-direction:column;gap:8px}
+.qb-r{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:#111c33;border:1px solid #1e293b}.qb-r.foc{border-color:#fbbf24}
+.qb-r img{width:46px;height:58px;object-fit:cover;border-radius:8px;filter:grayscale(1) brightness(.6)}.qb-r.un img{filter:none}
+.qb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.qb-t b{font-size:14px}.qb-t em{font-style:normal;font-size:11px;background:#fbbf24;color:#422006;border-radius:6px;padding:0 5px}.qb-t small{font-size:12px;opacity:.8}
+.qb-t i{display:block;height:6px;border-radius:3px;background:#1e293b;overflow:hidden}.qb-t u{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fde047)}
+.qb-r button{flex:0 0 auto;border:0;background:#22c55e;color:#052e16;font:inherit;font-weight:700;font-size:13px;border-radius:10px;padding:8px 10px;min-height:40px;cursor:pointer}
+.qb-e{opacity:.7;text-align:center;padding:20px}
+.adv-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px;overflow-y:auto}
+.adv-d{aspect-ratio:1;border-radius:12px;border:1px solid #334155;background:#14213d;color:#cbd5e1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit;padding:3px;cursor:default}
+.adv-d b{font-size:12px;opacity:.7}.adv-d span{font-size:20px}.adv-d small{font-size:9px;line-height:1.1;text-align:center}
+.adv-d.can{background:linear-gradient(135deg,#b91c1c,#15803d);color:#fff;cursor:pointer;animation:advW 1.6s ease-in-out infinite}.adv-d.o{background:#0b3d2e;color:#fef3c7}.adv-d.big{grid-column:span 5;aspect-ratio:auto;min-height:64px}
+@keyframes advW{50%{transform:rotate(-3deg)}}.adv-n{padding:0 14px 14px;font-size:13px;opacity:.85;margin:0}
+.v27rv{position:fixed;inset:0;z-index:2147482500;background:radial-gradient(circle at 50% 40%,var(--b),var(--a) 70%);display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;animation:vsIn .3s}
+.v27rv.grader{background:#020617}
+.rv-rain i{position:absolute;top:-40px;font-style:normal;font-size:22px;animation:rvF 3.2s linear infinite;opacity:.8}@keyframes rvF{to{transform:translateY(110vh) rotate(200deg)}}
+.rv-in{position:relative;text-align:center;padding:20px;max-width:420px}.rv-q{display:inline-block;margin:0 0 14px;padding:6px 12px;border:3px solid #22c55e;color:#bbf7d0;font-weight:800;transform:rotate(-4deg);animation:rvS .4s cubic-bezier(.2,1.6,.4,1) both;background:rgba(0,0,0,.4);border-radius:6px;font-size:13px}
+@keyframes rvS{from{transform:scale(2.5) rotate(-4deg);opacity:0}to{transform:rotate(-4deg)}}
+.rv-card{position:relative;width:min(56vw,220px);aspect-ratio:4/5;margin:0 auto;perspective:800px}
+.rv-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;border:4px solid #fff;backface-visibility:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.rv-a{animation:rvA 1.4s .6s both}.rv-b{transform:rotateY(180deg);animation:rvB 1.4s .6s both}
+@keyframes rvA{to{transform:rotateY(-180deg)}}@keyframes rvB{to{transform:rotateY(0)}}
+.v27rv h2{margin:16px 0 0;font-size:26px;text-shadow:0 3px 0 rgba(0,0,0,.5)}.v27rv.grader h2{color:#ef4444;letter-spacing:.04em}.v27rv h3{margin:4px 0;font-size:20px}.rv-l{opacity:.9;margin:6px 0 16px}
+.rv-bt{display:flex;gap:10px;justify-content:center}.rv-bt button{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;min-height:44px;cursor:pointer;background:#fff;color:#111}.rv-bt button+button{background:rgba(255,255,255,.18);color:#fff}
+.rv-st{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;opacity:.35;pointer-events:none}.rv-st img{width:54px;height:68px;object-fit:cover;border-radius:6px;animation:rvStamp .3s both;position:relative}
+@keyframes rvStamp{from{transform:scale(2);opacity:0}to{transform:none;opacity:1;filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5)}}
+.v27led{position:fixed;inset:0;z-index:2147482500;background:#0b0710;display:flex;align-items:center;justify-content:center;padding:20px}
+.led-p{max-width:380px;padding:28px 22px;background:#f3ead7;color:#3b2f1e;border-radius:6px;font-family:Georgia,serif;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.led-p p{margin:0 0 12px;opacity:0;animation:vsIn .8s forwards}.led-p p.r{font-size:42px;color:#b91c1c;text-align:right;margin:0}
+.led-p button{opacity:0;animation:vsIn .6s forwards;margin-top:10px;border:1px solid #3b2f1e;background:none;color:inherit;font:inherit;padding:10px 14px;border-radius:6px;min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.v27vs *,.v27rv *,.adv-d.can,.led-p *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+`;document.head.appendChild(css);
+
+/* first pass */
+setTimeout(()=>{qCheck(0)},2500);setInterval(()=>{if(!document.hidden&&!(BR&&!BR.over))qCheck(0)},20000);
+})();
