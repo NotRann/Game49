@@ -479,20 +479,21 @@ try{const nU=()=>QK().filter(isUn).length;
   ['v27e','🎄','Gift Giver','แขวนของขวัญบนต้นคริสต์มาส',()=>[ext().gifts?1:0,1]],
   ['v27f','🗓️','Advent Complete','เปิดปฏิทินครบ 25 ช่อง',()=>[Object.keys(ADV).filter(k=>/^\d+$/.test(k)).length,25]],
   ['v27g','🟥','Graded','ปลดล็อก Grader',()=>[isUn(GRADER)?1:0,1],1])}catch(e){console.warn(e)}
-setInterval(()=>{try{localStorage.setItem('g49_shared',JSON.stringify({sec:secUnlocked(),pcm:localStorage.getItem('pcm48')==='1'?1:0,hx:ext().hx?1:0,grader:isUn(GRADER)?1:0,tally:isUn(TALLY)?1:0,t:Date.now()}))}catch(e){}},15000);
+setInterval(()=>{try{localStorage.setItem('g49_shared',JSON.stringify({sec:secUnlocked(),pcm:localStorage.getItem('pcm48')==='1'?1:0,hx:ext().hx?1:0,grader:isUn(GRADER)?1:0,tally:isUn(TALLY)?1:0,hid:(()=>{try{return hxId()}catch(e){return '#59'}})(),hn:(()=>{try{return hxN()}catch(e){return 58}})(),t:Date.now()}))}catch(e){}},15000);
 /* menu buttons */
 try{const _mb=menuBtns;menuBtns=function(){return Object.assign(_mb.apply(this,arguments),{
   mQB:`<button class="ar-btn mv-c" id="mQB"><span class="ic">📜</span><span>กระดานเควสต์ร่าง<small>ทุกร่างลับได้จากเควสต์ · ⭐ Mastery · 🌟 ร่างฟรีวันนี้</small></span></button>`,
   mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×3.5 · มินิแมพ</small></span></button>`,
   mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3.5</small></span></button>`,
+  mRecap:`<button class="ar-btn mv-c" id="mRecap"><span class="ic">📖</span><span>เรื่องที่ผ่านมา<small>สรุป Kardia · he.exe · ด้ายสุดท้าย (เท่าที่เล่นถึง)</small></span></button>`,
   mAdv:advDay()?`<button class="ar-btn mv-c" id="mAdv"><span class="ic">🗓️</span><span>ปฏิทินคริสต์มาส<small>เปิดวันละช่อง · 1–25 ธ.ค.</small></span></button>`:''})};
  MENU_GROUPS.battle.ids.splice(0,0,'h:🧬 ร่าง · เควสต์ · ทีม','mQB','mTB2','mTB3','mAdv');
- const _menu=menu;menu=function(){TB_BIG=0;const r=_menu.apply(this,arguments);try{const b=id=>document.getElementById(id);b('mQB')&&(b('mQB').onclick=()=>qbOpen());b('mTB2')&&(b('mTB2').onclick=()=>V27.tb(2));b('mTB3')&&(b('mTB3').onclick=()=>V27.tb(3));b('mAdv')&&(b('mAdv').onclick=advOpen);ledger()}catch(e){}return r};
+ const _menu=menu;menu=function(){TB_BIG=0;const r=_menu.apply(this,arguments);try{const b=id=>document.getElementById(id);b('mQB')&&(b('mQB').onclick=()=>qbOpen());b('mTB2')&&(b('mTB2').onclick=()=>V27.tb(2));b('mTB3')&&(b('mTB3').onclick=()=>V27.tb(3));b('mAdv')&&(b('mAdv').onclick=advOpen);b('mRecap')&&(b('mRecap').onclick=recapOpen);bmDash();ledger()}catch(e){}return r};
 }catch(e){console.warn('v27 menu',e)}
 /* he.exe ⇄ Kardia ledger (shown once, after any Kardia ending) */
 function ledger(){if(LSg('v27ledger',0)||!Object.keys(ext().kd).length)return;LSs('v27ledger',1);
  const ov=document.createElement('div');ov.className='v27led';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','สมุดบัญชีของแทลลี่');
- const ls=['สมุดบัญชีของแทลลี่ เปิดค้างไว้บนเก้าอี้','57 ชื่อ · มีเกรดกำกับครบทุกชื่อ','บรรทัดที่ 58 ไม่มีชื่อ','มีแค่ตราประทับสีแดง: F','มุมล่างของตรา มีอักษรตัวเดียว','R.'];
+ const hn=(()=>{try{return hxN()}catch(e){return 58}})();const ls=['สมุดบัญชีของแทลลี่ เปิดค้างไว้บนเก้าอี้',hn+' ชื่อ · มีเกรดกำกับครบทุกชื่อ','บรรทัดที่ '+(hn+1)+' ไม่มีชื่อ','มีแค่ตราประทับสีแดง: F','มุมล่างของตรา มีอักษรตัวเดียว','R.'];
  ov.innerHTML=`<div class="led-p">${ls.map((l,i)=>`<p style="animation-delay:${i*1.1}s"${i===ls.length-1?' class="r"':''}>${E(l)}</p>`).join('')}<button type="button" style="animation-delay:${ls.length*1.1}s">ปิดสมุด</button></div>`;
  document.body.appendChild(ov);ov.querySelector('button').onclick=()=>ov.remove()}
 /* he.exe tile: counted · R. */
@@ -500,6 +501,72 @@ try{const _pn=pnSecret;pnSecret=function(){let h=_pn.apply(this,arguments);try{i
 /* Tower: new forms guard boss floors, the Grader waits at the top */
 window.twBossHook=function(T){if(!T.boss)return null;const f=T.floor;if(f>=20&&f%10===0){const g=NEWP[GRADER];return g?[g.i]:null}if(f>=10){const L=NF.filter(x=>x.n!==GRADER&&x.n!==TALLY).map(x=>NEWP[x.n]);return [L[(f/5)%L.length].i]}return null};
 
+
+/* ================= 12 · battle menu revamp ================= */
+try{const B=MENU_GROUPS.battle,keep=B.ids.filter(x=>!x.startsWith('h:'));
+ const want=['h:⚔️ 1v1','mBrawl','mCpu','m2p','mMine','h:👥 ทีม · แมพใหญ่','mTB2','mTB3','h:🏆 ท้าทาย','mTour','mRush','mSurv','mDaily','h:🌐 ออนไลน์','mNetB','mNet','h:🧪 BETA','mBetaDg','mBetaLw'];
+ const rest=keep.filter(x=>!want.includes(x)&&!['mQB','mAdv'].includes(x));B.ids=want.concat(rest.length?['h:✨ อื่นๆ'].concat(rest):[]);
+ B.d='⚔️ 1v1 · 👥 Team Brawl · 🏆 ท้าทาย · 🌐 ออนไลน์ · 📜 เควสต์ร่าง';}catch(e){console.warn(e)}
+let BM_TAB='all';
+function bmDash(){const body=document.getElementById('arBody');const g=body&&body.querySelector('.mv-g');if(!g||!document.getElementById('mTour')||body.querySelector('.bm-dash'))return;
+ /* tag sections */
+ let sec='';[...g.children].forEach(el=>{if(el.classList.contains('mv-s')){sec=el.textContent.trim();}el.dataset.sec=sec});
+ const secs=[...new Set([...g.children].map(e=>e.dataset.sec).filter(Boolean))];
+ const all=Object.keys(Q).filter(n=>byName(n)),un=all.filter(isUn).length;
+ const near=all.filter(n=>!isUn(n)).map(n=>[n,lockTxt(n)]).sort((a,b)=>b[1].c/b[1].m-a[1].c/a[1].m)[0];
+ const tr=trialForms()[0],tp=tr&&byName(tr),td=advDay(),advNew=td&&!ADV[td];
+ const d=document.createElement('div');d.className='bm-dash';
+ d.innerHTML=`<div class="bm-hero"><button type="button" class="bm-go" data-bm="brawl"><span>🗳️</span><b>Brawl</b><small>เลือกตัว · 1v1–3v3</small></button><button type="button" class="bm-go alt" data-bm="rand"><span>🎲</span><b>สุ่มสู้เลย</b><small>สุ่ม 2 ตัว · เริ่มทันที</small></button></div>
+  <div class="bm-row">
+   <button type="button" class="bm-c" data-bm="qb"><span class="bm-ic">📜</span><span><b>เควสต์ร่าง ${un}/${all.length}</b><small>${near?`ใกล้สุด: ${E(N1(secDN(byName(near[0]))||near[0]))} ${Math.round(near[1].c/near[1].m*100)}%`:'ครบแล้ว!'}</small></span></button>
+   ${tp?`<button type="button" class="bm-c" data-bm="free"><img src="${E(thumbSrc(tp))}" alt=""><span><b>🌟 ฟรีวันนี้</b><small>${E(secDN(tp)||tr)}</small></span></button>`:''}
+   ${td?`<button type="button" class="bm-c${advNew?' dot':''}" data-bm="adv"><span class="bm-ic">🗓️</span><span><b>ปฏิทิน · วันที่ ${td}</b><small>${advNew?'ช่องวันนี้ยังไม่เปิด':'เปิดแล้ววันนี้'}</small></span></button>`:''}
+  </div>
+  <nav class="bm-tabs" aria-label="หมวด">${[['all','ทั้งหมด']].concat(secs.map(s=>[s,s])).map(([k,l])=>`<button type="button" data-tab="${E(k)}" aria-pressed="${BM_TAB===k}">${E(l)}</button>`).join('')}</nav>`;
+ g.parentNode.insertBefore(d,g);g.classList.add('bm-grid');
+ const apply=()=>{[...g.children].forEach(el=>{el.hidden=!(BM_TAB==='all'||el.dataset.sec===BM_TAB)});d.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===BM_TAB))};
+ if(BM_TAB!=='all'&&!secs.includes(BM_TAB))BM_TAB='all';apply();
+ d.onclick=e=>{const t=e.target.closest('[data-tab]');if(t){BM_TAB=t.dataset.tab;apply();return}const b=e.target.closest('[data-bm]');if(!b)return;const k=b.dataset.bm;
+  if(k==='brawl'){const x=document.getElementById('mBrawl');x&&x.click()}
+  else if(k==='rand'){const L=ALLP().filter(p=>!p.npc);const a=L[Math.floor(Math.random()*L.length)];let c=L[Math.floor(Math.random()*L.length)];if(c===a)c=L[(L.indexOf(a)+1)%L.length];try{BR_N=1;brFight([a.i,c.i],{})}catch(er){console.warn(er)}}
+  else if(k==='qb')qbOpen();else if(k==='free'){qbOpen(tr)}else if(k==='adv')advOpen()}}
+
+/* ================= 13 · story so far ================= */
+const SS=()=>{const X=ext();let hx=0,p2={};try{hx=hxProg().n||0}catch(e){}try{p2=p2S()||{}}catch(e){}return {X,hx,p2,lt2:LSg('g49_lt2',{}),hid:(()=>{try{return hxId()}catch(e){return '#59'}})()}};
+function recapHTML(k){const S=SS(),X=S.X,lock=t=>`<p class="rc-l">🔒 ${t}</p>`,sec=(t,b)=>`<h4>${t}</h4><p>${b}</p>`;
+ if(k==='kd'){const ch=+(X.kd1.ch||0),en=Object.keys(X.kd);let h='';if(!ch&&!en.length)return lock('ยังไม่ได้เริ่ม Kardia · เล่นบทที่ 1 แล้วเรื่องจะมาอยู่ตรงนี้');
+  const C=[[1,'บทที่ 1 · คืนหลังวันเลือกตั้ง','คืนหลังวันเลือกตั้ง คุณลืมตาขึ้นกลางทุ่งที่ไม่มีสี — ดินแดน Kardia ที่ทุกคนมีเกรดติดอก และ Grader แช่แข็งใครก็ตามที่ได้ต่ำกว่า A ให้กลายเป็นการ์ดแบนๆ สีเทา ทั้งโลกเป็นสีเทา ยกเว้นคุณ ข้างๆ คุณมีแทลลี่ ตัวเล็กๆ ที่นับทุกอย่าง ("สี่สิบเก้า ฉันนับแล้ว ฉันนับเสมอ") หมู่บ้าน Hollow ได้สีคืนหลังคุณนำ Ember Shards กลับมา'],
+   [2,'บทที่ 2 · ราคาศูนย์','เรือข้ามฟากพาคุณมาถึง Port of Coins — ที่นี่ไม่มีใครถูกตัดเกรด ทุกคนติดป้ายราคาแทน และปลายท่ามีการ์ดหนึ่งใบที่ถูกแช่แข็งเป็นสีทอง'],
+   [3,'บทที่ 3 · หอคอยสีขาว','ถนนเข้าแผ่นดินจบที่หอคอยสีขาวสูงทะลุเมฆ มีแค่ท็อป 10 ที่ได้อยู่ข้างใน คุณปีนขึ้นไปถึง Laurel Hall และได้ยินเสียงของตัวเอง'],
+   [4,'บทที่ 4 · แถวเท่ากัน','ไร่ที่ทุกคนได้เกรด B เหมือนกัน ยิ้มเหมือนกัน แถวทุกแถวเท่ากันจนสุดขอบฟ้า แทลลี่เริ่มเดินข้างคุณ ไม่ใช่ข้างหน้าอีกแล้ว'],
+   [5,'บทที่ 5 · เมืองแห่งชั้นหนังสือ','ใต้ภูเขามีเมืองแห่งชั้นหนังสือ ทุกเกรด ทุกราคา ทุกอันดับที่เคยให้ใน Kardia ถูกเก็บไว้ที่นี่ Witness เล่าว่าเมื่อก่อนไม่มีใครจดบันทึกเลย — จนกระทั่ง Grader มาบอกว่ามันช้าและเลอะเทอะ แล้วทุกคนก็เห็นด้วย'],
+   [6,'บทที่ 6 · ประตู','ห้องสอบใหญ่เปิดออก The Proctor ยกปากกาแดงจะตัดเกรดคุณ แล้วหยุด ใบเกรดแผ่นแรกของ Kardia — Sheet 0001 — เขียนด้วยลายมือที่คุณรู้จัก']];
+  C.forEach(([n,t,b])=>{h+=ch>=n||(n===6&&en.length)?sec(t,b):''});if(ch<6&&!en.length)h+=lock(`บทถัดไปจะเปิดเมื่อคุณเล่นถึง (ตอนนี้ถึงบทที่ ${ch||1})`);
+  if(en.length){const NM={'break-low':'ท้องฟ้าเปิด','break-mid':'เช้าที่เสียงดัง','break-high':'ความเคยชิน','keep-low':'หมึกนุ่ม','keep-mid':'เหมือนเมื่อวาน','keep-high':'กลไกนาฬิกา','witness-low':'ตะเกียง','witness-mid':'ลูกศิษย์','witness-high':'ผู้เฝ้ามอง','empty':'เก้าอี้ว่าง','pen':'Pen'};
+   h+=sec('ความจริง','Grader ไม่ใช่ใครอื่น — คือคุณเอง ลายมือบนใบเกรดแผ่นแรกคือลายมือของคุณ ส่วนแทลลี่คือรอยแรกที่คุณวาด')+sec('ฉากจบที่ได้แล้ว',en.map(e=>'• '+E(NM[e]||e)).join('<br>'));
+   if(X.kd.pen)h+=sec('Pen · ฉากจบหลัก','แทลลี่รับปากกาไป และนั่งลงบนเก้าอี้แทนคุณ — นี่คือจุดเริ่มของ ด้ายสุดท้าย')}
+  return h}
+ if(k==='hx'){const n=S.hx;if(!n)return lock('he.exe ยังไม่ได้เริ่ม · หาได้ในหมวด 👁️ ของเมนูเนื้อเรื่อง');let h='';
+  const N=[[1,'คืนที่ 1','รายชื่อในคืนนั้นมี '+(S.hid.slice(1))+' คน ทั้งที่รุ่นมีไม่ถึง ใครบางคนเพิ่มการ์ดใบหนึ่งเข้ามา และมันไม่มีหน้า'],[2,'คืนที่ 2','กล้องวงจรปิดจับภาพได้ทุกคืนตอน 03:13 แอดมินถามในแชทว่าใครคือ '+S.hid+' — แล้วมีคนตอบที่ไม่ได้อยู่ในห้องแชท'],[3,'คืนที่ 3','เขาเดินตามเสียง เขาเลียนแบบท่าของคนที่เขาจ้องนานที่สุด'],[4,'คืนที่ 4','"he wears what he takes" — เขาเอาหน้าของคนที่เขาจับได้ไปใส่'],[5,'คืนที่ 5','ห้องเก็บของ ประตูที่ไม่มีใครเปิด เสียงเคาะจากข้างใน']];
+  N.forEach(([i,t,b])=>{if(n>=i)h+=sec(t,b)});if(n<6)h+=lock(`เหลืออีก ${6-n} คืน`);
+  if(n>=6)h+=sec('ความจริง','ตอนเล่นซ่อนหา อิทธิพัทธ์ซ่อนเขาไว้ในห้องเก็บของ แล้วไฟก็ดับ พอไฟติด ห้องว่างเปล่า ไม่มีใครนับว่าเขาหายไป เขาจึงนับพวกเราแทน');
+  if((S.p2.act||0)>=3)h+=sec('Part 2','The Storage Room · The Knock · Count Again'+(S.p2.ending==='A'?' — คุณเจอเขาแล้ว':' — เขายังรออยู่'));
+  if(S.lt2.grader)h+=sec('สิ่งที่ตามมา','ใบเกรดของ '+S.hid+' ถูกขีดฆ่า เขียนใหม่ว่า: counted · ลงชื่อ R.');
+  return h}
+ if(k==='lt'){const lt=X.lt;if(!lt.act&&!(lt.reunion>0))return lock('ยังไม่ได้เข้า ด้ายสุดท้าย · อยู่ในหมวด 📖 เนื้อเรื่อง');let h='';
+  h+=sec('หลังจาก Kardia','แทลลี่นั่งบนเก้าอี้ ถือปากกามาสิบสองปี ทุกอย่างที่เธอเลิกมอง จะค่อยๆ จางหาย คนเรียกมันว่า Hollow — มันไม่ได้ฆ่า มันทำให้ลืม เพื่อนในรุ่นค่อยๆ เงียบไปทีละคน จนไม่มีใครจำได้ว่ามีกี่คน');
+  h+=sec('คุณคือ The Maker','คุณลงไปในรอยต่อเพื่อพาเพื่อนกลับบ้าน พวกเขาจำชื่อตัวเองไม่ได้ เลยใช้รหัสเรียกขานแบบทหาร ทุกครั้งที่สู้ด้วยกัน คุยกัน หรือผ่านบททดสอบ เศษชื่อจะกลับมา ครบ 3 เศษ = ได้ชื่อคืน');
+  h+=sec('ตอนนี้',`องก์ ${lt.act||1}/4 · ได้ชื่อคืน ${lt.reunion||0} คน`+(lt.diary?` · สมุดบันทึกแทลลี่ ${lt.diary} หน้า`:''));
+  const en=lt.endings&&(Array.isArray(lt.endings)?lt.endings:Object.keys(lt.endings));if(en&&en.length)h+=sec('ฉากจบที่ได้แล้ว',en.map(e=>'• '+E({take:'คุณรับปากกา',break:'คุณหักปากกา',blank:'การ์ดเปล่า'}[e]||e)).join('<br>'));else h+=lock('ฉากจบจะปลดล็อกเมื่อได้ชื่อคืนครบ 40 คนและผ่านประตูสุดท้าย');
+  if(S.lt2.hx58)h+=sec(S.hid,'หลังตู้เกมดับในห้องโถง คุณเจอเขา — ใส่หน้าของเพื่อนที่คุณพากลับบ้าน เมื่อหน้าหลุดออกหมด ข้างใต้มีแค่ตราสีแดง: F');
+  if(S.lt2.grader)h+=sec('ห้องผู้ตัดเกรด','คุณอยู่รอดเก้าสิบวินาทีในห้องของ R. เขาขีดฆ่าเกรด F ของ '+S.hid+' แล้วเขียนว่า counted · "สุดท้ายทุกคนก็ผ่าน แม้แต่เขา"');
+  return h}
+ return ''}
+function recapOpen(){const old=document.getElementById('v27rc');if(old)old.remove();let tab='kd';const ov=document.createElement('div');ov.id='v27rc';ov.className='v27m';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','เรื่องที่ผ่านมา');
+ const draw=()=>{ov.innerHTML=`<div class="v27m-in rc"><header><b>📖 เรื่องที่ผ่านมา</b><small>เฉพาะส่วนที่คุณเล่นถึงแล้ว</small><button type="button" data-x aria-label="ปิด">✕</button></header><nav>${[['kd','📜 Kardia'],['hx','👁️ he.exe'],['lt','🧵 ด้ายสุดท้าย']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav><div class="rc-b">${recapHTML(tab)}</div></div>`};
+ draw();document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw()}}}
+V27.recap=recapOpen;
+try{MENU_GROUPS.story.ids.unshift('h:📖 เรื่องที่ผ่านมา','mRecap')}catch(e){}
 
 /* patch notes */
 try{PN_LIST.unshift({v:'2.7',d:'11 ธ.ค. 2569',ic:'🧬',t:'ร่าง · เควสต์ · Grader · Team Brawl',tag:['battle'],l:[
@@ -579,6 +646,20 @@ const css=document.createElement('style');css.textContent=`
 .led-p{max-width:380px;padding:28px 22px;background:#f3ead7;color:#3b2f1e;border-radius:6px;font-family:Georgia,serif;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .led-p p{margin:0 0 12px;opacity:0;animation:vsIn .8s forwards}.led-p p.r{font-size:42px;color:#b91c1c;text-align:right;margin:0}
 .led-p button{opacity:0;animation:vsIn .6s forwards;margin-top:10px;border:1px solid #3b2f1e;background:none;color:inherit;font:inherit;padding:10px 14px;border-radius:6px;min-height:44px;cursor:pointer}
+.bm-dash{display:flex;flex-direction:column;gap:10px;margin:4px 0 12px}
+.bm-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.bm-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;border-radius:18px;border:0;cursor:pointer;font:inherit;text-align:left;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:96px}
+.bm-go.alt{background:linear-gradient(135deg,#6366f1,#0ea5e9)}.bm-go span{font-size:28px}.bm-go b{font-size:19px}.bm-go small{opacity:.9;font-size:12px}
+.bm-go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.bm-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.bm-c{flex:1 0 46%;display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:56px;position:relative}
+.bm-c img{width:34px;height:42px;object-fit:cover;border-radius:6px}.bm-ic{font-size:22px}.bm-c b{display:block;font-size:13px}.bm-c small{display:block;font-size:11px;opacity:.75}
+.bm-c.dot::after{content:'';position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#ef4444}
+.bm-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0}
+.bm-tabs button{flex:0 0 auto;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:inherit;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;min-height:36px;cursor:pointer}
+.bm-tabs button[aria-pressed=true]{background:#fbbf24;color:#422006;border-color:#fbbf24}
+.bm-grid [hidden]{display:none!important}
+.rc-b{overflow-y:auto;padding:4px 18px 22px;line-height:1.65}.rc-b h4{margin:16px 0 4px;font-size:15px;color:#fbbf24}.rc-b p{margin:0;font-size:14px;opacity:.92}.rc-l{margin-top:14px!important;padding:10px 12px;border-radius:10px;background:#111c33;opacity:.75!important}
 @media (prefers-reduced-motion:reduce){.v27vs *,.v27rv *,.adv-d.can,.led-p *{animation-duration:.01s!important;animation-iteration-count:1!important}}
 `;document.head.appendChild(css);
 
