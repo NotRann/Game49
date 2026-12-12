@@ -188,7 +188,7 @@ const ROLE={fight:['⚔️','ลุย'],care:['🩺','ดูแล'],wit:['🧠
 const idxOf=n=>C.findIndex(c=>c.n===n);
 /* ═══ state + versioned save ═══ */
 const KEY='g49_li',SV=1;
-function fresh(){return{sv:SV,ink:0,mem:0,open:1,up:{},perk:{},law:{},keepers:[],vig:0,yr:1,
+function fresh(){return{sv:SV,ink:0,mem:0,open:3,up:{},perk:{},law:{},keepers:[],vig:0,yr:1,
  d:C.map(c=>({s:c.pac?'pac':'sleep',p:0,b:0})),trips:[],lost:{},calls:{},tallyDay:'',goal:0,tabs:{room:1,book:1},flag:{},seen:{},pages:[],newPages:0,
  st:{woke:0,trips:0,faded:0,rescued:0,evOk:0,evFail:0,zoneOk:{},pacTap:0,taps:0,runInk:0,lost:0},ev:null,evNext:0,deb:{},ts:now(),started:false,mute:false}}
 let S=fresh();
@@ -196,7 +196,7 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)
  /* migration: keep anything we know, default anything new */
  for(const k in f){if(o[k]===undefined)continue;if(f[k]&&typeof f[k]==='object'&&!Array.isArray(f[k]))S[k]=Object.assign({},f[k],o[k]);else S[k]=o[k]}
  if(!Array.isArray(S.d)||S.d.length!==C.length){const d=f.d;(o.d||[]).forEach((x,i)=>{if(d[i]&&x)d[i]=Object.assign(d[i],x)});S.d=d}
- S.st.zoneOk=Object.assign({},o.st&&o.st.zoneOk);S.sv=SV;return true}catch(e){console.warn(e);return false}}
+ S.st.zoneOk=Object.assign({},o.st&&o.st.zoneOk);if(S.open<3)S.open=3;S.sv=SV;return true}catch(e){console.warn(e);return false}}
 function save(){S.ts=now();try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('g49_q5',JSON.stringify({held:awake(),tot:N,vig:S.vig,kp:S.vig,ct:false,end:null,line:'',yr:Math.floor(S.yr),v:'idle'}))}catch(e){}}
 /* ═══ numbers ═══ */
 const U=k=>S.up[k]||0,P=k=>S.perk[k]||0,Lw=(k,d=1)=>S.law[k]==null?d:S.law[k];
@@ -237,7 +237,7 @@ function paintDesk(i){const c=C[i],x=S.d[i],e=dEl[i];if(!e)return;
  else if(x.s==='awake'){cls+=' awake'+(x.b<.3?' dim':'');nm.textContent=c.nick;sm.textContent=ROLE[c.role][0]+' '+c.cs;br.style.width=(x.b*100)+'%'}
  else if(x.s==='away'){cls+=' away';nm.textContent=c.nick;sm.textContent='ออกสำรวจ';br.style.width=(x.b*100)+'%';tg.hidden=false;tg.className='tg b';tg.textContent='🧭'}
  else if(x.s==='lost'){cls+=' lost';nm.textContent=c.nick;const L=S.lost[i];sm.textContent=L?('หลง · '+fT((L.t-now())/1000)):'หลง';br.style.width='0';tg.hidden=false;tg.className='tg r';tg.textContent=S.calls[i]?'📣':'❓'}
- else{cls+=(S.st.woke===0&&i===0?' glow':'');nm.textContent=c.cs;sm.textContent='แตะเพื่อมอง';br.style.width=(x.p*100)+'%'}
+ else{cls+=(S.st.woke<3&&i===S.d.findIndex((d,k)=>k<S.open&&d.s==='sleep')?' glow':'');nm.textContent=c.cs;sm.textContent='แตะเพื่อมอง';br.style.width=(x.p*100)+'%'}
  if(S.ev&&S.ev.k==='roll'&&S.ev.need&&S.ev.need.includes(i))cls+=' mark';
  if(e.className!==cls)e.className=cls}
 function paintRoom(){S.d.forEach((_,i)=>paintDesk(i));const a=awake();$('#roomN').textContent=`ตื่นแล้ว ${a}/${N} · เปิด ${S.open}/${N}`;$('#roomR').textContent=a?`เพื่อนที่ตื่นผลิตหมึก ${inkRate().toFixed(1)}/วิ · แตะคนที่แถบแดงเพื่อเติม`:'แตะโต๊ะที่ส่องแสง'}
