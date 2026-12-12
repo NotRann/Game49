@@ -915,7 +915,7 @@ details.rules{margin-top:14px}details.rules summary{cursor:pointer;font-weight:7
 .fb-bar1{display:grid;grid-template-columns:62px 1fr 28px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}.fb-bar1 i{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}.fb-bar1 i b{display:block;height:100%}.fb-bar1 em{font-style:normal;font-weight:700;text-align:right}.fb-pvl{font-size:13px;margin:8px 0 0}.fb-pvl small{color:#cbd5e1}
 .cx-tp{display:flex;justify-content:space-between;width:100%;padding:6px 10px;margin:2px 0}.cx-tp img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle}</style>
 <style>.ba-st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}.ba-st button{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:10px;border:2px solid transparent;background:rgba(255,255,255,.05);color:#fff;font:inherit}.ba-st button[aria-pressed=true]{border-color:#facc15}.ba-st button:disabled{opacity:.4}.ba-st img{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid #ef4444}.ba-st i{position:absolute;top:16px;font-style:normal}.ba-st b{font-size:12px}.ba-st small{font-size:9px}</style>
-<style>#kdBan{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,#1c1917,#78350f);color:#fef3c7;border:2px solid #f59e0b;cursor:pointer;font:inherit;text-align:left;width:calc(100% - 24px)}
+<style>#kdBan{display:none!important}#kdBan{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,#1c1917,#78350f);color:#fef3c7;border:2px solid #f59e0b;cursor:pointer;font:inherit;text-align:left;width:calc(100% - 24px)}
 #kdBan .kd-i{font-size:26px}#kdBan .kd-t{display:flex;flex-direction:column;line-height:1.3;flex:1}#kdBan small{font-size:.8em;color:#fde68a}
 #kdBan .kd-c{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;color:#fbbf24;white-space:nowrap}#kdBan.open{background:linear-gradient(120deg,#78350f,#b45309);animation:kdGlow 1.6s ease-in-out infinite alternate}
 @keyframes kdGlow{to{box-shadow:0 0 18px rgba(251,191,36,.55)}}@media (prefers-reduced-motion:reduce){#kdBan.open{animation:none}}
@@ -4785,7 +4785,7 @@ function kdBanner(){const now=Date.now();if(now>KD_LATE_END)return;let d=documen
   const t=Math.max(0,KD_LATE-now),dd=Math.floor(t/864e5),hh=Math.floor(t/36e5)%24,mm=Math.floor(t/6e4)%60,ss=Math.floor(t/1e3)%60,p=n=>String(n).padStart(2,'0');
   d.innerHTML=`<span class="kd-i">📜</span><span class="kd-t"><b>Kardia บทที่ 4–6</b><small>เปิดทุกบท พฤหัสฯ 10 ธ.ค. 00:00 · เล่นบท 1–3 รอได้เลย</small></span><span class="kd-c">${dd?dd+'ว ':''}${p(hh)}:${p(mm)}:${p(ss)}</span>`;
   setTimeout(kdBanner,1000-(now%1000)+20)}
-try{kdBanner()}catch(e){}
+/* Kardia countdown banner removed (v2.7.1) */
 /* ---------- 📼 teaser: He's coming ---------- */
 const HZ={to:Date.parse('2026-11-30T23:59:59+07:00'),p:.03};
 function hzMaybe(run,cv){if(run.sim)return;let seen=0;try{seen=sessionStorage.getItem('hzS')==='1'}catch(e){}const fH=window.hzForce==='h',fE=window.hzForce==='e';window.hzForce=0;const r=Math.random(),live=Date.now()<=HZ.to&&!seen;const doH=fH||(!fE&&live&&r<HZ.p),doE=fE||(!fH&&live&&r>=HZ.p&&r<HZ.p+.02);if(!doH&&!doE)return;try{sessionStorage.setItem('hzS','1')}catch(e){}setTimeout(()=>{if(BR===run&&!run.over&&!run.dead){doH?hzRun(run,cv):eyeRun(run)}},700+Math.random()*1500)}
