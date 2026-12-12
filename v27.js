@@ -280,6 +280,7 @@ brStep=function(dt){const B=BR;const pu0=B&&B.pu?B.pu.slice():null;const r=_step
    if(n===GRADER&&live(f)){f.q.gT=(f.q.gT||0)-dt;if(f.q.gT<=0){f.q.gT=3;const e=brFoe(f);if(e&&live(e)){const g=['A','B','C','D','F','F'][Math.floor(Math.random()*6)];
      if(g==='F'){if(base(e.p.name)==='บุญกัญจน์ อร่ามรุ่งโรจน์'&&Math.random()<.35){pop(e,'🎲 NAT 20 · overruled → A','#fde68a',13);e.bDmg=(e.bDmg||1)*1.05}else{e.v27F=T()+4;e.abT=Math.max(e.abT||0,3);pop(e,'F','#ef4444',22)}}else pop(e,g,'#e5e7eb',16)}}}
    if(n==='Titan ดุลยวัต'&&live(f)){f.r=Math.max(f.r,36);if(f.st.frz>0&&!f.q.imm){f.q.imm=1;f.st.frz=0;pop(f,'🧱 ไม่สะเทือน','#fdba74')}}
+   if(B.big&&f.v27mel&&live(f)&&!B.over){const g=brFoe(f);if(g&&live(g)){const d=D(f,g);if(d>140){f.vx+=(g.x-f.x)/d*dt*1.6;f.vy+=(g.y-f.y)/d*dt*1.6}}}
    if(f.v27syn&&live(f)&&live(f.v27syn)){const p=f.v27syn,d=D(f,p);if(d>240){const ax=(p.x-f.x)/d,ay=(p.y-f.y)/d;f.vx=f.vx*.97+ax*.03;f.vy=f.vy*.97+ay*.03;const L=Math.hypot(f.vx,f.vy)||1;f.vx/=L;f.vy/=L}}
   });
   if(pu0&&B.pu&&B.pu.length<pu0.length){pu0.filter(u=>!B.pu.includes(u)).forEach(u=>{let b=null,bd=1e9;B.f.forEach(f=>{if(f.hp>0){const d=Math.hypot(f.x-u.x,f.y-u.y);if(d<bd){bd=d;b=f}}});if(b&&bd<90){b.q=b.q||{};b.q.pu=(b.q.pu||0)+1}})}
@@ -288,7 +289,8 @@ brStep=function(dt){const B=BR;const pu0=B&&B.pu?B.pu.slice():null;const r=_step
 function v27init(B){
  B.f.forEach(f=>{f.q=f.q||{};if(f.p.name===GRADER)graderScale(f);
   if(f.p.name==='Game Master บุญกัญจน์'&&!B.v27roll){B.v27roll=1;const d=1+Math.floor(Math.random()*20);const mul=d===20?1.25:d===1?.95:1+d/200;B.f.filter(h=>h.s===f.s).forEach(h=>h.bDmg=(h.bDmg||1)*mul);try{brBan(`🎲 d20 = ${d}${d===20?' · NAT 20!':d===1?' · nat 1…':''}`,'#fde68a')}catch(e){}}
-  if(B.big){f.mx=Math.round(f.mx*1.3);f.hp=f.mx;if(f.bench){f.bench=false}}});
+  if(B.big){f.mx=Math.round(f.mx*1.3);f.hp=f.mx;if(f.bench){f.bench=false}
+   if(tbMelee(f)){f.sp=(f.sp||1)*(1+.12*(B.tbX||3));f.v27mel=1}}});
  if(B.big){[0,1].forEach(s=>{const L=B.f.filter(f=>f.s===s);L.forEach((f,k)=>{f.x=BR_W*(s?.78:.22);f.y=BR_W*(.3+.4*(L.length>1?k/(L.length-1):.5))})});try{B.f.forEach(f=>f.abT=Math.min(f.abT||0,2))}catch(e){}}
  B.f.forEach(f=>{const b=base(f.p.name);const rv=RIV27[b];if(rv){const o=B.f.find(e=>e.s!==f.s&&base(e.p.name)===rv);if(o)f.v27riv=o}const sy=SYN27[b];if(sy){const o=B.f.find(e=>e.s===f.s&&e!==f&&base(e.p.name)===sy);if(o)f.v27syn=o}});
 }
@@ -610,12 +612,16 @@ function bubble(f,t,kind){try{const cv=BR&&BR.cv;if(!cv||!cv.parentNode)return;c
 V27.mLine=mLine;
 
 /* Team Brawl big map + VS */
+/* Team Brawl map = x2 (2v2) or x3 (3v3) of the chosen map's normal size. Melee fighters get a speed buff + light homing to cope with the bigger field. */
+const TB_SCALE=ids=>Math.max(2,Math.min(3,Math.round(ids.length/2)));
+const TB_MELEE=['melee','swipe','whip','orbit'];
+const tbMelee=f=>{const k=(f.w||(f.k&&f.k.wp)||{}).k;return TB_MELEE.indexOf(k)>=0};
 let TB_BIG=0;V27.tb=n=>{TB_BIG=1;BR_N=n;try{brPick()}catch(e){console.warn(e)}};
 const _fight=brFight;
-brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0;
- if(big){mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*3.5)}
+brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0,sc=0;
+ if(big){sc=TB_SCALE(ids);mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*sc)}
  let r;try{r=_fight.call(this,ids,o)}finally{if(big)BR_MAPS[mk].sz=sz0}
- try{const run=BR;if(run){if(big){run.big=1;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×3.5 · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
+ try{const run=BR;if(run){if(big){run.big=1;run.tbX=sc;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×'+sc+' · สายประชิดวิ่งเร็วขึ้น · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
    const cv=run.cv;cv.addEventListener('click',e=>{if(BR!==run||run.paused)return;e.stopImmediatePropagation();
     if(run.cam){run.cam=0;run.camF=null;return}
     const r=cv.getBoundingClientRect(),wx=(e.clientX-r.left)/r.width*BR_W,wy=(e.clientY-r.top)/r.height*BR_W;
@@ -695,8 +701,8 @@ setInterval(()=>{try{localStorage.setItem('g49_shared',JSON.stringify({sec:secUn
 /* menu buttons */
 try{const _mb=menuBtns;menuBtns=function(){return Object.assign(_mb.apply(this,arguments),{
   mQB:`<button class="ar-btn mv-c" id="mQB"><span class="ic">📜</span><span>กระดานเควสต์ร่าง<small>ทุกร่างลับได้จากเควสต์ · ⭐ Mastery · 🌟 ร่างฟรีวันนี้</small></span></button>`,
-  mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×3.5 · มินิแมพ</small></span></button>`,
-  mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3.5</small></span></button>`,
+  mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×2 · มินิแมพ</small></span></button>`,
+  mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3</small></span></button>`,
   mRecap:`<button class="ar-btn mv-c" id="mRecap"><span class="ic">📖</span><span>เรื่องที่ผ่านมา<small>สรุป Kardia · he.exe · ด้ายสุดท้าย (เท่าที่เล่นถึง)</small></span></button>`,
   mAdv:advDay()?`<button class="ar-btn mv-c" id="mAdv"><span class="ic">🗓️</span><span>ปฏิทินคริสต์มาส<small>เปิดวันละช่อง · 1–25 ธ.ค.</small></span></button>`:''})};
  MENU_GROUPS.battle.ids.splice(0,0,'h:🧬 ร่าง · เควสต์ · ทีม','mQB','mTB2','mTB3','mAdv');
@@ -789,7 +795,7 @@ try{PN_LIST.unshift({v:'2.7',d:'11 ธ.ค. 2569',ic:'🧬',t:'ร่าง · �
  '✨ ปลดล็อกร่างแล้วมีฉากเปิดตัวของตัวเอง',
  '⚔️🤝 ทุกคนใน 58 คนมีคู่ปรับ 1 คนและคู่หู 1 คน · ร่างทุกร่างได้คู่ปรับ/คู่หูตามเจ้าของ · มีท่าพิเศษเมื่อเจอกัน · บอทไล่ตีคู่ปรับและอยู่ใกล้คู่หู',
  '🆚 หน้า VS ก่อนเริ่ม Brawl แบบเกมต่อสู้ มีบทพูดโต้กัน (แตะเพื่อข้าม)',
- '👥 Team Brawl 2v2 / 3v3: ลงสนามพร้อมกันทุกลูก แมพใหญ่ ×3.5 กล้องตาม มินิแมพ',
+ '👥 Team Brawl 2v2 / 3v3: ลงสนามพร้อมกันทุกลูก แมพใหญ่ ×2 (2v2) / ×3 (3v3) · สายประชิดวิ่งเร็วขึ้นตามขนาดแมพ · กล้องตาม มินิแมพ',
  '🗓️ ปฏิทินคริสต์มาส 1–25 ธ.ค. · วันที่ 7 ได้แมพลานคริสต์มาส',
  '👁️ Tally เข้าแท็บตัวลับ (ได้จากฉากจบ Pen ของ Kardia) · แท็บตัวลับเหลือแค่ตัวที่ไม่ใช่ร่างของเพื่อน',
  '🧵 he.exe เชื่อมกับ Kardia และ ด้ายสุดท้าย']})}catch(e){}
