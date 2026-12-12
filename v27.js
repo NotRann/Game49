@@ -280,7 +280,6 @@ brStep=function(dt){const B=BR;const pu0=B&&B.pu?B.pu.slice():null;const r=_step
    if(n===GRADER&&live(f)){f.q.gT=(f.q.gT||0)-dt;if(f.q.gT<=0){f.q.gT=3;const e=brFoe(f);if(e&&live(e)){const g=['A','B','C','D','F','F'][Math.floor(Math.random()*6)];
      if(g==='F'){if(base(e.p.name)==='บุญกัญจน์ อร่ามรุ่งโรจน์'&&Math.random()<.35){pop(e,'🎲 NAT 20 · overruled → A','#fde68a',13);e.bDmg=(e.bDmg||1)*1.05}else{e.v27F=T()+4;e.abT=Math.max(e.abT||0,3);pop(e,'F','#ef4444',22)}}else pop(e,g,'#e5e7eb',16)}}}
    if(n==='Titan ดุลยวัต'&&live(f)){f.r=Math.max(f.r,36);if(f.st.frz>0&&!f.q.imm){f.q.imm=1;f.st.frz=0;pop(f,'🧱 ไม่สะเทือน','#fdba74')}}
-   if(B.big&&f.v27mel&&live(f)&&!B.over){const g=brFoe(f);if(g&&live(g)){const d=D(f,g);if(d>140){f.vx+=(g.x-f.x)/d*dt*1.6;f.vy+=(g.y-f.y)/d*dt*1.6}}}
    if(f.v27syn&&live(f)&&live(f.v27syn)){const p=f.v27syn,d=D(f,p);if(d>240){const ax=(p.x-f.x)/d,ay=(p.y-f.y)/d;f.vx=f.vx*.97+ax*.03;f.vy=f.vy*.97+ay*.03;const L=Math.hypot(f.vx,f.vy)||1;f.vx/=L;f.vy/=L}}
   });
   if(pu0&&B.pu&&B.pu.length<pu0.length){pu0.filter(u=>!B.pu.includes(u)).forEach(u=>{let b=null,bd=1e9;B.f.forEach(f=>{if(f.hp>0){const d=Math.hypot(f.x-u.x,f.y-u.y);if(d<bd){bd=d;b=f}}});if(b&&bd<90){b.q=b.q||{};b.q.pu=(b.q.pu||0)+1}})}
@@ -289,8 +288,7 @@ brStep=function(dt){const B=BR;const pu0=B&&B.pu?B.pu.slice():null;const r=_step
 function v27init(B){
  B.f.forEach(f=>{f.q=f.q||{};if(f.p.name===GRADER)graderScale(f);
   if(f.p.name==='Game Master บุญกัญจน์'&&!B.v27roll){B.v27roll=1;const d=1+Math.floor(Math.random()*20);const mul=d===20?1.25:d===1?.95:1+d/200;B.f.filter(h=>h.s===f.s).forEach(h=>h.bDmg=(h.bDmg||1)*mul);try{brBan(`🎲 d20 = ${d}${d===20?' · NAT 20!':d===1?' · nat 1…':''}`,'#fde68a')}catch(e){}}
-  if(B.big){f.mx=Math.round(f.mx*1.3);f.hp=f.mx;if(f.bench){f.bench=false}
-   if(tbMelee(f)){f.sp=(f.sp||1)*(1+.12*(B.tbX||3));f.v27mel=1}}});
+  if(B.big){f.mx=Math.round(f.mx*1.3);f.hp=f.mx;if(f.bench){f.bench=false}}});
  if(B.big){[0,1].forEach(s=>{const L=B.f.filter(f=>f.s===s);L.forEach((f,k)=>{f.x=BR_W*(s?.78:.22);f.y=BR_W*(.3+.4*(L.length>1?k/(L.length-1):.5))})});try{B.f.forEach(f=>f.abT=Math.min(f.abT||0,2))}catch(e){}}
  B.f.forEach(f=>{const b=base(f.p.name);const rv=RIV27[b];if(rv){const o=B.f.find(e=>e.s!==f.s&&base(e.p.name)===rv);if(o)f.v27riv=o}const sy=SYN27[b];if(sy){const o=B.f.find(e=>e.s===f.s&&e!==f&&base(e.p.name)===sy);if(o)f.v27syn=o}});
 }
@@ -612,16 +610,12 @@ function bubble(f,t,kind){try{const cv=BR&&BR.cv;if(!cv||!cv.parentNode)return;c
 V27.mLine=mLine;
 
 /* Team Brawl big map + VS */
-/* Team Brawl map = x2 (2v2) or x3 (3v3) of the chosen map's normal size. Melee fighters get a speed buff + light homing to cope with the bigger field. */
-const TB_SCALE=ids=>Math.max(2,Math.min(3,Math.round(ids.length/2)));
-const TB_MELEE=['melee','swipe','whip','orbit'];
-const tbMelee=f=>{const k=(f.w||(f.k&&f.k.wp)||{}).k;return TB_MELEE.indexOf(k)>=0};
 let TB_BIG=0;V27.tb=n=>{TB_BIG=1;BR_N=n;try{brPick()}catch(e){console.warn(e)}};
 const _fight=brFight;
-brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0,sc=0;
- if(big){sc=TB_SCALE(ids);mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*sc)}
+brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0;
+ if(big){mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*3.5)}
  let r;try{r=_fight.call(this,ids,o)}finally{if(big)BR_MAPS[mk].sz=sz0}
- try{const run=BR;if(run){if(big){run.big=1;run.tbX=sc;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×'+sc+' · สายประชิดวิ่งเร็วขึ้น · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
+ try{const run=BR;if(run){if(big){run.big=1;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×3.5 · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
    const cv=run.cv;cv.addEventListener('click',e=>{if(BR!==run||run.paused)return;e.stopImmediatePropagation();
     if(run.cam){run.cam=0;run.camF=null;return}
     const r=cv.getBoundingClientRect(),wx=(e.clientX-r.left)/r.width*BR_W,wy=(e.clientY-r.top)/r.height*BR_W;
@@ -701,12 +695,14 @@ setInterval(()=>{try{localStorage.setItem('g49_shared',JSON.stringify({sec:secUn
 /* menu buttons */
 try{const _mb=menuBtns;menuBtns=function(){return Object.assign(_mb.apply(this,arguments),{
   mQB:`<button class="ar-btn mv-c" id="mQB"><span class="ic">📜</span><span>กระดานเควสต์ร่าง<small>ทุกร่างลับได้จากเควสต์ · ⭐ Mastery · 🌟 ร่างฟรีวันนี้</small></span></button>`,
-  mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×2 · มินิแมพ</small></span></button>`,
-  mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3</small></span></button>`,
-  mRecap:`<button class="ar-btn mv-c" id="mRecap"><span class="ic">📖</span><span>เรื่องที่ผ่านมา<small>สรุป Kardia · he.exe · ด้ายสุดท้าย (เท่าที่เล่นถึง)</small></span></button>`,
+  mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×3.5 · มินิแมพ</small></span></button>`,
+  mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3.5</small></span></button>`,
+  mQ1:`<button class="ar-btn mv-c" id="mQ1" onclick="menu('battle')"><span class="ic">🃏</span><span>เกม 49<small>การ์ดเพื่อนรุ่น · Brawl · ร่าง · ทุกอย่างเริ่มจากตัวเลข</small></span></button>`,
+  mLastInk:`<button class="ar-btn mv-c" id="mLastInk" onclick="location.href='lastink.html'"><span class="ic">🖋</span><span>หมึกสุดท้าย · THE LAST INK<small>เกมไอเดิลเล่าเรื่อง · ปลุกเพื่อน สำรวจ ตามหาคนหลง · เล่นต่อแม้ปิดแท็บ</small></span></button>`,
+  mRecap:`<button class="ar-btn mv-c" id="mRecap"><span class="ic">📖</span><span>เรื่องที่ผ่านมา<small>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย (เท่าที่เล่นถึง)</small></span></button>`,
   mAdv:advDay()?`<button class="ar-btn mv-c" id="mAdv"><span class="ic">🗓️</span><span>ปฏิทินคริสต์มาส<small>เปิดวันละช่อง · 1–25 ธ.ค.</small></span></button>`:''})};
  MENU_GROUPS.battle.ids.splice(0,0,'h:🧬 ร่าง · เควสต์ · ทีม','mQB','mTB2','mTB3','mAdv');
- const _menu=menu;menu=function(){TB_BIG=0;const r=_menu.apply(this,arguments);try{const b=id=>document.getElementById(id);b('mQB')&&(b('mQB').onclick=()=>qbOpen());b('mTB2')&&(b('mTB2').onclick=()=>V27.tb(2));b('mTB3')&&(b('mTB3').onclick=()=>V27.tb(3));b('mAdv')&&(b('mAdv').onclick=advOpen);b('mRecap')&&(b('mRecap').onclick=recapOpen);bmDash();ledger()}catch(e){}return r};
+ const _menu=menu;menu=function(){TB_BIG=0;const r=_menu.apply(this,arguments);try{const b=id=>document.getElementById(id);b('mQB')&&(b('mQB').onclick=()=>qbOpen());b('mTB2')&&(b('mTB2').onclick=()=>V27.tb(2));b('mTB3')&&(b('mTB3').onclick=()=>V27.tb(3));b('mAdv')&&(b('mAdv').onclick=advOpen);b('mRecap')&&(b('mRecap').onclick=recapOpen);bmDash();storyDash();ledger()}catch(e){}return r};
 }catch(e){console.warn('v27 menu',e)}
 /* he.exe ⇄ Kardia ledger (shown once, after any Kardia ending) */
 function ledger(){if(LSg('v27ledger',0)||!Object.keys(ext().kd).length)return;LSs('v27ledger',1);
@@ -779,12 +775,31 @@ function recapHTML(k){const S=SS(),X=S.X,lock=t=>`<p class="rc-l">🔒 ${t}</p>`
   if(S.lt2.hx58)h+=sec(S.hid,'หลังตู้เกมดับในห้องโถง คุณเจอเขา — ใส่หน้าของเพื่อนที่คุณพากลับบ้าน เมื่อหน้าหลุดออกหมด ข้างใต้มีแค่ตราสีแดง: F');
   if(S.lt2.grader)h+=sec('ห้องผู้ตัดเกรด','คุณอยู่รอดเก้าสิบวินาทีในห้องของ R. เขาขีดฆ่าเกรด F ของ '+S.hid+' แล้วเขียนว่า counted · "สุดท้ายทุกคนก็ผ่าน แม้แต่เขา"');
   return h}
+ if(k==='q5'){const q=LSg('g49_q5',null);if(!q)return lock('ยังไม่ได้เริ่ม หมึกสุดท้าย · อยู่ท้ายเมนู 📖 เนื้อเรื่อง');let h='';
+  h+=sec('หลังด้ายสุดท้าย','ชื่อกลับมาแล้ว แต่การเรียกชื่อครั้งเดียวไม่พอ ใครที่ไม่ถูกมองจะจางอีก แทลลี่หลับอยู่ข้างเตาผิงเป็นครั้งแรกในสิบสองปี และคุณ — Maker — เหลือหมึกเส้นเดียว');
+  h+=sec('งานของคุณ','ไม่มีศัตรู ไม่มีประตู มีแค่ห้องเรียนที่ต้องมองทีละโต๊ะ และเพื่อนที่คุณสอนให้ถือปากกาต่อ');
+  h+=sec('ตอนนี้',`ชื่อที่ยังอยู่ ${q.held}/${q.tot} · ส่งปากกาแล้ว ${q.kp} ครั้ง · ปีที่ ${q.yr} ใน Kardia`+(q.ct?' · พชรถูกนับแล้ว':''));
+  if(q.end)h+=sec('สิ่งที่คุณทิ้งไว้','"'+E(q.line)+'" — แล้วหกโมง คุณกดส่ง: เจอกันที่แถวพรุ่งนี้นะ');else h+=lock('ตอนจบจะเปิดเมื่อทุกโต๊ะตอบว่า มา พร้อมกัน และคุณส่งปากกามาแล้ว 3 ครั้ง');
+  return h}
  return ''}
 function recapOpen(){const old=document.getElementById('v27rc');if(old)old.remove();let tab='kd';const ov=document.createElement('div');ov.id='v27rc';ov.className='v27m';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','เรื่องที่ผ่านมา');
- const draw=()=>{ov.innerHTML=`<div class="v27m-in rc"><header><b>📖 เรื่องที่ผ่านมา</b><small>เฉพาะส่วนที่คุณเล่นถึงแล้ว</small><button type="button" data-x aria-label="ปิด">✕</button></header><nav>${[['kd','📜 Kardia'],['hx','👁️ he.exe'],['lt','🧵 ด้ายสุดท้าย']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav><div class="rc-b">${recapHTML(tab)}</div></div>`};
+ const draw=()=>{ov.innerHTML=`<div class="v27m-in rc"><header><b>📖 เรื่องที่ผ่านมา</b><small>เฉพาะส่วนที่คุณเล่นถึงแล้ว</small><button type="button" data-x aria-label="ปิด">✕</button></header><nav>${[['kd','📜 Kardia'],['hx','👁️ he.exe'],['lt','🧵 ด้ายสุดท้าย'],['q5','🖋 หมึกสุดท้าย']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav><div class="rc-b">${recapHTML(tab)}</div></div>`};
  draw();document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw()}}}
 V27.recap=recapOpen;
-try{MENU_GROUPS.story.ids.unshift('h:📖 เรื่องที่ผ่านมา','mRecap')}catch(e){}
+try{const keep=MENU_GROUPS.story.ids.filter(x=>!x.startsWith('h:')&&!['mRecap','mLastInk','mQ1','mRPG','mHx','mHxS','mP2','mBetaLT'].includes(x));
+ MENU_GROUPS.story.ids=['h:📖 เรื่องที่ผ่านมา','mRecap','h:Q1 · คุณมีค่าเท่าไร','mQ1','h:Q2 · คุณอยู่ที่นี่ไหม','mHx','mHxS','mP2','h:Q3 · ใครให้สิทธิ์คุณ','mRPG','h:Q4 · เขาเรียกคุณว่าอะไร','mBetaLT','h:Q5 · คุณทิ้งอะไรไว้','mLastInk'].concat(keep.length?['h:✨ อื่นๆ'].concat(keep):[]);
+ MENU_GROUPS.story.d='Q1 → Q5 · ห้าคำถาม ห้าเกม';}catch(e){}
+function storyQ(){const X=ext();let hx=0;try{hx=hxProg().n||0}catch(e){}const q5=LSg('g49_q5',{});const lt=X.lt||{};
+ const all=Object.keys(Q).filter(n=>byName(n)),un=all.filter(isUn).length;const brawls=Object.values(QS.b).reduce((a,b)=>a+(b.n||0),0);
+ const kdE=Object.keys(X.kd).length,ltE=lt.endings?(Array.isArray(lt.endings)?lt.endings.length:Object.keys(lt.endings).length):0;
+ return [{done:brawls>0,p:`Brawl ${brawls} แมตช์ · ร่าง ${un}/${all.length}`},{done:hx>=6,p:`คืน ${Math.min(hx,5)}/5${hx>=6?' · จบแล้ว':''}`},
+  {done:kdE>0,p:`บทที่ ${X.kd1.ch||0}/6 · ฉากจบ ${kdE}/11`},{done:ltE>0,p:`องก์ ${lt.act||1}/4 · ชื่อคืน ${lt.reunion||0}/40`},{done:(q5.held||0)>=(q5.tot||58)||!!q5.end,p:q5.tot?`ตื่น ${q5.held}/${q5.tot} · ส่งปากกา ${q5.vig||0} ครั้ง`:'ยังไม่เริ่ม'}]}
+function storyDash(){const body=document.getElementById('arBody');if(!body||!document.getElementById('mRecap')||body.querySelector('.sq-bar'))return;const g=body.querySelector('.mv-g');if(!g)return;
+ const Qs=storyQ();const L=['เกม 49','he.exe','Kardia','ด้ายสุดท้าย','หมึกสุดท้าย'];
+ const bar=document.createElement('div');bar.className='sq-bar';bar.innerHTML=Qs.map((q,i)=>`<span class="${q.done?'ok':''}"><i>${q.done?'●':'○'}</i><b>Q${i+1}</b><small>${L[i]}</small></span>`).join('<u></u>');g.parentNode.insertBefore(bar,g);
+ [...g.querySelectorAll('.mv-s')].forEach(h=>{const m=/^Q(\d)/.exec(h.textContent.trim());if(!m)return;const k=+m[1]-1,q=Qs[k];
+  const pi=[null,0,0,2,3][k];const prev=pi!=null&&!Qs[pi].done&&!q.done;h.insertAdjacentHTML('beforeend',`<span class="sq-p">${q.done?'✅ ':''}${q.p}${prev?` · 💡 แนะนำเล่น Q${pi+1} ก่อน`:''}${k===1?' · เรื่องคู่ขนาน':''}</span>`)})}
+try{MENU_GROUPS.story.ids=MENU_GROUPS.story.ids}catch(e){}
 
 /* patch notes */
 try{PN_LIST.unshift({v:'2.7',d:'11 ธ.ค. 2569',ic:'🧬',t:'ร่าง · เควสต์ · Grader · Team Brawl',tag:['battle'],l:[
@@ -795,7 +810,7 @@ try{PN_LIST.unshift({v:'2.7',d:'11 ธ.ค. 2569',ic:'🧬',t:'ร่าง · �
  '✨ ปลดล็อกร่างแล้วมีฉากเปิดตัวของตัวเอง',
  '⚔️🤝 ทุกคนใน 58 คนมีคู่ปรับ 1 คนและคู่หู 1 คน · ร่างทุกร่างได้คู่ปรับ/คู่หูตามเจ้าของ · มีท่าพิเศษเมื่อเจอกัน · บอทไล่ตีคู่ปรับและอยู่ใกล้คู่หู',
  '🆚 หน้า VS ก่อนเริ่ม Brawl แบบเกมต่อสู้ มีบทพูดโต้กัน (แตะเพื่อข้าม)',
- '👥 Team Brawl 2v2 / 3v3: ลงสนามพร้อมกันทุกลูก แมพใหญ่ ×2 (2v2) / ×3 (3v3) · สายประชิดวิ่งเร็วขึ้นตามขนาดแมพ · กล้องตาม มินิแมพ',
+ '👥 Team Brawl 2v2 / 3v3: ลงสนามพร้อมกันทุกลูก แมพใหญ่ ×3.5 กล้องตาม มินิแมพ',
  '🗓️ ปฏิทินคริสต์มาส 1–25 ธ.ค. · วันที่ 7 ได้แมพลานคริสต์มาส',
  '👁️ Tally เข้าแท็บตัวลับ (ได้จากฉากจบ Pen ของ Kardia) · แท็บตัวลับเหลือแค่ตัวที่ไม่ใช่ร่างของเพื่อน',
  '🧵 he.exe เชื่อมกับ Kardia และ ด้ายสุดท้าย']})}catch(e){}
@@ -872,6 +887,11 @@ const css=document.createElement('style');css.textContent=`
 .v27sp.win{background:rgba(120,53,15,.9);border-color:#fde68a}.v27sp.loss{background:rgba(30,41,59,.9);border-color:#64748b;opacity:.95}
 .v27sp.out{opacity:0;transform:translateY(6px);transition:.3s}
 @keyframes spIn{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+.sq-bar{display:flex;align-items:flex-start;gap:0;margin:4px 0 14px;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.05);overflow-x:auto}
+.sq-bar span{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:54px;text-align:center;opacity:.6}.sq-bar span.ok{opacity:1}
+.sq-bar i{font-style:normal;font-size:16px;color:#fbbf24}.sq-bar b{font-size:12px}.sq-bar small{font-size:9.5px;opacity:.8}
+.sq-bar u{flex:1 1 10px;min-width:8px;height:2px;margin-top:9px;background:rgba(255,255,255,.2)}
+.sq-p{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px;letter-spacing:0;text-transform:none}
 .bm-dash{display:flex;flex-direction:column;gap:10px;margin:4px 0 12px}
 .bm-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
 .bm-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;border-radius:18px;border:0;cursor:pointer;font:inherit;text-align:left;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:96px}
