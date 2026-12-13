@@ -803,13 +803,13 @@ function storyDash(){const body=document.getElementById('arBody');if(!body||!doc
 /* ✨ foil card viewer — tilt + holo, flip for back */
 function foilKind(p){const n=p.name||'';if(n===GRADER)return'ink';if(n===TALLY)return'paper';if(p.superS)return'dark';if(p.secret&&/exe|▢|#5\d/.test(n+(p.real||'')))return'glitch';if(base(n)!==n)return'form';if(p.secret||p.cat==='ลับ')return'secret';return'std'}
 function fvIdx(n){const L=Object.keys(typeof FAM_OF!=='undefined'?FAM_OF:{}).filter(x=>FAM_OF[x]!==x).sort();const i=L.indexOf(n);return i<0?[...n].reduce((a,c)=>a+c.charCodeAt(0),0):i}
-function fvSty(n){const i=fvIdx(n),h=Math.round(i*137.508)%360,h2=(h+40+(i*23)%80)%360;return `--fh:${h};--fh2:${h2};--fa:${(i*47)%180}deg`}
+function fvSty(n){const i=fvIdx(n),h=Math.round(i*137.508)%360,h2=(h+40+(i*23)%80)%360;return `--fh:${h};--fh2:${h2};--fa:${(i*47)%180}deg;--fz:${160+(i*61)%240}%`}
 function foilOpen(p){if(!p)return;const k=foilKind(p),st=(()=>{try{return stars(p.name)}catch(e){return 0}})();
  let cls={ic:'',n:''};try{const r=brClassOf(p);cls=BR_CLS[r]||cls}catch(e){}let hp=0;try{hp=brHP(p)}catch(e){}let g='';try{g=gradeO(p.ov)}catch(e){}
  const b=base(p.name),riv=RIV27[b],syn=SYN27[b];const fn=x=>esc((x||'').split(' ')[0]);
  const title=p.real&&!p.pcm?p.real:(p.pcm&&p.real?p.name:'');const L=typeof LABELS!=='undefined'?LABELS:['','','','',''];
  const pros=(p.notes&&p.notes.pros||[]).slice(0,3);const KL={std:'HOLO',form:'FORM · RAINBOW',secret:'SECRET',ink:'GRADER · RED INK',paper:'PAPER FOX',glitch:'#59 · GLITCH',dark:'NIGHT'};
- const o=document.createElement('div');o.className='fo-ov';o.innerHTML=`<div class="fo-sc"><div class="fo-c fo-${k}${k==='form'?' fp'+(fvIdx(p.name)%6):''}${st>=3?' fo-gold':''}" style="${k==='form'?fvSty(p.name):''}" tabindex="0" aria-label="การ์ด ${esc(p.name)} แตะเพื่อพลิก">
+ const o=document.createElement('div');o.className='fo-ov';o.innerHTML=`<div class="fo-sc"><div class="fo-c fo-${k}${k==='form'?' fp'+(fvIdx(p.name)%6)+' fb'+(Math.floor(fvIdx(p.name)/6)%3):''}${st>=3?' fo-gold':''}" style="${k==='form'?fvSty(p.name):''}" tabindex="0" aria-label="การ์ด ${esc(p.name)} แตะเพื่อพลิก">
  <div class="fo-in"><div class="fo-f fo-front"><div class="fo-ph"><img src="${p.img}" alt=""></div>
   <div class="fo-top"><b>${esc(p.pcm&&p.real?p.real:p.name)}</b><span>${hp?'HP '+hp:''}</span></div>
   ${title?`<div class="fo-t">${esc(title)}</div>`:''}
@@ -850,15 +850,15 @@ V27.foil=foilOpen;
 .fo-holo{background:repeating-linear-gradient(115deg,#ff007366 0%,#fffb0066 7%,#00ff8466 14%,#00e1ff66 21%,#a200ff66 28%,#ff007366 35%);background-size:300% 300%;background-position:var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:calc(.15 + var(--d)*.5);filter:brightness(.9) contrast(1.4)}
 /* classmate: foil only on the photo frame area */
 .fo-c.fo-std .fo-front .fo-holo{-webkit-mask:linear-gradient(#000 0 50%,transparent 85%);mask:linear-gradient(#000 0 50%,transparent 85%)}
-.fo-c.fo-form .fo-f{border-color:#e9d5ff}.fo-c.fo-form .fo-holo{opacity:calc(.12 + var(--d)*.22);mix-blend-mode:soft-light;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),repeating-linear-gradient(115deg,#ff0073 0%,#fffb00 7%,#00ff84 14%,#00e1ff 21%,#a200ff 28%,#ff0073 35%);background-size:18px 18px,300% 300%}
+.fo-c.fo-form .fo-f{border-color:#e9d5ff}.fo-c.fo-form .fo-holo{opacity:calc(.22 + var(--d)*.38);mix-blend-mode:soft-light;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),repeating-linear-gradient(115deg,#ff0073 0%,#fffb00 7%,#00ff84 14%,#00e1ff 21%,#a200ff 28%,#ff0073 35%);background-size:18px 18px,300% 300%}
 .fo-form[class*=fp] .fo-f{border-color:hsl(var(--fh) 80% 70%);box-shadow:inset 0 0 0 3px hsl(var(--fh2) 70% 55% / .6),0 0 18px hsl(var(--fh) 80% 50% / .35)}
 .fo-form[class*=fp] .fo-k{color:hsl(var(--fh) 90% 75%)}
-.fp0 .fo-holo{background-image:radial-gradient(circle,#fff8 0 1px,transparent 1.6px),linear-gradient(var(--fa),transparent 30%,hsl(var(--fh) 90% 70%) 45%,hsl(var(--fh2) 90% 60%) 55%,transparent 70%)!important;background-size:14px 14px,250% 250%!important}
-.fp1 .fo-holo{background-image:repeating-linear-gradient(var(--fa),hsl(var(--fh) 90% 85%) 0 6px,hsl(var(--fh) 80% 60%) 6px 12px,hsl(var(--fh2) 80% 70%) 12px 18px)!important;background-size:300% 300%!important}
-.fp2 .fo-holo{background-image:radial-gradient(circle at 30% 70%,hsl(var(--fh) 90% 60%),transparent 45%),radial-gradient(circle at 70% 30%,hsl(var(--fh2) 90% 60%),transparent 45%)!important;background-size:200% 200%!important}
-.fp3 .fo-holo{background-image:repeating-linear-gradient(var(--fa),hsl(var(--fh) 80% 75%) 0 2px,transparent 2px 9px),linear-gradient(115deg,hsl(var(--fh) 70% 45%),hsl(var(--fh2) 80% 80%),hsl(var(--fh) 70% 40%))!important;background-size:auto,300% 300%!important}
-.fp4 .fo-holo{background-image:repeating-radial-gradient(circle at 50% 50%,hsl(var(--fh) 85% 70%) 0 3px,hsl(var(--fh2) 85% 80%) 3px 7px,transparent 7px 12px)!important;background-size:300% 300%!important}
-.fp5 .fo-holo{background-image:conic-gradient(from var(--fa),hsl(var(--fh) 90% 65%),hsl(var(--fh2) 90% 70%),hsl(var(--fh) 90% 65%))!important;background-size:200% 200%!important}
+.fb1 .fo-holo{mix-blend-mode:overlay!important}.fb2 .fo-holo{mix-blend-mode:hard-light!important;opacity:calc(.16 + var(--d)*.3)!important}.fp0 .fo-holo{background-image:radial-gradient(circle,#fff8 0 1px,transparent 1.6px),linear-gradient(var(--fa),transparent 30%,hsl(var(--fh) 90% 70%) 45%,hsl(var(--fh2) 90% 60%) 55%,transparent 70%)!important;background-size:14px 14px,var(--fz) var(--fz)!important}
+.fp1 .fo-holo{background-image:repeating-linear-gradient(var(--fa),hsl(var(--fh) 90% 85%) 0 6px,hsl(var(--fh) 80% 60%) 6px 12px,hsl(var(--fh2) 80% 70%) 12px 18px)!important;background-size:var(--fz) var(--fz)!important}
+.fp2 .fo-holo{background-image:radial-gradient(circle at 30% 70%,hsl(var(--fh) 90% 60%),transparent 45%),radial-gradient(circle at 70% 30%,hsl(var(--fh2) 90% 60%),transparent 45%)!important;background-size:var(--fz) var(--fz)!important}
+.fp3 .fo-holo{background-image:repeating-linear-gradient(var(--fa),hsl(var(--fh) 80% 75%) 0 2px,transparent 2px 9px),linear-gradient(115deg,hsl(var(--fh) 70% 45%),hsl(var(--fh2) 80% 80%),hsl(var(--fh) 70% 40%))!important;background-size:auto,var(--fz) var(--fz)!important}
+.fp4 .fo-holo{background-image:repeating-radial-gradient(circle at 50% 50%,hsl(var(--fh) 85% 70%) 0 3px,hsl(var(--fh2) 85% 80%) 3px 7px,transparent 7px 12px)!important;background-size:var(--fz) var(--fz)!important}
+.fp5 .fo-holo{background-image:conic-gradient(from var(--fa),hsl(var(--fh) 90% 65%),hsl(var(--fh2) 90% 70%),hsl(var(--fh) 90% 65%))!important;background-size:var(--fz) var(--fz)!important}
 
 .fo-c.fo-secret .fo-f{border-color:#a78bfa;background:linear-gradient(160deg,#2a1748,#0d0718)}.fo-c.fo-secret .fo-holo{background-image:repeating-radial-gradient(circle at var(--mx) var(--my),#a855f766 0 8px,#22d3ee55 8px 16px,#f472b655 16px 24px);opacity:calc(.25 + var(--d)*.55)}
 .fo-c.fo-ink .fo-f{border-color:#b91c1c;background:linear-gradient(160deg,#2a0b0b,#0f0505)}.fo-c.fo-ink .fo-holo{background:repeating-linear-gradient(-28deg,transparent 0 22px,#ef444488 22px 25px,transparent 25px 40px),radial-gradient(circle at var(--mx) var(--my),#f8717180,transparent 55%);mix-blend-mode:screen;opacity:calc(.3 + var(--d)*.6)}.fo-c.fo-ink .fo-g{color:#fca5a5}
