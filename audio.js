@@ -11,7 +11,8 @@ const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();const step=
 const pick=c=>{const P=POOL[c];let k=P[Math.floor(Math.random()*P.length)];if(P.length>1&&k===last[c])k=P[(P.indexOf(k)+1)%P.length];last[c]=k;return k};
 function playCtx(c){ctx=c;const old=cur;if(old){fade(old,0,700,()=>{old.pause()})}if(muted||!started){cur=null;return}
  const a=new Audio(src(pick(c)));a.volume=0;a.preload='auto';a.onended=()=>{if(ctx===c&&cur===a)playCtx(c)};a.play().then(()=>fade(a,MV,900)).catch(()=>{if(cur===a){cur=null;ctx=null}});cur=a}
-const now=()=>document.body.classList.contains('tcg-open')?'xmas':((document.getElementById('arena')||{}).hidden===false?(document.querySelector('#arena .nh-story')?'story':'battle'):'menu');
+const PG=(location.pathname.match(/(dungeon|lanewar|lastink|xmas)\.html/)||[])[1],PGC={dungeon:'battle',lanewar:'battle',lastink:'story',xmas:'xmas'}[PG];
+const now=()=>PGC||document.body.classList.contains('tcg-open')?'xmas':((document.getElementById('arena')||{}).hidden===false?(document.querySelector('#arena .nh-story')?'story':'battle'):'menu');
 setInterval(()=>{if(!started)return;const c=now();if(c!==ctx)playCtx(c)},600);
 const cache={};function sfx(k){if(muted||!started||!BLOB[k])return;try{const b=cache[k]||(cache[k]=new Audio(src(k)));const a=b.cloneNode();a.volume=SV;a.play().catch(()=>{})}catch(e){}}
 window.A49={sfx,get ok(){return started&&!muted}};
