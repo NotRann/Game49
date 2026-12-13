@@ -30,7 +30,18 @@ const nick=p=>{const n=p.pcm&&p.real?p.real:p.name;return String(n).split(' ')[0
 function callOf(p){try{const P=window.TCG&&TCG.pool&&TCG.pool();if(P){const b=baseOf(p);const e=Object.values(P).find(x=>x.who===p.name&&x.set!=='FS')||Object.values(P).find(x=>x.who===b&&x.set==='B49')||Object.values(P).find(x=>x.n===p.name);if(e)return e.call.split(' · ')[0]}}catch(e){}return nick(p).toUpperCase()}
 const cls=p=>{try{return(G('BR_CLS')||{})[G('brClassOf')(p)]||{}}catch(e){return{}}};
 const kit=p=>{try{return(G('brKit')(p)||{}).t||''}catch(e){return''}};
-const roster=p=>p.pcm?['รุ่นพี่ 48','รุ่นพี่ 48 ที่กลับมาช่วยรุ่นน้อง','p48']:p.secret&&baseOf(p)===p.name?['แฟ้มลับ','แฟ้มที่ไม่อยู่ในทะเบียนปกติ','sec']:p.cat==='จ'?['ทุน สธ.','นักเรียนทุนกระทรวงสาธารณสุข','sth']:p.cat==='ญ'?['หญิงแห่ง 49','หนึ่งในหญิงแห่งรุ่น 49','fem']:['ทุน ทบ.','นักเรียนทุนกองทัพบก','army'];
+const is48=p=>!!(p.pcm||p.cat==='ก'||p.cat==='ข'||p.name==='นายเซมเบ้');
+const DZA={'LGTV ปาลิน':'ปาลินธน์','ปาลิน X ภูมิพัฒน์':'ปาลินธน์'};
+const dzSeen=()=>{try{return JSON.parse(localStorage.getItem('dzSeen')||'[]')}catch(e){return[]}};
+const vxOf=fn=>{const V=window.DZ_VAR||{},F=G('FAM_OF')||{};return Object.keys(V).filter(k=>{const b=F[k]&&F[k]!==k?F[k].split(' ')[0]:DZA[k]||k.split(/[ ·]/).find(w=>w===fn);return b===fn})};
+const bx=p=>{const V=window.DZ_VAR||{},B=window.DZ_BIO||{},B3=window.DZ_B3||{},fn=p.name.split(' ')[0];
+ if(V[p.name]){try{const S=dzSeen();if(!S.includes(p.name)){S.push(p.name);localStorage.setItem('dzSeen',JSON.stringify(S))}}catch(e){}return `</p><p class="dz-type"><b>คำแถลง</b> — ${esc(V[p.name])}`}
+ const k=B[p.name]?p.name:fn,t=B[k],t3=(B3[k]||[])[0];let o=(t?`</p><p class="dz-type">${esc(t)}`:'')+(t3?`</p><p class="dz-type">${esc(t3)}`:'');
+ const L=B[p.name]&&p.name!==fn?[]:vxOf(fn);if(L.length){let op;try{op=G('famOpen')()}catch(e){op=new Set}const S=dzSeen(),F=G('FAM_OF')||{};
+  o+=`</p><div class="dz-vx"><div class="dz-vh">แฟ้มร่างอื่น · ${L.filter(n=>op.has(n)||S.includes(n)).length}/${L.length}</div>${L.map(n=>op.has(n)||S.includes(n)?`<p><b>${esc(n)}</b> — ${esc(V[n])}</p>`:`<p class="lk">🔒 ${F[n]?esc(n):'ร่างที่ยังไม่พบ'} — พบร่างนี้เพื่อปลดล็อกบันทึก</p>`).join('')}</div><p class="dz-type" style="display:none">`}
+ return o};
+const mx=p=>{const B3=window.DZ_B3||{},k=B3[p.name]?p.name:p.name.split(' ')[0];return (window.DZ_VAR||{})[p.name]?null:(B3[k]||[])[1]};
+const roster=p=>is48(p)?['รุ่นพี่ 48','รุ่นพี่ 48 ที่กลับมาช่วยรุ่นน้อง','p48']:p.secret&&baseOf(p)===p.name?['แฟ้มลับ','แฟ้มที่ไม่อยู่ในทะเบียนปกติ','sec']:p.cat==='จ'?['ทุน สธ.','นักเรียนทุนกระทรวงสาธารณสุข','sth']:p.cat==='ญ'?['หญิงแห่ง 49','หนึ่งในหญิงแห่งรุ่น 49','fem']:['ทุน ทบ.','นักเรียนทุนกองทัพบก','army'];
 const pron=p=>p.cat==='ญ'?'เธอ':'เขา';
 const self=p=>p&&p.cat==='ญ'?'ฉัน':'ผม';
 const idx=s=>{let t=0,l=0;(s||[]).forEach((v,i)=>{if(v>s[t])t=i;if(v<s[l])l=i});return[t,l]};
@@ -42,7 +53,7 @@ const isSpecial=p=>p.secret&&!p.pcm;
 /* ── writing ── */
 function bio(p){const[t]=idx(p.s),r=roster(p),c=cls(p),k=kit(p),pr=pros(p),n=nick(p),DL=(window.DZ_LINES||{})[p.name.split(' ')[0]];
  if(isSpecial(p)){const b=baseOf(p)!==p.name?byName(baseOf(p)):null;return `${b?`แฟ้มนี้แนบอยู่ท้ายแฟ้มของ ${esc(nick(b))} — `:''}ไม่มีวันที่เข้าประจำการ ไม่มีเลขทะเบียนที่ตรวจสอบได้ ผู้ที่เคยพบ${pron(p)}ในสนามจำได้เพียงชื่อเรียก “${esc(k||n)}” ${esc(pk(TOP[t],p.name))}`}
- return `${DL?esc(n)+' — '+esc(DL[0])+' '+(p.cat==='ญ'?'เธอ':'เขา'):esc(n)} เข้าประจำการรุ่น ${p.pcm?'48':'49'} ในฐานะ${r[1]}${c.n?` สายงาน${esc(c.n)}`:''} ${esc(pk(TOP[t],p.name))}${k?` ในสนามรู้จักกันในชื่อ “${esc(k)}”`:''}${pr.length&&!DL?` · เพื่อนร่วมรุ่นบันทึกไว้ว่า “${esc(pr.join(' '))}”`:''}`}
+ return `${DL?esc(n)+' — '+esc(DL[0])+' '+(p.cat==='ญ'?'เธอ':'เขา'):esc(n)} เข้าประจำการรุ่น ${is48(p)?'48':'49'} ในฐานะ${r[1]}${c.n?` สายงาน${esc(c.n)}`:''} ${esc(pk(TOP[t],p.name))}${k?` ในสนามรู้จักกันในชื่อ “${esc(k)}”`:''}${pr.length&&!DL?` · เพื่อนร่วมรุ่นบันทึกไว้ว่า “${esc(pr.join(' '))}”`:''}`}
 function memo(p){const[t,l]=idx(p.s),n=nick(p),he=pron(p),pr=pros(p),w=weak(p);
  if(isSpecial(p))return{by:'R.',grader:1,txt:[`แฟ้มนี้ไม่ควรถูกเปิด`,`${esc(n)} __ไม่ได้อยู่ในรายชื่อเดิม__ แต่ทุกครั้งที่ฉันนับใหม่ ชื่อนี้กลับมาอยู่ในบรรทัดเดิมเสมอ`,`${ST[t]}อยู่ในเกณฑ์ที่ __ไม่ควรเป็นไปได้__ สำหรับคนที่ไม่มีวันเกิด`,`ให้เกรดไว้ก่อน แล้วค่อยถามว่าใครเป็นคนเขียน`]};
  let a=relOf(p,'SYN'),kind='syn';if(!a||a.name===p.name){a=relOf(p,'RIV');kind='riv'}
@@ -56,8 +67,8 @@ function assess(p){const[t,l]=idx(p.s),c=cls(p),s=p.s||[];const g=i=>`${grade(s[
  return `ผลรวม ${grade(p.ov)} (${(+p.ov).toFixed(1)}) จุดแข็งหลักคือ${ST[t]} (${g(t)})${s[l]<s[t]?` จุดที่ต้องพัฒนาคือ${ST[l]} (${g(l)})`:''} แนะนำให้วางใน${DEP[c.n]||'ตำแหน่งที่ใช้จุดแข็งนี้ได้เต็มที่'}`}
 const ink=t=>esc(t).replace(/__(.+?)__/g,'<u>$1</u>');
 /* ── build ── */
-function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade(p.ov),m=memo(p),w=weak(p),pr=pros(p);
- const type=p.name==='Grader รัญชน์'?'grader':p.name==='Tally'?'tally':p.pcm?'p48':isSpecial(p)?'sec':'std';
+function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade(p.ov),m=memo(p),w=weak(p),pr=pros(p);{const x=mx(p);if(x&&!m.grader)m.txt=m.txt.concat(['',x])}
+ const type=p.name==='Grader รัญชน์'?'grader':p.name==='Tally'?'tally':is48(p)?'p48':isSpecial(p)?'sec':'std';
  const fileNo=`049-${String((h32(p.name)%900)+100)}`;
  const cmd=(()=>{const t=orig&&orig.querySelector('.cmdb, .rk, [class*=win]');const tx=orig?orig.textContent:'';const mm=/ผู้บังคับบัญชา[^\n]{0,30}?อันดับ\s*\d{1,2}(?!\d)/.exec(tx);return mm?mm[0].replace(/\s+/g,' '):''})();
  const fam=Object.entries(FAM()).filter(([f,b])=>b===baseOf(p)&&f!==baseOf(p)).map(([f])=>byName(f)).filter(Boolean);
@@ -72,7 +83,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
     <dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.pcm&&p.real?p.real:p.name)}</dd><dt>สังกัด</dt><dd>${r[0]}</dd>
     <dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd>${k?`<dt>ความชำนาญ</dt><dd>${esc(k)}</dd>`:''}<dt>สถานะ</dt><dd>${cmd?esc(cmd):isSpecial(p)?'ไม่ทราบ':'ประจำการ'}</dd></dl></div>
     <div class="dz-row"><div class="dz-patch dz-${r[2]}"><span>${esc(c.ic||'★')}</span><small>${r[0]}</small></div><div class="dz-dialS"></div><div class="dz-grade"><small>OVERALL</small><b>${esc(g)}</b><span>${(+p.ov).toFixed(1)}</span></div></div>`],
-  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
+  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
   ['ผลประเมิน',`<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: R.</div>`],
   ['บันทึกภาคสนาม',`${pr.length?`<h5>▸ จุดแข็ง</h5><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w.length?`<h5>▾ ข้อสังเกต</h5><ul class="w">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <div class="dz-rel">${mini(rv,'⚔️ คู่ปรับ')}${mini(sy,'♥ คู่หู')}</div>
@@ -147,7 +158,7 @@ body.dz-on .acts,body.dz-on #app>.explain,body.dz-on #app .legend:not(.dz-key .l
 .dz-id dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline;font-size:13px}.dz-id dt{font-family:"Special Elite",monospace;font-size:10.5px;opacity:.6}.dz-id dd{margin:0;font-weight:600}.dz-cs{font-family:"Special Elite",monospace;letter-spacing:.08em}
 .dz-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:12px}
 .dz-patch{width:74px;height:86px;border-radius:12px 12px 36px 36px;border:3px dashed #ffffff55;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 2px 6px #0005;transform:rotate(-4deg)}.dz-patch span{font-size:26px}.dz-patch small{font-size:10px;font-weight:600}
-.dz-army{background:#3f5a2e}.dz-sth{background:#1f4f7a}.dz-p48{background:#4b5563}.dz-fem{background:#7a2f55}.dz-sec{background:#1f1f24}
+.dz-army{background:#3f5a2e}.dz-sth{background:#1f4f7a}.dz-p48{background:#4b5563}.dz-fem{background:#7a2f55}.dz-sec{background:#1f1f24}.dz-vx{margin:10px 0;padding:8px 10px;border-left:3px solid #8a6d3b;background:#0000000d}.dz-vh{font-size:11px;letter-spacing:.05em;opacity:.7;margin-bottom:4px}.dz-vx p{margin:6px 0;font-size:13px;line-height:1.55}.dz-vx .lk{opacity:.5;font-style:italic}
 .dz-dialS{max-width:150px;margin:auto;transform:scale(.9)}
 .dz-grade{text-align:center;color:var(--red);border:3px double var(--red);padding:4px 10px;transform:rotate(7deg);font-family:"Special Elite",monospace}.dz-grade small{display:block;font-size:9px;letter-spacing:.2em}.dz-grade b{font-size:34px;line-height:1}.dz-grade span{display:block;font-size:12px}
 .dz-type{font-size:14px;line-height:1.75;margin:0 0 12px}
