@@ -81,6 +81,7 @@ function mkCard(k,r,pk,o){o=o||{};const P=POOL[k],pack=PACKS[pk]||PACKS.base,ev=
  if(bdayToday(k)&&R()<.5){fr='bday';fx='confetti'}
  const c={id:S.nid++,k,r,v,fr,fx,w:+w.toFixed(3),sd,e1:now()-LAUNCH<7*DAY,mis,g:0,t:now(),src:pk,gb:pack.gb||0};
  if(r==='S'||r==='A'||v==='golden')c.lk=now()+2*DAY;Object.assign(c,o.over||{});return c}
+let FORCE=null;
 function rollPack(pk){build();const P=PACKS[pk],out=[];
  for(let i=0;i<P.k-1;i++){const r=(P.set==='B49'||P.set==='MIX')&&R()<.1?'R':(R()<.1?'R':'C');const L=poolFor(P.set,'C');let k=pick(L);if(P.set==='B49'&&R()<.05)k=cotd();out.push(mkCard(k,r,pk))}
  let hit=Object.assign({},P.hit);if(weekEv().k==='holo'&&hit.H!=null)hit.H+=10;
@@ -88,7 +89,8 @@ function rollPack(pk){build();const P=PACKS[pk],out=[];
  let L=poolFor(P.set,r);if(!L.length){r='H';L=poolFor(P.set,'H')}let k=pick(L);
  const t=bkk();if(P.set!=='P50'&&P.set!=='P48'&&t.getUTCHours()===3&&t.getUTCMinutes()===13&&S.last0313!==dk()){k='H0';r='S';S.last0313=dk()}
  else if(P.set!=='P50'&&P.set!=='P48'&&storyDone()&&R()<.0005){k='H1';r='S'}
- const hc=mkCard(k,r,pk,{hit:1});if(P.slab){hc.g=cl(Math.round(7+R()*3),7,10);hc.slab=1}out.push(hc);return out}
+ if(FORCE){if(FORCE.r&&FORCE.r!==r){r=FORCE.r;const L2=poolFor(P.set==='MIX'?'B49':P.set,r);if(L2.length)k=pick(L2)}if(FORCE.k&&POOL[FORCE.k])k=FORCE.k}
+ const hc=mkCard(k,r,pk,{hit:1});if(FORCE){['v','fr','fx','mis','g','sd'].forEach(x=>{if(FORCE[x]!=null&&FORCE[x]!=='')hc[x]=FORCE[x]});if(FORCE.w!=null)hc.w=FORCE.w;if(FORCE.g)hc.slab=1;FORCE=null}if(P.slab){hc.g=cl(Math.round(7+R()*3),7,10);hc.slab=1}out.push(hc);return out}
 
 /* ═══ card render ═══ */
 function imgOf(c,big){const P=POOL[c.k];return big?P.img:(P.th||P.img)}
@@ -302,7 +304,7 @@ function claimT(t,quiet){const Z=seasonInfo(),r=passReward(t);if(S.pass.cl.inclu
 function meName(){try{const n=window.G49NET&&window.G49NET.me.get();return n&&!n.anon&&(n.name||null)||null}catch(e){return null}}
 const nk=n=>String(n||'').replace(/[.#$\[\]\/]/g,'_').slice(0,60);
 function callOf(name){build();const e=Object.values(POOL).find(p=>p.who===name&&p.set==='B49');return e?e.call:'ผู้เล่น'}
-function announce(c){try{const N=window.G49NET;if(!N||!N.postChat)return;const P=POOL[c.k],me=meName();
+function announce(c){try{if(localStorage.getItem('dev')==='1')return;const N=window.G49NET;if(!N||!N.postChat)return;const P=POOL[c.k],me=meName();
  const m=`🃏 ${me?callOf(me):'มีคน'} เปิดได้ ${RAR[c.r].ic} ${P.call}${c.v==='golden'?' · 🏆 Golden':c.v?' · '+VARS[c.v][0]:''}${c.g===10?' · 💎 Gem Mint 10':''}${c.fr==='bday'?' · 🎂 Birthday':''}${c.mis?' · พิมพ์ผิด!':''} · ${cond(c.w)[1]} #${String(c.sd).padStart(3,'0')}`;
  setTimeout(()=>N.postChat({msg:m.slice(0,200),name:me?callOf(me):'',anon:!me}).catch(()=>{}),800)}catch(e){}}
 const cardPub=c=>{const o={};['k','r','v','fr','fx','w','sd','e1','mis','g','slab','gb'].forEach(x=>{if(c[x]!==undefined&&c[x]!==''&&c[x]!==false)o[x]=c[x]});return o};
@@ -400,7 +402,14 @@ function help(){const rows=Object.entries(PACKS).map(([k,P])=>`<tr><td>${P.ic} $
  <small>การ์ดลับบางใบออกเฉพาะบางเวลา… 🕒 · 🎂</small><button class="tg-b g" id="tuAgain" style="margin-top:10px;width:100%">▶ ดูบทแนะนำอีกครั้ง</button>`);const b=document.getElementById('tuAgain');b.onclick=()=>{b.closest('.tg-mo').remove();tutorial()}}
 
 /* ═══ menu integration ═══ */
-window.TCG={home:()=>{try{build();freeTick();dailyRoll();const Z=seasonInfo(),tier=Math.min(maxT(),Math.floor((S.pass.s===seasonId()?S.pass.xp:0)/100)),cl=S.pass.s===seasonId()?S.pass.cl:[];
+window.TCG={dev:{dust:n=>{S.dust+=n;save();try{dust()}catch(e){}},pack:(k,n)=>{S.tok[k]=(S.tok[k]||0)+(n||1);save()},force:o=>{FORCE=o},forced:()=>FORCE,
+ give:(k,o)=>{build();if(!POOL[k])return false;const P=POOL[k];const c=mkCard(k,(o&&o.r)||(P.sec?'S':P.form?'F':'H'),'elite');Object.assign(c,o||{});S.cards.push(c);save();return c},
+ complete:set=>{build();(SETS[set]||[]).forEach(k=>{if(!S.cards.some(c=>c.k===k)){const P=POOL[k];S.cards.push(mkCard(k,P.sec?'S':P.form?'F':'R','base'))}});save()},
+ passXp:n=>{const sid=seasonId();if(S.pass.s!==sid)S.pass={s:sid,xp:0,cl:[],seen:0};S.pass.xp=Math.max(0,n);save()},
+ claimAll:()=>{const t=Math.min(maxT(),Math.floor(S.pass.xp/100));for(let n=1;n<=t;n++)claimT(n,1)},
+ timers:()=>{S.free={t:now(),held:2};S.draft.d='';S.streak.last='';S.gift.d='';S.daily.d='';S.shop={d:'',b:[]};Object.keys(S.pity).forEach(k=>S.pity[k]=39);S.cards.forEach(c=>{if(c.lk)c.lk=0});save()},
+ tut:()=>{S.seenHelp=0;save()},wipe:()=>{S=fresh();save()},pool:()=>(build(),POOL),sets:()=>(build(),SETS),state:()=>S,save:()=>save(),
+ secret:w=>{build();const c=mkCard(w==='0313'?'H0':'H1','S','base');S.cards.push(c);save();return c}},home:()=>{try{build();freeTick();dailyRoll();const Z=seasonInfo(),tier=Math.min(maxT(),Math.floor((S.pass.s===seasonId()?S.pass.xp:0)/100)),cl=S.pass.s===seasonId()?S.pass.cl:[];
  const dot=S.free.held>0||S.streak.last!==dk()||S.draft.d!==dk()||S.daily.m.some(id=>{const m=MPOOL.find(x=>x[0]===id);return (S.daily.p[id]||0)>=m[2]&&!S.daily.cl[id]})||Array.from({length:tier},(_,k)=>k+1).some(n=>!cl.includes(n));
  return{dot,img:POOL[Z.star]&&POOL[Z.star].img,call:POOL[Z.star]&&POOL[Z.star].call,dust:S.dust,s0:!Z.i,name:Z.th,en:Z.en,col:Z.c,end:seasonEnd(),tier,max:maxT(),back:S.back,free:S.free.held,isNew:!S.seenHelp}}catch(e){return null}},pass:()=>open('pass'),open,shut,state:()=>S,pool:()=>(build(),POOL),sets:()=>SETS,roll:rollPack};
 function mkMg(){const b=document.createElement('button');b.className='ar-btn mg-c mg-tcg';b.innerHTML='<span class="ic">🃏</span><span><b>การ์ด 49 <em>🆕</em></b><small>เปิดซอง · สะสม · เกรด · เทรด</small></span><i>›</i>';b.onclick=()=>open('hub');return b}

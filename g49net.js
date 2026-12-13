@@ -44,7 +44,7 @@ async function fbAdapter(){
  const app=initializeApp(CFG),auth=getAuth(app),db=rt.getDatabase(app);
  const user=await new Promise((res,rej)=>{const off=onAuthStateChanged(auth,u=>{if(u){off();res(u)}});signInAnonymously(auth).catch(rej);});
  let admin=false;try{admin=(await rt.get(rt.ref(db,"config/admins/"+user.uid))).exists();}catch(e){}
- return{uid:user.uid,admin,
+ return{uid:user.uid,admin,raw:{set:(p,v)=>rt.set(rt.ref(db,p),v),remove:p=>rt.remove(rt.ref(db,p)),get:async p=>(await rt.get(rt.ref(db,p))).val()},
   watch:(c,cb,n)=>rt.onValue(rt.query(rt.ref(db,c),rt.orderByChild("at"),rt.limitToLast(n||300)),snap=>{const out=[];snap.forEach(ch=>{out.push(Object.assign({id:ch.key},ch.val()))});cb(out);},e=>console.warn("g49net",c,e)),
   add:async(c,o,gap)=>{const f=c==="gifts"?"g":"c",key=rt.push(rt.ref(db,c)).key,up={};
    up[c+"/"+key]=Object.assign({},o,{uid:user.uid,at:rt.serverTimestamp()});up["limits/"+user.uid+"/"+f]=rt.serverTimestamp();
@@ -67,7 +67,7 @@ const ready=(async()=>{let a,mode="firebase";
    const an=!!o.anon||!o.from;const g={msg:clean(o.msg,120),to:String(o.to||"all").slice(0,60),from:an?"anon":String(o.from).slice(0,60),anon:an,box:["red","green","gold","blue"].includes(o.box)?o.box:"red",ribbon:["gold","silver","red","white"].includes(o.ribbon)?o.ribbon:"gold"};
    await a.add("gifts",g,30);try{localStorage.setItem("g49giftN",String((+localStorage.getItem("g49giftN")||0)+1))}catch(e){}bumpDaily("g");},
   postChat:async o=>{const an=!!o.anon||!o.name;const m={msg:clean(o.msg,200),name:an?"anon":String(o.name).slice(0,60),anon:an};if(api._lastChat===m.msg)throw new Error("same message twice");await a.add("chat",m,5);api._lastChat=m.msg;},
-  del:(c,id)=>a.del(c,id),kv:a.kv||null};
+  del:(c,id)=>a.del(c,id),kv:a.kv||null,raw:a.raw||null};
  return api;})();
 window.G49NET_READY=ready;ready.then(api=>{window.G49NET=api;window.dispatchEvent(new CustomEvent("g49net",{detail:api}));});
 export default ready;
