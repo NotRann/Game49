@@ -1,0 +1,115 @@
+/* เกม 49 · new battle + story hubs (wrap the old arena menu, keep every mode) */
+(function(){'use strict';
+const G=n=>{try{return(0,eval)(n)}catch(e){return undefined}},SET=(n,v)=>{try{(0,eval)(n+'='+JSON.stringify(v))}catch(e){}};
+const GH=/github\.io|localhost|127\.0|file:/.test(location.href);
+const IMG={brawl:['aad4946f127a9d9de12bf992dfa34a95','d59c5700bc6c84dd0a020dbc46cf2697'],turn:['fb9d2dc3b0972f109193986b57ef17dc','6c3a5d9207ad87e2d28d824cf8734a55'],surv:['560cb89bd57132793c667688509370b0','2f3abff00a6e926bbd2d055b41da089c'],tower:['732358dc06fc55e1cb82d4dc585118fb','0c1d388d213c2e76424357e2701ac16f'],rogue:['fbe3af6614340bce979a0db512e42998','3cd7ae63129ac89afd6a527647bbed64'],online:['13b778afabcb782d567d210104694496','bb6c46626d311d8e8f54bd20dd54e63a'],mission:['25448f9484a97eb977e928468232c1ce','059b277833552b42f6a8ee23bf72e576'],kardia:['150ba857dcd18ed3cb4298fbd2dc8364','b8ce84db72dfe9abacc33e2765627bdb'],hexe:['3ff5f8e641bf02d4e44953e667d9f7be','d7b3da902af86c95b93a750edef42091'],lt:['55b7238a78390ce147581a976beb2064','c444f3fbf24f1edc078f4030b7b9c916'],li:['9fc2b7ae0d074f1ad4b7fc67a55a67ac','1d699dc00207010853104bcf85ea0c75'],q:['99da659e2f77a4f9ba0462e2e6bf5c9e','654e6625425128557833e0976895d4cb'],bgbattle:['50ce2b9318acecf49b2f31ab6d57b5d7','2d0c39f273943f25db3aa31e758ac494'],bgstory:['25a4baf98c0ab156710502f7a6caa72a','adcfe69fccd2d72106ba46a5650fd0c7']};
+const im=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:'/_blob/'+IMG[k][pc?1:0];
+const bg=k=>`--im:url('${im(k)}');--pc:url('${im(k,1)}')`;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ROOT='battle',RAW=0;
+const orig=window.menu;if(typeof orig!=='function')return;
+const body=()=>document.getElementById('arBody');
+function fire(g,id){RAW=1;try{window.menu(g)}finally{RAW=0}const b=document.getElementById(id);if(b){b.click();SET('MENU_G',ROOT==='story'?'story':'');return true}return false}
+function hubWrap(kind,inner){const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
+const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
+function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent='⚔️ แบทเทิล';
+ const sv=G('svList')?G('svList')():[],MG=G('MENU_GROUPS')||{},MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0);
+ const idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
+ const sub=(f,d)=>{try{return f()}catch(e){return d}};
+ const tw=sub(()=>G('towerBest')(),0);
+ const cats=Object.entries(MG).filter(([k,M])=>!M.hide&&k!=='story');
+ const w=hubWrap('battle',`
+  <div class="nh-grid nh-b">
+   ${tile('brawl','Brawl','BRAWL','ดูผู้สมัครปะทะ 1v1–3v3',idNew('mBrawl')?'<em></em>':'','big')}
+   ${tile('turn','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
+   ${tile('surv','Survival','SURVIVAL',sub(()=>G('svMenuSub')(),'อยู่รอดให้นานที่สุด'))}
+   ${tile('tower','Tower','TOWER','ไต่ไปเรื่อยๆ · สูงสุด '+(tw?'ชั้น '+tw:'-'))}
+   ${tile('rogue','Roguelite','ROGUELITE','ผจญภัย 3 ชั้น อีเวนต์ ร้าน ไอเทม')}
+   ${tile('online','ออนไลน์','ONLINE','2 เครื่อง · การ์ด · Brawl · ฟุตบอล · ใช้โค้ดห้อง')}
+   ${tile('mission','ภารกิจ','MISSIONS','',`<span class="nh-ch"><span data-go="mini|mWR">🏃 เวรวุ่น 49</span><span data-go="adv|mCmd">🎖️ ผู้บังคับหมู่</span></span>`,'wide')}
+  </div>
+  ${sv.length?`<p class="nh-h">▶️ เล่นต่อ</p><div class="nh-sv">${sv.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
+  <p class="nh-h">ทุกโหมด</p>
+  <div class="nh-cats">${cats.map(([k,M])=>{const nw=(M.ids||[]).some(idNew);return `<button class="nh-c" data-g="${k}"><span>${M.ic}</span><b>${M.n}${nw?' <em>🆕</em>':''}</b><small>${esc(M.d||'')}</small><i>›</i></button>`}).join('')}
+   <button class="nh-c" data-g="story"><span>📖</span><b>เนื้อเรื่อง</b><small>Q1 → Q5 · ห้าคำถาม ห้าเกม</small><i>›</i></button></div>
+  <div class="nh-row"><button class="nh-s" data-x="codex">📖 Codex</button><button class="nh-s" data-x="pn">📋 Patch Notes</button></div>`);
+ w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
+  const map={brawl:['battle','mBrawl'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet']};
+  if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id);return}
+  if(k==='mission'){fire('mini','mWR');return}const m=map[k];if(m&&!fire(m[0],m[1]))window.menu(m[0])});
+ w.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(b.dataset.sv){RAW=1;try{window.menu(b.dataset.g)}finally{RAW=0}const x=body().querySelector(`[data-sv="${b.dataset.sv}"]`);x&&x.click();return}window.menu(b.dataset.g)});
+ w.querySelector('[data-x=codex]').onclick=()=>{try{G('codex')()}catch(e){}};w.querySelector('[data-x=pn]').onclick=()=>{try{G('mnAll')()}catch(e){}}}
+function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU_G','story');const t=document.getElementById('arTitle');if(t)t.textContent='📖 เนื้อเรื่อง';
+ const B=body(),old=B.querySelector('.ar-wrap');if(!old)return;
+ const heads=[...old.querySelectorAll('.mv-s')];const prog=i=>{const h=heads.find(x=>x.textContent.trim().startsWith('Q'+i));const p=h&&h.querySelector('.sq-p');return p?p.textContent:''};
+ const qT=i=>{const h=heads.find(x=>x.textContent.trim().startsWith('Q'+i));if(!h)return'';const c=h.cloneNode(true);c.querySelectorAll('.sq-p').forEach(x=>x.remove());return c.textContent.replace(/^Q\d\s*·\s*/,'').trim()};
+ const hx=!!document.getElementById('mHx');
+ const bar=old.querySelector('.sq-bar');const keep=document.createElement('div');keep.className='nh-more';
+ ['mRecap','mHxS','mP2B'].forEach(id=>{const e=document.getElementById(id);if(e)keep.appendChild(e)});old.querySelectorAll('[data-hxr]').forEach(e=>keep.appendChild(e));
+ const ids=['mRecap','mQ1','mHx','mHxS','mP2','mRPG','mBetaLT','mLastInk'];const other=[...old.querySelectorAll('.mv-g > button')].filter(b=>!ids.includes(b.id)&&!b.dataset.hxr);other.forEach(e=>keep.appendChild(e));
+ const hidden=document.createElement('div');hidden.hidden=true;['mQ1','mHx','mRPG','mBetaLT','mLastInk'].forEach(id=>{const e=document.getElementById(id);if(e)hidden.appendChild(e)});
+ const st=(i,k,t,en,sub)=>tile(k,`<em class="nh-q">Q${i}</em> ${t}`,en,`${esc(qT(i))}${sub?'<br>'+esc(sub):''}`,'');
+ const w=hubWrap('story',`<div class="nh-bar"></div>
+  <div class="nh-grid nh-s5">
+   ${st(1,'q','เกม 49','CLASS 49',prog(1))}
+   ${hx?st(2,'hexe','he.exe','HE.EXE',prog(2)):`<div class="nh-t nh-lock" style="${bg('hexe')}"><i class="nh-img"></i><span class="nh-tx"><small>Q2</small><b>🔒 ???</b><span>ยังไม่ถึงเวลา</span></span></div>`}
+   ${st(3,'kardia','Kardia','THE OTHER SIDE OF THE CARD',prog(3))}
+   ${st(4,'lt','ด้ายสุดท้าย','THE LAST THREAD',prog(4))}
+   ${st(5,'li','หมึกสุดท้าย','THE LAST INK',prog(5))}
+  </div>${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
+ const nb=w.querySelector('.nh-bar');if(bar)nb.appendChild(bar);w.querySelector('.nh-in').appendChild(keep);w.appendChild(hidden);
+ const map={q:'mQ1',hexe:'mHx',kardia:'mRPG',lt:'mBetaLT',li:'mLastInk'};
+ w.querySelectorAll('.nh-t[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='q'){battleHub();return}const e=document.getElementById(map[k]);if(e)e.click()})}
+window.menu=function(g){const ar=document.getElementById('arena');ar&&ar.classList.remove('nh-on');
+ if(RAW)return orig.apply(this,arguments);
+ const MG_AL=G('MG_AL')||{};const tg=g!==undefined?(MG_AL[g]||g):G('MENU_G');
+ const MN=G('MODE_NOTES');if(!tg&&MN&&MN.gen&&MN.gen.major&&G('mnNew')&&G('mnNew')('gen'))return orig.apply(this,arguments);
+ if(tg==='story')return storyHub();
+ if(!tg||!(G('MENU_GROUPS')||{})[tg])return battleHub();
+ const r=orig.apply(this,arguments);const bk=document.getElementById('mBack');if(bk){bk.textContent=ROOT==='story'?'‹ เนื้อเรื่อง':'‹ แบทเทิล';bk.onclick=()=>ROOT==='story'?storyHub():battleHub()}return r};
+try{menu=window.menu}catch(e){}
+/* exits: ‹ กลับ goes up one level; from a hub it closes */
+const X=document.getElementById('arX');if(X){X.textContent='‹ กลับ';X.setAttribute('aria-label','กลับ')}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#arX');if(!x)return;const B=body();if(!B)return;
+ if(B.querySelector('.nh')){window.dispatchEvent(new CustomEvent('nhclose',{detail:ROOT}));return}
+ e.stopImmediatePropagation();e.preventDefault();try{SET('G',null)}catch(_){}
+ if(B.querySelector('#mBack')){ROOT==='story'?storyHub():battleHub();return}
+ window.menu()},true);
+window.NH={battle:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
+const s=document.createElement('style');s.textContent=`
+#arena.nh-on .ar-body{padding:0}
+.nh{position:relative;min-height:100%;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif}
+.nh-bg{position:absolute;inset:0;background:var(--im) center/cover;filter:brightness(.35) saturate(.8)}.nh-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0d10aa,#0b0d10 85%)}
+.nh-in{position:relative;padding:12px 12px 90px;max-width:1100px;margin:0 auto}
+.nh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nh-t{position:relative;overflow:hidden;border:1px solid #ffffff1a;background:#15181c;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;display:flex;align-items:flex-end;border-radius:4px;min-height:118px}
+.nh-t.big,.nh-t.wide,.nh-s5 .nh-t:first-child{grid-column:1/-1;min-height:150px}
+.nh-img{position:absolute;inset:0;background:var(--im) 50% 45%/cover;filter:saturate(.85) brightness(.8);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.nh-t::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b0d10f0 0%,#0b0d1066 55%,transparent 85%)}
+.nh-t::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#f2a93b;transform:scaleY(0);transition:transform .2s;z-index:2}
+.nh-t:hover::before,.nh-t:focus-visible::before,.nh-t:active::before{transform:none}.nh-t:hover .nh-img{transform:scale(1.05)}.nh-t:focus-visible{outline:2px solid #f2a93b;outline-offset:2px}
+.nh-tx{position:relative;z-index:1;display:flex;flex-direction:column;padding:10px 12px;min-width:0}
+.nh-tx small{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.22em;color:#f2a93b}
+.nh-tx b{font-size:clamp(17px,5vw,24px);line-height:1.15;font-weight:600;text-shadow:0 2px 10px #000}.nh-t.big .nh-tx b,.nh-s5 .nh-t:first-child .nh-tx b{font-size:clamp(24px,7.5vw,34px)}
+.nh-tx>span{font-size:11.5px;color:#cfd5db;margin-top:2px;text-shadow:0 1px 6px #000;line-height:1.4}
+.nh-q{font-style:normal;font-family:"Oswald",sans-serif;font-size:.7em;color:#0b0d10;background:#f2a93b;padding:0 5px;vertical-align:middle}
+.nh-ar{position:absolute;right:10px;bottom:8px;z-index:1;font-style:normal;font-size:22px;color:#ffffffa0}
+.nh-t>em{position:absolute;top:10px;right:10px;z-index:2;width:11px;height:11px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px #ef444455}
+.nh-ch{position:absolute;right:36px;bottom:10px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.nh-ch span{background:#0b0d10d0;border:1px solid #f2a93b88;padding:7px 10px;font-size:12.5px;min-height:34px;display:flex;align-items:center}
+.nh-t.wide .nh-tx{padding-right:46%}
+.nh-lock{cursor:default;opacity:.7}.nh-lock .nh-img{filter:grayscale(1) brightness(.35) blur(2px)}
+.nh-h{margin:16px 2px 8px;font-size:12px;letter-spacing:.2em;color:#f2a93b;font-family:"Oswald","Kanit",sans-serif}
+.nh-cats,.nh-sv{display:grid;grid-template-columns:1fr;gap:6px}
+.nh-c{display:grid;grid-template-columns:30px 1fr auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;border:1px solid #ffffff1a;background:#15181ccc;color:#eef1f4;font:inherit;padding:10px 12px;cursor:pointer;border-radius:4px;min-height:52px}
+.nh-c>span{grid-row:1/3;font-size:20px;text-align:center}.nh-c b{font-size:15px;font-weight:600}.nh-c small{grid-column:2;font-size:11.5px;color:#aeb6bf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nh-c i{grid-row:1/3;grid-column:3;font-style:normal;color:#ffffff80;font-size:20px}.nh-c em{font-style:normal;font-size:11px}
+.nh-c:hover{border-color:#f2a93b88}
+.nh-row{display:flex;gap:6px;margin-top:10px}.nh-s{flex:1;border:1px solid #ffffff1a;background:#15181ccc;color:#eef1f4;font:inherit;padding:10px;cursor:pointer;border-radius:4px;min-height:44px}
+.nh-bar{margin-bottom:10px}.nh-bar .sq-bar{margin:0;background:#0b0d10b0}
+.nh-more{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nh-more .ar-btn{margin:0}
+@media(min-width:760px){.nh-in{padding:20px 24px 60px}.nh-bg{background-image:var(--pc)}
+ .nh-grid.nh-b{grid-template-columns:repeat(4,1fr)}.nh-grid.nh-s5{grid-template-columns:repeat(5,1fr)}
+ .nh-t{min-height:300px}.nh-img{background-image:var(--pc);background-position:50% 40%}.nh-t.big{grid-column:span 2;min-height:300px}.nh-t.wide{grid-column:auto;min-height:300px}.nh-t.wide .nh-tx{padding-right:12px;padding-bottom:84px}.nh-ch{left:12px;right:12px;bottom:12px;flex-direction:column;align-items:stretch}.nh-s5 .nh-t:first-child{grid-column:auto;min-height:380px}.nh-s5 .nh-t{min-height:380px}
+ .nh-t.big .nh-img{background-image:var(--im)}
+ .nh-cats{grid-template-columns:repeat(2,1fr)}.nh-sv{grid-template-columns:repeat(2,1fr)}.nh-more{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.nh-img{transition:none}}`;document.head.appendChild(s);
+})();
