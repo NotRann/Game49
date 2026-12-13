@@ -5,7 +5,7 @@ const L=localStorage,ON=(()=>{try{return L.getItem('dev')==='1'}catch(e){return 
 if(ON){const off=+(L.getItem('devTimeOff')||0);if(off){const D=Date;const FD=function(...a){if(!(this instanceof FD))return new D(D.now()+off).toString();return a.length?new D(...a):new D(D.now()+off)};FD.prototype=D.prototype;FD.now=()=>D.now()+off;FD.UTC=D.UTC;FD.parse=D.parse;window.Date=FD;window.__realDate=D}}
 
 /* ── GRADER49: finish + unlock everything ── */
-window.devFinishAll=function(){const L=localStorage,G2=n=>{try{return(0,eval)(n)}catch(e){}},J2=(k,d)=>{try{return JSON.parse(L.getItem(k)||'null')||d}catch(e){return d}},W2=(k,v)=>{try{L.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};const done=[];
+window.devFinishAll=function(){try{localStorage.setItem("dzSeen",JSON.stringify(Object.keys(window.DZ_VAR||{})))}catch(e){}const L=localStorage,G2=n=>{try{return(0,eval)(n)}catch(e){}},J2=(k,d)=>{try{return JSON.parse(L.getItem(k)||'null')||d}catch(e){return d}},W2=(k,v)=>{try{L.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};const done=[];
  try{G2('b49All')();done.push('unlock')}catch(e){}
  try{W2('hxProg',{n:6,n6:1});W2('hxEx','1');done.push('he.exe P1')}catch(e){}
  try{const p=J2('p2',{});Object.assign(p,{act:6,ending:p.ending||'A',seenE:Object.assign({},p.seenE||{},{A:1,B:1}),doneAt:p.doneAt||Date.now(),code:1,kept:p.kept||0});delete p.replay;W2('p2',p);W2('p2Blank','1');W2('p2Beta','1');done.push('he.exe P2')}catch(e){}
