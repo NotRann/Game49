@@ -12,6 +12,14 @@ const body=()=>document.getElementById('arBody');
 function fire(g,id){RAW=1;try{window.menu(g)}finally{RAW=0}const b=document.getElementById(id);if(b){b.click();SET('MENU_G',ROOT==='story'?'story':'');return true}return false}
 function hubWrap(kind,inner){const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
 const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
+const P2H=['มีใครบางคนแอบอยู่ในแถบรูปเพื่อน · ลองแตะเขาดู','โน้ตสามแผ่นซ่อนอยู่ในแถบรูปเพื่อน · ตามหาให้ครบ','หน้ากากแขวนอยู่บนรูปเพื่อน · แตะเพื่อคืนทีละใบ','มีโน้ตจากอิทธิพัทธ์ในแถบรูป · อ่านแล้วอยู่นิ่ง ๆ ฟังเสียงเคาะ','เมนูเริ่มเรียงแถว · นับใหม่อีกครั้ง'];
+function p2Launch(a){try{localStorage.setItem('p2Play','1')}catch(e){}try{const s=G('p2S')();if(!s.act){s.act=1;G('p2W')(s)}if(s.t)s.t=0;G('p2W')(s)}catch(e){}
+ try{G('closeArena')()}catch(e){document.getElementById('arena').hidden=true}document.querySelectorAll('.nh-sheet').forEach(x=>x.hidden=true);
+ try{const h=document.getElementById('g49home');h&&h.remove()}catch(e){}
+ try{if(G('O'))G('O').view='single';G('applyOpts')&&G('applyOpts')()}catch(e){}window.scrollTo(0,0);
+ const t=document.createElement('div');t.className='nh-p2t';t.innerHTML=`<b>👁️ he.exe · Part 2 · องก์ ${a}</b><span>${P2H[a-1]||''}</span>`;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),6000);setTimeout(()=>t.remove(),6600);
+ if(a===5){setTimeout(()=>{try{G('p2Go3d')(5)}catch(e){}},800)}}
+try{const f0=G('p2Fast');if(typeof f0==='function'){const nf=function(){try{if(localStorage.getItem('p2Play')==='1')return true}catch(e){}return f0.apply(this,arguments)};window.p2Fast=nf;(0,eval)('p2Fast=window.p2Fast')}}catch(e){}
 function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent='⚔️ แบทเทิล';
  const sv=G('svList')?G('svList')():[],MG=G('MENU_GROUPS')||{},MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0);
  const idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
@@ -45,9 +53,17 @@ function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU
  const qT=i=>{const h=heads.find(x=>x.textContent.trim().startsWith('Q'+i));if(!h)return'';const c=h.cloneNode(true);c.querySelectorAll('.sq-p').forEach(x=>x.remove());return c.textContent.replace(/^Q\d\s*·\s*/,'').trim()};
  const hx=!!document.getElementById('mHx');
  const bar=old.querySelector('.sq-bar');const keep=document.createElement('div');keep.className='nh-more';
- ['mRecap','mHxS','mP2B'].forEach(id=>{const e=document.getElementById(id);if(e)keep.appendChild(e)});old.querySelectorAll('[data-hxr]').forEach(e=>keep.appendChild(e));
- const ids=['mRecap','mQ1','mHx','mHxS','mP2','mRPG','mBetaLT','mLastInk'];const other=[...old.querySelectorAll('.mv-g > button')].filter(b=>!ids.includes(b.id)&&!b.dataset.hxr);other.forEach(e=>keep.appendChild(e));
- const hidden=document.createElement('div');hidden.hidden=true;['mQ1','mHx','mRPG','mBetaLT','mLastInk'].forEach(id=>{const e=document.getElementById(id);if(e)hidden.appendChild(e)});
+ const keepR=document.getElementById('mRecap');
+ const hxS=document.createElement('div');hxS.className='nh-hxs';const p1=document.createElement('div'),p2=document.createElement('div');p1.className=p2.className='nh-hxg';
+ ['mHx','mHxS'].forEach(id=>{const e=document.getElementById(id);if(e)p1.appendChild(e)});old.querySelectorAll('[data-hxr]').forEach(e=>p2.appendChild(e));const pb=document.getElementById('mP2B');if(pb)p2.appendChild(pb);
+ if(p1.children.length){hxS.insertAdjacentHTML('beforeend','<p class="nh-hxh">PART 1 · 5 คืน</p>');hxS.appendChild(p1)}{const ps=(()=>{try{return G('p2S')()}catch(e){return{}}})(),el=(()=>{try{return G('p2Eligible')()}catch(e){return false}})(),a=ps.act||0;
+  const T=['Act 1 · Borrowed Face','Act 2 · Three Notes','Act 3 · The Storage Room','Act 4 · The Knock','Act 5 · Count Again'];
+  const box=document.createElement('div');box.className='nh-p2';
+  box.innerHTML=!el?'<p class="nh-p2n">🔒 จบ Part 1 ก่อนเพื่อเปิด Part 2</p>':(a<=5?`<button class="ar-btn pri nh-p2go" data-act="${Math.max(1,a)}"><span class="ic">▶️</span><span>เล่นต่อ · ${T[Math.max(1,a)-1]}<small>Part 2 · องก์ ${Math.max(1,a)}/5</small></span></button>`:'')+`<div class="nh-p2l">${T.map((t,i)=>{const n=i+1,ok=a>n,cur=a===n||(!a&&n===1);return `<span class="${ok?'ok':cur?'cur':''}">${ok?'✅':cur?'▶':'🔒'} ${t}</span>`}).join('')}</div>`;
+  hxS.insertAdjacentHTML('beforeend','<p class="nh-hxh">PART 2 · องก์ 1–5</p>');hxS.appendChild(box);if(p2.children.length){hxS.insertAdjacentHTML('beforeend','<p class="nh-hxh">PART 2 · เล่นซ้ำ</p>');hxS.appendChild(p2)}
+  const go=box.querySelector('.nh-p2go');if(go)go.onclick=()=>p2Launch(+go.dataset.act)}
+ const ids=['mRecap','mQ1','mHx','mHxS','mP2','mP2B','mRPG','mBetaLT','mLastInk'];const other=[...old.querySelectorAll('.mv-g > button')].filter(b=>!ids.includes(b.id)&&!b.dataset.hxr);other.forEach(e=>keep.appendChild(e));
+ const hidden=document.createElement('div');hidden.hidden=true;['mQ1','mRPG','mBetaLT','mLastInk'].forEach(id=>{const e=document.getElementById(id);if(e)hidden.appendChild(e)});
  const st=(i,k,t,en,sub)=>tile(k,`<em class="nh-q">Q${i}</em> ${t}`,en,`${esc(qT(i))}${sub?'<br>'+esc(sub):''}`,'');
  const w=hubWrap('story',`<div class="nh-bar"></div>
   <div class="nh-grid nh-s5">
@@ -56,10 +72,12 @@ function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU
    ${st(3,'kardia','Kardia','THE OTHER SIDE OF THE CARD',prog(3))}
    ${st(4,'lt','ด้ายสุดท้าย','THE LAST THREAD',prog(4))}
    ${st(5,'li','หมึกสุดท้าย','THE LAST INK',prog(5))}
-  </div>${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
- const nb=w.querySelector('.nh-bar');if(bar)nb.appendChild(bar);w.querySelector('.nh-in').appendChild(keep);w.appendChild(hidden);
+  </div>${keepR?`<button class="nh-recap" style="${bg('bgstory')}"><i class="nh-img"></i><span class="nh-tx"><small>STORY SO FAR</small><b>📖 เรื่องที่ผ่านมา</b><span>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย เท่าที่เล่นถึง</span></span><i class="nh-ar">›</i></button>`:''}${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
+ const nb=w.querySelector('.nh-bar');if(bar)nb.appendChild(bar);if(keepR){hidden.appendChild(keepR);const rc=w.querySelector('.nh-recap');rc.onclick=()=>keepR.click()}w.querySelector('.nh-in').appendChild(keep);w.appendChild(hidden);
+ const sh=document.createElement('div');sh.className='nh-sheet';sh.hidden=true;sh.innerHTML='<div class="nh-shb"><div class="nh-shh"><b>👁️ he.exe</b><button class="nh-shx" aria-label="ปิด">✕</button></div></div>';sh.querySelector('.nh-shb').appendChild(hxS);w.appendChild(sh);
+ sh.onclick=e=>{if(e.target===sh||e.target.closest('.nh-shx'))sh.hidden=true};
  const map={q:'mQ1',hexe:'mHx',kardia:'mRPG',lt:'mBetaLT',li:'mLastInk'};
- w.querySelectorAll('.nh-t[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='q'){battleHub();return}const e=document.getElementById(map[k]);if(e)e.click()})}
+ w.querySelectorAll('.nh-t[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='q'){battleHub();return}if(k==='hexe'&&hxS.querySelectorAll('button').length>1){sh.hidden=false;return}const e=document.getElementById(map[k]);if(e)e.click()})}
 window.menu=function(g){const ar=document.getElementById('arena');ar&&ar.classList.remove('nh-on');
  if(RAW)return orig.apply(this,arguments);
  const MG_AL=G('MG_AL')||{};const tg=g!==undefined?(MG_AL[g]||g):G('MENU_G');
@@ -105,6 +123,10 @@ const s=document.createElement('style');s.textContent=`
 .nh-c:hover{border-color:#f2a93b88}
 .nh-row{display:flex;gap:6px;margin-top:10px}.nh-s{flex:1;border:1px solid #ffffff1a;background:#15181ccc;color:#eef1f4;font:inherit;padding:10px;cursor:pointer;border-radius:4px;min-height:44px}
 .nh-bar{margin-bottom:10px}.nh-bar .sq-bar{margin:0;background:#0b0d10b0}
+.nh-sheet{position:fixed;inset:0;z-index:50;background:#000a;display:flex;align-items:flex-end;justify-content:center}.nh-sheet[hidden]{display:none}.nh-shb{width:100%;max-width:560px;background:#12151b;border-top:2px solid #f2a93b;border-radius:12px 12px 0 0;padding:12px 12px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}.nh-shh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.nh-shh b{font-size:17px}.nh-shx{width:40px;height:40px;border-radius:4px;border:1px solid #ffffff22;background:#1c2026;color:#fff;cursor:pointer}.nh-p2go{width:100%;margin:0 0 6px!important}.nh-p2l{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:#7b8590}.nh-p2l .ok{color:#86efac}.nh-p2l .cur{color:#fff;font-weight:600}.nh-p2n{color:#9aa3ad;font-size:13px;margin:0}
+.nh-p2t{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147481000;background:#0b0d10f2;border:1px solid #f2a93b88;border-left:4px solid #f2a93b;color:#e8ecef;padding:10px 14px;max-width:92vw;display:flex;flex-direction:column;gap:2px;font-family:'Kanit',sans-serif;font-size:13px;transition:opacity .5s}.nh-p2t b{color:#f2a93b}.nh-p2t.out{opacity:0}
+.nh-hxg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nh-hxh{margin:10px 0 6px;font-family:'Oswald','Kanit',sans-serif;font-size:12px;letter-spacing:.2em;color:#f2a93b}.nh-hxh:first-child{margin-top:0}
+.nh-recap{position:relative;overflow:hidden;width:100%;margin-top:8px;min-height:70px;display:flex;align-items:center;border:1px solid #ffffff1a;border-left:4px solid #f2a93b;background:#15181c;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;border-radius:4px}.nh-recap .nh-img{background-position:50% 60%;filter:brightness(.45) saturate(.8)}.nh-recap .nh-tx b{font-size:17px}.nh-recap .nh-tx{padding:10px 40px 10px 14px}.nh-hxs .ar-btn{margin:0;width:100%}.nh-hxs .mv-s{display:none}
 .nh-more{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nh-more .ar-btn{margin:0}
 @media(min-width:760px){.nh-in{padding:20px 24px 60px}.nh-bg{background-image:var(--pc)}
  .nh-grid.nh-b{grid-template-columns:repeat(4,1fr)}.nh-grid.nh-s5{grid-template-columns:repeat(5,1fr)}

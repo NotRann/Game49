@@ -1,0 +1,182 @@
+/* เกม 49 · 📁 character dossier — the single-card view opens as a classified folder.
+   Papers: ประจำตัว · ชีวประวัติ (+ memo from a classmate) · ผลประเมิน (original pentagon) · บันทึกภาคสนาม · ร่าง.
+   All text is composed from data already in the game (stats, class, kit, pros/cons, rival/synergy). */
+(function(){'use strict';
+const G=n=>{try{return(0,eval)(n)}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const h32=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const pk=(arr,seed,k)=>arr[(h32(seed+'|'+(k||''))%arr.length)];
+const LSj=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
+const ST=['วิชาการ','กำลังกาย','ความเป็นทหาร','สังคม','การทำงาน'];
+const STE=['ACADEMIC','MUSCLE','MILITARY','SOCIAL','WORKSKILL'];
+const TOP=[
+ ['ผลการเรียนอยู่ในกลุ่มหัวแถวของรุ่น และมักเป็นคนที่เพื่อนมาขอชีทก่อนสอบ','บันทึกการเรียนสม่ำเสมอ อาจารย์หลายท่านจำชื่อได้จากคำถามในห้อง','อ่านทันก่อนสอบเสมอ และอธิบายให้เพื่อนเข้าใจได้ในประโยคเดียว'],
+ ['สมรรถภาพร่างกายเป็นจุดเด่น ผ่านการทดสอบภาคสนามโดยไม่ต้องลุ้น','ถูกเรียกใช้ทุกครั้งที่มีงานต้องยก แบก หรือวิ่ง','ยังเหลือแรงเมื่อคนอื่นนั่งพักกันหมดแล้ว'],
+ ['ระเบียบวินัยและท่าทางทหารอยู่ในระดับที่ครูฝึกหยิบมาเป็นตัวอย่าง','ยืนแถวตรง ขานรับชัด และแทบไม่เคยถูกเรียกชื่อซ้ำ','เครื่องแบบเรียบร้อยแม้ในวันที่ทั้งรุ่นอดนอน'],
+ ['เป็นศูนย์กลางของวงคุย ประสานงานได้ทั้งเพื่อนและผู้บังคับบัญชา','รู้จักคนแทบทุกหน่วย และมักเป็นคนแรกที่รู้ข่าว','ทำให้ห้องที่เงียบที่สุดกลับมาคุยกันได้'],
+ ['งานที่ได้รับมอบหมายเสร็จตรงเวลาเกือบทุกครั้ง','ในวอร์ดเป็นคนที่พี่ ๆ ไว้ใจให้ถือเคสต่อ','ทำงานเงียบ ๆ แต่ผลงานพูดแทนได้เสมอ']];
+const LOW=['ด้านวิชาการยังมีช่องให้เติบโต','กำลังกายยังต้องฝึกเพิ่มอีกนิด','ท่าทางทหารยังต้องเก็บรายละเอียด','ยังเงียบในวงที่ไม่คุ้นเคย','ยังต้องจัดลำดับงานให้คมขึ้น'];
+const COMP=['หัวไวกว่าที่หน้าตาบอก','แรงเยอะกว่าที่ใครคาด','ยืนแถวได้นิ่งจนน่าหงุดหงิด','คุยกับใครก็ได้ภายในห้านาที','ทำงานเสร็จก่อนผมทุกครั้ง'];
+const SOFT=[[/ติดเมีย|ติดแฟน|เมีย|แฟน|กิ๊ฟ/,'สมาธิหลุดเมื่อมีสายเข้า 📱'],[/นอน|หลับ|ตื่นสาย|ง่วง/,'แบตหมดเร็วหลังเที่ยงคืน 😴'],[/ขี้เกียจ|ไม่ทำงาน|ไม่สนใจ|เท|ไม่รับผิดชอบ/,'ต้องมีคนกระตุ้นนิดหน่อยถึงจะเข้าเกียร์'],
+ [/พูดไม่รู้เรื่อง|สื่อสาร|คุยกับอาจารย์/,'การสื่อสารยังต้องฝึกให้ชัดขึ้น'],[/โม้/,'เล่าเรื่องเก่ง บางทีเก่งเกินไป'],[/ท่าทหาร|ซึม|สึม|ฝึก/,'ท่าทหารยังต้องเก็บรายละเอียด'],[/ร้อย ?4/,'ไม่ใช่สายเดินทางไกล'],
+ [/หิว|กินเยอะ|กินจุ/,'ประสิทธิภาพลดลงเมื่อหิว 🍜'],[/มาสาย|สาย/,'นาฬิกาชีวิตเดินช้ากว่าคนอื่นนิดหน่อย ⏰'],[/ใจร้อน|อารมณ์/,'ใจร้อนเมื่อแผนไม่เป็นไปตามที่คิด'],[/เงียบ|ขี้อาย/,'ต้องใช้เวลาอุ่นเครื่องในกลุ่มใหม่']];
+const DEP={'แนวหน้า':'แนวหน้าที่ต้องรับแรงกดดัน','ซัพพอร์ต':'ตำแหน่งสนับสนุนกลางทีม','นักอัญเชิญ':'ตำแหน่งที่ใช้ความคิดสร้างสรรค์','มือปืน':'ระยะไกลที่ต้องการความแม่นยำ','นักลอบสังหาร':'งานเจาะจุดที่ต้องการความเร็ว','แทงก์':'แนวหน้าที่ต้องรับความเสียหายแทนทีม','ฮีลเลอร์':'ตำแหน่งดูแลทีม','เบอร์เซิร์กเกอร์':'จุดปะทะที่ต้องการแรงกระแทก'};
+/* ── data helpers ── */
+const RGP=()=>G('RGP')||[],FAM=()=>G('FAM_OF')||{};
+const byName=n=>RGP().find(p=>p.name===n);
+const baseOf=p=>FAM()[p.name]||p.name;
+const grade=v=>{try{return G('gradeO')(+v)}catch(e){return ''}};
+const nick=p=>{const n=p.pcm&&p.real?p.real:p.name;return String(n).split(' ')[0]};
+function callOf(p){try{const P=window.TCG&&TCG.pool&&TCG.pool();if(P){const b=baseOf(p);const e=Object.values(P).find(x=>x.who===p.name&&x.set!=='FS')||Object.values(P).find(x=>x.who===b&&x.set==='B49')||Object.values(P).find(x=>x.n===p.name);if(e)return e.call.split(' · ')[0]}}catch(e){}return nick(p).toUpperCase()}
+const cls=p=>{try{return(G('BR_CLS')||{})[G('brClassOf')(p)]||{}}catch(e){return{}}};
+const kit=p=>{try{return(G('brKit')(p)||{}).t||''}catch(e){return''}};
+const roster=p=>p.pcm?['รุ่นพี่ 48','รุ่นพี่ 48 ที่กลับมาช่วยรุ่นน้อง','p48']:p.secret&&baseOf(p)===p.name?['แฟ้มลับ','แฟ้มที่ไม่อยู่ในทะเบียนปกติ','sec']:p.cat==='จ'?['ทุน สธ.','นักเรียนทุนกระทรวงสาธารณสุข','sth']:p.cat==='ญ'?['หญิงแห่ง 49','หนึ่งในหญิงแห่งรุ่น 49','fem']:['ทุน ทบ.','นักเรียนทุนกองทัพบก','army'];
+const pron=p=>p.cat==='ญ'?'เธอ':'เขา';
+const self=p=>p&&p.cat==='ญ'?'ฉัน':'ผม';
+const idx=s=>{let t=0,l=0;(s||[]).forEach((v,i)=>{if(v>s[t])t=i;if(v<s[l])l=i});return[t,l]};
+const pros=p=>(p.notes&&p.notes.pros||[]).join(' ').split(/[\s,·]+/).filter(x=>x.length>1&&x.length<40).slice(0,3);
+function weak(p){const DL=(window.DZ_LINES||{})[p.name.split(' ')[0]];if(DL&&DL[1]&&!p.secret)return[DL[1]].concat((()=>{const[,l]=idx(p.s);return p.s&&p.s[l]<3?[LOW[l]]:[]})()).slice(0,2);const raw=(p.notes&&p.notes.cons||[]).join(' ');const out=[];if(raw&&!/^\s*(ไม่ทราบ|-|—)\s*$/.test(raw))SOFT.forEach(([r,t])=>{if(r.test(raw)&&!out.includes(t))out.push(t)});
+ const[,l]=idx(p.s);if(out.length<2&&p.s&&p.s[l]<3.5&&!out.includes(LOW[l]))out.push(LOW[l]);return out.slice(0,2)}
+const relOf=(p,k)=>{try{const m=(window.V27&&V27[k])||{};const n=m[baseOf(p)];return n?byName(n)||RGP().find(x=>x.name.split(' ')[0]===String(n).split(' ')[0]):null}catch(e){return null}};
+const isSpecial=p=>p.secret&&!p.pcm;
+/* ── writing ── */
+function bio(p){const[t]=idx(p.s),r=roster(p),c=cls(p),k=kit(p),pr=pros(p),n=nick(p),DL=(window.DZ_LINES||{})[p.name.split(' ')[0]];
+ if(isSpecial(p)){const b=baseOf(p)!==p.name?byName(baseOf(p)):null;return `${b?`แฟ้มนี้แนบอยู่ท้ายแฟ้มของ ${esc(nick(b))} — `:''}ไม่มีวันที่เข้าประจำการ ไม่มีเลขทะเบียนที่ตรวจสอบได้ ผู้ที่เคยพบ${pron(p)}ในสนามจำได้เพียงชื่อเรียก “${esc(k||n)}” ${esc(pk(TOP[t],p.name))}`}
+ return `${DL?esc(n)+' — '+esc(DL[0])+' '+(p.cat==='ญ'?'เธอ':'เขา'):esc(n)} เข้าประจำการรุ่น ${p.pcm?'48':'49'} ในฐานะ${r[1]}${c.n?` สายงาน${esc(c.n)}`:''} ${esc(pk(TOP[t],p.name))}${k?` ในสนามรู้จักกันในชื่อ “${esc(k)}”`:''}${pr.length&&!DL?` · เพื่อนร่วมรุ่นบันทึกไว้ว่า “${esc(pr.join(' '))}”`:''}`}
+function memo(p){const[t,l]=idx(p.s),n=nick(p),he=pron(p),pr=pros(p),w=weak(p);
+ if(isSpecial(p))return{by:'R.',grader:1,txt:[`แฟ้มนี้ไม่ควรถูกเปิด`,`${esc(n)} __ไม่ได้อยู่ในรายชื่อเดิม__ แต่ทุกครั้งที่ฉันนับใหม่ ชื่อนี้กลับมาอยู่ในบรรทัดเดิมเสมอ`,`${ST[t]}อยู่ในเกณฑ์ที่ __ไม่ควรเป็นไปได้__ สำหรับคนที่ไม่มีวันเกิด`,`ให้เกรดไว้ก่อน แล้วค่อยถามว่าใครเป็นคนเขียน`]};
+ let a=relOf(p,'SYN'),kind='syn';if(!a||a.name===p.name){a=relOf(p,'RIV');kind='riv'}
+ if(!a||a.name===p.name){const L=(G('PEOPLE')||[]).filter(x=>x.name!==p.name);a=L.length?L[h32(p.name)%L.length]:null;kind='peer'}
+ const I=self(a),pro=pr[0]||'';
+ const S={syn:[`ถ้าต้องเลือกคู่ขึ้นวอร์ดตอนตีสาม ${I}เลือก${esc(n)} เพราะ${he} __${COMP[t].replace('ผม',I)}__`,`${ST[l]}อาจยังไม่ใช่จุดเด่นของ${he}ก็จริง แต่เวลาทุกอย่างพัง ${he}คือคนที่ __ยังยืนอยู่ข้าง ๆ__`,`${ST[t]}ของ${he}ทำให้งานของทั้งทีมเบาลงครึ่งหนึ่ง`,`อย่าบอก${he}ว่า${I}เขียนแบบนี้`],
+  riv:[`ยอมรับก็ได้ว่า${esc(n)} ${COMP[t].replace('ผม',I)} — แต่ __อย่าเอาไปบอก${he}__`,`เวลาเจอกันในสนาม ${I}รู้ว่าต้องระวัง${ST[t]}ของ${he}`,`ส่วน${ST[l]}... ${I}__เก็บไว้เป็นไพ่ใบสุดท้าย__`,w[0]?`ข้อมูลภาคสนาม: ${esc(w[0])} ${I}จดไว้แล้ว`:`รอบหน้า${I}ไม่แพ้แน่`],
+  peer:[`${I}ไม่ได้สนิทกับ${esc(n)}มาก แต่ทุกคนในรุ่นรู้ว่า${he} __${COMP[t].replace('ผม',I)}__`,`${ST[t]}คือสิ่งที่${I}จะยืมจาก${he}ถ้ายืมได้`,w[0]?`${esc(w[0])} — แต่ใครบ้างล่ะไม่มี`:`${he}ทำให้รุ่นนี้ดูดีขึ้นกว่าที่ควรเป็น`]};
+ return{by:a?callOf(a):'—',byP:a,kind,txt:S[kind]}}
+function assess(p){const[t,l]=idx(p.s),c=cls(p),s=p.s||[];const g=i=>`${grade(s[i])} · ${(+s[i]).toFixed(1)}`;
+ return `ผลรวม ${grade(p.ov)} (${(+p.ov).toFixed(1)}) จุดแข็งหลักคือ${ST[t]} (${g(t)})${s[l]<s[t]?` จุดที่ต้องพัฒนาคือ${ST[l]} (${g(l)})`:''} แนะนำให้วางใน${DEP[c.n]||'ตำแหน่งที่ใช้จุดแข็งนี้ได้เต็มที่'}`}
+const ink=t=>esc(t).replace(/__(.+?)__/g,'<u>$1</u>');
+/* ── build ── */
+function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade(p.ov),m=memo(p),w=weak(p),pr=pros(p);
+ const type=p.name==='Grader รัญชน์'?'grader':p.name==='Tally'?'tally':p.pcm?'p48':isSpecial(p)?'sec':'std';
+ const fileNo=`049-${String((h32(p.name)%900)+100)}`;
+ const cmd=(()=>{const t=orig&&orig.querySelector('.cmdb, .rk, [class*=win]');const tx=orig?orig.textContent:'';const mm=/ผู้บังคับบัญชา[^\n]{0,30}?อันดับ\s*\d{1,2}(?!\d)/.exec(tx);return mm?mm[0].replace(/\s+/g,' '):''})();
+ const fam=Object.entries(FAM()).filter(([f,b])=>b===baseOf(p)&&f!==baseOf(p)).map(([f])=>byName(f)).filter(Boolean);
+ let un=[];try{un=G('secUnlocked')()||[]}catch(e){}
+ const W=(()=>{try{return(G('brWins')()||{})[p.name]||0}catch(e){return 0}})(),st=(()=>{try{return V27.stars(p.name)}catch(e){return 0}})(),tb=LSj('g49tcgBest',{})[p.name]||0;
+ const q5=LSj('g49_q5',{}).end;
+ const rv=relOf(p,'RIV'),sy=relOf(p,'SYN');
+ const mini=(x,l)=>x?`<button class="dz-mini" data-go="${esc(x.name)}"><img src="${x.img}" alt=""><span>${l}<b>${esc(nick(x))}</b></span></button>`:'';
+ const tallyNote=q5&&h32(p.name+'t')%3===0?`<i class="dz-tally">${esc(pk(['นับแล้ว · ยังอยู่','ชื่อนี้ไม่ได้หายไปไหน','อย่าลืมคนนี้นะ R.','ฉันเก็บไว้ในสมุดแล้ว'],p.name))} 🦊</i>`:'';
+ const papers=[
+  ['ประจำตัว',`<div class="dz-id"><div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div><dl>
+    <dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.pcm&&p.real?p.real:p.name)}</dd><dt>สังกัด</dt><dd>${r[0]}</dd>
+    <dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd>${k?`<dt>ความชำนาญ</dt><dd>${esc(k)}</dd>`:''}<dt>สถานะ</dt><dd>${cmd?esc(cmd):isSpecial(p)?'ไม่ทราบ':'ประจำการ'}</dd></dl></div>
+    <div class="dz-row"><div class="dz-patch dz-${r[2]}"><span>${esc(c.ic||'★')}</span><small>${r[0]}</small></div><div class="dz-dialS"></div><div class="dz-grade"><small>OVERALL</small><b>${esc(g)}</b><span>${(+p.ov).toFixed(1)}</span></div></div>`],
+  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
+  ['ผลประเมิน',`<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: R.</div>`],
+  ['บันทึกภาคสนาม',`${pr.length?`<h5>▸ จุดแข็ง</h5><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w.length?`<h5>▾ ข้อสังเกต</h5><ul class="w">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   <div class="dz-rel">${mini(rv,'⚔️ คู่ปรับ')}${mini(sy,'♥ คู่หู')}</div>
+   <h5>📊 บันทึกการรบ</h5><dl class="dz-rec"><dt>ชนะ Brawl</dt><dd>${W}</dd><dt>มาสเตอรี</dt><dd>${'⭐'.repeat(st)||'—'}</dd><dt>การ์ด 49 เกรดสูงสุด</dt><dd>${tb||'—'}</dd></dl>`],
+  ...(fam.length?[['ร่าง',`<div class="dz-forms">${fam.map(f=>{const ok=un.includes(f.name);return ok?`<button class="dz-form" data-go="${esc(f.name)}"><img src="${f.img}" alt=""><b>${esc(f.name.replace(/^[^ ]+ /,''))||esc(f.name)}</b><small>${'⭐'.repeat((()=>{try{return V27.stars(f.name)}catch(e){return 0}})())}</small></button>`:`<div class="dz-form lk"><i>?</i><small>ยังไม่ปลดล็อก</small></div>`}).join('')}</div>`]]:[])];
+ const el=document.createElement('section');el.className='dz dz-t-'+type;el.setAttribute('aria-label','แฟ้มของ '+(p.pcm&&p.real?p.real:p.name));
+ el.innerHTML=`<div class="dz-fold"><div class="dz-tab">${esc(cs)}</div><div class="dz-back"></div>
+  <div class="dz-stack">${papers.map(([t,h],i)=>`<article class="dz-p" data-i="${i}" ${i?'':'data-on'}><div class="dz-h"><span>${t}</span><small>แฟ้ม ${fileNo} · ${i+1}/${papers.length}</small></div>${h}</article>`).join('')}</div>
+  <nav class="dz-tabs">${papers.map(([t],i)=>`<button data-p="${i}" class="${i?'':'on'}">${t}</button>`).join('')}</nav>
+  <div class="dz-cover"><b>ลับ</b><small>รุ่น 49 · ${esc(cs)}</small><span class="dz-stamp">CLASSIFIED</span></div></div>
+  <div class="dz-acts"><button data-a="foil">✨ ฟอยล์</button><button data-a="cmp">🆚 เทียบ</button><button data-a="duel">⚔️ ท้าดวล</button><button data-a="fav">☆ ปักหมุด</button><button data-a="hide">ซ่อน</button></div>`;
+ /* pentagon: the original dial, cloned */
+ const d=orig&&orig.querySelector('.dial');if(d){const a=el.querySelector('.dz-dial');a.appendChild(d.cloneNode(true));const b=el.querySelector('.dz-dialS');b.appendChild(d.cloneNode(true))}
+ try{const ex=document.querySelector('#app .explain'),lg=document.querySelector('#app .legend');if(ex||lg){const det=document.createElement('details');det.className='dz-key';det.innerHTML='<summary>ⓘ เกณฑ์การประเมิน</summary>';if(lg)det.appendChild(lg.cloneNode(true));if(ex)det.appendChild(ex.cloneNode(true));const pa=el.querySelector('.dz-p[data-i="2"]');pa&&pa.appendChild(det)}}catch(e){}
+ return el}
+function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggleAttribute('data-on',+x.dataset.i===i));el.querySelectorAll('.dz-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));snd()};
+ el.querySelectorAll('.dz-tabs button').forEach(b=>b.onclick=()=>go(+b.dataset.p));
+ const N=el.querySelectorAll('.dz-p').length;let cur=0;el.querySelectorAll('.dz-tabs button').forEach(b=>b.addEventListener('click',()=>cur=+b.dataset.p));
+ el.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=byName(b.dataset.go);if(!x)return;const show=G('show'),view=G('view')||[];if(view.some(v=>v.i===x.i))show(x.i);else{try{G('foilOpen')}catch(_){}window.V27&&V27.foil?V27.foil(x):0}});
+ let sx=null,sy=0;const fo=el.querySelector('.dz-stack');
+ fo.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});fo.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){try{G('step')(dx<0?1:-1)}catch(_){}return}
+  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)){cur=Math.max(0,Math.min(N-1,cur+(dy<0?1:-1)));go(cur);return}});
+ const clk=s=>{const b=document.querySelector(s);b&&b.click()};
+ el.querySelectorAll('.dz-acts button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;stamp(b);
+  if(a==='foil'){if(window.V27&&V27.foil)V27.foil(p);else clk('#foilBtn')}
+  else if(a==='cmp')clk('#cmpBtn');
+  else if(a==='fav')clk('#favBtn');
+  else if(a==='hide'){const h=[...document.querySelectorAll('.acts button')].find(x=>/ซ่อน/.test(x.textContent));h&&h.click()}
+  else if(a==='duel'){try{(0,eval)('BR_FOC='+p.i)}catch(_){}try{if(window.NH){NH.battle();setTimeout(()=>{const t=document.querySelector('.nh-t[data-k=brawl]');t&&t.click()},60)}else clk('#battleBtn')}catch(_){}}});
+ syncFav(el)}
+function syncFav(el){const f=document.getElementById('favBtn');const b=el.querySelector('[data-a=fav]');if(f&&b)b.textContent=f.getAttribute('aria-pressed')==='true'?'★ ปักแล้ว':'☆ ปักหมุด'}
+function stamp(b){b.classList.remove('thud');void b.offsetWidth;b.classList.add('thud')}
+let AC=null;function snd(){try{if(document.body.classList.contains('perf'))return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.08,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*.25;n.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=1800;n.connect(f);f.connect(AC.destination);n.start()}catch(e){}}
+/* ── hook into the single view ── */
+const _show=G('show');if(typeof _show!=='function')return;
+const single=()=>{const O=G('O')||{};return !O.view||O.view==='single'};
+let lastName='';
+const ns=function(i){const y0=window.scrollY,stH=(document.getElementById('stage')||{}).offsetHeight||0,st0=document.getElementById('stage');if(st0&&stH)st0.style.minHeight=stH+'px';const r=_show.apply(this,arguments);requestAnimationFrame(()=>{if(st0)st0.style.minHeight='';if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,y0)});try{if(!single()||localStorage.getItem('dzOff')==='1')return r;const stage=document.getElementById('stage'),view=G('view')||[],p=view.find(v=>v.i===i);if(!stage||!p)return r;
+ const e=stage.querySelector('.entry');if(e)e.classList.add('dz-orig');const el=folder(p,e);stage.insertBefore(el,stage.firstChild);
+ if(p.name===lastName||document.body.classList.contains('perf')||matchMedia('(prefers-reduced-motion: reduce)').matches)el.classList.add('open','now');else requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('open')));
+ lastName=p.name;wire(el,p);document.body.classList.add('dz-on')}catch(err){console.warn('dossier',err)}return r};
+try{window.show=ns;show=ns}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#favBtn')){const el=document.querySelector('#stage .dz');el&&setTimeout(()=>syncFav(el),30)}},true);
+window.DZ={off:v=>{try{localStorage.setItem('dzOff',v?'1':'0')}catch(e){}location.reload()}};
+/* fonts + styles */
+try{if(!document.getElementById('dzF')){const l=document.createElement('link');l.id='dzF';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&family=Mali:wght@500&family=Special+Elite&display=swap';document.head.appendChild(l)}}catch(e){}
+const s=document.createElement('style');s.textContent=`
+#stage .dz-orig{display:none!important}
+body.dz-on .acts,body.dz-on #app>.explain,body.dz-on #app .legend:not(.dz-key .legend),body.dz-on #app>.explain{display:none!important}
+.dz-key{margin-top:10px;border-top:1px dashed #0003;padding-top:6px;font-size:12.5px}.dz-key summary{cursor:pointer;font-weight:600;color:#5a4a30;padding:4px 0;min-height:32px}.dz-key .legend{display:flex!important;flex-wrap:wrap;gap:4px 10px;margin:6px 0;color:#2a2620}.dz-key .legend *{color:inherit}.dz-key .explain{display:block!important;background:none!important;border:0!important;padding:0!important;color:#2a2620!important;box-shadow:none!important}.dz-key .explain *{color:#2a2620!important}.dz-key .explain b{color:#7a2a20!important}
+.dz-dial{--ink:#e8ecef}.dz-dial .s-lbl{fill:#cbd5e1!important}.dz-dial .s-grd{fill:#fff!important}.dz-dial .s-scale{fill:#7b8590!important}.dz-dialS .s-lbl,.dz-dialS .s-scale{fill:#2a2620!important}
+.dz{--mn:#c9a96e;--mn2:#b8955a;--pp:#f3ecdc;--ink:#2a2620;--red:#b3261e;position:relative;max-width:520px;margin:0 auto 10px;font-family:"Sarabun","Kanit",sans-serif;color:var(--ink);perspective:1400px}
+.dz-fold{position:relative;padding:22px 34px 14px 12px;background:linear-gradient(170deg,var(--mn),var(--mn2));border-radius:3px 10px 6px 6px;box-shadow:0 14px 40px #0008,inset 0 0 0 1px #0002}
+.dz-tab{position:absolute;top:-18px;left:16px;padding:4px 16px 6px;background:var(--mn);border-radius:8px 8px 0 0;font-family:"Special Elite","Sarabun",monospace;font-size:13px;letter-spacing:.12em;color:#3b2e1a;box-shadow:inset 0 1px 0 #fff3}
+.dz-back{position:absolute;inset:8px 30px 8px 8px;background:var(--mn2);border-radius:3px;filter:brightness(.92)}
+.dz-stack{position:relative;min-height:480px;touch-action:pan-y}
+.dz-p{position:absolute;inset:0;background:var(--pp);background-image:repeating-linear-gradient(0deg,transparent 0 27px,#0000000c 27px 28px);padding:14px 14px 16px;border-radius:2px;box-shadow:0 2px 6px #0003;transform:rotate(calc((var(--r,0)) * 1deg)) translateY(6px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s;overflow:hidden auto}
+.dz-p:nth-child(2){--r:-.8}.dz-p:nth-child(3){--r:.6}.dz-p:nth-child(4){--r:-.4}.dz-p:nth-child(5){--r:.9}
+.dz-p[data-on]{opacity:1;pointer-events:auto;transform:rotate(calc(var(--r,0) * .4deg));z-index:2}
+.dz-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:10px}.dz-h span{font-weight:600;font-size:16px;letter-spacing:.06em}.dz-h small{font-family:"Special Elite",monospace;font-size:10.5px;opacity:.65}
+.dz-tabs{position:absolute;right:-1px;top:30px;display:flex;flex-direction:column;gap:4px;z-index:3}
+.dz-tabs button{writing-mode:vertical-rl;padding:10px 5px;border:0;border-radius:0 6px 6px 0;background:#e9dcc0;color:#5a4a30;font:600 11.5px "Sarabun",sans-serif;cursor:pointer;min-width:28px;box-shadow:inset 3px 0 4px #0002}
+.dz-tabs button.on{background:var(--pp);color:var(--ink);box-shadow:none;transform:translateX(2px)}
+.dz-cover{position:absolute;inset:0;z-index:5;background:linear-gradient(170deg,#d4b67c,#bf9e62);border-radius:3px 10px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform-origin:left center;transition:transform .55s cubic-bezier(.5,.1,.3,1),opacity .2s .4s;backface-visibility:hidden;box-shadow:inset 0 0 0 1px #0002}
+.dz-cover b{font-size:44px;color:var(--red);border:4px solid var(--red);padding:0 18px;transform:rotate(-6deg);opacity:.85;letter-spacing:.1em}.dz-cover small{font-family:"Special Elite",monospace;color:#4a3a20}
+.dz-stamp{position:absolute;bottom:22px;right:22px;font-family:"Special Elite",monospace;color:var(--red);border:2px solid var(--red);padding:2px 8px;transform:rotate(8deg);opacity:.7;font-size:12px}
+.dz.open .dz-cover{transform:rotateY(-165deg);opacity:0;pointer-events:none}.dz.now .dz-cover{transition:none}
+.dz-clip{position:absolute;top:-8px;left:18px;width:14px;height:38px;border:3px solid #8c9299;border-radius:8px;z-index:3;box-shadow:1px 1px 2px #0004}
+.dz-id{display:grid;grid-template-columns:118px 1fr;gap:12px}
+.dz-ph{position:relative;transform:rotate(-2.5deg);background:#fff;padding:5px 5px 14px;box-shadow:0 3px 8px #0004}.dz-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;filter:sepia(.12) contrast(1.05)}
+.dz-id dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline;font-size:13px}.dz-id dt{font-family:"Special Elite",monospace;font-size:10.5px;opacity:.6}.dz-id dd{margin:0;font-weight:600}.dz-cs{font-family:"Special Elite",monospace;letter-spacing:.08em}
+.dz-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:12px}
+.dz-patch{width:74px;height:86px;border-radius:12px 12px 36px 36px;border:3px dashed #ffffff55;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 2px 6px #0005;transform:rotate(-4deg)}.dz-patch span{font-size:26px}.dz-patch small{font-size:10px;font-weight:600}
+.dz-army{background:#3f5a2e}.dz-sth{background:#1f4f7a}.dz-p48{background:#4b5563}.dz-fem{background:#7a2f55}.dz-sec{background:#1f1f24}
+.dz-dialS{max-width:150px;margin:auto;transform:scale(.9)}
+.dz-grade{text-align:center;color:var(--red);border:3px double var(--red);padding:4px 10px;transform:rotate(7deg);font-family:"Special Elite",monospace}.dz-grade small{display:block;font-size:9px;letter-spacing:.2em}.dz-grade b{font-size:34px;line-height:1}.dz-grade span{display:block;font-size:12px}
+.dz-type{font-size:14px;line-height:1.75;margin:0 0 12px}
+.dz-memo{position:relative;margin:14px 2px 0;padding:16px 14px 10px;background:#fffbea;box-shadow:0 3px 10px #0003;transform:rotate(-1deg)}.dz-memo.r{background:#fff4f2;border-left:4px solid var(--red)}
+.dz-hand{font-family:"Mali","Sarabun",cursive;font-size:14px;line-height:1.8;margin:0;color:#1e2a44}
+.dz-hand u{text-decoration:none;background-image:linear-gradient(var(--red),var(--red));background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .7s .3s}
+.dz-p[data-on] .dz-hand u{background-size:100% 2px}
+.dz-sig{text-align:right;font-family:"Mali",cursive;font-size:13px;margin-top:6px;display:flex;justify-content:flex-end;align-items:center;gap:6px}.dz-sig.r{color:var(--red);font-size:15px}
+.dz-tally{display:block;font-family:"Mali",cursive;font-size:12px;color:#6b5a3a;transform:rotate(-3deg);margin:-4px 0 6px 40%;opacity:.8}
+.dz-dial{max-width:250px;margin:0 auto 6px;background:#1a1f26;padding:8px;border:5px solid #fff;box-shadow:0 3px 8px #0004;transform:rotate(1.5deg)}
+.dz-st{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px}.dz-st td{padding:3px 4px;border-bottom:1px dashed #0002}.dz-st td:first-child{font-family:"Special Elite",monospace;font-size:10.5px;width:84px}
+.dz-st u{display:block;height:6px;background:#0001}.dz-st u i{display:block;height:100%;background:#3b4a2e}
+.dz-hg{font-family:"Mali",cursive;color:var(--red);font-size:16px;width:28px;text-align:center}
+.dz-p h5{margin:8px 0 4px;font-size:13px}.dz-p ul{margin:0 0 6px;padding-left:18px;font-size:13.5px;line-height:1.7}.dz-p ul.w li{color:#7a2a20}
+.dz-rel{display:flex;gap:8px;margin:10px 0}
+.dz-mini{display:flex;align-items:center;gap:6px;border:0;background:#fff;padding:4px 8px 4px 4px;box-shadow:0 2px 5px #0003;font:inherit;font-size:11.5px;color:var(--ink);cursor:pointer;transform:rotate(-1.5deg)}.dz-mini img{width:34px;height:42px;object-fit:cover;object-position:50% 20%}.dz-mini span{display:flex;flex-direction:column;text-align:left}.dz-mini.sm{padding:2px}.dz-mini.sm img{width:24px;height:30px}
+.dz-rec{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px;margin:0}.dz-rec dt{opacity:.7}.dz-rec dd{margin:0;font-weight:600}
+.dz-forms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dz-form{border:0;background:#fff;padding:4px 4px 6px;box-shadow:0 2px 6px #0003;font:inherit;font-size:11px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.dz-form:nth-child(odd){transform:rotate(-2deg)}.dz-form:nth-child(even){transform:rotate(2deg)}
+.dz-form img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}.dz-form b{font-weight:600;text-align:center}.dz-form.lk{background:#d8ccb2;aspect-ratio:4/5.6;justify-content:center;cursor:default}.dz-form.lk i{font-style:normal;font-size:28px;color:#7a6a4a}
+.dz-acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.dz-acts button{font:600 12.5px "Sarabun",sans-serif;color:var(--red,#b3261e);background:#f3ecdc;border:2px solid #b3261e;padding:7px 10px;border-radius:3px;cursor:pointer;min-height:40px;transform:rotate(-1deg)}.dz-acts button:nth-child(even){transform:rotate(1deg)}
+.dz-acts button.thud{animation:dzT .22s}@keyframes dzT{40%{transform:scale(.88) rotate(-2deg)}}
+.dz-t-sec .dz-fold,.dz-t-sec .dz-cover{background:linear-gradient(170deg,#3a3d44,#23252b)}.dz-t-sec .dz-tab{background:#3a3d44;color:#ddd}.dz-t-sec .dz-cover small{color:#bbb}.dz-t-sec .dz-back{background:#2b2d33}
+.dz-t-grader .dz-fold{box-shadow:0 14px 40px #0008,inset 0 0 0 3px #b3261e}.dz-t-grader .dz-p{border:1px solid #b3261e55}
+.dz-t-tally .dz-fold::after{content:'';position:absolute;right:-6px;bottom:-6px;width:46px;height:46px;background:linear-gradient(135deg,transparent 50%,#f7f3ea 50%);filter:drop-shadow(-2px -2px 2px #0003)}
+.dz-t-p48 .dz-tab{background:#7aa0c8;color:#0f2a44}
+@media(min-width:760px){.dz{max-width:640px}.dz-stack{min-height:520px}}
+@media (prefers-reduced-motion:reduce){.dz-cover,.dz-p,.dz-hand u{transition:none!important}}
+body.perf .dz-cover,body.perf .dz-p{transition:none!important}`;document.head.appendChild(s);
+/* re-render current person once loaded so the folder appears without waiting for a tap */
+setTimeout(()=>{try{const c=G('cur');if(c!=null&&single())window.show(c,false)}catch(e){}},50);
+})();

@@ -3,6 +3,20 @@
 const L=localStorage,ON=(()=>{try{return L.getItem('dev')==='1'}catch(e){return false}})();
 /* ── fake clock (dev only) ── */
 if(ON){const off=+(L.getItem('devTimeOff')||0);if(off){const D=Date;const FD=function(...a){if(!(this instanceof FD))return new D(D.now()+off).toString();return a.length?new D(...a):new D(D.now()+off)};FD.prototype=D.prototype;FD.now=()=>D.now()+off;FD.UTC=D.UTC;FD.parse=D.parse;window.Date=FD;window.__realDate=D}}
+
+/* ── GRADER49: finish + unlock everything ── */
+window.devFinishAll=function(){const L=localStorage,G2=n=>{try{return(0,eval)(n)}catch(e){}},J2=(k,d)=>{try{return JSON.parse(L.getItem(k)||'null')||d}catch(e){return d}},W2=(k,v)=>{try{L.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};const done=[];
+ try{G2('b49All')();done.push('unlock')}catch(e){}
+ try{W2('hxProg',{n:6,n6:1});W2('hxEx','1');done.push('he.exe P1')}catch(e){}
+ try{const p=J2('p2',{});Object.assign(p,{act:6,ending:p.ending||'A',seenE:Object.assign({},p.seenE||{},{A:1,B:1}),doneAt:p.doneAt||Date.now(),code:1,kept:p.kept||0});delete p.replay;W2('p2',p);W2('p2Blank','1');W2('p2Beta','1');done.push('he.exe P2')}catch(e){}
+ try{W2('kdCh2','1');W2('kdCh4','1');const g=J2('kdEndings',{});["break-low", "break-mid", "break-high", "keep-low", "keep-mid", "keep-high", "witness-low", "witness-mid", "witness-high", "empty", "pen"].forEach(k=>{if(!g[k])g[k]=Date.now()});W2('kdEndings',g);try{G2('kdTestSave')(6);L.removeItem('kd1_bak')}catch(e){}done.push('Kardia')}catch(e){}
+ try{const lt=J2('g49_lt',{});Object.assign(lt,{act:4,reunion:40,freed:40,named:true});if(!lt.endings||!lt.endings.length)lt.endings=['all'];W2('g49_lt',lt);W2('devFinishLT','1');done.push('Last Thread')}catch(e){}
+ try{const q=J2('g49_q5',{});Object.assign(q,{held:58,tot:58,end:q.end||1});W2('g49_q5',q);W2('devFinishLI','1');done.push('Last Ink')}catch(e){}
+ try{const q=J2('g49q',{b:{},f:{},used:[],days:[],dec:[],gifts:0,rivW:0});(G2('RGP')||[]).forEach(p=>{q.f[p.name]=Math.max(+q.f[p.name]||0,75)});const P=G2('PEOPLE')||[];if(P[0]){q.b[P[0].name]=q.b[P[0].name]||{};q.b[P[0].name].n=Math.max(1,q.b[P[0].name].n||0)}W2('g49q',q);done.push('mastery')}catch(e){}
+ try{const r=J2('rushMeta',{});r.st=r.st||[];for(let i=0;i<10;i++)r.st[i]=3;W2('rushMeta',r);const c=J2('cmdMeta',{});c.st=c.st||[];for(let i=0;i<12;i++)c.st[i]=3;W2('cmdMeta',c);done.push('missions')}catch(e){}
+ try{const t=J2('tdSave',{});t.own=(G2('PEOPLE')||[]).map(p=>G2('nm1')?G2('nm1')(p.name):p.name);t.sec=(G2('SECRET')||[]).map(p=>G2('nm1')?G2('nm1')(p.name):p.name);t.unl=1;W2('tdSave',t)}catch(e){}
+ W2('dev','1');return done};
+
 if(!ON){window.DEV={on:false};return}
 const G=n=>{try{return(0,eval)(n)}catch(e){return undefined}};
 const page=(location.pathname.split('/').pop()||'index.html').replace(/\?.*/,'')||'index.html';
@@ -23,6 +37,8 @@ function tick(){try{
  if(PG==='lw'){const M=G('M');if(M&&!M.over&&FL.god)(M.u||[]).forEach(u=>{if(u.s===0&&u.hp>0)u.hp=u.mx});if(M&&FL.ult&&M.S&&M.S[0])M.S[0].en=Math.max(M.S[0].en||0,10)}
 }catch(e){}}
 setInterval(tick,200);
+setTimeout(()=>{try{if(PG==='lt'&&L.getItem('devFinishLT')==='1'){const M=G('META'),R=G('ROSTER');if(M&&R){const ids=R.map(c=>c.id);M.unlocked=ids.slice();M.reunion=ids.slice();M.nameDone=ids.slice();M.freed=ids.slice();M.maxStage=Math.max(M.maxStage||0,99);M.named=true;try{L.setItem(G('SAVE'),JSON.stringify(M))}catch(e){}G('ltSave')&&G('ltSave')();L.removeItem('devFinishLT');toast('🧵 ด้ายสุดท้าย · ปลดล็อกครบ')}}
+ if(PG==='li'&&L.getItem('devFinishLI')==='1'){const C=G('C'),aw=G('isAwake'),wk=G('wake'),S=window.LIS&&LIS();if(C&&aw&&wk&&S){C.forEach(c=>{try{if(!aw(c.i))wk(c.i,1)}catch(e){}});S.tabs=Object.assign(S.tabs||{},{room:1,book:1,fac:1,exp:1,med:1,trn:1});G('save')&&G('save')();L.removeItem('devFinishLI');toast('🖋 หมึกสุดท้าย · ปลุกครบ 58 คน')}}}catch(e){}},1500);
 function killAll(){try{
  if(PG==='main'){const BR=G('BR'),RB=G('RB');if(BR&&!BR.over&&BR.f)BR.f.forEach(f=>{if(f.s!==0)f.hp=0});if(RB&&RB.R)(RB.R[1]||[]).forEach(F=>{if(F&&typeof F==='object')F.hp=0})}
  if(PG==='lt'){const g=G('G');if(g)(g.enemies||[]).forEach(e=>e.hp=0)}
