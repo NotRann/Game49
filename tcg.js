@@ -202,7 +202,7 @@ function openPack(pk,free){const P=PACKS[pk];if(!free){if(S.tok[pk]>0)S.tok[pk]-
  raf=requestAnimationFrame(tick);
  m.querySelector('.op-all').onclick=()=>fan.querySelectorAll('.op-c:not(.fl)').forEach((b,i)=>setTimeout(()=>b.click(),i*120));
  m.querySelector('.op-done').onclick=()=>{m.close();render()}}
-let AC=null;function snd(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.connect(g);g.connect(AC.destination);
+let AC=null;function snd(k){if(window.A49&&A49.ok){A49.sfx({tear:'whoosh',flip:'tap',rare:'shimmer'}[k]||'tap');return}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.connect(g);g.connect(AC.destination);
  const f={tear:[180,.25,'sawtooth'],flip:[700,.08,'triangle'],rare:[880,.6,'sine']}[k]||[500,.1,'sine'];o.type=f[2];o.frequency.setValueAtTime(f[0],t);if(k==='rare')o.frequency.exponentialRampToValueAtTime(1760,t+.4);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+f[1]);o.start(t);o.stop(t+f[1]+.02)}catch(e){}}
 
 /* ── modal + inspector ── */
