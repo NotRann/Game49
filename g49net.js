@@ -25,7 +25,18 @@ function mockAdapter(){const bc=("BroadcastChannel" in self)?new BroadcastChanne
   watch:(c,cb)=>{subs[c].push(cb);cb(rd(c));return()=>{subs[c]=subs[c].filter(f=>f!==cb)}},
   add:async(c,o,gap)=>{const k=c[0];if(last[k]&&Date.now()-last[k]<gap*1000)throw new Error("wait "+gap+"s between posts");last[k]=Date.now();const a=rd(c);a.push(Object.assign({id:Math.random().toString(36).slice(2),uid,at:Date.now()},o));wr(c,a);},
   del:async(c,id)=>wr(c,rd(c).filter(x=>x.id!==id)),
-  sweep:async()=>{const a=rd("chat"),d0=dayStart(),k=a.filter(x=>!(x.at<d0));if(k.length<a.length)wr("chat",k)}};}
+  sweep:async()=>{const a=rd("chat"),d0=dayStart(),k=a.filter(x=>!(x.at<d0));if(k.length<a.length)wr("chat",k)},
+  kv:(()=>{const K="g49mock_kv",ld=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}},W=[],
+   gp=(o,p)=>p.split("/").filter(Boolean).reduce((x,k)=>x==null?x:x[k],o),
+   sp=(o,p,v)=>{const ks=p.split("/").filter(Boolean);let x=o;ks.slice(0,-1).forEach(k=>{if(typeof x[k]!=="object"||!x[k])x[k]={};x=x[k]});if(v==null)delete x[ks[ks.length-1]];else x[ks[ks.length-1]]=v},
+   fire=()=>{const o=ld();W.forEach(w=>w.cb(gp(o,w.p)??null))},
+   save=o=>{localStorage.setItem(K,JSON.stringify(o));fire();bc&&bc.postMessage("__kv")};
+   bc&&bc.addEventListener("message",e=>{if(e.data==="__kv")fire()});
+   return{get:async p=>gp(ld(),p)??null,set:async(p,v)=>{const o=ld();sp(o,p,v);save(o)},
+    push:async(p,v)=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);const o=ld();sp(o,p+"/"+id,Object.assign({},v,{at:Date.now(),uid}));save(o);return id},
+    remove:async p=>{const o=ld();sp(o,p,null);save(o)},
+    tx:async(p,fn)=>{const o=ld();const v=fn(gp(o,p)??null);if(v===undefined)return false;sp(o,p,v);save(o);return true},
+    watch:(p,cb)=>{const w={p,cb};W.push(w);cb(gp(ld(),p)??null);return()=>{const i=W.indexOf(w);if(i>=0)W.splice(i,1)}}}})()};}
 
 /* ---------- Firebase adapter (Realtime Database) ---------- */
 async function fbAdapter(){
@@ -39,6 +50,11 @@ async function fbAdapter(){
    up[c+"/"+key]=Object.assign({},o,{uid:user.uid,at:rt.serverTimestamp()});up["limits/"+user.uid+"/"+f]=rt.serverTimestamp();
    try{await rt.update(rt.ref(db),up)}catch(e){throw new Error(/permission/i.test(e.message)?"please wait "+gap+"s between posts (or you are blocked)":e.message)}},
   del:(c,id)=>rt.remove(rt.ref(db,c+"/"+id)),
+  kv:{get:async p=>(await rt.get(rt.ref(db,"tcg/"+p))).val(),set:(p,v)=>rt.set(rt.ref(db,"tcg/"+p),v),
+   push:async(p,v)=>{const r=rt.push(rt.ref(db,"tcg/"+p));await rt.set(r,Object.assign({},v,{at:rt.serverTimestamp(),uid:user.uid}));return r.key},
+   remove:p=>rt.remove(rt.ref(db,"tcg/"+p)),
+   tx:async(p,fn)=>{const r=await rt.runTransaction(rt.ref(db,"tcg/"+p),fn);return r.committed},
+   watch:(p,cb)=>rt.onValue(rt.ref(db,"tcg/"+p),sn=>cb(sn.val()),e=>console.warn("tcg",p,e))},
   sweep:async()=>{try{const sn=await rt.get(rt.query(rt.ref(db,"chat"),rt.orderByChild("at"),rt.endBefore(dayStart()),rt.limitToFirst(50)));const up={};sn.forEach(ch=>{up["chat/"+ch.key]=null});if(Object.keys(up).length)await rt.update(rt.ref(db),up)}catch(e){console.warn("g49net sweep",e)}}};}
 
 /* ---------- public API ---------- */
@@ -51,7 +67,7 @@ const ready=(async()=>{let a,mode="firebase";
    const an=!!o.anon||!o.from;const g={msg:clean(o.msg,120),to:String(o.to||"all").slice(0,60),from:an?"anon":String(o.from).slice(0,60),anon:an,box:["red","green","gold","blue"].includes(o.box)?o.box:"red",ribbon:["gold","silver","red","white"].includes(o.ribbon)?o.ribbon:"gold"};
    await a.add("gifts",g,30);try{localStorage.setItem("g49giftN",String((+localStorage.getItem("g49giftN")||0)+1))}catch(e){}bumpDaily("g");},
   postChat:async o=>{const an=!!o.anon||!o.name;const m={msg:clean(o.msg,200),name:an?"anon":String(o.name).slice(0,60),anon:an};if(api._lastChat===m.msg)throw new Error("same message twice");await a.add("chat",m,5);api._lastChat=m.msg;},
-  del:(c,id)=>a.del(c,id)};
+  del:(c,id)=>a.del(c,id),kv:a.kv||null};
  return api;})();
 window.G49NET_READY=ready;ready.then(api=>{window.G49NET=api;window.dispatchEvent(new CustomEvent("g49net",{detail:api}));});
 export default ready;
