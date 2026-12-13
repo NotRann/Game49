@@ -1,9 +1,9 @@
 /* audio.js — menu/battle/season music (shuffled per open) + UI sound effects + mute toggle */
 (()=>{
-const BLOB={menu1:'239621e4cb6fad047c3a1a7ec676e823',menu2:'18fc64685046f120b1d2f419da7ed978',menu3:'c62c86241074e5f1c080c507371c29f0',battle1:'243b132195d47a708af1c6e558ef0035',battle2:'c655ca44b8e005b1335a28e2a04ab0ae',battle3:'47f22b21a03ca183493a76454a95a750',xmas:'4ba0ba9c10030bdb828c58d778cd6075',tap:'8e431306eab21fabc1bdf242165051e5',back:'36665784bbbba78b42c11176a5352d36',folder:'f2abe23f44775a8734eb03acc8ec9bda',locked:'325a3edc31758d9914b9d4ebd57f2396',unlock:'768cc672e1ef0277aef1b5ca887db4e2',whoosh:'70508b2989bf7f589c16b22d69b988be',shimmer:'ee053d09faa6e3bdf9e6a77ea68bd637'};
+const BLOB={menu1:'239621e4cb6fad047c3a1a7ec676e823',menu2:'18fc64685046f120b1d2f419da7ed978',menu3:'c62c86241074e5f1c080c507371c29f0',battle1:'243b132195d47a708af1c6e558ef0035',battle2:'c655ca44b8e005b1335a28e2a04ab0ae',battle3:'47f22b21a03ca183493a76454a95a750',story1:'a2ad57d831463c68bd8a6b8fc64b69ba',xmas:'4ba0ba9c10030bdb828c58d778cd6075',tap:'8e431306eab21fabc1bdf242165051e5',back:'36665784bbbba78b42c11176a5352d36',folder:'f2abe23f44775a8734eb03acc8ec9bda',locked:'325a3edc31758d9914b9d4ebd57f2396',unlock:'768cc672e1ef0277aef1b5ca887db4e2',whoosh:'70508b2989bf7f589c16b22d69b988be',shimmer:'ee053d09faa6e3bdf9e6a77ea68bd637'};
 const GH=/github\.io$|^localhost$|^127\./.test(location.hostname)||location.protocol==='file:';
 const src=k=>GH?'audio/'+k+'.mp3':'/_blob/'+BLOB[k];
-const POOL={menu:['menu1','menu2','menu3'],battle:['battle1','battle2','battle3'],xmas:['xmas']};
+const POOL={menu:['menu1','menu2','menu3'],battle:['battle1','battle2','battle3'],xmas:['xmas'],story:['story1']};
 const MV=.32,SV=.55;
 let muted=false;try{muted=localStorage.getItem('a49mute')==='1'}catch(e){}
 let started=false,ctx=null,cur=null,last={};
@@ -11,7 +11,7 @@ const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();const step=
 const pick=c=>{const P=POOL[c];let k=P[Math.floor(Math.random()*P.length)];if(P.length>1&&k===last[c])k=P[(P.indexOf(k)+1)%P.length];last[c]=k;return k};
 function playCtx(c){ctx=c;const old=cur;if(old){fade(old,0,700,()=>{old.pause()})}if(muted||!started){cur=null;return}
  const a=new Audio(src(pick(c)));a.volume=0;a.preload='auto';a.onended=()=>{if(ctx===c&&cur===a)playCtx(c)};a.play().then(()=>fade(a,MV,900)).catch(()=>{if(cur===a){cur=null;ctx=null}});cur=a}
-const now=()=>document.body.classList.contains('tcg-open')?'xmas':((document.getElementById('arena')||{}).hidden===false?'battle':'menu');
+const now=()=>document.body.classList.contains('tcg-open')?'xmas':((document.getElementById('arena')||{}).hidden===false?(document.querySelector('#arena .nh-story')?'story':'battle'):'menu');
 setInterval(()=>{if(!started)return;const c=now();if(c!==ctx)playCtx(c)},600);
 const cache={};function sfx(k){if(muted||!started||!BLOB[k])return;try{const b=cache[k]||(cache[k]=new Audio(src(k)));const a=b.cloneNode();a.volume=SV;a.play().catch(()=>{})}catch(e){}}
 window.A49={sfx,get ok(){return started&&!muted}};
