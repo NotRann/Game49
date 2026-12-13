@@ -31,14 +31,16 @@ function callOf(p){try{const P=window.TCG&&TCG.pool&&TCG.pool();if(P){const b=ba
 const cls=p=>{try{return(G('BR_CLS')||{})[G('brClassOf')(p)]||{}}catch(e){return{}}};
 const kit=p=>{try{return(G('brKit')(p)||{}).t||''}catch(e){return''}};
 const is48=p=>!!(p.pcm||p.cat==='ก'||p.cat==='ข'||p.name==='นายเซมเบ้');
+const isDev=p=>p&&/^รัญชน์ เทวา/.test(p.name);
+const DEVBIO=`รัญชน์ เข้าประจำการรุ่น 49 ในฐานะช่างภาพประจำรุ่น ภาพเกือบทุกใบที่รุ่นใช้เป็นความทรงจำมาจากกล้องของเขา และในช่วงหลัง ทุกบรรทัดของเกมนี้ก็ผ่านมือเขามาเช่นกัน เขามักอยู่หลังกล้องหรือหลังหน้าจอ จึงแทบไม่มีภาพของตัวเองในอัลบั้มรุ่น</p><p class="dz-type">แฟ้มทุกเล่มในตู้นี้ถูกเขียน ถูกให้คะแนน และถูกจัดเรียงโดยใครสักคน ไม่มีใครในรุ่นจำได้ว่าใครอาสา เมื่อถามเขา เขาตอบเพียงว่า “มีคนต้องทำ” แล้วกลับไปทำงานต่อ งานของตัวเองยังค้างอยู่เหมือนเดิม</p><p class="dz-type"><s class="dz-red">ผู้ประเมิน: ร.</s> ในสนาม เขาเล็งด้วยสายตาช่างภาพ คือรอจังหวะที่ใช่แล้วกดครั้งเดียว ผู้ตรวจแฟ้มบันทึกไว้ว่าลายมือในช่องผลประเมินของทุกแฟ้ม <u>คล้ายกับลายมือในแฟ้มนี้อย่างน่าประหลาด</u> และแฟ้มนี้เป็นแฟ้มเดียวที่ช่องผู้ประเมินว่างเปล่า`;
 const DZA={'LGTV ปาลิน':'ปาลินธน์','ปาลิน X ภูมิพัฒน์':'ปาลินธน์'};
 const dzSeen=()=>{try{return JSON.parse(localStorage.getItem('dzSeen')||'[]')}catch(e){return[]}};
 const vxOf=fn=>{const V=window.DZ_VAR||{},F=G('FAM_OF')||{};return Object.keys(V).filter(k=>{const b=F[k]&&F[k]!==k?F[k].split(' ')[0]:DZA[k]||k.split(/[ ·]/).find(w=>w===fn);return b===fn})};
 const bx=p=>{const V=window.DZ_VAR||{},B=window.DZ_BIO||{},B3=window.DZ_B3||{},fn=p.name.split(' ')[0];
  if(V[p.name]){try{const S=dzSeen();if(!S.includes(p.name)){S.push(p.name);localStorage.setItem('dzSeen',JSON.stringify(S))}}catch(e){}return `</p><p class="dz-type"><b>คำแถลง</b> — ${esc(V[p.name])}`}
- const k=B[p.name]?p.name:fn,t=B[k],t3=(B3[k]||[])[0];let o=(t?`</p><p class="dz-type">${esc(t)}`:'')+(t3?`</p><p class="dz-type">${esc(t3)}`:'');
- const L=B[p.name]&&p.name!==fn?[]:vxOf(fn);if(L.length){let op;try{op=G('famOpen')()}catch(e){op=new Set}const S=dzSeen(),F=G('FAM_OF')||{};
-  o+=`</p><div class="dz-vx"><div class="dz-vh">แฟ้มร่างอื่น · ${L.filter(n=>op.has(n)||S.includes(n)).length}/${L.length}</div>${L.map(n=>op.has(n)||S.includes(n)?`<p><b>${esc(n)}</b> — ${esc(V[n])}</p>`:`<p class="lk">🔒 ${F[n]?esc(n):'ร่างที่ยังไม่พบ'} — พบร่างนี้เพื่อปลดล็อกบันทึก</p>`).join('')}</div><p class="dz-type" style="display:none">`}
+ const k=B[p.name]?p.name:fn,t=B[k],t3=(B3[k]||[])[0];let o=isDev(p)?'':(t?`</p><p class="dz-type">${esc(t)}`:'')+(t3?`</p><p class="dz-type">${esc(t3)}`:'');
+ const L=B[p.name]&&p.name!==fn?[]:vxOf(fn);if(L.length){let op=new Set;try{G('famOpen')().forEach(x=>op.add(x))}catch(e){}try{(G('secUnlocked')()||[]).forEach(x=>op.add(x))}catch(e){}const S=dzSeen(),F=G('FAM_OF')||{};
+  o+=`</p><div class="dz-vx"><div class="dz-vh">แฟ้มร่างอื่น · ${L.filter(n=>op.has(n)||S.includes(n)).length}/${L.length}</div>${L.map(n=>op.has(n)||S.includes(n)?`<p><b>${esc(n)}</b> — ${esc(V[n])}</p>`:`<p class="lk">🔒 ${F[n]||/Dev Mode/.test(n)?esc(n):'ร่างที่ยังไม่พบ'} — พบร่างนี้เพื่อปลดล็อกบันทึก</p>`).join('')}</div><p class="dz-type" style="display:none">`}
  return o};
 const mx=p=>{const B3=window.DZ_B3||{},k=B3[p.name]?p.name:p.name.split(' ')[0];return (window.DZ_VAR||{})[p.name]?null:(B3[k]||[])[1]};
 const roster=p=>is48(p)?['รุ่นพี่ 48','รุ่นพี่ 48 ที่กลับมาช่วยรุ่นน้อง','p48']:p.secret&&baseOf(p)===p.name?['แฟ้มลับ','แฟ้มที่ไม่อยู่ในทะเบียนปกติ','sec']:p.cat==='จ'?['ทุน สธ.','นักเรียนทุนกระทรวงสาธารณสุข','sth']:p.cat==='ญ'?['หญิงแห่ง 49','หนึ่งในหญิงแห่งรุ่น 49','fem']:['ทุน ทบ.','นักเรียนทุนกองทัพบก','army'];
@@ -51,10 +53,10 @@ function weak(p){const DL=(window.DZ_LINES||{})[p.name.split(' ')[0]];if(DL&&DL[
 const relOf=(p,k)=>{try{const m=(window.V27&&V27[k])||{};const n=m[baseOf(p)];return n?byName(n)||RGP().find(x=>x.name.split(' ')[0]===String(n).split(' ')[0]):null}catch(e){return null}};
 const isSpecial=p=>p.secret&&!p.pcm;
 /* ── writing ── */
-function bio(p){const[t]=idx(p.s),r=roster(p),c=cls(p),k=kit(p),pr=pros(p),n=nick(p),DL=(window.DZ_LINES||{})[p.name.split(' ')[0]];
+function bio(p){if(isDev(p))return DEVBIO;const[t]=idx(p.s),r=roster(p),c=cls(p),k=kit(p),pr=pros(p),n=nick(p),DL=(window.DZ_LINES||{})[p.name.split(' ')[0]];
  if(isSpecial(p)){const b=baseOf(p)!==p.name?byName(baseOf(p)):null;return `${b?`แฟ้มนี้แนบอยู่ท้ายแฟ้มของ ${esc(nick(b))} — `:''}ไม่มีวันที่เข้าประจำการ ไม่มีเลขทะเบียนที่ตรวจสอบได้ ผู้ที่เคยพบ${pron(p)}ในสนามจำได้เพียงชื่อเรียก “${esc(k||n)}” ${esc(pk(TOP[t],p.name))}`}
  return `${DL?esc(n)+' — '+esc(DL[0])+' '+(p.cat==='ญ'?'เธอ':'เขา'):esc(n)} เข้าประจำการรุ่น ${is48(p)?'48':'49'} ในฐานะ${r[1]}${c.n?` สายงาน${esc(c.n)}`:''} ${esc(pk(TOP[t],p.name))}${k?` ในสนามรู้จักกันในชื่อ “${esc(k)}”`:''}${pr.length&&!DL?` · เพื่อนร่วมรุ่นบันทึกไว้ว่า “${esc(pr.join(' '))}”`:''}`}
-function memo(p){const[t,l]=idx(p.s),n=nick(p),he=pron(p),pr=pros(p),w=weak(p);
+function memo(p){if(isDev(p))return{by:'R.',grader:1,txt:['แฟ้มนี้ไม่มีใครเขียนให้ เลยต้องเขียนเอง','','ถ้าคะแนนของใครดูไม่ยุติธรรม __อย่าโทษคนเขียนเกม__ เขาแค่บันทึกสิ่งที่เห็น']};const[t,l]=idx(p.s),n=nick(p),he=pron(p),pr=pros(p),w=weak(p);
  if(isSpecial(p))return{by:'R.',grader:1,txt:[`แฟ้มนี้ไม่ควรถูกเปิด`,`${esc(n)} __ไม่ได้อยู่ในรายชื่อเดิม__ แต่ทุกครั้งที่ฉันนับใหม่ ชื่อนี้กลับมาอยู่ในบรรทัดเดิมเสมอ`,`${ST[t]}อยู่ในเกณฑ์ที่ __ไม่ควรเป็นไปได้__ สำหรับคนที่ไม่มีวันเกิด`,`ให้เกรดไว้ก่อน แล้วค่อยถามว่าใครเป็นคนเขียน`]};
  let a=relOf(p,'SYN'),kind='syn';if(!a||a.name===p.name){a=relOf(p,'RIV');kind='riv'}
  if(!a||a.name===p.name){const L=(G('PEOPLE')||[]).filter(x=>x.name!==p.name);a=L.length?L[h32(p.name)%L.length]:null;kind='peer'}
@@ -79,12 +81,12 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  const mini=(x,l)=>x?`<button class="dz-mini" data-go="${esc(x.name)}"><img src="${x.img}" alt=""><span>${l}<b>${esc(nick(x))}</b></span></button>`:'';
  const tallyNote=q5&&h32(p.name+'t')%3===0?`<i class="dz-tally">${esc(pk(['นับแล้ว · ยังอยู่','ชื่อนี้ไม่ได้หายไปไหน','อย่าลืมคนนี้นะ R.','ฉันเก็บไว้ในสมุดแล้ว'],p.name))} 🦊</i>`:'';
  const papers=[
-  ['ประจำตัว',`<div class="dz-id"><div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div><dl>
+  ['ประจำตัว',`<div class="dz-id">${isDev(p)?'<i class="dz-dvs">ผู้ประเมิน / ผู้ถูกประเมิน</i>':''}<div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div><dl>
     <dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.pcm&&p.real?p.real:p.name)}</dd><dt>สังกัด</dt><dd>${r[0]}</dd>
     <dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd>${k?`<dt>ความชำนาญ</dt><dd>${esc(k)}</dd>`:''}<dt>สถานะ</dt><dd>${cmd?esc(cmd):isSpecial(p)?'ไม่ทราบ':'ประจำการ'}</dd></dl></div>
     <div class="dz-row"><div class="dz-patch dz-${r[2]}"><span>${esc(c.ic||'★')}</span><small>${r[0]}</small></div><div class="dz-dialS"></div><div class="dz-grade"><small>OVERALL</small><b>${esc(g)}</b><span>${(+p.ov).toFixed(1)}</span></div></div>`],
   ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
-  ['ผลประเมิน',`<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: R.</div>`],
+  ['ผลประเมิน',`<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: ${isDev(p)?'—':'R.'}</div>`],
   ['บันทึกภาคสนาม',`${pr.length?`<h5>▸ จุดแข็ง</h5><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w.length?`<h5>▾ ข้อสังเกต</h5><ul class="w">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <div class="dz-rel">${mini(rv,'⚔️ คู่ปรับ')}${mini(sy,'♥ คู่หู')}</div>
    <h5>📊 บันทึกการรบ</h5><dl class="dz-rec"><dt>ชนะ Brawl</dt><dd>${W}</dd><dt>มาสเตอรี</dt><dd>${'⭐'.repeat(st)||'—'}</dd><dt>การ์ด 49 เกรดสูงสุด</dt><dd>${tb||'—'}</dd></dl>`],
@@ -158,7 +160,7 @@ body.dz-on .acts,body.dz-on #app>.explain,body.dz-on #app .legend:not(.dz-key .l
 .dz-id dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline;font-size:13px}.dz-id dt{font-family:"Special Elite",monospace;font-size:10.5px;opacity:.6}.dz-id dd{margin:0;font-weight:600}.dz-cs{font-family:"Special Elite",monospace;letter-spacing:.08em}
 .dz-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:12px}
 .dz-patch{width:74px;height:86px;border-radius:12px 12px 36px 36px;border:3px dashed #ffffff55;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 2px 6px #0005;transform:rotate(-4deg)}.dz-patch span{font-size:26px}.dz-patch small{font-size:10px;font-weight:600}
-.dz-army{background:#3f5a2e}.dz-sth{background:#1f4f7a}.dz-p48{background:#4b5563}.dz-fem{background:#7a2f55}.dz-sec{background:#1f1f24}.dz-vx{margin:10px 0;padding:8px 10px;border-left:3px solid #8a6d3b;background:#0000000d}.dz-vh{font-size:11px;letter-spacing:.05em;opacity:.7;margin-bottom:4px}.dz-vx p{margin:6px 0;font-size:13px;line-height:1.55}.dz-vx .lk{opacity:.5;font-style:italic}
+.dz-army{background:#3f5a2e}.dz-sth{background:#1f4f7a}.dz-p48{background:#4b5563}.dz-fem{background:#7a2f55}.dz-sec{background:#1f1f24}.dz-red{color:#b3261e}.dz-id{position:relative}.dz-dvs{position:absolute;right:6px;top:40%;transform:rotate(-12deg);border:2px solid #b3261e;color:#b3261e;font:700 12px/1.2 sans-serif;padding:3px 6px;opacity:.07;transition:opacity .4s;pointer-events:none;z-index:3}.dz-id:hover .dz-dvs,.dz-id:active .dz-dvs{opacity:.55}.dz-vx{margin:10px 0;padding:8px 10px;border-left:3px solid #8a6d3b;background:#0000000d}.dz-vh{font-size:11px;letter-spacing:.05em;opacity:.7;margin-bottom:4px}.dz-vx p{margin:6px 0;font-size:13px;line-height:1.55}.dz-vx .lk{opacity:.5;font-style:italic}
 .dz-dialS{max-width:150px;margin:auto;transform:scale(.9)}
 .dz-grade{text-align:center;color:var(--red);border:3px double var(--red);padding:4px 10px;transform:rotate(7deg);font-family:"Special Elite",monospace}.dz-grade small{display:block;font-size:9px;letter-spacing:.2em}.dz-grade b{font-size:34px;line-height:1}.dz-grade span{display:block;font-size:12px}
 .dz-type{font-size:14px;line-height:1.75;margin:0 0 12px}
@@ -185,9 +187,11 @@ body.dz-on .acts,body.dz-on #app>.explain,body.dz-on #app .legend:not(.dz-key .l
 .dz-t-grader .dz-fold{box-shadow:0 14px 40px #0008,inset 0 0 0 3px #b3261e}.dz-t-grader .dz-p{border:1px solid #b3261e55}
 .dz-t-tally .dz-fold::after{content:'';position:absolute;right:-6px;bottom:-6px;width:46px;height:46px;background:linear-gradient(135deg,transparent 50%,#f7f3ea 50%);filter:drop-shadow(-2px -2px 2px #0003)}
 .dz-t-p48 .dz-tab{background:#7aa0c8;color:#0f2a44}
-@media(min-width:760px){.dz{max-width:640px}.dz-stack{min-height:520px}}
+@media(min-width:760px){.dz{max-width:640px}.dz-stack{min-height:520px}}@media(min-width:1000px){#app:has(#stage .dz){display:grid;grid-template-columns:minmax(0,1fr) 112px minmax(0,1060px) minmax(0,1fr);column-gap:18px;align-items:start}#app:has(#stage .dz)>*{grid-column:1/-1}#app:has(#stage .dz)>#belt{grid-column:2;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;-webkit-mask-image:none;mask-image:none;padding:6px 0}#app:has(#stage .dz)>#stage{grid-column:3;max-width:none;width:100%}#app:has(#stage .dz) #track{flex-direction:column;width:auto!important;transform:none!important;align-items:center;margin:0}#app:has(#stage .dz) #track .thumb{margin:0 0 10px;width:80px}#app:has(#stage .dz) .dz{max-width:1060px;width:100%}}@media(min-width:1000px){.dz{max-width:920px;width:100%}.dz-type,.dz-hand{font-size:17px}.dz-vx p{font-size:15.5px}.dz-sig{font-size:15px}.dz-dial{max-width:330px}.dz-st{font-size:15px}.dz dl{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.dz-cover,.dz-p,.dz-hand u{transition:none!important}}
 body.perf .dz-cover,body.perf .dz-p{transition:none!important}`;document.head.appendChild(s);
 /* re-render current person once loaded so the folder appears without waiting for a tap */
 setTimeout(()=>{try{const c=G('cur');if(c!=null&&single())window.show(c,false)}catch(e){}},50);
 })();
+
+;(()=>{const o=window.show;if(typeof o!=='function')return;window.show=function(){const r=o.apply(this,arguments);try{if(innerWidth>=1000){const b=document.getElementById('belt'),t=b&&b.querySelector('.thumb.sel');if(t&&b.scrollHeight>b.clientHeight)b.scrollTop=t.offsetTop-b.clientHeight/2+t.offsetHeight/2}}catch(e){}return r}})();
