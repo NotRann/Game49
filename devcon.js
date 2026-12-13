@@ -122,7 +122,7 @@ function act(a,b){const T=window.TCG&&TCG.dev,$=s=>document.querySelector('#dvP 
  case 'spd':try{(0,eval)('BR_SPEED=4');toast('⏩ ×4')}catch(e){toast('ใช้ระหว่างแบทเทิล')}return;
  case 'floor':{const Tw=G('T');if(Tw&&G('towerSetFloor')){Tw.floor=Math.max(1,+$('#dvFl').value||1);G('towerSetFloor')();toast('🗼 ชั้น '+Tw.floor)}else toast('เริ่มเล่นทาวเวอร์ก่อน');return}
  case 'rgL2':case 'rgL3':case 'rgBoss':{const RS=G('RS');if(!RS){toast('เริ่มเล่นโร้กไลต์ก่อน');return}if(a==='rgBoss')RS.step=6;else{RS.layer=+a[3];RS.step=0}toast('🎲 ตั้งแล้ว · มีผลด่านถัดไป');return}
- case 'uAll':G('b49All')&&G('b49All')();reloadSoon();return;
+ case 'uAll':G('b49All')&&G('b49All')();try{localStorage.setItem('dzSeen',JSON.stringify(Object.keys(window.DZ_VAR||{})))}catch(e){}reloadSoon();return;
  case 'mast':{const q=J('g49q',{b:{},f:{},used:[],days:[],dec:[],gifts:0,rivW:0});(G('PEOPLE')||[]).concat(G('SECRET')||[]).forEach(p=>q.f[p.name]=Math.max(+q.f[p.name]||0,75));W('g49q',q);reloadSoon();return}
  case 'ach':{try{const d={};(G('ACH')||[]).forEach(x=>d[x[0]]=Date.now());G('achSet')('ach',d)}catch(e){}reloadSoon();return}
  case 'kd2':case 'kd3':case 'kd4':case 'kd5':case 'kd6':G('kdTestSave')(+a[2]);try{L.setItem('kdCh2','1');L.setItem('kdCh4','1')}catch(e){}document.getElementById('dvP').classList.remove('on');G('kdLaunch')();return;
