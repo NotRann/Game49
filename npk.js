@@ -33,7 +33,7 @@ const mo=new MutationObserver(()=>{if(!busy)requestAnimationFrame(enhance)});
 function attach(){const b=B();if(!b)return setTimeout(attach,500);mo.observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});enhance()}attach();
 const A='#f2a93b';
 const s=document.createElement('style');s.textContent=`
-#arBody.npk .npk-tb{position:sticky;top:0;z-index:6;margin:0 -12px 10px;padding:8px 12px;background:#0b0d10f2;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #ffffff14}
+#arBody.npk [data-pn][style*="display: none"],#arBody.npk [data-pn][style*="display:none"]{display:none!important}#arBody.npk .npk-tb{position:sticky;top:0;z-index:6;margin:0 -12px 10px;padding:8px 12px;background:#0b0d10f2;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #ffffff14}
 #arBody.npk .pk-bar{display:flex;gap:6px}#arBody.npk .pk-q,#arBody.npk .pk-s{background:#15181c;color:#e8ecef;border:1px solid #ffffff1f;border-radius:4px;min-height:40px}
 #arBody.npk .pk-roles{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}#arBody.npk .pk-roles::-webkit-scrollbar{display:none}
 #arBody.npk .pk-roles button{flex:none;border-radius:4px;background:#15181c;border:1px solid #ffffff1f;color:#aeb6bf;min-height:34px;padding:4px 10px}
