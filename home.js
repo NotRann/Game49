@@ -18,15 +18,40 @@ function modes(){const t=T();return[
  {k:'story',n:'เนื้อเรื่อง',en:'STORY',d:'Kardia · ด้ายสุดท้าย · หมึกสุดท้าย',img:'img/menu/story.jpg',pos:'40% 55%'}]}
 const H=document.createElement('div');H.id='g49home';if(full)H.classList.add('full');
 
+const INTRO={th:[]};
 function introHTML(){const th=P.map(p=>typeof thumbSrc==='function'?thumbSrc(p):p.img).filter(Boolean);const t=T(),back=t.back||'std';
- const col=i=>{const L=[];for(let k=0;k<9;k++){const im=th[(i*7+k*5)%Math.max(1,th.length)];L.push(k%4===(i%4)?`<div class="hi-t bk"><i>49</i></div>`:`<div class="hi-t"><img src="${im}" alt=""></div>`)}return `<div class="hi-c ${i%2?'dn':'up'}">${L.join('')}${L.join('')}</div>`};
+ INTRO.th=th;const col=i=>`<div class="hi-c ${i%2?'dn':'up'}"></div>`;
  return `<div id="hmIntro" class="bk-${/^S\d/.test(back)?'season':back}"><div class="hi-wall">${[0,1,2,3,4,5,6].map(col).join('')}</div><i class="hi-vig"></i><div class="hi-ti"><small>${t.s0?"❄ SEASON 0 · BETA WINTER":esc(t.en||"")}</small><b>PCM</b><strong class="hi-pcm">GAME</strong><span class="hi-49">48 · 49 · 50</span></div><span class="hi-sk hi-go">▶ แตะเพื่อเริ่ม</span></div>`}
+/* intro: endless random card wall. Columns scroll forever; a tile that leaves the screen is replaced by a fresh
+   random character (shared shuffled deck, so nobody repeats on screen until everyone has been shown). */
+function spin(I){const th=INTRO.th;let deck=[];
+ const draw=()=>{if(!th.length)return '';if(!deck.length){deck=th.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}return deck.pop()};
+ const mk=(c,n)=>{const d=document.createElement('div'),src=((n%4)+4)%4===c.r?'':draw();
+  if(!src){d.className='hi-t bk';d.innerHTML='<i>49</i>'}else{d.className='hi-t';const im=new Image();im.alt='';im.decoding='async';im.src=src;d.appendChild(im)}return d};
+ const SP=[.28,.2,.34,.24,.3,.22,.26];
+ const cols=[...I.querySelectorAll('.hi-c')].map((el,i)=>({el,i,r:i%4,dn:el.classList.contains('dn'),lo:0,hi:0,y:0,sp:SP[i%SP.length]}));
+ let pitch=0,last=0,remeasure=false;
+ const fill=()=>{const need=Math.ceil(Math.max(innerHeight,innerWidth)*1.7/pitch)+3;cols.forEach(c=>{while(c.el.children.length<need)c.el.appendChild(mk(c,c.hi++))})};
+ const measure=()=>{const t=cols[0]&&cols[0].el.firstElementChild;let h=t?t.offsetHeight:0;if(!h)return false;const np=h+12;if(np!==pitch){pitch=np;fill()}return true};
+ cols.forEach(c=>c.el.appendChild(mk(c,c.hi++)));
+ if(!measure()){pitch=Math.min(innerWidth*.2,150)*88/63+12;fill();remeasure=true}
+ cols.forEach(c=>{c.y=-Math.random()*pitch;c.el.style.transform=`translate3d(0,${c.y}px,0)`});
+ const onR=()=>{remeasure=true};addEventListener('resize',onR);
+ const tick=t=>{if(!I.isConnected){removeEventListener('resize',onR);return}requestAnimationFrame(tick);
+  if(document.hidden||document.body.classList.contains('perf')){last=0;return}
+  const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+  if(remeasure&&measure())remeasure=false;
+  cols.forEach(c=>{const v=c.sp*pitch*dt,e=c.el;
+   if(c.dn){c.y+=v;while(c.y>=0){e.insertBefore(mk(c,--c.lo),e.firstChild);e.lastChild.remove();c.y-=pitch}}
+   else{c.y-=v;while(c.y<=-pitch){e.firstChild.remove();e.appendChild(mk(c,c.hi++));c.y+=pitch}}
+   e.style.transform=`translate3d(0,${c.y}px,0)`})};
+ requestAnimationFrame(tick)}
 function draw(){const M=modes(),t=T(),nm=me();
  H.innerHTML=`<div class="hm-top"><b class="hm-lg">PCM GAME</b><span class="hm-st">${nm?esc(nm)+' · ':''}✨ ${(t.dust||0).toLocaleString()}${t.name?' · Lv '+t.tier:''}</span></div>
  <div class="hm-grid">${M.map((m,i)=>`<button class="hm-tile${m.main?' main':''}" data-a="${m.k}" style="--d:${i}"><i class="hm-img" style="--im:url('${m.img}');--pc:url('${m.img.replace('menu/','menu/pc/')}');--ps:${m.pos}"></i><span class="hm-tx"><small>${m.en}</small><b>${esc(m.n)}</b><span>${esc(m.d)}</span></span>${m.dot?'<em aria-label="มีของรอรับ"></em>':''}<i class="hm-ar">›</i></button>`).join('')}</div>
  ${t.name?`<button class="hm-sea${t.s0?' s0':''}" data-a="pass" style="--d:4"><i class="hm-img" style="--im:url('img/menu/season.jpg');--pc:url('img/menu/pc/season.jpg');--ps:30% 55%"></i><span class="hm-tx"><small>${esc(t.en||'SEASON')}</small><b>${t.s0?'🎄 ซีซัน 0 · ':'ซีซันพาส · '}${esc(t.name)}</b></span><span class="hm-lv">Lv ${t.tier}/${t.max}<u><i style="width:${Math.min(100,t.tier/t.max*100)}%"></i></u></span><span class="hm-cd">⏳ ${fmt(t.end-Date.now())}</span></button>`:''}`;
  H.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>go(b.dataset.a));
- if(H.classList.contains('full')&&!H.__intro){H.__intro=1;H.insertAdjacentHTML('beforeend',introHTML());const I=H.querySelector('#hmIntro');const end=()=>{if(!I.isConnected||I.classList.contains('gone'))return;I.classList.add('gone');H.classList.add('play');setTimeout(()=>I.remove(),600)};I.onclick=end;I.tabIndex=0;I.setAttribute('role','button');I.setAttribute('aria-label','แตะเพื่อเริ่ม');I.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();end()}};setTimeout(()=>{try{I.focus()}catch(e){}},50)}}
+ if(H.classList.contains('full')&&!H.__intro){H.__intro=1;H.insertAdjacentHTML('beforeend',introHTML());const I=H.querySelector('#hmIntro');try{spin(I)}catch(e){console.warn('intro roll',e)}const end=()=>{if(!I.isConnected||I.classList.contains('gone'))return;I.classList.add('gone');H.classList.add('play');setTimeout(()=>I.remove(),600)};I.onclick=end;I.tabIndex=0;I.setAttribute('role','button');I.setAttribute('aria-label','แตะเพื่อเริ่ม');I.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();end()}};setTimeout(()=>{try{I.focus()}catch(e){}},50)}}
 document.addEventListener('keydown',e=>{if(!document.body.contains(H)||H.classList.contains('out'))return;const L=[...H.querySelectorAll('[data-a]')];const i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();(L[i+1]||L[0]).focus()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();(L[i-1]||L[L.length-1]).focus()}});
 let fromHome=null;
 function go(a){if(H.classList.contains('out'))return;
@@ -70,9 +95,9 @@ const st=document.createElement('style');st.textContent=`
 #g49home.play .hm-top{animation:hmF .5s backwards}@keyframes hmF{from{opacity:0}}
 #hmIntro{position:fixed;inset:0;z-index:5;background:#07080c;overflow:hidden;cursor:pointer;transition:opacity .5s,transform .6s}#hmIntro.gone{opacity:0;transform:scale(1.08);pointer-events:none}
 .hi-wall{position:absolute;inset:-15%;display:flex;gap:12px;justify-content:center;transform:rotate(-10deg)}
-.hi-c{display:flex;flex-direction:column;gap:12px;width:min(20vw,150px);flex:none;animation:hiRoll 2.6s cubic-bezier(.15,.7,.3,1) forwards}.hi-c.dn{animation-name:hiRollD}
-@keyframes hiRoll{from{transform:translateY(0)}to{transform:translateY(-45%)}}@keyframes hiRollD{from{transform:translateY(-50%)}to{transform:translateY(-5%)}}
-.hi-t{aspect-ratio:63/88;border-radius:8%/6%;overflow:hidden;border:3px solid #cbd5e1;background:#111;flex:none;filter:grayscale(.4) brightness(.75)}.hi-t img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hi-c{display:flex;flex-direction:column;width:min(20vw,150px);flex:none;will-change:transform}
+
+.hi-t{margin-bottom:12px;aspect-ratio:63/88;border-radius:8%/6%;overflow:hidden;border:3px solid #cbd5e1;background:#111;flex:none;filter:grayscale(.4) brightness(.75)}.hi-t img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .hi-t.bk{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#1e1b4b 0 8px,#312e81 8px 16px)}.hi-t.bk i{font-style:normal;font-weight:800;font-size:26px;color:#a5b4fc}
 .bk-xmas .hi-t.bk{background:repeating-linear-gradient(45deg,#b91c1c 0 10px,#f8fafc 10px 20px);border-color:#16a34a}.bk-xmas .hi-t.bk i{color:#14532d}.bk-beta .hi-t.bk{background:repeating-linear-gradient(0deg,#020a05 0 3px,#052e16 3px 6px);border-color:#22c55e}.bk-beta .hi-t.bk i{color:#4ade80}.bk-season .hi-t.bk{background:linear-gradient(135deg,#f59e0b,#be123c,#4c1d95)}.bk-kardia .hi-t.bk{background:radial-gradient(circle,#4c1d95,#050008)}
 .hi-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#07080c33,#07080cee 70%);animation:hiV 2.6s forwards}@keyframes hiV{from{opacity:.4}to{opacity:1}}
