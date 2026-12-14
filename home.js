@@ -39,7 +39,7 @@ function go(a){if(H.classList.contains('out'))return;
  }catch(e){}
  fromHome=a;requestAnimationFrame(()=>requestAnimationFrame(()=>H.remove()))}
 addEventListener('tcgclose',()=>{if(fromHome==='tcg'||fromHome==='pass'){fromHome=null;G49HOME.show()}});
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#arX')&&document.querySelector('#arBody .nh:not(.nh-mini)')&&(fromHome==='battle'||fromHome==='story')){fromHome=null;setTimeout(()=>G49HOME.show(),0)}},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#arX')&&document.querySelector('#arBody .nh:not(.nh-mini)')&&(fromHome==='battle'||fromHome==='story')){fromHome=null;G49HOME.show()}},true);
 window.G49HOME={show:()=>{if(!document.body.contains(H)){H.classList.remove('out','full');draw();document.body.appendChild(H)}}};
 const st=document.createElement('style');st.textContent=`
 #g49home{position:fixed;inset:0;z-index:2147470000;background:#0b0d10;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));transition:opacity .25s;overflow-y:auto}
