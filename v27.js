@@ -295,7 +295,7 @@ function v27init(B){
 /* results */
 const _end=brEnd;
 brEnd=function(w){const B=BR,was=B&&B.over;const r=_end.apply(this,arguments);
- try{if(!B||was||B.sim||B.replay||!B.f)return r;const dbl=advBoost()?2:1;
+ try{if(!B||was||B.sim||B.replay||B.manNS||!B.f)return r;const dbl=advBoost()?2:1;
   const mvp=B.f.slice().sort((a,b)=>(b.dealt||0)-(a.dealt||0))[0];
   B.f.forEach(f=>{if(!f.p||f.p.npc)return;const n=f.p.name,b=base(n),S=BS(b),q=f.q||{};const won=w===f.s;
    const add=(k,x)=>{S[k]=(S[k]||0)+(x==null?1:x)*dbl};

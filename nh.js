@@ -75,6 +75,8 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
   if(k==='mini'){window.menu('mini');return}
   if(k==='codex'){try{G('codex')()}catch(e){}return}
   if(k==='patch'){try{G('mnAll')()}catch(e){}return}
+  if(k==='advc'){try{V27.adv();return}catch(e){console.warn('advent',e)}}
+  if(k==='quest'){try{V27.qb();return}catch(e){console.warn('quest',e)}}
   const m=map[k];if(m&&!fire(m[0],m[1]))window.menu(m[0])});
  w.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(b.dataset.sv){RAW=1;try{window.menu(b.dataset.g)}finally{RAW=0}const x=body().querySelector(`[data-sv="${b.dataset.sv}"]`);x&&x.click();return}window.menu(b.dataset.g)});}
 
