@@ -865,6 +865,32 @@ details.rules{margin-top:14px}details.rules summary{cursor:pointer;font-weight:7
 
 .pn-x{display:block;width:100%;margin:12px 0 4px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(255,255,255,.18);background:rgba(0,0,0,.35);color:#a8a29e;font:500 13px ui-monospace,Menlo,monospace;text-align:left;letter-spacing:.04em}.pn-x s{opacity:.5}.pn-x small{display:block;margin-top:6px;color:#78716c;font-size:12px}.pn-x.pn-open{color:#e7e5e4;border-style:solid}.pn-x.pn-gl{filter:blur(1px) contrast(1.6);transform:translateX(2px)}.pn-x.done{border-style:solid}
 </style>
+<style id="fightTight">
+/* turn-based fight screens: compact portraits, collapsed foe panel, less dead space */
+body:has(#arena:not([hidden]) :is(.duel,#brC)) :is(#g49chatBtn,#a49m){display:none!important}
+#arena .ar-wrap:has(>.duel){gap:8px}
+#arena .duel{gap:8px}
+#arena .duel .fighter .who{margin-bottom:2px;font-size:11.5px}
+#arena .duel .fcard{aspect-ratio:auto;height:clamp(92px,15vh,128px);border-radius:12px}
+#arena .duel .fcard img{object-position:50% 10%}
+#arena .duel .fwrap{justify-content:center}
+#arena .duel .fwrap .fcard{flex:0 1 150px}
+#arena .duel .fighter .fn{margin:4px 0 2px;font-size:13.5px}
+#arena .duel .bar2{margin-top:3px}
+#arena .duel .deck2.v i{width:22px;height:27px}
+#arena .ar-wrap>.clash{min-height:0;padding:0;font-size:13px}
+#arena .ar-wrap>.ac-btns.main.ctl{margin:0;justify-content:center;gap:6px}
+#arena .ar-wrap>.ac-btns.ctl button{padding:4px 12px}
+#arena .ar-wrap>.abil{padding:10px}
+#arena .abil h4{margin:0 0 2px;font-size:13px}
+#arena .abil .ab{min-height:62px;padding:8px 10px}
+#arena .abil .mv-s{margin:8px 2px 4px}
+#arena .ar-wrap>.foe2{margin:0;padding:6px 10px}
+#arena details.foe2>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#arena details.foe2>summary::-webkit-details-marker{display:none}
+#arena details.foe2>summary::after{content:"\25BE";color:#b9adb3;margin-left:6px}
+#arena details.foe2[open]>summary::after{content:"\25B4"}
+</style>
 <style>#bdBan{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:8px 12px;border-radius:14px;background:linear-gradient(90deg,#f472b6,#fbbf24,#a78bfa);color:#2a1020;box-shadow:0 2px 10px rgba(244,114,182,.35)}#bdBan img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff}#bdBan span{display:flex;flex-direction:column;line-height:1.25;flex:1}#bdBan small{font-size:.78em;opacity:.85}#bdBan .bd-c{flex:0;font-size:1.6em;animation:bdW 1.2s ease-in-out infinite}@keyframes bdW{50%{transform:rotate(-14deg) scale(1.12)}}@media (prefers-reduced-motion:reduce){#bdBan .bd-c{animation:none}}</style>
 <style>#instBtn{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;margin-left:.45rem;padding:0;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.55;font:700 .8rem/1 system-ui,sans-serif;vertical-align:middle;cursor:pointer;flex:none}#instBtn:hover{opacity:.9}#instBtn:focus-visible{outline:3px solid #f472b6;outline-offset:2px;opacity:1}#instOv{position:fixed;inset:0;z-index:90;background:rgba(20,10,15,.55);display:flex;align-items:center;justify-content:center;padding:16px}#instOv[hidden]{display:none}#instBox{background:#fffaf7;color:#2a1a20;max-width:420px;width:100%;border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:85vh;overflow:auto}#instBox h2{margin:0 0 4px;font-size:1.15em}#instBox .it{display:flex;gap:6px;margin:10px 0 8px}#instBox .it button{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(0,0,0,.15);background:transparent;font:inherit;cursor:pointer}#instBox .it button[aria-pressed=true]{background:#2a1a20;color:#fde68a;border-color:#2a1a20}#instBox ol{margin:6px 0 10px;padding-left:1.3em;line-height:1.6}#instBox .nt{font-size:.82em;opacity:.75;margin:0 0 12px}#instBox .cl{width:100%;padding:10px;border-radius:12px;border:0;background:#2a1a20;color:#fde68a;font:inherit;cursor:pointer}#instBox button:focus-visible{outline:3px solid #f472b6;outline-offset:2px}</style>
 <style>.ui-modal{position:fixed;inset:0;z-index:200;background:rgba(10,5,10,.6);display:flex;align-items:center;justify-content:center;padding:18px}.ui-box{background:#241a22;color:#f5eef1;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.45)}.ui-box p{margin:0 0 14px;font-size:16px;line-height:1.5}.ui-box textarea{width:100%;box-sizing:border-box;border-radius:10px;padding:8px;font:inherit;font-size:13px;margin-bottom:12px;background:#140e13;color:#f5eef1;border:1px solid rgba(255,255,255,.18)}.ui-row{display:flex;gap:8px;justify-content:flex-end}.ui-row button{font:inherit;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:rgba(255,255,255,.12);color:#f5eef1}.ui-row .ui-ok{background:#ffd76a;color:#2a1a20;font-weight:700}.ui-row button:focus-visible{outline:3px solid #f472b6;outline-offset:2px}
@@ -4253,10 +4279,10 @@ function rgFoe(t){const F=F_(t),f=rgFx(F.p),sk=rgSkOf(F.p),hv=hvOf(F.p),tr=trump
   ch.push({ic:tr.ic,n:tr.n,d:tr.d,c:'trump',used:F.trumpUsed,x:F.trumpUsed?'ใช้แล้ว':'ใช้ Ult เต็ม'});
   ch.push({ic:'🔷',n:f.pa.n,d:f.pa.d,c:'pa',x:'พาสซีฟ'});if(f.qk&&f.qk.n&&f.qk.n!=='—')ch.push({ic:'⚠️',n:f.qk.n,d:f.qk.d,c:'qk',x:'จุดอ่อน'});
   const sel=RB.foeSel!=null&&ch[RB.foeSel]?ch[RB.foeSel]:null;
-  return `<div class="foe2"><div class="foe-h">🔍 ${t===1&&RB.mode!=='2p'?'ศัตรู':'ฝั่งตรงข้าม'}: <b>${esc(nm1(F.p.name))}</b> <span class="foe-u ${F.ult>=need?'full':''}">⚡ ${Math.round(F.ult)}/${need}</span></div>
+  return `<details class="foe2"${RB.foeOpen?' open':''}><summary class="foe-h">🔍 ${t===1&&RB.mode!=='2p'?'ศัตรู':'ฝั่งตรงข้าม'}: <b>${esc(nm1(F.p.name))}</b> <span class="foe-u ${F.ult>=need?'full':''}">⚡ ${Math.round(F.ult)}/${need}</span></summary>
    <div class="foe-c">${ch.map((c,k)=>`<button class="fc ${c.c}${RB.foeSel===k?' on':''}${c.used?' used':''}" data-f="${k}">${c.ic} ${esc(c.n)}${c.cd?` <em>⏳${c.cd}</em>`:''}</button>`).join('')}</div>
-   ${sel?`<div class="foe-d"><b>${sel.ic} ${esc(sel.n)}</b> <span>${esc(sel.x)}</span><br>${esc(sel.d)}</div>`:'<div class="foe-d dim">แตะท่าเพื่อดูรายละเอียด</div>'}</div>`}
-function rgFoeBind(){arBody.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const k=+b.dataset.f;RB.foeSel=RB.foeSel===k?null:k;RB.mode==='auto'?acDraw():rgDraw()})}
+   ${sel?`<div class="foe-d"><b>${sel.ic} ${esc(sel.n)}</b> <span>${esc(sel.x)}</span><br>${esc(sel.d)}</div>`:'<div class="foe-d dim">แตะท่าเพื่อดูรายละเอียด</div>'}</details>`}
+function rgFoeBind(){arBody.querySelectorAll('details.foe2').forEach(d=>d.addEventListener('toggle',()=>{RB.foeOpen=d.open}));arBody.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const k=+b.dataset.f;RB.foeSel=RB.foeSel===k?null:k;RB.mode==='auto'?acDraw():rgDraw()})}
 function rgDraw(){
   if(RB.mode==='auto')return acDraw();
   const t=RB.turn,F=F_(t),autoMe=RG_AUTO&&RB.mode!=='2p',human=(t===0||RB.mode==='2p')&&(!RB.net||t===RB.net.side),dis=!human||RB.busy||(autoMe&&t===0),sk=rgSkOf(F.p),q=rgFx(F.p).qk,ultOK=F.ult>=rgUltNeed(F);
