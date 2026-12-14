@@ -4,7 +4,7 @@ const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=
 const today=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 const intro=document.getElementById('intro'),start=document.getElementById('start');
 if(!intro||!start||new URLSearchParams(location.search).has('nohome')){const x=document.getElementById('nhIntroHide');x&&x.remove();return}
-const full=LS('g49homeDay')!==today();SS('g49homeDay',today());
+const full=true;SS('g49homeDay',today());
 try{intro.click()}catch(e){}intro.style.display='none';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=typeof PEOPLE!=='undefined'?PEOPLE:[];const pickImg=n=>P.length?P[(Math.floor(Date.now()/864e5)*7+n*13)%P.length].img:'';
@@ -16,17 +16,17 @@ function modes(){const t=T();return[
  {k:'char',n:'ตัวละคร',en:'CHARACTERS',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',img:'img/menu/char.jpg',pos:'60% 40%'},
  {k:'battle',n:'แบทเทิล',en:'BATTLE',d:'Brawl · Turn-based · Tower · Roguelite',img:'img/menu/battle.jpg',pos:'50% 45%'},
  {k:'story',n:'เนื้อเรื่อง',en:'STORY',d:'Kardia · ด้ายสุดท้าย · หมึกสุดท้าย',img:'img/menu/story.jpg',pos:'40% 55%'}]}
-const H=document.createElement('div');H.id='g49home';if(full&&!(matchMedia('(prefers-reduced-motion: reduce)').matches||LS('perf')==='1'))H.classList.add('full');
+const H=document.createElement('div');H.id='g49home';if(full)H.classList.add('full');
 
 function introHTML(){const th=P.map(p=>typeof thumbSrc==='function'?thumbSrc(p):p.img).filter(Boolean);const t=T(),back=t.back||'std';
  const col=i=>{const L=[];for(let k=0;k<9;k++){const im=th[(i*7+k*5)%Math.max(1,th.length)];L.push(k%4===(i%4)?`<div class="hi-t bk"><i>49</i></div>`:`<div class="hi-t"><img src="${im}" alt=""></div>`)}return `<div class="hi-c ${i%2?'dn':'up'}">${L.join('')}${L.join('')}</div>`};
- return `<div id="hmIntro" class="bk-${/^S\d/.test(back)?'season':back}"><div class="hi-wall">${[0,1,2,3,4,5,6].map(col).join('')}</div><i class="hi-vig"></i><div class="hi-ti"><small>${t.s0?"❄ SEASON 0 · BETA WINTER":esc(t.en||"")}</small><b>เกม</b><strong>49</strong></div><span class="hi-sk">แตะเพื่อข้าม</span></div>`}
+ return `<div id="hmIntro" class="bk-${/^S\d/.test(back)?'season':back}"><div class="hi-wall">${[0,1,2,3,4,5,6].map(col).join('')}</div><i class="hi-vig"></i><div class="hi-ti"><small>${t.s0?"❄ SEASON 0 · BETA WINTER":esc(t.en||"")}</small><b>PCM</b><strong class="hi-pcm">GAME</strong><span class="hi-49">48 · 49 · 50</span></div><span class="hi-sk hi-go">▶ แตะเพื่อเริ่ม</span></div>`}
 function draw(){const M=modes(),t=T(),nm=me();
- H.innerHTML=`<div class="hm-top"><b class="hm-lg">เกม 49</b><span class="hm-st">${nm?esc(nm)+' · ':''}✨ ${(t.dust||0).toLocaleString()}${t.name?' · Lv '+t.tier:''}</span></div>
+ H.innerHTML=`<div class="hm-top"><b class="hm-lg">PCM GAME</b><span class="hm-st">${nm?esc(nm)+' · ':''}✨ ${(t.dust||0).toLocaleString()}${t.name?' · Lv '+t.tier:''}</span></div>
  <div class="hm-grid">${M.map((m,i)=>`<button class="hm-tile${m.main?' main':''}" data-a="${m.k}" style="--d:${i}"><i class="hm-img" style="--im:url('${m.img}');--pc:url('${m.img.replace('menu/','menu/pc/')}');--ps:${m.pos}"></i><span class="hm-tx"><small>${m.en}</small><b>${esc(m.n)}</b><span>${esc(m.d)}</span></span>${m.dot?'<em aria-label="มีของรอรับ"></em>':''}<i class="hm-ar">›</i></button>`).join('')}</div>
  ${t.name?`<button class="hm-sea${t.s0?' s0':''}" data-a="pass" style="--d:4"><i class="hm-img" style="--im:url('img/menu/season.jpg');--pc:url('img/menu/pc/season.jpg');--ps:30% 55%"></i><span class="hm-tx"><small>${esc(t.en||'SEASON')}</small><b>${t.s0?'🎄 ซีซัน 0 · ':'ซีซันพาส · '}${esc(t.name)}</b></span><span class="hm-lv">Lv ${t.tier}/${t.max}<u><i style="width:${Math.min(100,t.tier/t.max*100)}%"></i></u></span><span class="hm-cd">⏳ ${fmt(t.end-Date.now())}</span></button>`:''}`;
  H.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>go(b.dataset.a));
- if(H.classList.contains('full')&&!H.__intro){H.__intro=1;H.insertAdjacentHTML('beforeend',introHTML());const I=H.querySelector('#hmIntro');const end=()=>{if(!I.isConnected||I.classList.contains('gone'))return;I.classList.add('gone');H.classList.add('play');setTimeout(()=>I.remove(),600)};I.onclick=end;setTimeout(end,2600)}}
+ if(H.classList.contains('full')&&!H.__intro){H.__intro=1;H.insertAdjacentHTML('beforeend',introHTML());const I=H.querySelector('#hmIntro');const end=()=>{if(!I.isConnected||I.classList.contains('gone'))return;I.classList.add('gone');H.classList.add('play');setTimeout(()=>I.remove(),600)};I.onclick=end;I.tabIndex=0;I.setAttribute('role','button');I.setAttribute('aria-label','แตะเพื่อเริ่ม');I.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();end()}};setTimeout(()=>{try{I.focus()}catch(e){}},50)}}
 document.addEventListener('keydown',e=>{if(!document.body.contains(H)||H.classList.contains('out'))return;const L=[...H.querySelectorAll('[data-a]')];const i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();(L[i+1]||L[0]).focus()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();(L[i-1]||L[L.length-1]).focus()}});
 let fromHome=null;
 function go(a){if(H.classList.contains('out'))return;
@@ -76,7 +76,7 @@ const st=document.createElement('style');st.textContent=`
 .hi-t.bk{display:grid;place-items:center;background:repeating-linear-gradient(45deg,#1e1b4b 0 8px,#312e81 8px 16px)}.hi-t.bk i{font-style:normal;font-weight:800;font-size:26px;color:#a5b4fc}
 .bk-xmas .hi-t.bk{background:repeating-linear-gradient(45deg,#b91c1c 0 10px,#f8fafc 10px 20px);border-color:#16a34a}.bk-xmas .hi-t.bk i{color:#14532d}.bk-beta .hi-t.bk{background:repeating-linear-gradient(0deg,#020a05 0 3px,#052e16 3px 6px);border-color:#22c55e}.bk-beta .hi-t.bk i{color:#4ade80}.bk-season .hi-t.bk{background:linear-gradient(135deg,#f59e0b,#be123c,#4c1d95)}.bk-kardia .hi-t.bk{background:radial-gradient(circle,#4c1d95,#050008)}
 .hi-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#07080c33,#07080cee 70%);animation:hiV 2.6s forwards}@keyframes hiV{from{opacity:.4}to{opacity:1}}
-.hi-ti{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85;text-align:center}
+.hi-ti strong.hi-pcm{font-size:clamp(84px,24vw,200px)}.hi-49{font-family:"Oswald",sans-serif;font-size:14px;letter-spacing:.35em;color:#f2a93b;margin-top:14px;animation:hiUp .6s 1.4s backwards}.hi-go{animation:hiPulse 1.6s ease-in-out infinite!important;opacity:1!important}@keyframes hiPulse{50%{opacity:.35}}.hi-ti{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85;text-align:center}
 .hi-ti small{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.3em;color:#f2a93b;margin-bottom:12px;animation:hiUp .6s .3s backwards}@keyframes hiB{0%,40%{opacity:0}50%{opacity:1}60%{opacity:0}100%{opacity:1}}
 .hi-ti b{font-size:clamp(40px,11vw,80px);font-weight:600;animation:hiIn .6s .9s cubic-bezier(.2,.9,.3,1.3) backwards}
 .hi-ti strong{font-family:"Oswald","Kanit",sans-serif;font-size:clamp(120px,38vw,260px);font-weight:700;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 35%,#f2a93b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px #000);animation:hiIn .7s 1.1s cubic-bezier(.2,.9,.3,1.3) backwards}
