@@ -174,7 +174,7 @@ async function modClearRooms(){const N=window.G49NET;if(!N||!N.kv)return;let n=0
 function mount(){if(document.getElementById('dvFab'))return;const f=document.createElement('button');f.id='dvFab';f.type='button';f.textContent='🛠';f.setAttribute('aria-label','Dev Console');f.onclick=()=>open();document.body.appendChild(f);
  const w=document.createElement('div');w.id='dvWm';w.textContent='TEST · GRADER49'+((+L.getItem('devTimeOff')||0)?' · 🕒 เวลาจำลอง':'');document.body.appendChild(w);
  const st=document.createElement('style');st.textContent=`
-#dvFab{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483200;width:46px;height:46px;border-radius:50%;border:2px solid #f2a93b;background:#111827;color:#fff;font-size:20px;box-shadow:0 3px 12px #0006;cursor:pointer}
+#dvFab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483200;width:34px;height:46px;border-radius:0 12px 12px 0;opacity:.8;border:2px solid #f2a93b;background:#111827;color:#fff;font-size:20px;box-shadow:0 3px 12px #0006;cursor:pointer}
 #dvWm{position:fixed;top:calc(4px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483200;pointer-events:none;font:600 10px/1 system-ui,sans-serif;letter-spacing:.2em;color:#f2a93b;background:#000a;padding:3px 8px;border:1px solid #f2a93b66}
 #dvP{position:fixed;inset:0;z-index:2147483300;background:#0008;display:none;align-items:flex-end;justify-content:center;font-family:"Kanit",system-ui,sans-serif}#dvP.on{display:flex}
 .dv-s{width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;background:#12151b;color:#e5e7eb;border-radius:18px 18px 0 0;border:1px solid #2a2f3a;overflow:hidden}
