@@ -194,5 +194,5 @@ let hT=0;function hud(){if(!M)return;const S=M.S[0];$('eBar').firstChild.style.w
  $('deck').querySelectorAll('.cd').forEach((b,i)=>{const c=S.deck[i],k=cost(c.p),w=b.querySelector('.w');b.classList.toggle('no',c.cd>0||S.en<k);b.classList.toggle('on',selC===i);w.hidden=!(c.cd>0);if(c.cd>0)w.textContent=Math.ceil(c.cd)})}
 let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(M&&!M.over)step(dt);if(W===0)rs();draw();if((hT+=dt)>.1){hT=0;hud()}requestAnimationFrame(loop)}
 rs();menu();requestAnimationFrame(loop);
-</script><script src="audio.js?v=6"></script>
+</script><script src="audio.js?v=7"></script>
 </body></html>
