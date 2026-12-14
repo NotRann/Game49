@@ -14,8 +14,10 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 let ROOT='battle',RAW=0;
 const orig=window.menu;if(typeof orig!=='function')return;
 const body=()=>document.getElementById('arBody');
-function fire(g,id){RAW=1;try{window.menu(g)}finally{RAW=0}const b=document.getElementById(id);if(b){b.click();SET('MENU_G',ROOT==='story'?'story':'');return true}return false}
-function hubWrap(kind,inner){const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
+function fire(g,id,back){RAW=1;try{window.menu(g)}finally{RAW=0}const b=document.getElementById(id);if(b){b.click();SET('MENU_G',back!==undefined?back:(ROOT==='story'?'story':''));return true}return false}
+/* open a mode by its button id from anywhere (quest board, reminders) without going through the retired list pages */
+function goId(id){const MG=G('MENU_GROUPS')||{};const k=Object.keys(MG).find(x=>(MG[x].ids||[]).includes(id));if(!k)return false;return fire(k,id,(k==='mini'||k==='classic')?'mini':k==='story'?'story':'')}
+function hubWrap(kind,inner,bgs){const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bgs||bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
 const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
 const P2H=['มีใครบางคนแอบอยู่ในแถบรูปเพื่อน · ลองแตะเขาดู','โน้ตสามแผ่นซ่อนอยู่ในแถบรูปเพื่อน · ตามหาให้ครบ','หน้ากากแขวนอยู่บนรูปเพื่อน · แตะเพื่อคืนทีละใบ','มีโน้ตจากอิทธิพัทธ์ในแถบรูป · อ่านแล้วอยู่นิ่ง ๆ ฟังเสียงเคาะ','เมนูเริ่มเรียงแถว · นับใหม่อีกครั้ง'];
 function p2Launch(a){try{localStorage.setItem('p2Play','1')}catch(e){}try{const s=G('p2S')();if(!s.act){s.act=1;G('p2W')(s)}if(s.t)s.t=0;G('p2W')(s)}catch(e){}
@@ -67,13 +69,47 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
   </div>`);
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
   const map={brawl:['battle','mBrawl'],team:['battle','mTB2'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD'],tourn:['battle','mTour'],rush:['battle','mRush'],daily:['battle','mDaily'],bnet:['battle','mNetB'],local:['battle','m2p'],mine:['battle','mMine'],ww:['adv','mWL'],beta:['battle','mBetaDg'],quest:['battle','mQB'],advc:['battle','mAdv']};
-  if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id);return}
+  if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,k==='mini'?'mini':undefined);return}
   if(k==='mission'){fire('mini','mWR');return}
   if(k==='mini'){window.menu('mini');return}
   if(k==='codex'){try{G('codex')()}catch(e){}return}
   if(k==='patch'){try{G('mnAll')()}catch(e){}return}
   const m=map[k];if(m&&!fire(m[0],m[1]))window.menu(m[0])});
  w.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(b.dataset.sv){RAW=1;try{window.menu(b.dataset.g)}finally{RAW=0}const x=body().querySelector(`[data-sv="${b.dataset.sv}"]`);x&&x.click();return}window.menu(b.dataset.g)});}
+
+/* ---------- Mini Games hub (replaces the old text list; every mode keeps its original launcher) ---------- */
+const mimg=(f,pc)=>GH?`img/menu/${pc?'pc/':''}b_${f}.jpg`:'';
+const mbg=f=>GH?`--im:url('${mimg(f)}');--pc:url('${mimg(f,1)}')`:'';
+const mtile=(k,t,en,sub,o)=>{o=o||{};return `<button class="nh-t nm-t ${o.cls||''}" data-k="${k}" style="${mbg(o.img||k)};--bp:${o.bp||'50% 50%'};--a1:${o.a1||'#1c2230'};--a2:${o.a2||'#0b0d10'}"><i class="nh-img"></i>${o.st?'<i class="nm-st"></i>':''}<span class="nh-tx"><small>${en}</small><b>${t}${o.badge?`<u class="nm-nw">${o.badge}</u>`:''}</b>${sub?`<span>${sub}</span>`:''}</span>${o.extra||''}${o.rs||''}<i class="nh-ar">›</i></button>`};
+const MINI={m3:['mini','mM3'],classic:['mini','mClassic'],fb:['mini','mFB'],dle:['mini','mDle'],wr:['mini','mWR'],hell:['mini','mHell'],dorm:['mini','mDorm']};
+function miniHub(){ROOT='battle';SET('MENU_G','mini');const t=document.getElementById('arTitle');if(t)t.textContent='🎮 มินิเกม';
+ const sv=(()=>{try{return G('svList')()}catch(e){return[]}})(),has=k=>sv.some(x=>x[0]===k);
+ const arc=(()=>{try{const a=G('PSS'),b=G('BAS');return !!((a&&a.me!=null)||(b&&b.me!=null))}catch(e){return false}})();
+ const rs=k=>has(k)?`<span class="nm-rs" data-sv="${k}">▶ เล่นต่อ</span>`:'';
+ const w=hubWrap('mini',`
+  <div class="nm-top"><button type="button" class="nm-back" data-act="back">‹ แบทเทิล</button><p class="nm-ti">🎮 มินิเกม</p><span class="nm-sp"></span></div>
+  <p class="nh-h nm-h">🕹️ ARCADE</p>
+  <div class="nm-g">
+   ${mtile('m3','เรียงแถว 49','MATCH-3','จับคู่ 3 เม็ด · Time Attack · Boss',{img:'ww',bp:'50% 92%',badge:'ใหม่',a1:'#0e3a5f',a2:'#1a1040',cls:'nm-w'})}
+   ${mtile('classic','Arcade คลาสสิก','CLASSIC ARCADE',arc?'▶️ มีเล่นต่อ':'',{img:'rush',a1:'#5b1030',a2:'#1b0b1c',cls:'nm-w cs',extra:`<span class="nh-ch"><span data-go="classic|mPen">🥅 Penalty Showdown</span><span data-go="classic|mBrk">🧱 Boss Assault</span></span>`})}
+  </div>
+  <p class="nh-h nm-h">⚽ กีฬา</p>
+  <div class="nm-g">
+   ${mtile('fb','Candidate Cup','FOOTBALL','ฟุตบอล 3v3 · 5v5 · 🌐 ออนไลน์',{img:'bgbattle',a1:'#0f5a2a',a2:'#06280f',st:1,cls:'nm-f nm-fb'})}
+  </div>
+  <p class="nh-h nm-h">🎮 SIMULATION</p>
+  <div class="nm-g">
+   ${mtile('dle','49-dle','DAILY GUESS','ทายเพื่อนประจำวัน · Classic · Zoom · โจทย์ใหม่ทุกวัน',{img:'codex',a1:'#14532d',a2:'#0b1d12'})}
+   ${mtile('wr','เวรวุ่น 49','WARD RUSH','บริหารวอร์ด 6 เตียง · 10 กะ + เวรดึกไม่รู้จบ',{img:'mission',a1:'#0c4a6e',a2:'#0b1620'})}
+   ${mtile('hell','Hell Week','SURVIVAL WEEK','เอาตัวรอด 1 สัปดาห์ก่อนสอบ',{img:'daily',a1:'#7c2d12',a2:'#1c0d08',rs:rs('hell')})}
+   ${mtile('dorm','Dorm Manager','MANAGEMENT','บริหารหอ 12 สัปดาห์',{img:'mini',a1:'#3b2a6b',a2:'#120e22',rs:rs('dorm')})}
+  </div>`,mbg('mini')||bg('bgbattle'));
+ w.querySelector('[data-act=back]').onclick=()=>battleHub();
+ w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{
+  const r=e.target.closest('[data-sv]');
+  if(r){RAW=1;try{window.menu('mini')}finally{RAW=0}const x=body().querySelector(`[data-sv="${r.dataset.sv}"]`);if(x){x.click();SET('MENU_G','mini')}return}
+  const ch=e.target.closest('[data-go]');if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,'mini');return}
+  const m=MINI[b.dataset.k];if(m)fire(m[0],m[1],'mini')})}
 
 function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU_G','story');const t=document.getElementById('arTitle');if(t)t.textContent='📖 เนื้อเรื่อง';
  const B=body(),old=B.querySelector('.ar-wrap');if(!old)return;
@@ -137,17 +173,19 @@ window.menu=function(g){const ar=document.getElementById('arena');ar&&ar.classLi
  const MG_AL=G('MG_AL')||{};const tg=g!==undefined?(MG_AL[g]||g):G('MENU_G');
  const MN=G('MODE_NOTES');if(!tg&&MN&&MN.gen&&MN.gen.major&&G('mnNew')&&G('mnNew')('gen'))return orig.apply(this,arguments);
  if(tg==='story')return storyHub();
- if(!tg||!(G('MENU_GROUPS')||{})[tg])return battleHub();
- const r=orig.apply(this,arguments);const bk=document.getElementById('mBack');if(bk){bk.textContent=ROOT==='story'?'‹ เนื้อเรื่อง':'‹ แบทเทิล';bk.onclick=()=>ROOT==='story'?storyHub():battleHub()}try{tuneInside()}catch(e){console.warn(e)}return r};
+ if(tg==='mini')return miniHub();
+ if(tg==='classic'){const r=orig.apply(this,arguments);const bk=document.getElementById('mBack');if(bk){bk.textContent='‹ มินิเกม';bk.onclick=()=>miniHub()}return r}
+ return battleHub()};
 try{menu=window.menu}catch(e){}
 /* exits: ‹ กลับ goes up one level; from a hub it closes */
 const X=document.getElementById('arX');if(X){X.textContent='‹ กลับ';X.setAttribute('aria-label','กลับ')}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#arX');if(!x)return;const B=body();if(!B)return;
+ if(B.querySelector('.nh-mini')){e.stopImmediatePropagation();e.preventDefault();battleHub();return}
  if(B.querySelector('.nh')){window.dispatchEvent(new CustomEvent('nhclose',{detail:ROOT}));return}
  e.stopImmediatePropagation();e.preventDefault();try{SET('G',null)}catch(_){}
  if(B.querySelector('#mBack')){ROOT==='story'?storyHub():battleHub();return}
  window.menu()},true);
-window.NH={battle:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
+window.NH={go:goId,mini:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub()},battle:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
 const s=document.createElement('style');s.textContent=`
 #arena.nh-on .ar-body{padding:0}
 .nh{position:relative;min-height:100%;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif}
@@ -212,5 +250,23 @@ const s=document.createElement('style');s.textContent=`
 .nh-ix .mv-s{color:#f2a93b;font-family:"Oswald","Kanit",sans-serif;letter-spacing:.06em;margin-top:14px}
 .nh-ix .mv-g .mv-c:last-child:nth-child(odd){grid-column:auto}
 @media(min-width:760px){.nh-ix .mv-g{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.nh-img{transition:none}}`;document.head.appendChild(s);
+@media (prefers-reduced-motion:reduce){.nh-img{transition:none}}
+/* mini games hub */
+.nm-top{display:flex;align-items:center;gap:10px;margin:2px 0 6px}.nm-ti{flex:1;margin:0;text-align:center;font-size:clamp(22px,6vw,30px);font-weight:600;text-shadow:0 2px 14px #000}.nm-sp{width:92px}
+.nm-back{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #ffffff26;background:#15181ccc;backdrop-filter:blur(6px);color:#eef1f4;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}.nm-back:hover{border-color:#f2a93b88}
+.nm-h{margin:18px 2px 8px;display:flex;align-items:center;gap:10px}.nm-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#f2a93b66,transparent)}
+.nm-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nh-t.nm-t{min-height:132px;border-radius:10px;border-color:#ffffff22;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 22px #0007}
+.nh-t.nm-t.nm-w,.nh-t.nm-t.nm-f{grid-column:1/-1;min-height:158px}
+.nm-t .nh-img{filter:saturate(.95) brightness(.78)}
+.nm-t::after{background:linear-gradient(0deg,#0b0d10f2 0%,#0b0d1088 48%,#0b0d1018 100%)}
+.nm-t .nh-tx b{font-size:clamp(18px,5vw,24px)}
+.nm-nw{font-style:normal;text-decoration:none;font-size:11px;font-weight:600;padding:1px 8px;border-radius:6px;background:#facc15;color:#422006;margin-left:8px;vertical-align:middle}
+.nm-st{position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(90deg,#16a34a40 0 40px,#15803d26 40px 80px);mix-blend-mode:soft-light;pointer-events:none}
+.nm-fb{border-color:#22c55e!important}.nm-fb .nh-tx small{color:#4ade80}.nm-fb::before{background:#22c55e}
+.nm-rs{position:absolute;top:10px;right:10px;z-index:3;min-height:32px;padding:0 11px;border-radius:6px;display:flex;align-items:center;background:#f2a93b;color:#0b0d10;font-size:12.5px;font-weight:600;box-shadow:0 2px 10px #0009}
+@media(min-width:760px){.nm-g{grid-template-columns:repeat(4,1fr)}
+ .nh-t.nm-t{min-height:210px}.nh-t.nm-t.nm-w{grid-column:span 2;min-height:250px}.nh-t.nm-t.nm-f{grid-column:1/-1;min-height:170px}
+ .nm-t .nh-img{background-image:var(--pc)}}
+`;document.head.appendChild(s);
 })();

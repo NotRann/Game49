@@ -644,7 +644,7 @@ function qbOpen(focus){const old=document.getElementById('v27qb');if(old)old.rem
  if(focus)setTimeout(()=>{const f=ov.querySelector('.qb-r.foc');f&&f.scrollIntoView({block:'center'})},50)}
 V27.qb=qbOpen;
 function goMode(id){if(id==='xmas'){location.href='xmas.html';return}if(id==='lw'){location.href='lanewar.html';return}if(id==='dg'){location.href='dungeon.html';return}
- try{if(arena&&arena.hidden){arena.hidden=false;document.body.style.overflow='hidden'}menu()}catch(e){}setTimeout(()=>{const b=document.getElementById(id);b&&b.click()},60)}
+ try{if(arena&&arena.hidden){arena.hidden=false;document.body.style.overflow='hidden'}if(window.NH&&NH.go&&NH.go(id))return;menu()}catch(e){}setTimeout(()=>{const b=document.getElementById(id);b&&b.click()},60)}
 
 /* reveal */
 function rvNext(){if(rvOn||!RVQ.length)return;const n=RVQ.shift(),p=byName(n);if(!p){rvNext();return}rvOn=1;
