@@ -1634,7 +1634,7 @@ function openArena(){arena.hidden=false;document.body.style.overflow='hidden';le
 (function(){const run=()=>{arBody.querySelectorAll('.ar-wrap>button').forEach(b=>{if(b.dataset.stk)return;const t=b.textContent;if(!/กลับ|ทุกหมวด/.test(t))return;b.dataset.stk=1;b.classList.add(b.previousElementSibling?'stk-b':'stk-t')})};new MutationObserver(run).observe(arBody,{childList:true,subtree:true})})();
 function mdLaunch(){if(window.mdOpen)return mdOpen();const s=document.createElement('script');s.src='med.js?v=3';s.onload=()=>mdOpen();document.head.appendChild(s)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#medBtn'))mdLaunch()});
-function cmLaunch(){if(window.cmOpen)return cmOpen();const s=document.createElement('script');s.src='cmd.js?v=2';s.onload=()=>cmOpen();s.onerror=()=>alert('โหลดผู้บังคับหมู่ไม่สำเร็จ ลองใหม่อีกครั้ง');document.head.appendChild(s)}
+function cmLaunch(){if(window.cmOpen)return cmOpen();const s=document.createElement('script');s.src='cmd.js?v=3';s.onload=()=>cmOpen();s.onerror=()=>alert('โหลดผู้บังคับหมู่ไม่สำเร็จ ลองใหม่อีกครั้ง');document.head.appendChild(s)}
 function dleLaunch(m){if(window.dleOpen)return dleOpen(m);const s=document.createElement('script');s.src='dle.js?v=3';s.onload=()=>dleOpen(m);s.onerror=()=>alert('โหลด 49-dle ไม่สำเร็จ ลองใหม่อีกครั้ง');document.head.appendChild(s)}
 function wrLaunch(){if(window.wrOpen)return wrOpen();const s=document.createElement('script');s.src='rush.js?v=2';s.onload=()=>wrOpen();s.onerror=()=>alert('โหลดเวรวุ่นไม่สำเร็จ ลองใหม่อีกครั้ง');document.head.appendChild(s)}
 function wlLaunch(){if(window.wlOpen)return wlOpen();const s=document.createElement('script');s.src='ward.js?v=2';s.onload=()=>wlOpen();document.head.appendChild(s)}

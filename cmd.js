@@ -70,7 +70,7 @@ function css(){if(document.getElementById('cmCss'))return;const st=document.crea
 body.perf #cm *{animation:none!important}
 `;document.head.appendChild(st)}
 function shell(title,body){css();let o=document.getElementById('cm');if(!o){o=document.createElement('div');o.id='cm';document.body.appendChild(o)}o.innerHTML=`<div class="cm-top"><b>${title}</b><button class="cm-x" id="cmX">✕ ออก</button></div><div class="cm-body">${body}</div>`;o.querySelector('#cmX').onclick=close;return o}
-function close(){G=null;const o=document.getElementById('cm');if(o)o.remove();document.body.style.overflow=''}
+function close(){G=null;const o=document.getElementById('cm');if(o)o.remove();document.body.style.overflow='';try{const ar=document.getElementById('arena');if(ar&&!ar.hidden&&typeof window.menu==='function'){let g='';try{g=(0,eval)('MENU_G')||''}catch(e){}window.menu(g)}}catch(e){}}
 const OBJ={rout:'กำจัดฝ่ายแดงทั้งหมด',flag:'ยึดธง 🚩',obs:'ยึดจุดตรวจการณ์ 🔭',hold:'ตั้งรับในเขต 🟦',esc:'คุ้มกัน 🚑 ถึง 🏁',boss:'ล้ม 🎖️ ผบ.ฝ่ายแดง'};
 /* ---------- menus ---------- */
 function title(){ld();const [rk,t]=rank(),done=meta.st[11]>0;
