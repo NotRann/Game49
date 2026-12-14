@@ -138,7 +138,7 @@ function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggl
  const N=el.querySelectorAll('.dz-p').length;let cur=0;el.querySelectorAll('.dz-tabs button').forEach(b=>b.addEventListener('click',()=>cur=+b.dataset.p));
  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=byName(b.dataset.go);if(!x)return;const show=G('show'),view=G('view')||[];if(view.some(v=>v.i===x.i))show(x.i);else{try{G('foilOpen')}catch(_){}window.V27&&V27.foil?V27.foil(x):0}});
  let sx=null,sy=0;const fo=el.querySelector('.dz-stack');
- let st0=0,spt='';fo.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st0=performance.now();spt=e.pointerType});fo.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+ let st0=0,spt='';fo.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st0=performance.now();spt=e.pointerType});fo.addEventListener('pointercancel',()=>{sx=null});fo.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
   {const sl=window.getSelection&&String(getSelection());if(spt==='mouse'||performance.now()-st0>600||(sl&&sl.trim()))return}
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){try{G('step')(dx<0?1:-1)}catch(_){}return}
   if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)){cur=Math.max(0,Math.min(N-1,cur+(dy<0?1:-1)));go(cur);return}});
