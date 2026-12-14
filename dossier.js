@@ -101,6 +101,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
    <div class="dz-rel">${mini(rv,'⚔️ คู่ปรับ')}${mini(sy,'♥ คู่หู')}</div>
    <h5>📊 บันทึกการรบ</h5><dl class="dz-rec"><dt>ชนะ Brawl</dt><dd>${W}</dd><dt>มาสเตอรี</dt><dd>${'⭐'.repeat(st)||'—'}</dd><dt>การ์ด 49 เกรดสูงสุด</dt><dd>${tb||'—'}</dd></dl>`],
   ...(fam.length?[['ร่าง',`<div class="dz-forms">${fam.map(f=>{const ok=un.includes(f.name);return ok?`<button class="dz-form" data-go="${esc(f.name)}"><img src="${f.img}" alt=""><b>${esc(f.name.replace(/^[^ ]+ /,''))||esc(f.name)}</b><small>${'⭐'.repeat((()=>{try{return V27.stars(f.name)}catch(e){return 0}})())}</small></button>`:`<div class="dz-form lk"><i>?</i><small>ยังไม่ปลดล็อก</small></div>`}).join('')}</div>`]]:[])];
+ if(p.betaS){papers.splice(0,papers.length,['ประจำตัว',`<div class="dz-id"><div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div><dl><dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.name)}</dd><dt>รุ่น</dt><dd>${p.beta50?'PCM50':'PCM49'}</dd><dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd><dt>สถานะ</dt><dd>🧪 BETA</dd></dl></div><p class="dz-type" style="margin-top:14px;opacity:.75">แฟ้มอยู่ระหว่างจัดทำ · ตัวละครทดลองเล่น อุปกรณ์สุ่มประจำตัว ยังไม่มีผลประเมิน</p>`],['อุปกรณ์',DZ_LO(p)])}
  const el=document.createElement('section');el.className='dz dz-t-'+type;el.setAttribute('aria-label','แฟ้มของ '+(p.pcm&&p.real?p.real:p.name));
  el.innerHTML=`<div class="dz-fold"><div class="dz-tab">${esc(cs)}</div><div class="dz-back"></div>
   <div class="dz-stack">${papers.map(([t,h],i)=>`<article class="dz-p" data-i="${i}" ${i?'':'data-on'}><div class="dz-h"><span>${t}</span><small>แฟ้ม ${fileNo} · ${i+1}/${papers.length}</small></div>${h}</article>`).join('')}</div>
@@ -108,7 +109,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
   <div class="dz-cover"><b>ลับ</b><small>รุ่น 49 · ${esc(cs)}</small><span class="dz-stamp">CLASSIFIED</span></div></div>
   <div class="dz-acts"><button data-a="foil">✨ ฟอยล์</button><button data-a="cmp">🆚 เทียบ</button><button data-a="duel">⚔️ ท้าดวล</button><button data-a="fav">☆ ปักหมุด</button><button data-a="hide">ซ่อน</button></div>`;
  /* pentagon: the original dial, cloned */
- const d=orig&&orig.querySelector('.dial');if(d){const a=el.querySelector('.dz-dial');a.appendChild(d.cloneNode(true));const b=el.querySelector('.dz-dialS');b.appendChild(d.cloneNode(true))}
+ const d=orig&&orig.querySelector('.dial');if(d&&!p.betaS){const a=el.querySelector('.dz-dial');a&&a.appendChild(d.cloneNode(true));const b=el.querySelector('.dz-dialS');b&&b.appendChild(d.cloneNode(true))}
  try{const ex=document.querySelector('#app .explain'),lg=document.querySelector('#app .legend');if(ex||lg){const det=document.createElement('details');det.className='dz-key';det.innerHTML='<summary>ⓘ เกณฑ์การประเมิน</summary>';if(lg)det.appendChild(lg.cloneNode(true));if(ex)det.appendChild(ex.cloneNode(true));const pa=el.querySelector('.dz-p[data-i="2"]');pa&&pa.appendChild(det)}}catch(e){}
  return el}
 function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggleAttribute('data-on',+x.dataset.i===i));el.querySelectorAll('.dz-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));snd()};
