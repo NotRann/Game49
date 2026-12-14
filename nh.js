@@ -3,7 +3,8 @@
 const G=n=>{try{return(0,eval)(n)}catch(e){return undefined}},SET=(n,v)=>{try{(0,eval)(n+'='+JSON.stringify(v))}catch(e){}};
 const GH=/github\.io|localhost|127\.0|file:/.test(location.href);
 const IMG={brawl:['aad4946f127a9d9de12bf992dfa34a95','d59c5700bc6c84dd0a020dbc46cf2697'],turn:['fb9d2dc3b0972f109193986b57ef17dc','6c3a5d9207ad87e2d28d824cf8734a55'],surv:['560cb89bd57132793c667688509370b0','2f3abff00a6e926bbd2d055b41da089c'],tower:['732358dc06fc55e1cb82d4dc585118fb','0c1d388d213c2e76424357e2701ac16f'],rogue:['fbe3af6614340bce979a0db512e42998','3cd7ae63129ac89afd6a527647bbed64'],online:['13b778afabcb782d567d210104694496','bb6c46626d311d8e8f54bd20dd54e63a'],mission:['25448f9484a97eb977e928468232c1ce','059b277833552b42f6a8ee23bf72e576'],kardia:['150ba857dcd18ed3cb4298fbd2dc8364','b8ce84db72dfe9abacc33e2765627bdb'],hexe:['3ff5f8e641bf02d4e44953e667d9f7be','d7b3da902af86c95b93a750edef42091'],lt:['55b7238a78390ce147581a976beb2064','c444f3fbf24f1edc078f4030b7b9c916'],li:['9fc2b7ae0d074f1ad4b7fc67a55a67ac','1d699dc00207010853104bcf85ea0c75'],q:['99da659e2f77a4f9ba0462e2e6bf5c9e','654e6625425128557833e0976895d4cb'],bgbattle:['50ce2b9318acecf49b2f31ab6d57b5d7','2d0c39f273943f25db3aa31e758ac494'],bgstory:['25a4baf98c0ab156710502f7a6caa72a','adcfe69fccd2d72106ba46a5650fd0c7']};
-const im=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:'/_blob/'+IMG[k][pc?1:0];
+const ALIAS={team:'brawl',auto:'turn',td:'tower',mini:'mission'};/* fallback only for the hosted claude.ai copy (no uploaded blobs for new tiles) */
+const im=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:'/_blob/'+IMG[IMG[k]?k:ALIAS[k]][pc?1:0];
 const bg=k=>`--im:url('${im(k)}');--pc:url('${im(k,1)}')`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ROOT='battle',RAW=0;
@@ -24,17 +25,21 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  const sv=G('svList')?G('svList')():[],MG=G('MENU_GROUPS')||{},MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0);
  const idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
- const tw=sub(()=>G('towerBest')(),0);
+ const tw=sub(()=>G('towerBest')(),0),ab=sub(()=>G('acBest')(),0);
  const cats=Object.entries(MG).filter(([k,M])=>!M.hide&&k!=='story');
  const w=hubWrap('battle',`
   <div class="nh-grid nh-b">
-   ${tile('brawl','Brawl','BRAWL','ดูผู้สมัครปะทะ 1v1–3v3',idNew('mBrawl')?'<em></em>':'','big')}
+   ${tile('brawl','Brawl','BRAWL','ดูผู้สมัครปะทะ 1v1',idNew('mBrawl')?'<em></em>':'')}
+   ${tile('team','Team Brawl','TEAM BRAWL','ทีม 2v2–3v3 · ซินเนอร์จีคลาส','')}
    ${tile('turn','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
    ${tile('surv','Survival','SURVIVAL',sub(()=>G('svMenuSub')(),'อยู่รอดให้นานที่สุด'))}
    ${tile('tower','Tower','TOWER','ไต่ไปเรื่อยๆ · สูงสุด '+(tw?'ชั้น '+tw:'-'))}
    ${tile('rogue','Roguelite','ROGUELITE','ผจญภัย 3 ชั้น อีเวนต์ ร้าน ไอเทม')}
    ${tile('online','ออนไลน์','ONLINE','2 เครื่อง · การ์ด · Brawl · ฟุตบอล · ใช้โค้ดห้อง')}
    ${tile('mission','ภารกิจ','MISSIONS','',`<span class="nh-ch"><span data-go="mini|mWR">🏃 เวรวุ่น 49</span><span data-go="adv|mCmd">🎖️ ผู้บังคับหมู่</span></span>`,'wide')}
+   ${tile('auto','Auto Battle','AUTO BATTLE','จัดทีมแล้วให้สู้เอง · สถิติ '+(ab?'รอบ '+ab:'-'),'')}
+   ${tile('td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู')}
+   ${tile('mini','มินิเกม','MINI GAMES','',`<span class="nh-ch"><span data-go="mini|mM3">💎 เรียงแถว 49</span><span data-go="mini|mDle">🟩 49-dle</span><span data-go="mini|mFB">⚽ Candidate Cup</span><span data-go="mini|mClassic">🎯 Arcade</span><span data-go="mini|mHell">🔥 Hell Week</span><span data-go="mini|mDorm">🏢 Dorm Manager</span></span>`,'mg')}
   </div>
   ${sv.length?`<p class="nh-h">▶️ เล่นต่อ</p><div class="nh-sv">${sv.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
   <p class="nh-h">ทุกโหมด</p>
@@ -42,9 +47,11 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
    <button class="nh-c" data-g="story"><span>📖</span><b>เนื้อเรื่อง</b><small>Q1 → Q5 · ห้าคำถาม ห้าเกม</small><i>›</i></button></div>
   <div class="nh-row"><button class="nh-s" data-x="codex">📖 Codex</button><button class="nh-s" data-x="pn">📋 Patch Notes</button></div>`);
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
-  const map={brawl:['battle','mBrawl'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet']};
+  const map={brawl:['battle','mBrawl'],team:['battle','mBrawl'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD']};
   if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id);return}
-  if(k==='mission'){fire('mini','mWR');return}const m=map[k];if(m&&!fire(m[0],m[1]))window.menu(m[0])});
+  if(k==='mission'){fire('mini','mWR');return}
+  if(k==='mini'){window.menu('mini');return}
+  if(k==='brawl'||k==='team'){const n=k==='brawl'?1:Math.max(2,+G('BR_N')||2);SET('BR_N',n);try{localStorage.setItem('brN',n)}catch(e){}}const m=map[k];if(m&&!fire(m[0],m[1]))window.menu(m[0])});
  w.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{if(b.dataset.sv){RAW=1;try{window.menu(b.dataset.g)}finally{RAW=0}const x=body().querySelector(`[data-sv="${b.dataset.sv}"]`);x&&x.click();return}window.menu(b.dataset.g)});
  w.querySelector('[data-x=codex]').onclick=()=>{try{G('codex')()}catch(e){}};w.querySelector('[data-x=pn]').onclick=()=>{try{G('mnAll')()}catch(e){}}}
 function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU_G','story');const t=document.getElementById('arTitle');if(t)t.textContent='📖 เนื้อเรื่อง';
@@ -133,5 +140,9 @@ const s=document.createElement('style');s.textContent=`
  .nh-t{min-height:300px}.nh-img{background-image:var(--pc);background-position:50% 40%}.nh-t.big{grid-column:span 2;min-height:300px}.nh-t.wide{grid-column:auto;min-height:300px}.nh-t.wide .nh-tx{padding-right:12px;padding-bottom:84px}.nh-ch{left:12px;right:12px;bottom:12px;flex-direction:column;align-items:stretch}.nh-s5 .nh-t:first-child{grid-column:auto;min-height:380px}.nh-s5 .nh-t{min-height:380px}
  .nh-t.big .nh-img{background-image:var(--im)}
  .nh-cats{grid-template-columns:repeat(2,1fr)}.nh-sv{grid-template-columns:repeat(2,1fr)}.nh-more{grid-template-columns:repeat(4,1fr)}}
+.nh-t.mg{grid-column:1/-1;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:150px}
+.nh-t.mg .nh-ar{display:none}
+.nh-t.mg .nh-ch{position:relative;left:auto;right:auto;bottom:auto;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 12px}
+@media(min-width:760px){.nh-t.mg{grid-column:span 2;min-height:300px}.nh-t.mg .nh-img{background-image:var(--im);background-position:50% 55%}}
 @media (prefers-reduced-motion:reduce){.nh-img{transition:none}}`;document.head.appendChild(s);
 })();
