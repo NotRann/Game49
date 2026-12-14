@@ -35,6 +35,7 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  const chip=(g,id,t)=>`<span data-go="${g}|${id}">${t}</span>`;
  const calOn=(()=>{const a=sub(()=>G('advDay')(),null);if(a!==null)return !!a;const d=new Date();return d.getMonth()===11&&d.getDate()<=25})();
  const cats=Object.entries(MG).filter(([k,M])=>!M.hide&&k!=='story');
+ const svB=sv.filter(([k])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return !g||g[0]!=='mini'});
  const w=hubWrap('battle',`
   <div class="nh-grid nh-b">
    ${tile('brawl','Brawl','BRAWL','ดูผู้สมัครปะทะ 1v1–3v3',idNew('mBrawl')?'<em></em>':'')}
@@ -44,10 +45,10 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
    ${tile('tower','Tower','TOWER','ไต่ไปเรื่อยๆ · สูงสุด '+(tw?'ชั้น '+tw:'-'))}
    ${tile('rogue','Roguelite','ROGUELITE','ผจญภัย 3 ชั้น อีเวนต์ ร้าน ไอเทม')}
    ${tile('online','ออนไลน์','ONLINE','2 เครื่อง · การ์ด · Brawl · ฟุตบอล · ใช้โค้ดห้อง')}
-   ${tile('mission','ภารกิจ','MISSIONS','',`<span class="nh-ch">${chip('mini','mWR','🏃 เวรวุ่น 49')}${chip('adv','mCmd','🎖️ ผู้บังคับหมู่')}</span>`,'wide')}
+   ${tile('mission','ผู้บังคับหมู่ 49','COMMANDER','แทคติกตาราง 8×8 · 12 ภารกิจ · เลื่อนยศ')}
    ${tile('auto','Auto Battle','AUTO BATTLE','จัดทีมแล้วให้สู้เอง · สถิติ '+(ab?'รอบ '+ab:'-'))}
    ${tile('td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู')}
-   ${tile('mini','มินิเกม','MINI GAMES','',`<span class="nh-ch">${chip('mini','mM3','💎 เรียงแถว 49')}${chip('mini','mDle','🟩 49-dle')}${chip('mini','mFB','⚽ Candidate Cup')}${chip('mini','mClassic','🎯 Arcade')}${chip('mini','mHell','🔥 Hell Week')}${chip('mini','mDorm','🏢 Dorm Manager')}</span>`,'mg')}
+   ${tile('mini','มินิเกม','MINI GAMES','Arcade · กีฬา · Simulation · เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm','','w2')}
    <p class="nh-h nh-gh">ท้าทาย · ออนไลน์</p>
    ${tile('tourn','Tournament','TOURNAMENT',sub(()=>G('trMenuSub')(),'สาย 8 / 16 คน ชิงแชมป์'),'','sm')}
    ${tile('rush','Boss Rush','BOSS RUSH',sub(()=>G('rushMenuSub')(),'สู้บอส 5 ตัวติดกัน'),'','sm')}
@@ -62,7 +63,7 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
    ${tile('quest','เควสต์ร่าง','QUESTS','ทุกร่างลับได้จากเควสต์ · Mastery','','sm')}
    ${calOn?tile('advc','ปฏิทินคริสต์มาส','ADVENT','เปิดวันละช่อง · 1–25 ธ.ค.','','sm'):''}
   </div>
-  ${sv.length?`<p class="nh-h">▶️ เล่นต่อ</p><div class="nh-sv">${sv.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
+  ${svB.length?`<p class="nh-h">▶️ เล่นต่อ</p><div class="nh-sv">${svB.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
   <div class="nh-grid nh-b nh-end">
    ${tile('codex','Codex','CODEX','คู่ปรับ · ซินเนอร์จี · แผนที่ · ท่าทุกคน','','sm half')}
    ${tile('patch','Patch Notes','PATCH NOTES','อัปเดตและบันทึกการเปลี่ยนแปลง','','sm half')}
@@ -70,7 +71,7 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
   const map={brawl:['battle','mBrawl'],team:['battle','mTB2'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD'],tourn:['battle','mTour'],rush:['battle','mRush'],daily:['battle','mDaily'],bnet:['battle','mNetB'],local:['battle','m2p'],mine:['battle','mMine'],ww:['adv','mWL'],beta:['battle','mBetaDg'],quest:['battle','mQB'],advc:['battle','mAdv']};
   if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,k==='mini'?'mini':undefined);return}
-  if(k==='mission'){fire('mini','mWR');return}
+  if(k==='mission'){fire('adv','mCmd');return}
   if(k==='mini'){window.menu('mini');return}
   if(k==='codex'){try{G('codex')()}catch(e){}return}
   if(k==='patch'){try{G('mnAll')()}catch(e){}return}
@@ -80,7 +81,9 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
 /* ---------- Mini Games hub (replaces the old text list; every mode keeps its original launcher) ---------- */
 const mimg=(f,pc)=>GH?`img/menu/${pc?'pc/':''}b_${f}.jpg`:'';
 const mbg=f=>GH?`--im:url('${mimg(f)}');--pc:url('${mimg(f,1)}')`:'';
-const mtile=(k,t,en,sub,o)=>{o=o||{};return `<button class="nh-t nm-t ${o.cls||''}" data-k="${k}" style="${mbg(o.img||k)};--bp:${o.bp||'50% 50%'};--a1:${o.a1||'#1c2230'};--a2:${o.a2||'#0b0d10'}"><i class="nh-img"></i>${o.st?'<i class="nm-st"></i>':''}<span class="nh-tx"><small>${en}</small><b>${t}${o.badge?`<u class="nm-nw">${o.badge}</u>`:''}</b>${sub?`<span>${sub}</span>`:''}</span>${o.extra||''}${o.rs||''}<i class="nh-ar">›</i></button>`};
+/* dedicated art: img/menu/b_m_<key>.jpg (one 16:9 image used on phone and desktop); until it exists the layer below shows the reused image */
+const mbgx=(k,fb)=>GH?`--im:url('img/menu/b_m_${k}.jpg'),url('${mimg(fb)}');--pc:url('img/menu/b_m_${k}.jpg'),url('${mimg(fb,1)}')`:'';
+const mtile=(k,t,en,sub,o)=>{o=o||{};return `<button class="nh-t nm-t ${o.cls||''}" data-k="${k}" style="${mbgx(k,o.img||k)};--bp:${o.bp||'50% 50%'};--a1:${o.a1||'#1c2230'};--a2:${o.a2||'#0b0d10'}"><i class="nh-img"></i>${o.st?'<i class="nm-st"></i>':''}<span class="nh-tx"><small>${en}</small><b>${t}${o.badge?`<u class="nm-nw">${o.badge}</u>`:''}</b>${sub?`<span>${sub}</span>`:''}</span>${o.extra||''}${o.rs||''}<i class="nh-ar">›</i></button>`};
 const MINI={m3:['mini','mM3'],classic:['mini','mClassic'],fb:['mini','mFB'],dle:['mini','mDle'],wr:['mini','mWR'],hell:['mini','mHell'],dorm:['mini','mDorm']};
 function miniHub(){ROOT='battle';SET('MENU_G','mini');const t=document.getElementById('arTitle');if(t)t.textContent='🎮 มินิเกม';
  const sv=(()=>{try{return G('svList')()}catch(e){return[]}})(),has=k=>sv.some(x=>x[0]===k);
@@ -258,7 +261,7 @@ const s=document.createElement('style');s.textContent=`
 .nm-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nh-t.nm-t{min-height:132px;border-radius:10px;border-color:#ffffff22;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 22px #0007}
 .nh-t.nm-t.nm-w,.nh-t.nm-t.nm-f{grid-column:1/-1;min-height:158px}
-.nm-t .nh-img{filter:saturate(.95) brightness(.78)}
+.nm-t .nh-img{filter:saturate(.95) brightness(.78);background-position:50% 50%,var(--bp)}
 .nm-t::after{background:linear-gradient(0deg,#0b0d10f2 0%,#0b0d1088 48%,#0b0d1018 100%)}
 .nm-t .nh-tx b{font-size:clamp(18px,5vw,24px)}
 .nm-nw{font-style:normal;text-decoration:none;font-size:11px;font-weight:600;padding:1px 8px;border-radius:6px;background:#facc15;color:#422006;margin-left:8px;vertical-align:middle}
