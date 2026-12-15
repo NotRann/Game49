@@ -232,6 +232,19 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
   const nodes=[],seen=new Set();
   const add=(other,kind,direction)=>{
    if(!other||other.name===p.name)return;
+   if(kind==='SYN'){
+    /* A single personnel identity may have several roster variants.
+       Keep one SYN entry when either its canonical character or callsign matches. */
+    const identity=String(baseOf(other)||other.name).trim().toLocaleLowerCase();
+    const callsign=String(callOf(other)||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ');
+    const duplicate=nodes.some(x=>{
+     if(x.kind!=='SYN')return false;
+     const priorIdentity=String(baseOf(x.other)||x.other.name).trim().toLocaleLowerCase();
+     const priorCallsign=String(callOf(x.other)||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ');
+     return identity===priorIdentity||(callsign&&priorCallsign&&callsign===priorCallsign);
+    });
+    if(duplicate)return;
+   }
    const key=other.name+'|'+kind+'|'+direction;if(seen.has(key))return;seen.add(key);
    nodes.push({other,kind,direction});
   };
