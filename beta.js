@@ -6,6 +6,25 @@ const cp=o=>JSON.parse(JSON.stringify(o));
 let BETA=[];
 /* PCM50 people who sit outside the female number range but belong in the หญิง tab */
 const F50=new Set(['ชุติกาญจน์ กุลจิระจรูญ','สิริกร สภาพงศ์ภักดี','อจลญา แตงน้อย','อัญญรินทร์ ทรัพย์ส่งแสง']);
+/* Beta relationships are generated from the live roster, never hard-coded by name. */
+function registerBetaRelations(){
+ const V=window.V27;if(!V||typeof V.addBetaRelations!=='function')return;
+ const syn=[],riv=[];
+ ['β','50m','50f'].forEach(group=>{
+  const L=BETA.filter(p=>p.cat===group).sort((a,b)=>a.i-b.i),n=L.length;if(n<2)return;
+  const make=(out,step)=>{
+   for(let i=0;i<n;i++){
+    const j=(i+step)%n;
+    if(i===j)continue;
+    if(n%2===0&&i>j)continue;
+    out.push({a:L[i].name,b:L[j].name,group});
+   }
+  };
+  make(syn,n%2?1:n/2);
+  make(riv,n%2?2:n/2);
+ });
+ V.addBetaRelations({syn,riv});
+}
 function build(){
  const RGP=G('RGP'),PEOPLE=G('PEOPLE'),BRK=G('BR_K'),BRC=G('BR_CLASS'),T=window.TCG;
  if(!RGP||!PEOPLE||!BRK||!T||!T.pool)return false;
@@ -20,6 +39,7 @@ function build(){
   const no=e.set==='P50'?(+String(e.k).replace(/\D/g,'')+1):0,c50=no?((no>=61&&no<=98)||F50.has(e.n)?'50f':'50m'):'β';
   const p={i:RGP.length,name:e.n,s:[3,3,3,3,3],ov:3,rar:1,cat:c50,betaS:1,beta50:no?1:0,notes:{pros:[],cons:[]},img:e.img,th:e.th};
   RGP.push(p);BETA.push(p)});
+ registerBetaRelations();
  return true}
 function hook(){
  const A0=G('ALLP');if(typeof A0==='function'&&!A0._beta){const f=function(){return A0().concat(BETA)};f._beta=1;window.ALLP=f}
