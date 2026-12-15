@@ -307,10 +307,10 @@ function syncFav(el){const f=document.getElementById('favBtn');const b=el.queryS
 function stamp(b){b.classList.remove('thud');void b.offsetWidth;b.classList.add('thud')}
 let AC=null;function snd(){try{if(document.body.classList.contains('perf'))return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.08,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*.25;n.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=1800;n.connect(f);f.connect(AC.destination);n.start()}catch(e){}}
 /* ── hook into the single view ── */
-const _show=G('show');if(typeof _show!=='function')return;
+const _show=window.show||G('show');if(typeof _show!=='function'){console.error('[Game49 dossier] show() was unavailable when dossier.js initialized; folder hook skipped');return;}
 const single=()=>{const O=G('O')||{};return !O.view||O.view==='single'};
 let lastName='';
-const ns=function(i){const y0=window.scrollY,stH=(document.getElementById('stage')||{}).offsetHeight||0,st0=document.getElementById('stage');if(st0&&stH)st0.style.minHeight=stH+'px';const r=_show.apply(this,arguments);requestAnimationFrame(()=>{if(st0)st0.style.minHeight='';if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,y0)});try{if(!single()||localStorage.getItem('dzOff')==='1')return r;const stage=document.getElementById('stage'),view=G('view')||[],p=view.find(v=>v.i===i);if(!stage||!p)return r;
+const ns=function(i){const y0=window.scrollY,stH=(document.getElementById('stage')||{}).offsetHeight||0,st0=document.getElementById('stage');if(st0&&stH)st0.style.minHeight=stH+'px';const r=_show.apply(this,arguments);requestAnimationFrame(()=>{if(st0)st0.style.minHeight='';if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,y0)});try{if(!single())return r;try{localStorage.removeItem('dzOff')}catch(e){}const stage=document.getElementById('stage'),view=G('view')||[],p=view.find(v=>v.i===i);if(!stage||!p)return r;
  const e=stage.querySelector('.entry');if(e)e.classList.add('dz-orig');let el;
  try{el=folder(p,e)}catch(folderErr){
   console.error('[Game49 dossier] full folder renderer failed; using recovery folder:',p&&p.name,folderErr);
