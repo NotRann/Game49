@@ -280,6 +280,7 @@ brStep=function(dt){const B=BR;const pu0=B&&B.pu?B.pu.slice():null;const r=_step
    if(n===GRADER&&live(f)){f.q.gT=(f.q.gT||0)-dt;if(f.q.gT<=0){f.q.gT=3;const e=brFoe(f);if(e&&live(e)){const g=['A','B','C','D','F','F'][Math.floor(Math.random()*6)];
      if(g==='F'){if(base(e.p.name)==='บุญกัญจน์ อร่ามรุ่งโรจน์'&&Math.random()<.35){pop(e,'🎲 NAT 20 · overruled → A','#fde68a',13);e.bDmg=(e.bDmg||1)*1.05}else{e.v27F=T()+4;e.abT=Math.max(e.abT||0,3);pop(e,'F','#ef4444',22)}}else pop(e,g,'#e5e7eb',16)}}}
    if(n==='Titan ดุลยวัต'&&live(f)){f.r=Math.max(f.r,36);if(f.st.frz>0&&!f.q.imm){f.q.imm=1;f.st.frz=0;pop(f,'🧱 ไม่สะเทือน','#fdba74')}}
+   if(B.big&&f.v27mel&&live(f)&&!B.over){const g=brFoe(f);if(g&&live(g)){const d=D(f,g);if(d>140){f.vx+=(g.x-f.x)/d*dt*1.6;f.vy+=(g.y-f.y)/d*dt*1.6}}}
    if(f.v27syn&&live(f)&&live(f.v27syn)){const p=f.v27syn,d=D(f,p);if(d>240){const ax=(p.x-f.x)/d,ay=(p.y-f.y)/d;f.vx=f.vx*.97+ax*.03;f.vy=f.vy*.97+ay*.03;const L=Math.hypot(f.vx,f.vy)||1;f.vx/=L;f.vy/=L}}
   });
   if(pu0&&B.pu&&B.pu.length<pu0.length){pu0.filter(u=>!B.pu.includes(u)).forEach(u=>{let b=null,bd=1e9;B.f.forEach(f=>{if(f.hp>0){const d=Math.hypot(f.x-u.x,f.y-u.y);if(d<bd){bd=d;b=f}}});if(b&&bd<90){b.q=b.q||{};b.q.pu=(b.q.pu||0)+1}})}
@@ -288,14 +289,15 @@ brStep=function(dt){const B=BR;const pu0=B&&B.pu?B.pu.slice():null;const r=_step
 function v27init(B){
  B.f.forEach(f=>{f.q=f.q||{};if(f.p.name===GRADER)graderScale(f);
   if(f.p.name==='Game Master บุญกัญจน์'&&!B.v27roll){B.v27roll=1;const d=1+Math.floor(Math.random()*20);const mul=d===20?1.25:d===1?.95:1+d/200;B.f.filter(h=>h.s===f.s).forEach(h=>h.bDmg=(h.bDmg||1)*mul);try{brBan(`🎲 d20 = ${d}${d===20?' · NAT 20!':d===1?' · nat 1…':''}`,'#fde68a')}catch(e){}}
-  if(B.big){f.mx=Math.round(f.mx*1.3);f.hp=f.mx;if(f.bench){f.bench=false}}});
+  if(B.big){f.mx=Math.round(f.mx*1.3);f.hp=f.mx;if(f.bench){f.bench=false}
+   if(tbMelee(f)){f.sp=(f.sp||1)*(1+.12*(B.tbX||3));f.v27mel=1}}});
  if(B.big){[0,1].forEach(s=>{const L=B.f.filter(f=>f.s===s);L.forEach((f,k)=>{f.x=BR_W*(s?.78:.22);f.y=BR_W*(.3+.4*(L.length>1?k/(L.length-1):.5))})});try{B.f.forEach(f=>f.abT=Math.min(f.abT||0,2))}catch(e){}}
  B.f.forEach(f=>{const b=base(f.p.name);const rv=RIV27[b];if(rv){const o=B.f.find(e=>e.s!==f.s&&base(e.p.name)===rv);if(o)f.v27riv=o}const sy=SYN27[b];if(sy){const o=B.f.find(e=>e.s===f.s&&e!==f&&base(e.p.name)===sy);if(o)f.v27syn=o}});
 }
 /* results */
 const _end=brEnd;
 brEnd=function(w){const B=BR,was=B&&B.over;const r=_end.apply(this,arguments);
- try{if(!B||was||B.sim||B.replay||B.manNS||!B.f)return r;const dbl=advBoost()?2:1;
+ try{if(!B||was||B.sim||B.replay||!B.f)return r;const dbl=advBoost()?2:1;
   const mvp=B.f.slice().sort((a,b)=>(b.dealt||0)-(a.dealt||0))[0];
   B.f.forEach(f=>{if(!f.p||f.p.npc)return;const n=f.p.name,b=base(n),S=BS(b),q=f.q||{};const won=w===f.s;
    const add=(k,x)=>{S[k]=(S[k]||0)+(x==null?1:x)*dbl};
@@ -610,12 +612,16 @@ function bubble(f,t,kind){try{const cv=BR&&BR.cv;if(!cv||!cv.parentNode)return;c
 V27.mLine=mLine;
 
 /* Team Brawl big map + VS */
+/* Team Brawl map = x2 (2v2) or x3 (3v3) of the chosen map's normal size. Melee fighters get a speed buff + light homing to cope with the bigger field. */
+const TB_SCALE=ids=>Math.max(2,Math.min(3,Math.round(ids.length/2)));
+const TB_MELEE=['melee','swipe','whip','orbit'];
+const tbMelee=f=>{const k=(f.w||(f.k&&f.k.wp)||{}).k;return TB_MELEE.indexOf(k)>=0};
 let TB_BIG=0;V27.tb=n=>{TB_BIG=1;BR_N=n;try{brPick()}catch(e){console.warn(e)}};
 const _fight=brFight;
-brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0;
- if(big){mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*3.5)}
+brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=TB_BIG&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0,sc=0;
+ if(big){sc=TB_SCALE(ids);mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*sc)}
  let r;try{r=_fight.call(this,ids,o)}finally{if(big)BR_MAPS[mk].sz=sz0}
- try{const run=BR;if(run){if(big){run.big=1;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×3.5 · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
+ try{const run=BR;if(run){if(big){run.big=1;run.tbX=sc;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{brFeed('🗺️ แมพใหญ่ ×'+sc+' · สายประชิดวิ่งเร็วขึ้น · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
    const cv=run.cv;cv.addEventListener('click',e=>{if(BR!==run||run.paused)return;e.stopImmediatePropagation();
     if(run.cam){run.cam=0;run.camF=null;return}
     const r=cv.getBoundingClientRect(),wx=(e.clientX-r.left)/r.width*BR_W,wy=(e.clientY-r.top)/r.height*BR_W;
@@ -644,7 +650,7 @@ function qbOpen(focus){const old=document.getElementById('v27qb');if(old)old.rem
  if(focus)setTimeout(()=>{const f=ov.querySelector('.qb-r.foc');f&&f.scrollIntoView({block:'center'})},50)}
 V27.qb=qbOpen;
 function goMode(id){if(id==='xmas'){location.href='xmas.html';return}if(id==='lw'){location.href='lanewar.html';return}if(id==='dg'){location.href='dungeon.html';return}
- try{if(arena&&arena.hidden){arena.hidden=false;document.body.style.overflow='hidden'}if(window.NH&&NH.go&&NH.go(id))return;menu()}catch(e){}setTimeout(()=>{const b=document.getElementById(id);b&&b.click()},60)}
+ try{if(arena&&arena.hidden){arena.hidden=false;document.body.style.overflow='hidden'}menu()}catch(e){}setTimeout(()=>{const b=document.getElementById(id);b&&b.click()},60)}
 
 /* reveal */
 function rvNext(){if(rvOn||!RVQ.length)return;const n=RVQ.shift(),p=byName(n);if(!p){rvNext();return}rvOn=1;
@@ -695,14 +701,12 @@ setInterval(()=>{try{localStorage.setItem('g49_shared',JSON.stringify({sec:secUn
 /* menu buttons */
 try{const _mb=menuBtns;menuBtns=function(){return Object.assign(_mb.apply(this,arguments),{
   mQB:`<button class="ar-btn mv-c" id="mQB"><span class="ic">📜</span><span>กระดานเควสต์ร่าง<small>ทุกร่างลับได้จากเควสต์ · ⭐ Mastery · 🌟 ร่างฟรีวันนี้</small></span></button>`,
-  mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×3.5 · มินิแมพ</small></span></button>`,
-  mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3.5</small></span></button>`,
-  mQ1:`<button class="ar-btn mv-c" id="mQ1" onclick="menu('battle')"><span class="ic">🃏</span><span>เกม 49<small>การ์ดเพื่อนรุ่น · Brawl · ร่าง · ทุกอย่างเริ่มจากตัวเลข</small></span></button>`,
-  mLastInk:`<button class="ar-btn mv-c" id="mLastInk" onclick="location.href='lastink.html'"><span class="ic">🖋</span><span>หมึกสุดท้าย · THE LAST INK<small>เกมไอเดิลเล่าเรื่อง · ปลุกเพื่อน สำรวจ ตามหาคนหลง · เล่นต่อแม้ปิดแท็บ</small></span></button>`,
-  mRecap:`<button class="ar-btn mv-c" id="mRecap"><span class="ic">📖</span><span>เรื่องที่ผ่านมา<small>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย (เท่าที่เล่นถึง)</small></span></button>`,
+  mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×2 · มินิแมพ</small></span></button>`,
+  mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3</small></span></button>`,
+  mRecap:`<button class="ar-btn mv-c" id="mRecap"><span class="ic">📖</span><span>เรื่องที่ผ่านมา<small>สรุป Kardia · he.exe · ด้ายสุดท้าย (เท่าที่เล่นถึง)</small></span></button>`,
   mAdv:advDay()?`<button class="ar-btn mv-c" id="mAdv"><span class="ic">🗓️</span><span>ปฏิทินคริสต์มาส<small>เปิดวันละช่อง · 1–25 ธ.ค.</small></span></button>`:''})};
  MENU_GROUPS.battle.ids.splice(0,0,'h:🧬 ร่าง · เควสต์ · ทีม','mQB','mTB2','mTB3','mAdv');
- const _menu=menu;menu=function(){TB_BIG=0;const r=_menu.apply(this,arguments);try{const b=id=>document.getElementById(id);b('mQB')&&(b('mQB').onclick=()=>qbOpen());b('mTB2')&&(b('mTB2').onclick=()=>V27.tb(2));b('mTB3')&&(b('mTB3').onclick=()=>V27.tb(3));b('mAdv')&&(b('mAdv').onclick=advOpen);b('mRecap')&&(b('mRecap').onclick=recapOpen);bmDash();storyDash();ledger()}catch(e){}return r};
+ const _menu=menu;menu=function(){TB_BIG=0;const r=_menu.apply(this,arguments);try{const b=id=>document.getElementById(id);b('mQB')&&(b('mQB').onclick=()=>qbOpen());b('mTB2')&&(b('mTB2').onclick=()=>V27.tb(2));b('mTB3')&&(b('mTB3').onclick=()=>V27.tb(3));b('mAdv')&&(b('mAdv').onclick=advOpen);b('mRecap')&&(b('mRecap').onclick=recapOpen);bmDash();ledger()}catch(e){}return r};
 }catch(e){console.warn('v27 menu',e)}
 /* he.exe ⇄ Kardia ledger (shown once, after any Kardia ending) */
 function ledger(){if(LSg('v27ledger',0)||!Object.keys(ext().kd).length)return;LSs('v27ledger',1);
@@ -775,124 +779,12 @@ function recapHTML(k){const S=SS(),X=S.X,lock=t=>`<p class="rc-l">🔒 ${t}</p>`
   if(S.lt2.hx58)h+=sec(S.hid,'หลังตู้เกมดับในห้องโถง คุณเจอเขา — ใส่หน้าของเพื่อนที่คุณพากลับบ้าน เมื่อหน้าหลุดออกหมด ข้างใต้มีแค่ตราสีแดง: F');
   if(S.lt2.grader)h+=sec('ห้องผู้ตัดเกรด','คุณอยู่รอดเก้าสิบวินาทีในห้องของ R. เขาขีดฆ่าเกรด F ของ '+S.hid+' แล้วเขียนว่า counted · "สุดท้ายทุกคนก็ผ่าน แม้แต่เขา"');
   return h}
- if(k==='q5'){const q=LSg('g49_q5',null);if(!q)return lock('ยังไม่ได้เริ่ม หมึกสุดท้าย · อยู่ท้ายเมนู 📖 เนื้อเรื่อง');let h='';
-  h+=sec('หลังด้ายสุดท้าย','ชื่อกลับมาแล้ว แต่การเรียกชื่อครั้งเดียวไม่พอ ใครที่ไม่ถูกมองจะจางอีก แทลลี่หลับอยู่ข้างเตาผิงเป็นครั้งแรกในสิบสองปี และคุณ — Maker — เหลือหมึกเส้นเดียว');
-  h+=sec('งานของคุณ','ไม่มีศัตรู ไม่มีประตู มีแค่ห้องเรียนที่ต้องมองทีละโต๊ะ และเพื่อนที่คุณสอนให้ถือปากกาต่อ');
-  h+=sec('ตอนนี้',`ชื่อที่ยังอยู่ ${q.held}/${q.tot} · ส่งปากกาแล้ว ${q.kp} ครั้ง · ปีที่ ${q.yr} ใน Kardia`+(q.ct?' · พชรถูกนับแล้ว':''));
-  if(q.end)h+=sec('สิ่งที่คุณทิ้งไว้','"'+E(q.line)+'" — แล้วหกโมง คุณกดส่ง: เจอกันที่แถวพรุ่งนี้นะ');else h+=lock('ตอนจบจะเปิดเมื่อทุกโต๊ะตอบว่า มา พร้อมกัน และคุณส่งปากกามาแล้ว 3 ครั้ง');
-  return h}
  return ''}
 function recapOpen(){const old=document.getElementById('v27rc');if(old)old.remove();let tab='kd';const ov=document.createElement('div');ov.id='v27rc';ov.className='v27m';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','เรื่องที่ผ่านมา');
- const draw=()=>{ov.innerHTML=`<div class="v27m-in rc"><header><b>📖 เรื่องที่ผ่านมา</b><small>เฉพาะส่วนที่คุณเล่นถึงแล้ว</small><button type="button" data-x aria-label="ปิด">✕</button></header><nav>${[['kd','📜 Kardia'],['hx','👁️ he.exe'],['lt','🧵 ด้ายสุดท้าย'],['q5','🖋 หมึกสุดท้าย']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav><div class="rc-b">${recapHTML(tab)}</div></div>`};
+ const draw=()=>{ov.innerHTML=`<div class="v27m-in rc"><header><b>📖 เรื่องที่ผ่านมา</b><small>เฉพาะส่วนที่คุณเล่นถึงแล้ว</small><button type="button" data-x aria-label="ปิด">✕</button></header><nav>${[['kd','📜 Kardia'],['hx','👁️ he.exe'],['lt','🧵 ด้ายสุดท้าย']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav><div class="rc-b">${recapHTML(tab)}</div></div>`};
  draw();document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw()}}}
 V27.recap=recapOpen;
-try{const keep=MENU_GROUPS.story.ids.filter(x=>!x.startsWith('h:')&&!['mRecap','mLastInk','mQ1','mRPG','mHx','mHxS','mP2','mBetaLT'].includes(x));
- MENU_GROUPS.story.ids=['h:📖 เรื่องที่ผ่านมา','mRecap','h:Q1 · คุณมีค่าเท่าไร','mQ1','h:Q2 · คุณอยู่ที่นี่ไหม','mHx','mHxS','mP2','h:Q3 · ใครให้สิทธิ์คุณ','mRPG','h:Q4 · เขาเรียกคุณว่าอะไร','mBetaLT','h:Q5 · คุณทิ้งอะไรไว้','mLastInk'].concat(keep.length?['h:✨ อื่นๆ'].concat(keep):[]);
- MENU_GROUPS.story.d='Q1 → Q5 · ห้าคำถาม ห้าเกม';}catch(e){}
-function storyQ(){const X=ext();let hx=0;try{hx=hxProg().n||0}catch(e){}const q5=LSg('g49_q5',{});const lt=X.lt||{};
- const all=Object.keys(Q).filter(n=>byName(n)),un=all.filter(isUn).length;const brawls=Object.values(QS.b).reduce((a,b)=>a+(b.n||0),0);
- const kdE=Object.keys(X.kd).length,ltE=lt.endings?(Array.isArray(lt.endings)?lt.endings.length:Object.keys(lt.endings).length):0;
- return [{done:brawls>0,p:`Brawl ${brawls} แมตช์ · ร่าง ${un}/${all.length}`},{done:hx>=6,p:`คืน ${Math.min(hx,5)}/5${hx>=6?' · จบแล้ว':''}`},
-  {done:kdE>0,p:`บทที่ ${X.kd1.ch||0}/6 · ฉากจบ ${kdE}/11`},{done:ltE>0,p:`องก์ ${lt.act||1}/4 · ชื่อคืน ${lt.reunion||0}/40`},{done:(q5.held||0)>=(q5.tot||58)||!!q5.end,p:q5.tot?`ตื่น ${q5.held}/${q5.tot} · ส่งปากกา ${q5.vig||0} ครั้ง`:'ยังไม่เริ่ม'}]}
-function storyDash(){const body=document.getElementById('arBody');if(!body||!document.getElementById('mRecap')||body.querySelector('.sq-bar'))return;const g=body.querySelector('.mv-g');if(!g)return;
- const Qs=storyQ();const L=['เกม 49','he.exe','Kardia','ด้ายสุดท้าย','หมึกสุดท้าย'];
- const bar=document.createElement('div');bar.className='sq-bar';bar.innerHTML=Qs.map((q,i)=>`<span class="${q.done?'ok':''}"><i>${q.done?'●':'○'}</i><b>Q${i+1}</b><small>${L[i]}</small></span>`).join('<u></u>');g.parentNode.insertBefore(bar,g);try{tallySlot(bar)}catch(e){}
- [...g.querySelectorAll('.mv-s')].forEach(h=>{const m=/^Q(\d)/.exec(h.textContent.trim());if(!m)return;const k=+m[1]-1,q=Qs[k];
-  const pi=[null,0,0,2,3][k];const prev=pi!=null&&!Qs[pi].done&&!q.done;h.insertAdjacentHTML('beforeend',`<span class="sq-p">${q.done?'✅ ':''}${q.p}${prev?` · 💡 แนะนำเล่น Q${pi+1} ก่อน`:''}${k===1?' · เรื่องคู่ขนาน':''}</span>`)})}
-
-/* ✨ foil card viewer — tilt + holo, flip for back */
-function foilKind(p){const n=p.name||'';if(n===GRADER)return'ink';if(n===TALLY)return'paper';if(p.superS)return'dark';if(p.secret&&/exe|▢|#5\d/.test(n+(p.real||'')))return'glitch';if(base(n)!==n)return'form';if(p.secret||p.cat==='ลับ')return'secret';return'std'}
-function fvIdx(n){const L=Object.keys(typeof FAM_OF!=='undefined'?FAM_OF:{}).filter(x=>FAM_OF[x]!==x).sort();const i=L.indexOf(n);return i<0?[...n].reduce((a,c)=>a+c.charCodeAt(0),0):i}
-function fvSty(n){const i=fvIdx(n),h=Math.round(i*137.508)%360,h2=(h+40+(i*23)%80)%360;return `--fh:${h};--fh2:${h2};--fa:${(i*47)%180}deg;--fz:${160+(i*61)%240}%`}
-function foilOpen(p){if(!p)return;const k=foilKind(p),st=(()=>{try{return stars(p.name)}catch(e){return 0}})();
- let cls={ic:'',n:''};try{const r=brClassOf(p);cls=BR_CLS[r]||cls}catch(e){}let hp=0;try{hp=brHP(p)}catch(e){}let g='';try{g=gradeO(p.ov)}catch(e){}
- const b=base(p.name),riv=RIV27[b],syn=SYN27[b];const fn=x=>esc((x||'').split(' ')[0]);
- const title=p.real&&!p.pcm?p.real:(p.pcm&&p.real?p.name:'');const L=typeof LABELS!=='undefined'?LABELS:['','','','',''];
- const pros=(p.notes&&p.notes.pros||[]).slice(0,3);const KL={std:'HOLO',form:'FORM · RAINBOW',secret:'SECRET',ink:'GRADER · RED INK',paper:'PAPER FOX',glitch:'#59 · GLITCH',dark:'NIGHT'};
- const o=document.createElement('div');o.className='fo-ov';o.innerHTML=`<div class="fo-sc"><div class="fo-c fo-${k}${k==='form'?' fp'+(fvIdx(p.name)%6)+' fb'+(Math.floor(fvIdx(p.name)/6)%3):''}${st>=3?' fo-gold':''}" style="${k==='form'?fvSty(p.name):''}" tabindex="0" aria-label="การ์ด ${esc(p.name)} แตะเพื่อพลิก">
- <div class="fo-in"><div class="fo-f fo-front"><div class="fo-ph"><img src="${p.img}" alt=""></div>
-  <div class="fo-top"><b>${esc(p.pcm&&p.real?p.real:p.name)}</b><span>${hp?'HP '+hp:''}</span></div>
-  ${title?`<div class="fo-t">${esc(title)}</div>`:''}
-  <div class="fo-bt"><span>${cls.ic||''} ${esc(cls.n||'')}</span><span class="fo-g">${esc(g)} <small>${(p.ov||0).toFixed(1)}</small></span></div>
-  <div class="fo-k">${KL[k]}${st?' · '+'⭐'.repeat(st):''}</div><i class="fo-holo"></i><i class="fo-glare"></i></div>
- <div class="fo-f fo-back"><h4>${esc(p.name)}</h4>${(p.s||[]).map((v,i)=>`<div class="fo-st"><span>${esc(L[i]||'')}</span><u><i style="width:${Math.max(0,Math.min(10,v))*10}%"></i></u><b>${(+v).toFixed(1)}</b></div>`).join('')}
-  ${riv?`<p>⚔️ คู่ปรับ · <b>${fn(riv)}</b></p>`:''}${syn?`<p>♥ คู่หู · <b>${fn(syn)}</b></p>`:''}
-  ${pros.length?`<ul>${pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="fo-k">เกม 49 · CLASS 49</div><i class="fo-holo"></i><i class="fo-glare"></i></div></div></div>
- <p class="fo-h">เอียงเครื่องหรือลากเพื่อดูประกาย · แตะเพื่อพลิก</p><button class="fo-x" aria-label="ปิด">✕</button></div>`;
- document.body.appendChild(o);const c=o.querySelector('.fo-c');let fl=0,rx=0,ry=0,tx=0,ty=0,raf=0,live=1,drag=0,moved=0,sx=0,sy=0;
- const set=(x,y)=>{tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y))};
- const loop=()=>{if(!live)return;rx+=(tx-rx)*.12;ry+=(ty-ry)*.12;if(!drag&&!gy){tx*=.97;ty*=.97}c.style.setProperty('--rx',(ry*-16).toFixed(2)+'deg');c.style.setProperty('--ry',(rx*20+(fl?180:0)).toFixed(2)+'deg');c.style.setProperty('--mx',(50+rx*45*(fl?-1:1)).toFixed(1)+'%');c.style.setProperty('--my',(50+ry*45).toFixed(1)+'%');c.style.setProperty('--d',Math.min(1,Math.hypot(rx,ry)).toFixed(3));raf=requestAnimationFrame(loop)};
- let gy=0;const ori=e=>{if(e.beta==null)return;gy=1;set((e.gamma||0)/25,((e.beta||0)-45)/25)};
- try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',ori)}).catch(()=>{});else addEventListener('deviceorientation',ori)}catch(e){}
- c.addEventListener('pointerdown',e=>{drag=1;moved=0;sx=e.clientX;sy=e.clientY;try{c.setPointerCapture(e.pointerId)}catch(_){}});
- c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();if(drag){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8)moved=1}if(drag||e.pointerType==='mouse')set(((e.clientX-r.left)/r.width-.5)*2,((e.clientY-r.top)/r.height-.5)*2)});
- c.addEventListener('pointerup',()=>{drag=0;if(!moved){fl^=1}});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl^=1}});
- const shut=()=>{live=0;cancelAnimationFrame(raf);removeEventListener('deviceorientation',ori);o.remove()};o.querySelector('.fo-x').onclick=shut;o.addEventListener('click',e=>{if(e.target===o||e.target.classList.contains('fo-sc'))shut()});
- set(.5,-.3);requestAnimationFrame(()=>o.classList.add('on'));loop()}
-V27.foil=foilOpen;
-(function(){const st=document.createElement('style');st.textContent=`
-.fo-ov{position:fixed;inset:0;z-index:2147482000;background:rgba(4,3,10,.88);display:grid;place-items:center;opacity:0;transition:opacity .25s}.fo-ov.on{opacity:1}
-.fo-sc{display:flex;flex-direction:column;align-items:center;gap:12px;perspective:1100px;width:100%;padding:16px}
-.fo-c{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;--d:0;width:min(78vw,330px);aspect-ratio:63/88;cursor:pointer;touch-action:none;outline:none;transform:scale(.6) rotateY(200deg);transition:transform .7s cubic-bezier(.2,.9,.25,1.1)}
-.fo-ov.on .fo-c{transform:none}
-.fo-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry))}
-.fo-f{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:12px;display:flex;flex-direction:column;color:#fff;background:linear-gradient(160deg,#28324a,#11141f);border:6px solid #c8cdd8;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.fo-back{transform:rotateY(180deg);font-size:13px;gap:4px}
-.fo-ph{position:relative;flex:1;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}.fo-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.fo-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px}.fo-top b{font-size:17px;line-height:1.15}.fo-top span{font-weight:700;color:#fca5a5;white-space:nowrap}
-.fo-t{font-size:12px;opacity:.8;font-style:italic}
-.fo-bt{display:flex;justify-content:space-between;margin-top:4px;font-size:13px}.fo-g{font-weight:800;color:#fde68a}.fo-g small{font-weight:400;opacity:.8}
-.fo-k{margin-top:6px;font-size:10px;letter-spacing:.12em;opacity:.65;text-align:center}
-.fo-back h4{margin:0 0 6px;font-size:15px}.fo-st{display:grid;grid-template-columns:76px 1fr 30px;gap:6px;align-items:center}.fo-st u{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.fo-st u i{display:block;height:100%;background:linear-gradient(90deg,#60a5fa,#f472b6)}.fo-st b{text-align:right}
-.fo-back p{margin:6px 0 0}.fo-back ul{margin:6px 0 0;padding-left:18px;opacity:.85}.fo-back .fo-k{margin-top:auto}
-.fo-holo,.fo-glare{position:absolute;inset:0;pointer-events:none;border-radius:10px}
-.fo-glare{background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),rgba(255,255,255,.08) 35%,transparent 60%);mix-blend-mode:overlay;opacity:calc(.35 + var(--d)*.65)}
-.fo-holo{background:repeating-linear-gradient(115deg,#ff007366 0%,#fffb0066 7%,#00ff8466 14%,#00e1ff66 21%,#a200ff66 28%,#ff007366 35%);background-size:300% 300%;background-position:var(--mx) var(--my);mix-blend-mode:color-dodge;opacity:calc(.15 + var(--d)*.5);filter:brightness(.9) contrast(1.4)}
-/* classmate: foil only on the photo frame area */
-.fo-c.fo-std .fo-front .fo-holo{-webkit-mask:linear-gradient(#000 0 50%,transparent 85%);mask:linear-gradient(#000 0 50%,transparent 85%)}
-.fo-c.fo-form .fo-f{border-color:#e9d5ff}.fo-c.fo-form .fo-holo{opacity:calc(.22 + var(--d)*.38);mix-blend-mode:soft-light;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),repeating-linear-gradient(115deg,#ff0073 0%,#fffb00 7%,#00ff84 14%,#00e1ff 21%,#a200ff 28%,#ff0073 35%);background-size:18px 18px,300% 300%}
-.fo-form[class*=fp] .fo-f{border-color:hsl(var(--fh) 80% 70%);box-shadow:inset 0 0 0 3px hsl(var(--fh2) 70% 55% / .6),0 0 18px hsl(var(--fh) 80% 50% / .35)}
-.fo-form[class*=fp] .fo-k{color:hsl(var(--fh) 90% 75%)}
-.fb1 .fo-holo{mix-blend-mode:overlay!important}.fb2 .fo-holo{mix-blend-mode:hard-light!important;opacity:calc(.16 + var(--d)*.3)!important}.fp0 .fo-holo{background-image:radial-gradient(circle,#fff8 0 1px,transparent 1.6px),linear-gradient(var(--fa),transparent 30%,hsl(var(--fh) 90% 70%) 45%,hsl(var(--fh2) 90% 60%) 55%,transparent 70%)!important;background-size:14px 14px,var(--fz) var(--fz)!important}
-.fp1 .fo-holo{background-image:repeating-linear-gradient(var(--fa),hsl(var(--fh) 90% 85%) 0 6px,hsl(var(--fh) 80% 60%) 6px 12px,hsl(var(--fh2) 80% 70%) 12px 18px)!important;background-size:var(--fz) var(--fz)!important}
-.fp2 .fo-holo{background-image:radial-gradient(circle at 30% 70%,hsl(var(--fh) 90% 60%),transparent 45%),radial-gradient(circle at 70% 30%,hsl(var(--fh2) 90% 60%),transparent 45%)!important;background-size:var(--fz) var(--fz)!important}
-.fp3 .fo-holo{background-image:repeating-linear-gradient(var(--fa),hsl(var(--fh) 80% 75%) 0 2px,transparent 2px 9px),linear-gradient(115deg,hsl(var(--fh) 70% 45%),hsl(var(--fh2) 80% 80%),hsl(var(--fh) 70% 40%))!important;background-size:auto,var(--fz) var(--fz)!important}
-.fp4 .fo-holo{background-image:repeating-radial-gradient(circle at 50% 50%,hsl(var(--fh) 85% 70%) 0 3px,hsl(var(--fh2) 85% 80%) 3px 7px,transparent 7px 12px)!important;background-size:var(--fz) var(--fz)!important}
-.fp5 .fo-holo{background-image:conic-gradient(from var(--fa),hsl(var(--fh) 90% 65%),hsl(var(--fh2) 90% 70%),hsl(var(--fh) 90% 65%))!important;background-size:var(--fz) var(--fz)!important}
-
-.fo-c.fo-secret .fo-f{border-color:#a78bfa;background:linear-gradient(160deg,#2a1748,#0d0718)}.fo-c.fo-secret .fo-holo{background-image:repeating-radial-gradient(circle at var(--mx) var(--my),#a855f766 0 8px,#22d3ee55 8px 16px,#f472b655 16px 24px);opacity:calc(.25 + var(--d)*.55)}
-.fo-c.fo-ink .fo-f{border-color:#b91c1c;background:linear-gradient(160deg,#2a0b0b,#0f0505)}.fo-c.fo-ink .fo-holo{background:repeating-linear-gradient(-28deg,transparent 0 22px,#ef444488 22px 25px,transparent 25px 40px),radial-gradient(circle at var(--mx) var(--my),#f8717180,transparent 55%);mix-blend-mode:screen;opacity:calc(.3 + var(--d)*.6)}.fo-c.fo-ink .fo-g{color:#fca5a5}
-.fo-c.fo-paper .fo-f{border-color:#efe6d3;color:#3b2a1c;background:#f3ece0 repeating-linear-gradient(45deg,transparent 0 9px,rgba(120,90,60,.06) 9px 10px)}.fo-c.fo-paper .fo-holo{background:linear-gradient(115deg,transparent 30%,#ffd9a866 45%,#ffffffaa 50%,#ffd9a866 55%,transparent 70%);background-size:250% 250%;mix-blend-mode:soft-light}.fo-c.fo-paper .fo-g{color:#b91c1c}.fo-c.fo-paper .fo-st u{background:rgba(0,0,0,.1)}
-.fo-c.fo-glitch .fo-f{border-color:#334155;background:#05070b}.fo-c.fo-glitch .fo-ph img{animation:foG 2.6s steps(1) infinite}.fo-c.fo-glitch .fo-holo{background:repeating-linear-gradient(0deg,rgba(0,255,170,.12) 0 2px,transparent 2px 4px);mix-blend-mode:screen;opacity:.7}
-@keyframes foG{0%,92%{filter:none;transform:none}93%{filter:hue-rotate(90deg) saturate(3);transform:translateX(-4px)}95%{filter:invert(1);transform:translateX(3px)}97%{filter:none;transform:skewX(6deg)}}
-.fo-c.fo-dark .fo-f{border-color:#1e1b2e;background:linear-gradient(160deg,#1a0f2e,#000)}.fo-c.fo-dark .fo-holo{background:radial-gradient(circle at var(--mx) var(--my),#7c3aed88,transparent 50%),repeating-conic-gradient(from 0deg at var(--mx) var(--my),#00000000 0 10deg,#4c1d9555 10deg 12deg)}
-.fo-c.fo-gold .fo-f{border-color:#fbbf24;box-shadow:0 0 0 2px #92400e,0 0 30px rgba(251,191,36,.5),0 20px 50px rgba(0,0,0,.6)}
-.fo-h{margin:0;color:rgba(255,255,255,.6);font-size:12.5px}
-.fo-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer}
-#foilBtn{}
-@media (prefers-reduced-motion:reduce){.fo-c{transition:none}.fo-c.fo-glitch .fo-ph img{animation:none}}`;document.head.appendChild(st)})();
-try{const a=document.querySelector('.acts');if(a&&!document.getElementById('foilBtn')){const fb=document.createElement('button');fb.id='foilBtn';fb.textContent='✨ การ์ดฟอยล์';fb.onclick=()=>{try{foilOpen(ALLP().find(p=>p.i===cur))}catch(e){}};a.insertBefore(fb,a.firstChild)}
- const sg=document.getElementById('stage');sg&&sg.addEventListener('click',e=>{if(e.target.closest('.fam-tabs,button,a,.fam-lock'))return;const cd=e.target.closest('.card');if(!cd)return;try{foilOpen(ALLP().find(p=>p.i===cur))}catch(_){}})}catch(e){}
-
-/* 🦊 Tally 3D slot (story menu) — unlocked after Q3 Pen ending / meeting Tally */
-function tallyOK(){const X=ext();const sh=LSg('g49_shared',{});return !!((X.kd&&X.kd.pen)||sh.tally||(X.lt&&Object.keys(X.lt).length))}
-function tallySlot(bar){const ok=tallyOK();const d=document.createElement('button');d.type='button';d.className='tl-slot';
- d.innerHTML=ok?`<img src="img/t/x54.jpg" alt=""><span><b>🦊 แทลลี่</b><small>จิ้งจอกกระดาษ · ดูแบบ 3D</small></span><i>3D</i>`:`<span class="q">?</span><span><b>🔒 ???</b><small>มีบางอย่างนับอยู่ในความมืด · จบ Q3 เพื่อปลดล็อก</small></span>`;
- d.disabled=!ok;d.onclick=tallyView;bar.parentNode.insertBefore(d,bar.nextSibling)}
-function tallyView(){if(!document.querySelector('script[data-mv]')){const sc=document.createElement('script');sc.type='module';sc.dataset.mv=1;sc.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';document.head.appendChild(sc)}
- const o=document.createElement('div');o.className='tl-ov';o.innerHTML=`<div class="tl-box"><button class="tl-x" aria-label="ปิด">✕</button>
- <model-viewer src="${/github\.io|localhost|127\.0/.test(location.host)?'img/tally.glb':'/_blob/c2fc06aca0bc2a4dfca5686891c943e0'}" alt="แทลลี่ จิ้งจอกกระดาษ" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" shadow-intensity="1" exposure="0.95" interaction-prompt="none" camera-orbit="35deg 72deg auto"><div slot="progress-bar" class="tl-ld">กำลังพับกระดาษ…</div></model-viewer>
- <p class="tl-n">แทลลี่ · TALLY</p><p class="tl-q">"ฉันวางปากกาไม่เป็น เธอสอนฉันได้ไหม"</p><small>ลากเพื่อหมุน · บีบเพื่อซูม</small></div>`;
- document.body.appendChild(o);const sh=()=>o.remove();o.querySelector('.tl-x').onclick=sh;o.onclick=e=>{if(e.target===o)sh()};
- const mv=o.querySelector('model-viewer');mv.addEventListener('load',()=>{const l=o.querySelector('.tl-ld');l&&l.remove()})}
-(function(){const st=document.createElement('style');st.textContent=`.tl-slot{display:flex;align-items:center;gap:10px;width:100%;margin:-4px 0 14px;padding:8px 12px;border-radius:14px;border:1px solid rgba(240,153,60,.35);background:linear-gradient(90deg,rgba(240,153,60,.14),rgba(255,255,255,.03));color:inherit;font:inherit;text-align:left;cursor:pointer}
-.tl-slot img{width:46px;height:46px;border-radius:10px;object-fit:cover}.tl-slot .q{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.4);font-size:22px;opacity:.6}.tl-slot span{flex:1}.tl-slot b{display:block}.tl-slot small{opacity:.7;font-size:12px}.tl-slot i{font-style:normal;font-weight:700;font-size:12px;padding:3px 8px;border-radius:8px;background:rgba(240,153,60,.3)}.tl-slot:disabled{cursor:default;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
-.tl-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(5,3,8,.85);display:grid;place-items:center;padding:16px}
-.tl-box{position:relative;width:min(520px,100%);border-radius:20px;padding:14px;background:radial-gradient(ellipse at 50% 75%,#4a2414,#120b09 70%);text-align:center;color:#f2ecdc}
-.tl-box model-viewer{width:100%;height:min(62vh,440px);--poster-color:transparent;background:transparent}
-.tl-x{position:absolute;right:10px;top:10px;z-index:2;width:40px;height:40px;border-radius:12px;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:16px;cursor:pointer}
-.tl-ld{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.75}.tl-n{margin:6px 0 2px;font-weight:600;letter-spacing:.08em}.tl-q{margin:0 0 4px;font-style:italic;opacity:.8}.tl-box small{opacity:.5}`;document.head.appendChild(st)})();
-try{MENU_GROUPS.story.ids=MENU_GROUPS.story.ids}catch(e){}
+try{MENU_GROUPS.story.ids.unshift('h:📖 เรื่องที่ผ่านมา','mRecap')}catch(e){}
 
 /* patch notes */
 try{PN_LIST.unshift({v:'2.7',d:'11 ธ.ค. 2569',ic:'🧬',t:'ร่าง · เควสต์ · Grader · Team Brawl',tag:['battle'],l:[
@@ -903,21 +795,10 @@ try{PN_LIST.unshift({v:'2.7',d:'11 ธ.ค. 2569',ic:'🧬',t:'ร่าง · �
  '✨ ปลดล็อกร่างแล้วมีฉากเปิดตัวของตัวเอง',
  '⚔️🤝 ทุกคนใน 58 คนมีคู่ปรับ 1 คนและคู่หู 1 คน · ร่างทุกร่างได้คู่ปรับ/คู่หูตามเจ้าของ · มีท่าพิเศษเมื่อเจอกัน · บอทไล่ตีคู่ปรับและอยู่ใกล้คู่หู',
  '🆚 หน้า VS ก่อนเริ่ม Brawl แบบเกมต่อสู้ มีบทพูดโต้กัน (แตะเพื่อข้าม)',
- '👥 Team Brawl 2v2 / 3v3: ลงสนามพร้อมกันทุกลูก แมพใหญ่ ×3.5 กล้องตาม มินิแมพ',
+ '👥 Team Brawl 2v2 / 3v3: ลงสนามพร้อมกันทุกลูก แมพใหญ่ ×2 (2v2) / ×3 (3v3) · สายประชิดวิ่งเร็วขึ้นตามขนาดแมพ · กล้องตาม มินิแมพ',
  '🗓️ ปฏิทินคริสต์มาส 1–25 ธ.ค. · วันที่ 7 ได้แมพลานคริสต์มาส',
  '👁️ Tally เข้าแท็บตัวลับ (ได้จากฉากจบ Pen ของ Kardia) · แท็บตัวลับเหลือแค่ตัวที่ไม่ใช่ร่างของเพื่อน',
  '🧵 he.exe เชื่อมกับ Kardia และ ด้ายสุดท้าย']})}catch(e){}
-try{PN_LIST.unshift({v:'2.7.1',d:'13 ธ.ค. 2569',ic:'🖋',t:'หมึกสุดท้าย · เมนูเนื้อเรื่อง Q1–Q5 · บทพูดทุกตัว',tag:['story','battle'],l:[
- '🖋 หมึกสุดท้าย (Q5) ใหม่ทั้งเกม: เกมไอเดิลเล่าเรื่องหลัง ด้ายสุดท้าย · เริ่มจากโต๊ะเดียว ปลุกเพื่อนทั้ง 58 คนทีละคน · สายพานความทรงจำยังอยู่',
- '🧭 ส่งเพื่อนออกสำรวจ 3 พื้นที่ใน Kardia · ❓ มีคนหลงได้ ต้องไปตามกลับ (ทีมค้นหา · เรียกชื่อ · ให้แทลลี่นับ) · ⚠️ เหตุการณ์ 4 แบบ · 🕯 เวรยาม + ✨ ความทรงจำ',
- '📖 เมนูเนื้อเรื่องจัดใหม่ตามลำดับ Q1→Q5 พร้อมแถบความคืบหน้าและคำแนะนำลำดับการเล่น · ปุ่ม 📚 เรื่องที่ผ่านมา สรุปทุกเรื่องเท่าที่เล่นถึง',
- '⚔️ เมนูแบทเทิลใหม่: ปุ่ม Brawl / สุ่มสู้เลย · การ์ดเควสต์ ร่างฟรีวันนี้ ปฏิทิน · แท็บกรองหมวด',
- '🆚 ทุกตัวละครมีบทพูดของตัวเอง: เปิดฉาก VS · ระหว่างสู้ (น็อก / เลือดน้อย / อัลติ) · ตอนชนะ · ตอนแพ้ · บทพูดขึ้นที่มุมล่างของสนาม',
- '👥 Team Brawl: เริ่มแบบเห็นทั้งสนาม แตะตัวละครเพื่อซูมตาม แตะอีกครั้งเพื่อซูมออก',
- '🃏 หน้าการ์ดตัวละคร: ร่างทั้งหมดเป็นแท็บด้านบนการ์ด (ร่างที่ล็อกแสดงเควสต์)',
- '💬 แชทโลกล้างอัตโนมัติทุกวัน 00:00 · 🔑 RESETALL ล้างความคืบหน้า v2.7 ด้วย',
- '👁️ he.exe: เอาฉากบั๊กตอนเปิดเกมออก · ความหลอนในเมนูยังอยู่จนกว่าจะเล่นจบ',
- '🗑️ เอาแบนเนอร์นับถอยหลัง Kardia ออกจากหน้าแรก']})}catch(e){}
 
 /* style */
 const css=document.createElement('style');css.textContent=`
@@ -991,11 +872,6 @@ const css=document.createElement('style');css.textContent=`
 .v27sp.win{background:rgba(120,53,15,.9);border-color:#fde68a}.v27sp.loss{background:rgba(30,41,59,.9);border-color:#64748b;opacity:.95}
 .v27sp.out{opacity:0;transform:translateY(6px);transition:.3s}
 @keyframes spIn{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
-.sq-bar{display:flex;align-items:flex-start;gap:0;margin:4px 0 14px;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.05);overflow-x:auto}
-.sq-bar span{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;min-width:54px;text-align:center;opacity:.6}.sq-bar span.ok{opacity:1}
-.sq-bar i{font-style:normal;font-size:16px;color:#fbbf24}.sq-bar b{font-size:12px}.sq-bar small{font-size:9.5px;opacity:.8}
-.sq-bar u{flex:1 1 10px;min-width:8px;height:2px;margin-top:9px;background:rgba(255,255,255,.2)}
-.sq-p{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px;letter-spacing:0;text-transform:none}
 .bm-dash{display:flex;flex-direction:column;gap:10px;margin:4px 0 12px}
 .bm-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
 .bm-go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;border-radius:18px;border:0;cursor:pointer;font:inherit;text-align:left;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25);min-height:96px}
@@ -1016,3 +892,5 @@ const css=document.createElement('style');css.textContent=`
 /* first pass */
 setTimeout(()=>{qCheck(0)},2500);setInterval(()=>{if(!document.hidden&&!(BR&&!BR.over))qCheck(0)},20000);
 })();
+/* cardfx loader */
+try{const _s=document.createElement('script');_s.src='cardfx.js?v=1';document.body.appendChild(_s)}catch(e){console.warn('cardfx',e)}
