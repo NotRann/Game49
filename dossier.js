@@ -148,7 +148,7 @@ function assess(p){const[t,l]=idx(p.s),c=cls(p),s=p.s||[];const g=i=>`${grade(s[
  return `ผลรวม ${grade(p.ov)} (${(+p.ov).toFixed(1)}) จุดแข็งหลักคือ${ST[t]} (${g(t)})${s[l]<s[t]?` จุดที่ต้องพัฒนาคือ${ST[l]} (${g(l)})`:''} แนะนำให้วางใน${DEP[c.n]||'ตำแหน่งที่ใช้จุดแข็งนี้ได้เต็มที่'}`}
 const ink=t=>esc(t).replace(/__(.+?)__/g,'<u>$1</u>');
 /* ── build ── */
-function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade(p.ov),m=memo(p),w=weak(p),pr=pros(p);{const x=mx(p);if(x&&!m.grader)m.txt=m.txt.concat(['',x])}
+function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade(p.ov),m=memo(p),w=weak(p),pr=pros(p),special=isDev(p)||isSpecial(p),is59=p.name==='#59',isTally=p.name==='Tally';{const x=mx(p);if(x&&!m.grader)m.txt=m.txt.concat(['',x])}
  const type=p.name==='Grader รัญชน์'?'grader':p.name==='Tally'?'tally':is48(p)?'p48':isSpecial(p)?'sec':'std';
  const fileNo=`049-${String((h32(p.name)%900)+100)}`;
  const cmd=(()=>{const t=orig&&orig.querySelector('.cmdb, .rk, [class*=win]');const tx=orig?orig.textContent:'';const mm=/ผู้บังคับบัญชา[^\n]{0,30}?อันดับ\s*\d{1,2}(?!\d)/.exec(tx);return mm?mm[0].replace(/\s+/g,' '):''})();
@@ -186,31 +186,66 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  const lockedPaper=(name,gate,code)=>`<section class="dz-intel sealed"><div class="dz-intel-top"><b>ACCESS DENIED</b><span>CLEARANCE: ${gate.level}</span></div><p class="dz-type">เอกสารนี้มีอยู่ในทะเบียน แต่สิทธิ์ของผู้เปิดแฟ้มปัจจุบันไม่ครอบคลุมข้อมูลชุดนี้</p><div class="dz-intel-row"><div><small>RECORD ${code}</small><b>CONTENT WITHHELD</b></div><span class="dz-redact long"></span><small class="dz-intel-code">AUTHORIZATION REQUIRED · ${gate.level}</small></div><div class="dz-intel-warning">NOTICE: REQUEST ROUTED TO PERSONNEL SECURITY. UNAUTHORIZED COPYING PROHIBITED.</div></section>`;
  const psychGate=intelGate('psych'),relGate=intelGate('relationship'),caseGate=intelGate('casefile');
  const psychText=()=>{
-  const[t,l]=idx(p.s||[]),a=ST[t],b=ST[l],strength=pr.length?pr.join(' / '):'ยังไม่มีข้อสังเกตที่ยืนยันได้',weakness=w.length?w.join(' / '):'ต้องเก็บข้อมูลเพิ่มเติม',mode=h32(p.name+'|psych')%6;
-  const stress=['เมื่อข้อมูลไม่ครบ ให้ชะลอการตัดสินใจและยืนยันคำสั่งจากแหล่งที่สอง','เมื่อแผนหลักใช้ไม่ได้ ให้เปลี่ยนไปใช้ขั้นตอนสำรองที่กำหนดไว้','เมื่อภารกิจยืดเยื้อ ให้แบ่งงานเป็นช่วงและรายงานสถานะตามรอบ','เมื่อมีคำสั่งขัดแย้ง ให้ยึดสายบังคับบัญชาที่ตรวจสอบได้','เมื่อถูกจำกัดทรัพยากร ให้จัดลำดับภารกิจตามความสำคัญก่อน','เมื่อเกิดความคลาดเคลื่อน ให้แยกข้อเท็จจริงออกจากข้อสันนิษฐาน'];
-  const risk=['อาจให้น้ำหนักกับความถนัดหลักมากเกินไป','ต้องเฝ้าระวังการรับภาระหลายหน้าที่พร้อมกัน','ควรยืนยันความเข้าใจร่วมก่อนเริ่มปฏิบัติ','ต้องประเมินความต่อเนื่องของสมาธิเมื่อสถานการณ์เปลี่ยน','ควรหลีกเลี่ยงการสรุปผลจากข้อมูลเพียงช่องทางเดียว','ต้องกำหนดจุดส่งต่อหน้าที่ให้ชัดเจน'];
-  const confidence=p.s&&p.s.length?'ปานกลาง · อ้างอิงคะแนนสมรรถนะในเกม':'ต่ำ · ข้อมูลสมรรถนะไม่ครบ';
-  const specialLine=is59?'พบความคลาดเคลื่อนของการตอบสนองต่อการเรียกชื่อและการยืนยันตัวตน ไม่ควรใช้แบบประเมินบุคคลปกติกับรหัสนี้':isTally?'พฤติกรรมการนับซ้ำมีความสม่ำเสมอ แต่ไม่ควรตีความเป็นตัวชี้วัดความพร้อมรบ':special?'การประเมินนี้จำกัดอยู่ที่ความปลอดภัยของการจัดเก็บและการส่งมอบหลักฐาน':'';
-  return '<p class="dz-type"><b>รูปแบบการตัดสินใจ:</b> '+stress[mode]+'. <b>ตัวแปรที่ต้องควบคุม:</b> '+risk[(mode+h32(p.name+'|stress'))%6]+'.</p>'+
-   '<div class="dz-intel-row"><div><small>จุดแข็งที่ตรวจพบ</small><b>'+esc(strength)+'</b></div></div>'+
-   '<div class="dz-intel-row"><div><small>ข้อจำกัดที่ต้องกำกับ</small><b>'+esc(weakness)+'</b></div></div>'+
-   '<div class="dz-intel-row"><div><small>ความต่างของสมรรถนะ</small><b>'+esc(a)+' / '+esc(b)+'</b></div></div>'+
-   (specialLine?'<p class="dz-type"><b>ข้อยกเว้น:</b> '+specialLine+'</p>':'')+
-   '<p class="dz-intel-code">ความเชื่อมั่นของข้อมูล: '+confidence+' · ไม่ใช่การวินิจฉัยทางการแพทย์หรือข้อสรุปเกี่ยวกับตัวตน</p>';
+  /* Beta dossiers deliberately retain their shared provisional format. */
+  if(p.betaS)return '<p class="dz-type"><b>รูปแบบการตัดสินใจ:</b> อยู่ระหว่างเก็บข้อมูลเพื่อประเมินรูปแบบการตัดสินใจและการตอบสนองต่อแรงกดดัน</p><div class="dz-intel-row"><div><small>สถานะข้อมูล</small><b>PROVISIONAL · BETA PERSONNEL</b></div></div><p class="dz-intel-code">ยังไม่มีการรับรองผลวิเคราะห์รายบุคคล</p>';
+  const vals=Array.from({length:5},(_,i)=>Math.max(0,Math.min(5,Number((p.s||[])[i])||0)));
+  const names=ST, top=vals.indexOf(Math.max.apply(null,vals)), low=vals.indexOf(Math.min.apply(null,vals));
+  const pct=vals.map(v=>Math.round(v/5*100));
+  const angles=vals.map((v,i)=>{const a=-Math.PI/2+i*Math.PI*2/5,r=18+v/5*62;return [90+Math.cos(a)*r,88+Math.sin(a)*r]});
+  const poly=angles.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ');
+  const axes=vals.map((v,i)=>{const a=-Math.PI/2+i*Math.PI*2/5;return '<line x1="90" y1="88" x2="'+(90+Math.cos(a)*80).toFixed(1)+'" y2="'+(88+Math.sin(a)*80).toFixed(1)+'" class="dz-radar-axis"/><text x="'+(90+Math.cos(a)*91).toFixed(1)+'" y="'+(88+Math.sin(a)*91+3).toFixed(1)+'" text-anchor="middle">'+['ACA','PHY','MIL','SOC','WRK'][i]+'</text>'}).join('');
+  const bars=vals.map((v,i)=>'<div class="dz-psy-bar"><span>'+esc(ST[i])+'</span><div><i style="width:'+pct[i]+'%"></i></div><b>'+v.toFixed(1)+'</b></div>').join('');
+  const decision=[
+   'มีแนวโน้มรวบรวมและตรวจสอบข้อมูลก่อนเลือกแนวทาง ความเร็วในการตัดสินใจอาจลดลงเมื่อข้อมูลขัดแย้งกัน',
+   'มีแนวโน้มตอบสนองผ่านการลงมือทำและรักษาจังหวะของภารกิจ ความเสี่ยงคือการเร่งดำเนินการก่อนตรวจสอบเงื่อนไขครบถ้วน',
+   'มีแนวโน้มยึดกรอบคำสั่งและขั้นตอนที่ชัดเจน เหมาะกับภารกิจที่มีสายการควบคุมแน่นอน แต่ควรประเมินการปรับตัวเมื่อคำสั่งเปลี่ยน',
+   'มีแนวโน้มอ่านสถานการณ์ผ่านปฏิสัมพันธ์กับบุคลากรรอบข้าง การประสานทีมเป็นตัวแปรสำคัญต่อการตัดสินใจ',
+   'มีแนวโน้มเน้นการทำงานให้สำเร็จและจัดการงานเป็นลำดับ ความเสี่ยงคือรับภาระหลายส่วนไว้กับตนเองมากเกินไป'
+  ];
+  const pressure=[
+   'เมื่อข้อมูลไม่ครบ ให้ตรวจสอบแหล่งข่าวก่อนยืนยันข้อสรุป',
+   'เมื่อภารกิจยืดเยื้อ ให้กำหนดช่วงพักและจุดตรวจสภาพกำลัง',
+   'เมื่อคำสั่งเปลี่ยน ให้ยืนยันผู้มีอำนาจและลำดับคำสั่งล่าสุด',
+   'เมื่อทีมมีความเห็นต่าง ให้แยกประเด็นงานออกจากความขัดแย้งระหว่างบุคคล',
+   'เมื่อมีงานซ้อนกัน ให้จัดลำดับความสำคัญและกำหนดผู้รับช่วง'
+  ];
+  const kit0=(()=>{try{return G('brKit')(p)||{}}catch(e){return {}}})();
+  const role=(cls(p)||{}).n||'ไม่ระบุสายงาน';
+  const weapon=kit0.wp&&kit0.wp.n||'ไม่พบข้อมูลอาวุธประจำตัว';
+  const ability=kit0.ab&&kit0.ab.n||'ไม่พบข้อมูลทักษะ';
+  const strengths=pr.length?pr.map(esc).join(' · '):'ยังไม่มีบันทึกจุดแข็งเพิ่มเติม';
+  const limits=w.length?w.map(esc).join(' · '):'ยังไม่มีข้อจำกัดที่ยืนยันได้';
+  let specialPanel='';
+  if(is59)specialPanel='<div class="dz-psy-anomaly"><b>PROFILE EXCEPTION / 059</b><div class="dz-countline">IDENTITY <span>UNRESOLVED</span></div><div class="dz-countline">BEHAVIORAL MATCH <span>INCONSISTENT</span></div><p>ไม่อนุญาตให้สร้างข้อสรุปเชิงบุคลิกภาพจากข้อมูลที่ไม่สามารถยืนยันเจ้าของได้ การเลียนแบบและการสวมใช้ข้อมูลประจำตัวให้ถือเป็นความคลาดเคลื่อนของระบบบันทึก ไม่ใช่หลักฐานระบุตัวบุคคล</p></div>';
+  else if(isTally)specialPanel='<div class="dz-psy-anomaly tally"><b>REPEATED OBSERVATION / TALLY</b><div class="dz-countline">COUNT SEQUENCE <span>CONTINUOUS</span></div><div class="dz-countline">SUBJECT RECALL <span>UNVERIFIED</span></div><p>การนับซ้ำปรากฏเป็นรูปแบบคงที่ในบันทึก แต่ไม่ควรแปลผลเป็นความพร้อมรบหรือความผิดปกติของบุคลากร ทุกครั้งที่มีการแก้ไขยอด ให้เก็บจำนวนเดิมไว้ในประวัติการเปลี่ยนแปลง</p></div>';
+  else if(isDev(p))specialPanel='<div class="dz-psy-anomaly archive"><b>OBSERVER PROFILE / ARCHIVE OVERSIGHT</b><div class="dz-countline">OBSERVATION ROLE <span>PHOTOGRAPHIC RECORD</span></div><div class="dz-countline">SELF-RECORD COVERAGE <span>LOW / REVIEW</span></div><p>รูปแบบการทำงานเน้นการสังเกต การจัดเก็บ และการตรวจสอบรายละเอียดจากระยะห่าง รายงานนี้ประเมินความเสี่ยงด้านการควบคุมหลักฐานและการละเว้นบันทึกของผู้ปฏิบัติงานเอง ไม่ใช่ข้อสรุปเกี่ยวกับสภาพจิตใจ</p></div>';
+  return '<div class="dz-psy-layout"><div class="dz-psy-visual"><div class="dz-psy-heading"><b>BEHAVIORAL SIGNATURE</b><small>5-AXIS PERFORMANCE TRACE</small></div><svg viewBox="0 0 180 180" role="img" aria-label="แผนภาพสมรรถนะห้ามิติ"><circle cx="90" cy="88" r="16" class="dz-radar-grid"/><circle cx="90" cy="88" r="32" class="dz-radar-grid"/><circle cx="90" cy="88" r="48" class="dz-radar-grid"/><circle cx="90" cy="88" r="64" class="dz-radar-grid"/>'+axes+'<polygon points="'+poly+'" class="dz-radar-shape"/><circle cx="90" cy="88" r="3" class="dz-radar-dot"/></svg><div class="dz-psy-bars">'+bars+'</div></div><div class="dz-psy-readout"><div><small>DOMINANT INDICATOR</small><b>'+esc(names[top])+'</b><span>'+vals[top].toFixed(1)+' / 5.0</span></div><div><small>LOWEST INDICATOR</small><b>'+esc(names[low])+'</b><span>'+vals[low].toFixed(1)+' / 5.0</span></div></div></div>'+
+   '<h5>01 / ลายเซ็นการตัดสินใจ</h5><p class="dz-type">'+decision[top]+'</p>'+
+   '<h5>02 / การตอบสนองเมื่อถูกกดดัน</h5><p class="dz-type">'+pressure[low]+'</p>'+
+   '<h5>03 / ปัจจัยเฉพาะบุคคล</h5><div class="dz-intel-row"><div><small>สายงานที่ใช้ประเมิน</small><b>'+esc(role)+'</b></div></div><div class="dz-intel-row"><div><small>อุปกรณ์ที่สัมพันธ์กับรูปแบบการทำงาน</small><b>'+esc(weapon)+'</b></div></div><div class="dz-intel-row"><div><small>ทักษะที่ต้องติดตาม</small><b>'+esc(ability)+'</b></div></div>'+
+   '<h5>04 / หลักฐานประกอบ</h5><p class="dz-type"><b>จุดแข็ง:</b> '+strengths+'</p><p class="dz-type"><b>ข้อจำกัด:</b> '+limits+'</p>'+specialPanel+
+   '<div class="dz-intel-warning">ข้อจำกัดการตีความ: แผนภาพคำนวณจากค่าสมรรถนะในเกมและข้อมูลประจำตัวที่มีอยู่เท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์หรือแบบทดสอบบุคลิกภาพ</div>';
  };
  const relationshipText=()=>{
-  const links=[];
-  if(sy)links.push('<div class="dz-intel-row"><div><small>คู่ประสาน / ความไว้วางใจ</small><b>'+esc(nick(sy))+'</b></div><small>บันทึกคู่หู</small></div>');
-  if(rv)links.push('<div class="dz-intel-row"><div><small>คู่แข่งขัน / จุดเสียดทาน</small><b>'+esc(nick(rv))+'</b></div><small>บันทึกคู่ปรับ</small></div>');
-  if(!links.length)links.push('<div class="dz-intel-row"><div><small>สถานะเครือข่าย</small><b>ยังไม่มีคู่ความสัมพันธ์ที่ยืนยันได้</b></div></div>');
-  const mode=h32(p.name+'|network')%5;
-  const reviews=['ความร่วมมือมีแนวโน้มเพิ่มประสิทธิภาพเมื่อแบ่งหน้าที่ก่อนเริ่มภารกิจ','ความสัมพันธ์ที่มีการแข่งขันควรถูกใช้เพื่อกระตุ้นผลงาน ไม่ใช่แทนที่คำสั่ง','ให้ตรวจสอบว่าการส่งต่อข้อมูลระหว่างคู่สัมพันธ์มีผู้รับผิดชอบชัดเจน','ห้ามใช้ระดับความสนิทส่วนบุคคลเป็นเกณฑ์จัดสรรหน้าที่โดยลำพัง','ความเห็นต่างไม่ถือเป็นการไม่ปฏิบัติตามคำสั่ง หากยังอยู่ในกรอบภารกิจ'];
-  const q5line=q5?'บันทึกต่อเนื่อง: มีการเปิดใช้ระบบติดตามรายชื่อในช่วงการฟื้นฟูความทรงจำ':'บันทึกต่อเนื่อง: ยังไม่มีการยืนยันการเชื่อมโยงกับทะเบียนฟื้นฟูรายชื่อ';
-  const anomaly=is59?'ข้อยกเว้น: รายการคู่สัมพันธ์ของรหัส #59 ไม่สามารถใช้ยืนยันตัวบุคคลหรือจำนวนสมาชิกได้':isTally?'ข้อยกเว้น: บทบาทผู้ดูแลการนับไม่ถือเป็นคู่สัมพันธ์เชิงกำลังพล':special?'ข้อยกเว้น: การเข้าถึงเอกสารต้องได้รับอนุมัติแยกจากความสัมพันธ์ส่วนบุคคล':'';
-  return '<p class="dz-type">การทบทวนเครือข่ายนี้อ้างอิงเฉพาะคู่หูและคู่ปรับที่ลงทะเบียนในระบบ SYN/RIV ไม่ใช้ข้อความชีวประวัติหรือข้อสันนิษฐานส่วนบุคคลเป็นหลักฐาน</p>'+links.join('')+
-   '<p class="dz-type"><b>ข้อวิเคราะห์:</b> '+reviews[mode]+'.</p>'+
-   (anomaly?'<p class="dz-type"><b>ข้อยกเว้น:</b> '+anomaly+'</p>':'')+
-   '<div class="dz-intel-warning">การกำกับเครือข่าย: '+q5line+' · ห้ามใช้ข้อมูลความสัมพันธ์แทนการยืนยันตัวตนหรือคำสั่งแต่งตั้ง</div>';
+  /* Beta dossiers keep the existing shared provisional relationship sheet. */
+  if(p.betaS)return '<p class="dz-type">เครือข่ายความสัมพันธ์อยู่ระหว่างรวบรวมข้อมูลสำหรับตัวละคร Beta โดยจะยังไม่สรุปความเชื่อมโยงจนกว่าจะยืนยันข้อมูลรุ่นทดลองครบถ้วน</p><div class="dz-intel-row"><div><small>NETWORK STATUS</small><b>PROVISIONAL · BETA GROUP</b></div></div>';
+  const nodes=[],seen=new Set();
+  const add=(other,kind,direction)=>{
+   if(!other||other.name===p.name)return;
+   const key=other.name+'|'+kind+'|'+direction;if(seen.has(key))return;seen.add(key);
+   nodes.push({other,kind,direction});
+  };
+  if(sy)add(sy,'SYN','OUT');
+  if(rv)add(rv,'RIV','OUT');
+  RGP().forEach(q=>{if(!q||q.name===p.name)return;const a=relOf(q,'SYN'),b=relOf(q,'RIV');if(a&&a.name===p.name)add(q,'SYN','IN');if(b&&b.name===p.name)add(q,'RIV','IN')});
+  const syn=nodes.filter(x=>x.kind==='SYN'),riv=nodes.filter(x=>x.kind==='RIV');
+  const card=x=>'<button class="dz-net-node '+(x.kind==='SYN'?'syn':'riv')+'" data-go="'+esc(x.other.name)+'"><span class="dz-net-code">'+(x.kind==='SYN'?'SYN':'RIV')+' · '+(x.direction==='OUT'?'OUTBOUND':'INBOUND')+'</span><b>'+esc(callOf(x.other))+'</b><small>'+esc(x.other.name)+'</small><em>'+(x.kind==='SYN'?'ประสานงาน / สนับสนุน':'แข่งขัน / แรงเสียดทาน')+'</em></button>';
+  const center='<div class="dz-net-center"><small>SUBJECT PERSONNEL</small><b>'+esc(cs)+'</b><span>'+esc(p.name)+'</span></div>';
+  const graph='<div class="dz-network"><div class="dz-network-count"><span><b>'+syn.length+'</b> SYN LINKS</span><span><b>'+riv.length+'</b> RIV LINKS</span><span><b>'+nodes.length+'</b> TOTAL RECORDS</span></div>'+center+'<div class="dz-network-groups"><section><h5>＋ COORDINATION / SYN</h5>'+(syn.length?syn.map(card).join(''):'<p class="dz-net-empty">ไม่มีคู่ประสานที่ลงทะเบียน</p>')+'</section><section><h5>× FRICTION / RIV</h5>'+(riv.length?riv.map(card).join(''):'<p class="dz-net-empty">ไม่มีคู่ขัดแย้งที่ลงทะเบียน</p>')+'</section></div></div>';
+  const observations=nodes.map(x=>'<div class="dz-net-analysis '+(x.kind==='SYN'?'syn':'riv')+'"><b>'+esc(callOf(x.other))+'</b><small>'+x.kind+' / '+(x.direction==='OUT'?'ระบุโดยบุคลากรเป้าหมาย':'บุคลากรอื่นระบุเป้าหมาย')+'</small><p>'+(x.kind==='SYN'?'ตรวจสอบการแบ่งหน้าที่และการส่งต่อข้อมูลร่วมกัน ความสัมพันธ์นี้เป็นข้อมูลการประสานงาน ไม่ใช่หลักฐานยืนยันความภักดี':'ตรวจสอบจุดที่อาจเกิดความเห็นต่างและกำหนดขอบเขตอำนาจให้ชัดเจน ความขัดแย้งไม่ใช่หลักฐานการไม่ปฏิบัติตามคำสั่ง')+'</p></div>').join('');
+  const conclusion=nodes.length?'เครือข่ายที่ตรวจพบมี '+syn.length+' รายการประสานงาน และ '+riv.length+' รายการขัดแย้ง ให้ใช้รายชื่อที่แสดงเป็นจุดเริ่มต้นในการตรวจสอบ ไม่ใช่คำสั่งจัดกำลัง':'ไม่พบคู่สัมพันธ์ SYN/RIV ที่ยืนยันได้ในทะเบียนปัจจุบัน จึงไม่สร้างรายชื่อหรือความเชื่อมโยงทดแทน';
+  const specialNote=is59?'<div class="dz-intel-warning">ANOMALY 059: ความเชื่อมโยงที่ปรากฏไม่สามารถใช้ยืนยันตัวตนหรือจำนวนสมาชิกในทะเบียนได้</div>':isTally?'<div class="dz-intel-warning">TALLY EXCEPTION: การบันทึกจำนวนไม่ถือเป็นความสัมพันธ์ระหว่างกำลังพล และไม่เพิ่มชื่อที่ไม่มีในทะเบียน</div>':isDev(p)?'<div class="dz-intel-warning">ARCHIVE EXCEPTION: การเข้าถึงภาพและเอกสารต้องตรวจสอบตามสายการครอบครอง ไม่ถือเป็นความสัมพันธ์ส่วนบุคคล</div>':'';
+  return '<p class="dz-type">แผนผังนี้สร้างจากทะเบียน SYN/RIV ที่เชื่อมโยงกับบุคลากรเป้าหมายโดยตรง รวมทั้งรายการที่บุคลากรอื่นระบุถึงเป้าหมาย แสดงเฉพาะความสัมพันธ์ที่มีข้อมูลลงทะเบียน</p>'+graph+'<h5>NETWORK INTERPRETATION / รายงานรายบุคคล</h5>'+(observations||'<p class="dz-net-empty">ไม่มีรายการเชื่อมโยงให้วิเคราะห์</p>')+'<div class="dz-intel-warning">'+conclusion+'</div>'+specialNote;
  };
  const caseText=()=>{
   const mode=h32(p.name+'|case-detail')%6;
@@ -225,7 +260,16 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
   const story=['พบรายการตรวจนับที่ไม่ตรงกับทะเบียนประจำวัน ต้องยืนยันจำนวนจากผู้ควบคุมอีกครั้ง','รายงานเหตุการณ์มีการอ้างถึงบุคคลที่ไม่มีชื่อในบัญชีฉบับส่งมอบ','มีบันทึกการเปลี่ยนแปลงเกรดซึ่งไม่พบผู้อนุมัติในสายบังคับบัญชา','พบร่องรอยการเรียกใช้ callsign ที่ไม่ตรงกับชื่อในทะเบียนฟื้นฟู','มีคำให้การว่าบุคคลดังกล่าวยังอยู่ในพื้นที่ แม้รายงานหลักระบุว่าถอนกำลังแล้ว','พบข้อมูลการส่งต่อหน้าที่ที่ไม่ระบุผู้รับช่วงอย่างชัดเจน'];
   return '<div class="dz-intel-row"><div><small>CASE DESIGNATION</small><b>'+esc(titles[mode])+'</b></div></div><p class="dz-type"><b>ประเด็นตรวจสอบ:</b> '+story[(mode+h32(p.name+'|story-lead'))%story.length]+'</p><p class="dz-type">'+esc(leads[mode])+'. รายการอ้างอิงที่ต้องตรวจเทียบ: <b>'+esc(weapon)+'</b> และ <b>'+esc(ability)+'</b> โดยยังไม่ถือเป็นหลักฐานว่ามีการกระทำผิดหรือความบกพร่อง</p><div class="dz-intel-row"><div><small>แนวทางดำเนินการ</small><b>'+esc(actions[(mode+h32(p.name+'|next-action'))%actions.length])+'</b></div></div><div class="dz-intel-warning">สถานะคดี: เปิดตรวจสอบ · บันทึกสมมติภายในจักรวาลเกม · ยังไม่มีการระบุผู้รับผิด</div>';
  };
- const addIntel=(label,key,gate,code,body)=>papers.push([label,gate.open?`<section class="dz-intel"><div class="dz-intel-top"><b>${code}</b><span>CLEARANCE: ${gate.level}</span></div>${body()}</section>`:lockedPaper(label,gate,code)]);
+ const addIntel=(label,key,gate,code,body)=>{
+  let content='';
+  if(gate.open){
+   try{content=body()}catch(err){
+    console.warn('[Game49 dossier] supplemental page failed:',label,p.name,err);
+    content='<div class="dz-intel-warning">เอกสารฉบับนี้ไม่สามารถแสดงผลได้ในขณะนี้ · แฟ้มบุคลากรหลักยังใช้งานได้ · กรุณาตรวจสอบบันทึกข้อผิดพลาด</div>';
+   }
+  }
+  papers.push([label,gate.open?`<section class="dz-intel"><div class="dz-intel-top"><b>${code}</b><span>CLEARANCE: ${gate.level}</span></div>${content}</section>`:lockedPaper(label,gate,code)]);
+ };
  addIntel('แฟ้มคดีค้าง', 'case',caseGate,'UNRESOLVED CASE FILE',caseText);
  addIntel('ข่าวกรองความสัมพันธ์','relationship',relGate,'RELATIONSHIP INTELLIGENCE',relationshipText);
  addIntel('ประวัติทางจิตวิทยา','psych',psychGate,'PSYCHOLOGICAL PROFILE',psychText);
@@ -267,9 +311,20 @@ const _show=G('show');if(typeof _show!=='function')return;
 const single=()=>{const O=G('O')||{};return !O.view||O.view==='single'};
 let lastName='';
 const ns=function(i){const y0=window.scrollY,stH=(document.getElementById('stage')||{}).offsetHeight||0,st0=document.getElementById('stage');if(st0&&stH)st0.style.minHeight=stH+'px';const r=_show.apply(this,arguments);requestAnimationFrame(()=>{if(st0)st0.style.minHeight='';if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,y0)});try{if(!single()||localStorage.getItem('dzOff')==='1')return r;const stage=document.getElementById('stage'),view=G('view')||[],p=view.find(v=>v.i===i);if(!stage||!p)return r;
- const e=stage.querySelector('.entry');if(e)e.classList.add('dz-orig');const el=folder(p,e);stage.insertBefore(el,stage.firstChild);
+ const e=stage.querySelector('.entry');if(e)e.classList.add('dz-orig');let el;
+ try{el=folder(p,e)}catch(folderErr){
+  console.error('[Game49 dossier] full folder renderer failed; using recovery folder:',p&&p.name,folderErr);
+  const safe=(v)=>String(v==null?'—':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  el=document.createElement('section');el.className='dz dz-recovery';el.setAttribute('aria-label','แฟ้มของ '+safe(p&&p.name));
+  const recoveryPages=[
+   ['ประจำตัว','<div class="dz-id"><div class="dz-ph"><img src="'+safe(p&&p.img||'')+'" alt=""></div><dl><dt>PERSONNEL</dt><dd>'+safe(p&&p.name)+'</dd><dt>CALLSIGN</dt><dd>'+safe(p?callOf(p):'—')+'</dd><dt>STATUS</dt><dd>RECOVERY MODE</dd></dl></div>'],
+   ['สถานะระบบ','<div class="dz-intel"><div class="dz-intel-top"><b>DOSSIER RECOVERY</b><span>LOCAL FALLBACK</span></div><p class="dz-type">ระบบแสดงผลแฟ้มฉบับสำรอง เนื่องจากมีข้อผิดพลาดในตัวสร้างเอกสารฉบับเต็ม ข้อมูลตัวละครหลักยังคงอยู่</p><div class="dz-intel-warning">โปรดเปิด Console เพื่อตรวจสอบข้อผิดพลาดที่บันทึกไว้</div></div>']
+  ];
+  el.innerHTML='<div class="dz-fold"><div class="dz-tab">'+safe(p?callOf(p):'PERSONNEL')+'</div><div class="dz-stack">'+recoveryPages.map((x,i)=>'<article class="dz-p" data-i="'+i+'" '+(!i?'data-on':'')+'><div class="dz-h"><span>'+x[0]+'</span><small>RECOVERY · '+(i+1)+'/2</small></div>'+x[1]+'</article>').join('')+'</div><nav class="dz-tabs">'+recoveryPages.map((x,i)=>'<button data-p="'+i+'" class="'+(!i?'on':'')+'">'+x[0]+'</button>').join('')+'</nav><div class="dz-cover"><b>ลับ</b><small>RECOVERY MODE</small><span class="dz-stamp">CLASSIFIED</span></div></div>';
+ }
+ stage.insertBefore(el,stage.firstChild);
  if(p.name===lastName||document.body.classList.contains('perf')||matchMedia('(prefers-reduced-motion: reduce)').matches)el.classList.add('open','now');else requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('open')));
- lastName=p.name;wire(el,p);document.body.classList.add('dz-on')}catch(err){console.warn('dossier',err)}return r};
+ lastName=p.name;try{wire(el,p)}catch(wireErr){console.error('[Game49 dossier] folder interaction wiring failed:',p&&p.name,wireErr)}document.body.classList.add('dz-on')}catch(err){console.warn('dossier',err)}return r};
 try{window.show=ns;show=ns}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#favBtn')){const el=document.querySelector('#stage .dz');el&&setTimeout(()=>syncFav(el),30)}},true);
 window.DZ={off:v=>{try{localStorage.setItem('dzOff',v?'1':'0')}catch(e){}location.reload()}};
@@ -305,6 +360,51 @@ body.dz-on .acts,body.dz-on #app>.explain,body.dz-on #app .legend:not(.dz-key .l
 .dz-army{background:#3f5a2e}.dz-sth{background:#1f4f7a}.dz-p48{background:#4b5563}.dz-fem{background:#7a2f55}.dz-sec{background:#1f1f24}.dz-red{color:#b3261e}.dz-id{position:relative}.dz-dvs{position:absolute;right:6px;top:40%;transform:rotate(-12deg);border:2px solid #b3261e;color:#b3261e;font:700 12px/1.2 sans-serif;padding:3px 6px;opacity:.07;transition:opacity .4s;pointer-events:none;z-index:3}.dz-id:hover .dz-dvs,.dz-id:active .dz-dvs{opacity:.55}.dz-un{display:block;margin-top:2px;font-size:.62em;letter-spacing:.06em;opacity:.65;font-weight:600}.dz-lc{font-size:13px;opacity:.8;margin:0 0 10px}.dz-ld{border:1px solid #0000001f;background:#00000008;border-radius:4px;padding:10px 12px;margin:0 0 12px}.dz-lh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.dz-lh>span{font-size:26px;width:40px;height:40px;display:grid;place-items:center;background:#0000000f;border-radius:4px}.dz-lh small{display:block;font-size:11px;opacity:.65;letter-spacing:.04em}.dz-lh b{font-size:16px}.dz-ls{font-size:12.5px;padding:6px 8px;background:#1f2a1f0d;border-left:3px solid #8a6d3b;margin:0 0 8px}.dz-ld p{margin:6px 0;font-size:14px;line-height:1.6}.dz-sq{margin:12px 0 4px;padding:8px 10px;border:1px dashed #0000003a;border-radius:4px;background:#0000000a}.dz-sqh{font-size:12px;letter-spacing:.06em;opacity:.8;margin-bottom:6px}.dz-sqt{font-size:11px;opacity:.6;margin:6px 0 2px}.dz-sqr{display:grid;grid-template-columns:28px 54px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:4px;padding:3px 4px;cursor:pointer;color:inherit}.dz-sqr:hover{background:#0000000d}.dz-sqr.me{background:#f59e0b26}.dz-sqr img{width:28px;height:28px;object-fit:cover;border-radius:3px}.dz-sqc{font-size:11.5px;font-weight:700;white-space:nowrap}.dz-sqr b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dz-sqr small{font-size:11px;opacity:.65}.dz-vx{margin:10px 0;padding:8px 10px;border-left:3px solid #8a6d3b;background:#0000000d}.dz-vh{font-size:11px;letter-spacing:.05em;opacity:.7;margin-bottom:4px}.dz-vx p{margin:6px 0;font-size:13px;line-height:1.55}.dz-vx .lk{opacity:.5;font-style:italic}
 .dz-dialS{max-width:150px;margin:auto;transform:scale(.9)}
 .dz-grade{text-align:center;color:var(--red);border:3px double var(--red);padding:4px 10px;transform:rotate(7deg);font-family:"Special Elite",monospace}.dz-grade small{display:block;font-size:9px;letter-spacing:.2em}.dz-grade b{font-size:34px;line-height:1}.dz-grade span{display:block;font-size:12px}
+
+.dz-network{margin:12px 0;padding:10px;border:1px solid #343b3d;background:linear-gradient(145deg,#e4e0d4,#f2ecdd);font-family:"Special Elite","Sarabun",monospace}
+.dz-network-count{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}
+.dz-network-count span{padding:6px 3px;text-align:center;border:1px solid #0002;background:#00000008;font-size:9px;color:#56534b}
+.dz-network-count b{display:block;font-size:19px;color:#292d2e}
+.dz-net-center{width:max-content;max-width:100%;margin:0 auto 12px;padding:9px 18px;text-align:center;border:2px solid #343b3d;background:#d2c8ad;box-shadow:3px 3px 0 #343b3d}
+.dz-net-center small,.dz-net-center span{display:block;font-size:9px;opacity:.7}
+.dz-net-center b{display:block;font-size:16px}
+.dz-network-groups{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dz-network-groups section{min-width:0;border-top:3px solid #607d52;padding-top:6px}
+.dz-network-groups section+section{border-color:#a33b32}
+.dz-network-groups h5{font-size:10px;letter-spacing:.04em;margin:2px 0 7px}
+.dz-net-node{display:flex;flex-direction:column;width:100%;margin:0 0 6px;padding:7px;text-align:left;border:1px solid #607d52;border-left:4px solid #607d52;background:#f6f1e5;color:#262626;font:inherit;cursor:pointer}
+.dz-net-node.riv{border-color:#a33b32}
+.dz-net-node b{font-size:13px}.dz-net-node small{font:10px "Sarabun",sans-serif;opacity:.72;overflow-wrap:anywhere}
+.dz-net-node em{font:10px "Sarabun",sans-serif;font-style:normal;margin-top:3px}
+.dz-net-code{font-size:8px;letter-spacing:.08em;opacity:.7}
+.dz-net-empty{padding:9px;border:1px dashed #7778;font:12px "Sarabun",sans-serif;opacity:.7}
+.dz-net-analysis{margin:7px 0;padding:8px 10px;border-left:4px solid #607d52;background:#607d5210}
+.dz-net-analysis.riv{border-color:#a33b32;background:#a33b320c}
+.dz-net-analysis b{font-size:13px}.dz-net-analysis small{float:right;font-size:9px;opacity:.65}
+.dz-net-analysis p{font:12px/1.55 "Sarabun",sans-serif;margin:5px 0 0}
+.dz-psy-layout{margin:10px 0;padding:10px;border:1px solid #333;background:#e3e0d6}
+.dz-psy-visual{display:grid;grid-template-columns:180px 1fr;gap:8px;align-items:center}
+.dz-psy-heading{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid #343b3d;padding-bottom:5px}
+.dz-psy-heading b{font:12px "Special Elite",monospace;letter-spacing:.06em}.dz-psy-heading small{font:9px "Special Elite",monospace;opacity:.6}
+.dz-psy-visual svg{width:100%;max-width:190px;overflow:visible}
+.dz-radar-grid{fill:none;stroke:#7778;stroke-width:.8}.dz-radar-axis{stroke:#7779;stroke-width:.8}
+.dz-psy-visual svg text{font:7px "Special Elite",monospace;fill:#555}
+.dz-radar-shape{fill:#71845b44;stroke:#405b35;stroke-width:2}.dz-radar-dot{fill:#a33b32}
+.dz-psy-bars{display:grid;gap:6px}
+.dz-psy-bar{display:grid;grid-template-columns:55px 1fr 25px;gap:5px;align-items:center;font:10px "Sarabun",sans-serif}
+.dz-psy-bar>div{height:8px;background:#0002;border:1px solid #0001}.dz-psy-bar i{display:block;height:100%;background:#657b50}
+.dz-psy-bar b{text-align:right;font:10px "Special Elite",monospace}
+.dz-psy-readout{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.dz-psy-readout>div{padding:7px;border:1px solid #0003;background:#00000008}
+.dz-psy-readout small,.dz-psy-readout b,.dz-psy-readout span{display:block}
+.dz-psy-readout small{font:9px "Special Elite",monospace;opacity:.65}.dz-psy-readout b{font-size:13px}.dz-psy-readout span{font:10px "Special Elite",monospace}
+.dz-psy-anomaly{margin:10px 0;padding:10px;border:2px dashed #6b493b;background:#d8cdb8;font:12px "Special Elite","Sarabun",monospace}
+.dz-psy-anomaly b{display:block;color:#8d211b;letter-spacing:.08em}
+.dz-psy-anomaly p{font:12px/1.6 "Sarabun",sans-serif;margin:8px 0 0}
+.dz-psy-anomaly.archive{border-style:double}.dz-psy-anomaly.tally{background:repeating-linear-gradient(0deg,#e8dfcb 0 18px,#6b493b12 18px 19px)}
+.dz-countline{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dotted #0005;font-size:10px}
+.dz-countline span{font-weight:bold}
+@media(max-width:420px){.dz-network-groups{grid-template-columns:1fr}.dz-psy-visual{grid-template-columns:140px 1fr}.dz-psy-visual svg{max-width:145px}.dz-psy-bar{grid-template-columns:45px 1fr 22px}}
 .dz-intel{border:1px solid #242424;padding:10px;background:repeating-linear-gradient(0deg,#e8e1d2 0 25px,#0000000a 25px 26px);font-family:"Special Elite","Sarabun",monospace}.dz-intel-top{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:2px solid #242424;padding-bottom:7px;margin-bottom:10px;font-size:12px;letter-spacing:.06em}.dz-intel-top b{color:#9b211c}.dz-intel-top span{font-size:10px}.dz-intel-row{padding:9px 2px;border-bottom:1px dashed #0004;display:grid;grid-template-columns:1fr;gap:6px}.dz-intel-row>div{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.dz-intel-row small{font-size:10px;opacity:.72}.dz-intel-row b{font-size:11px;text-align:right}.dz-redact{display:block;width:var(--bar,68%);height:13px;background:#171717;border-radius:1px;transform:scaleX(0);transform-origin:left center;opacity:.95}.dz-redact.long{width:96%;height:15px}.dz-intel-code{font-size:9px;letter-spacing:.06em}.dz-intel-warning{margin-top:12px;padding:7px;border:1px solid #9b211c;color:#8e211b;font-size:10px;line-height:1.6}.dz-intel.root{border:2px solid #242424;box-shadow:inset 0 0 0 4px #24242418}.dz-intel.root .dz-intel-top{font-size:13px}.dz-intel.root .dz-intel-top b{font-size:15px}.dz.open .dz-p[data-i="2"][data-on] .dz-redact{animation:dzRedact .48s cubic-bezier(.2,.8,.2,1) var(--delay,0s) forwards}@keyframes dzRedact{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}.dz.now .dz-redact{transform:scaleX(1)}.dz-intel{position:relative;overflow:hidden}.dz-classified-stamp{position:absolute;z-index:3;top:43px;right:10px;transform:rotate(-11deg);border:5px double #9b211c;color:#9b211c;background:#e8e1d2e8;padding:8px 13px 6px;text-align:center;font-family:"Special Elite","Sarabun",monospace;font-size:25px;font-weight:900;line-height:1.05;letter-spacing:.08em;box-shadow:0 1px 0 #9b211c,0 0 0 2px #9b211c55;pointer-events:none}.dz-classified-stamp small{font-size:9px;letter-spacing:.12em}.dz-intel.anomaly-59{border:3px double #171717;background:repeating-linear-gradient(0deg,#e8e1d2 0 23px,#8d211b12 23px 24px);box-shadow:inset 0 0 0 5px #17171722,0 0 0 1px #9b211c}.dz-intel.anomaly-59:after{content:"59";position:absolute;right:10px;bottom:12px;font:900 76px/1 "Special Elite",monospace;color:#9b211c;opacity:.07;transform:rotate(-90deg);pointer-events:none}.dz-intel.anomaly-tally{border:2px dashed #66543c;background:repeating-linear-gradient(0deg,#eee5d1 0 24px,#66543c12 24px 25px);box-shadow:inset 0 0 0 5px #66543c18}.dz-intel.anomaly-tally:after{content:"นับอีกครั้ง  นับอีกครั้ง  นับอีกครั้ง";position:absolute;left:-18px;bottom:18px;white-space:nowrap;font:italic 15px "Mali","Sarabun",cursive;color:#66543c;opacity:.13;transform:rotate(-5deg);pointer-events:none}.dz-intel.root .dz-redact{background:#090909}.dz-type{font-size:14px;line-height:1.75;margin:0 0 12px}
 .dz-memo{position:relative;margin:14px 2px 0;padding:16px 14px 10px;background:#fffbea;box-shadow:0 3px 10px #0003;transform:rotate(-1deg)}.dz-memo.r{background:#fff4f2;border-left:4px solid var(--red)}
 .dz-hand{font-family:"Mali","Sarabun",cursive;font-size:14px;line-height:1.8;margin:0;color:#1e2a44}
