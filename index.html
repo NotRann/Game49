@@ -1021,7 +1021,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
   </div>
 </aside>
 <div class="intro brief" id="intro">
-  <div class="cls top">เกม 49 · รุ่น 49</div>
+  <div class="cls top">PCM Game · รุ่น 49</div>
   <div class="term">
     <div class="term-h"><span id="bhd">ระบบข่าวกรองผู้สมัคร</span><span id="clock">--:--:--</span></div>
     <pre class="log" id="log" aria-live="polite"></pre>
@@ -1030,7 +1030,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
     <button class="start b-go" id="start">▶ เปิดแฟ้ม</button>
     <p class="skip" id="skip">แตะเพื่อข้าม</p>
   </div>
-  <div class="cls bot">เกม 49 · รุ่น 49 · ทุกโหมด ทุกตัวละคร</div>
+  <div class="cls bot">PCM Game · รุ่น 49 · ทุกโหมด ทุกตัวละคร</div>
 </div>
 <div class="app" id="app">
 <div class="tabs" role="tablist"><button role="tab" data-c="ง">ทุน ทบ. <small></small></button><button role="tab" data-c="จ">ทุน สธ. <small></small></button><button role="tab" data-c="ญ">หญิงแห่ง 49 <small></small></button><button role="tab" data-c="β">🧪 BETA <small></small></button><button role="tab" data-c="ลับ" id="secTab" hidden>🕵️ ตัวลับ <small></small></button></div>
@@ -1525,7 +1525,7 @@ async function makeCardImage(p){
     x.fillStyle=ink;ls.forEach((l,i)=>x.fillText(l,bx+28,by+104+i*lh));
   });
   // footer
-  x.font=`600 26px "${F}"`;x.fillStyle=cream?acc:ink;x.globalAlpha=.85;x.textAlign='left';x.fillText('เกม 49',64,H-48);
+  x.font=`600 26px "${F}"`;x.fillStyle=cream?acc:ink;x.globalAlpha=.85;x.textAlign='left';x.fillText('PCM Game',64,H-48);
   x.textAlign='right';x.font='500 22px Oswald';x.fillText('S 5.0 · A 4.0+ · B 3.5+ · C 3.0+ · D 2.0+ · E <2',W-64,H-50);x.globalAlpha=1;x.textAlign='left';
   return c;
 }
@@ -7302,7 +7302,7 @@ async function p2Finale(replay){const o=document.createElement('div');o.classNam
  async function end(force){if(fin)return;fin=true;clearInterval(eraser);o.remove();const s=p2S(),E=force||(s.kept?'B':'A');
   if(E==='C'){await p2Say(['he stops writing too.','he sits in the empty line.',{t:"it's okay. I'm used to it.",q:1}],[['count again',1]]);return}
   say(String(hxN()+1));if(E==='A'){await p2Say(['...'+hxN()+', '+(hxN()+1)+'. All present.','Ittiphat is waiting outside the storage room door.','he hands Pachara the tape. Pachara laughs.',{t:'count me too.',q:1}]);}else{await p2Say(['...'+hxN()+', '+(hxN()+1)+'. All present.','but one mask is still on its hook.',{t:"there's still one more.",q:1}])}
-  const S=p2S();S.act=6;S.ending=E;S.doneAt=Date.now();delete S.replay;p2W(S);if(E==='A'){try{localStorage.setItem('hxEx','1')}catch(e){}}if(P2H){P2H.o.stop();P2H=null}document.title='เกม 49'}}
+  const S=p2S();S.act=6;S.ending=E;S.doneAt=Date.now();delete S.replay;p2W(S);if(E==='A'){try{localStorage.setItem('hxEx','1')}catch(e){}}if(P2H){P2H.o.stop();P2H=null}document.title='PCM Game'}}
 /* epilogue + pachara card line */
 function p2Epi(){const s=p2S();if(s.act<5)return;try{const P=RGP.find(p=>p.name===P2_PAC);if(P&&P.notes&&!P.p2h){P.p2h=1;P.notes.cons=P.notes.cons.map(c=>c.startsWith('ถ้าไม่ใช่เพื่อน')?'heard.':c)}}catch(e){}
  if(s.ending==='A'&&Date.now()<s.doneAt+P2_DAY&&!document.getElementById('p2ep')){const d=document.createElement('div');d.id='p2ep';d.className='p2-ep';d.innerHTML='<img src="img/x08.png?v=1" alt=""><span><b>All present. '+(hxN()+1)+'/'+(hxN()+1)+'.</b><small>found you.</small></span>';const h=document.getElementById('annBan')||document.getElementById('winBan')||document.querySelector('header');h&&h.after(d)}}
@@ -8932,14 +8932,14 @@ setTimeout(argBrawl,4000);document.addEventListener('visibilitychange',()=>{if(!
  const el=document.getElementById('liveV');const draw=()=>{let L=[];try{L=r.peers()||[]}catch(e){}const n=Math.max(1,L.filter(p=>!p.kind||p.kind!=='agent').length);el.textContent='🟢 '+n+' คนกำลังดูอยู่';el.hidden=false};
  try{r.presence&&r.presence({w:1})}catch(e){}r.onPeers(draw,()=>{el.hidden=true});draw()}catch(e){}})();
 </script>
-<script src="v27.js?v=10"></script>
+<script src="v27.js?v=11"></script>
 <script src="tcg.js?v=11"></script>
 <script src="home.js?v=15"></script>
 <script src="nh.js?v=6"></script>
 <script src="ops.js?v=1"></script>
 <script src="npk.js?v=2"></script>
 <script src="dz_lines.js?v=1"></script><script src="dz_bio.js?v=2"></script><script src="dz_bio2.js?v=1"></script><script src="dz_long.js?v=1"></script><script src="dz_kit.js?v=1"></script>
-<script src="beta.js?v=3"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=23"></script><script src="dz_extra.js?v=1"></script>
+<script src="beta.js?v=4"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=24"></script><script src="dz_extra.js?v=1"></script>
 <script src="audio.js?v=7"></script><script src="manual.js?v=1"></script>
 </body>
 </html>
