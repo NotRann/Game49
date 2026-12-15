@@ -1,4 +1,4 @@
-/* เกม 49 · v2.7 "ร่าง" update (11 Dec 2026)
+/* PCM Game · v2.7 "ร่าง" update (11 Dec 2026)
    forms on classmate tiles · 13 new forms · Grader · Tally · quests · quest board · daily free form · mastery
    rivals & synergies for all 58 · versus screen · AI focus · Team Brawl (big map) · advent calendar · he.exe link */
 (function(){
@@ -719,7 +719,7 @@ try{const _mb=menuBtns;menuBtns=function(){return Object.assign(_mb.apply(this,a
   mQB:`<button class="ar-btn mv-c" id="mQB"><span class="ic">📜</span><span>กระดานเควสต์ร่าง<small>ทุกร่างลับได้จากเควสต์ · ⭐ Mastery · 🌟 ร่างฟรีวันนี้</small></span></button>`,
   mTB2:`<button class="ar-btn mv-c" id="mTB2"><span class="ic">👥</span><span>Team Brawl 2v2<small>ลงสนามพร้อมกันทุกลูก · แมพใหญ่ ×3.5 · มินิแมพ</small></span></button>`,
   mTB3:`<button class="ar-btn mv-c" id="mTB3"><span class="ic">👥</span><span>Team Brawl 3v3<small>6 ลูกพร้อมกัน · แมพใหญ่ ×3.5</small></span></button>`,
-  mQ1:`<button class="ar-btn mv-c" id="mQ1" onclick="menu('battle')"><span class="ic">🃏</span><span>เกม 49<small>การ์ดเพื่อนรุ่น · Brawl · ร่าง · ทุกอย่างเริ่มจากตัวเลข</small></span></button>`,
+  mQ1:`<button class="ar-btn mv-c" id="mQ1" onclick="menu('battle')"><span class="ic">🃏</span><span>PCM Game<small>การ์ดเพื่อนรุ่น · Brawl · ร่าง · ทุกอย่างเริ่มจากตัวเลข</small></span></button>`,
   mLastInk:`<button class="ar-btn mv-c" id="mLastInk" onclick="location.href='lastink.html'"><span class="ic">🖋</span><span>หมึกสุดท้าย · THE LAST INK<small>เกมไอเดิลเล่าเรื่อง · ปลุกเพื่อน สำรวจ ตามหาคนหลง · เล่นต่อแม้ปิดแท็บ</small></span></button>`,
   mRecap:`<button class="ar-btn mv-c" id="mRecap"><span class="ic">📖</span><span>เรื่องที่ผ่านมา<small>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย (เท่าที่เล่นถึง)</small></span></button>`,
   mAdv:advDay()?`<button class="ar-btn mv-c" id="mAdv"><span class="ic">🗓️</span><span>ปฏิทินคริสต์มาส<small>เปิดวันละช่อง · 1–25 ธ.ค.</small></span></button>`:''})};
@@ -817,7 +817,7 @@ function storyQ(){const X=ext();let hx=0;try{hx=hxProg().n||0}catch(e){}const q5
  return [{done:brawls>0,p:`Brawl ${brawls} แมตช์ · ร่าง ${un}/${all.length}`},{done:hx>=6,p:`คืน ${Math.min(hx,5)}/5${hx>=6?' · จบแล้ว':''}`},
   {done:kdE>0,p:`บทที่ ${X.kd1.ch||0}/6 · ฉากจบ ${kdE}/11`},{done:ltE>0,p:`องก์ ${lt.act||1}/4 · ชื่อคืน ${lt.reunion||0}/40`},{done:(q5.held||0)>=(q5.tot||58)||!!q5.end,p:q5.tot?`ตื่น ${q5.held}/${q5.tot} · ส่งปากกา ${q5.vig||0} ครั้ง`:'ยังไม่เริ่ม'}]}
 function storyDash(){const body=document.getElementById('arBody');if(!body||!document.getElementById('mRecap')||body.querySelector('.sq-bar'))return;const g=body.querySelector('.mv-g');if(!g)return;
- const Qs=storyQ();const L=['เกม 49','he.exe','Kardia','ด้ายสุดท้าย','หมึกสุดท้าย'];
+ const Qs=storyQ();const L=['PCM Game','he.exe','Kardia','ด้ายสุดท้าย','หมึกสุดท้าย'];
  const bar=document.createElement('div');bar.className='sq-bar';bar.innerHTML=Qs.map((q,i)=>`<span class="${q.done?'ok':''}"><i>${q.done?'●':'○'}</i><b>Q${i+1}</b><small>${L[i]}</small></span>`).join('<u></u>');g.parentNode.insertBefore(bar,g);try{tallySlot(bar)}catch(e){}
  [...g.querySelectorAll('.mv-s')].forEach(h=>{const m=/^Q(\d)/.exec(h.textContent.trim());if(!m)return;const k=+m[1]-1,q=Qs[k];
   const pi=[null,0,0,2,3][k];const prev=pi!=null&&!Qs[pi].done&&!q.done;h.insertAdjacentHTML('beforeend',`<span class="sq-p">${q.done?'✅ ':''}${q.p}${prev?` · 💡 แนะนำเล่น Q${pi+1} ก่อน`:''}${k===1?' · เรื่องคู่ขนาน':''}</span>`)})}
@@ -839,7 +839,7 @@ function foilOpen(p){if(!p)return;const k=foilKind(p),st=(()=>{try{return stars(
   <div class="fo-k">${KL[k]}${st?' · '+'⭐'.repeat(st):''}</div><i class="fo-holo"></i><i class="fo-glare"></i></div>
  <div class="fo-f fo-back"><h4>${esc(p.name)}</h4>${(p.s||[]).map((v,i)=>`<div class="fo-st"><span>${esc(L[i]||'')}</span><u><i style="width:${Math.max(0,Math.min(10,v))*10}%"></i></u><b>${(+v).toFixed(1)}</b></div>`).join('')}
   ${riv?`<p>⚔️ คู่ปรับ · <b>${fn(riv)}</b></p>`:''}${syn?`<p>♥ คู่หู · <b>${fn(syn)}</b></p>`:''}
-  ${pros.length?`<ul>${pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="fo-k">เกม 49 · CLASS 49</div><i class="fo-holo"></i><i class="fo-glare"></i></div></div></div>
+  ${pros.length?`<ul>${pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="fo-k">PCM Game · CLASS 49</div><i class="fo-holo"></i><i class="fo-glare"></i></div></div></div>
  <p class="fo-h">เอียงเครื่องหรือลากเพื่อดูประกาย · แตะเพื่อพลิก</p><button class="fo-x" aria-label="ปิด">✕</button></div>`;
  document.body.appendChild(o);const c=o.querySelector('.fo-c');let fl=0,rx=0,ry=0,tx=0,ty=0,raf=0,live=1,drag=0,moved=0,sx=0,sy=0;
  const set=(x,y)=>{tx=Math.max(-1,Math.min(1,x));ty=Math.max(-1,Math.min(1,y))};
