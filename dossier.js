@@ -74,32 +74,15 @@ const bx=p=>{const V=window.DZ_VAR||{},B=window.DZ_BIO||{},B3=window.DZ_B3||{},f
  return o};
 const mx=p=>{const B3=window.DZ_B3||{},k=B3[p.name]?p.name:p.name.split(' ')[0];return (window.DZ_VAR||{})[p.name]?null:(B3[k]||[])[1]};
 const roster=p=>is48(p)?['PCM48','รุ่นพี่ PCM48 ที่กลับมาช่วยรุ่นน้อง','p48']:p.secret&&baseOf(p)===p.name?['แฟ้มลับ','แฟ้มที่ไม่อยู่ในทะเบียนปกติ','sec']:p.cat==='จ'?['ทุน สธ.','นักเรียนทุนกระทรวงสาธารณสุข','sth']:p.cat==='ญ'?['หญิงแห่ง 49','หนึ่งในหญิงแห่งรุ่น 49','fem']:['ทุน ทบ.','นักเรียนทุนกองทัพบก','army'];
-const classifiedIntel=p=>{
- const ordinary=[
-  ['PREVIOUS ASSIGNMENT','TRANSFER HISTORY','PRIORITY: SEALED'],
-  ['INTERNAL DESIGNATION','SECONDARY IDENTIFIER','REFERENCE: WITHHELD'],
-  ['INTELLIGENCE ASSESSMENT','BEHAVIOURAL REVIEW','ANALYST COPY: RESTRICTED'],
-  ['UNREGISTERED INCIDENT','FIELD EXCEPTION','WITNESS RECORD: SEALED'],
-  ['CLEARANCE HISTORY','AUTHORIZATION TRACE','ORIGIN: REDACTED'],
-  ['ARCHIVED CORRESPONDENCE','UNLISTED CONTACT','ROUTING DATA: WITHHELD'],
-  ['COMMAND REVIEW','SPECIAL HANDLING NOTE','DISTRIBUTION: LIMITED']
- ];
- const root=[
-  ['ROOT-LEVEL CLEARANCE','ACCESS AUTHORIZATION','AUTHORITY: [REDACTED]'],
-  ['SEALED TRANSFER RECORD','RESTRICTED ARCHIVE','DESTINATION: [REDACTED]'],
-  ['INTERNAL REVIEW','COMMAND OVERRIDE','REVIEWING OFFICER: [REDACTED]'],
-  ['UNREGISTERED INCIDENT','EXCEPTION REPORT','INCIDENT INDEX: [REDACTED]'],
-  ['SECONDARY AUTHORIZATION','ACCESS TRACE','CREDENTIAL: [REDACTED]'],
-  ['UNKNOWN CONTACT','INTERCEPT SUMMARY','SOURCE: [REDACTED]'],
-  ['FINAL DISPOSITION','SEALED DIRECTIVE','ORDERING AUTHORITY: [REDACTED]'],
-  ['RESTRICTED ANNEX','SUPPLEMENTAL RECORD','CONTENTS: [REDACTED]'],
-  ['ARCHIVE LOCK','REVIEW DENIAL','BASIS: [REDACTED]']
- ];
- const special=isDev(p),items=special?root:ordinary,seed=h32(p.name);
- const count=special?root.length:3+(seed%3),picked=[];
- for(let i=0;i<count;i++)picked.push(items[(seed+i*3)%items.length]);
- const rows=picked.map((a,i)=>'<div class="dz-intel-row"><div><small>'+a[0]+'</small><b>'+a[1]+'</b></div><span class="dz-redact '+(special?'long':'')+'" style="--delay:'+((i*.14).toFixed(2))+'s" aria-label="ข้อมูลถูกปกปิด"></span><small class="dz-intel-code">'+a[2]+'</small></div>').join('');
- return '<div class="dz-intel '+(special?'root':'')+'"><div class="dz-intel-top"><b>'+(special?'ROOT-LEVEL RESTRICTION':'RESTRICTED INTELLIGENCE')+'</b><span>'+(special?'CLEARANCE: ROOT':'EYES ONLY')+'</span></div><p class="dz-type">'+(special?'ACCESS RESTRICTED BY ORDER OF CENTRAL AUTHORITY. UNAUTHORIZED REVIEW WILL BE LOGGED.':'Supplemental records recovered from restricted archives. Source material and identifying details remain sealed.')+'</p>'+rows+(special?'<div class="dz-intel-warning">NOTICE: CERTAIN SECTIONS REMAIN INACCESSIBLE EVEN TO SENIOR PERSONNEL.</div>':'<div class="dz-intel-warning">PARTIAL DECLASSIFICATION ONLY · FURTHER ACCESS NOT AUTHORIZED</div>')+'</div>';
+const classifiedAssessment=p=>{
+ const special=isDev(p),[t,l]=idx(p.s||[]),r=roster(p),cl=cls(p),pr=pros(p),w=weak(p),sy=relOf(p,'SYN'),rv=relOf(p,'RIV'),has=!!(p.s&&p.s.length);
+ const top=has?ST[t]:'ข้อมูลสมรรถนะยังไม่ครบ',low=has?ST[l]:'รอการประเมินเพิ่มเติม',role=cl.n||r[1];
+ const rows=special?[['ROOT ACCESS REVIEW','PERSONNEL IDENTITY','IDENTITY TRACE: [REDACTED]'],['ARCHIVE CUSTODIANSHIP','PHOTOGRAPHIC RECORDS','SOURCE INDEX: [REDACTED]'],['UNVERIFIED AUTHORITY','CLEARANCE EXCEPTION','APPROVING OFFICER: [REDACTED]'],['SEALED DISPOSITION','FINAL REVIEW','ORDER REFERENCE: [REDACTED]'],['RESTRICTED ANNEX','SUPPLEMENTAL OBSERVATIONS','CONTENTS: [REDACTED]']]:[['PERSONNEL ASSESSMENT','ROLE & DEPLOYMENT','REVIEW COPY: RESTRICTED'],['PERFORMANCE REVIEW',has?'PRIMARY ATTRIBUTE: '+top:'PERFORMANCE DATA: INCOMPLETE','METRIC SOURCE: PARTIAL'],['FIELD OBSERVATION',pr.length?'RECORDED STRENGTHS':'OBSERVATION LOG','DETAILS: WITHHELD'],['DEVELOPMENT REVIEW',w.length?'AREAS FOR IMPROVEMENT':'FOLLOW-UP REQUIRED','REVIEWER NOTES: SEALED'],['COMMAND ROUTING','RELATIONSHIP / TEAM CONTEXT','DISTRIBUTION: LIMITED']];
+ const intro=special?'ประเมินสถานะบุคลากรได้เพียงบางส่วน บันทึกที่ตรวจสอบได้เชื่อมโยงกับงานภาพถ่ายและการดูแลคลังเอกสาร ส่วนอำนาจอนุมัติและที่มาของสิทธิ์เข้าถึงถูกปิดผนึก':'การประเมินนี้อ้างอิงชีวประวัติ สายงาน และข้อมูลภาคสนามในแฟ้มเดียวกัน ข้อความที่ปกปิดเป็นข้อมูลประกอบเชิงสมมติ ไม่ใช่การยืนยันเหตุการณ์จริง';
+ const detail=special?'ความสอดคล้องระหว่างบันทึกภาพถ่ายกับการดูแลคลังเอกสารยังต้องตรวจสอบเพิ่มเติม':'บทบาทหลัก: '+role+'. จุดเด่น: '+(pr.length?pr.join(' / '):top)+'. ประเด็นติดตาม: '+(w.length?w.join(' / '):low)+'.';
+ const html=rows.map((x,i)=>'<div class="dz-intel-row"><div><small>'+x[0]+'</small><b>'+x[1]+'</b></div><span class="dz-redact '+(special?'long':'')+'" style="--delay:'+((i*.14).toFixed(2))+'s" aria-label="ข้อมูลถูกปกปิด"></span><small class="dz-intel-code">'+x[2]+'</small></div>').join('');
+ const link=special?'':(sy?'SYNERGY LINK: '+esc(nick(sy)):(rv?'RIVALRY LINK: '+esc(nick(rv)):'RELATIONSHIP LINK: UNCONFIRMED'));
+ return '<section class="dz-intel '+(special?'root':'')+'"><div class="dz-intel-top"><b>'+(special?'ROOT-LEVEL ASSESSMENT':'RESTRICTED ASSESSMENT')+'</b><span>'+(special?'CLEARANCE: ROOT':'CLEARANCE: LEVEL II · EYES ONLY')+'</span></div><p class="dz-type">'+intro+'</p><p class="dz-type">'+esc(detail)+'</p>'+(link?'<p class="dz-intel-code">'+link+'</p>':'')+html+(special?'<div class="dz-intel-warning">NOTICE: ACCESS IS LIMITED BY ROOT DIRECTIVE. CERTAIN RECORDS REMAIN SEALED.</div>':'<div class="dz-intel-warning">ASSESSMENT STATUS: PROVISIONAL · PARTIAL DECLASSIFICATION ONLY · VERIFY AGAINST FIELD RECORDS</div>')+'</section>';
 };
 const pron=p=>p.cat==='ญ'?'เธอ':'เขา';
 const self=p=>p&&p.cat==='ญ'?'ฉัน':'ผม';
@@ -142,8 +125,8 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
     <dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}${DZU(p)?` <small class="dz-un">(${DZU(p)})</small>`:''}</dd><dt>ชื่อ</dt><dd>${esc(p.pcm&&p.real?p.real:p.name)}</dd><dt>สังกัด</dt><dd>${r[0]}</dd>
     <dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd>${k?`<dt>ความชำนาญ</dt><dd>${esc(k)}</dd>`:''}<dt>สถานะ</dt><dd>${cmd?esc(cmd):isSpecial(p)?'ไม่ทราบ':'ประจำการ'}</dd></dl></div>${DZSQ(p)}
     <div class="dz-row"><div class="dz-patch dz-${r[2]}"><span>${esc(c.ic||'★')}</span><small>${r[0]}</small></div><div class="dz-dialS"></div><div class="dz-grade"><small>OVERALL</small><b>${esc(g)}</b><span>${(+p.ov).toFixed(1)}</span></div></div>`],
-  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${classifiedIntel(p)}${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
-  ['ผลประเมิน',`<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: ${isDev(p)?'—':'R.'}</div>`],
+  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
+  ['ผลประเมิน',`<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p>${classifiedAssessment(p)}<div class="dz-sig r">ผู้ประเมิน: ${isDev(p)?'—':'R.'}</div>`],
   ['อุปกรณ์',DZ_LO(p)],
   ['บันทึกภาคสนาม',`${pr.length?`<h5>▸ จุดแข็ง</h5><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w.length?`<h5>▾ ข้อสังเกต</h5><ul class="w">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <div class="dz-rel">${mini(rv,'⚔️ คู่ปรับ')}${mini(sy,'♥ คู่หู')}</div>
@@ -151,8 +134,9 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
   ...(fam.length?[['ร่าง',`<div class="dz-forms">${fam.map(f=>{const ok=un.includes(f.name);return ok?`<button class="dz-form" data-go="${esc(f.name)}"><img src="${f.img}" alt=""><b>${esc(f.name.replace(/^[^ ]+ /,''))||esc(f.name)}</b><small>${'⭐'.repeat((()=>{try{return V27.stars(f.name)}catch(e){return 0}})())}</small></button>`:`<div class="dz-form lk"><i>?</i><small>ยังไม่ปลดล็อก</small></div>`}).join('')}</div>`]]:[])];
  if(p.betaS){papers.splice(0,papers.length,
  ['ประจำตัว',`<div class="dz-id"><div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div><dl><dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.name)}</dd><dt>รุ่น</dt><dd>${p.beta50?'PCM50':'PCM49'}</dd><dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd><dt>CODE</dt><dd>${esc(DZU(p))}</dd><dt>สถานะ</dt><dd>🧪 BETA · อยู่ระหว่างประเมิน</dd></dl></div>${DZSQ(p)}<p class="dz-type" style="margin-top:14px;opacity:.75">ตัวละคร Beta อยู่ในช่วงประเมินผล · ข้อมูลชีวประวัติและผลประเมินฉบับเต็มจะเพิ่มเติมภายหลัง</p>`],
- ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${classifiedIntel(p)}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
- ['อุปกรณ์',DZ_LO(p)])}
+ ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p><div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
+ ['ผลประเมิน',`<p class="dz-type">ผลประเมินเบื้องต้น · ${esc(assess(p))}</p>${classifiedAssessment(p)}<div class="dz-sig r">ผู้ประเมิน: R. · BETA REVIEW</div>`],
+  ['อุปกรณ์',DZ_LO(p)])}
 
  const el=document.createElement('section');el.className='dz dz-t-'+type;el.setAttribute('aria-label','แฟ้มของ '+(p.pcm&&p.real?p.real:p.name));
  el.innerHTML=`<div class="dz-fold"><div class="dz-tab">${esc(cs)}</div><div class="dz-back"></div>
