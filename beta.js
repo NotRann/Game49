@@ -56,7 +56,7 @@ function hook(){
  const LSg=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
  let gr=document.getElementById('genRow');
  if(!gr&&bar){gr=document.createElement('div');gr.id='genRow';gr.className='genrow';gr.setAttribute('role','tablist');gr.setAttribute('aria-label','รุ่น');
-  gr.innerHTML=(has48?['48']:[]).concat(['49','50']).map(g=>`<button role="tab" data-g="${g}">รุ่น ${g} <small></small></button>`).join('');
+  gr.innerHTML=(has48?['48']:[]).concat(['49','50']).map(g=>`<button role="tab" data-g="${g}">${g==='48'?'PCM48':'รุ่น '+g} <small></small></button>`).join('');
   bar.parentElement.insertBefore(gr,bar);
   gr.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;let c=LSg('g49gen'+g);if(!GEN[g].includes(c))c=GEN[g][0];if(c==='ลับ'){const sb=document.getElementById('secTab');if(!sb||sb.hidden)c='ง'}G('setCat')(c)})}
  const sync=c=>{const g=genOf(c);LSg('g49gen'+g,c);if(gr)gr.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===g));
