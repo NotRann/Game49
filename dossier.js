@@ -260,7 +260,16 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
   const story=['พบรายการตรวจนับที่ไม่ตรงกับทะเบียนประจำวัน ต้องยืนยันจำนวนจากผู้ควบคุมอีกครั้ง','รายงานเหตุการณ์มีการอ้างถึงบุคคลที่ไม่มีชื่อในบัญชีฉบับส่งมอบ','มีบันทึกการเปลี่ยนแปลงเกรดซึ่งไม่พบผู้อนุมัติในสายบังคับบัญชา','พบร่องรอยการเรียกใช้ callsign ที่ไม่ตรงกับชื่อในทะเบียนฟื้นฟู','มีคำให้การว่าบุคคลดังกล่าวยังอยู่ในพื้นที่ แม้รายงานหลักระบุว่าถอนกำลังแล้ว','พบข้อมูลการส่งต่อหน้าที่ที่ไม่ระบุผู้รับช่วงอย่างชัดเจน'];
   return '<div class="dz-intel-row"><div><small>CASE DESIGNATION</small><b>'+esc(titles[mode])+'</b></div></div><p class="dz-type"><b>ประเด็นตรวจสอบ:</b> '+story[(mode+h32(p.name+'|story-lead'))%story.length]+'</p><p class="dz-type">'+esc(leads[mode])+'. รายการอ้างอิงที่ต้องตรวจเทียบ: <b>'+esc(weapon)+'</b> และ <b>'+esc(ability)+'</b> โดยยังไม่ถือเป็นหลักฐานว่ามีการกระทำผิดหรือความบกพร่อง</p><div class="dz-intel-row"><div><small>แนวทางดำเนินการ</small><b>'+esc(actions[(mode+h32(p.name+'|next-action'))%actions.length])+'</b></div></div><div class="dz-intel-warning">สถานะคดี: เปิดตรวจสอบ · บันทึกสมมติภายในจักรวาลเกม · ยังไม่มีการระบุผู้รับผิด</div>';
  };
- const addIntel=(label,key,gate,code,body)=>papers.push([label,gate.open?`<section class="dz-intel"><div class="dz-intel-top"><b>${code}</b><span>CLEARANCE: ${gate.level}</span></div>${body()}</section>`:lockedPaper(label,gate,code)]);
+ const addIntel=(label,key,gate,code,body)=>{
+  let content='';
+  if(gate.open){
+   try{content=body()}catch(err){
+    console.warn('[Game49 dossier] supplemental page failed:',label,p.name,err);
+    content='<div class="dz-intel-warning">เอกสารฉบับนี้ไม่สามารถแสดงผลได้ในขณะนี้ · แฟ้มบุคลากรหลักยังใช้งานได้ · กรุณาตรวจสอบบันทึกข้อผิดพลาด</div>';
+   }
+  }
+  papers.push([label,gate.open?`<section class="dz-intel"><div class="dz-intel-top"><b>${code}</b><span>CLEARANCE: ${gate.level}</span></div>${content}</section>`:lockedPaper(label,gate,code)]);
+ };
  addIntel('แฟ้มคดีค้าง', 'case',caseGate,'UNRESOLVED CASE FILE',caseText);
  addIntel('ข่าวกรองความสัมพันธ์','relationship',relGate,'RELATIONSHIP INTELLIGENCE',relationshipText);
  addIntel('ประวัติทางจิตวิทยา','psych',psychGate,'PSYCHOLOGICAL PROFILE',psychText);
