@@ -62,11 +62,6 @@ const css=`
 @keyframes fxDraw{to{stroke-dashoffset:0}}
 body.perf .fx-gr.thud{animation:none}body.perf .fx-ring path{animation:none;stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.fx-gr.thud{animation:none}.fx-ring path{animation:none;stroke-dashoffset:0}}
-.entry:has(.fam-bar) .card,.entry.fx-vs .card{touch-action:pan-x pinch-zoom}
-.card.fx-sw-u{animation:fxSwU .28s ease-out}.card.fx-sw-d{animation:fxSwD .28s ease-out}
-@keyframes fxSwU{from{transform:translateY(28px);opacity:.2}to{transform:none;opacity:1}}
-@keyframes fxSwD{from{transform:translateY(-28px);opacity:.2}to{transform:none;opacity:1}}
-body.perf .card.fx-sw-u,body.perf .card.fx-sw-d{animation:none}
 .fxs{position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;justify-content:center}
 .fxs-bg{position:absolute;inset:0;background:rgba(10,6,14,.55)}
 .fxs-box{position:relative;width:min(560px,100%);max-height:90vh;background:#fffdf9;color:#3a1420;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;animation:fxUp .25s ease-out}
@@ -167,32 +162,17 @@ function openSheet(){
  refresh();
 }
 
-/* ---------- swipe the card up/down = next/previous tab of that character (famTabs) ---------- */
+/* ---------- tap guard: a swipe/scroll that starts on a tab (character tabs or the top tabs) must never count as a tap on it ---------- */
 (function(){
- const stg=document.getElementById('stage');if(!stg)return;
- new MutationObserver(()=>{stg.querySelectorAll('.entry').forEach(en=>en.classList.toggle('fx-vs',!!en.querySelector('.fam-bar')))}).observe(stg,{childList:true,subtree:true});
- function vSwipe(en,dir){
-  const bar=en.querySelector('.fam-bar');if(!bar)return;
-  const btns=[...bar.querySelectorAll('[data-fn]')].filter(b=>!b.classList.contains('lk'));if(btns.length<2)return;
-  let i=btns.findIndex(b=>b.getAttribute('aria-selected')==='true');if(i<0)i=0;
-  btns[(i+dir+btns.length)%btns.length].click();
-  const sel=bar.querySelector('[aria-selected="true"]');if(sel)bar.scrollLeft=sel.offsetLeft-bar.clientWidth/2+sel.offsetWidth/2;
-  const c=en.querySelector('.card');if(c){c.classList.remove('fx-sw-u','fx-sw-d');void c.offsetWidth;c.classList.add(dir>0?'fx-sw-u':'fx-sw-d')}
- }
- let sw=null;
- stg.addEventListener('pointerdown',e=>{
-  if(e.button>0)return;const card=e.target.closest&&e.target.closest('.card');
-  if(!card||e.target.closest('.fam-bar,button,a,input,select')){sw=null;return}
-  const en=card.closest('.entry');if(!en||!en.querySelector('.fam-bar')){sw=null;return}
-  sw={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,en};
- });
- stg.addEventListener('pointerup',e=>{
-  const s=sw;sw=null;if(!s||e.pointerId!==s.id)return;
-  const dx=e.clientX-s.x,dy=e.clientY-s.y;
-  if(Date.now()-s.t>900||Math.abs(dy)<48||Math.abs(dx)>Math.abs(dy)*.7)return;
-  vSwipe(s.en,dy<0?1:-1);
- });
- stg.addEventListener('pointercancel',()=>{sw=null});
+ const SEL='.fam-bar button,.tabs button';let g=null;
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SEL);g=b?{b,x:e.clientX,y:e.clientY,sy:window.scrollY,moved:0}:null},true);
+ document.addEventListener('pointermove',e=>{if(g&&(Math.abs(e.clientX-g.x)>10||Math.abs(e.clientY-g.y)>10))g.moved=1},true);
+ document.addEventListener('pointercancel',()=>{if(g)g.moved=1},true);
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest(SEL);if(!b||!g||g.b!==b||e.detail===0){if(e.detail===0)g=null;return}
+  const bad=g.moved||Math.abs(window.scrollY-g.sy)>4||Math.abs(e.clientY-g.y)>10||Math.abs(e.clientX-g.x)>10;g=null;
+  if(bad){e.stopImmediatePropagation();e.preventDefault()}
+ },true);
 })();
 
 /* ---------- entry button + first redraw ---------- */
