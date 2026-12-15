@@ -893,4 +893,4 @@ const css=document.createElement('style');css.textContent=`
 setTimeout(()=>{qCheck(0)},2500);setInterval(()=>{if(!document.hidden&&!(BR&&!BR.over))qCheck(0)},20000);
 })();
 /* cardfx loader */
-try{const _s=document.createElement('script');_s.src='cardfx.js?v=1';document.body.appendChild(_s)}catch(e){console.warn('cardfx',e)}
+try{const _s=document.createElement('script');_s.src='cardfx.js?v=2';document.body.appendChild(_s)}catch(e){console.warn('cardfx',e)}
