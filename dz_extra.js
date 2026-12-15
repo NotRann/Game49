@@ -97,7 +97,7 @@ function idCards(el,p,X){const P=[...el.querySelectorAll('.dz-p')].find(x=>(x.qu
  const unit=X.txt('สังกัด')||'—',sp=X.special,S=sp?rd(8):esc(X.sn),Y=sp?rd(4):X.year;
  const w=document.createElement('div');w.className='dzx-wrap';
  w.innerHTML=sect('🪪 บัตรประจำตัว · ป้ายชื่อ (DOG TAG)')+`<div class="dzx-ids">
-  <div class="dzx-idc"><div class="hd"><b>บัตรประจำตัวผู้สมัคร</b><small>เกม 49 · PCM${X.gen}</small></div>
+  <div class="dzx-idc"><div class="hd"><b>บัตรประจำตัวผู้สมัคร</b><small>PCM Game · PCM${X.gen}</small></div>
    <div class="bd"><img src="${esc(p.img)}" alt=""><dl><dt>ชื่อ</dt><dd>${esc(name)}</dd><dt>สังกัด</dt><dd>${esc(unit)}</dd><dt>เลขทะเบียน</dt><dd>${S}</dd><dt>เข้าประจำการ</dt><dd>${Y}</dd></dl></div>
    <div class="ft">${barcode(X.seed+'|idc',120,18)}<small>บัตรสมมติของเกม · ไม่ใช่เอกสารจริง</small></div></div>
   <div class="dzx-tags"><div class="chain" aria-hidden="true"></div>

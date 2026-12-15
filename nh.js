@@ -1,4 +1,4 @@
-/* เกม 49 · new battle + story hubs (wrap the old arena menu, keep every mode) */
+/* PCM Game · new battle + story hubs (wrap the old arena menu, keep every mode) */
 (function(){'use strict';
 const G=n=>{try{return(0,eval)(n)}catch(e){return undefined}},SET=(n,v)=>{try{(0,eval)(n+'='+JSON.stringify(v))}catch(e){}};
 const GH=/github\.io|localhost|127\.0|file:/.test(location.href);
@@ -136,7 +136,7 @@ function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU
  const st=(i,k,t,en,sub)=>tile(k,`<em class="nh-q">Q${i}</em> ${t}`,en,`${esc(qT(i))}${sub?'<br>'+esc(sub):''}`,'');
  const w=hubWrap('story',`<div class="nh-bar"></div>
   <div class="nh-grid nh-s5">
-   ${st(1,'q','เกม 49','CLASS 49',prog(1))}
+   ${st(1,'q','PCM Game','CLASS 49',prog(1))}
    ${hx?st(2,'hexe','he.exe','HE.EXE',prog(2)):`<div class="nh-t nh-lock" style="${bg('hexe')}"><i class="nh-img"></i><span class="nh-tx"><small>Q2</small><b>🔒 ???</b><span>ยังไม่ถึงเวลา</span></span></div>`}
    ${st(3,'kardia','Kardia','THE OTHER SIDE OF THE CARD',prog(3))}
    ${st(4,'lt','ด้ายสุดท้าย','THE LAST THREAD',prog(4))}

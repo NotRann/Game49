@@ -1,4 +1,4 @@
-/* เกม 49 · world chat widget + name picker (needs g49net.js) */
+/* PCM Game · world chat widget + name picker (needs g49net.js) */
 import ready from "./g49net.js";
 const css=`
 #g49chatBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;width:52px;height:52px;border-radius:50%;border:0;background:#ffd75e;color:#1a1206;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
@@ -44,7 +44,7 @@ window.G49PICK=pickName;
 /* ---------- chat ---------- */
 const btn=document.createElement("button");btn.id="g49chatBtn";btn.type="button";btn.setAttribute("aria-label","เปิดแชทโลก");btn.innerHTML="💬<i></i>";document.body.appendChild(btn);
 const box=document.createElement("div");box.id="g49chat";box.setAttribute("role","dialog");box.setAttribute("aria-label","แชทโลก");
-box.innerHTML=`<header><b>💬 แชทโลก · เกม 49</b><small id="g49st">กำลังเชื่อมต่อ…</small><button type="button" aria-label="ปิด">✕</button></header><div id="g49log"></div><div id="g49who"></div><form id="g49form"><input maxlength="200" placeholder="พิมพ์ข้อความ…" aria-label="ข้อความ"><button>ส่ง</button></form>`;
+box.innerHTML=`<header><b>💬 แชทโลก · PCM Game</b><small id="g49st">กำลังเชื่อมต่อ…</small><button type="button" aria-label="ปิด">✕</button></header><div id="g49log"></div><div id="g49who"></div><form id="g49form"><input maxlength="200" placeholder="พิมพ์ข้อความ…" aria-label="ข้อความ"><button>ส่ง</button></form>`;
 document.body.appendChild(box);
 const log=box.querySelector("#g49log"),stat=box.querySelector("#g49st"),inp=box.querySelector("input"),who=box.querySelector("#g49who");
 let open=false,seen=+localStorage.getItem("g49chatSeen")||0,msgs=[],gifters=new Set();
