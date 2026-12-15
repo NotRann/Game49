@@ -386,8 +386,7 @@ V27.addBetaRelations=function(data){
   if(!x||!x.a||!x.b||x.a===x.b)return;
   const key=[x.a,x.b].sort().join('|');
   if(seenS.has(key))return;seenS.add(key);
-  SYN27[x.a]=x.b;
-  if((data.syn||[]).some(y=>y&&y.a===x.b&&y.b===x.a))SYN27[x.b]=x.a;
+  SYN27[x.a]=x.b;SYN27[x.b]=x.a;
   if(!BR_TEAM.some(T=>T.mem.includes(x.a)&&T.mem.includes(x.b)))
    BR_TEAM.push({mem:[x.a,x.b],ic:'🤝',n:'คู่หู Beta',d:'คู่ร่วมทีมในช่วงประเมินผลของ '+x.group,all:{dmg:1.05,hp:1.03},vul:0,v27:1,beta:1});
  });
@@ -395,9 +394,8 @@ V27.addBetaRelations=function(data){
   if(!x||!x.a||!x.b||x.a===x.b)return;
   const key=[x.a,x.b].sort().join('|');
   if(seenR.has(key))return;seenR.add(key);
-  RIV27[x.a]=x.b;
-  if((data.riv||[]).some(y=>y&&y.a===x.b&&y.b===x.a))RIV27[x.b]=x.a;
-  RLINE[x.a+'|'+x.b]=['คู่แข่ง Beta · '+x.group,{dmg:1.04}];
+  RIV27[x.a]=x.b;RIV27[x.b]=x.a;
+  RLINE[x.a+'|'+x.b]=['คู่แข่ง Beta · '+x.group,{dmg:1.04}];RLINE[x.b+'|'+x.a]=['คู่แข่ง Beta · '+x.group,{dmg:1.04}];
   if(!BR_RIV.some(r=>(r[0]===x.a&&r[1]===x.b)||(r[0]===x.b&&r[1]===x.a)))
    BR_RIV.push([x.a,x.b,'⚡','คู่แข่งร่วมรุ่น Beta · '+x.group,undefined,'beta']);
  });
