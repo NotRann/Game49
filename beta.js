@@ -20,8 +20,13 @@ function registerBetaRelations(){
     out.push({a:L[i].name,b:L[j].name,group});
    }
   };
-  make(syn,n%2?1:n/2);
-  make(riv,n%2?2:n/2);
+  if(n%2){make(syn,1);make(riv,2)}
+  else{
+   for(let i=0;i<n;i+=2){syn.push({a:L[i].name,b:L[i+1].name,group})}
+   for(let i=0;i<n;i+=2){riv.push({a:L[i].name,b:L[i+1].name,group})}
+   /* Rotate rival pair boundaries so each character has a different rival. */
+   if(n>=4){riv.splice(0,riv.length);for(let i=0;i<n;i+=2){const a=L[(i+1)%n],b=L[(i+2)%n];if(a!==b)riv.push({a:a.name,b:b.name,group})}}
+  }
  });
  V.addBetaRelations({syn,riv});
 }
