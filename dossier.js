@@ -311,9 +311,20 @@ const _show=G('show');if(typeof _show!=='function')return;
 const single=()=>{const O=G('O')||{};return !O.view||O.view==='single'};
 let lastName='';
 const ns=function(i){const y0=window.scrollY,stH=(document.getElementById('stage')||{}).offsetHeight||0,st0=document.getElementById('stage');if(st0&&stH)st0.style.minHeight=stH+'px';const r=_show.apply(this,arguments);requestAnimationFrame(()=>{if(st0)st0.style.minHeight='';if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,y0)});try{if(!single()||localStorage.getItem('dzOff')==='1')return r;const stage=document.getElementById('stage'),view=G('view')||[],p=view.find(v=>v.i===i);if(!stage||!p)return r;
- const e=stage.querySelector('.entry');if(e)e.classList.add('dz-orig');const el=folder(p,e);stage.insertBefore(el,stage.firstChild);
+ const e=stage.querySelector('.entry');if(e)e.classList.add('dz-orig');let el;
+ try{el=folder(p,e)}catch(folderErr){
+  console.error('[Game49 dossier] full folder renderer failed; using recovery folder:',p&&p.name,folderErr);
+  const safe=(v)=>String(v==null?'—':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  el=document.createElement('section');el.className='dz dz-recovery';el.setAttribute('aria-label','แฟ้มของ '+safe(p&&p.name));
+  const recoveryPages=[
+   ['ประจำตัว','<div class="dz-id"><div class="dz-ph"><img src="'+safe(p&&p.img||'')+'" alt=""></div><dl><dt>PERSONNEL</dt><dd>'+safe(p&&p.name)+'</dd><dt>CALLSIGN</dt><dd>'+safe(p?callOf(p):'—')+'</dd><dt>STATUS</dt><dd>RECOVERY MODE</dd></dl></div>'],
+   ['สถานะระบบ','<div class="dz-intel"><div class="dz-intel-top"><b>DOSSIER RECOVERY</b><span>LOCAL FALLBACK</span></div><p class="dz-type">ระบบแสดงผลแฟ้มฉบับสำรอง เนื่องจากมีข้อผิดพลาดในตัวสร้างเอกสารฉบับเต็ม ข้อมูลตัวละครหลักยังคงอยู่</p><div class="dz-intel-warning">โปรดเปิด Console เพื่อตรวจสอบข้อผิดพลาดที่บันทึกไว้</div></div>']
+  ];
+  el.innerHTML='<div class="dz-fold"><div class="dz-tab">'+safe(p?callOf(p):'PERSONNEL')+'</div><div class="dz-stack">'+recoveryPages.map((x,i)=>'<article class="dz-p" data-i="'+i+'" '+(!i?'data-on':'')+'><div class="dz-h"><span>'+x[0]+'</span><small>RECOVERY · '+(i+1)+'/2</small></div>'+x[1]+'</article>').join('')+'</div><nav class="dz-tabs">'+recoveryPages.map((x,i)=>'<button data-p="'+i+'" class="'+(!i?'on':'')+'">'+x[0]+'</button>').join('')+'</nav><div class="dz-cover"><b>ลับ</b><small>RECOVERY MODE</small><span class="dz-stamp">CLASSIFIED</span></div></div>';
+ }
+ stage.insertBefore(el,stage.firstChild);
  if(p.name===lastName||document.body.classList.contains('perf')||matchMedia('(prefers-reduced-motion: reduce)').matches)el.classList.add('open','now');else requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('open')));
- lastName=p.name;wire(el,p);document.body.classList.add('dz-on')}catch(err){console.warn('dossier',err)}return r};
+ lastName=p.name;try{wire(el,p)}catch(wireErr){console.error('[Game49 dossier] folder interaction wiring failed:',p&&p.name,wireErr)}document.body.classList.add('dz-on')}catch(err){console.warn('dossier',err)}return r};
 try{window.show=ns;show=ns}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#favBtn')){const el=document.querySelector('#stage .dz');el&&setTimeout(()=>syncFav(el),30)}},true);
 window.DZ={off:v=>{try{localStorage.setItem('dzOff',v?'1':'0')}catch(e){}location.reload()}};
