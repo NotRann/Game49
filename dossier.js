@@ -130,7 +130,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  el.innerHTML=`<div class="dz-fold"><div class="dz-tab">${esc(cs)}</div><div class="dz-back"></div>
   <div class="dz-stack">${papers.map(([t,h],i)=>`<article class="dz-p" data-i="${i}" ${i?'':'data-on'}><div class="dz-h"><span>${t}</span><small>แฟ้ม ${fileNo} · ${i+1}/${papers.length}</small></div>${h}</article>`).join('')}</div>
   <nav class="dz-tabs">${papers.map(([t],i)=>`<button data-p="${i}" class="${i?'':'on'}">${t}</button>`).join('')}</nav>
-  <div class="dz-cover"><b>ลับ</b><small>รุ่น 49 · ${esc(cs)}</small><span class="dz-stamp">CLASSIFIED</span></div></div>
+  <div class="dz-cover"><b>ลับ</b><small>${p.betaS?(p.beta50?'PCM50':'PCM49'):is48(p)?'PCM48':(p.cat==='50m'||p.cat==='50f')?'PCM50':'PCM49'} · ${esc(cs)}</small><span class="dz-stamp">CLASSIFIED</span></div></div>
   <div class="dz-acts"><button data-a="foil">✨ ฟอยล์</button><button data-a="cmp">🆚 เทียบ</button><button data-a="duel">⚔️ ท้าดวล</button><button data-a="fav">☆ ปักหมุด</button><button data-a="hide">ซ่อน</button></div>`;
  /* pentagon: the original dial, cloned */
  const d=orig&&orig.querySelector('.dial');if(d&&!p.betaS){const a=el.querySelector('.dz-dial');a&&a.appendChild(d.cloneNode(true));const b=el.querySelector('.dz-dialS');b&&b.appendChild(d.cloneNode(true))}
