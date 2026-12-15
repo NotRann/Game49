@@ -186,45 +186,35 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  const lockedPaper=(name,gate,code)=>`<section class="dz-intel sealed"><div class="dz-intel-top"><b>ACCESS DENIED</b><span>CLEARANCE: ${gate.level}</span></div><p class="dz-type">เอกสารนี้มีอยู่ในทะเบียน แต่สิทธิ์ของผู้เปิดแฟ้มปัจจุบันไม่ครอบคลุมข้อมูลชุดนี้</p><div class="dz-intel-row"><div><small>RECORD ${code}</small><b>CONTENT WITHHELD</b></div><span class="dz-redact long"></span><small class="dz-intel-code">AUTHORIZATION REQUIRED · ${gate.level}</small></div><div class="dz-intel-warning">NOTICE: REQUEST ROUTED TO PERSONNEL SECURITY. UNAUTHORIZED COPYING PROHIBITED.</div></section>`;
  const psychGate=intelGate('psych'),relGate=intelGate('relationship'),caseGate=intelGate('casefile');
  const psychText=()=>{
-  /* Beta dossiers deliberately retain their shared provisional format. */
   if(p.betaS)return '<p class="dz-type"><b>รูปแบบการตัดสินใจ:</b> อยู่ระหว่างเก็บข้อมูลเพื่อประเมินรูปแบบการตัดสินใจและการตอบสนองต่อแรงกดดัน</p><div class="dz-intel-row"><div><small>สถานะข้อมูล</small><b>PROVISIONAL · BETA PERSONNEL</b></div></div><p class="dz-intel-code">ยังไม่มีการรับรองผลวิเคราะห์รายบุคคล</p>';
-  const vals=Array.from({length:5},(_,i)=>Math.max(0,Math.min(5,Number((p.s||[])[i])||0)));
-  const names=ST, top=vals.indexOf(Math.max.apply(null,vals)), low=vals.indexOf(Math.min.apply(null,vals));
-  const pct=vals.map(v=>Math.round(v/5*100));
-  const angles=vals.map((v,i)=>{const a=-Math.PI/2+i*Math.PI*2/5,r=18+v/5*62;return [90+Math.cos(a)*r,88+Math.sin(a)*r]});
-  const poly=angles.map(v=>v[0].toFixed(1)+','+v[1].toFixed(1)).join(' ');
-  const axes=vals.map((v,i)=>{const a=-Math.PI/2+i*Math.PI*2/5;return '<line x1="90" y1="88" x2="'+(90+Math.cos(a)*80).toFixed(1)+'" y2="'+(88+Math.sin(a)*80).toFixed(1)+'" class="dz-radar-axis"/><text x="'+(90+Math.cos(a)*91).toFixed(1)+'" y="'+(88+Math.sin(a)*91+3).toFixed(1)+'" text-anchor="middle">'+['ACA','PHY','MIL','SOC','WRK'][i]+'</text>'}).join('');
-  const bars=vals.map((v,i)=>'<div class="dz-psy-bar"><span>'+esc(ST[i])+'</span><div><i style="width:'+pct[i]+'%"></i></div><b>'+v.toFixed(1)+'</b></div>').join('');
-  const decision=[
-   'มีแนวโน้มรวบรวมและตรวจสอบข้อมูลก่อนเลือกแนวทาง ความเร็วในการตัดสินใจอาจลดลงเมื่อข้อมูลขัดแย้งกัน',
-   'มีแนวโน้มตอบสนองผ่านการลงมือทำและรักษาจังหวะของภารกิจ ความเสี่ยงคือการเร่งดำเนินการก่อนตรวจสอบเงื่อนไขครบถ้วน',
-   'มีแนวโน้มยึดกรอบคำสั่งและขั้นตอนที่ชัดเจน เหมาะกับภารกิจที่มีสายการควบคุมแน่นอน แต่ควรประเมินการปรับตัวเมื่อคำสั่งเปลี่ยน',
-   'มีแนวโน้มอ่านสถานการณ์ผ่านปฏิสัมพันธ์กับบุคลากรรอบข้าง การประสานทีมเป็นตัวแปรสำคัญต่อการตัดสินใจ',
-   'มีแนวโน้มเน้นการทำงานให้สำเร็จและจัดการงานเป็นลำดับ ความเสี่ยงคือรับภาระหลายส่วนไว้กับตนเองมากเกินไป'
+  const seed=h32(p.name+'|observer-file'),choose=(arr,key)=>arr[h32(seed+'|'+key)%arr.length];
+  const patterns=[
+   ['เว้นช่วงก่อนตอบ','เมื่อได้รับคำถามที่มีผลต่อผู้อื่น มักเว้นจังหวะก่อนแสดงท่าที','การเงียบอาจเป็นการประมวลผล ไม่ควรตีความว่าเห็นด้วย'],
+   ['ตอบสนองทันที','มักแสดงปฏิกิริยาในระยะแรกอย่างชัดเจน ก่อนปรับท่าทีเมื่อมีข้อมูลเพิ่ม','ควรแยกปฏิกิริยาแรกออกจากข้อสรุปสุดท้าย'],
+   ['ตรวจสอบคนรอบข้าง','ท่าทีเปลี่ยนตามปฏิกิริยาของบุคคลที่อยู่ร่วมเหตุการณ์','การอ่านบรรยากาศอาจมีอิทธิพลต่อการตัดสินใจมากกว่าคำสั่ง'],
+   ['ยึดรายละเอียด','ให้ความสำคัญกับถ้อยคำ ลำดับ และสิ่งที่ขาดหายจากบทสนทนา','รายละเอียดเล็กน้อยอาจมีน้ำหนักต่อการตีความเกินสัดส่วน'],
+   ['รักษาระยะห่าง','มักแยกตัวออกจากศูนย์กลางของเหตุการณ์ก่อนประเมินสถานการณ์','ระยะห่างช่วยให้สังเกตได้ แต่ลดโอกาสรับรู้ข้อมูลโดยตรง']
   ];
-  const pressure=[
-   'เมื่อข้อมูลไม่ครบ ให้ตรวจสอบแหล่งข่าวก่อนยืนยันข้อสรุป',
-   'เมื่อภารกิจยืดเยื้อ ให้กำหนดช่วงพักและจุดตรวจสภาพกำลัง',
-   'เมื่อคำสั่งเปลี่ยน ให้ยืนยันผู้มีอำนาจและลำดับคำสั่งล่าสุด',
-   'เมื่อทีมมีความเห็นต่าง ให้แยกประเด็นงานออกจากความขัดแย้งระหว่างบุคคล',
-   'เมื่อมีงานซ้อนกัน ให้จัดลำดับความสำคัญและกำหนดผู้รับช่วง'
+  const shifts=[
+   ['คำพูด / การกระทำ','คำอธิบายที่ให้ไว้ไม่สอดคล้องกับลำดับการกระทำในบันทึก','ยังไม่มีหลักฐานเพียงพอที่จะสรุปว่าเป็นการปกปิด'],
+   ['ความมั่นใจ / ความลังเล','แสดงความมั่นใจต่อหน้ากลุ่ม แต่มีการทบทวนการตัดสินใจภายหลัง','อาจเป็นการปรับตัวตามบริบท ไม่ใช่ความขัดแย้งถาวร'],
+   ['ความทรงจำ / บันทึก','รายละเอียดที่เจ้าตัวจดจำแตกต่างจากสำเนาบันทึกอีกชุด','ต้องตรวจสอบเวลาและผู้บันทึกก่อนให้น้ำหนัก'],
+   ['การอยู่ร่วม / การถอยห่าง','มีส่วนร่วมในช่วงเริ่มต้น แต่ลดการแสดงตัวเมื่อสถานการณ์ยืดเยื้อ','ยังไม่ทราบว่าเกิดจากความเหนื่อยล้าหรือการเลือกเว้นระยะ'],
+   ['การรับรู้ / การตอบสนอง','รับรู้สัญญาณบางอย่างได้เร็ว แต่ไม่ตอบสนองทันที','ความล่าช้าอาจเป็นการเลือก ไม่ใช่การไม่รับรู้']
   ];
-  const kit0=(()=>{try{return G('brKit')(p)||{}}catch(e){return {}}})();
-  const role=(cls(p)||{}).n||'ไม่ระบุสายงาน';
-  const weapon=kit0.wp&&kit0.wp.n||'ไม่พบข้อมูลอาวุธประจำตัว';
-  const ability=kit0.ab&&kit0.ab.n||'ไม่พบข้อมูลทักษะ';
-  const strengths=pr.length?pr.map(esc).join(' · '):'ยังไม่มีบันทึกจุดแข็งเพิ่มเติม';
-  const limits=w.length?w.map(esc).join(' · '):'ยังไม่มีข้อจำกัดที่ยืนยันได้';
-  let specialPanel='';
-  if(is59)specialPanel='<div class="dz-psy-anomaly"><b>PROFILE EXCEPTION / 059</b><div class="dz-countline">IDENTITY <span>UNRESOLVED</span></div><div class="dz-countline">BEHAVIORAL MATCH <span>INCONSISTENT</span></div><p>ไม่อนุญาตให้สร้างข้อสรุปเชิงบุคลิกภาพจากข้อมูลที่ไม่สามารถยืนยันเจ้าของได้ การเลียนแบบและการสวมใช้ข้อมูลประจำตัวให้ถือเป็นความคลาดเคลื่อนของระบบบันทึก ไม่ใช่หลักฐานระบุตัวบุคคล</p></div>';
-  else if(isTally)specialPanel='<div class="dz-psy-anomaly tally"><b>REPEATED OBSERVATION / TALLY</b><div class="dz-countline">COUNT SEQUENCE <span>CONTINUOUS</span></div><div class="dz-countline">SUBJECT RECALL <span>UNVERIFIED</span></div><p>การนับซ้ำปรากฏเป็นรูปแบบคงที่ในบันทึก แต่ไม่ควรแปลผลเป็นความพร้อมรบหรือความผิดปกติของบุคลากร ทุกครั้งที่มีการแก้ไขยอด ให้เก็บจำนวนเดิมไว้ในประวัติการเปลี่ยนแปลง</p></div>';
-  else if(isDev(p))specialPanel='<div class="dz-psy-anomaly archive"><b>OBSERVER PROFILE / ARCHIVE OVERSIGHT</b><div class="dz-countline">OBSERVATION ROLE <span>PHOTOGRAPHIC RECORD</span></div><div class="dz-countline">SELF-RECORD COVERAGE <span>LOW / REVIEW</span></div><p>รูปแบบการทำงานเน้นการสังเกต การจัดเก็บ และการตรวจสอบรายละเอียดจากระยะห่าง รายงานนี้ประเมินความเสี่ยงด้านการควบคุมหลักฐานและการละเว้นบันทึกของผู้ปฏิบัติงานเอง ไม่ใช่ข้อสรุปเกี่ยวกับสภาพจิตใจ</p></div>';
-  return '<div class="dz-psy-layout"><div class="dz-psy-visual"><div class="dz-psy-heading"><b>BEHAVIORAL SIGNATURE</b><small>5-AXIS PERFORMANCE TRACE</small></div><svg viewBox="0 0 180 180" role="img" aria-label="แผนภาพสมรรถนะห้ามิติ"><circle cx="90" cy="88" r="16" class="dz-radar-grid"/><circle cx="90" cy="88" r="32" class="dz-radar-grid"/><circle cx="90" cy="88" r="48" class="dz-radar-grid"/><circle cx="90" cy="88" r="64" class="dz-radar-grid"/>'+axes+'<polygon points="'+poly+'" class="dz-radar-shape"/><circle cx="90" cy="88" r="3" class="dz-radar-dot"/></svg><div class="dz-psy-bars">'+bars+'</div></div><div class="dz-psy-readout"><div><small>DOMINANT INDICATOR</small><b>'+esc(names[top])+'</b><span>'+vals[top].toFixed(1)+' / 5.0</span></div><div><small>LOWEST INDICATOR</small><b>'+esc(names[low])+'</b><span>'+vals[low].toFixed(1)+' / 5.0</span></div></div></div>'+
-   '<h5>01 / ลายเซ็นการตัดสินใจ</h5><p class="dz-type">'+decision[top]+'</p>'+
-   '<h5>02 / การตอบสนองเมื่อถูกกดดัน</h5><p class="dz-type">'+pressure[low]+'</p>'+
-   '<h5>03 / ปัจจัยเฉพาะบุคคล</h5><div class="dz-intel-row"><div><small>สายงานที่ใช้ประเมิน</small><b>'+esc(role)+'</b></div></div><div class="dz-intel-row"><div><small>อุปกรณ์ที่สัมพันธ์กับรูปแบบการทำงาน</small><b>'+esc(weapon)+'</b></div></div><div class="dz-intel-row"><div><small>ทักษะที่ต้องติดตาม</small><b>'+esc(ability)+'</b></div></div>'+
-   '<h5>04 / หลักฐานประกอบ</h5><p class="dz-type"><b>จุดแข็ง:</b> '+strengths+'</p><p class="dz-type"><b>ข้อจำกัด:</b> '+limits+'</p>'+specialPanel+
-   '<div class="dz-intel-warning">ข้อจำกัดการตีความ: แผนภาพคำนวณจากค่าสมรรถนะในเกมและข้อมูลประจำตัวที่มีอยู่เท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์หรือแบบทดสอบบุคลิกภาพ</div>';
+  const questions=['เมื่อไม่มีผู้ใดเป็นผู้ตัดสินใจ เจ้าตัวจะเลือกยึดหลักใด?','พฤติกรรมนี้ยังคงเดิมหรือไม่เมื่อไม่มีผู้สังเกตการณ์?','ข้อมูลส่วนใดที่เจ้าตัวเลือกจะไม่กล่าวถึง และเพราะเหตุใด?','การเปลี่ยนท่าทีเกิดจากข้อมูลใหม่หรือจากบุคคลที่เข้ามา?','หากบันทึกสองชุดขัดแย้งกัน เจ้าตัวเชื่อถือแหล่งใดเป็นอันดับแรก?'];
+  const notes=['อย่าใช้ความเงียบแทนคำยืนยัน','บันทึกปฏิกิริยาแรกแยกจากการตัดสินใจสุดท้าย','ตรวจสอบผู้เห็นเหตุการณ์ก่อนสรุปเจตนา','อย่าตีความการไม่ตอบว่าเป็นการปฏิเสธ','เก็บต้นฉบับก่อนเรียบเรียงคำให้การ'];
+  const p1=choose(patterns,'pattern'),p2=choose(shifts,'shift'),question=choose(questions,'question'),note=choose(notes,'note'),id='OBS-'+String(seed%9000+1000);
+  let exception='';
+  if(is59)exception='<div class="dz-psy-file anomaly"><div class="dz-psy-red">SUBJECT ATTRIBUTION: WITHHELD</div><div class="dz-psy-marginalia">ลายมือไม่ใช่หลักฐานยืนยันผู้เขียน</div><div class="dz-psy-transcript"><small>TRANSCRIPT / FRAGMENT 059</small><p>ผู้ให้ข้อมูล: <span class="dz-redact long"></span></p><p>คำตอบ: “<span class="dz-redact"></span>”</p><p>ผู้ถอดความ: <span class="dz-redact"></span></p></div><p class="dz-type">ไม่สามารถผูกคำให้การเข้ากับบุคคลเดียวได้ เอกสารที่ใช้ใบหน้า เสียง หรือลายมือเป็นตัวระบุ ต้องแยกเก็บและห้ามนำมารวมเป็นประวัติของ #59</p><div class="dz-psy-warning">ห้ามสร้างข้อสรุปเชิงบุคลิกภาพจากข้อมูลที่ไม่สามารถยืนยันเจ้าของได้</div></div>';
+  else if(isTally)exception='<div class="dz-psy-file tally"><div class="dz-psy-red">REPEATED MARGIN NOTE</div><div class="dz-psy-count">๑ · ๒ · ๓ · ๔ · ๕ · ๖ · ๗ · ๘ · ๙ · ๑๐</div><div class="dz-psy-transcript"><small>TRANSCRIPT / REPEATED ENTRY</small><p>ผู้สัมภาษณ์: “จำได้ไหมว่าเริ่มนับตั้งแต่เมื่อไร”</p><p>คำตอบ: <span class="dz-redact"></span></p><p>หมายเหตุ: คำถามเดิมปรากฏซ้ำในสำเนาสามชุด</p></div><p class="dz-type">ไม่พบจุดเริ่มต้นที่ยืนยันได้ของลำดับการนับ ทุกฉบับต้องเก็บตามลำดับที่พบ ห้ามลบรายการซ้ำหรือรวมยอดเพื่อให้เอกสารดูสมบูรณ์</p><div class="dz-psy-warning">หากจำนวนเปลี่ยน ให้เก็บทั้งยอดเดิมและยอดใหม่ไว้พร้อมเวลา</div></div>';
+  else if(isDev(p))exception='<div class="dz-psy-file archive"><div class="dz-psy-red">OBSERVER / SUBJECT COLLISION</div><div class="dz-psy-photo-grid"><span>ภาพที่มีผู้ถูกบันทึก</span><b>████████</b><span>ภาพที่มีผู้บันทึก</span><b>NOT LOCATED</b></div><p class="dz-type">บันทึกส่วนใหญ่มีมุมมองจากหลังกล้อง แต่ไม่พบหลักฐานภาพที่ยืนยันตำแหน่งของผู้บันทึกในเหตุการณ์เดียวกัน ความไม่สมบูรณ์นี้อาจเกิดจากหน้าที่ ไม่ใช่เจตนาหลีกเลี่ยงการปรากฏตัว</p><div class="dz-psy-warning">ห้ามใช้ภาพที่ไม่มีผู้บันทึกเป็นหลักฐานว่าเจ้าตัวไม่ได้อยู่ในสถานที่</div></div>';
+  return '<div class="dz-psy-file"><div class="dz-psy-filehead"><div><small>PERSONNEL OBSERVATION / PRIVATE WORKING COPY</small><b>บันทึกพฤติกรรมรายบุคคล</b></div><span>'+id+'</span></div><div class="dz-psy-stamp">NOT A DIAGNOSIS</div>'+
+   '<div class="dz-psy-observation"><small>OBSERVATION 01 / รูปแบบที่พบ</small><b>'+p1[0]+'</b><p>'+p1[1]+'</p><em>ข้อควรระวัง: '+p1[2]+'</em></div>'+
+   '<div class="dz-psy-columns"><div class="dz-psy-slip"><small>OBSERVATION 02 / ความไม่สอดคล้อง</small><b>'+p2[0]+'</b><p>'+p2[1]+'</p><em>'+p2[2]+'</em></div><div class="dz-psy-slip note"><small>ANALYST MARGIN</small><b>“'+note+'”</b><p>บันทึกไว้เป็นข้อสังเกต ไม่ใช่ข้อสรุปเกี่ยวกับเจตนา</p></div></div>'+
+   '<div class="dz-psy-transcript"><small>INTERVIEW LOG / คำถามที่ยังไม่มีข้อยุติ</small><p class="dz-psy-question">'+question+'</p><p>คำตอบในสำเนาที่ตรวจสอบได้: <span class="dz-redact long"></span></p><p>ผู้บันทึก: <span class="dz-redact"></span>　วันที่: <span class="dz-redact"></span></p></div>'+
+   '<div class="dz-psy-timeline"><small>REVIEW SEQUENCE</small><div><i></i><span>พบรูปแบบ</span><i></i><span>ตรวจสอบซ้ำ</span><i></i><span>ยังไม่ยุติ</span></div></div>'+exception+
+   '<div class="dz-psy-warning">ขอบเขตเอกสาร: เป็นบันทึกสังเกตการณ์สมมติภายในโลกของเกม ไม่ใช่การวินิจฉัยทางการแพทย์ ไม่ใช่ผลทดสอบบุคลิกภาพ และไม่ควรใช้แทนคำให้การหรือหลักฐานต้นฉบับ</div></div>';
  };
  const relationshipText=()=>{
   /* Beta dossiers keep the existing shared provisional relationship sheet. */
@@ -232,6 +222,19 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
   const nodes=[],seen=new Set();
   const add=(other,kind,direction)=>{
    if(!other||other.name===p.name)return;
+   if(kind==='SYN'){
+    /* A single personnel identity may have several roster variants.
+       Keep one SYN entry when either its canonical character or callsign matches. */
+    const identity=String(baseOf(other)||other.name).trim().toLocaleLowerCase();
+    const callsign=String(callOf(other)||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ');
+    const duplicate=nodes.some(x=>{
+     if(x.kind!=='SYN')return false;
+     const priorIdentity=String(baseOf(x.other)||x.other.name).trim().toLocaleLowerCase();
+     const priorCallsign=String(callOf(x.other)||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ');
+     return identity===priorIdentity||(callsign&&priorCallsign&&callsign===priorCallsign);
+    });
+    if(duplicate)return;
+   }
    const key=other.name+'|'+kind+'|'+direction;if(seen.has(key))return;seen.add(key);
    nodes.push({other,kind,direction});
   };
@@ -452,4 +455,5 @@ document.addEventListener('pointerup',e=>{if(!d)return;const m=d.m,tt=d.t;mom=d.
 let hov=0,pz=0;const bump=()=>{pz=performance.now()+2500};document.addEventListener('pointerover',e=>{const b=B();hov=!!(b&&b.contains(e.target))},true);document.addEventListener('wheel',e=>{const b=B();if(b&&b.contains(e.target))bump()},true);document.addEventListener('pointerdown',bump,true);
 const auto=()=>{try{if(on()&&!hov&&!d&&Math.abs(mom)<.4&&performance.now()>pz&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.hidden)apply(off-.45,0)}catch(e){}requestAnimationFrame(auto)};requestAnimationFrame(auto);
 addEventListener('resize',ctr);
+const psyStyle=document.createElement('style');psyStyle.textContent="\n.dz-psy-file{position:relative;margin:10px 0;padding:13px 12px 12px;background:#e9e2d1;color:#292821;border:1px solid #756d5c;box-shadow:inset 0 0 0 4px #00000008;font-family:\"Sarabun\",sans-serif}\n.dz-psy-file:before{content:\"\";position:absolute;inset:6px;border:1px solid #766e5e33;pointer-events:none}\n.dz-psy-filehead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;border-bottom:2px solid #34332d;padding:0 3px 9px;margin-bottom:13px}\n.dz-psy-filehead small,.dz-psy-filehead b{display:block}.dz-psy-filehead small{font:9px \"Special Elite\",monospace;letter-spacing:.08em;opacity:.65}.dz-psy-filehead b{font-size:18px}.dz-psy-filehead>span{font:10px \"Special Elite\",monospace;border:1px solid #777;padding:4px}\n.dz-psy-stamp{position:absolute;right:14px;top:54px;border:2px solid #9b211c;color:#9b211c;padding:3px 7px;transform:rotate(7deg);font:10px \"Special Elite\",monospace;opacity:.72}\n.dz-psy-observation{margin:13px 0;padding:10px 11px;border-left:4px solid #52634b;background:#52634b12}\n.dz-psy-observation small,.dz-psy-slip small,.dz-psy-transcript small,.dz-psy-timeline>small{display:block;font:9px \"Special Elite\",monospace;letter-spacing:.06em;opacity:.65;margin-bottom:5px}\n.dz-psy-observation>b,.dz-psy-slip>b{display:block;font-size:16px}\n.dz-psy-observation p,.dz-psy-slip p,.dz-psy-transcript p{font-size:13px;line-height:1.65;margin:6px 0}\n.dz-psy-observation em,.dz-psy-slip em{display:block;font-size:11px;line-height:1.5;color:#6a4938;font-style:normal;border-top:1px dashed #0003;padding-top:6px}\n.dz-psy-columns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}\n.dz-psy-slip{min-width:0;padding:9px;border:1px solid #7775;background:#fff9e9;box-shadow:1px 2px 3px #0001}\n.dz-psy-slip.note{background:#f4e6d9;transform:rotate(1deg)}.dz-psy-slip.note>b{font:italic 14px \"Mali\",\"Sarabun\",cursive;color:#704b39}\n.dz-psy-transcript{margin:12px 0;padding:10px;border:1px dashed #5e594e;background:repeating-linear-gradient(0deg,#f3ecdc 0 24px,#6e685c18 24px 25px)}\n.dz-psy-transcript p{margin:4px 0}.dz-psy-question{font-weight:700;font-size:15px!important}\n.dz-psy-timeline{margin:12px 0;padding:8px 4px;border-top:1px solid #777;border-bottom:1px solid #777}.dz-psy-timeline>div{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px}\n.dz-psy-timeline i{width:8px;height:8px;border-radius:50%;background:#8b3328;box-shadow:0 0 0 3px #8b332822}\n.dz-psy-warning{margin-top:12px;padding:8px;border:1px solid #8b3328;color:#762b23;font-size:11px;line-height:1.6}\n.dz-psy-file.anomaly{background:#ded8cc;border:2px dashed #302d2a}.dz-psy-file.tally{background:repeating-linear-gradient(0deg,#e9e1d0 0 22px,#75664c18 22px 23px)}.dz-psy-file.archive{background:#e8e4d9;border:3px double #494b45}\n.dz-psy-red{font:700 12px \"Special Elite\",monospace;color:#9b211c;border-bottom:2px solid #9b211c;padding-bottom:6px}\n.dz-psy-count{font:18px \"Special Elite\",monospace;letter-spacing:.12em;text-align:center;padding:14px 2px;color:#725d3b}\n.dz-psy-marginalia{font:italic 12px \"Mali\",\"Sarabun\",cursive;text-align:right;color:#8b3328;margin:8px 0}\n.dz-psy-photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px 0;font:11px \"Special Elite\",monospace}.dz-psy-photo-grid b{color:#8b3328}\n@media(max-width:420px){.dz-psy-columns{grid-template-columns:1fr}.dz-psy-stamp{top:65px;right:10px;font-size:8px}}\n";document.head.appendChild(psyStyle);
 const st=document.createElement('style');st.textContent='@media(min-width:1000px){#app:has(#stage .dz) #track .thumb{transition:transform .3s,opacity .3s;opacity:.55;transform:scale(.88)}#app:has(#stage .dz) #track .thumb.sel{opacity:1;transform:scale(1.1)}#app:has(#stage .dz)>#belt{cursor:grab}}';document.head.appendChild(st)})();
