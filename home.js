@@ -19,15 +19,20 @@ function modes(){const t=T();return[
 const H=document.createElement('div');H.id='g49home';if(full)H.classList.add('full');
 
 const INTRO={th:[]};
-function introHTML(){const th=P.map(p=>typeof thumbSrc==='function'?thumbSrc(p):p.img).filter(Boolean);const t=T(),back=t.back||'std';
+/* everyone this player can use right now (main roster + unlocked secrets + BETA/card-game roster). [thumb, full] pairs, de-duplicated */
+function rosterPairs(){let pool;try{pool=typeof ALLP==='function'?ALLP():P}catch(e){pool=P}const seen=new Set(),out=[];pool.forEach(p=>{if(!p||!p.img||seen.has(p.img))return;seen.add(p.img);out.push([p.th||(typeof thumbSrc==='function'?thumbSrc(p):p.img),p.img])});return out}
+function introHTML(){const th=rosterPairs();const t=T(),back=t.back||'std';
  INTRO.th=th;const col=i=>`<div class="hi-c ${i%2?'dn':'up'}"></div>`;
  return `<div id="hmIntro" class="bk-${/^S\d/.test(back)?'season':back}"><div class="hi-wall">${[0,1,2,3,4,5,6].map(col).join('')}</div><i class="hi-vig"></i><div class="hi-ti"><small>${t.s0?"❄ SEASON 0 · BETA WINTER":esc(t.en||"")}</small><b>PCM</b><strong class="hi-pcm">GAME</strong><span class="hi-49">48 · 49 · 50</span></div><span class="hi-sk hi-go">▶ แตะเพื่อเริ่ม</span></div>`}
 /* intro: endless random card wall. Columns scroll forever; a tile that leaves the screen is replaced by a fresh
    random character (shared shuffled deck, so nobody repeats on screen until everyone has been shown). */
-function spin(I){const th=INTRO.th;let deck=[];
- const draw=()=>{if(!th.length)return '';if(!deck.length){deck=th.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}}return deck.pop()};
- const mk=(c,n)=>{const d=document.createElement('div'),src=((n%4)+4)%4===c.r?'':draw();
-  if(!src){d.className='hi-t bk';d.innerHTML='<i>PCM</i>'}else{d.className='hi-t';const im=new Image();im.alt='';im.decoding='async';im.src=src;d.appendChild(im)}return d};
+function spin(I){const th=INTRO.th;let deck=[],chk=0;const known=new Set(th.map(x=>x[1]));
+ const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ /* the roster can grow while the intro is open (BETA characters load a moment after the page): re-read it every ~1.5s and queue newcomers to appear next */
+ const refresh=()=>{const n=Date.now();if(n-chk<1500)return;chk=n;const add=rosterPairs().filter(x=>!known.has(x[1]));if(!add.length)return;add.forEach(x=>{known.add(x[1]);th.push(x)});deck.push(...shuf(add))};
+ const draw=()=>{refresh();if(!th.length)return null;if(!deck.length)deck=shuf(th.slice());return deck.pop()};
+ const mk=(c,n)=>{const d=document.createElement('div'),pr=((n%4)+4)%4===c.r?null:draw(),bk=()=>{d.className='hi-t bk';d.innerHTML='<i>PCM</i>'};
+  if(!pr)bk();else{d.className='hi-t';const im=new Image();im.alt='';im.decoding='async';im.onerror=()=>{if(pr[1]&&im.getAttribute('src')!==pr[1])im.src=pr[1];else bk()};im.src=pr[0];d.appendChild(im)}return d};
  const SP=[.28,.2,.34,.24,.3,.22,.26];
  const cols=[...I.querySelectorAll('.hi-c')].map((el,i)=>({el,i,r:i%4,dn:el.classList.contains('dn'),lo:0,hi:0,y:0,sp:SP[i%SP.length]}));
  let pitch=0,last=0,remeasure=false;
