@@ -4,7 +4,7 @@
 <script src="devcon.js?v=1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>เกม 49 · ด้ายสุดท้าย · The Last Thread (BETA)</title>
+<title>PCM Game · ด้ายสุดท้าย · The Last Thread (BETA)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai/index.css">
 <style>
@@ -212,7 +212,7 @@ body{font-family:'Press Start 2P','Noto Sans Thai',monospace;color:var(--ink);us
     <button class="btn" id="bLobby">🏛 ENTER LOBBY</button>
     <div class="mr"><button class="btn g s" id="bVoices">🕯 THREE VOICES</button><button class="btn hot s" id="bDaily">📅 DAILY</button><button class="btn g s" id="bLog">📜 RUNS</button></div>
     <div class="mr"><button class="btn g s" id="bArc">🎴 ARCANA</button><button class="btn g s" id="bHub">🏛 HUB</button><button class="btn g s" id="bCod">📖 CODEX</button><button class="btn g s" id="bStory">🕯 STORY</button></div>
-    <div class="mr"><button class="btn g s" id="bHow">MANUAL</button><button class="btn g s" id="bSnd">🔊</button><button class="btn g s" id="bWipe">WIPE</button><a class="btn g s" href="index.html" style="text-decoration:none">‹ เกม 49</a></div>
+    <div class="mr"><button class="btn g s" id="bHow">MANUAL</button><button class="btn g s" id="bSnd">🔊</button><button class="btn g s" id="bWipe">WIPE</button><a class="btn g s" href="index.html" style="text-decoration:none">‹ PCM Game</a></div>
   </div>
   <div class="warn">PROLONGED EXPOSURE TO THE SEAM CAUSES DISTORTION.<br>ความทรงจำคือสิ่งเดียวที่มันกินไม่ได้</div>
 </div>
@@ -1252,8 +1252,8 @@ var cost=15+Math.min(60,ROSTER.indexOf(c))*2,mas=META.mastery[c.id]||0;
 d.innerHTML='<div class="cs">'+c.cs+'</div><div class="th">'+c.th+'</div><div class="cl">'+c.cl+'</div>'+
 (mas?'<div class="ms">MASTERY '+mas+' · +'+Math.min(10,Math.floor(mas/5))+'%</div>':'')+
 '<div class="sr">A'+bar(c.st.a)+'</div><div class="sr">M'+bar(c.st.m)+'</div><div class="sr">MI'+bar(c.st.mi)+'</div><div class="sr">S'+bar(c.st.s)+'</div><div class="sr">W'+bar(c.st.w)+'</div>'+
-(un?'':'<div class="lk2">'+(c.lost?(c.pcm?"PCM48 · unlock in เกม 49":"SECRET · beat them HOLLOWED, or unlock in เกม 49"):(window.L?L("🔒 UNLOCK · ◈ ","🔒 ปลดล็อก · ◈ "):"🔒 UNLOCK · ◈ ")+cost)+'</div>');
-d.onclick=function(){if(!un){if(c.lost){toast(c.pcm?"unlock PCM48 in เกม 49":"secret · free them when they appear HOLLOWED, or unlock in เกม 49");return;}
+(un?'':'<div class="lk2">'+(c.lost?(c.pcm?"PCM48 · unlock in PCM Game":"SECRET · beat them HOLLOWED, or unlock in PCM Game"):(window.L?L("🔒 UNLOCK · ◈ ","🔒 ปลดล็อก · ◈ "):"🔒 UNLOCK · ◈ ")+cost)+'</div>');
+d.onclick=function(){if(!un){if(c.lost){toast(c.pcm?"unlock PCM48 in PCM Game":"secret · free them when they appear HOLLOWED, or unlock in PCM Game");return;}
 if(META.memory>=cost){META.memory-=cost;META.unlocked.push(c.id);save();sBuy();toast(c.cs+" REMEMBERS YOU");refresh();buildRoster();}else toast("not enough ◈");return;}
 var i=SEL.indexOf(c.id);if(i>=0)SEL.splice(i,1);else{if(SEL.length>=4){toast("max 4");return;}SEL.push(c.id);}sTalk();buildRoster();};
 g.appendChild(d);});
@@ -1722,13 +1722,13 @@ vline=function(w){var a=act()-1,pool=(VL[w]||[])[Math.min(a,(VL[w]||[[]]).length
   if(KD_END["keep-high"])pool.push(L("You kept the order once. Clockwork. I remember the ticking.","เธอเคยรักษาระเบียบไว้ เหมือนนาฬิกา ฉันยังจำเสียงติ๊กได้"));}
  if(!pool.length)return _vline(w);var last=META.lastLine[w],p=pool[Math.floor(Math.random()*pool.length)],g=0;while(p===last&&g++<6)p=pool[Math.floor(Math.random()*pool.length)];META.lastLine[w]=p;save();return p;};
 
-/* ---------- shared progress with เกม 49 ---------- */
+/* ---------- shared progress with PCM Game ---------- */
 var _ck=checkLost;
 checkLost=function(){var sh=SH(),secs=sh.sec||[],got=[];
  ROSTER.forEach(function(c){if(!c.lost||META.unlocked.indexOf(c.id)>=0)return;var base=c.th.split(" · ")[0];
   var ok=c.pcm?!!sh.pcm:(secs.indexOf(base)>=0||META.freed.indexOf(c.id)>=0);
   if(ok){META.unlocked.push(c.id);got.push(c.cs);}});
- if(got.length){save();toast(L("FROM เกม 49 · ","จากเกม 49 · ")+got.slice(0,4).join(", ")+(got.length>4?" +"+(got.length-4):""));refresh();}
+ if(got.length){save();toast(L("FROM PCM Game · ","จากPCM Game · ")+got.slice(0,4).join(", ")+(got.length>4?" +"+(got.length-4):""));refresh();}
  ltSave();};
 
 /* ---------- Hollowed secret characters: beat them to free them ---------- */
