@@ -379,6 +379,28 @@ const RIV27={},SYN27={},RLINE={};
 RV.forEach(r=>{RIV27[r[0]]=r[1];RIV27[r[1]]=r[0];RLINE[r[0]+'|'+r[1]]=[r[4],r[5]];if(!BR_RIV.some(x=>(x[0]===r[0]&&x[1]===r[1])||(x[0]===r[1]&&x[1]===r[0])))BR_RIV.push([r[0],r[1],r[2],r[3],undefined,'v27'])});
 SY.forEach(s=>{SYN27[s[0]]=s[1];SYN27[s[1]]=s[0];if(!BR_TEAM.some(T=>T.mem.includes(s[0])&&T.mem.includes(s[1])))BR_TEAM.push({mem:[s[0],s[1]],ic:s[2],n:s[3],d:s[4],all:s[5],vul:s[6]||0,v27:1})});
 V27.RIV=RIV27;V27.SYN=SYN27;
+/* Public registration hook for dynamically generated Beta dossiers and relationships. */
+V27.addBetaRelations=function(data){
+ const seenS=new Set(),seenR=new Set();
+ (data&&data.syn||[]).forEach(x=>{
+  if(!x||!x.a||!x.b||x.a===x.b)return;
+  const key=[x.a,x.b].sort().join('|');
+  if(seenS.has(key))return;seenS.add(key);
+  SYN27[x.a]=x.b;SYN27[x.b]=x.a;
+  if(!BR_TEAM.some(T=>T.mem.includes(x.a)&&T.mem.includes(x.b)))
+   BR_TEAM.push({mem:[x.a,x.b],ic:'🤝',n:'คู่หู Beta',d:'คู่ร่วมทีมในช่วงประเมินผลของ '+x.group,all:{dmg:1.05,hp:1.03},vul:0,v27:1,beta:1});
+ });
+ (data&&data.riv||[]).forEach(x=>{
+  if(!x||!x.a||!x.b||x.a===x.b)return;
+  const key=[x.a,x.b].sort().join('|');
+  if(seenR.has(key))return;seenR.add(key);
+  RIV27[x.a]=x.b;RIV27[x.b]=x.a;
+  RLINE[x.a+'|'+x.b]=['คู่แข่ง Beta · '+x.group,{dmg:1.04}];RLINE[x.b+'|'+x.a]=['คู่แข่ง Beta · '+x.group,{dmg:1.04}];
+  if(!BR_RIV.some(r=>(r[0]===x.a&&r[1]===x.b)||(r[0]===x.b&&r[1]===x.a)))
+   BR_RIV.push([x.a,x.b,'⚡','คู่แข่งร่วมรุ่น Beta · '+x.group,undefined,'beta']);
+ });
+ V27.RIV=RIV27;V27.SYN=SYN27;
+};
 /* forms inherit their classmate's rivals & synergies */
 const _riv=brRival;brRival=function(){const r=_riv.apply(this,arguments);try{let add=0;for(const x of BR_RIV){if(BR.rivs.some(v=>v.r===x))continue;const a=BR.f.find(f=>base(f.p.name)===x[0]),b=a&&BR.f.find(f=>base(f.p.name)===x[1]&&f.s!==a.s);if(a&&b&&!(a.p.name===x[0]&&b.p.name===x[1])){BR.rivs.push({A:a,B:b,r:x,shown:0});add=1}}if(add)brRivChk()}catch(e){}return r};
 const _sl=brSynList;brSynList=function(ps){const o=_sl.apply(this,arguments);try{for(const T of BR_TEAM){if(o.some(y=>y.T===T||(y.T&&y.T.src===T)))continue;const m=T.mem.map(n=>ps.find(p=>base(p.name)===n));if(m.every(Boolean)&&m.some((p,i)=>p.name!==T.mem[i])){const per={};if(T.per)T.mem.forEach((n,i)=>{if(T.per[n])per[m[i].name]=T.per[n]});const T2=Object.assign({},T,{mem:m.map(p=>p.name),per,src:T});o.push({k:'team',lv:1,T:T2,mem:T2.mem,ic:T.ic,n:T.n,d:T.d})}}}catch(e){}return o};

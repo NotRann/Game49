@@ -1,3 +1,5 @@
-# เกม 49 — GitHub Pages + PeerJS online
+# PCM Game — GitHub Pages + PeerJS online
 
-Have fun
+PCM Game is the character roster and battle game for PCM49–PCM50, with PCM48 senior characters.
+
+Have fun.

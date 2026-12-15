@@ -1021,7 +1021,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
   </div>
 </aside>
 <div class="intro brief" id="intro">
-  <div class="cls top">เกม 49 · รุ่น 49</div>
+  <div class="cls top">PCM Game · รุ่น 49</div>
   <div class="term">
     <div class="term-h"><span id="bhd">ระบบข่าวกรองผู้สมัคร</span><span id="clock">--:--:--</span></div>
     <pre class="log" id="log" aria-live="polite"></pre>
@@ -1030,7 +1030,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
     <button class="start b-go" id="start">▶ เปิดแฟ้ม</button>
     <p class="skip" id="skip">แตะเพื่อข้าม</p>
   </div>
-  <div class="cls bot">เกม 49 · รุ่น 49 · ทุกโหมด ทุกตัวละคร</div>
+  <div class="cls bot">PCM Game · รุ่น 49 · ทุกโหมด ทุกตัวละคร</div>
 </div>
 <div class="app" id="app">
 <div class="tabs" role="tablist"><button role="tab" data-c="ง">ทุน ทบ. <small></small></button><button role="tab" data-c="จ">ทุน สธ. <small></small></button><button role="tab" data-c="ญ">หญิงแห่ง 49 <small></small></button><button role="tab" data-c="β">🧪 BETA <small></small></button><button role="tab" data-c="ลับ" id="secTab" hidden>🕵️ ตัวลับ <small></small></button></div>
@@ -1525,7 +1525,7 @@ async function makeCardImage(p){
     x.fillStyle=ink;ls.forEach((l,i)=>x.fillText(l,bx+28,by+104+i*lh));
   });
   // footer
-  x.font=`600 26px "${F}"`;x.fillStyle=cream?acc:ink;x.globalAlpha=.85;x.textAlign='left';x.fillText('เกม 49',64,H-48);
+  x.font=`600 26px "${F}"`;x.fillStyle=cream?acc:ink;x.globalAlpha=.85;x.textAlign='left';x.fillText('PCM Game',64,H-48);
   x.textAlign='right';x.font='500 22px Oswald';x.fillText('S 5.0 · A 4.0+ · B 3.5+ · C 3.0+ · D 2.0+ · E <2',W-64,H-50);x.globalAlpha=1;x.textAlign='left';
   return c;
 }
@@ -6113,7 +6113,7 @@ try{const PN='พรหมพิริยะ อัครเศรษฐโช�
            ['> ผู้บังคับบัญชา 🎖️','... ',`${nW} คน`,'ok'],['> โหมด: แบทเทิล · Brawl · Turn-based · Arcade · ฟุตบอล','... ','[พร้อม]','ok']];
   let TRANS=false;try{TRANS=localStorage.getItem('g49Intro')!=='1'}catch(e){}
   const clsT=intro.querySelector('.cls.top'),clsB=intro.querySelector('.cls.bot');
-  const setNew=()=>{try{localStorage.setItem('g49Intro','1');localStorage.setItem('g49Seen','1')}catch(e){}if(clsT){clsT.dataset.t='เกม 49 · รุ่น 49';clsT.textContent=clsT.dataset.t}if(clsB){clsB.dataset.t='เกม 49 · รุ่น 49 · ทุกโหมด ทุกตัวละคร';clsB.textContent=clsB.dataset.t}{const h=document.getElementById('bhd');if(h)h.textContent='เกม 49 · BOOT'}go.dataset.t='▶ เริ่มเกม';go.textContent=go.dataset.t;title.innerHTML='<span>เกม</span><span>49</span>'};
+  const setNew=()=>{try{localStorage.setItem('g49Intro','1');localStorage.setItem('g49Seen','1')}catch(e){}if(clsT){clsT.dataset.t='PCM Game · รุ่น 49';clsT.textContent=clsT.dataset.t}if(clsB){clsB.dataset.t='PCM Game · รุ่น 49 · ทุกโหมด ทุกตัวละคร';clsB.textContent=clsB.dataset.t}{const h=document.getElementById('bhd');if(h)h.textContent='PCM Game · BOOT'}go.dataset.t='▶ เริ่มเกม';go.textContent=go.dataset.t;title.innerHTML='<span>เกม</span><span>49</span>'};
   const L=TRANS?OLDL.slice():NEWL;
   if(!TRANS)setNew();else{title.innerHTML='<span>โพยเลือกตั้ง</span><span>ฉบับ 🟩🚨</span>';if(clsT)clsT.textContent='เกม 49 · โพยเลือกตั้ง';go.textContent='▶ เปิดแฟ้ม'}
   try{heIntro(NEWL)}catch(e){}if(!TRANS){}try{hdIntroFx(intro,log,title,go,prog)}catch(e){}
@@ -7302,7 +7302,7 @@ async function p2Finale(replay){const o=document.createElement('div');o.classNam
  async function end(force){if(fin)return;fin=true;clearInterval(eraser);o.remove();const s=p2S(),E=force||(s.kept?'B':'A');
   if(E==='C'){await p2Say(['he stops writing too.','he sits in the empty line.',{t:"it's okay. I'm used to it.",q:1}],[['count again',1]]);return}
   say(String(hxN()+1));if(E==='A'){await p2Say(['...'+hxN()+', '+(hxN()+1)+'. All present.','Ittiphat is waiting outside the storage room door.','he hands Pachara the tape. Pachara laughs.',{t:'count me too.',q:1}]);}else{await p2Say(['...'+hxN()+', '+(hxN()+1)+'. All present.','but one mask is still on its hook.',{t:"there's still one more.",q:1}])}
-  const S=p2S();S.act=6;S.ending=E;S.doneAt=Date.now();delete S.replay;p2W(S);if(E==='A'){try{localStorage.setItem('hxEx','1')}catch(e){}}if(P2H){P2H.o.stop();P2H=null}document.title='เกม 49'}}
+  const S=p2S();S.act=6;S.ending=E;S.doneAt=Date.now();delete S.replay;p2W(S);if(E==='A'){try{localStorage.setItem('hxEx','1')}catch(e){}}if(P2H){P2H.o.stop();P2H=null}document.title='PCM Game'}}
 /* epilogue + pachara card line */
 function p2Epi(){const s=p2S();if(s.act<5)return;try{const P=RGP.find(p=>p.name===P2_PAC);if(P&&P.notes&&!P.p2h){P.p2h=1;P.notes.cons=P.notes.cons.map(c=>c.startsWith('ถ้าไม่ใช่เพื่อน')?'heard.':c)}}catch(e){}
  if(s.ending==='A'&&Date.now()<s.doneAt+P2_DAY&&!document.getElementById('p2ep')){const d=document.createElement('div');d.id='p2ep';d.className='p2-ep';d.innerHTML='<img src="img/x08.png?v=1" alt=""><span><b>All present. '+(hxN()+1)+'/'+(hxN()+1)+'.</b><small>found you.</small></span>';const h=document.getElementById('annBan')||document.getElementById('winBan')||document.querySelector('header');h&&h.after(d)}}
@@ -7638,7 +7638,7 @@ async function p3Act5(){const S0=p2S(),kept=!!S0.kept,me=p2Me(),pac=RGP.find(p=>
  await p3Fight(st,kept);
  await p3Cap(st,[`${hxId()} drops to one knee.`,{t:'"say it, then. or finish it."',q:1}],300);
  const v=await Promise.race([p3Btns(st,[['⚔️ end him','B'],['📣 call his name','A']]),p3W(30000).then(()=>'C')]);st.ui.innerHTML='';p3CapClr(st);
- const save=E=>{const s=p2S();s.act=6;s.ending=E;s.doneAt=Date.now();delete s.replay;p2W(s);if(P2H){P2H.o.stop();P2H=null}document.title='เกม 49'};
+ const save=E=>{const s=p2S();s.act=6;s.ending=E;s.doneAt=Date.now();delete s.replay;p2W(s);if(P2H){P2H.o.stop();P2H=null}document.title='PCM Game'};
  const turnBack=ms=>p3Tw(st,ms,k=>cards.forEach(c=>{const y0=c.rotation.y;c.rotation.y=y0*(1-k)}));
  if(v==='C'){await p3Tw(st,2600,k=>{n59.position.z=ep.z-k*6;n59.position.y=.75-k*1.8});await p3Cap(st,['he walks off the parade ground, uncounted.',{t:"\"it's okay. I'm used to it.\"",q:1}],1200);await p3Fade(st,1,900);st.end();P3.st=null;await p2Say([{t:'count again.',q:1}],[['…',1]]);return}
  if(v==='A'){p3Say('Pachara',{pitch:1});await p3Cap(st,['"พชร."'],500);
@@ -8932,14 +8932,14 @@ setTimeout(argBrawl,4000);document.addEventListener('visibilitychange',()=>{if(!
  const el=document.getElementById('liveV');const draw=()=>{let L=[];try{L=r.peers()||[]}catch(e){}const n=Math.max(1,L.filter(p=>!p.kind||p.kind!=='agent').length);el.textContent='🟢 '+n+' คนกำลังดูอยู่';el.hidden=false};
  try{r.presence&&r.presence({w:1})}catch(e){}r.onPeers(draw,()=>{el.hidden=true});draw()}catch(e){}})();
 </script>
-<script src="v27.js?v=10"></script>
+<script src="v27.js?v=11"></script>
 <script src="tcg.js?v=11"></script>
 <script src="home.js?v=15"></script>
 <script src="nh.js?v=6"></script>
 <script src="ops.js?v=1"></script>
 <script src="npk.js?v=2"></script>
 <script src="dz_lines.js?v=1"></script><script src="dz_bio.js?v=2"></script><script src="dz_bio2.js?v=1"></script><script src="dz_long.js?v=1"></script><script src="dz_kit.js?v=1"></script>
-<script src="beta.js?v=3"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=23"></script><script src="dz_extra.js?v=1"></script>
+<script src="beta.js?v=4"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=24"></script><script src="dz_extra.js?v=1"></script>
 <script src="audio.js?v=7"></script><script src="manual.js?v=1"></script>
 </body>
 </html>

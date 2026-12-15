@@ -6,6 +6,30 @@ const cp=o=>JSON.parse(JSON.stringify(o));
 let BETA=[];
 /* PCM50 people who sit outside the female number range but belong in the หญิง tab */
 const F50=new Set(['ชุติกาญจน์ กุลจิระจรูญ','สิริกร สภาพงศ์ภักดี','อจลญา แตงน้อย','อัญญรินทร์ ทรัพย์ส่งแสง']);
+/* Beta relationships are generated from the live roster, never hard-coded by name. */
+function registerBetaRelations(){
+ const V=window.V27;if(!V||typeof V.addBetaRelations!=='function')return;
+ const syn=[],riv=[];
+ ['β','50m','50f'].forEach(group=>{
+  const L=BETA.filter(p=>p.cat===group).sort((a,b)=>a.i-b.i),n=L.length;if(n<2)return;
+  const make=(out,step)=>{
+   for(let i=0;i<n;i++){
+    const j=(i+step)%n;
+    if(i===j)continue;
+    if(n%2===0&&i>j)continue;
+    out.push({a:L[i].name,b:L[j].name,group});
+   }
+  };
+  if(n%2){make(syn,1);make(riv,2)}
+  else{
+   for(let i=0;i<n;i+=2){syn.push({a:L[i].name,b:L[i+1].name,group})}
+   for(let i=0;i<n;i+=2){riv.push({a:L[i].name,b:L[i+1].name,group})}
+   /* Rotate rival pair boundaries so each character has a different rival. */
+   if(n>=4){riv.splice(0,riv.length);for(let i=0;i<n;i+=2){const a=L[(i+1)%n],b=L[(i+2)%n];if(a!==b)riv.push({a:a.name,b:b.name,group})}}
+  }
+ });
+ V.addBetaRelations({syn,riv});
+}
 function build(){
  const RGP=G('RGP'),PEOPLE=G('PEOPLE'),BRK=G('BR_K'),BRC=G('BR_CLASS'),T=window.TCG;
  if(!RGP||!PEOPLE||!BRK||!T||!T.pool)return false;
@@ -20,6 +44,7 @@ function build(){
   const no=e.set==='P50'?(+String(e.k).replace(/\D/g,'')+1):0,c50=no?((no>=61&&no<=98)||F50.has(e.n)?'50f':'50m'):'β';
   const p={i:RGP.length,name:e.n,s:[3,3,3,3,3],ov:3,rar:1,cat:c50,betaS:1,beta50:no?1:0,notes:{pros:[],cons:[]},img:e.img,th:e.th};
   RGP.push(p);BETA.push(p)});
+ registerBetaRelations();
  return true}
 function hook(){
  const A0=G('ALLP');if(typeof A0==='function'&&!A0._beta){const f=function(){return A0().concat(BETA)};f._beta=1;window.ALLP=f}
@@ -31,7 +56,7 @@ function hook(){
  const LSg=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
  let gr=document.getElementById('genRow');
  if(!gr&&bar){gr=document.createElement('div');gr.id='genRow';gr.className='genrow';gr.setAttribute('role','tablist');gr.setAttribute('aria-label','รุ่น');
-  gr.innerHTML=(has48?['48']:[]).concat(['49','50']).map(g=>`<button role="tab" data-g="${g}">รุ่น ${g} <small></small></button>`).join('');
+  gr.innerHTML=(has48?['48']:[]).concat(['49','50']).map(g=>`<button role="tab" data-g="${g}">${g==='48'?'PCM48':'รุ่น '+g} <small></small></button>`).join('');
   bar.parentElement.insertBefore(gr,bar);
   gr.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;let c=LSg('g49gen'+g);if(!GEN[g].includes(c))c=GEN[g][0];if(c==='ลับ'){const sb=document.getElementById('secTab');if(!sb||sb.hidden)c='ง'}G('setCat')(c)})}
  const sync=c=>{const g=genOf(c);LSg('g49gen'+g,c);if(gr)gr.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===g));
