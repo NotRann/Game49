@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<script src="devcon.js?v=5"></script>
+<script src="devcon.js?v=4"></script>
 <style id="bootHide">body>*:not(script):not(style){visibility:hidden!important}</style><script>(function(){var d=function(){var e=document.getElementById("bootHide");if(e)e.remove()};document.addEventListener("DOMContentLoaded",function(){setTimeout(d,120)});setTimeout(d,3000)})()</script><style id="nhIntroHide">#intro{opacity:0!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -481,6 +481,7 @@
   .pn-v{margin-top:14px;font-weight:600}.qb-ev{margin:8px 0;padding:8px 12px;border-radius:12px;text-align:center;background:linear-gradient(90deg,rgba(251,191,36,.18),rgba(167,139,250,.18));border:1px solid rgba(251,191,36,.45);color:#fde68a;font-size:14px}.qb-ev small{color:#e9d5ff}.pn-major{margin:12px auto 0;width:max-content;padding:5px 16px;border-radius:999px;font-weight:800;letter-spacing:.12em;font-size:13px;color:#1a0f00;background:linear-gradient(90deg,#fbbf24,#f43f5e,#a78bfa);box-shadow:0 0 22px rgba(244,63,94,.45)}.pn-old summary{cursor:pointer;color:#cfc3c9;font-size:13px;text-align:left;padding:4px 2px}
   .pn-s{background:#221b26;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin:8px 0;text-align:left}
   .pn-s b{font-size:15px}.pn-s ul{margin:6px 0 0;padding-left:18px}.pn-s li{font-size:13px;color:#d9ccd2;margin:3px 0;line-height:1.45}
+  .cls,.cls-band{background:linear-gradient(180deg,#1a1d24,#101318)!important;color:#c9d1dc!important;border-bottom:1px solid #ffffff1f;box-shadow:none!important;padding-top:7px!important;padding-bottom:7px!important}
   #secBtn{all:unset;cursor:default;padding:0 .2em;color:inherit;font:inherit;letter-spacing:0}#secBtn.on{color:#ffe9a8}#secBtn:focus-visible{outline:1px dotted #fff}
   .lk{cursor:not-allowed!important;opacity:.75}.lk img{filter:none!important}.sp.lk b,.dr.lk .dr-n{color:#8c7d95}.dr .sec-b{position:absolute;top:3px;right:3px;font-size:13px;filter:drop-shadow(0 0 2px #000)}
   .ac .ac-h{margin:12px 0 6px;font-size:14px;font-weight:600;text-align:left}.ac .ac-h small{font-weight:400;color:#b9adb3;font-size:11px;margin-left:6px}
@@ -971,7 +972,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
 <style>.tabs,.tabs.three{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.tabs button{font-size:15px;padding:9px 3px;line-height:1.25}.tabs small{display:block;font-size:12px}</style><style>.b-title{position:relative}.g49-st{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-12deg);font-style:normal;font-size:.55em;color:#ef4444;border:3px solid #ef4444;border-radius:8px;padding:2px 12px;letter-spacing:.1em;opacity:.9;animation:g49St .25s ease-out}@keyframes g49St{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.2);opacity:0}}.intro.g49-thud{animation:g49Th .3s}@keyframes g49Th{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,1px)}}.cls.g49-flip{transform:scaleY(0);transition:transform .25s}.cls{transition:transform .25s}.b-title.g49-gold{animation:g49Gd 1s ease}@keyframes g49Gd{0%{color:#fde68a;text-shadow:0 0 22px #fcd34d}100%{}}@media (prefers-reduced-motion:reduce){.g49-st,.intro.g49-thud,.b-title.g49-gold{animation:none}}</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e1116"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="PCM GAME"><link rel="apple-touch-icon" href="icons/icon-180.png"><script>if("serviceWorker"in navigator&&/github\.io$/.test(location.hostname))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script><style id="noDblZoom">html,body{touch-action:manipulation}a,button,input,select,textarea,label,[role=button]{touch-action:manipulation}</style></head>
 <body>
 <header>
-  <div class="cls-band">🚧 UNDER <button id="secBtn" aria-pressed="false" aria-label="·">·</button> CONSTRUCTION · กำลังพัฒนา 🚧</div>
+  <div class="cls-band">เกม <button id="secBtn" aria-pressed="false" aria-label="·">·</button> 49 · แฟ้มรุ่น 48–50</div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="peer-room.js"></script>
   <div class="bar">
@@ -1020,7 +1021,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
   </div>
 </aside>
 <div class="intro brief" id="intro">
-  <div class="cls top">🚧 UNDER CONSTRUCTION 🚧</div>
+  <div class="cls top">เกม 49 · รุ่น 49</div>
   <div class="term">
     <div class="term-h"><span id="bhd">ระบบข่าวกรองผู้สมัคร</span><span id="clock">--:--:--</span></div>
     <pre class="log" id="log" aria-live="polite"></pre>
@@ -1029,7 +1030,7 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
     <button class="start b-go" id="start">▶ เปิดแฟ้ม</button>
     <p class="skip" id="skip">แตะเพื่อข้าม</p>
   </div>
-  <div class="cls bot">🚧 กำลังพัฒนา · UNDER CONSTRUCTION 🚧</div>
+  <div class="cls bot">เกม 49 · รุ่น 49 · ทุกโหมด ทุกตัวละคร</div>
 </div>
 <div class="app" id="app">
 <div class="tabs" role="tablist"><button role="tab" data-c="ง">ทุน ทบ. <small></small></button><button role="tab" data-c="จ">ทุน สธ. <small></small></button><button role="tab" data-c="ญ">หญิงแห่ง 49 <small></small></button><button role="tab" data-c="β">🧪 BETA <small></small></button><button role="tab" data-c="ลับ" id="secTab" hidden>🕵️ ตัวลับ <small></small></button></div>
@@ -1045,7 +1046,6 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
   <dl><div><dt>Academic</dt><dd>การเรียน</dd></div><div><dt>Muscle</dt><dd>สมรรถนะร่างกาย</dd></div><div><dt>Military</dt><dd>ความเป็นทหาร</dd></div><div><dt>Social</dt><dd>ทักษะพูดคุยกับผู้อื่น</dd></div><div><dt>Workskill</dt><dd>ทักษะการทำงาน</dd></div></dl>
 </div>
 
-<div class="cls-band foot">🚧 UNDER CONSTRUCTION · กำลังพัฒนา 🚧</div>
 </div>
 
 <script>
@@ -5960,7 +5960,7 @@ function hdIntroFx(intro,log,title,go,prog){return;const d=hdDay();if(d<0||d>=6|
   if(!HD_RM){if(d>=2&&Math.random()<.35){log.style.transform=`translateX(${(Math.random()-.5)*10}px)`;setTimeout(()=>log.style.transform='',120)}
    if(d>=3&&Math.random()<.3){intro.classList.add('hd-tear');setTimeout(()=>intro.classList.remove('hd-tear'),160)}
    if(d>=4&&Math.random()<.25){log.style.fontFamily='Georgia,serif';setTimeout(()=>log.style.fontFamily='',300)}}
-  if(d>=3&&cls&&Math.random()<.3){cls.textContent='🚧 UND▮R C▮NSTR▮CTI▮N';setTimeout(()=>cls.textContent=cls.dataset.t||cls0,600)}
+  if(d>=3&&cls&&Math.random()<.3){cls.textContent='เ▮ม 49 · ร▮่น ▮▮';setTimeout(()=>cls.textContent=cls.dataset.t||cls0,600)}
   if(d>=5&&Math.random()<.35){go.textContent='▶ เปิด▮▮▮';setTimeout(()=>go.textContent=go.dataset.t||go0,500)}
   setTimeout(tick,700+Math.random()*900)};setTimeout(tick,600);
  if(d>=2&&prog){setTimeout(()=>{prog.style.transition='width .6s';prog.style.width='58%';setTimeout(()=>{prog.style.width='100%'},900)},400)}
@@ -5984,7 +5984,7 @@ function hdMenuStart(){if(HD_M)return;const st={ad:0,sync:0,hid:null,idle:0,t0:D
   if(d>=3&&d<=5){const a=document.getElementById('annCd');if(a&&Math.random()<.05){const o=a.textContent;a.textContent='03:13:00';setTimeout(()=>a.textContent=o,800)}}
   if(d>=4&&d<=5&&st.idle>8&&!st.z&&Math.random()<.06){const ims=vis();if(ims.length){const im=rgPick(ims),p=RGP.find(q=>q.img&&im.src.includes(q.img.split('?')[0]))||rgPick(PEOPLE),[kk,ss]=uncDayPick();st.z=hfOver(im,9000,(c,k)=>{uncDraw(c,hfImg(p),kk,k,ss);c.style.opacity=Math.min(1,k*1.5)},{stop:()=>!st.z})}}if(false){const ims=vis();if(ims.length){const im=rgPick(ims),p=RGP.find(q=>q.img&&im.src.includes(q.img.split('?')[0]))||rgPick(PEOPLE);st.z=hfOver(im,9000,(c,k)=>hfStage3(c,hfImg(p),k),{stop:()=>!st.z})}}
   if(d>=4&&d<=5&&!st.hid&&Math.random()<.03){const es=[...document.querySelectorAll('#track > *')];if(es.length>4){st.hid=rgPick(es);st.hid.style.visibility='hidden'}}
-  if(d===5){const band=document.querySelector('header .cls-band');if(band&&!band.dataset.hd){band.dataset.hd=1;band.lastChild.nodeValue=' C▮NSTR▮CTI▮N · HE\'S COMING'}const mins=(Date.now()-st.t0)/60000;document.body.style.setProperty('--hdred',Math.min(.22,mins*.02));document.body.classList.add('hd-red')}
+  if(d===5){const band=document.querySelector('header .cls-band');if(band&&!band.dataset.hd){band.dataset.hd=1;band.lastChild.nodeValue=' 49 · ▮▮▮▮▮▮▮ · HE\'S COMING'}const mins=(Date.now()-st.t0)/60000;document.body.style.setProperty('--hdred',Math.min(.22,mins*.02));document.body.classList.add('hd-red')}
   if(d===5&&!st.sync&&st.idle>15&&Math.random()<.05){st.sync=1;const ims=vis(),pa=hfPick(2),kk=rgPick(['mask','cartoon','grin','dots']),ss=uncStyleRand();ims.forEach(im=>{const p=RGP.find(q=>q.img&&im.src.includes(q.img.split('?')[0]))||pa[0];hfOver(im,2000,(c,k)=>uncDraw(c,hfImg(p),kk,Math.min(1,k*1.6),ss))})}
   if(d>=5){const tr=document.getElementById('track');if(tr&&!tr.querySelector('.hd51')){const e=document.createElement('div');e.className='hd51';e.innerHTML=d>=6?'<canvas width="200" height="240"></canvas>':'<b>'+hxId()+'</b><small>???</small>';tr.appendChild(e);if(d>=6){const c=e.querySelector('canvas');const P=rgPick(PEOPLE),go=()=>{c._lbl=hxId();uncDraw(c,hfImg(P),rgPick(['void','dots','away','static','grin']),1,rgPick(['darkgrain','intruder','night','photocopy']))};hfOk(hfImg(P))?go():hfImg(P).addEventListener('load',go,{once:true})}e.onclick=ev=>{ev.stopPropagation();e.classList.add('hd51-t');e.dataset.t=d>=6?'…':'not yet.';setTimeout(()=>e.classList.remove('hd51-t'),1200)}}}
  },1000)}
@@ -6115,7 +6115,7 @@ try{const PN='พรหมพิริยะ อัครเศรษฐโช�
   const clsT=intro.querySelector('.cls.top'),clsB=intro.querySelector('.cls.bot');
   const setNew=()=>{try{localStorage.setItem('g49Intro','1');localStorage.setItem('g49Seen','1')}catch(e){}if(clsT){clsT.dataset.t='เกม 49 · รุ่น 49';clsT.textContent=clsT.dataset.t}if(clsB){clsB.dataset.t='เกม 49 · รุ่น 49 · ทุกโหมด ทุกตัวละคร';clsB.textContent=clsB.dataset.t}{const h=document.getElementById('bhd');if(h)h.textContent='เกม 49 · BOOT'}go.dataset.t='▶ เริ่มเกม';go.textContent=go.dataset.t;title.innerHTML='<span>เกม</span><span>49</span>'};
   const L=TRANS?OLDL.slice():NEWL;
-  if(!TRANS)setNew();else{title.innerHTML='<span>โพยเลือกตั้ง</span><span>ฉบับ 🟩🚨</span>';if(clsT)clsT.textContent='🚧 UNDER CONSTRUCTION 🚧';go.textContent='▶ เปิดแฟ้ม'}
+  if(!TRANS)setNew();else{title.innerHTML='<span>โพยเลือกตั้ง</span><span>ฉบับ 🟩🚨</span>';if(clsT)clsT.textContent='เกม 49 · โพยเลือกตั้ง';go.textContent='▶ เปิดแฟ้ม'}
   try{heIntro(NEWL)}catch(e){}if(!TRANS){}try{hdIntroFx(intro,log,title,go,prog)}catch(e){}
   const seg=('Segmenter' in Intl)?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
   const split=t=>seg?[...seg.segment(t)].map(x=>x.segment):Array.from(t);
@@ -8934,12 +8934,12 @@ setTimeout(argBrawl,4000);document.addEventListener('visibilitychange',()=>{if(!
 </script>
 <script src="v27.js?v=10"></script>
 <script src="tcg.js?v=11"></script>
-<script src="home.js?v=16"></script>
+<script src="home.js?v=15"></script>
 <script src="nh.js?v=6"></script>
 <script src="ops.js?v=1"></script>
 <script src="npk.js?v=2"></script>
 <script src="dz_lines.js?v=1"></script><script src="dz_bio.js?v=2"></script><script src="dz_bio2.js?v=1"></script><script src="dz_long.js?v=1"></script><script src="dz_kit.js?v=1"></script>
-<script src="beta.js?v=2"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=22"></script>
-<script src="audio.js?v=8"></script><script src="manual.js?v=1"></script>
+<script src="beta.js?v=3"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=23"></script><script src="dz_extra.js?v=1"></script>
+<script src="audio.js?v=7"></script><script src="manual.js?v=1"></script>
 </body>
 </html>

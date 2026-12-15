@@ -4,6 +4,8 @@ const G=n=>{try{return(0,eval)(n)}catch(e){}};
 const h32=s=>{let h=2166136261;for(const c of String(s)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const cp=o=>JSON.parse(JSON.stringify(o));
 let BETA=[];
+/* PCM50 people who sit outside the female number range but belong in the หญิง tab */
+const F50=new Set(['ชุติกาญจน์ กุลจิระจรูญ','สิริกร สภาพงศ์ภักดี','อจลญา แตงน้อย','อัญญรินทร์ ทรัพย์ส่งแสง']);
 function build(){
  const RGP=G('RGP'),PEOPLE=G('PEOPLE'),BRK=G('BR_K'),BRC=G('BR_CLASS'),T=window.TCG;
  if(!RGP||!PEOPLE||!BRK||!T||!T.pool)return false;
@@ -15,7 +17,7 @@ function build(){
   const h=h32(e.n),A=donors[h%donors.length],B=donors[(h>>>8)%donors.length],C=donors[(h>>>16)%donors.length];
   const kA=BRK[A.name],kit=Object.assign(cp(kA),{t:'Beta Recruit',wp:cp(kA.wp),ab:cp(BRK[B.name].ab),ul:cp(BRK[C.name].ul)});
   BRK[e.n]=kit;try{if(BRC)BRC[e.n]=G('brClassOf')(A)}catch(x){}
-  const no=e.set==='P50'?(+String(e.k).replace(/\D/g,'')+1):0,c50=no?(no>=61&&no<=98?'50f':'50m'):'β';
+  const no=e.set==='P50'?(+String(e.k).replace(/\D/g,'')+1):0,c50=no?((no>=61&&no<=98)||F50.has(e.n)?'50f':'50m'):'β';
   const p={i:RGP.length,name:e.n,s:[3,3,3,3,3],ov:3,rar:1,cat:c50,betaS:1,beta50:no?1:0,notes:{pros:[],cons:[]},img:e.img,th:e.th};
   RGP.push(p);BETA.push(p)});
  return true}
