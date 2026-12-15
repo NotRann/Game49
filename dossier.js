@@ -167,7 +167,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
     <dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd>${k?`<dt>ความชำนาญ</dt><dd>${esc(k)}</dd>`:''}<dt>สถานะ</dt><dd>${cmd?esc(cmd):isSpecial(p)?'ไม่ทราบ':'ประจำการ'}</dd></dl></div>${DZSQ(p)}
     <div class="dz-row"><div class="dz-patch dz-${r[2]}"><span>${esc(c.ic||'★')}</span><small>${r[0]}</small></div><div class="dz-dialS"></div><div class="dz-grade"><small>OVERALL</small><b>${esc(g)}</b><span>${(+p.ov).toFixed(1)}</span></div></div>`],
   ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
-  ['ผลประเมิน',`<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p>${classifiedAssessment(p)}<div class="dz-sig r">ผู้ประเมิน: ${isDev(p)?'—':'R.'}</div>`],
+  ['ผลประเมิน',`${classifiedAssessment(p)}<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: ${isDev(p)?'—':'R.'}</div>`],
   ['อุปกรณ์',DZ_LO(p)],
   ['บันทึกภาคสนาม',`${pr.length?`<h5>▸ จุดแข็ง</h5><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w.length?`<h5>▾ ข้อสังเกต</h5><ul class="w">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <div class="dz-rel">${mini(rv,'⚔️ คู่ปรับ')}${mini(sy,'♥ คู่หู')}</div>
@@ -176,8 +176,9 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  if(p.betaS){papers.splice(0,papers.length,
  ['ประจำตัว',`<div class="dz-id"><div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div><dl><dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.name)}</dd><dt>รุ่น</dt><dd>${p.beta50?'PCM50':'PCM49'}</dd><dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd><dt>CODE</dt><dd>${esc(DZU(p))}</dd><dt>สถานะ</dt><dd>🧪 BETA · อยู่ระหว่างประเมิน</dd></dl></div>${DZSQ(p)}<p class="dz-type" style="margin-top:14px;opacity:.75">ตัวละคร Beta อยู่ในช่วงประเมินผล · ข้อมูลชีวประวัติและผลประเมินฉบับเต็มจะเพิ่มเติมภายหลัง</p>`],
  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p><div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
- ['ผลประเมิน',`<p class="dz-type">ผลประเมินเบื้องต้น · ${esc(assess(p))}</p>${classifiedAssessment(p)}<div class="dz-sig r">ผู้ประเมิน: R. · BETA REVIEW</div>`],
+ ['ผลประเมิน',`${classifiedAssessment(p)}<p class="dz-type">ผลประเมินเบื้องต้น · ${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: R. · BETA REVIEW</div>`],
   ['อุปกรณ์',DZ_LO(p)])}
+  if(p.betaS&&draftPaper)papers.push(draftPaper);
 
 
  /* Supplemental intelligence papers use a stable per-character roll:
@@ -194,6 +195,8 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  addIntel('แฟ้มคดีค้าง', 'case',caseGate,'UNRESOLVED CASE FILE',caseText);
  addIntel('ข่าวกรองความสัมพันธ์','relationship',relGate,'RELATIONSHIP INTELLIGENCE',relationshipText);
  addIntel('ประวัติทางจิตวิทยา','psych',psychGate,'PSYCHOLOGICAL PROFILE',psychText);
+  const draftIndex=papers.findIndex(([label])=>label==='ร่าง');
+  if(draftIndex>=0){const [draft]=papers.splice(draftIndex,1);papers.push(draft)}
 
  const el=document.createElement('section');el.className='dz dz-t-'+type;el.setAttribute('aria-label','แฟ้มของ '+(p.pcm&&p.real?p.real:p.name));
  el.innerHTML=`<div class="dz-fold"><div class="dz-tab">${esc(cs)}</div><div class="dz-back"></div>
