@@ -157,6 +157,8 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  const W=(()=>{try{return(G('brWins')()||{})[p.name]||0}catch(e){return 0}})(),st=(()=>{try{return V27.stars(p.name)}catch(e){return 0}})(),tb=LSj('g49tcgBest',{})[p.name]||0;
  const q5=LSj('g49_q5',{}).end;
  const rv=relOf(p,'RIV'),sy=relOf(p,'SYN');
+ const Wm=(()=>{try{return G('brWins')()||{}}catch(e){return{}}})();
+ const dz2c={p,W,Wm,st,tb,rv,sy,q5,special:!!(special||is59||isTally)};
  const mini=(x,l)=>x?`<button class="dz-mini" data-go="${esc(x.name)}"><img src="${x.img}" alt=""><span>${l}<b>${esc(nick(x))}</b></span></button>`:'';
  const tallyNote=q5&&h32(p.name+'t')%3===0?`<i class="dz-tally">${esc(pk(['นับแล้ว · ยังอยู่','ชื่อนี้ไม่ได้หายไปไหน','อย่าลืมคนนี้นะ R.','ฉันเก็บไว้ในสมุดแล้ว'],p.name))} 🦊</i>`:'';
  const papers=[
@@ -182,7 +184,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  /* Supplemental intelligence papers use a stable per-character roll:
     the mix varies across the roster, but does not reroll on refresh. */
  const intelRoll=(key)=>h32(p.name+'|'+key)%100;
- const intelGate=(key)=>{const n=intelRoll(key);return n<57?{open:true,level:'OPEN / ROUTINE'}:n<82?{open:false,level:'LEVEL II'}:{open:false,level:'LEVEL III'}};
+ const intelGate=(key)=>{try{const g=window.DZ2&&DZ2.gate&&DZ2.gate(key,dz2c);if(g)return g}catch(e){}const n=intelRoll(key);return n<57?{open:true,level:'OPEN / ROUTINE'}:n<82?{open:false,level:'LEVEL II'}:{open:false,level:'LEVEL III'}};
  const lockedPaper=(name,gate,code)=>`<section class="dz-intel sealed"><div class="dz-intel-top"><b>ACCESS DENIED</b><span>CLEARANCE: ${gate.level}</span></div><p class="dz-type">เอกสารนี้มีอยู่ในทะเบียน แต่สิทธิ์ของผู้เปิดแฟ้มปัจจุบันไม่ครอบคลุมข้อมูลชุดนี้</p><div class="dz-intel-row"><div><small>RECORD ${code}</small><b>CONTENT WITHHELD</b></div><span class="dz-redact long"></span><small class="dz-intel-code">AUTHORIZATION REQUIRED · ${gate.level}</small></div><div class="dz-intel-warning">NOTICE: REQUEST ROUTED TO PERSONNEL SECURITY. UNAUTHORIZED COPYING PROHIBITED.</div></section>`;
  const psychGate=intelGate('psych'),relGate=intelGate('relationship'),caseGate=intelGate('casefile');
  const psychText=()=>{
@@ -288,8 +290,9 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  /* pentagon: the original dial, cloned */
  const d=orig&&orig.querySelector('.dial');if(d&&!p.betaS){const a=el.querySelector('.dz-dial');a&&a.appendChild(d.cloneNode(true));const b=el.querySelector('.dz-dialS');b&&b.appendChild(d.cloneNode(true))}
  try{const ex=document.querySelector('#app .explain'),lg=document.querySelector('#app .legend');if(ex||lg){const det=document.createElement('details');det.className='dz-key';det.innerHTML='<summary>ⓘ เกณฑ์การประเมิน</summary>';if(lg)det.appendChild(lg.cloneNode(true));if(ex)det.appendChild(ex.cloneNode(true));const pa=el.querySelector('.dz-p[data-i="2"]');pa&&pa.appendChild(det)}}catch(e){}
+ try{window.DZ2&&DZ2.enhance(el,p,Object.assign({},dz2c,{t:idx(p.s||[])[0],r,cs,type,fileNo,is59,isTally}))}catch(e2){console.warn('[Game49 dossier] folder v2 layer failed; classic folder kept',e2)}
  return el}
-function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggleAttribute('data-on',+x.dataset.i===i));el.querySelectorAll('.dz-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));snd()};
+function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggleAttribute('data-on',+x.dataset.i===i));el.querySelectorAll('.dz-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));try{window.DZ2&&DZ2.onGo(el,i)}catch(e){}snd()};
  el.querySelectorAll('.dz-tabs button').forEach(b=>b.onclick=()=>go(+b.dataset.p));
  const N=el.querySelectorAll('.dz-p').length;let cur=0;el.querySelectorAll('.dz-tabs button').forEach(b=>b.addEventListener('click',()=>cur=+b.dataset.p));
  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=e=>{e.stopPropagation();const x=byName(b.dataset.go);if(!x)return;const show=G('show'),view=G('view')||[];if(view.some(v=>v.i===x.i))show(x.i);else{try{G('foilOpen')}catch(_){}window.V27&&V27.foil?V27.foil(x):0}});
