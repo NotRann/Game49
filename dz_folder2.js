@@ -60,7 +60,7 @@ function gate(key,c){
  else if(key==='psych'){need=6;have=W+st*2}
  else return null;
  const open=have>=need;
- return{open,level:open?'CLEARED':'LEVEL II',have:Math.min(have,need),need};
+ return{open,level:open?'CLEARED':'LEVEL II',have:Math.min(have,need),need,raw:have};
 }
 
 /* ── css ── */
@@ -165,6 +165,39 @@ function css(){
 .dz2-log .bk{display:inline-block;width:5.5em;height:.95em;background:#0b0b0b;vertical-align:-.1em}
 .dz2-meter{display:grid;grid-template-columns:90px 1fr;gap:3px 8px;font:11.5px "Sarabun",sans-serif;margin:8px 0}.dz2-meter u{display:block;height:8px;background:#0002;text-decoration:none;position:relative;align-self:center}.dz2-meter u i{position:absolute;inset:0 auto 0 0;background:#2a2620}
 .dz2 .dz2-fold-old{margin-top:10px;border-top:1px dashed #0004;padding-top:6px}
+/* associates */
+.dz2-cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 8px}.dz2-cnt span{border:1.5px solid #2a2620;background:#e5dcc6;text-align:center;font:10px "Special Elite",monospace;padding:4px 2px;letter-spacing:.08em}.dz2-cnt b{display:block;font-size:20px;letter-spacing:0}
+.dz2-ln.both{border-color:#2f6b3a;border-bottom-color:#9b211c;border-width:2px 2px 4px 2px}
+.dz2-ln em{display:block;font:normal 9px "Special Elite",monospace;color:#7a2a20}
+.dz2-ana{display:grid;gap:8px;margin-top:8px}.dz2-an{border-left:4px solid #2a2620;background:#e8e0cb;padding:7px 9px}.dz2-an.syn{border-color:#2f6b3a}.dz2-an.riv{border-color:#9b211c}.dz2-an.both{border-image:linear-gradient(#2f6b3a 50%,#9b211c 50%) 1}
+.dz2-an b{font:700 14px "Special Elite",monospace;letter-spacing:.05em}.dz2-an small{display:block;font:10px "Special Elite",monospace;opacity:.7}.dz2-an p{margin:4px 0;font:12.5px/1.6 "Sarabun",sans-serif}
+.dz2-forms{display:flex;flex-wrap:wrap;gap:4px}.dz2-fm{border:1px solid #2a2620;background:#f6f0dd;font:11px "Sarabun",sans-serif;padding:3px 8px;min-height:30px;cursor:pointer;color:var(--ink)}
+/* observer file */
+.dz2-obs{font-family:"Sarabun",sans-serif}
+.dz2-oh{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #0004;padding-bottom:6px;margin-bottom:8px}.dz2-oh small{display:block;font:10px "Special Elite",monospace;opacity:.7;letter-spacing:.06em}.dz2-oh b{font:700 16px "Special Elite",monospace;letter-spacing:.06em}.dz2-oh .r{text-align:right}
+.dz2-vd{border:2px solid #2a2620;background:#e9e1cc;padding:8px 10px;margin-bottom:8px}.dz2-vd small{font:10px "Special Elite",monospace;opacity:.65}.dz2-vd b{display:block;font:700 18px "Sarabun",sans-serif}.dz2-vd p{margin:2px 0 4px;font-size:13px;line-height:1.6}.dz2-vd em{font:normal 12px "Mali",cursive;color:#8c1d16}
+.dz2-mts{display:grid;gap:4px;margin:6px 0 10px}.dz2-mt{display:grid;grid-template-columns:84px 1fr 48px;gap:8px;align-items:center;font-size:12px}.dz2-mt u{display:block;height:9px;background:#0002;text-decoration:none;position:relative}.dz2-mt u i{position:absolute;inset:0 auto 0 0;background:#2a2620}.dz2-mt.top u i{background:#2f6b3a}.dz2-mt.low u i{background:#9b211c}.dz2-mt em{font:normal 12px "Mali",cursive;color:#8c1d16}
+.dz2-obs h6{margin:12px 0 4px;font:11px "Special Elite",monospace;letter-spacing:.14em;opacity:.7}
+.dz2-q{font-size:13px;margin:4px 0}
+.dz2-seal{display:block;width:100%;position:relative;border:0;padding:0;background:none;cursor:pointer;min-height:44px;color:#e8e1c8}.dz2-seal .bk{display:block;height:44px;background:#0b0b0b}.dz2-seal span{position:absolute;inset:0;display:grid;place-items:center;font:11px "Special Elite",monospace;letter-spacing:.05em;padding:0 8px;text-align:center}
+.dz2-foot{font-size:10.5px;opacity:.6;margin:12px 0 0}
+.dz2-art{border:2px solid #2a2620;background:#f6f0dd;padding:9px 10px;position:relative;overflow:hidden}
+.dz2-art-h small{font:10px "Special Elite",monospace;color:#b3261e;letter-spacing:.08em}.dz2-art-h b{display:block;font:700 16px "Sarabun",sans-serif}
+.dz2-art-b{position:relative;margin:8px 0;min-height:74px;font-size:13.5px;line-height:1.7}
+.dz2-art-c,.dz2-art-s{padding:8px 10px;border:1px dashed #0005}.dz2-art-c{font:12.5px "Special Elite",monospace}
+.dz2-art-s{position:absolute;inset:0;font:600 14px/1.6 "Mali",cursive;color:#1f3d8a;background:#fffbe9;opacity:0;pointer-events:none}
+.dz2-art.open .dz2-art-s{opacity:1}.dz2-art.open .dz2-art-c{opacity:0}
+.dz2-peel{min-height:40px;border:1.5px solid #2a2620;background:#e5dcc6;font:600 12px "Special Elite",monospace;padding:0 14px;cursor:pointer;color:var(--ink)}.dz2-art.open .dz2-peel{opacity:.5;cursor:default}
+.dz2-art.fresh.k-exam .dz2-art-s{animation:dzx1 .9s steps(14) both}
+.dz2-art.fresh.k-log .dz2-art-s{animation:dzx2 1.1s ease-out both}
+.dz2-art.fresh.k-duty .dz2-art-s{animation:dzx3 .8s cubic-bezier(.2,.8,.3,1) both}
+.dz2-art.fresh.k-msg .dz2-art-s{animation:dzx4 1.2s steps(26) both}
+.dz2-art.fresh.k-list .dz2-art-s{animation:dzx5 1s ease-out both}
+@keyframes dzx1{from{clip-path:inset(0 100% 0 0)}}
+@keyframes dzx2{from{clip-path:polygon(0 0,0 0,0 100%,0 100%);filter:blur(4px)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes dzx3{from{transform:translateY(-60%) rotate(-6deg);opacity:0}}
+@keyframes dzx4{from{clip-path:inset(0 0 0 100%)}}
+@keyframes dzx5{0%{opacity:0;transform:scale(.96)}to{opacity:1}}
 /* ===== uncanny ===== */
 .dz2-odd .dz-fold{animation:none}
 .dz2-59 .dz-ph img{filter:grayscale(.85) contrast(1.15)}
@@ -230,7 +263,7 @@ function tabs(el,p,c){
  tray.innerHTML='<div class="dz-h"><span>INTEL · ถาดเอกสารลับ</span><small>'+esc(fileNo)+' · LEVEL '+open+'</small></div>'+
   have.map(x=>{const g=c.gates[x.key]||{open:false,have:0,need:x.need};const pc=Math.round(100*g.have/g.need);
    return '<button type="button" class="dz2-row'+(g.open?' open':'')+'" data-k="'+x.key+'"'+(g.open?'':' aria-disabled="true"')+'><div class="dz2-stamp2">'+x.tag+'</div><div><b>'+x.en+'</b><small>'+x.th+'</small>'+
-   (g.open?'<em>CLEARED · เปิดอ่าน ▸</em>':'<div class="dz2-prog"><i style="width:'+pc+'%"></i></div><em>LOCKED · '+g.have+'/'+g.need+' · '+x.what+'</em>')+'</div></button>'}).join('')+
+   (g.open?'<em>CLEARED · เปิดอ่าน ▸</em>'+(x.key==='psych'&&!allOpen()&&!c.special?'<div class="dz2-prog"><i style="width:'+Math.min(100,Math.round(100*(g.raw||0)/14))+'%"></i></div><small>ชั้น '+((g.raw||0)>=14?3:(g.raw||0)>=10?2:1)+'/3 · ปลดผนึกลับที่ 14 แต้ม ('+Math.min(g.raw||0,14)+'/14)</small>':''):'<div class="dz2-prog"><i style="width:'+pc+'%"></i></div><em>LOCKED · '+g.have+'/'+g.need+' · '+x.what+'</em>')+'</div></button>'}).join('')+
   '<p class="dz2-hint">สิทธิ์เปิดอ่านได้จากผลเล่นจริง — ชนะ Brawl · เก็บมาสเตอรี · เล่นกับคู่หู/คู่ปรับของตัวละครนี้ · ปลดล็อกครั้งแรกได้รับฝุ่น ✨</p>'+
   '<form class="dz2-code" autocomplete="off"><input type="text" inputmode="text" autocapitalize="none" spellcheck="false" placeholder="รหัสลับ" aria-label="รหัสลับ"><button type="submit">ใช้รหัส</button></form>';
  el.querySelector('.dz-stack').appendChild(tray);
@@ -251,7 +284,7 @@ function tabs(el,p,c){
 /* ── ID page: medals ── */
 function id(el,p,c){
  const a=paperOf(el,0);if(!a)return;const box=a.querySelector('.dz-id');if(!box)return;
- const M=[];if(c.W>0)M.push('⚔ Brawl ×'+c.W);if(c.st>0)M.push('★ มาสเตอรี '+c.st);if(c.tb>0)M.push('🃏 ' + c.tb);
+ const M=[];if(c.W>0)M.push('⚔ Brawl ×'+c.W);if(c.st>0)M.push('★ มาสเตอรี '+c.st);if(seals().includes(p.name))M.push('🔓 ผนึกจิตวิทยา');if(c.tb>0)M.push('🃏 ' + c.tb);
  const d=document.createElement('div');d.className='dz2-medals';
  d.innerHTML=(M.length?M.map(x=>'<span class="dz2-medal">'+esc(x)+'</span>').join(''):'<span class="dz2-medal e">ยังไม่มีเหรียญ</span>');
  box.parentNode.insertBefore(d,box.nextSibling);
@@ -313,7 +346,36 @@ function bio(el,p,c){
  if(!allOpen()){let got=0;seg.forEach(row=>row.forEach(s=>{if(s.kind==='r'&&unlocked(s))got+=pay('bio|'+p.name+'|'+s.need,5)}));if(got)setTimeout(()=>toast(el,'+'+got+' ฝุ่น ✨ · ปลดล็อกบรรทัดใหม่'),1200)}
 }
 
-/* ── INTEL pages: case board / associates / observer log ── */
+/* ── INTEL pages: case board / associates (grouped by callsign) / observer file ── */
+const PAT=[
+ {n:'ยึดรายละเอียด',d:'จดจำถ้อยคำ ลำดับ และสิ่งที่ขาดหายจากบทสนทนาได้แม่นกว่าที่ใครคาด',b:'รายละเอียดเล็กน้อยอาจมีน้ำหนักเกินสัดส่วน'},
+ {n:'ลงมือก่อน',d:'ตอบสนองเร็วและชัดเจนในช่วงแรก ก่อนปรับท่าทีเมื่อมีข้อมูลเพิ่ม',b:'ควรแยกปฏิกิริยาแรกออกจากข้อสรุปสุดท้าย'},
+ {n:'ยึดลำดับขั้น',d:'ทำตามระเบียบอย่างนิ่ง และคาดหวังให้คนรอบข้างยืนอยู่ในแถวเดียวกัน',b:'ความนิ่งอาจถูกอ่านผิดเป็นความเมินเฉย'},
+ {n:'ตรวจสอบคนรอบข้าง',d:'ท่าทีเปลี่ยนตามปฏิกิริยาของผู้ที่อยู่ร่วมเหตุการณ์',b:'การอ่านบรรยากาศอาจมีอิทธิพลมากกว่าคำสั่ง'},
+ {n:'ปิดงานก่อนพูด',d:'เลือกทำให้เสร็จก่อนอธิบาย และมักไม่เล่าว่าลำบากแค่ไหน',b:'ความเงียบหลังงานเสร็จอาจถูกตีความว่าไม่ภูมิใจ'}
+];
+const TRAIT=['ใช้เหตุผล','ลงมือก่อน','รักษาวินัย','อ่านคน','ปิดงาน'];
+const QUES=['เมื่อไม่มีใครตรวจ จะยังเขียนคำตอบเดิมหรือไม่?','เมื่อไม่มีใครมองอยู่ จะยังลงมือเร็วเท่าเดิมหรือไม่?','เมื่อคำสั่งขัดกับคนที่ไว้ใจ จะเลือกข้างใด?','เมื่อไม่มีใครตอบสนอง จะยังพูดต่อหรือไม่?','เมื่องานเสร็จแล้วไม่มีใครเห็น จะบอกใครหรือไม่?'];
+const ART=[
+ {k:'exam',en:'EXAM SCRIPT',th:'กระดาษคำตอบ',how:'ลบรอยแดง',cover:n=>'ข้อ 49 · ช่องคำตอบว่าง',sec:n=>n+' เว้นข้อสุดท้ายไว้ ทั้งที่เขียนคำตอบที่ถูกไว้ในกระดาษทดแล้ว — เพราะไม่อยากเป็นคนเดียวที่ตอบ'},
+ {k:'log',en:'TRAINING LOG',th:'สมุดฝึก',how:'ขูดผนึก',cover:n=>'รอบที่ 49 · ▓▓:▓▓',sec:n=>n+' วิ่งครบทุกรอบ แต่ไม่เคยลงเวลารอบสุดท้าย — เพราะรอบนั้นวิ่งช้าลงเพื่อรอเพื่อนที่ตามมา'},
+ {k:'duty',en:'DUTY CARD',th:'ใบเวร',how:'ดึงเทปออก',cover:n=>'เวรคืนวันที่ ▓▓ · ผู้รับเวร ▓▓▓▓',sec:n=>'ชื่อที่ถูกปิดด้วยเทปคือเพื่อนที่ '+n+' รับเวรแทนมาตลอด โดยไม่เคยแจ้งหน่วย'},
+ {k:'msg',en:'UNSENT MESSAGE',th:'ข้อความที่ไม่ได้ส่ง',how:'เปิดฉบับร่าง',cover:n=>'ร่างข้อความ · 3 ฉบับ · ยังไม่ส่ง',sec:n=>'“ขอโทษที่ไม่ได้อยู่ตอนนั้น” — '+n+' พิมพ์ไว้สามครั้ง และลบทุกครั้งก่อนกดส่ง'},
+ {k:'list',en:'CHECKLIST',th:'รายการงาน',how:'ติ๊กรายการสุดท้าย',cover:n=>'รายการของวันนี้ · เหลือ 1 ข้อ',sec:n=>'ข้อสุดท้ายคือ “พักบ้าง” '+n+' จดไว้ทุกวัน แล้วเลื่อนไปพรุ่งนี้ทุกครั้ง'}
+];
+const seals=()=>LS.get('dz2_seals',[]);
+function groups(old){
+ const m=new Map();
+ old.querySelectorAll('.dz-net-node').forEach(n=>{
+  const cs=((n.querySelector('b')||{}).textContent||'?').trim(),key=cs.toLowerCase();
+  const code=(n.querySelector('.dz-net-code')||{}).textContent||'';
+  const kind=n.classList.contains('syn')?'SYN':'RIV',dir=/OUTBOUND/.test(code)?'OUT':'IN';
+  const nm=((n.querySelector('small')||{}).textContent||'').trim()||n.dataset.go;
+  let g=m.get(key);if(!g){g={cs,kinds:new Set(),dirs:new Set(),names:[]};m.set(key,g)}
+  g.kinds.add(kind);g.dirs.add(dir);if(!g.names.some(x=>x.go===n.dataset.go))g.names.push({go:n.dataset.go,label:nm})});
+ return[...m.values()].sort((a,b)=>(b.kinds.has('SYN')-a.kinds.has('SYN')));
+}
+const dirMark=g=>g.dirs.size===2?'↔':g.dirs.has('OUT')?'→':'←';
 function intelPages(el,p,c){
  INTEL.forEach(x=>{const i=c.intelIdx&&c.intelIdx[x.key];if(i==null)return;
   const a=paperOf(el,i),g=c.gates[x.key];if(!a)return;
@@ -324,37 +386,67 @@ function intelPages(el,p,c){
    kids.forEach(n=>n.remove());a.appendChild(wrap);return}
   if(p.betaS)return;
   const old=document.createElement('div');old.className='dz2-fold-old';kids.forEach(n=>old.appendChild(n));
-  const seed=h32(p.name+'|'+x.key);
   if(x.key==='case'){
    const title=(old.querySelector('.dz-intel-row b')||{}).textContent||'';
    const C=[['EVIDENCE A',title||'บันทึกหลังภารกิจ'],['WITNESS B','ผู้ให้ปากคำ'],['EVIDENCE C',''],['LOCATION','']];
    wrap.innerHTML='<div class="dz2-board"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g stroke="#b3261e" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"><line x1="25" y1="18" x2="75" y2="18" vector-effect="non-scaling-stroke"/><line x1="25" y1="18" x2="30" y2="75" vector-effect="non-scaling-stroke"/><line x1="75" y1="18" x2="70" y2="75" vector-effect="non-scaling-stroke"/><line x1="30" y1="75" x2="70" y2="75" vector-effect="non-scaling-stroke"/></g></svg>'+
     C.map((x2,k)=>'<div class="dz2-card"><small>'+x2[0]+'</small>'+(x2[1]?esc(x2[1].slice(0,60)):'<i class="bk"></i><i class="bk" style="width:70%"></i>')+(k===1?'<i class="bk" style="width:55%"></i>':'')+'</div>').join('')+'</div>';
+   a.appendChild(wrap);a.appendChild(old);
   }else if(x.key==='relationship'){
-   const nodes=[...old.querySelectorAll('.dz-net-node')].slice(0,5);
-   const pts=[[50,50],[18,18],[82,18],[18,84],[82,84],[50,92]];
-   const me='<div class="dz2-ln me" style="left:50%;top:50%"><small>SUBJECT</small>'+esc(c.cs)+'</div>';
+   const G=groups(old),MAX=6,shown=G.slice(0,MAX),extra=G.length-shown.length;
+   const pts=[[18,18],[82,18],[18,84],[82,84],[50,8],[50,94]];
+   const syn=G.filter(q=>q.kinds.has('SYN')).length,riv=G.filter(q=>q.kinds.has('RIV')).length;
    let svg='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">',els='';
-   nodes.forEach((n,k)=>{const P=pts[k+1],syn=n.classList.contains('syn');
-    svg+='<line x1="50" y1="50" x2="'+P[0]+'" y2="'+P[1]+'" stroke="'+(syn?'#2f6b3a':'#9b211c')+'" stroke-width="2.4" '+(syn?'':'stroke-dasharray="5 4" ')+'vector-effect="non-scaling-stroke"/>';
-    els+='<button type="button" class="dz2-ln '+(syn?'syn':'riv')+'" data-go="'+esc((n.dataset.go||''))+'" style="left:'+P[0]+'%;top:'+P[1]+'%"><small>'+(syn?'SYN':'RIV')+'</small>'+esc((n.querySelector('b')||{}).textContent||'')+'</button>'});
-   for(let k=nodes.length+1;k<=Math.min(5,nodes.length+2);k++){const P=pts[k];
+   shown.forEach((q,k)=>{const P=pts[k],both=q.kinds.size===2,isS=q.kinds.has('SYN');
+    if(isS)svg+='<line x1="50" y1="50" x2="'+P[0]+'" y2="'+P[1]+'" stroke="#2f6b3a" stroke-width="2.4" vector-effect="non-scaling-stroke"/>';
+    if(q.kinds.has('RIV'))svg+='<line x1="50" y1="'+(both?53:50)+'" x2="'+P[0]+'" y2="'+(P[1]+(both?3:0))+'" stroke="#9b211c" stroke-width="2.4" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';
+    els+='<button type="button" class="dz2-ln '+(both?'both':isS?'syn':'riv')+'" data-go="'+esc(q.names[0].go)+'" style="left:'+P[0]+'%;top:'+P[1]+'%"><small>'+[...q.kinds].join('+')+' '+dirMark(q)+'</small>'+esc(q.cs)+(q.names.length>1?'<em>×'+q.names.length+' ร่าง</em>':'')+'</button>'});
+   for(let k=shown.length;k<Math.min(pts.length,shown.length+2)&&shown.length<4;k++){const P=pts[k];
     svg+='<line x1="50" y1="50" x2="'+P[0]+'" y2="'+P[1]+'" stroke="#2a2620" stroke-width="1.5" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>';
     els+='<div class="dz2-ln un" data-un="1" style="left:'+P[0]+'%;top:'+P[1]+'%" role="button" tabindex="0"><small>UNIDENTIFIED</small>██████</div>'}
    svg+='</svg>';
-   wrap.innerHTML='<div class="dz2-links">'+svg+me+els+'</div>';
+   const text=q=>q.kinds.has('SYN')&&q.kinds.has('RIV')?'ทั้งประสานงานและเสียดทาน · ความสัมพันธ์สองด้านที่ต้องตรวจสอบแยกกัน':q.kinds.has('SYN')?'ตรวจสอบการแบ่งหน้าที่และการส่งต่อข้อมูลร่วมกัน เป็นข้อมูลการประสานงาน ไม่ใช่หลักฐานยืนยันความภักดี':'ตรวจสอบจุดที่อาจเกิดความเห็นต่างและกำหนดขอบเขตอำนาจให้ชัดเจน ความขัดแย้งไม่ใช่หลักฐานการไม่ปฏิบัติตามคำสั่ง';
+   wrap.innerHTML='<div class="dz2-cnt"><span><b>'+syn+'</b>SYN</span><span><b>'+riv+'</b>RIV</span><span><b>'+G.length+'</b>UNIQUE</span></div><div class="dz2-links">'+svg+'<div class="dz2-ln me" style="left:50%;top:50%"><small>SUBJECT</small>'+esc(c.cs)+'</div>'+els+'</div>'+
+    (extra>0?'<p class="dz2-hint">+'+extra+' บุคคลเพิ่มเติมในรายการด้านล่าง</p>':'')+
+    (G.length?'<div class="dz2-ana">'+G.map(q=>'<div class="dz2-an '+(q.kinds.has('SYN')&&q.kinds.has('RIV')?'both':q.kinds.has('SYN')?'syn':'riv')+'"><b>'+esc(q.cs)+'</b><small>'+[...q.kinds].join(' + ')+' '+dirMark(q)+(q.dirs.size===2?' ระบุตรงกันทั้งสองฝ่าย':q.dirs.has('OUT')?' ระบุโดยบุคลากรเป้าหมาย':' บุคลากรอื่นระบุเป้าหมาย')+'</small><p>'+text(q)+'</p>'+
+     '<div class="dz2-forms">'+q.names.map(nm=>'<button type="button" class="dz2-fm" data-go="'+esc(nm.go)+'">'+esc(nm.label||nm.go)+'</button>').join('')+'</div></div>').join('')+'</div>':'<p class="dz-type">ไม่พบคู่สัมพันธ์ที่ยืนยันได้ในทะเบียนปัจจุบัน จึงไม่สร้างรายชื่อทดแทน</p>');
    wrap.querySelectorAll('[data-un]').forEach(u=>u.addEventListener('click',()=>toast(el,'ไม่สามารถระบุตัวตนได้ · ปกปิดตามคำสั่ง')));
+   old.querySelectorAll('.dz-intel-warning').forEach(wn=>wrap.appendChild(wn));
+   a.appendChild(wrap);
   }else{
-   const q=(old.querySelector('.dz2-psy-question,.dz-psy-question')||{}).textContent||'';
-   const T=['08:14','11:40','15:05','20:30'];
-   const L=['ตรวจสอบผู้อยู่ร่วมเหตุการณ์ก่อนตอบ','ไม่ตอบทันที เว้นจังหวะก่อนตัดสินใจ','ทบทวนคำพูดของตนเองภายหลัง','ถอยห่างเมื่อสถานการณ์ยืดเยื้อ'];
-   wrap.innerHTML='<div class="dz2-log">'+T.map((t,k)=>'<div><time>'+t+' · OBS-'+(1000+seed%9000+k)+'</time>'+esc(L[(seed+k)%L.length])+' · ผู้บันทึก <i class="bk"></i></div>').join('')+'</div>'+
-    '<div class="dz2-meter"><span>ใจเร็ว</span><u><i style="width:'+(20+seed%60)+'%"></i></u><span>ยึดรายละเอียด</span><u><i style="width:'+(20+(seed>>3)%60)+'%"></i></u><span>รักษาระยะ</span><u><i style="width:'+(20+(seed>>5)%60)+'%"></i></u></div>'+
-    (q?'<p class="dz-type"><b>คำถามค้าง:</b> '+esc(q)+'</p>':'');
+   psychPage(el,p,c,a,wrap,g);
   }
-  a.appendChild(wrap);a.appendChild(old);
-  old.querySelectorAll('[data-go]').forEach(()=>{});
  });
+}
+function psychPage(el,p,c,a,wrap,g){
+ const nick=c.nick,t=c.t==null?0:c.t,l=c.l==null?0:c.l,S=p.s||[],special=c.special||c.is59||c.isTally||c.type==='grader';
+ const H=(allOpen()||special)?99:(g&&g.raw||0);
+ const pat=PAT[t],art=ART[t],seed=h32(p.name+'|obs')%9000+1000;
+ const who=c.type==='grader'?'THE READER':c.is59?'ATTRIBUTION WITHHELD':esc(c.cs);
+ const bar=(w)=>'<i class="bk" style="width:'+w+'em"></i>';
+ const metr=(S.length?S:[3,3,3,3,3]).map((v,k)=>'<div class="dz2-mt'+(k===t?' top':k===l?' low':'')+'"><span>'+TRAIT[k]+'</span><u><i style="width:'+(c.is59?(20+(seed>>k)%70):Math.max(6,Math.min(100,(+v)/5*100)))+'%"></i></u><em>'+(k===t?'สูงสุด':k===l?'จุดบอด':'')+'</em></div>').join('');
+ const log=c.is59?[['08:14','เสียงในบันทึกไม่ตรงกับภาพที่แนบมา'],['11:40','ลายมือของผู้บันทึกเปลี่ยนไปกลางหน้า'],['15:05','ไม่พบผู้ให้ข้อมูลในทะเบียนกำลังพล'],['20:30','จำนวนผู้เข้าร่วมในสำเนา: 49 · ในทะเบียนหลัก: 48']]:[
+  ['08:14',pat.n+' · '+nick+' '+pat.d],
+  ['11:40','จุดบอด: '+ST[l]+' · เมื่อเรื่องนี้ถูกทดสอบ ท่าทีจะเปลี่ยน'],
+  ...(c.pr&&c.pr[0]?[['15:05','เพื่อนร่วมรุ่นบันทึกว่า “'+c.pr[0]+'”']]:[]),
+  ...(c.w&&c.w[0]?[['20:30','ข้อสังเกตเพิ่มเติม: '+c.w[0]]]:[])
+ ];
+ const tier=(n,need,body)=>H>=need?body:'<button type="button" class="dz2-seal" data-need="'+need+'"><i class="bk" style="width:100%"></i><span>ชั้น '+n+' · ต้องการ '+need+' แต้ม (ตอนนี้ '+Math.min(H,need)+')</span></button>';
+ const opened=seals().includes(p.name)||special&&false;
+ const artHtml='<div class="dz2-art k-'+art.k+(opened?' open':'')+'" data-k="'+art.k+'"><div class="dz2-art-h"><small>SEALED ADDENDUM · '+art.en+'</small><b>'+art.th+'</b></div><div class="dz2-art-b"><div class="dz2-art-c">'+esc(art.cover(nick))+'</div><div class="dz2-art-s">'+esc(c.isTally?nick+' นับซ้ำทุกคืน ได้ 48 ทุกครั้ง และเว้นชื่อหนึ่งไว้เสมอ — ชื่อนั้นคือ '+nick:c.is59?'ไม่มีผู้ใดตอบ แต่บันทึกมีเสียงตอบอยู่ในทุกสำเนา':c.type==='grader'?'ผู้ตรวจไม่ได้ให้คะแนนตัวละครนี้ ผู้ตรวจให้คะแนนคุณ — ครั้งที่ '+LS.get('dz2g',1):art.sec(nick))+'</div></div><button type="button" class="dz2-peel">'+(opened?'เปิดแล้ว':art.how)+'</button></div>';
+ wrap.innerHTML='<div class="dz2-obs">'+
+  '<div class="dz2-oh"><div><small>OBSERVER FILE · SUBJECT</small><b>'+who+'</b></div><div class="r"><small>OBS-'+seed+'</small><small>ผู้สังเกตการณ์ '+bar(4)+'</small></div></div>'+
+  '<div class="dz2-vd"><small>PATTERN</small><b>'+esc(c.is59?'ไม่สามารถระบุได้':pat.n)+'</b><p>'+esc(c.is59?'ข้อมูลที่ใช้ใบหน้า เสียง หรือลายมือเป็นตัวระบุ ไม่สามารถผูกกับบุคคลเดียวได้':pat.d)+'</p><em>ข้อควรระวัง: '+esc(pat.b)+'</em></div>'+
+  '<div class="dz2-mts">'+metr+'</div>'+
+  '<h6>SESSION LOG</h6>'+tier(2,10,'<div class="dz2-log">'+log.map((r,k)=>'<div><time>'+r[0]+' · OBS-'+(seed+k)+(c.isTally?' · ซ้ำ '+(47+k)+'/49':'')+'</time>'+esc(r[1])+' · ผู้บันทึก '+bar(4)+'</div>').join('')+'</div><p class="dz2-q"><b>คำถามค้าง:</b> '+esc(c.isTally?'จำได้ไหมว่าเริ่มนับตั้งแต่เมื่อไร? (ปรากฏซ้ำในสำเนาสามชุด)':QUES[t])+'</p>')+
+  '<h6>SEALED ADDENDUM</h6>'+tier(3,14,artHtml)+
+  '<p class="dz2-foot">บันทึกสังเกตการณ์สมมติในโลกของเกม · ไม่ใช่การวินิจฉัย ไม่ใช่ผลทดสอบบุคลิกภาพ</p></div>';
+ wrap.querySelectorAll('.dz2-seal').forEach(b=>b.addEventListener('click',()=>toast(el,'ยังเปิดไม่ได้ · ต้อง ชนะ Brawl / เก็บมาสเตอรี ให้ถึง '+b.dataset.need+' แต้ม (ตอนนี้ '+Math.min(H,+b.dataset.need)+')')));
+ const A=wrap.querySelector('.dz2-art');
+ if(A){const bt=A.querySelector('.dz2-peel');bt.addEventListener('click',()=>{if(A.classList.contains('open'))return;A.classList.add('open','fresh');bt.textContent='เปิดแล้ว';
+   const S2=seals();if(!S2.includes(p.name)){S2.push(p.name);LS.set('dz2_seals',S2)}
+   if(!allOpen()){const got=pay('psy|'+p.name,25);if(got)setTimeout(()=>toast(el,'+'+got+' ฝุ่น ✨ · ปลดผนึกจิตวิทยาของ '+nick),900)}})}
+ [...a.children].forEach(n=>{if(!n.classList.contains('dz-h'))n.remove()});a.appendChild(wrap);
 }
 
 /* ── special cases ── */

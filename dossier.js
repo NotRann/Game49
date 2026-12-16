@@ -290,7 +290,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  /* pentagon: the original dial, cloned */
  const d=orig&&orig.querySelector('.dial');if(d&&!p.betaS){const a=el.querySelector('.dz-dial');a&&a.appendChild(d.cloneNode(true));const b=el.querySelector('.dz-dialS');b&&b.appendChild(d.cloneNode(true))}
  try{const ex=document.querySelector('#app .explain'),lg=document.querySelector('#app .legend');if(ex||lg){const det=document.createElement('details');det.className='dz-key';det.innerHTML='<summary>ⓘ เกณฑ์การประเมิน</summary>';if(lg)det.appendChild(lg.cloneNode(true));if(ex)det.appendChild(ex.cloneNode(true));const pa=el.querySelector('.dz-p[data-i="2"]');pa&&pa.appendChild(det)}}catch(e){}
- try{window.DZ2&&DZ2.enhance(el,p,Object.assign({},dz2c,{t:idx(p.s||[])[0],r,cs,type,fileNo,is59,isTally}))}catch(e2){console.warn('[Game49 dossier] folder v2 layer failed; classic folder kept',e2)}
+ try{window.DZ2&&DZ2.enhance(el,p,Object.assign({},dz2c,{t:idx(p.s||[])[0],l:idx(p.s||[])[1],r,cs,type,fileNo,is59,isTally,pr,w,k}))}catch(e2){console.warn('[Game49 dossier] folder v2 layer failed; classic folder kept',e2)}
  return el}
 function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggleAttribute('data-on',+x.dataset.i===i));el.querySelectorAll('.dz-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));try{window.DZ2&&DZ2.onGo(el,i)}catch(e){}snd()};
  el.querySelectorAll('.dz-tabs button').forEach(b=>b.onclick=()=>go(+b.dataset.p));
