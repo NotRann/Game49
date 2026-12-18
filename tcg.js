@@ -134,11 +134,11 @@ window.addEventListener('g49battleEnd',()=>{S.dust+=15;prog('battle');addXP(10);
 let tab='hub',ov=null,net=null;
 function open(t){build();dailyRoll();freeTick();tab=t||tab;if(!ov){ov=document.createElement('div');ov.id='tcg';document.body.appendChild(ov)}ov.classList.add('on');document.body.classList.add('tcg-open');render();if(!S.seenHelp)setTimeout(tutorial,250)}
 function shut(){const was=ov&&ov.classList.contains('on');ov&&ov.classList.remove('on');document.body.classList.remove('tcg-open');if(was)try{dispatchEvent(new Event('tcgclose'))}catch(e){}}
-const TABS=[['hub','🏠','ฮับ'],['pack','📦','ซอง'],['bind','📒','แฟ้ม'],['pass','🏁','พาส'],['net','🤝','เทรด']];
+const TABS=[['hub','🏠','ฮับ'],['pack','📦','ซอง'],['bind','📒','แฟ้ม'],['net','🤝','เทรด']];
 function render(){ov.innerHTML=`<div class="tg-top"><button class="tg-x" aria-label="ปิด">✕</button><b>🃏 การ์ด 49</b><span class="tg-d">✨ ${S.dust.toLocaleString()}</span></div><div class="tg-body" id="tgB"></div>
  <nav class="tg-nav">${TABS.map(([k,i,n])=>`<button data-t="${k}" class="${tab===k?'on':''}"><i>${i}</i>${n}</button>`).join('')}</nav>`;
  ov.querySelector('.tg-x').onclick=shut;ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
- ({hub:rHub,pack:rPack,bind:rBind,pass:rPass,net:rNet}[tab])(ov.querySelector('#tgB'));pixelate(ov)}
+ (({hub:rHub,pack:rPack,bind:rBind,net:rNet}[tab])||(tab='hub',rHub))(ov.querySelector('#tgB'));pixelate(ov)}
 const dust=()=>{const e=ov&&ov.querySelector('.tg-d');if(e)e.textContent='✨ '+S.dust.toLocaleString()};
 
 /* ── hub ── */
@@ -414,7 +414,7 @@ window.TCG={passApi:{info:()=>seasonInfo(),idx:()=>seasonIdx(),max:()=>maxT(),en
  tut:()=>{S.seenHelp=0;save()},wipe:()=>{S=fresh();save()},pool:()=>(build(),POOL),sets:()=>(build(),SETS),state:()=>S,save:()=>save(),
  secret:w=>{build();const c=mkCard(w==='0313'?'H0':'H1','S','base');S.cards.push(c);save();return c}},home:()=>{try{build();freeTick();dailyRoll();const Z=seasonInfo(),tier=Math.min(maxT(),Math.floor((S.pass.s===seasonId()?S.pass.xp:0)/100)),cl=S.pass.s===seasonId()?S.pass.cl:[];
  const dot=S.free.held>0||S.streak.last!==dk()||S.draft.d!==dk()||S.daily.m.some(id=>{const m=MPOOL.find(x=>x[0]===id);return (S.daily.p[id]||0)>=m[2]&&!S.daily.cl[id]})||Array.from({length:tier},(_,k)=>k+1).some(n=>!cl.includes(n));
- return{dot,img:POOL[Z.star]&&POOL[Z.star].img,call:POOL[Z.star]&&POOL[Z.star].call,dust:S.dust,s0:!Z.i,name:Z.th,en:Z.en,col:Z.c,end:seasonEnd(),tier,max:maxT(),back:S.back,free:S.free.held,isNew:!S.seenHelp}}catch(e){return null}},pass:()=>open('pass'),open,shut,state:()=>S,pool:()=>(build(),POOL),sets:()=>SETS,roll:rollPack};
+ return{dot,img:POOL[Z.star]&&POOL[Z.star].img,call:POOL[Z.star]&&POOL[Z.star].call,dust:S.dust,s0:!Z.i,name:Z.th,en:Z.en,col:Z.c,end:seasonEnd(),tier,max:maxT(),back:S.back,free:S.free.held,isNew:!S.seenHelp}}catch(e){return null}},pass:()=>{if(window.G49BP)G49BP.open();else open('hub')},open,shut,state:()=>S,pool:()=>(build(),POOL),sets:()=>SETS,roll:rollPack};
 function mkMg(){const b=document.createElement('button');b.className='ar-btn mg-c mg-tcg';b.innerHTML='<span class="ic">🃏</span><span><b>การ์ด 49 <em>🆕</em></b><small>เปิดซอง · สะสม · เกรด · เทรด</small></span><i>›</i>';b.onclick=()=>open('hub');return b}
 function hook(){try{const ab=document.getElementById('arBody');if(ab&&!ab.__tcg){ab.__tcg=1;const ck=()=>{const L=ab.querySelector('.mg-l');if(L&&!L.querySelector('.mg-tcg'))L.prepend(mkMg())};new MutationObserver(ck).observe(ab,{childList:true});ck()}}catch(e){}
  try{const bb=document.getElementById('battleBtn');if(bb&&!document.getElementById('tcgBtn')){const b=document.createElement('button');b.id='tcgBtn';b.className='gear battle-btn';b.textContent='🃏 การ์ด 49';b.onclick=()=>open('hub');bb.parentNode.insertBefore(b,bb)}}catch(e){}
