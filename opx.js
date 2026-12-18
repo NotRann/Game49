@@ -53,6 +53,10 @@ function css(){if(document.getElementById('opxCss'))return;const s=document.crea
 .opx-cm{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.opx-cm button{border:1px solid var(--ln);background:var(--s2);border-radius:10px;padding:8px;color:#eceff4;font:inherit;text-align:left;cursor:pointer}.opx-cm button.on{border-color:var(--ac)}.opx-cm button.lk{opacity:.45}.opx-cm u{display:block;height:24px;border-radius:6px;margin-bottom:6px}.opx-cm small{display:block;color:var(--mu);font-size:11px}
 .opx-go{width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#1a1206;font:700 16px "Kanit",sans-serif;cursor:pointer}.opx-go:disabled{opacity:.45}
 .opx-note{color:var(--mu);font-size:12px;margin:0}
+.opx-gb{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px;margin:6px 0}.opx-gb button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;padding:5px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#13171f;color:#eceff4;font:inherit;cursor:pointer}
+.opx-gb button i{font-style:normal;font-size:20px;line-height:1}.opx-gb button b{font-size:10.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.opx-gb button em{font-style:normal;font-size:10.5px;color:#f2a93b}
+.opx-gb button.off{opacity:.45}.opx-gb button[data-g=fu]::before{content:'';position:absolute;left:0;bottom:0;height:3px;width:var(--c,0%);background:#f2a93b}.opx-gb button.rdy{border-color:#f2a93b;box-shadow:inset 0 0 0 1px #f2a93b}
+.opx-gb .ogb-me{flex-direction:row;gap:6px;justify-content:flex-start;text-align:left}.opx-gb .ogb-me img{width:30px;height:38px;object-fit:cover;object-position:50% 15%;border-radius:6px}.opx-gb .ogb-me span{font-size:12px;min-width:0}.opx-gb .ogb-me small{display:block;font-size:10.5px;color:#8f9aad}
 .opx-res{margin-top:12px;padding:10px 12px;border-radius:12px;background:#13171f;border:1px solid rgba(242,169,59,.35);color:#eceff4;text-align:left;font-size:13px}.opx-res b{color:#f2a93b}`;document.head.appendChild(s)}
 const roster=()=>RGP.map((p,i)=>[p,i]).filter(([p])=>okP(p));
 function statRow(lab,base,val,max=100,suf=''){const a=Math.min(base,val)/max*100,b=Math.max(base,val)/max*100,d=Math.round(val-base);return `<div class="opx-st"><span>${lab}</span><u><i style="width:${a}%"></i>${d?`<s style="left:${a}%;width:${b-a}%;background:${d>0?'#3fb950':'#ef4444'}"></s>`:''}</u><span class="${d>0?'up':d<0?'dn':''}" style="text-align:right">${d?(d>0?'+':'')+d+suf:'—'}</span></div>`}
@@ -153,12 +157,28 @@ function useFu(B,f){const k=f.xfu.k;f.xfu.c=0;try{brPop(f.x,f.y-f.r-28,(D.G.fu.f
   case'drone':foesOf(B,f).forEach(e=>rev(B,e,f.s,4));B.ops.fx.push({k:'ring',x:f.x,y:f.y,r:BR_W,t:1,T:1,c:'#67e8f9'});break;
   case'radar':f.xrad=B.time+8;break;
   case'rage':brHeal(f,f.mx*.2);f.xrage=B.time+5;break}}
+function ctl(B){let f=B.ops.ctl;if(!f||f.hp<=0||f.bench||f.off){f=(B.camF&&B.camF.s===0&&B.camF.hp>0)?B.camF:B.f.find(q=>q.s===0&&q.hp>0&&!q.bench&&!q.off);B.ops.ctl=f}return f}
+const G_=(g,k)=>D.G[g].find(x=>x[0]===k)||['','❔',''];
+function gearBar(B){const O=B.ops;if(!O.bar){const wrap=document.querySelector('.ar-wrap.br');if(!wrap)return;const host=B.pnl||wrap.querySelector('.br-bar');if(!host)return;
+  const d=document.createElement('div');d.className='opx-gb';if(B.pnl)B.pnl.before(d);else host.after(d);O.bar=d;
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||B.over)return;e.stopPropagation();const f=ctl(B);if(!f)return;const g=b.dataset.g;
+   if(g==='sw'){const L=B.f.filter(q=>q.s===0&&q.hp>0&&!q.bench&&!q.off);const i=L.indexOf(f);O.ctl=L[(i+1)%L.length];if(B.big){B.cam=1;B.camF=O.ctl}O.k='';return}
+   const e2=near(B,f,300),self=['stim','nvg','hb','smoke'].includes(g==='ta'?f.xta.k:'')||(g==='le'&&['claymore','prox'].includes(f.xle.k));
+   if(g==='le'){if(f.xle.n<=0)return;if(!e2&&!self){try{brPop(f.x,f.y-f.r-20,'ไม่มีเป้าในระยะ','#e5e7eb',12)}catch(_){}return}useLe(B,f,e2||f)}
+   else if(g==='ta'){if(f.xta.n<=0)return;if(!e2&&!self){try{brPop(f.x,f.y-f.r-20,'ไม่มีเป้าในระยะ','#e5e7eb',12)}catch(_){}return}useTa(B,f,e2)}
+   else if(g==='fu'){if(f.xfu.c<100)return;useFu(B,f)}O.k=''},true)}
+ const f=ctl(B),d=O.bar;if(!f){d.innerHTML='';return}const le=G_('le',f.xle.k),ta=G_('ta',f.xta.k),fu=G_('fu',f.xfu.k),fc=Math.floor(f.xfu.c);
+ const k=[f.p.name,f.xle.n,f.xta.n,fc>=100?100:Math.floor(fc/5),f.xam,f.xrl>0].join('|');if(k===O.k)return;O.k=k;
+ d.innerHTML=`<button class="ogb-me" data-g="sw" aria-label="สลับนักสู้"><img src="${E(f.p.img)}" alt=""><span>${E(f.p.name.split(' ')[0])}<small>${f.xmag?(f.xrl>0?'🔄 รีโหลด':`🔫 ${f.xam}/${f.xmag}`):'ประชิด'}</small></span></button>
+ <button data-g="le" class="${f.xle.n>0?'':'off'}"><i>${le[1]}</i><b>${E(le[2])}</b><em>×${f.xle.n}</em></button>
+ <button data-g="ta" class="${f.xta.n>0?'':'off'}"><i>${ta[1]}</i><b>${E(ta[2])}</b><em>×${f.xta.n}</em></button>
+ <button data-g="fu" class="${fc>=100?'rdy':'off'}" style="--c:${fc}%"><i>${fu[1]}</i><b>${E(fu[2])}</b><em>${fc>=100?'พร้อม':fc+'%'}</em></button>`}
 function mark(B,e,f){e.xstBy=f;e.xstT=B.time}
 function coverHit(B,x,y,r,amt){if(!B.obs)return;let ch=0;B.obs=B.obs.filter(o=>{if(o.xhp==null)return true;const d=o.r?Math.max(0,hyp(o.x-x,o.y-y)-o.r):Math.hypot(Math.max(0,Math.abs(x-o.x)-o.w/2),Math.max(0,Math.abs(y-o.y)-o.h/2));
  if(d>r)return true;o.xhp-=amt;o.xhit=B.time;if(o.xhp>0)return true;ch=1;for(let i=0;i<14;i++)B.ops.fx.push({k:'deb',x:o.x+R(-20,20),y:o.y+R(-20,20),vx:R(-90,90),vy:R(-90,90),t:.8,T:.8});try{brFeed('💥 ที่กำบังพัง!')}catch(e){}return false});if(ch)B.nav=null}
 
 /* ---------- per-frame ---------- */
-function step(B,dt){const O=B.ops;O.t+=dt;
+function step(B,dt){const O=B.ops;O.t+=dt;O.bt=(O.bt||0)-dt;if(O.bt<=0){O.bt=.2;try{gearBar(B)}catch(e){}}
  /* ammo: count new rounds, reload when empty */
  for(const p of B.pj||[]){if(O.seen.has(p))continue;O.seen.add(p);const f=p.o;if(f&&f.xmag&&f.xam>0){f.xam--;if(f.xam<=0){f.xrl=f.xrlT*(f.pkRl?0.85:1);try{brPop(f.x,f.y-f.r-20,'🔄 รีโหลด','#e5e7eb',12)}catch(e){}}}}
  /* rounds that ended this frame near cover chip it */
@@ -171,7 +191,8 @@ function step(B,dt){const O=B.ops;O.t+=dt;
   if(f.xrad>B.time)foesOf(B,f).forEach(e=>{if(hyp(e.x-f.x,e.y-f.y)<260&&!e.xghost)rev(B,e,f.s,.3)});
   /* field upgrade charge */
   if(f.xfu.c<100)f.xfu.c=Math.min(100,f.xfu.c+dt*100/40);
-  /* AI gear decisions */
+  /* AI gear decisions (not for the fighter you control) */
+  if(f.s===0&&f===ctl(B))return;
   f.xcd-=dt;if(f.xcd>0)return;f.xcd=R(.5,1.1);
   const e=near(B,f,240),hpLow=f.hp<f.mx*.5;
   if(f.xle.n>0&&e){const d=hyp(e.x-f.x,e.y-f.y),k=f.xle.k;if(((k==='claymore'||k==='prox')&&d<240)||(k==='knife'&&d<200&&e.hp<e.mx*.4)||(d>60&&d<230&&!['claymore','prox','knife'].includes(k)&&Math.random()<.45)){useLe(B,f,e);return}}
