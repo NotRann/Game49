@@ -11,7 +11,7 @@ function enhance(){const b=B();if(!b||busy)return;const tiles=b.querySelectorAll
  busy=1;try{if(!b.classList.contains('npk'))b.classList.add('npk');
   const pk=b.querySelector('.pk');if(pk&&!pk.classList.contains('npk-tb'))pk.classList.add('npk-tb');
   tiles.forEach(t=>{if(t.dataset.npk)return;t.dataset.npk=1;const g=grade(t.dataset.po);if(g&&!t.querySelector('.npk-g'))t.insertAdjacentHTML('beforeend',`<i class="npk-g">${esc(g)}</i>`);
-   let h=0,fired=0;const start=e=>{fired=0;clearTimeout(h);h=setTimeout(()=>{fired=1;peek(t)},430)};const stop=()=>clearTimeout(h);
+   let h=0,fired=0;const start=e=>{fired=0;clearTimeout(h);if(document.documentElement.classList.contains('g-nopeek'))return;h=setTimeout(()=>{fired=1;peek(t)},430)};const stop=()=>clearTimeout(h);
    t.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel','pointermove'].forEach(v=>t.addEventListener(v,e=>{if(v!=='pointermove'||Math.abs(e.movementY)+Math.abs(e.movementX)>4)stop()}));
    t.addEventListener('click',e=>{if(fired){e.stopImmediatePropagation();e.preventDefault();fired=0}},true);
    t.addEventListener('contextmenu',e=>{e.preventDefault();peek(t)})});
@@ -31,7 +31,7 @@ function peek(t){const p=byName(t.dataset.pt);if(!p)return;const L=G('LABELS')||
  document.body.appendChild(o);const close=()=>o.remove();o.onclick=e=>{if(e.target===o)close()};o.querySelector('.npk-x').onclick=close;o.querySelector('.npk-ok').onclick=()=>{close();const nm=t.dataset.pt;t.click();setTimeout(()=>{const b=B();if(!b)return;const add=b.querySelector('.info .ar-btn.pri');if(add&&!sel)add.click()},60)}}
 const mo=new MutationObserver(()=>{if(!busy)requestAnimationFrame(enhance)});
 function attach(){const b=B();if(!b)return setTimeout(attach,500);mo.observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});enhance()}attach();
-const A='#f2a93b';
+const A='var(--g49a,#f2a93b)';
 const s=document.createElement('style');s.textContent=`
 #arBody.npk [data-pn][style*="display: none"],#arBody.npk [data-pn][style*="display:none"]{display:none!important}#arBody.npk .npk-tb{position:sticky;top:0;z-index:6;margin:0 -12px 10px;padding:8px 12px;background:#0b0d10f2;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #ffffff14}
 #arBody.npk .pk-bar{display:flex;gap:6px}#arBody.npk .pk-q,#arBody.npk .pk-s{background:#15181c;color:#e8ecef;border:1px solid #ffffff1f;border-radius:4px;min-height:40px}

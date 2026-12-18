@@ -416,8 +416,8 @@ function vsShow(run,o){if(!run||run.sim||run.replay||(o&&o.surv))return;if(LSg('
  const g=run.f.find(f=>f.p.name===GRADER);if(g)lines.push([g,'Evaluating. Grade: F.']);else{const t=run.f.find(f=>f.p.name===TALLY);if(t)lines.push([t,'I count them.'])}
  const hold=!(o&&o.net);if(hold)run.hold=1;
  const ov=document.createElement('div');ov.className='v27vs';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Versus');
- const side=(L,s)=>`<div class="vs-side s${s}">${L.slice(0,3).map((f,i)=>`<div class="vs-p" style="--i:${i}"><img src="${E(f.p.img)}" alt=""><span><b>${E(secDN(f.p)||f.p.name)}</b><small>${E((BR_K[f.p.name]||{}).t||'')}</small></span></div>`).join('')}</div>`;
- ov.innerHTML=`${side(A,0)}<div class="vs-mid"><b>VS</b></div>${side(B,1)}<div class="vs-talk"></div><small class="vs-skip">แตะเพื่อข้าม</small>`;
+ const side=(L,s)=>`<div class="vs-side s${s}">${L.slice(0,3).map((f,i)=>`<div class="vs-p" style="--i:${i}"><img src="${E(f.p.img)}" alt=""><span><b>${E(secDN(f.p)||f.p.name)}</b><small>${E((BR_K[f.p.name]||{}).t||'')}</small>${window.BRX?BRX.vsInfo(f):''}</span></div>`).join('')}</div>`;
+ ov.innerHTML=`${side(A,0)}<div class="vs-mid"><b>VS</b>${window.BRX?BRX.vsMid(run):''}</div>${side(B,1)}<div class="vs-talk"></div><small class="vs-skip">แตะเพื่อข้าม</small>`;
  document.body.appendChild(ov);const talk=ov.querySelector('.vs-talk');let i=0,done=0;
  const fin=()=>{if(done)return;done=1;ov.classList.add('out');setTimeout(()=>ov.remove(),260);run.hold=0};
  const nx=()=>{if(done)return;if(i>=lines.length){setTimeout(fin,700);return}const [f,t]=lines[i++];const el=document.createElement('p');el.className='vs-b s'+f.s;el.innerHTML=`<b>${E(N1(secDN(f.p)||f.p.name))}</b> ${E(t)}`;talk.appendChild(el);setTimeout(nx,1050)};

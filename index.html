@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<script src="devcon.js?v=4"></script>
+<script src="devcon.js?v=5"></script>
 <style id="bootHide">body>*:not(script):not(style){visibility:hidden!important}</style><script>(function(){var d=function(){var e=document.getElementById("bootHide");if(e)e.remove()};document.addEventListener("DOMContentLoaded",function(){setTimeout(d,120)});setTimeout(d,3000)})()</script><style id="nhIntroHide">#intro{opacity:0!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1643,7 +1643,7 @@ function kdLaunch(){if(window.kdOpen)return kdOpen();const s=document.createElem
 function tdLaunch(){arena.hidden=false;document.body.style.overflow='hidden';document.getElementById('arTitle').textContent='🏯 Attack on Thos';if(window.TD)return TD.open();arBody.innerHTML='<p class="ar-sub" style="text-align:center">⏳ กำลังโหลด Attack on Thos…</p>';const s=document.createElement('script');s.src='td.js?v=13';s.onload=()=>TD.open();s.onerror=()=>{arBody.innerHTML='<p class="ar-sub">โหลดไม่สำเร็จ ลองใหม่อีกครั้ง</p>'};document.head.appendChild(s)}
 function closeArena(){arena.hidden=true;document.body.style.overflow='';G=null}
 document.getElementById('battleBtn').onclick=openArena;document.getElementById('arX').onclick=closeArena;
-function sv(p,i){const w=fxOf(p).qk;let v=p.s[i];if(i===2&&p.cat==='ง')v+=.5;if(i===0&&p.cat==='จ')v+=.5;if(w.down&&w.down[i])v+=w.down[i];return v}
+function sv(p,i){const w=fxOf(p).qk;let v=p.s[i];if(w.down&&w.down[i])v+=w.down[i];return v}
 const maxHP=p=>Math.round(p.ov*10+20);
 /* ---------- starting choice ---------- */
 function stPick(title,sub,opts){return new Promise(res=>{arBody.innerHTML=`<div class="ar-wrap"><p class="ar-h">${title}</p><p class="ar-sub">${sub}</p>
@@ -3832,7 +3832,7 @@ function rgSaveBest(l,s,won){const b=rgBest();const sc=won?99:l*10+s;if(!b||sc>b
 function rgMember(i,hpPct=1,r){const p=RGP[i];r=r||p.rar||1;const s=rgBal(p,RAR_T[r]);const m={i,p,s,r,mods:[0,0,0,0,0],items:[],hpBonus:0,mp:50,ult:Math.min(100,rgFx(p).pa.startEn||0),dead:false,nextConf:false};
   m.hp=Math.round(rgMaxHp(m)*hpPct);return m}
 function rgHas(m,id){return m.items.includes(id)}
-function rgStat(m,i){let v=m.s[i]+m.mods[i];if(rgHas(m,'cap'))v+=.3;if(i===1&&rgHas(m,'pnote'))v+=.5;if(i===2&&m.p.cat==='ง')v+=.5;if(i===0&&m.p.cat==='จ')v+=.5;const w=rgFx(m.p).qk;if(w.down&&w.down[i])v+=w.down[i];const pu=rgFx(m.p).pa.up;if(pu&&pu[i])v+=pu[i];return Math.round(v*10)/10}
+function rgStat(m,i){let v=m.s[i]+m.mods[i];if(rgHas(m,'cap'))v+=.3;if(i===1&&rgHas(m,'pnote'))v+=.5;const w=rgFx(m.p).qk;if(w.down&&w.down[i])v+=w.down[i];const pu=rgFx(m.p).pa.up;if(pu&&pu[i])v+=pu[i];return Math.round(v*10)/10}
 function rgMaxHp(m){return Math.round(38+(m.s[1]+m.mods[1])*4+(m.s[4]+m.mods[4])*2+(m.hpBonus||0)+(rgHas(m,'mama')?15:0)+(rgFx(m.p).qk.hpUp||0)+(rgHas(m,'nametag')?10:0))}
 function rgAlive(){return RS.team.filter(m=>!m.dead)}
 function rgClampHp(m){m.hp=Math.min(rgMaxHp(m),Math.max(0,m.hp))}
@@ -8932,14 +8932,14 @@ setTimeout(argBrawl,4000);document.addEventListener('visibilitychange',()=>{if(!
  const el=document.getElementById('liveV');const draw=()=>{let L=[];try{L=r.peers()||[]}catch(e){}const n=Math.max(1,L.filter(p=>!p.kind||p.kind!=='agent').length);el.textContent='🟢 '+n+' คนกำลังดูอยู่';el.hidden=false};
  try{r.presence&&r.presence({w:1})}catch(e){}r.onPeers(draw,()=>{el.hidden=true});draw()}catch(e){}})();
 </script>
-<script src="v27.js?v=11"></script>
+<script src="v27.js?v=12"></script>
 <script src="tcg.js?v=11"></script>
-<script src="home.js?v=15"></script>
-<script src="nh.js?v=6"></script>
+<script src="home.js?v=16"></script>
+<script src="nh.js?v=7"></script>
 <script src="ops.js?v=1"></script>
-<script src="npk.js?v=2"></script>
+<script src="npk.js?v=3"></script>
 <script src="dz_lines.js?v=1"></script><script src="dz_bio.js?v=2"></script><script src="dz_bio2.js?v=1"></script><script src="dz_long.js?v=1"></script><script src="dz_kit.js?v=1"></script>
-<script src="beta.js?v=4"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=26"></script><script src="dz_addendum.js?v=1"></script><script src="dz_folder2.js?v=3"></script><script src="dz_extra.js?v=1"></script>
-<script src="audio.js?v=7"></script><script src="manual.js?v=1"></script>
+<script src="beta.js?v=5"></script><script src="dz_lead.js?v=1"></script><script src="dossier.js?v=28"></script><script src="dz_addendum.js?v=1"></script><script src="dz_folder2.js?v=3"></script><script src="dz_extra.js?v=1"></script>
+<script src="audio.js?v=9"></script><script src="settings.js?v=2"></script><script src="manual.js?v=1"></script><script src="brx_data.js?v=1"></script><script src="brx.js?v=1"></script>
 </body>
 </html>

@@ -526,5 +526,5 @@ let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(G&&!G.paused){update(dt)}draw();if((hudT+=dt)>.1){hudT=0;hud()}requestAnimationFrame(loop)}
 lobby();requestAnimationFrame(loop);
 </script>
-<script src="audio.js?v=8"></script>
+<script src="audio.js?v=9"></script>
 </body></html>
