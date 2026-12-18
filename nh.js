@@ -18,7 +18,7 @@ function fire(g,id,back){RAW=1;try{window.menu(g)}finally{RAW=0}const b=document
 /* open a mode by its button id from anywhere (quest board, reminders) without going through the retired list pages */
 function goId(id){const MG=G('MENU_GROUPS')||{};const k=Object.keys(MG).find(x=>(MG[x].ids||[]).includes(id));if(!k)return false;return fire(k,id,(k==='mini'||k==='classic')?'mini':k==='story'?'story':'')}
 function hubWrap(kind,inner,bgs){const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bgs||bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
-const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k==='mission'?'cmd':k==='opx'?'ops':k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
+const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k==='mission'?'cmd':k==='opx'?'ops':k==='skirm'?'brawl':k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
 const P2H=['มีใครบางคนแอบอยู่ในแถบรูปเพื่อน · ลองแตะเขาดู','โน้ตสามแผ่นซ่อนอยู่ในแถบรูปเพื่อน · ตามหาให้ครบ','หน้ากากแขวนอยู่บนรูปเพื่อน · แตะเพื่อคืนทีละใบ','มีโน้ตจากอิทธิพัทธ์ในแถบรูป · อ่านแล้วอยู่นิ่ง ๆ ฟังเสียงเคาะ','เมนูเริ่มเรียงแถว · นับใหม่อีกครั้ง'];
 function p2Launch(a){try{localStorage.setItem('p2Play','1')}catch(e){}try{const s=G('p2S')();if(!s.act){s.act=1;G('p2W')(s)}if(s.t)s.t=0;G('p2W')(s)}catch(e){}
  try{G('closeArena')()}catch(e){document.getElementById('arena').hidden=true}document.querySelectorAll('.nh-sheet').forEach(x=>x.hidden=true);
@@ -38,11 +38,8 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  const svB=sv.filter(([k])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return !g||g[0]!=='mini'});
  const w=hubWrap('battle',`
   <div class="nh-grid nh-b">
-   ${tile('brawl','Skirmish','SKIRMISH','ปะทะเร็ว 1v1–3v3 · เพิร์ก · สตรีค',idNew('mBrawl')?'<em></em>':'')}
-   ${tile('opx','ปฏิบัติการ 49','OPERATIONS','Gunsmith · อุปกรณ์ · คาโม · เดี่ยว 1v1–3v3','<em></em>','w2')}
-   ${tile('team','Team Brawl','TEAM BRAWL','แมพใหญ่ ×3.5 · ลงสนามพร้อมกัน',`<span class="nh-ch">${chip('battle','mTB2','👥 2v2')}${chip('battle','mTB3','👥 3v3')}</span>`,'cs')}
+   ${tile('brawlhub','Brawl','BRAWL','Skirmish · Team · Survival · Daily · Tournament · Boss Rush · Operations','<em></em>','w2')}
    ${tile('turn','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
-   ${tile('surv','Survival','SURVIVAL',sub(()=>G('svMenuSub')(),'อยู่รอดให้นานที่สุด'))}
    ${tile('tower','Tower','TOWER','ไต่ไปเรื่อยๆ · สูงสุด '+(tw?'ชั้น '+tw:'-'))}
    ${tile('rogue','Roguelite','ROGUELITE','ผจญภัย 3 ชั้น อีเวนต์ ร้าน ไอเทม')}
    ${tile('online','ออนไลน์','ONLINE','2 เครื่อง · การ์ด · Brawl · ฟุตบอล · ใช้โค้ดห้อง')}
@@ -50,10 +47,7 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
    ${tile('auto','Auto Battle','AUTO BATTLE','จัดทีมแล้วให้สู้เอง · สถิติ '+(ab?'รอบ '+ab:'-'))}
    ${tile('td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู')}
    ${tile('mini','มินิเกม','MINI GAMES','Arcade · กีฬา · Simulation · เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm','','w2')}
-   <p class="nh-h nh-gh">ท้าทาย · ออนไลน์</p>
-   ${tile('tourn','Tournament','TOURNAMENT',sub(()=>G('trMenuSub')(),'สาย 8 / 16 คน ชิงแชมป์'),'','sm')}
-   ${tile('rush','Boss Rush','BOSS RUSH',sub(()=>G('rushMenuSub')(),'สู้บอส 5 ตัวติดกัน'),'','sm')}
-   ${tile('daily','Daily Challenge','DAILY',sub(()=>G('dailyMenuSub')(),'รอดให้นานสุด vs บอสประจำวัน'),'','sm')}
+   <p class="nh-h nh-gh">ออนไลน์</p>
    ${tile('bnet','Brawl ออนไลน์','ONLINE BRAWL','เลือกทีมคนละเครื่อง ดูพร้อมกัน','','sm')}
    <p class="nh-h nh-gh">เพิ่มเติม</p>
    ${tile('local','Local Play','LOCAL PLAY','2 คนเครื่องเดียว','','sm')}
@@ -72,7 +66,7 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
   const map={brawl:['battle','mBrawl'],team:['battle','mTB2'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD'],tourn:['battle','mTour'],rush:['battle','mRush'],daily:['battle','mDaily'],bnet:['battle','mNetB'],local:['battle','m2p'],mine:['battle','mMine'],ww:['adv','mWL'],beta:['battle','mBetaDg'],quest:['battle','mQB'],advc:['battle','mAdv']};
   if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,k==='mini'?'mini':undefined);return}
-  if(k==='opx'){try{window.OPS&&OPS.open()}catch(e){console.warn('ops',e)}return}
+  if(k==='brawlhub'){brawlHub();return}
   if(k==='mission'){fire('adv','mCmd');return}
   if(k==='mini'){window.menu('mini');return}
   if(k==='codex'){try{G('codex')()}catch(e){}return}
@@ -89,6 +83,24 @@ const mbg=f=>GH?`--im:url('${mimg(f)}');--pc:url('${mimg(f,1)}')`:'';
 const mbgx=(k,fb)=>GH?`--im:url('img/menu/b_m_${k}.jpg'),url('${mimg(fb)}');--pc:url('img/menu/b_m_${k}.jpg'),url('${mimg(fb,1)}')`:'';
 const mtile=(k,t,en,sub,o)=>{o=o||{};return `<button class="nh-t nm-t ${o.cls||''}" data-k="${k}" style="${mbgx(k,o.img||k)};--bp:${o.bp||'50% 50%'};--a1:${o.a1||'#1c2230'};--a2:${o.a2||'#0b0d10'}"><i class="nh-img"></i>${o.st?'<i class="nm-st"></i>':''}<span class="nh-tx"><small>${en}</small><b>${t}${o.badge?`<u class="nm-nw">${o.badge}</u>`:''}</b>${sub?`<span>${sub}</span>`:''}</span>${o.extra||''}${o.rs||''}<i class="nh-ar">›</i></button>`};
 const MINI={m3:['mini','mM3'],classic:['mini','mClassic'],fb:['mini','mFB'],dle:['mini','mDle'],wr:['mini','mWR'],hell:['mini','mHell'],dorm:['mini','mDorm']};
+const BRAWL={skirm:['battle','mBrawl'],surv:['battle','mSurv'],daily:['battle','mDaily'],tourn:['battle','mTour'],rush:['battle','mRush'],team:['battle','mTB2']};
+function brawlHub(){ROOT='battle';SET('MENU_G','bh');const t=document.getElementById('arTitle');if(t)t.textContent='🗳️ Brawl';
+ const MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0),idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
+ const sub=(f,d)=>{try{return f()}catch(e){return d}};
+ const w=hubWrap('mini',`
+  <div class="nm-top"><button type="button" class="nm-back" data-act="back">‹ แบทเทิล</button><p class="nm-ti">🗳️ Brawl</p><span class="nm-sp"></span></div>
+  <div class="nh-grid nh-b">
+   ${tile('skirm','Skirmish','SKIRMISH','ปะทะเร็ว 1v1–3v3 · เพิร์ก · สตรีค · ยึดพื้นที่ · S&D',idNew('mBrawl')?'<em></em>':'','w2')}
+   ${tile('team','Team Brawl','TEAM BRAWL','แมพใหญ่ ×3.5 · ลงสนามพร้อมกัน',`<span class="nh-ch"><span data-go="battle|mTB2">👥 2v2</span><span data-go="battle|mTB3">👥 3v3</span></span>`,'cs')}
+   ${tile('surv','Survival','SURVIVAL',sub(()=>G('svMenuSub')(),'อยู่รอดให้นานที่สุด'))}
+   ${tile('daily','Daily Challenge','DAILY',sub(()=>G('dailyMenuSub')(),'รอดให้นานสุด vs บอสประจำวัน'))}
+   ${tile('tourn','Tournament','TOURNAMENT',sub(()=>G('trMenuSub')(),'สาย 8 / 16 คน ชิงแชมป์'))}
+   ${tile('rush','Boss Rush','BOSS RUSH',sub(()=>G('rushMenuSub')(),'สู้บอส 5 ตัวติดกัน'),'','w2')}
+   ${tile('opx','ปฏิบัติการ 49','OPERATIONS','Gunsmith · อุปกรณ์ · คาโม · เล่นคนเดียว 1v1–3v3','<em></em>','w2')}
+  </div>`,bg('bgbattle'));
+ w.querySelector('[data-act=back]').onclick=()=>battleHub();
+ w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,'bh');return}
+  const k=b.dataset.k;if(k==='opx'){try{window.OPS&&OPS.open()}catch(err){console.warn('ops',err)}return}const m=BRAWL[k];if(m&&!fire(m[0],m[1],'bh'))window.menu('battle')})}
 function miniHub(){ROOT='battle';SET('MENU_G','mini');const t=document.getElementById('arTitle');if(t)t.textContent='🎮 มินิเกม';
  const sv=(()=>{try{return G('svList')()}catch(e){return[]}})(),has=k=>sv.some(x=>x[0]===k);
  const arc=(()=>{try{const a=G('PSS'),b=G('BAS');return !!((a&&a.me!=null)||(b&&b.me!=null))}catch(e){return false}})();
@@ -181,6 +193,7 @@ window.menu=function(g){const ar=document.getElementById('arena');ar&&ar.classLi
  const MN=G('MODE_NOTES');if(!tg&&MN&&MN.gen&&MN.gen.major&&G('mnNew')&&G('mnNew')('gen'))return orig.apply(this,arguments);
  if(tg==='story')return storyHub();
  if(tg==='mini')return miniHub();
+ if(tg==='bh')return brawlHub();
  if(tg==='classic'){const r=orig.apply(this,arguments);const bk=document.getElementById('mBack');if(bk){bk.textContent='‹ มินิเกม';bk.onclick=()=>miniHub()}return r}
  return battleHub()};
 try{menu=window.menu}catch(e){}
@@ -192,7 +205,7 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
  e.stopImmediatePropagation();e.preventDefault();try{SET('G',null)}catch(_){}
  if(B.querySelector('#mBack')){ROOT==='story'?storyHub():battleHub();return}
  window.menu()},true);
-window.NH={go:goId,mini:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub()},battle:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
+window.NH={brawl:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();brawlHub()},go:goId,mini:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub()},battle:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
 const s=document.createElement('style');s.textContent=`
 #arena.nh-on .ar-body{padding:0}
 .nh{position:relative;min-height:100%;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif}
