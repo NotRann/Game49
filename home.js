@@ -16,7 +16,7 @@ function modes(){const t=T();return[
  {k:'char',n:'ตัวละคร',en:'CHARACTERS',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',img:'img/menu/char.jpg',pos:'60% 40%'},
  {k:'battle',n:'แบทเทิล',en:'BATTLE',d:'Brawl · Turn-based · Tower · Roguelite',img:'img/menu/battle.jpg',pos:'50% 45%'},
  {k:'story',n:'เนื้อเรื่อง',en:'STORY',d:'Kardia · ด้ายสุดท้าย · หมึกสุดท้าย',img:'img/menu/story.jpg',pos:'40% 55%'}]}
-const H=document.createElement('div');H.id='g49home';if(full)H.classList.add('full');
+const H=document.createElement('div');H.id='g49home';if(full)H.classList.add('full');['pointerdown','pointermove','pointerup','touchstart','touchmove','touchend','wheel'].forEach(t=>H.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
 
 const INTRO={th:[]};
 /* everyone this player can use right now (main roster + unlocked secrets + BETA/card-game roster). [thumb, full] pairs, de-duplicated */
@@ -74,6 +74,7 @@ window.G49HOME={show:()=>{if(!document.body.contains(H)){H.classList.remove('out
 const st=document.createElement('style');st.textContent=`
 #g49home{position:fixed;inset:0;z-index:2147470000;background:#0b0d10;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));transition:opacity .25s;overflow-y:auto}
 #g49home.out{opacity:0;pointer-events:none}
+#g49home{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}html:has(#g49home:not(.out)),html:has(#g49home:not(.out)) body{overflow:hidden!important;overscroll-behavior:none}
 .hm-top{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 4px;flex:none}
 .hm-lg{font-family:"Oswald","Kanit",sans-serif;font-size:22px;letter-spacing:.06em}.hm-st{font-size:12px;color:#b8c0c8;border:1px solid #ffffff1f;padding:4px 10px}
 .hm-grid{flex:1;display:grid;grid-template-rows:1.35fr 1fr 1fr 1fr;gap:8px;min-height:420px}

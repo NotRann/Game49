@@ -69,6 +69,8 @@ const CATS=[
   T({en:'PERKS',th:'เพิร์ก',d:'เพิร์ก 3 ชั้นใน Brawl ปกติ (ทำงานที่ T+0 · 0:15 · 0:30)',def:true,get:()=>L('brPerkOn')!=='0',set:v=>L('brPerkOn',v?'1':'0')}),
   T({en:'LONG BRAWL',th:'แมตช์ยาว (HP ×1.6)',d:'ทุกคนมี HP มากขึ้น แมตช์ราว 40–50 วินาที',def:true,get:()=>L('brLong')!=='0',set:v=>L('brLong',v?'1':'0')}),
   T({en:'FAIR MAPS',th:'สุ่มเฉพาะแผนที่ยุติธรรม',d:'ตอนเลือก 🎲 สุ่มแผนที่ จะไม่สุ่มแผนที่ที่มีอันตรายรุนแรง',def:true,get:()=>L('brFair')!=='0',set:v=>L('brFair',v?'1':'0')}),
+  T({en:'COMMAND MODE',th:'ผู้บังคับการทีม A',d:'สั่งการทีม A เอง: คำสั่ง · กดอัลติเอง · กดสตรีคเอง · ซ่อนคูลดาวน์ศัตรู',def:true,get:()=>L('brCmd')!=='0',set:v=>L('brCmd',v?'1':'0')}),
+  T({en:'SCORESTREAKS',th:'สตรีค',d:'แต้มจากดาเมจและเป้าหมาย แลกเป็น UAV ปืนครก ฯลฯ · เปิดแล้วไม่มีกล่องบัฟ',def:true,get:()=>L('brStk')!=='0',set:v=>L('brStk',v?'1':'0')}),
   T({en:'VS INTRO',th:'ฉากเปิด VS',d:'ฉากประกาศคู่ต่อสู้ก่อนเริ่มแมตช์ (แตะเพื่อข้าม)',def:true,get:()=>L('g49vsOff')!=='1',set:v=>L('g49vsOff',v?'0':'1')}),
   T({en:'PAUSE ON SUPPORT',th:'หยุดเกมตอนซัพพอร์ตออก',d:'หยุดเวลาสั้นๆ ตอนตัวซัพพอร์ตเข้ามาช่วย',def:true,get:()=>O().supFrz!==false,set:v=>setO('supFrz',v)})]},
  {k:'ctl',en:'CONTROLS',th:'การควบคุม',rows:[
