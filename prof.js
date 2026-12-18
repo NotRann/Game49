@@ -12,7 +12,7 @@ function stats(){const bw=J('brWins',{}),ach=J('ach',{}),as=J('achStat',{}),wm=J
  const achN=Object.keys(ach).length,argN=[1,2,3,4,5,6,7].filter(i=>arg[i]).length;
  const dl=J('dle',{}),dst=dl.st||{},dW=(dst.classic&&dst.classic.wins||0)+(dst.zoom&&dst.zoom.wins||0),dB=Math.max(dst.classic&&dst.classic.best||0,dst.zoom&&dst.zoom.best||0);
  return {dW,dB,brW,brN,rSt,rBest:rm.best||0,cSt,sk:cm.sk||0,wRuns:wm.runs||0,wWins:wm.wins||0,wBest:wm.best||0,ch,codex,kdLv,days,streak,achN,sec:sec.length,argN,tower:+(localStorage.getItem('towerBest')||0)||0}}
-function xpOf(S){const parts=[['⚔️ Brawl',Math.min(2500,S.brN*6+S.brW*4)],['🧩 วอร์ดวน',S.wRuns*25+S.wWins*200+S.wBest*4],['🏃 เวรวุ่น',S.rSt*45+Math.min(600,Math.floor(S.rBest/20))],['🎖️ ผู้บังคับหมู่',S.cSt*45+S.sk*40],['📜 Kardia',S.ch*450+S.codex*40+S.kdLv*15],['🗳️ โพยรายวัน',S.days*40+S.streak*25],['🏅 เหรียญตรา',S.achN*35],['🔓 ตัวลับ',S.sec*12],['🗂️ แฟ้มลับ',S.argN*60],['🏗️ Tower',Math.min(800,S.tower*10)],['🟩 49-dle',S.dW*30+S.dB*20]];return {parts,xp:parts.reduce((a,b)=>a+b[1],0)}}
+function xpOf(S){const parts=[['⚔️ Brawl',Math.min(2500,S.brN*6+S.brW*4)],['🧩 วอร์ดวน',S.wRuns*25+S.wWins*200+S.wBest*4],['🏃 เวรวุ่น',S.rSt*45+Math.min(600,Math.floor(S.rBest/20))],['🎖️ ผู้บังคับหมู่',S.cSt*45+S.sk*40],['📜 Kardia',S.ch*450+S.codex*40+S.kdLv*15],['🗳️ โพยรายวัน',S.days*40+S.streak*25],['🏅 เหรียญตรา',S.achN*35],['🔓 ตัวลับ',S.sec*12],['🗂️ แฟ้มลับ',S.argN*60],['🏗️ Tower',Math.min(800,S.tower*10)],['🟩 49-dle',S.dW*30+S.dB*20],['🎟️ ซีซันพาส',window.COS?COS.pxp():0]];return {parts,xp:parts.reduce((a,b)=>a+b[1],0)}}
 const need=L=>Math.round(40*Math.pow(L-1,1.55));
 function lvOf(xp){let L=1;while(L<49&&xp>=need(L+1))L++;return L}
 function radar(S){const c=v=>Math.max(1,Math.min(5,1+v));return [c(Math.log2(1+S.days*2+S.codex*2+S.ch*3)/1.3),c(Math.log2(1+S.brN+S.brW)/1.9),c(Math.log2(1+S.cSt*2+S.sk*3)/1.2),c(Math.log2(1+S.achN+S.sec)/1.4),c(Math.log2(1+S.rSt*2+S.wRuns+S.wWins*4)/1.3)]}
@@ -55,7 +55,7 @@ function setProf(p){try{localStorage.setItem('profile',JSON.stringify(p))}catch(
 function avatar(p){const pool=PEOPLE.filter(x=>!x.npc&&x.img);return pool.find(x=>x.name===p.av)||pool[0]}
 function open(view){css();document.querySelectorAll('#pf').forEach(x=>x.remove());const o=document.createElement('div');o.id='pf';document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};
  const S=stats(),X=xpOf(S),L=lvOf(X.xp),p=prof(),av=avatar(p),rd=radar(S),wit=S.argN>=7;
- const titles=TITLES.filter(t=>L>=t[0]).map(t=>t[1]).concat(wit?['👁️ Witness']:[]),title=titles.includes(p.title)?p.title:titles[titles.length-1];
+ const titles=TITLES.filter(t=>L>=t[0]).map(t=>t[1]).concat(wit?['👁️ Witness']:[]).concat(window.COS?COS.titles():[]),title=titles.includes(p.title)?p.title:titles[titles.length-1];
  const cur=need(L),nxt=L>=49?cur:need(L+1),pct=L>=49?100:Math.round((X.xp-cur)/(nxt-cur)*100);
  const pts=rd.map((v,i)=>{const a=-Math.PI/2+i*2*Math.PI/5,r=v/5*62;return [80+Math.cos(a)*r,78+Math.sin(a)*r]});
  const ax=[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*2*Math.PI/5;return [80+Math.cos(a)*62,78+Math.sin(a)*62,80+Math.cos(a)*76,78+Math.sin(a)*76]});

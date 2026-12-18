@@ -81,6 +81,7 @@ function open(t){const a=A();if(!a)return;st();tick();if(t!=null)tab=t;if(!el){e
 function close(){if(!el)return;cancelAnimationFrame(snowRAF);el.remove();el=null;document.documentElement.classList.remove('bp-lock');document.removeEventListener('keydown',onKey,true);try{dispatchEvent(new Event('tcgclose'))}catch(e){}}
 function onKey(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}}
 function draw(){const a=A(),s=a.state(),Z=a.info(),max=a.max(),tier=Math.min(max,Math.floor(s.xp/100)),cls=themeCls(),{end}=seasonSpan(),left=Math.max(0,Math.ceil((end-Date.now())/DAY));
+ if(window.COS)s.cl.forEach(n=>{if(n<=max)COS.grant(a.idx(),n,max)});
  const unc=[];for(let n=1;n<=tier;n++)if(!s.cl.includes(n))unc.push(n);if(sel==null||sel>max)sel=unc[0]||Math.min(max,tier+1);
  const r=a.reward(sel),got=s.cl.includes(sel),ok=tier>=sel;const sk=P.skips||0;
  const sub=cls==='bp-w'?'ฤดูทดสอบ · ผู้ก่อตั้งรุ่นแรก · ไม่กลับมาอีก':(Z.en==='RECON'?'หน่วยลาดตระเวน 49 · เห็นก่อน ถูกเห็นทีหลัง':Z.th);
@@ -89,19 +90,20 @@ function draw(){const a=A(),s=a.state(),Z=a.info(),max=a.max(),tier=Math.min(max
  <div class="bp-top"><button class="bp-bk" data-x>‹ BACK</button><span class="bp-k">SEASON ${a.idx()} · ${left} วันที่เหลือ</span></div>
  <div class="bp-hd"><div class="bp-hl"><div class="bp-name">${E(Z.en)}</div><div class="bp-sub">${E(sub)}</div>
    <div class="bp-xr"><span>${tier>=max?'ครบทุกระดับ!':`${ycap}/100 XP`}</span>${sk?`<button class="bp-sk" data-skip>⏭️ ข้ามระดับ ×${sk}</button>`:''}</div><div class="bp-xp"><b style="width:${tier>=max?100:ycap}%"></b></div></div>${badge(cls,tier)}</div>
- <div class="bp-tabs">${['เส้นทาง','ภารกิจ','เป้าหมายพิเศษ'].map((n,i)=>`<button data-t="${i}" class="${tab===i?'on':''}">${n}${i===0&&unc.length?` <em>${unc.length}</em>`:''}</button>`).join('')}</div>
- <div class="bp-body">${tab===0?route(a,s,tier,max,r,got,ok,unc):tab===1?chUI():hvUI(tier,max)}</div></div>`;
+ <div class="bp-tabs">${['เส้นทาง','ภารกิจ','เป้าหมายพิเศษ','ล็อกเกอร์'].map((n,i)=>`<button data-t="${i}" class="${tab===i?'on':''}">${n}${i===0&&unc.length?` <em>${unc.length}</em>`:''}</button>`).join('')}</div>
+ <div class="bp-body">${tab===0?route(a,s,tier,max,r,got,ok,unc):tab===1?chUI():tab===2?hvUI(tier,max):(window.COS?COS.locker():'')}</div></div>`;
  el.querySelector('[data-x]').onclick=close;el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;draw()});
  const skb=el.querySelector('[data-skip]');if(skb)skb.onclick=()=>{if(!(P.skips>0))return;P.skips--;save();capAdd(100,'skip');draw()};
- if(tab===0){el.querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{sel=+b.dataset.wp;draw()});const cb=el.querySelector('[data-cl]');if(cb)cb.onclick=()=>{a.claim(sel);reveal(r);sel=null;draw()};const ca=el.querySelector('[data-ca]');if(ca)ca.onclick=()=>{unc.forEach(n=>a.claim(n));toastX(`🏁 รับรางวัล ${unc.length} ระดับ`);sel=null;draw()};
+ if(tab===0){el.querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{sel=+b.dataset.wp;draw()});const cb=el.querySelector('[data-cl]');if(cb)cb.onclick=()=>{a.claim(sel);const ex=window.COS?COS.grant(a.idx(),sel,max):[];reveal(r,ex);sel=null;draw()};const ca=el.querySelector('[data-ca]');if(ca)ca.onclick=()=>{unc.forEach(n=>{a.claim(n);if(window.COS)COS.grant(a.idx(),n,max)});toastX(`🏁 รับรางวัล ${unc.length} ระดับ`);sel=null;draw()};
   const rt=el.querySelector('.bp-route');const cur=el.querySelector('.bp-wp.sel')||el.querySelector('.bp-wp.cur');if(rt&&cur)rt.scrollLeft=cur.offsetLeft-rt.clientWidth/2}
+ if(tab===3&&window.COS)COS.bindLocker(el,draw);
  if(tab===1)el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{claimCh(b.dataset.ch);draw()});
  if(tab===2){el.querySelectorAll('[data-hv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.hv;if(P.hv!==i){P.hv=i;P.hvB=null;save()}draw()});const hc=el.querySelector('[data-hc]');if(hc)hc.onclick=()=>{hvClaim(+hc.dataset.hc);draw()}}
  if(cls==='bp-w')snow()}
 function route(a,s,tier,max,r,got,ok,unc){const G=64,W=max*G+60,pts=[];for(let i=1;i<=max;i++)pts.push([40+(i-1)*G,50+Math.sin(i*.85)*20]);
  const ic=n=>a.icon(a.reward(n));
  return `<div class="bp-feat"><div class="bp-holo${r.big===2?' gold':''}"><i>${ic(sel)}</i><span class="cn k1"></span><span class="cn k2"></span><span class="cn k3"></span><span class="cn k4"></span></div>
-  <div class="bp-fi"><small>${themeCls()==='bp-w'?'TIER':'WAYPOINT'} ${sel}${r.big?' · HIGH VALUE':''}</small><b>${E(r.n)}</b><span>${got?'✓ รับแล้ว':ok?'พร้อมรับ':`อีก ${sel-tier} ระดับ`}</span>
+  <div class="bp-fi"><small>${themeCls()==='bp-w'?'TIER':'WAYPOINT'} ${sel}${r.big?' · HIGH VALUE':''}</small><b>${E(r.n)}</b>${window.COS?`<div class="bp-ex">${COS.extras(a.idx(),sel,max).map(x=>`<span><i>${COS.modeOf(x)}</i>${E(COS.label(x))}</span>`).join('')}</div>`:''}<span>${got?'✓ รับแล้ว':ok?'พร้อมรับ':`อีก ${sel-tier} ระดับ`}</span>
    ${ok&&!got?`<button class="bp-claim" data-cl>รับรางวัล</button>`:''}${unc.length>1?`<button class="bp-claim alt" data-ca>รับทั้งหมด (${unc.length})</button>`:''}</div></div>
  <div class="bp-route"><div class="bp-track" style="width:${W}px"><svg width="${W}" height="120" class="bp-line" aria-hidden="true"><path d="M${pts.map(p=>p.join(' ')).join(' L')}" class="l0"/>${tier?`<path d="M${pts.slice(0,tier).map(p=>p.join(' ')).join(' L')}" class="l1"/>`:''}</svg>
   ${themeCls()==='bp-w'?pts.map(([x,y],k)=>`<span class="bp-bulb" style="left:${x+G/2}px;top:${y+6}px;background:${['#ef4444','#fbbf24','#22c55e','#60a5fa'][k%4]};animation-delay:${(k%5)*.25}s"></span>`).join(''):''}
@@ -111,7 +113,7 @@ function chUI(){const L=chList(),row=c=>`<div class="bp-ch" style="--c:${c.col}"
  <div class="bp-sec">XP จากทุกโหมด · สูงสุด ${CAP} ต่อโหมดต่อวัน</div><div class="bp-src">${Object.entries(SRC).filter(([k])=>['brawl','tcg','story','med','arc','dle','ach'].includes(k)).map(([k,v])=>`<span>${v}<b>${P.cap&&P.cap.d===dk()?(P.cap[k]||0):0}/${CAP}</b></span>`).join('')}</div>`}
 function hvUI(tier,max){const lockd=tier<max;return `<div class="bp-sec">${lockd?`ปลดล็อกเมื่อถึงระดับ ${max} · ตอนนี้ ${tier}/${max}`:'ตามล่าได้ทีละเป้าหมาย · เลือกแล้วเริ่มนับใหม่'}</div>${HV.map((H,i)=>{const on=P.hv===i,done=P.hvDone.includes(i),p=!lockd&&on?hvProg(i):null,all=p&&p.every(x=>x>=1);
  return `<div class="bp-hv${on?' on':''}${lockd?' lk':''}" ${lockd||done?'':`data-hv="${i}"`}><div class="ph">${lockd?'🔒':H.ic}</div><div><b>${E(H.n)}</b><small>${E(H.d)}</small><small class="rw">รางวัล: ${E(H.rw)}</small>${p?`<u><s style="width:${p.reduce((a,b)=>a+b,0)/p.length*100}%"></s></u>`:''}${done?'<em class="ok">✓ สำเร็จ</em>':all?`<button data-hc="${i}">รับรางวัล</button>`:''}</div></div>`}).join('')}`}
-function reveal(r){const d=document.createElement('div');d.className='bp-rev '+themeCls();d.innerHTML=`<div class="bp-rv"><small>ได้รับรางวัล</small><div class="bp-holo${r.big===2?' gold':''}"><i>${A().icon(r)}</i></div><b>${E(r.n)}</b></div>`;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function reveal(r,ex){const d=document.createElement('div');d.className='bp-rev '+themeCls();d.innerHTML=`<div class="bp-rv"><small>ได้รับรางวัล</small><div class="bp-holo${r.big===2?' gold':''}"><i>${A().icon(r)}</i></div><b>${E(r.n)}</b>${ex&&ex.length?`<div class="bp-ex">${ex.map(x=>`<span>${E(COS.label(x))}</span>`).join('')}</div>`:''}</div>`;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function snow(){cancelAnimationFrame(snowRAF);const cv=el&&el.querySelector('.bp-snow');if(!cv)return;const x=cv.getContext('2d');cv.width=el.clientWidth;cv.height=el.clientHeight;const F=[...Array(60)].map(()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.6,v:Math.random()*.5+.3}));
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const go=()=>{if(!el||!cv.isConnected)return;x.clearRect(0,0,cv.width,cv.height);x.fillStyle='rgba(255,255,255,.8)';F.forEach(f=>{f.y+=f.v;f.x+=Math.sin(f.y/30)*.3;if(f.y>cv.height){f.y=-4;f.x=Math.random()*cv.width}x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill()});snowRAF=requestAnimationFrame(go)};go()}
 

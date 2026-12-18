@@ -1,0 +1,97 @@
+/* ui.css — one visual language for the leftover screens.
+   Graphite surfaces, hairline borders, amber accent (same as home + brawl). Loaded last; html-prefixed to win over runtime <style>s. */
+:root{--u-bg:#0c0e13;--u-s1:#13171f;--u-s2:#1a1f29;--u-s3:#232a36;--u-ln:rgba(255,255,255,.08);--u-ln2:rgba(255,255,255,.16);
+ --u-tx:#eceff4;--u-mu:#8f9aad;--u-ac:var(--g49a,#f2a93b);--u-ac-t:#1a1206;--u-ok:#3fb950;--u-bad:#ef4444;--u-r:12px}
+
+/* ---------- arena shell (battle hub, mode pages, story hub, codex, patch notes) ---------- */
+html .arena{background:radial-gradient(70% 45% at 50% 0%,#18202d,transparent 70%),radial-gradient(60% 40% at 50% 100%,#14110b,transparent 70%),var(--u-bg);color:var(--u-tx)}
+html .ar-top{background:rgba(12,14,19,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--u-ln)}
+html .ar-top span{color:var(--u-mu)}
+html .ar-x{border-color:var(--u-ln2);border-radius:10px}
+html .ar-h{font-weight:600;letter-spacing:-.01em}
+html .ar-sub{color:var(--u-mu)}
+html .ar-btn{background:var(--u-s1);border:1px solid var(--u-ln);border-radius:var(--u-r);transition:border-color .15s,background-color .15s}
+html .ar-btn:hover{background:var(--u-s2);border-color:var(--u-ln2)}
+html .ar-btn:active{transform:translateY(1px)}
+html .ar-btn small{color:var(--u-mu)}
+html .ar-btn:focus-visible{outline:2px solid var(--u-ac);outline-offset:2px}
+html .stk-b,html .stk-t{background:var(--u-s2)!important;box-shadow:0 -6px 18px rgba(0,0,0,.5),0 0 0 1px var(--u-ln2)}
+html .rules,html .info{background:var(--u-s1);border:1px solid var(--u-ln);color:#c9d0db}
+html .rules b{color:var(--u-ac)}
+html .mg-c small{color:var(--u-mu)}
+html .mg-c .ic{filter:saturate(.85)}
+
+/* patch notes + update banner */
+html .arena .pn-major{background:linear-gradient(120deg,#221808,var(--u-s1) 65%);border:1px solid rgba(242,169,59,.35);box-shadow:none;border-radius:14px;color:var(--u-tx)}
+html .arena .pn-major b{color:var(--u-tx)}
+html .arena .pn-major small{color:var(--u-ac)}
+html .pn-s{background:var(--u-s1);border:1px solid var(--u-ln);border-radius:var(--u-r)}
+html .pn-s li{color:#c6cdd8}
+html .pn-old summary{color:var(--u-mu)}
+
+/* ---------- การ์ด 49 ---------- */
+html #tcg{background:var(--u-bg);color:var(--u-tx)}
+html #tcg .tg-top{background:rgba(12,14,19,.9);border-bottom:1px solid var(--u-ln)}
+html #tcg .tg-x{background:var(--u-s2);border:1px solid var(--u-ln);border-radius:10px}
+html #tcg .tg-d{color:var(--u-ac)}
+html #tcg .tg-b{background:var(--u-ac);color:var(--u-ac-t);border-radius:10px;font-weight:700}
+html #tcg .tg-b:hover{filter:brightness(1.08)}
+html #tcg .tg-b.g{background:var(--u-s3);color:var(--u-tx);box-shadow:inset 0 0 0 1px var(--u-ln)}
+html #tcg .tg-tile{background:var(--u-s1);border:1px solid var(--u-ln);border-radius:14px}
+html #tcg .tg-tile small{color:var(--u-mu)}
+html #tcg .tg-ev{background:linear-gradient(100deg,#2a1d07,var(--u-s1) 72%);border:1px solid rgba(242,169,59,.32)}
+html #tcg .tg-ev small{color:#d9c59f;opacity:1}
+html #tcg .tg-nav{background:rgba(12,14,19,.95);border-top:1px solid var(--u-ln)}
+html #tcg .tg-nav button{color:var(--u-mu)}
+html #tcg .tg-nav button.on{color:var(--u-ac);background:transparent;box-shadow:inset 0 2px 0 var(--u-ac);border-radius:0}
+html #tcg .tg-seg button{background:var(--u-s1);border-color:var(--u-ln);color:var(--u-mu)}
+html #tcg .tg-seg button.on{background:var(--u-s3);color:var(--u-tx);border-color:var(--u-ac)}
+html #tcg .tg-ms u{background:var(--u-s3)}
+
+/* ---------- บัตร นพท. (profile) ---------- */
+html #pf{background:rgba(5,6,9,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html #pf .pf-s{background:var(--u-s1);color:var(--u-tx);border:1px solid var(--u-ln);border-bottom:0}
+html #pf .pf-s [style*="#5c5140"],html #pf .pf-s [style*="color:#5c5140"]{color:var(--u-mu)!important}
+html #pf .pf-s [style*="#cfc4ad"]{border-color:var(--u-ln2)!important;background:var(--u-s2)!important;color:var(--u-tx)!important}
+html #pf select{background:var(--u-s2)!important;color:var(--u-tx)!important;border-color:var(--u-ln2)!important}
+html #pf input{background:var(--u-s2)!important;color:var(--u-tx)!important;border-color:var(--u-ln2)!important}
+html #pf svg polygon[stroke="#d8cdb6"]{stroke:rgba(255,255,255,.14)}
+html #pf svg polygon[stroke="#22324a"]{stroke:var(--u-ac);fill:rgba(242,169,59,.22)}
+html #pf svg text{fill:var(--u-mu)}
+html #pf .pf-card{background:linear-gradient(135deg,#1c2433,#141922);border:1px solid var(--u-ln2)}
+html #pf .pf-t{color:var(--u-ac)}
+html #pf .pf-av{border-color:var(--u-ac)}
+html #pf .pf-xp i{background:var(--u-ac)}
+html #pf h4{color:var(--u-tx);font-weight:600}
+html #pf .pf-row{border-bottom:1px solid var(--u-ln);color:#c9d0db}
+html #pf .pf-bd div{background:var(--u-s2);border:1px solid var(--u-ln);color:#c9d0db}
+html #pf .pf-btn{background:var(--u-s2);border:1px solid var(--u-ln2);color:var(--u-tx)}
+html #pf .pf-btn.pri{background:var(--u-ac);border-color:var(--u-ac);color:var(--u-ac-t);font-weight:700}
+html #pf .pf-arg{background:#1d1a14;border-color:#3a3222;color:#e4dccb}
+html #pf .pf-ink{border-bottom-color:#3a3222}
+html #pf .pf-ink b{color:#e26d5a}
+html #pf .pf-pick button{background:var(--u-s2)}
+html #pf .pf-pick button.on{border-color:var(--u-ac)}
+
+/* ---------- main page chrome (dark theme) ---------- */
+html body.dark .gear,html body.dark .nav button,html body.dark .acts button{background:var(--u-s1);color:var(--u-tx);border-color:var(--u-ln2)}
+html body.dark .gear:hover{background:var(--u-s2)}
+html body.dark .bar input,html body.dark .bar select{background:var(--u-s1);color:var(--u-tx);border:1px solid var(--u-ln2)}
+html body.dark #winBan{background:linear-gradient(110deg,#2a1d07,var(--u-s1) 70%);border:1px solid rgba(242,169,59,.4);color:var(--u-tx)}
+
+/* ---------- home sheet menu ---------- */
+html #hmSheet{background:var(--u-s1);border:1px solid var(--u-ln);border-bottom:0;color:var(--u-tx)}
+html #hmSheet .hs-h b{color:var(--u-tx)}
+html #hmSheet .hs-x{background:var(--u-s2);color:var(--u-tx);border:1px solid var(--u-ln)}
+html #hmSheet .hs-g>button{background:var(--u-s2)!important;color:var(--u-tx)!important;border:1px solid var(--u-ln)!important;border-radius:12px!important;box-shadow:none!important;text-shadow:none!important}
+html #hmSheet .hs-g>button:hover{border-color:var(--u-ac)!important}
+
+@media (prefers-reduced-motion:reduce){html .ar-btn{transition:none}}
+
+/* การ์ด 49 first-time tutorial (lives outside #tcg) */
+html #tcTut .tu-c{background:var(--u-s1);border:1px solid rgba(242,169,59,.4);color:var(--u-tx);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+html #tcTut .tu-c p{color:#c6cdd8}
+html #tcTut .tg-b{background:var(--u-ac);color:var(--u-ac-t);border-radius:10px}
+html #tcTut .tg-b.g{background:var(--u-s3);color:var(--u-tx);box-shadow:inset 0 0 0 1px var(--u-ln)}
+html #tcTut .tu-dots b.on{background:var(--u-ac)}
+html .tut-hl{box-shadow:0 0 0 2px var(--u-ac),0 0 0 6px rgba(242,169,59,.25)!important}
