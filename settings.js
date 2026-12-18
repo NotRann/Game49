@@ -131,6 +131,7 @@ function pick(i){if(i===sel)return;sel=i;el.querySelectorAll('.gs-r').forEach(x=
 const firstSel=()=>{const R=rowsOf();let i=R.findIndex(r=>!r.sub&&r.type!=='now');return i<0?0:i};
 
 function act(a){
+ if(a==='close'){close();return}
  if(a==='player'){close();setTimeout(()=>A()&&A().open(),60);return}
  if(a==='reset'){rowsOf().forEach(r=>{if(r.def!==undefined&&r.set)r.set(r.def)});tick();draw();return}
  if(a==='pn'){close();try{G('openArena')();G('patchNotes')()}catch(e){}return}
