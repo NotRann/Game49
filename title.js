@@ -25,6 +25,16 @@ function warp(x,img,q,N=6){const W=img.width,H=img.height;// subdivided bilinear
   const pad=(p,c)=>{const dx=p[0]-c[0],dy=p[1]-c[1],l=Math.hypot(dx,dy)||1;return [p[0]+dx/l*1.2,p[1]+dy/l*1.2]},cx=(d[0][0]+d[2][0])/2,cy=(d[0][1]+d[2][1])/2,dp=d.map(p=>pad(p,[cx,cy]));
   tri(x,img,[s[0],s[1],s[2]],[dp[0],dp[1],dp[2]]);tri(x,img,[s[0],s[2],s[3]],[dp[0],dp[2],dp[3]])}}
 function affine(x,img,q){const [a,b,,d]=q,w=img.width,h=img.height;x.save();x.transform((b[0]-a[0])/w,(b[1]-a[1])/w,(d[0]-a[0])/h,(d[1]-a[1])/h,a[0],a[1]);x.drawImage(img,0,0);x.restore()}
+/* colour work done per pixel: iOS Safari ignores CanvasRenderingContext2D.filter */
+function tone(img,w,h,mode,yb=.18){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+ const r=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*r,dh=img.naturalHeight*r;g.drawImage(img,(w-dw)/2,(h-dh)*yb,dw,dh);
+ let d;try{d=g.getImageData(0,0,w,h)}catch(e){return c}const a=d.data;
+ for(let i=0;i<a.length;i+=4){let R=a[i],G=a[i+1],B=a[i+2];const L=.299*R+.587*G+.114*B;
+  if(mode==='nv'){const v=Math.min(255,Math.max(0,(L-30)*1.25));a[i]=v*.42;a[i+1]=v*.95+8;a[i+2]=v*.38}
+  else if(mode==='sepia'){const s=.35;R=R*(1-s)+(L*1.07)*s;G=G*(1-s)+(L*.95)*s;B=B*(1-s)+(L*.78)*s;a[i]=R;a[i+1]=G;a[i+2]=B}
+  else if(mode==='grade'){const k=.4;R=L+(R-L)*k;G=L+(G-L)*k;B=L+(B-L)*k;a[i]=Math.min(255,R*.86+10);a[i+1]=G*.82+5;a[i+2]=B*.72}
+  else if(mode==='lift'){a[i]=Math.min(255,R*2.2-20);a[i+1]=Math.min(255,G*2.2-20);a[i+2]=Math.min(255,B*2.2-20)}}
+ g.putImageData(d,0,0);return c}
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function css(){if(document.getElementById('ttCss'))return;const s=document.createElement('style');s.id='ttCss';s.textContent=`
@@ -52,7 +62,7 @@ function mount(I,opts){if(!I||I.dataset.tt)return false;I.dataset.tt=1;css();I.c
 const TMP=document.createElement('canvas'),TX=TMP.getContext('2d');
 function blendWarp(x,img,q,N,op){const M=x.getTransform(),cw=x.canvas.width,ch=x.canvas.height;if(TMP.width!==cw||TMP.height!==ch){TMP.width=cw;TMP.height=ch}
  const P=q.map(([a,b])=>[M.a*a+M.c*b+M.e,M.b*a+M.d*b+M.f]),x0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[0])))-2),y0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[1])))-2),x1=Math.min(cw,Math.ceil(Math.max(...P.map(p=>p[0])))+2),y1=Math.min(ch,Math.ceil(Math.max(...P.map(p=>p[1])))+2);if(x1<=x0||y1<=y0)return;
- TX.setTransform(1,0,0,1,0,0);TX.clearRect(x0,y0,x1-x0,y1-y0);TX.setTransform(M);warp(TX,img,q,N);x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation=op;x.drawImage(TMP,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore()}
+ TX.setTransform(1,0,0,1,0,0);TX.clearRect(x0,y0,x1-x0,y1-y0);TX.setTransform(M);if(N===1)affine(TX,img,q);else warp(TX,img,q,N);x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation=op;x.drawImage(TMP,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore()}
 function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,IH,LAY,SCR,POL}=sc_;I.classList.add('tt');
  const cv=document.createElement('canvas');cv.className='tt-cv';I.appendChild(cv);const x=cv.getContext('2d');
  const ui=document.createElement('div');ui.className='tt-ui';ui.innerHTML=`<div class="tt-top">${E(o.top||'')}</div><div class="tt-logo"><small>PCM GAME</small><b><i>PCM</i><em>49</em></b><span>CLASS OF FORTY-NINE</span></div><div class="tt-go"><i>▷</i>แตะเพื่อเริ่ม<i>◁</i></div><div class="tt-ft">© 2026 PCM 49 · โปรเจกต์ของรุ่น</div>`;I.appendChild(ui);
@@ -80,8 +90,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
   const on=Math.min(1,age/0.18),flick=age<0.18?(Math.random()<0.5?0.4:1):1;s.globalAlpha=on*flick;
   const im=pic(p.img);
   s.fillStyle='rgba(159,211,106,.08)';s.fillRect(0,0,SW,SH);
-  if(im){s.save();s.beginPath();s.rect(18,18,150,190);s.clip();const r=Math.max(150/im.naturalWidth,190/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;s.filter='grayscale(1) contrast(1.15) brightness(1.05)';s.drawImage(im,18+(150-w)/2,18+(190-h)*0.18,w,h);s.filter='none';
-   s.globalCompositeOperation='multiply';s.fillStyle='#a9e07a';s.fillRect(18,18,150,190);s.globalCompositeOperation='source-over';s.restore()}
+  if(im){p._nv=p._nv||tone(im,150,190,'nv');s.drawImage(p._nv,18,18)}
   s.strokeStyle='rgba(159,211,106,.75)';s.lineWidth=2;s.strokeRect(18,18,150,190);
   s.fillStyle='#b6ea86';s.font='700 30px "Oswald",system-ui,sans-serif';s.textBaseline='top';s.fillText((call(p)||'—').toUpperCase().slice(0,12),184,20);
   s.font='500 15px "Kanit",system-ui,sans-serif';s.fillStyle='rgba(182,234,134,.75)';s.fillText(String(p.name||'').split(' ')[0],184,58);
@@ -90,7 +99,8 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
   s.fillText('● LINK',SW-80,222);s.fillStyle='rgba(159,211,106,.12)';s.fillRect(0,(t*90)%SH,SW,18);
   s.globalAlpha=1;for(let y=0;y<SH;y+=3){s.fillStyle='rgba(0,0,0,.22)';s.fillRect(0,y,SW,1)}}
  function drawPol(t){pg.fillStyle='#d9d4c7';pg.fillRect(0,0,240,300);const u=photos.length?photos[pi%photos.length]:null,im=pic(u);
-  if(im){const r=Math.max(240/im.naturalWidth,300/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;pg.filter='sepia(.35) contrast(1.05) brightness(.98)';pg.globalAlpha=Math.min(1,(t-pT)/1.2);pg.drawImage(im,(240-w)/2,(300-h)*0.2,w,h);pg.filter='none';pg.globalAlpha=1}}
+  if(im){const tc=TONE[u]||(TONE[u]=tone(im,240,300,'sepia',.2));pg.globalAlpha=Math.min(1,(t-pT)/1.2);pg.drawImage(tc,0,0);pg.globalAlpha=1}}
+ const TONE={};
  /* layout */
  let W=0,H=0,dpr=1,S=1,OX=0,OY=0;
  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=I.clientWidth||innerWidth;H=I.clientHeight||innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
@@ -100,7 +110,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  /* table cards: character cards printed onto the 4 blank cards, kept under chain/tags/borders via the photo's own darkness */
  let cardL=null;
  function cardArt(p){const c=document.createElement('canvas');c.width=250;c.height=350;const g=c.getContext('2d'),im=pic(p.img);
-  g.fillStyle='#0d0f12';g.fillRect(0,0,250,350);if(im){const r=Math.max(226/im.naturalWidth,250/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;g.save();g.beginPath();g.rect(12,12,226,250);g.clip();g.filter='contrast(1.02) saturate(.6) brightness(.82) sepia(.18)';g.drawImage(im,12+(226-w)/2,12+(250-h)*0.15,w,h);g.restore()}
+  g.fillStyle='#0d0f12';g.fillRect(0,0,250,350);if(im)g.drawImage(tone(im,226,250,'grade',.15),12,12)
   const ov=(p.ov||0),col=ov>=4?'#c9a14a':ov>=3?'#a9afb8':'#a77a52';g.strokeStyle=col;g.lineWidth=3;g.strokeRect(12,12,226,250);
   g.fillStyle=col;g.fillRect(12,270,226,40);g.fillStyle='#0d0f12';g.font='700 26px "Oswald",system-ui,sans-serif';g.textBaseline='middle';g.fillText((call(p)||'—').toUpperCase().slice(0,13),22,291);
   g.fillStyle=col;g.font='600 13px ui-monospace,Menlo,monospace';g.fillText('PCM-49',22,330);g.textAlign='right';g.fillText('★'.repeat(Math.max(1,Math.min(5,Math.round(ov)))),228,330);return c}
@@ -108,7 +118,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
   const M=G.main,[lx,ly]=LAY.main,cw=M.width,ch=M.height,c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');
   sc_.CARDS.forEach((q,i)=>{const qq=q.map(([a,b])=>[a-lx,b-ly]);const inner=[quadPt(qq,0.035,0.03),quadPt(qq,0.965,0.03),quadPt(qq,0.965,0.97),quadPt(qq,0.035,0.97)];affine(g,cardArt(pick[i]),inner)});
   {const gr=g.createLinearGradient(0,0,cw,ch*.4);gr.addColorStop(0,'rgba(40,22,8,0)');gr.addColorStop(1,'rgba(10,6,3,.42)');g.globalCompositeOperation='source-atop';g.fillStyle=gr;g.fillRect(0,0,cw,ch);g.fillStyle='rgba(255,170,90,.07)';g.fillRect(0,0,cw,ch);g.globalCompositeOperation='source-over'}
-  {const tx=document.createElement('canvas');tx.width=cw;tx.height=ch;const tg=tx.getContext('2d');tg.filter='brightness(2.2) contrast(1.3)';tg.drawImage(M,0,0);tg.filter='none';tg.globalCompositeOperation='destination-in';tg.drawImage(c,0,0);g.globalCompositeOperation='soft-light';g.globalAlpha=.55;g.drawImage(tx,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  {const tx=document.createElement('canvas');tx.width=cw;tx.height=ch;const tg=tx.getContext('2d');tg.drawImage(M,0,0);try{const dd=tg.getImageData(0,0,cw,ch),aa=dd.data;for(let i=0;i<aa.length;i+=4){aa[i]=Math.min(255,aa[i]*2.3-18);aa[i+1]=Math.min(255,aa[i+1]*2.3-18);aa[i+2]=Math.min(255,aa[i+2]*2.3-18)}tg.putImageData(dd,0,0)}catch(e){}tg.globalCompositeOperation='destination-in';tg.drawImage(c,0,0);g.globalCompositeOperation='soft-light';g.globalAlpha=.55;g.drawImage(tx,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
   const m=document.createElement('canvas');m.width=cw;m.height=ch;const mg=m.getContext('2d');mg.drawImage(M,0,0);const d=mg.getImageData(0,0,cw,ch),a=d.data;
   for(let i=0;i<a.length;i+=4){const l=(a[i]+a[i+1]+a[i+2])/3;const v=Math.max(0,Math.min(1,(78-l)/26))*(a[i+3]/255);a[i]=a[i+1]=a[i+2]=0;a[i+3]=v*255}mg.putImageData(d,0,0);
   g.globalCompositeOperation='destination-in';g.drawImage(m,0,0);g.globalCompositeOperation='source-over';
@@ -136,10 +146,10 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
   /* folder layer + polaroid */
   const [fx,fy]=L(G.folder,...LAY.folder,DEPTH.folder);drawPol(t);const fdx=fx-OX-LAY.folder[0]*S,fdy=fy-OY-LAY.folder[1]*S;
   const inner=[quadPt(POL,0.075,0.07),quadPt(POL,0.925,0.07),quadPt(POL,0.925,0.8),quadPt(POL,0.075,0.8)].map(([a,b])=>[OX+a*S+fdx,OY+b*S+fdy]);
-  blendWarp(x,pc,inner,2,'multiply');
+  blendWarp(x,pc,inner,1,'multiply');
   /* main layer + tablet screen (emissive) */
   const [mx,my]=L(G.main,...LAY.main,DEPTH.main),mdx=mx-OX-LAY.main[0]*S,mdy=my-OY-LAY.main[1]*S;if(cardL)x.drawImage(cardL,mx,my,G.main.width*S,G.main.height*S);drawScreen(t);
-  const sq=SCR.map(([a,b])=>[OX+a*S+mdx,OY+b*S+mdy]);blendWarp(x,sc,sq,slow>20?3:5,'screen');
+  const sq=SCR.map(([a,b])=>[OX+a*S+mdx,OY+b*S+mdy]);blendWarp(x,sc,sq,1,'screen');
   /* screen glow spill on the frame */
   const sc0=quadPt(sq,0.5,0.5);g=x.createRadialGradient(sc0[0],sc0[1],10,sc0[0],sc0[1],IW*S*0.42);g.addColorStop(0,'rgba(159,211,106,.10)');g.addColorStop(1,'rgba(159,211,106,0)');x.fillStyle=g;x.fillRect(sc0[0]-IW*S*0.5,sc0[1]-IW*S*0.5,IW*S,IW*S);
   /* brass glint sweeping across the rounds */
