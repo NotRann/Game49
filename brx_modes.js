@@ -97,11 +97,44 @@ function uavDraw(x,B){const W=BR_W;B.pings=(B.pings||[]).filter(p=>(p.t-=1/60)>0
 function empDraw(x,B){if(!B.emp)return;const W=BR_W;x.save();
  if(B.emp[0]>0&&B.cmd){x.fillStyle='rgba(2,6,23,.55)';x.fillRect(0,0,W,W);x.strokeStyle='rgba(148,163,184,.18)';x.lineWidth=1;for(let i=0;i<26;i++){const y=Math.random()*W;x.beginPath();x.moveTo(0,y);x.lineTo(W,y+R(-4,4));x.stroke()}}
  B.f.forEach(f=>{if(f.hp<=0||f.bench||!(B.emp[f.s]>0))return;x.fillStyle='rgba(15,23,42,.55)';x.beginPath();x.arc(f.x,f.y,f.r+3,0,6.28);x.fill();x.strokeStyle='rgba(147,197,253,.8)';x.lineWidth=1.5;for(let i=0;i<4;i++){const a=Math.random()*6.28;x.beginPath();x.moveTo(f.x+Math.cos(a)*f.r,f.y+Math.sin(a)*f.r);x.lineTo(f.x+Math.cos(a)*(f.r+10),f.y+Math.sin(a)*(f.r+10)+R(-4,4));x.stroke()}});x.restore()}
+/* ============ AI movement: nav grid · flow fields · unstick · roles · spacing ============ */
+const CELL=18;
+function navBuild(B){const W=BR_W,n=Math.ceil(W/CELL),g=new Uint8Array(n*n),pad=14;
+ (B.obs||[]).forEach(o=>{if(o.w){const x0=o.x-o.w/2-pad,x1=o.x+o.w/2+pad,y0=o.y-o.h/2-pad,y1=o.y+o.h/2+pad;for(let cy=Math.max(0,Math.floor(y0/CELL));cy<=Math.min(n-1,Math.floor(y1/CELL));cy++)for(let cx=Math.max(0,Math.floor(x0/CELL));cx<=Math.min(n-1,Math.floor(x1/CELL));cx++)g[cy*n+cx]=1}
+  else if(o.r){const R=o.r+pad;for(let cy=Math.max(0,Math.floor((o.y-R)/CELL));cy<=Math.min(n-1,Math.floor((o.y+R)/CELL));cy++)for(let cx=Math.max(0,Math.floor((o.x-R)/CELL));cx<=Math.min(n-1,Math.floor((o.x+R)/CELL));cx++)if(hyp(cx*CELL+CELL/2-o.x,cy*CELL+CELL/2-o.y)<R)g[cy*n+cx]=1}});
+ B.nav={n,g,t:B.time,ff:new Map()}}
+function navOf(B){if(!B.obs||!B.obs.length)return null;if(!B.nav||(B.xclk&&B.time-B.nav.t>.5))navBuild(B);return B.nav}
+const NB=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+function flow(B,tx,ty){const N=B.nav,n=N.n,cl=v=>Math.max(0,Math.min(n-1,v)),gx=cl(Math.floor(tx/CELL)),gy=cl(Math.floor(ty/CELL)),key=gy*n+gx;let F=N.ff.get(key);if(F&&B.time-F.t<.6)return F.d;
+ const d=new Int16Array(n*n).fill(-1),q=new Int32Array(n*n);let h=0,t=0;d[key]=0;q[t++]=key;
+ while(h<t){const c=q[h++],cx=c%n,cy=(c-cx)/n;for(const [ox,oy] of NB){const x=cx+ox,y=cy+oy;if(x<0||y<0||x>=n||y>=n)continue;const k=y*n+x;if(d[k]>=0||N.g[k])continue;if(ox&&oy&&(N.g[cy*n+x]||N.g[y*n+cx]))continue;d[k]=d[c]+1;q[t++]=k}}
+ N.ff.set(key,{d,t:B.time});if(N.ff.size>24)N.ff.delete(N.ff.keys().next().value);return d}
+function steerDir(B,f,tx,ty){const dx=tx-f.x,dy=ty-f.y,dd=hyp(dx,dy)||1,N=navOf(B);let los=true;try{los=brLos(f.x,f.y,tx,ty)}catch(e){}
+ if(!N||los)return [dx/dd,dy/dd];const D=flow(B,tx,ty),n=N.n,cx=Math.max(0,Math.min(n-1,Math.floor(f.x/CELL))),cy=Math.max(0,Math.min(n-1,Math.floor(f.y/CELL)));let bv=D[cy*n+cx],best=null;
+ for(const [ox,oy] of NB){const x=cx+ox,y=cy+oy;if(x<0||y<0||x>=n||y>=n)continue;const v=D[y*n+x];if(v>=0&&(bv<0||v<bv)){bv=v;best=[ox,oy]}}
+ if(!best)return [dx/dd,dy/dd];const L=hyp(best[0],best[1]);return [best[0]/L,best[1]/L]}
+function blocked(B,x,y,r){for(const o of B.obs||[]){if(o.w){if(x>o.x-o.w/2-r*.6&&x<o.x+o.w/2+r*.6&&y>o.y-o.h/2-r*.6&&y<o.y+o.h/2+r*.6)return true}else if(o.r&&hyp(x-o.x,y-o.y)<o.r+r*.6)return true}return false}
+function nudge(f,tx,ty,w,dt){const B=BR,dx=tx-f.x,dy=ty-f.y,d=hyp(dx,dy);if(d<6)return d;const [ux,uy]=steerDir(B,f,tx,ty),v=Math.min(BR_SPD0*(f.sp||1)*w*dt,d),nx=Math.max(f.r,Math.min(BR_W-f.r,f.x+ux*v)),ny=Math.max(f.r,Math.min(BR_W-f.r,f.y+uy*v));
+ if(!blocked(B,nx,ny,f.r)){f.x=nx;f.y=ny}f.vx+=ux*dt*6;f.vy+=uy*dt*6;return d}
+function aiMove(B,dt){const sim=B.M.sim&&B.mode!=='brawl';
+ B.f.forEach(f=>{if(f.hp<=0||f.bench||f.off)return;
+  /* unstick */
+  const S=f.stk||(f.stk={x:f.x,y:f.y,t:0});S.t+=dt;if(S.t>=1){const mv=hyp(f.x-S.x,f.y-S.y);if(mv<10&&(f.goal||f.hadGoal)&&!(f.st&&f.st.frz)){f.side=.7;f.sideA=Math.atan2(f.vy,f.vx)+(Math.random()<.5?1.57:-1.57)}S.x=f.x;S.y=f.y;S.t=0}
+  f.hadGoal=!!f.goal;if(f.side>0){f.side-=dt;nudge(f,f.x+Math.cos(f.sideA)*60,f.y+Math.sin(f.sideA)*60,.7,dt);f.goal=null;return}
+  if(!sim)return;const pc=isA(f)&&B.cmd&&B.ord!=null;
+  /* roles (AI-controlled only) */
+  if(!pc&&f.goal&&f.role==='flank'){const b=B.base[f.s],vx=f.goal.x-b.x,vy=f.goal.y-b.y,L=hyp(vx,vy)||1,dg=hyp(f.goal.x-f.x,f.goal.y-f.y);if(dg>110){const sg=f.fi%2?1:-1;f.goal={...f.goal,x:Math.max(30,Math.min(BR_W-30,f.goal.x-vy/L*80*sg)),y:Math.max(30,Math.min(BR_W-30,f.goal.y+vx/L*80*sg))}}}
+  if(!pc&&f.role==='sup'){const al=B.f.filter(x=>x.s===f.s&&x!==f&&x.hp>0&&!x.bench).sort((a,b)=>a.hp/a.mx-b.hp/b.mx)[0];if(al&&al.hp<al.mx*.6)f.goal={x:al.x,y:al.y,r:55,w:.6}}
+  /* spacing when fighting (no objective) */
+  if(!f.goal){const g=brFoe(f);if(g&&g.hp>0){const d=hyp(g.x-f.x,g.y-f.y);let los=true;try{los=brLos(f.x,f.y,g.x,g.y)}catch(e){}
+   if(X.statsOf&&!MELEE_K.has(f.w&&f.w.k)){if(d<120)nudge(f,f.x+(f.x-g.x),f.y+(f.y-g.y),.45,dt);else if(!los){const a=Math.atan2(g.y-f.y,g.x-f.x)+1.57*(f.fi%2?1:-1);nudge(f,f.x+Math.cos(a)*50,f.y+Math.sin(a)*50,.45,dt)}else if(d>260)nudge(f,g.x,g.y,.35,dt)}
+   else if(d>60)nudge(f,g.x,g.y,.35,dt)}}})}
+function freeSpot(B,x,y,r=40){if(!(B.obs||[]).length)return {x,y};for(let rad=0;rad<=200;rad+=12){for(let a=0;a<6.28;a+=rad?0.5:7){const px=x+Math.cos(a)*rad,py=y+Math.sin(a)*rad;if(px<r||py<r||px>BR_W-r||py>BR_W-r)continue;if(!blocked(B,px,py,r*1.6))return {x:px,y:py}}}return {x,y}}
+const MELEE_K=new Set(['melee','orbit','aura','trail','pulse','swipe','tether','stand','whip']);
 /* ============ helpers ============ */
 const sideHas=(B,s,fn)=>B.f.some(f=>f.s===s&&f.hp>0&&fn(f));const cost=(B,s,j)=>Math.max(2,STREAKS[j].c-(sideHas(B,s,f=>f.spec==='s')?1:0));const reveal=(B,f,s,t)=>{if(f.pkSix||f.hp<=0)return;if(s===0&&!(f.wk>B.time)&&B.cnt)B.cnt.rev++;f.wk=Math.max(f.wk||0,B.time+t);f.wkS=s};
 const alive=(B,s)=>B.f.filter(f=>f.s===s&&f.hp>0&&!f.bench&&!f.off);
 const isA=f=>f.s===0;
-function nudge(f,tx,ty,w,dt){const dx=tx-f.x,dy=ty-f.y,d=hyp(dx,dy);if(d<6)return d;const v=BR_SPD0*(f.sp||1)*w*dt;f.x=Math.max(f.r,Math.min(BR_W-f.r,f.x+dx/d*Math.min(v,d)));f.y=Math.max(f.r,Math.min(BR_W-f.r,f.y+dy/d*Math.min(v,d)));return d}
 function spawnPos(B,f){const n=B.f.filter(x=>x.s===f.s),i=n.indexOf(f),k=n.length,W=BR_W;const bx=B.base?B.base[f.s]:{x:f.s?W*.88:W*.12,y:W/2};return {x:bx.x,y:Math.max(f.r+4,Math.min(W-f.r-4,bx.y+(i-(k-1)/2)*Math.min(90,W*.18)))}}
 function revive(B,f){const p=spawnPos(B,f);f.x=p.x;f.y=p.y;f.hp=f.mx;f.sh=0;f.st={inv:1.5};f.deadSeen=0;f.rsT=null;f.carry=null;brPop(f.x,f.y-f.r-20,'↺ กลับเข้าสนาม',f.s?'#fca5a5':'#fde68a',14)}
 let allowEnd=0;function finish(B,w,why){if(B.over)return;B.modeEnd={w,why};allowEnd=1;try{brEnd(w)}finally{allowEnd=0}}
@@ -120,6 +153,7 @@ function msetup(B,ids){const k=curMode(),M=MOD(k);B.mode=k;B.M=M;B.cmd=on('brCmd
  if(SER.mode==='ar'){B.stk[0]=B.stk[1].slice();}
  if(B.stkOn)B.noPu=1;
  const W=BR_W;B.base=[{x:W*.12,y:W/2},{x:W*.88,y:W/2}];
+ [0,1].forEach(s=>B.f.filter(f=>f.s===s).forEach((f,i)=>{f.fi=i;f.role=['point','flank','sup'][i%3]}));
  if(M.sim){B.f.forEach(f=>{f.bench=false});B.f.forEach(f=>{const p=spawnPos(B,f);f.x=p.x;f.y=p.y});B.sim2=1}
  if(M.resp||['sd','gf','esc','vip','dom','hp','ctf','kc'].includes(k)){B.sdAt=1e9}
  B.ord=null;B.f.forEach(f=>{f.ultGo=0});
@@ -132,6 +166,8 @@ function msetup(B,ids){const k=curMode(),M=MOD(k);B.mode=k;B.M=M;B.cmd=on('brCmd
  if(k==='esc'){B.esc={x:W*.1,y:W/2,end:W*.9,t:120}}
  if(k==='kc')B.tags=[];
  if(k==='vip'){[0,1].forEach(s=>{const v=B.f.find(f=>f.s===s);if(v){v.vip=1;v.mx=Math.round(v.mx*2);v.hp=v.mx;v.r=Math.round(v.r*1.15)}})}
+ /* keep objectives out of obstacles */
+ try{if(B.pts)B.pts.forEach(p=>Object.assign(p,freeSpot(B,p.x,p.y,p.r)));if(B.xsd)B.xsd.site.forEach(p=>Object.assign(p,freeSpot(B,p.x,p.y,40)));if(B.xhz)B.xhz.L=B.xhz.L.map(([a,b])=>{const q=freeSpot(B,BR_W*a,BR_W*b,B.xhz.r);return [q.x/BR_W,q.y/BR_W]});if(B.flags)B.flags.forEach(F=>{const q=freeSpot(B,F.hx,F.hy,30);F.hx=F.x=q.x;F.hy=F.y=q.y;B.base[F.s]={x:q.x,y:q.y}})}catch(e){}
  B.vf={};B.cnt={ko:0,cap:0,wink:0,uav:0,stk:0,rev:0};
  /* UI */
  panel(B);scoreBar(B);
@@ -168,7 +204,7 @@ function mstep(B,dt){const k=B.mode,W=BR_W;B.xT+=dt;
  /* mode logic */
  const G=MLOGIC[k];if(G)G(B,dt);
  /* goal steering (AI + orders) */
- B.f.forEach(f=>{if(f.hp<=0||f.bench||f.off)return;if(f.goal){const d=hyp(f.goal.x-f.x,f.goal.y-f.y);if(d>(f.goal.r||26))nudge(f,f.goal.x,f.goal.y,f.goal.w||.75,dt)}f.goal=null})}
+ aiMove(B,dt);B.f.forEach(f=>{if(f.hp<=0||f.bench||f.off)return;if(f.goal){const d=hyp(f.goal.x-f.x,f.goal.y-f.y);if(d>(f.goal.r||26))nudge(f,f.goal.x,f.goal.y,f.goal.w||.75,dt)}f.goal=null})}
 
 /* order sets per mode (side A) */
 function ordersFor(B){const k=B.mode,sd=B.xsd;
