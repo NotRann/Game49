@@ -268,10 +268,10 @@ const MLOGIC={
   [0,1].forEach(s=>{if(B.ms[s]>=10)finish(B,s,'เก็บป้ายครบ 10')});if(B.xT>200)finish(B,B.ms[0]>=B.ms[1]?0:1,'หมดเวลา')},
  vip(B){[0,1].forEach(s=>{const v=B.f.find(f=>f.s===s&&f.vip);if(!v)return;if(v.hp<=0)return finish(B,1-s,'ล้มหัวหน้าได้');const W=BR_W;v.goal={x:s?W*.9:W*.1,y:W/2+Math.sin(B.xT*.5)*W*.25,r:20,w:.5};if(!(s===0&&B.cmd&&B.ord!=null))alive(B,s).forEach((f,i)=>{if(!f.vip&&i===1)f.goal={x:v.x+(s?-40:40),y:v.y,r:20,w:.5}})})}};
 
-function onDeath(B,f){const k=B.mode,M=B.M;if(f.s===1&&B.cnt)B.cnt.ko++;
+function onDeath(B,f){const k=B.mode,M=B.M;try{if(B.ops){const kl=B.f.find(q=>q.s!==f.s&&q.pkScav&&q.hp>0&&(q.kos||[]).includes(f));if(kl){if(kl.xmag){kl.xam=kl.xmag;kl.xrl=0}if(kl.xle)kl.xle.n=Math.max(kl.xle.n,1);if(kl.xta)kl.xta.n=Math.max(kl.xta.n,1);brPop(kl.x,kl.y-kl.r-26,'🎒 เก็บกระสุน','#3fb950',13)}}}catch(e){}if(f.s===1&&B.cnt)B.cnt.ko++;
  if(k==='kc')B.tags.push({x:f.x,y:f.y,s:f.s});
  if(k==='sd'&&B.xsd.carrier===f){B.xsd.drop={x:f.x,y:f.y};B.xsd.carrier=null;f.carry=null;feed('💣 หีบระเบิดหล่น!')}
- const en=1-f.s;B.xsp[en]=Math.min(15,B.xsp[en]+(B.cuav[en]>0?0:1));
+ const en=1-f.s;if(f.pkCold){B.xcold=(B.xcold||0)+1;if(B.xcold%2===0)B.xsp[en]=Math.min(15,B.xsp[en]+(B.cuav[en]>0?0:1))}else B.xsp[en]=Math.min(15,B.xsp[en]+(B.cuav[en]>0?0:1));
  if(M.resp&&!(k==='vip'&&f.vip))f.rsT=M.resp;
  if(k==='sd'||k==='gf'||k==='ls'||k==='ar'){const al=[0,1].map(s=>alive(B,s).length);if(al[0]===1&&al[1]===1&&!B.clutch){B.clutch=1;ban('⚔️ 1v1 · ตัดสิน!','#fde68a')}}}
 
@@ -286,7 +286,7 @@ const _dmg=brDmg;brDmg=function(src,tgt,amt,kind,o={}){const B=BR;if(!B||!B.mode
  const foe=src!==tgt&&src.s!==tgt.s&&kind!=='self';
  if(foe){if(src.vip)return;let m=1;const os=src.oK,ot=tgt.oK;if(B.emp&&B.emp[src.s]>0)m*=.5;
   const rv=tgt.wk>B.time&&tgt.wkS===src.s;if(rv)m*=src.spec==='er'?1.18:1.1;
-  if(B.map==='dark'&&kind==='wp'){const dd=hyp(src.x-tgt.x,src.y-tgt.y);if(rv){}else if((B.darkT>0&&dd>140&&Math.random()<.4)||(!(B.darkT>0)&&dd>200&&Math.random()<.15)){brPop(tgt.x,tgt.y-tgt.r-10,'🌑 พลาด','#94a3b8',13);return}}if(os==='push')m*=1.15;if(os==='back')m*=.7;if(os==='hold')m*=.95;if(ot==='push')m*=1.1;if(ot==='hold')m*=.85;
+  if(B.map==='dark'&&kind==='wp'){const dd=hyp(src.x-tgt.x,src.y-tgt.y);if(rv||(src.xnv&&!(src.xwh>B.time)&&!(B.emp&&B.emp[src.s]>0))){}else if((B.darkT>0&&dd>140&&Math.random()<.4)||(!(B.darkT>0)&&dd>200&&Math.random()<.15)){brPop(tgt.x,tgt.y-tgt.r-10,'🌑 พลาด','#94a3b8',13);return}}if(os==='push')m*=1.15;if(os==='back')m*=.7;if(os==='hold')m*=.95;if(ot==='push')m*=1.1;if(ot==='hold')m*=.85;
   if(kind==='wp'&&B.fxx.some(e=>e.k==='smoke'&&e.s===tgt.s&&hyp(tgt.x-e.x,tgt.y-e.y)<e.r)&&Math.random()<.3){brPop(tgt.x,tgt.y-tgt.r-10,'🌫️ พลาด','#cbd5e1',13);return}
   amt*=m}
  const hp0=tgt.hp;const r=_dmg.call(this,src,tgt,amt,kind,o);

@@ -14,7 +14,7 @@ const MELEE=new Set(['melee','orbit','aura','trail','pulse','swipe','tether','st
 const kitOf=p=>{try{return brKit(p)}catch(e){return null}};
 const isMelee=p=>{const k=kitOf(p);return !!k&&MELEE.has(k.wp.k)};
 const isBeta=p=>!!p&&(p.betaS||['β','50m','50f'].includes(p.cat));
-const okFor=(P,p)=>!P.only||(P.only==='m')===isMelee(p);
+const okFor=(P,p)=>(!P.ops||window.OPS_ON)&&(!P.only||(P.only==='m')===isMelee(p));
 const nm=p=>{try{return pkN(p)}catch(e){return p.name.split(' ')[0]}};
 const unitOf=p=>{try{return (window.DZ&&DZ.unit&&DZ.unit(p))||''}catch(e){return ''}};
 const callOf=p=>{try{return (window.DZ&&DZ.call&&DZ.call(p))||''}catch(e){return ''}};
@@ -183,7 +183,7 @@ function setup(B,o){if(!B||B.sim)return;B.bx=1;const nrm=normal(o)&&B.custom;
  const st=document.querySelector('.ar-wrap.br');if(st)st.classList.add('xb-arena');
  vsCount()}
 function act(B,f,t){f.pkA[t]=1;const P=PK[t][f.pk[t]];f.pkFl=B.time;f.pkLog.push(P.n);
- switch(P.k){case'armor':f.pkDR=.08;break;case'run':f.sp*=1.1;break;case'tough':{const a=Math.round(f.mx*.08);f.mx+=a;f.hp+=a;break}case'regen':f.pkReg=3;break;case'dodge':f.pkDodge=.08;break;
+ switch(P.k){case'armor':f.pkDR=.08;break;case'run':f.sp*=1.1;break;case'tough':{const a=Math.round(f.mx*.08);f.mx+=a;f.hp+=a;break}case'regen':f.pkReg=3;break;case'dodge':f.pkDodge=.08;break;case'flak':f.pkFlak=.4;break;case'cold':f.pkCold=1;break;case'sprint':f.pkSpr=1;f.lastC=B.time||0;break;case'alert':f.pkAl=1;break;case'hard':f.pkHard=1;break;case'overkill':f.pkOver=1;if(f.xle)f.xle.n++;if(f.xta)f.xta.n++;break;case'demo':f.pkDemo=1;break;case'ghost':f.xghost=1;break;case'scav':f.pkScav=1;break;case'quiet':f.pkQuiet=1;break;
   case'rof':f.bAspd=(f.bAspd||1)/1.15;break;case'aim':f.w=Object.assign({},f.w,{spd:(f.w.spd||320)*1.12},f.w.r&&f.w.r<900?{r:f.w.r*1.12}:{});break;case'cqc':f.bDmg=(f.bDmg||1)*1.12;break;case'reload':f.pkRl=1;break;case'ultc':f.bUlt=(f.bUlt||1)*1.15;break;
   case'team':B.f.filter(x=>x.s===f.s&&x.hp>0&&!x.bench).forEach(x=>x.sh=Math.min(300,(x.sh||0)+80));break;
   case'hawk':f.pkHawk=1;break;case'sixth':f.pkSix=1;break;case'track':f.pkTrack=1;break;case'intel':f.pkIntel=1;break;case'informant':f.pkInf=1;break;
@@ -193,6 +193,8 @@ const _step=brStep;brStep=function(dt){const r=_step.apply(this,arguments);try{c
   for(let t=0;t<3;t++)if(!f.pkA[t]&&g>=TT[t])act(B,f,t);
   if(f.pkReg){f.pkReg-=dt;if(f.pkReg<=0){f.pkReg=3;brHeal(f,f.mx*.01)}}
   if(f.pkRl&&f.abT>0)f.abT-=dt*.136;
+  if(f.pkHard&&f.st){for(const k of ['stun','frz','sil','err','conf','dis','slp','slow'])if(f.st[k]>0)f.st[k]=Math.max(0,f.st[k]-dt*1.5)}
+  if(f.pkSpr){const idle=(B.time||0)-(f.lastC||0)>4;if(idle&&!f.sprOn){f.sprOn=1;f.sp*=1.25;brPop(f.x,f.y-f.r-30,'💨 สปรินต์','#e24b4a',13)}else if(!idle&&f.sprOn){f.sprOn=0;f.sp/=1.25}}
   if(f.pkMed===1&&f.hp<f.mx*.4){f.pkMed=2;f.pkN++;brHeal(f,f.mx*.1);brFeed(`📻 ${nm1(f.p.name)}: พยาบาลสนาม!`)}
   if(f.spec==='e'){if(f.eT>0){f.eT-=dt;if(f.eT<=0){f.sp/=1.15;f.bDmg=(f.bDmg||1)/1.1}}else if((f.dealt||0)-(f.eD||0)>=400||(f.kos||[]).length>(f.eK||0)){f.eD=f.dealt||0;f.eK=(f.kos||[]).length;f.eT=5;f.sp*=1.15;f.bDmg=(f.bDmg||1)*1.1;brHeal(f,f.mx*.05);brPop(f.x,f.y-f.r-30,'⚔️ บุกตะลุย!','#e24b4a',15)}}
   if(f.spec==='es'&&(f.ulN||0)>(f.esU||0)){f.esU=f.ulN;f.sh=Math.min(300,(f.sh||0)+80);if(B.xsp)B.xsp[f.s]=Math.min(15,B.xsp[f.s]+2);brPop(f.x,f.y-f.r-30,'♟️ +2','#3fb950',15)}
@@ -201,7 +203,8 @@ const _dmg=brDmg;brDmg=function(src,tgt,amt,kind,o={}){const B=BR;
  if(!B||!B.pkOn||!src||!tgt||B.over||tgt.hp<=0||tgt.off)return _dmg.apply(this,arguments);
  const foe=src!==tgt&&src.s!==tgt.s&&kind!=='self';
  if(foe&&kind!=='dot'&&kind!=='refl'&&tgt.pkDodge&&Math.random()<tgt.pkDodge){tgt.pkN=(tgt.pkN||0)+1;try{brPop(tgt.x,tgt.y-tgt.r-14,'หลบ!','#5dcaa5',15)}catch(e){}return}
- if(foe){let m=1;if(tgt.pkDR)m*=1-tgt.pkDR;if(src.pkHunt&&tgt.hp<tgt.mx*.3)m*=1.15;if(src.pkFin&&kind==='ult')m*=1.2;amt*=m}
+ if(foe){src.lastC=tgt.lastC=B.time||0;let m=1;if(tgt.pkDR)m*=1-tgt.pkDR;if(tgt.pkFlak&&kind==='hit'&&o&&o.raw)m*=1-tgt.pkFlak;
+  if(tgt.pkAl&&Math.hypot(src.x-tgt.x,src.y-tgt.y)>180&&(B.time||0)-(tgt.alT||-99)>8){tgt.alT=B.time||0;tgt.sh=Math.min(300,(tgt.sh||0)+Math.round(tgt.mx*.06));tgt.pkN=(tgt.pkN||0)+1;try{brPop(tgt.x,tgt.y-tgt.r-30,'⚠️ ตื่นตัว','#378add',13)}catch(e){}}if(src.pkHunt&&tgt.hp<tgt.mx*.3)m*=1.15;if(src.pkFin&&kind==='ult')m*=1.2;amt*=m}
  let und=0,u0=0;if(foe&&tgt.pkUnd===1&&!tgt.rev){tgt.rev=1.5/tgt.mx;und=1;u0=tgt.ult}
  const hp0=tgt.hp,sh0=tgt.sh||0;const r=_dmg.call(this,src,tgt,amt,kind,o);
  if(und){if(tgt.rev===0&&tgt.hp>0){tgt.pkUnd=2;tgt.pkN=(tgt.pkN||0)+1;tgt.hp=1;tgt.ult=u0;try{brFeed(`📻 ${nm1(tgt.p.name)}: ยังไม่ตาย!`)}catch(e){}}else if(tgt.rev===1.5/tgt.mx)tgt.rev=0}
@@ -239,7 +242,7 @@ codex=function(tab='f',sel=null){const top=String(tab).split(':')[0];
  if(top==='pk'){const CT=D.CAT,oct=(c1,c2,c3,ic)=>`<div class="xb-oct" style="--c1:${c1};--c2:${c2};--c3:${c3}"><i>${ic}</i></div>`;
   body=`<p class="ar-sub">เลือกเพิร์กชั้นละ 1 อย่างในหน้าชุดปฏิบัติการ · ชั้น 1 ทำงานทันที · ชั้น 2 ที่ T+0:15 · ชั้น 3 ที่ T+0:30 · เพิร์กแต่ละอย่างมีสายของมัน เลือกสายเดียวกันครบหรือผสมสองสายเพื่อรับความถนัด</p>
   <p class="cx-h">ความถนัด <small>6</small></p><div class="xb-cxs">${Object.entries(D.SPEC).map(([k,S])=>{const cs=k.length===1?[k,k,k]:[k[0],k[1],k[1]];return `<div class="xb-spec">${oct(CT[cs[0]].col,CT[cs[1]].col,CT[cs[2]].col,S.ic)}<div class="xb-spt"><small>${E(S.en)}</small><b>${E(S.n)}</b><em>${E(S.d)}</em><span class="xb-req">ต้องใช้: ${E(S.req)}</span></div></div>`}).join('')}</div>`+
-  Object.entries(CT).map(([c,C])=>`<p class="cx-h" style="color:${C.col}">${C.en} · ${C.n}</p><div class="xb-cxp">${PK.map((L,t)=>L.map(P=>P.c===c?`<div class="xb-cxc" style="--cc:${C.col}">${ico(P,t,44)}<span><small class="xb-tier">ชั้น ${t+1} · ${D.TN[t]} · ${t?`T+0:${TT[t]}`:'ทันที'}</small><b>${E(P.n)}</b>${P.only?`<em>${P.only==='r'?'เฉพาะระยะไกล':'เฉพาะระยะประชิด'}</em>`:''}<small>${E(P.d)}</small><i>${E(P.lore)}</i></span></div>`:'').join('')).join('')}</div>`).join('')+
+  Object.entries(CT).map(([c,C])=>`<p class="cx-h" style="color:${C.col}">${C.en} · ${C.n}</p><div class="xb-cxp">${PK.map((L,t)=>L.map(P=>P.c===c?`<div class="xb-cxc" style="--cc:${C.col}">${ico(P,t,44)}<span><small class="xb-tier">ชั้น ${t+1} · ${D.TN[t]} · ${t?`T+0:${TT[t]}`:'ทันที'}</small><b>${E(P.n)}</b>${P.ops?'<em>เฉพาะ Operations</em>':P.only?`<em>${P.only==='r'?'เฉพาะระยะไกล':'เฉพาะระยะประชิด'}</em>`:''}<small>${E(P.d)}</small><i>${E(P.lore)}</i></span></div>`:'').join('')).join('')}</div>`).join('')+
   `<p class="cx-h">ไฮบริด</p><div class="tr-path"><div><b>ไฮบริด · ฮีล 60%</b><br><small>ตัวละครที่มีทั้งบทบาทซัพพอร์ตและบทบาทสายดาเมจ ฮีลได้ผลเพียง 60%</small></div></div>`}
  else if(sub&&BR_MAPS[sub]){const M=BR_MAPS[sub],L=D.LORE[sub]||[M.n,'',''],ks=Object.keys(BR_MAPS),i=ks.indexOf(sub),pv=ks[(i-1+ks.length)%ks.length],nx=ks[(i+1)%ks.length];
   body=`<div class="cx-nav"><button class="ar-btn" data-v="t:m:${pv}">◀</button><button class="ar-btn" data-v="t:m">☰ ทั้งหมด</button><button class="ar-btn" data-v="t:m:${nx}">▶</button></div>

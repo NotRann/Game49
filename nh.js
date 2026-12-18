@@ -8,7 +8,7 @@ const IMG={brawl:['aad4946f127a9d9de12bf992dfa34a95','d59c5700bc6c84dd0a020dbc46
 const FB={cmd:'quest',team:'brawl',auto:'turn',td:'tower',mini:'mission',tourn:'brawl',rush:'surv',daily:'mission',bnet:'online',local:'turn',mine:'bgbattle',ww:'rogue',beta:'tower',quest:'mission',advc:'mission',codex:'bgstory',patch:'bgbattle'};
 const BP={tourn:'30% 40%',rush:'70% 35%',daily:'50% 70%',bnet:'60% 50%',local:'25% 50%',mine:'75% 60%',ww:'40% 30%',beta:'80% 40%',quest:'20% 60%',advc:'55% 45%',codex:'35% 55%',patch:'65% 65%'};
 const file=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:(IMG[k]?'/_blob/'+IMG[k][pc?1:0]:null);
-const urls=(k,pc)=>[file(k,pc),FB[k]&&file(FB[k],pc)].filter(Boolean).map(u=>`url('${u}')`).join(',');
+const urls=(k,pc)=>[file(k,pc),!GH&&FB[k]&&file(FB[k],pc)].filter(Boolean).map(u=>`url('${u}')`).join(',');
 const bg=k=>`--im:${urls(k)};--pc:${urls(k,1)}${BP[k]?`;--bp:${BP[k]}`:''}`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ROOT='battle',RAW=0;
@@ -18,7 +18,7 @@ function fire(g,id,back){RAW=1;try{window.menu(g)}finally{RAW=0}const b=document
 /* open a mode by its button id from anywhere (quest board, reminders) without going through the retired list pages */
 function goId(id){const MG=G('MENU_GROUPS')||{};const k=Object.keys(MG).find(x=>(MG[x].ids||[]).includes(id));if(!k)return false;return fire(k,id,(k==='mini'||k==='classic')?'mini':k==='story'?'story':'')}
 function hubWrap(kind,inner,bgs){const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bgs||bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
-const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k==='mission'?'cmd':k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
+const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k==='mission'?'cmd':k==='opx'?'ops':k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
 const P2H=['มีใครบางคนแอบอยู่ในแถบรูปเพื่อน · ลองแตะเขาดู','โน้ตสามแผ่นซ่อนอยู่ในแถบรูปเพื่อน · ตามหาให้ครบ','หน้ากากแขวนอยู่บนรูปเพื่อน · แตะเพื่อคืนทีละใบ','มีโน้ตจากอิทธิพัทธ์ในแถบรูป · อ่านแล้วอยู่นิ่ง ๆ ฟังเสียงเคาะ','เมนูเริ่มเรียงแถว · นับใหม่อีกครั้ง'];
 function p2Launch(a){try{localStorage.setItem('p2Play','1')}catch(e){}try{const s=G('p2S')();if(!s.act){s.act=1;G('p2W')(s)}if(s.t)s.t=0;G('p2W')(s)}catch(e){}
  try{G('closeArena')()}catch(e){document.getElementById('arena').hidden=true}document.querySelectorAll('.nh-sheet').forEach(x=>x.hidden=true);
@@ -38,7 +38,8 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  const svB=sv.filter(([k])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return !g||g[0]!=='mini'});
  const w=hubWrap('battle',`
   <div class="nh-grid nh-b">
-   ${tile('brawl','Brawl','BRAWL','ดูผู้สมัครปะทะ 1v1–3v3',idNew('mBrawl')?'<em></em>':'')}
+   ${tile('brawl','Skirmish','SKIRMISH','ปะทะเร็ว 1v1–3v3 · เพิร์ก · สตรีค',idNew('mBrawl')?'<em></em>':'')}
+   ${tile('opx','ปฏิบัติการ 49','OPERATIONS','Gunsmith · อุปกรณ์ · คาโม · เดี่ยว 1v1–3v3','<em></em>','w2')}
    ${tile('team','Team Brawl','TEAM BRAWL','แมพใหญ่ ×3.5 · ลงสนามพร้อมกัน',`<span class="nh-ch">${chip('battle','mTB2','👥 2v2')}${chip('battle','mTB3','👥 3v3')}</span>`,'cs')}
    ${tile('turn','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
    ${tile('surv','Survival','SURVIVAL',sub(()=>G('svMenuSub')(),'อยู่รอดให้นานที่สุด'))}
@@ -71,6 +72,7 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
   const map={brawl:['battle','mBrawl'],team:['battle','mTB2'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD'],tourn:['battle','mTour'],rush:['battle','mRush'],daily:['battle','mDaily'],bnet:['battle','mNetB'],local:['battle','m2p'],mine:['battle','mMine'],ww:['adv','mWL'],beta:['battle','mBetaDg'],quest:['battle','mQB'],advc:['battle','mAdv']};
   if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,k==='mini'?'mini':undefined);return}
+  if(k==='opx'){try{window.OPS&&OPS.open()}catch(e){console.warn('ops',e)}return}
   if(k==='mission'){fire('adv','mCmd');return}
   if(k==='mini'){window.menu('mini');return}
   if(k==='codex'){try{G('codex')()}catch(e){}return}
