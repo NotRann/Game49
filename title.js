@@ -58,7 +58,12 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  const ui=document.createElement('div');ui.className='tt-ui';ui.innerHTML=`<div class="tt-top">${E(o.top||'')}</div><div class="tt-logo"><small>PCM GAME</small><b><i>PCM</i><em>49</em></b><span>CLASS OF FORTY-NINE</span></div><div class="tt-go"><i>▷</i>แตะเพื่อเริ่ม<i>◁</i></div><div class="tt-ft">© 2026 PCM 49 · โปรเจกต์ของรุ่น</div>`;I.appendChild(ui);
  try{ui.querySelector('.tt-logo').style.setProperty('--grit',`url(${grit()})`)}catch(e){}
  /* data */
- let people=[];try{people=(typeof PEOPLE!=='undefined'?PEOPLE:(window.PEOPLE||[])).filter(p=>p&&p.s&&p.img&&!p.npc&&!p.beta)}catch(e){}
+ /* real PCM49 photos only: no secret / variant characters (their portraits are generated art), no PCM50 */
+ const FO=(typeof FAM_OF!=='undefined'?FAM_OF:window.FAM_OF)||{};
+ const real=p=>!!p&&!!p.img&&['จ','ง','ญ'].includes(p.cat)&&!p.secret&&!p.cxS&&!p.farmS&&!p.superS&&!p.npc&&!p.codeOnly&&!(FO[p.name]&&FO[p.name]!==p.name)&&/^img\/(p|s|sd)\d/.test(p.img);
+ let people=[];try{people=(typeof PEOPLE!=='undefined'?PEOPLE:(window.PEOPLE||[])).filter(p=>real(p)&&p.s)}catch(e){}
+ let all=[];try{all=(typeof ALLP==='function'?ALLP():people)}catch(e){all=people}
+ o.photos=all.filter(p=>real(p)||(p&&p.cat==='β'&&/p49f\//.test(p.img||''))).map(p=>p.img);
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  people=shuf(people);const photos=shuf((o.photos||[]).filter(Boolean));
  const cache={};const pic=u=>{if(!u)return null;if(cache[u])return cache[u].complete&&cache[u].naturalWidth?cache[u]:null;const i=new Image();i.decoding='async';i.src=u;cache[u]=i;return null};
