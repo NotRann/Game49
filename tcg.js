@@ -117,15 +117,15 @@ function pixelate(root){root.querySelectorAll('img[data-pix]').forEach(im=>{cons
 const val=c=>Math.round(RAR[c.r].v*cond(c.w)[3]*(c.v?(c.v==='golden'?20:2):1)*(c.g?1+c.g/5:1)*(c.sd===1||c.sd===49?5:1)*(c.mis?4:1)*(c.e1?1.3:1));
 const gradeCost=()=>isSun()?75:150;
 function toast(m){let t=document.getElementById('tcToast');if(!t){t=document.createElement('div');t.id='tcToast';document.body.appendChild(t)}const e=document.createElement('div');e.innerHTML=m;t.appendChild(e);setTimeout(()=>e.remove(),2800)}
-function addXP(n){const s=seasonId();if(S.pass.s!==s){S.pass={s,xp:0,cl:[]}}S.pass.xp+=n}
+function addXP(n,src){const s=seasonId();if(S.pass.s!==s){S.pass={s,xp:0,cl:[]}}S.pass.xp+=n;try{dispatchEvent(new CustomEvent('g49xp',{detail:{n,src:src||'tcg'}}))}catch(e){}}
 const S0_END=Date.parse('2027-01-28T00:00:00+07:00');
 const seasonIdx=()=>now()<S0_END?0:1+Math.floor((now()-S0_END)/(28*DAY));
 const seasonId=()=>'S'+seasonIdx();
 const seasonEnd=()=>{const i=seasonIdx();return i?S0_END+i*28*DAY:S0_END};
-const maxT=()=>seasonIdx()?30:100;
+const maxT=()=>seasonIdx()?50:100;
 const MPOOL=[['open2','เปิดซอง 2 ซอง',2],['open4','เปิดซอง 4 ซอง',4],['grade','ส่งเกรด 1 ใบ',1],['shred','ย่อยการ์ดซ้ำ 3 ใบ',3],['draft','เลือกการ์ดประจำวัน',1],['binder','เปิดดูแฟ้ม',1],['battle','เล่นแบทเทิล 1 ครั้ง',1],['gift','ส่งของขวัญให้เพื่อน',1],['flip','พลิกดูหลังการ์ด 3 ใบ',3]];
 function dailyRoll(){const d=dk();if(S.daily.d===d)return;const L=MPOOL.slice().sort((a,b)=>hash(d+a[0])-hash(d+b[0])).slice(0,3);S.daily={d,m:L.map(x=>x[0]),p:{},cl:{}};save()}
-function prog(id,n){dailyRoll();if(S.daily.m.includes(id)){S.daily.p[id]=(S.daily.p[id]||0)+(n||1)}
+function prog(id,n){try{dispatchEvent(new CustomEvent('g49prog',{detail:{id,n:n||1}}))}catch(e){}dailyRoll();if(S.daily.m.includes(id)){S.daily.p[id]=(S.daily.p[id]||0)+(n||1)}
  if(id.startsWith('open')){['open2','open4'].forEach(x=>{if(x!==id&&S.daily.m.includes(x))S.daily.p[x]=(S.daily.p[x]||0)+(n||1)})}save();try{renderHubBits()}catch(e){}}
 function freeTick(){const per=8*36e5;while(S.free.held<2&&now()-S.free.t>=per){S.free.held++;S.free.t+=per}if(S.free.held>=2)S.free.t=now();}
 window.addEventListener('g49battleEnd',()=>{S.dust+=15;prog('battle');addXP(10);save()});
@@ -244,7 +244,7 @@ function backs(){const un={std:'มาตรฐาน',kardia:'🗡 Kardia',hexe
  m.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{S.back=x.dataset.b;save();m.close();toast('🂠 เปลี่ยนหลังการ์ดแล้ว')})}
 
 /* ── season pass ── */
-const SEASONS=[['เวรดึก','NIGHT SHIFT','#6366f1','#0f172a','static'],['พายุสอบ','EXAM STORM','#f59e0b','#1c1305','exam'],['ราวด์เช้า','MORNING ROUND','#22d3ee','#071a24','petal'],['สนามฝึก','FIELD DAY','#84cc16','#0d1a05','fire'],['หมึกสุดท้าย','LAST INK','#e11d48','#1a0509','hollow']];
+const SEASONS=[['ลาดตระเวน','RECON','#22d3ee','#06101a','static'],['เวรดึก','NIGHT SHIFT','#6366f1','#0f172a','static'],['พายุสอบ','EXAM STORM','#f59e0b','#1c1305','exam'],['ราวด์เช้า','MORNING ROUND','#22d3ee','#071a24','petal'],['สนามฝึก','FIELD DAY','#84cc16','#0d1a05','fire'],['หมึกสุดท้าย','LAST INK','#e11d48','#1a0509','hollow']];
 const seasonInfo=()=>{const i=seasonIdx(),Z=i?SEASONS[(i-1)%SEASONS.length]:['ฤดูทดสอบ','BETA WINTER','#ef4444','#06140c','snow'],L=SETS.B49.filter(k=>POOL[k].cls);return{i,th:Z[0],en:Z[1],c:Z[2],bg:Z[3],fx:Z[4],star:L.length?L[hash('season'+i)%L.length]:SETS.B49[0]}};
 function passReward0(t){const Z=seasonInfo();
  if(t===100)return{card:{k:Z.star,r:'A',fr:'beta',fx:'snow',v:'golden'},n:'Founder · Golden Full Art',big:2};
@@ -261,6 +261,9 @@ function passReward0(t){const Z=seasonInfo();
  if(t%3===0)return{tok:'base',n:'ซอง Base'};
  return{dust:60+t*4,n:'✨ '+(60+t*4)}}
 function passReward(t){if(!seasonIdx())return passReward0(t);const Z=seasonInfo();
+ if(t===50)return{card:{k:Z.star,r:'A',fr:'season',fx:Z.fx,v:'golden'},n:'Golden Full Art · '+Z.en,big:2};
+ if(t===45||t===35)return{tok:'grader',n:"ซอง Grader's Collection",big:1};
+ if(t===40)return{card:{k:'*',r:'A',fr:'season',fx:Z.fx,v:''},n:'Full Art ซีซัน (สุ่ม)',big:1};
  if(t===30)return{card:{k:Z.star,r:'A',fr:'season',fx:Z.fx,v:''},n:'การ์ดซีซัน Full Art',big:1};
  if(t===25)return{back:'S'+Z.i,n:'หลังการ์ดซีซัน',big:1};
  if(t===20)return{card:{k:Z.star,r:'H',fr:'season',fx:'',v:''},n:'การ์ดซีซัน Holo',big:1};
@@ -402,7 +405,7 @@ function help(){const rows=Object.entries(PACKS).map(([k,P])=>`<tr><td>${P.ic} $
  <small>การ์ดลับบางใบออกเฉพาะบางเวลา… 🕒 · 🎂</small><button class="tg-b g" id="tuAgain" style="margin-top:10px;width:100%">▶ ดูบทแนะนำอีกครั้ง</button>`);const b=document.getElementById('tuAgain');b.onclick=()=>{b.closest('.tg-mo').remove();tutorial()}}
 
 /* ═══ menu integration ═══ */
-window.TCG={dev:{dust:n=>{S.dust+=n;save();try{dust()}catch(e){}},pack:(k,n)=>{S.tok[k]=(S.tok[k]||0)+(n||1);save()},force:o=>{FORCE=o},forced:()=>FORCE,
+window.TCG={passApi:{info:()=>seasonInfo(),idx:()=>seasonIdx(),max:()=>maxT(),end:()=>seasonEnd(),reward:t=>passReward(t),icon:r=>rwIcon(r),claim:t=>claimT(t,1),add:(n,src)=>{addXP(n,src);save()},state:()=>{const sid=seasonId();if(S.pass.s!==sid)S.pass={s:sid,xp:0,cl:[],seen:0};return {xp:S.pass.xp,cl:S.pass.cl.slice(),sid,dust:S.dust}},setXp:n=>{const sid=seasonId();if(S.pass.s!==sid)S.pass={s:sid,xp:0,cl:[],seen:0};S.pass.xp=Math.max(S.pass.xp,n);save()},tok:(k,n)=>{S.tok[k]=(S.tok[k]||0)+(n||1);save()},dust:n=>{S.dust+=n;save()}},dev:{dust:n=>{S.dust+=n;save();try{dust()}catch(e){}},pack:(k,n)=>{S.tok[k]=(S.tok[k]||0)+(n||1);save()},force:o=>{FORCE=o},forced:()=>FORCE,
  give:(k,o)=>{build();if(!POOL[k])return false;const P=POOL[k];const c=mkCard(k,(o&&o.r)||(P.sec?'S':P.form?'F':'H'),'elite');Object.assign(c,o||{});S.cards.push(c);save();return c},
  complete:set=>{build();(SETS[set]||[]).forEach(k=>{if(!S.cards.some(c=>c.k===k)){const P=POOL[k];S.cards.push(mkCard(k,P.sec?'S':P.form?'F':'R','base'))}});save()},
  passXp:n=>{const sid=seasonId();if(S.pass.s!==sid)S.pass={s:sid,xp:0,cl:[],seen:0};S.pass.xp=Math.max(0,n);save()},
