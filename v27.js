@@ -625,9 +625,9 @@ const NFML={'ซานต้า ภูดิศ':['ถ่านสำหรั�
 function mLine(f,k){const n=f.p.name;const L=NFML[n]||(n.startsWith('#')?ML['#59']:ML[n]||ML[base(n)]);if(L)return L[k];let c='front';try{c=brClassOf(f.p)}catch(e){}return (MLG[c]||MLG.front)[k]}
 let mlT=0;function say(f,k,force){try{if(!BR||BR.sim||!f||!f.p)return;const now=BR.time;if(!force&&now-mlT<2.2)return;mlT=now;const t=mLine(f,k);if(t)bubble(f,t)}catch(e){}}
 /* speech lives in the arena's bottom corners: yellow side left, red side right */
-function bubble(f,t,kind){try{const cv=BR&&BR.cv;if(!cv||!cv.parentNode)return;const host=cv.parentNode;if(getComputedStyle(host).position==='static')host.style.position='relative';
+function bubble(f,t,kind){try{const cv=BR&&BR.cv;if(!cv||!cv.parentNode)return;const host=document.querySelector('.ar-wrap.br .xb-talk')||cv.parentNode;if(getComputedStyle(host).position==='static')host.style.position='relative';
  const s=f.s?1:0;let box=host.querySelector('.v27sb.s'+s);if(!box){box=document.createElement('div');box.className='v27sb s'+s;box.setAttribute('aria-live','polite');host.appendChild(box)}
- const el=document.createElement('div');el.className='v27sp'+(kind?' '+kind:'');el.innerHTML=`<img src="${E(thumbSrc(f.p))}" alt=""><span><b>${E(N1(secDN(f.p)||f.p.name))}</b>${E(t)}</span>`;
+ const el=document.createElement('div');el.className='v27sp'+(kind?' '+kind:'');const tt=Math.floor((BR&&BR.time)||0);el.innerHTML=`<img src="${E(thumbSrc(f.p))}" alt=""><span><b>${E(N1(secDN(f.p)||f.p.name))}</b><i class="xt-t">T+${Math.floor(tt/60)}:${String(tt%60).padStart(2,'0')}</i>${E(t)}</span>`;
  box.appendChild(el);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),300)},kind?4200:2600)}catch(e){}}
 V27.mLine=mLine;
 
