@@ -77,13 +77,13 @@ function clockDraw(x,B){const C=B.xclk,W=BR_W;x.save();x.strokeStyle='rgba(253,2
  x.restore()}
 const _mi=brMapInit;brMapInit=function(B,k){const r=_mi.apply(this,arguments);try{if(k==='clock')clockInit(B);else B.xclk=null}catch(e){}return r};
 
-/* ============ ไฟดับ: ambient dark · real blackout · Wink!! ============ */
+/* ============ ไฟดับ: ambient dark · real blackout · Sonar Pulse ============ */
 let WK_AUD=null;function wkSound(vol){try{if(LSg('a49sfx','1')==='0')return;if(!WK_AUD){WK_AUD=new Audio('audio/wink.mp3');WK_AUD.preload='auto'}const a=WK_AUD.cloneNode();a.volume=Math.max(0,Math.min(1,(+LSg('a49sfxv','.7')||.7)*vol));a.play().catch(()=>{})}catch(e){}}
 function darkStep(B,dt){if(B.map!=='dark')return;const W=BR_W;B.wink=B.wink||{ch:[0,0],dark:false,waves:[],ai:0};const K=B.wink,dk=B.darkT>0;
  if(dk&&!K.dark){K.ch=[1,1];K.ai=R(1.2,2.8)}K.dark=dk;if(!dk)K.ch=[0,0];
  if(dk&&K.ch[1]){K.ai-=dt;if(K.ai<=0)wink(B,1)}if(dk&&K.ch[0]&&!B.cmd){K.ai2=(K.ai2??R(1,2.5))-dt;if(K.ai2<=0){K.ai2=null;wink(B,0)}}
  K.waves=K.waves.filter(w=>{const px=w.x;w.x+=w.d*W/1.3*dt;B.f.forEach(f=>{if(f.s===w.s||f.hp<=0||f.bench)return;const lo=Math.min(px,w.x),hi=Math.max(px,w.x);if(f.x>=lo&&f.x<=hi&&!f.pkSix){f.wk=B.time+(sideHas(B,w.s,q=>q.spec==='rs')?5:2.5);f.wkS=w.s;try{brPop(f.x,f.y-f.r-18,'◉','#67e8f9',16)}catch(e){}}});return w.d>0?w.x<W+170:w.x>-170})}
-function wink(B,s){const K=B.wink;if(!K||!K.ch[s]||B.over)return;K.ch[s]=0;if(s===0&&B.cnt)B.cnt.wink++;const W=BR_W,me=alive(B,s)[0];K.waves.push({s,x:s?W:0,d:s?-1:1});wkSound(s?.55:1);if(me)try{brPop(me.x,me.y-me.r-26,'Wink!!',s?'#fca5a5':'#a5f3fc',20)}catch(e){}feed(`📡 ทีม ${s?'B':'A'}: Wink!!`)}
+function wink(B,s){const K=B.wink;if(!K||!K.ch[s]||B.over)return;K.ch[s]=0;if(s===0&&B.cnt)B.cnt.wink++;const W=BR_W,me=alive(B,s)[0];K.waves.push({s,x:s?W:0,d:s?-1:1});wkSound(s?.55:1);if(me)try{brPop(me.x,me.y-me.r-26,'Sonar Pulse',s?'#fca5a5':'#a5f3fc',20)}catch(e){}feed(`📡 ทีม ${s?'B':'A'}: Sonar Pulse`)}
 function darkDraw(x,B){if(B.map!=='dark')return;const W=BR_W,K=B.wink||{waves:[]},dk=B.darkT>0,pov=B.cmd;
  if(pov||!dk){const R0=dk?110:170,al=dk?.93:.5;x.save();x.beginPath();x.rect(-10,-10,W+20,W+20);B.f.forEach(f=>{if(f.hp>0&&!f.bench&&(f.s===0||!pov)){const rr=R0*(f.pkHawk?1.4:1);x.moveTo(f.x+rr,f.y);x.arc(f.x,f.y,rr,0,6.28)}});x.clip('evenodd');x.fillStyle=`rgba(2,6,23,${al})`;x.fillRect(-10,-10,W+20,W+20);x.restore()}
  K.waves.forEach(w=>{const L=170,x0=w.d>0?w.x-L:w.x,gr=x.createLinearGradient(w.x-w.d*L,0,w.x,0),c=w.s?['244,63,94','236,72,153','251,113,133']:['139,92,246','59,130,246','34,211,238'];gr.addColorStop(0,`rgba(${c[0]},0)`);gr.addColorStop(.55,`rgba(${c[1]},.32)`);gr.addColorStop(1,`rgba(${c[2]},.85)`);
@@ -357,7 +357,7 @@ function panel(B){const wrap=document.querySelector('.ar-wrap.br');if(!wrap)retu
  if(B.n>1)wrap.classList.add('xm-cmp');B.pnK='';pnDraw(B)}
 function pnDraw(B){const d=B.pnl;if(!d)return;const O=B.cmd?ordersFor(B):[],A=B.f.filter(f=>f.s===0&&!f.bench),dk=B.map==='dark';
  const key=[B.cmd,O.map(o=>o.n).join(),A.length,B.ord,B.stk[0].join(),dk].join('|');
- if(key!==B.pnK){B.pnK=key;d.innerHTML=`${B.cmd?`<div class="xm-row"><div class="xm-ord">${O.map((o,i)=>`<button data-o="${i}" class="${B.ord===i?'on':''}"><i>${o.ic}</i>${E(o.n)}</button>`).join('')}${dk?`<button class="xm-wk" data-wk="1"><i>📡</i>Wink!!</button>`:''}</div></div>`:''}
+ if(key!==B.pnK){B.pnK=key;d.innerHTML=`${B.cmd?`<div class="xm-row"><div class="xm-ord">${O.map((o,i)=>`<button data-o="${i}" class="${B.ord===i?'on':''}"><i>${o.ic}</i>${E(o.n)}</button>`).join('')}${dk?`<button class="xm-wk" data-wk="1"><i>📡</i>Sonar Pulse</button>`:''}</div></div>`:''}
    <div class="xm-row xm-r2">${B.cmd?`<div class="xm-ult">${A.map(f=>`<button data-u="${B.f.indexOf(f)}" aria-label="อัลติ ${E(nm1(f.p.name))}"><img src="${f.p.img}" alt=""><em></em></button>`).join('')}</div>`:''}
    ${B.stkOn?`<div class="xm-stk"><b class="xm-sp"></b>${B.stk[0].map(j=>`<button data-s="${j}"${B.cmd?'':' disabled'} aria-label="${E(STREAKS[j].n)}"><i class="xm-fill"></i><span>${STREAKS[j].ic}</span><small>${STREAKS[j].c}</small></button>`).join('')}</div>`:''}</div>
    ${B.cmd?`<div class="xm-hint">${B.ord==null?'ทีม A เดินเอง (AI) · แตะคำสั่งเพื่อสั่งการ':'แตะคำสั่งเดิมซ้ำ = ปล่อยให้ AI'}</div>`:''}`;
@@ -368,7 +368,7 @@ function pnDraw(B){const d=B.pnl;if(!d)return;const O=B.cmd?ordersFor(B):[],A=B.
  d.querySelectorAll('[data-u]').forEach(b=>{const f=B.f[+b.dataset.u];const rd=f.hp>0&&f.ult>=99.4&&!(B.emp&&B.emp[0]>0);b.classList.toggle('rd',rd);b.classList.toggle('dead',f.hp<=0);b.querySelector('em').textContent=f.hp<=0?(f.rsT?Math.ceil(f.rsT)+'s':'✕'):rd?'อัลติ!':Math.floor(f.ult)+'%'});
  const sp=d.querySelector('.xm-sp');if(sp)sp.textContent=Math.floor(B.xsp[0]);
  d.querySelectorAll('[data-s]').forEach(b=>{const S=STREAKS[+b.dataset.s];const C=cost(B,0,+b.dataset.s);b.classList.toggle('rd',B.xsp[0]>=C);b.querySelector('small').textContent=C;b.querySelector('.xm-fill').style.height=Math.min(100,B.xsp[0]/C*100)+'%'});
- const wb=d.querySelector('[data-wk]');if(wb){const ok=B.wink&&B.wink.ch[0];wb.classList.toggle('rd',!!ok);wb.disabled=!ok;wb.lastChild.textContent=ok?'Wink!!':B.darkT>0?'ใช้แล้ว':'รอไฟดับ'}
+ const wb=d.querySelector('[data-wk]');if(wb){const ok=B.wink&&B.wink.ch[0];wb.classList.toggle('rd',!!ok);wb.disabled=!ok;wb.lastChild.textContent=ok?'Sonar Pulse':B.darkT>0?'ใช้แล้ว':'รอไฟดับ'}
  d.classList.toggle('xm-empd',!!(B.emp&&B.emp[0]>0))}
 function scoreBar(B){const wrap=document.querySelector('.ar-wrap.br');if(!wrap)return;const t=wrap.querySelector('.br-title');const d=document.createElement('div');d.className='xm-sc';(t||wrap.firstChild).after(d);B.scEl=d;scDraw(B)}
 function scDraw(B){const d=B.scEl;if(!d)return;const k=B.mode,M=B.M;let mid='';

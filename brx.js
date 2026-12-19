@@ -108,7 +108,7 @@ function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
  const mk0=(window.__OPM||{}).k||'tdm';let bIds=ids.slice(n);if((mk0==='ffa'||mk0==='gg')&&typeof RGP!=='undefined'){const used=new Set(ids),pool=RGP.map((p,i)=>i).filter(i=>!used.has(i)&&RGP[i]&&(!O.okP||true));for(let q=pool.length-1;q>0;q--){const r=Math.floor(Math.random()*(q+1));[pool[q],pool[r]]=[pool[r],pool[q]]}bIds=bIds.concat(pool.slice(0,6))}
  const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:bIds.map(i=>O.kit(i,1)),mode:mk0,map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev};
  if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='@media(pointer:coarse){html.rlm-on #a49p{display:none!important}}';document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
- let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=21';f.setAttribute('allow','autoplay');
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=22';f.setAttribute('allow','autoplay');
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
  const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
   if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');
@@ -622,3 +622,9 @@ const css=`
 @media(prefers-reduced-motion:reduce){.xb-sel *,.xb-sel *::before{animation:none!important;transition:none!important}}
 `;const s=document.createElement('style');s.id='brx-css';s.textContent=css;document.head.appendChild(s);
 })();
+
+/* leaving Operation for plain Brawl: never keep the Operation session alive (it hijacked the next Brawl launch) */
+(function(){const clr=()=>{try{window.__OPM=null;window.OPS_ON=0;if(typeof TACON!=='undefined')TACON=false}catch(e){}};
+ try{const _m=menu;menu=function(){clr();return _m.apply(this,arguments)}}catch(e){}
+ try{const _c=closeArena;closeArena=function(){clr();return _c.apply(this,arguments)}}catch(e){}
+ document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('[data-g="brawl"],[data-open="brawl"],#brawlBtn');if(t)clr()},true)})();
