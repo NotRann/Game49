@@ -316,7 +316,7 @@ const css=()=>{if(document.getElementById('oph-st'))return;const s=document.crea
 #oph .o-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 #oph .o-c{display:flex;gap:12px;text-align:left;border:1px solid #2a3544;background:#101620;border-radius:14px;padding:12px;color:inherit;font:inherit;cursor:pointer}
 #oph .o-c.on{border-color:#f2a93b;background:#1c1810}#oph .o-c i{font-style:normal;font-size:26px;flex:none}#oph .o-c b{display:block;font-size:14px}#oph .o-c small{display:block;color:#8fa3b8;font-size:11.5px;margin-top:2px;line-height:1.35}
-#oph .o-c.lk{opacity:.4;cursor:default}
+#oph .o-c.im{min-height:104px;align-items:flex-end;background:linear-gradient(90deg,rgba(8,11,16,.94) 0%,rgba(8,11,16,.72) 60%,rgba(8,11,16,.35) 100%),var(--bg) center/cover no-repeat}#oph .o-c.im.on{box-shadow:0 0 0 1px #f2a93b inset}#oph .o-c.lk{opacity:.4;cursor:default}
 #oph .o-r{display:flex;flex-wrap:wrap;gap:8px}#oph .o-p{border:1px solid #2a3544;background:#101620;color:#cfd8e3;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
 #oph .o-p.on{border-color:#f2a93b;background:#241c0e;color:#fff}
 #oph .o-go{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;background:#f2a93b;color:#1a1204;font:inherit;font-weight:700;font-size:16px;padding:15px;cursor:pointer;letter-spacing:.05em}
@@ -332,7 +332,7 @@ function draw(){if(!root)return;let h='<div class="o-w">';
    <button class="o-big" data-v="cp"><i>🎖️</i><span><b>Operation 49</b><small>ภารกิจต่อเนื่อง 5 ด่าน · ผ่านด่านก่อนหน้าเพื่อปลดล็อก · ${cleared().length}/${MIS.length}</small></span></button>
    <button class="o-big lk" data-v="soon"><i>🔒</i><span><b>Coming Soon</b><small>โหมดใหม่กำลังมา</small></span></button>`}
  else if(view==='qm'){const m=OPM.find(x=>x.k===selK);if(!m.sz.includes(selN))selN=m.sz[m.sz.length-1];
-  h+=top('QUICK MATCH','เลือกโหมด · ขนาดทีม · แผนที่')+'<div class="o-h">โหมด</div><div class="o-g">'+OPM.map(x=>`<button class="o-c${x.k===selK?' on':''}" data-v="m:${x.k}"><i>${x.ic}</i><span><b>${E(x.n)}</b><small>${E(x.d)}</small></span></button>`).join('')+LOCKED.map(x=>`<button class="o-c lk" data-v="soon"><i>${x[0]}</i><span><b>${E(x[1])}</b><small>เร็วๆ นี้</small></span></button>`).join('')+'</div>'+
+  h+=top('QUICK MATCH','เลือกโหมด · ขนาดทีม · แผนที่')+'<div class="o-h">โหมด</div><div class="o-g">'+OPM.map(x=>`<button class="o-c im${x.k===selK?' on':''}" style="--bg:url('img/menu/op_${x.k}.jpg')" data-v="m:${x.k}"><i>${x.ic}</i><span><b>${E(x.n)}</b><small>${E(x.d)}</small></span></button>`).join('')+LOCKED.map(x=>`<button class="o-c lk" data-v="soon"><i>${x[0]}</i><span><b>${E(x[1])}</b><small>เร็วๆ นี้</small></span></button>`).join('')+'</div>'+
   '<div class="o-h">ขนาดทีม</div><div class="o-r">'+m.sz.map(n=>`<button class="o-p${n===selN?' on':''}" data-v="n:${n}">${n}v${n}</button>`).join('')+'</div>'+
   '<div class="o-h">แผนที่</div><div class="o-r">'+MAPS.map(x=>`<button class="o-p${x[0]===selM?' on':''}" data-v="mp:${x[0]}">${x[1]} ${x[0]==='auto'?'แนะนำ · '+MN[m.map]:x[2]}</button>`).join('')+'</div>'+
   '<div class="o-h">ตัวเลือกก่อนเริ่มแมตช์</div><div class="o-r"><button class="o-p'+(OO.col?' on':'')+'" data-v="o:col">💥 สนามถล่ม (ขอบแผนที่พังทีละช่วง)</button><button class="o-p'+(OO.ev?' on':'')+'" data-v="o:ev">🌪️ เหตุการณ์สุ่ม (ลมแรง · เฮลิคอปเตอร์ส่องไฟ)</button></div>'+`<button class="o-go" data-v="go">เลือกกำลังพล ›</button>`}
