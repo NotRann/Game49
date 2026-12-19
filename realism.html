@@ -128,7 +128,7 @@ svg.ic{display:inline-block;vertical-align:-3px;flex:none}#cond span svg{margin-
 <div class="scr" id="sPk"><div class="box"><small class="k">REALISM · เพิร์ก</small><h1>เลือกเพิร์ก 3 ช่อง</h1>
 <p>ช่อง 1 ใช้ได้ทันที ช่อง 2 ปลดล็อกที่ <b id="u2">0:45</b> ช่อง 3 ปลดล็อกที่ <b id="u3">1:40</b> ของแมตช์ เลือกช่องละ 1 ตัว</p>
 <div class="pcols" id="pcols"></div>
-<div class="opt"><label><input type="checkbox" id="oSnd" checked>เสียง</label><label><input type="checkbox" id="oBlood" checked>เลือด</label><label><input type="checkbox" id="oLight" checked>แสงแฟลช</label><label><input type="checkbox" id="oAssist" checked>เล็งช่วย</label><label><input type="checkbox" id="oAuto" checked>ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)</label><label><input type="checkbox" id="oDl">ล็อกเป้าบนคอม (กด L สลับ)</label><button class="btn" id="oKb" style="min-height:32px;padding:0 12px">⌨ ตั้งค่าปุ่มลัด</button><label><input type="checkbox" id="oLeft">มือซ้าย</label><label><input type="checkbox" id="oHap" checked>สั่น</label></div>
+<div class="opt"><label><input type="checkbox" id="oSnd" checked>เสียง</label><label><input type="checkbox" id="oBlood" checked>เลือด</label><label><input type="checkbox" id="oLight" checked>แสงแฟลช</label><label><input type="checkbox" id="oAssist" checked>เล็งช่วย</label><label><input type="checkbox" id="oAuto" checked>ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)</label><label><input type="checkbox" id="oCam">กล้องเลื่อนตามทิศเล็ง (มือถือ)</label><label><input type="checkbox" id="oDl">ล็อกเป้าบนคอม (กด L สลับ)</label><button class="btn" id="oKb" style="min-height:32px;padding:0 12px">⌨ ตั้งค่าปุ่มลัด</button><label><input type="checkbox" id="oLeft">มือซ้าย</label><label><input type="checkbox" id="oHap" checked>สั่น</label></div>
 <div class="row2"><button class="btn" id="bRnd">🎲 สุ่ม</button><button class="btn" id="bBk">‹ กลับ</button><button class="btn pri" id="bGo">ลงสนาม</button></div>
 <div class="keys" id="kh"><kbd>WASD</kbd> เดิน · เมาส์ เล็ง/ยิง · เมาส์ขวา ซูม (ซุ่มยิง) · <kbd>R</kbd> รีโหลด · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> หลัก/รอง/มีด · <kbd>Q</kbd> สลับล่าสุด · <kbd>E</kbd> เก็บ · <kbd>G</kbd> ระเบิด · <kbd>T</kbd> ยุทธวิธี · <kbd>F</kbd> สนาม · <kbd>X</kbd> สตรีค (เล็งด้วยเมาส์)<br>ล้อรักษา: <b>ค้าง</b> <kbd>H</kbd>/<kbd>C</kbd> แล้วเลื่อนเมาส์เลือก ปล่อยเพื่อใช้ · แตะเร็ว = รักษาอัตโนมัติ · ทางลัด <kbd>4</kbd> ผ้าพันแผล <kbd>5</kbd> ห้ามเลือดหนัก <kbd>6</kbd> เฝือก <kbd>7</kbd> ยาแก้ปวด <kbd>8</kbd> IFAK</div></div></div>
 <div id="buy"></div>
@@ -443,7 +443,7 @@ function laserDraw(){const p=G.p;for(const a of G.acts){if(!laserOn(a))continue;
  if(!(own||a.vis||seen2(p,ex,ey)||seen2(p,(a.x+ex)/2,(a.y+ey)/2)))continue;ctx.strokeStyle=own?'rgba(120,255,160,.55)':'rgba(255,60,60,.75)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(a.x+Math.cos(a.ang)*16,a.y+Math.sin(a.ang)*16);ctx.lineTo(ex,ey);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(ex,ey,2.6,0,7);ctx.fill()}}
 
 let G=null,CFG=null,last=0,keys={},cam={x:0,y:0},mouse={x:500,y:300,sx:500,sy:300,down:0,rmb:0},TOUCH={mx:0,my:0,ax:0,ay:0,fire:0,on:0,drag:0,zoom:0};
-const opt={snd:1,blood:1,light:1,assist:1,auto:1,hap:1,left:0,qauto:1};
+const opt={camLead:0,snd:1,blood:1,light:1,assist:1,auto:1,hap:1,left:0,qauto:1};
 const vib=n=>{if(opt.hap&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
 const dec=document.createElement('canvas');dec.width=W;dec.height=H;const dctx=dec.getContext('2d');
 const fogC=document.createElement('canvas');fogC.width=VW;fogC.height=VH;const fog=fogC.getContext('2d');const dark=document.createElement('canvas');dark.width=VW;dark.height=VH;const kx=dark.getContext('2d');
@@ -732,7 +732,7 @@ function pickLock(p){const w=gun(p).s,rng=w.melee?70:Math.min(1600,w.spd*w.life*
 function aimTouch(p,dt,mx,my){let wf=TOUCH.fire;G.lockT=null;const tg=(opt.assist||opt.auto)?pickLock(p):null;
  if(TOUCH.drag)p.ang=Math.atan2(TOUCH.ay,TOUCH.ax);else if(hyp(mx,my)>.2&&!tg)p.ang=Math.atan2(my,mx);
  if(tg){G.lockT=tg;const ta=Math.atan2(tg.y-p.y,tg.x-p.x);p.ang+=angd(ta,p.ang)*Math.min(1,dt*(TOUCH.drag?9:16))}return wf}
-function updCam(dt){const p=G.p,sn=['sn','mk'].includes(gun(p).s.c);let lx=0,ly=0;const e=has(p,'eagle')?1.25:1;if(!touch){const k=sn?(mouse.rmb?.5:.22):.07;lx=(mouse.sx-VW/2)*k*2*e;ly=(mouse.sy-VH/2)*k*2*e}else{const k=(sn?(TOUCH.zoom?300:120):60)*e;lx=Math.cos(p.ang)*k;ly=Math.sin(p.ang)*k}
+function updCam(dt){const p=G.p,sn=['sn','mk'].includes(gun(p).s.c);let lx=0,ly=0;const e=has(p,'eagle')?1.25:1;if(!touch){const k=sn?(mouse.rmb?.5:.22):.07;lx=(mouse.sx-VW/2)*k*2*e;ly=(mouse.sy-VH/2)*k*2*e}else{const k=(opt.camLead?(sn?(TOUCH.zoom?300:120):60):(sn&&TOUCH.zoom?150:0))*e;lx=Math.cos(p.ang)*k;ly=Math.sin(p.ang)*k}
  const tx=clamp(p.x+lx-VW/2,0,W-VW),ty=clamp(p.y+ly-VH/2,0,H-VH),f=1-Math.pow(.00002,dt);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;mouse.x=mouse.sx+cam.x;mouse.y=mouse.sy+cam.y}
 function devTick(p){if(!DEVON||p.dead)return;
  if(DF.rlGod){p.hp=p.mhp;p.st.lb=p.st.hb=p.st.fx=0;p.st.pn=0}
@@ -974,7 +974,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'&&!(typeof WH!=='undefined'&&
 $('bBk').onclick=()=>{try{parent.postMessage({rlm:'exit'},'*')}catch(e){}if(parent===window)location.reload()};
 $('eEx').onclick=()=>{try{parent.postMessage({rlm:'exit'},'*')}catch(e){}if(parent===window)location.reload()};
 $('eAg').onclick=()=>{$('sEnd').classList.remove('on');showPerks()};
-$('bGo').onclick=()=>{opt.snd=$('oSnd').checked?1:0;opt.blood=$('oBlood').checked?1:0;opt.light=$('oLight').checked?1:0;opt.assist=$('oAssist').checked?1:0;opt.auto=$('oAuto').checked?1:0;opt.dlock=$('oDl')&&$('oDl').checked?1:0;opt.hap=$('oHap').checked?1:0;opt.left=$('oLeft').checked?1:0;document.body.classList.toggle('lh',!!opt.left);
+$('bGo').onclick=()=>{opt.snd=$('oSnd').checked?1:0;opt.blood=$('oBlood').checked?1:0;opt.light=$('oLight').checked?1:0;opt.assist=$('oAssist').checked?1:0;opt.auto=$('oAuto').checked?1:0;opt.camLead=$('oCam')&&$('oCam').checked?1:0;opt.dlock=$('oDl')&&$('oDl').checked?1:0;opt.hap=$('oHap').checked?1:0;opt.left=$('oLeft').checked?1:0;document.body.classList.toggle('lh',!!opt.left);
  $('sPk').classList.remove('on');newGame();try{ac();if(AC.state==='suspended')AC.resume()}catch(e){}};
 function size(){const r=$('stage').getBoundingClientRect(),w=r.width||innerWidth,h=r.height||innerHeight,A=620000,d=Math.min(2,devicePixelRatio||1);VW=clamp(Math.round(Math.sqrt(A*w/h)),420,W);VH=clamp(Math.round(Math.sqrt(A*h/w)),420,H);cv.width=Math.round(w*d);cv.height=Math.round(h*d);dark.width=VW;dark.height=VH;fogC.width=VW;fogC.height=VH;document.body.classList.toggle('portrait',h>w)}
 addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,200));size();
