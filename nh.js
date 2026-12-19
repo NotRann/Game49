@@ -8,7 +8,8 @@ const IMG={brawl:['aad4946f127a9d9de12bf992dfa34a95','d59c5700bc6c84dd0a020dbc46
 const FB={cmd:'quest',team:'brawl',auto:'turn',td:'tower',mini:'mission',tourn:'brawl',rush:'surv',daily:'mission',bnet:'online',local:'turn',mine:'bgbattle',ww:'rogue',beta:'tower',quest:'mission',advc:'mission',codex:'bgstory',patch:'bgbattle'};
 const BP={tourn:'30% 40%',rush:'70% 35%',daily:'50% 70%',bnet:'60% 50%',local:'25% 50%',mine:'75% 60%',ww:'40% 30%',beta:'80% 40%',quest:'20% 60%',advc:'55% 45%',codex:'35% 55%',patch:'65% 65%'};
 const file=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:(IMG[k]?'/_blob/'+IMG[k][pc?1:0]:null);
-const urls=(k,pc)=>[file(k,pc),!GH&&FB[k]&&file(FB[k],pc)].filter(Boolean).map(u=>`url('${u}')`).join(',');
+const FBG={cardtb:'turn'};
+const urls=(k,pc)=>[file(k,pc),FBG[k]&&file(FBG[k],pc),!GH&&FB[k]&&file(FB[k],pc)].filter(Boolean).map(u=>`url('${u}')`).join(',');
 const bg=k=>`--im:${urls(k)};--pc:${urls(k,1)}${BP[k]?`;--bp:${BP[k]}`:''}`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ROOT='battle',RAW=0;
@@ -36,37 +37,28 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  const calOn=(()=>{const a=sub(()=>G('advDay')(),null);if(a!==null)return !!a;const d=new Date();return d.getMonth()===11&&d.getDate()<=25})();
  const cats=Object.entries(MG).filter(([k,M])=>!M.hide&&k!=='story');
  const svB=sv.filter(([k])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return !g||g[0]!=='mini'});
+ const sec=(ic,t,en,cnt,cls,body)=>`<section class="nh-sec"><p class="nh-h nh-sh"><span>${ic}</span><b>${t}</b><small>${en}</small></p><div class="nh-grid nh-b ${cls||''}" style="--n:${cnt}">${body}</div></section>`;
+ const mineRow=[tile('mine','ตัวละครของฉัน','MY CHARACTERS','สร้างตัวเองได้ · ใช้ได้ทุกโหมด','','sm'),tile('quest','เควสต์ร่าง','QUESTS','ทุกร่างลับได้จากเควสต์ · Mastery','','sm'),calOn?tile('advc','ปฏิทินคริสต์มาส','ADVENT','เปิดวันละช่อง · 1–25 ธ.ค.','','sm'):'',tile('codex','Codex','CODEX','คู่ปรับ · ซินเนอร์จี · แผนที่ · ท่าทุกคน','','sm')].filter(Boolean);
  const w=hubWrap('battle',`
-  <div class="nh-grid nh-b">
-   ${tile('brawlhub','Brawl','BRAWL','Skirmish · Team · Survival · Daily · Tournament · Boss Rush · Operations','<em></em>','w2')}
-   ${tile('turn','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
-   ${tile('tower','Tower','TOWER','ไต่ไปเรื่อยๆ · สูงสุด '+(tw?'ชั้น '+tw:'-'))}
-   ${tile('rogue','Roguelite','ROGUELITE','ผจญภัย 3 ชั้น อีเวนต์ ร้าน ไอเทม')}
-   ${tile('online','ออนไลน์','ONLINE','2 เครื่อง · การ์ด · Brawl · ฟุตบอล · ใช้โค้ดห้อง')}
-   ${tile('mission','ผู้บังคับหมู่ 49','COMMANDER','แทคติกตาราง 8×8 · 12 ภารกิจ · เลื่อนยศ')}
-   ${tile('auto','Auto Battle','AUTO BATTLE','จัดทีมแล้วให้สู้เอง · สถิติ '+(ab?'รอบ '+ab:'-'))}
-   ${tile('td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู')}
-   ${tile('mini','มินิเกม','MINI GAMES','Arcade · กีฬา · Simulation · เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm','','w2')}
-   <p class="nh-h nh-gh">ออนไลน์</p>
-   ${tile('bnet','Brawl ออนไลน์','ONLINE BRAWL','เลือกทีมคนละเครื่อง ดูพร้อมกัน','','sm')}
-   <p class="nh-h nh-gh">เพิ่มเติม</p>
-   ${tile('local','Local Play','LOCAL PLAY','2 คนเครื่องเดียว','','sm')}
-   ${tile('mine','ตัวละครของฉัน','MY CHARACTERS','สร้างตัวเองได้ · ใช้ได้ทุกโหมด','','sm')}
-   ${tile('ww','วอร์ดวน 49','MATCH-3 ROGUELITE','จับคู่ 3 · 3 ชั้น · อัปเกรดถาวร','','sm')}
-   ${tile('beta','BETA','IN DEVELOPMENT','กำลังพัฒนา',`<span class="nh-ch">${chip('battle','mBetaDg','🗝️ ดันเจี้ยน')}${chip('battle','mBetaLw','🛡️ Lane War')}</span>`,'sm cs')}
-   <p class="nh-h nh-gh">เควสต์ · อีเวนต์</p>
-   ${tile('quest','เควสต์ร่าง','QUESTS','ทุกร่างลับได้จากเควสต์ · Mastery','','sm')}
-   ${calOn?tile('advc','ปฏิทินคริสต์มาส','ADVENT','เปิดวันละช่อง · 1–25 ธ.ค.','','sm'):''}
-  </div>
-  ${svB.length?`<p class="nh-h">▶️ เล่นต่อ</p><div class="nh-sv">${svB.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
-  <div class="nh-grid nh-b nh-end">
-   ${tile('codex','Codex','CODEX','คู่ปรับ · ซินเนอร์จี · แผนที่ · ท่าทุกคน','','sm half')}
-   ${tile('patch','Patch Notes','PATCH NOTES','อัปเดตและบันทึกการเปลี่ยนแปลง','','sm half')}
-  </div>`);
+  ${svB.length?`<p class="nh-h nh-sh"><span>▶️</span><b>เล่นต่อ</b><small>CONTINUE</small></p><div class="nh-sv">${svB.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
+  ${sec('⚔️','ต่อสู้','FIGHT',2,'nh-two',
+   tile('brawlhub','Brawl','BRAWL','Skirmish · Team · Survival · Daily · Tournament · Boss Rush · Operations · Local Play','<em></em>','d2')+
+   tile('cardtb','Card turn base','CARD TURN BASE','Versus Bot · Online · Tower · Roguelite · Auto Battle · Local Play','','d2'))}
+  ${sec('🎖️','กลยุทธ์','STRATEGY',2,'nh-two',
+   tile('mission','ผู้บังคับหมู่ 49','COMMANDER','แทคติกตาราง 8×8 · 12 ภารกิจ · เลื่อนยศ','','sm d2')+
+   tile('td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู','','sm d2'))}
+  ${sec('🕹️','มินิเกม','MINI GAMES',1,'nh-one',
+   tile('mini','มินิเกม','MINI GAMES','Arcade · วอร์ดวน 49 · กีฬา · Simulation · เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm','','wb'))}
+  ${sec('📚','ตัวละคร · เควสต์ · ข้อมูล','COLLECTION',mineRow.length,'nh-fit',mineRow.join(''))}
+  ${sec('🧪','ทดลอง · อัปเดต','LABS',2,'nh-two',
+   tile('beta','BETA','IN DEVELOPMENT','กำลังพัฒนา',`<span class="nh-ch">${chip('battle','mBetaDg','🗝️ ดันเจี้ยน')}${chip('battle','mBetaLw','🛡️ Lane War')}</span>`,'sm cs d2')+
+   tile('patch','Patch Notes','PATCH NOTES','อัปเดตและบันทึกการเปลี่ยนแปลง','','sm d2'))}
+  `);
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
   const map={brawl:['battle','mBrawl'],team:['battle','mTB2'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD'],tourn:['battle','mTour'],rush:['battle','mRush'],daily:['battle','mDaily'],bnet:['battle','mNetB'],local:['battle','m2p'],mine:['battle','mMine'],ww:['adv','mWL'],beta:['battle','mBetaDg'],quest:['battle','mQB'],advc:['battle','mAdv']};
   if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,k==='mini'?'mini':undefined);return}
   if(k==='brawlhub'){brawlHub();return}
+  if(k==='cardtb'){cardHub();return}
   if(k==='mission'){fire('adv','mCmd');return}
   if(k==='mini'){window.menu('mini');return}
   if(k==='codex'){try{G('codex')()}catch(e){}return}
@@ -82,8 +74,8 @@ const mbg=f=>GH?`--im:url('${mimg(f)}');--pc:url('${mimg(f,1)}')`:'';
 /* dedicated art: img/menu/b_m_<key>.jpg (one 16:9 image used on phone and desktop); until it exists the layer below shows the reused image */
 const mbgx=(k,fb)=>GH?`--im:url('img/menu/b_m_${k}.jpg'),url('${mimg(fb)}');--pc:url('img/menu/b_m_${k}.jpg'),url('${mimg(fb,1)}')`:'';
 const mtile=(k,t,en,sub,o)=>{o=o||{};return `<button class="nh-t nm-t ${o.cls||''}" data-k="${k}" style="${mbgx(k,o.img||k)};--bp:${o.bp||'50% 50%'};--a1:${o.a1||'#1c2230'};--a2:${o.a2||'#0b0d10'}"><i class="nh-img"></i>${o.st?'<i class="nm-st"></i>':''}<span class="nh-tx"><small>${en}</small><b>${t}${o.badge?`<u class="nm-nw">${o.badge}</u>`:''}</b>${sub?`<span>${sub}</span>`:''}</span>${o.extra||''}${o.rs||''}<i class="nh-ar">›</i></button>`};
-const MINI={m3:['mini','mM3'],classic:['mini','mClassic'],fb:['mini','mFB'],dle:['mini','mDle'],wr:['mini','mWR'],hell:['mini','mHell'],dorm:['mini','mDorm']};
-const BRAWL={skirm:['battle','mBrawl'],surv:['battle','mSurv'],daily:['battle','mDaily'],tourn:['battle','mTour'],rush:['battle','mRush'],team:['battle','mTB2']};
+const MINI={ww:['adv','mWL'],m3:['mini','mM3'],classic:['mini','mClassic'],fb:['mini','mFB'],dle:['mini','mDle'],wr:['mini','mWR'],hell:['mini','mHell'],dorm:['mini','mDorm']};
+const BRAWL={local:['battle','m2p'],skirm:['battle','mBrawl'],surv:['battle','mSurv'],daily:['battle','mDaily'],tourn:['battle','mTour'],rush:['battle','mRush'],team:['battle','mTB2']};
 function brawlHub(){ROOT='battle';SET('MENU_G','bh');const t=document.getElementById('arTitle');if(t)t.textContent='🗳️ Brawl';
  const MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0),idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
@@ -97,10 +89,27 @@ function brawlHub(){ROOT='battle';SET('MENU_G','bh');const t=document.getElement
    ${tile('tourn','Tournament','TOURNAMENT',sub(()=>G('trMenuSub')(),'สาย 8 / 16 คน ชิงแชมป์'))}
    ${tile('rush','Boss Rush','BOSS RUSH',sub(()=>G('rushMenuSub')(),'สู้บอส 5 ตัวติดกัน'),'','w2')}
    ${tile('opx','ปฏิบัติการ 49','OPERATIONS','Gunsmith · อุปกรณ์ · คาโม · เล่นคนเดียว 1v1–3v3','<em></em>','w2')}
+   ${tile('local','Local Play','LOCAL PLAY','2 คนเครื่องเดียว · เล่นกับเพื่อนบนเครื่องเดียวกัน','','w2')}
   </div>`,bg('bgbattle'));
  w.querySelector('[data-act=back]').onclick=()=>battleHub();
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,'bh');return}
   const k=b.dataset.k;if(k==='opx'){try{window.OPS&&OPS.open()}catch(err){console.warn('ops',err)}return}const m=BRAWL[k];if(m&&!fire(m[0],m[1],'bh'))window.menu('battle')})}
+const CTB={turn:['battle','mCpu'],online:['battle','mNet'],tower:['adv','mTower'],rogue:['adv','mRogue'],auto:['adv','mAuto'],local:['battle','m2p']};
+function cardHub(){ROOT='battle';SET('MENU_G','ctb');const t=document.getElementById('arTitle');if(t)t.textContent='🃏 Card turn base';
+ const sub=(f,d)=>{try{return f()}catch(e){return d}};
+ const tw=sub(()=>G('towerBest')(),0),ab=sub(()=>G('acBest')(),0);
+ const w=hubWrap('mini',`
+  <div class="nm-top"><button type="button" class="nm-back" data-act="back">‹ แบทเทิล</button><p class="nm-ti">🃏 Card turn base</p><span class="nm-sp"></span></div>
+  <section class="nh-sec"><div class="nh-grid nh-b nh-adv" style="--n:6">
+   ${tile('turn','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
+   ${tile('online','ออนไลน์','ONLINE','2 เครื่อง · การ์ด · Brawl · ฟุตบอล · ใช้โค้ดห้อง')}
+   ${tile('tower','Tower','TOWER','ไต่ไปเรื่อยๆ · สูงสุด '+(tw?'ชั้น '+tw:'-'))}
+   ${tile('rogue','Roguelite','ROGUELITE','ผจญภัย 3 ชั้น อีเวนต์ ร้าน ไอเทม')}
+   ${tile('auto','Auto Battle','AUTO BATTLE','จัดทีมแล้วให้สู้เอง · สถิติ '+(ab?'รอบ '+ab:'-'))}
+   ${tile('local','Local Play','LOCAL PLAY','2 คนเครื่องเดียว')}
+  </div></section>`,bg('bgbattle'));
+ w.querySelector('[data-act=back]').onclick=()=>battleHub();
+ w.querySelectorAll('.nh-t').forEach(b=>b.onclick=()=>{const m=CTB[b.dataset.k];if(m&&!fire(m[0],m[1],'ctb'))window.menu('battle')})}
 function miniHub(){ROOT='battle';SET('MENU_G','mini');const t=document.getElementById('arTitle');if(t)t.textContent='🎮 มินิเกม';
  const sv=(()=>{try{return G('svList')()}catch(e){return[]}})(),has=k=>sv.some(x=>x[0]===k);
  const arc=(()=>{try{const a=G('PSS'),b=G('BAS');return !!((a&&a.me!=null)||(b&&b.me!=null))}catch(e){return false}})();
@@ -109,7 +118,8 @@ function miniHub(){ROOT='battle';SET('MENU_G','mini');const t=document.getElemen
   <div class="nm-top"><button type="button" class="nm-back" data-act="back">‹ แบทเทิล</button><p class="nm-ti">🎮 มินิเกม</p><span class="nm-sp"></span></div>
   <p class="nh-h nm-h">🕹️ ARCADE</p>
   <div class="nm-g">
-   ${mtile('m3','เรียงแถว 49','MATCH-3','จับคู่ 3 เม็ด · Time Attack · Boss',{img:'ww',bp:'50% 92%',badge:'ใหม่',a1:'#0e3a5f',a2:'#1a1040',cls:'nm-w'})}
+   ${mtile('m3','เรียงแถว 49','MATCH-3','จับคู่ 3 เม็ด · Time Attack · Boss',{img:'ww',bp:'50% 92%',badge:'ใหม่',a1:'#0e3a5f',a2:'#1a1040'})}
+   ${mtile('ww','วอร์ดวน 49','MATCH-3 ROGUELITE','จับคู่ 3 · 3 ชั้น · อัปเกรดถาวร',{img:'ww',bp:'40% 30%',a1:'#2a1a4a',a2:'#0b0d10'})}
    ${mtile('classic','Arcade คลาสสิก','CLASSIC ARCADE',arc?'▶️ มีเล่นต่อ':'',{img:'rush',a1:'#5b1030',a2:'#1b0b1c',cls:'nm-w cs',extra:`<span class="nh-ch"><span data-go="classic|mPen">🥅 Penalty Showdown</span><span data-go="classic|mBrk">🧱 Boss Assault</span></span>`})}
   </div>
   <p class="nh-h nm-h">⚽ กีฬา</p>
@@ -194,6 +204,7 @@ window.menu=function(g){const ar=document.getElementById('arena');ar&&ar.classLi
  if(tg==='story')return storyHub();
  if(tg==='mini')return miniHub();
  if(tg==='bh')return brawlHub();
+ if(tg==='ctb')return cardHub();
  if(tg==='classic'){const r=orig.apply(this,arguments);const bk=document.getElementById('mBack');if(bk){bk.textContent='‹ มินิเกม';bk.onclick=()=>miniHub()}return r}
  return battleHub()};
 try{menu=window.menu}catch(e){}
@@ -208,8 +219,8 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
 window.NH={brawl:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();brawlHub()},go:goId,mini:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub()},battle:()=>{document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
 const s=document.createElement('style');s.textContent=`
 #arena.nh-on .ar-body{padding:0}
-.nh{position:relative;min-height:100%;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif}
-.nh-bg{position:absolute;inset:0;background-image:var(--im);background-position:center;background-size:cover;filter:brightness(.35) saturate(.8)}.nh-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0d10aa,#0b0d10 85%)}
+.nh{position:relative;flex:none;align-self:stretch;width:100%;min-height:100%;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif;background:#0b0d10}
+.nh-bg{position:absolute;left:0;right:0;top:0;height:min(100%,max(720px,100vh));background-image:var(--im);background-position:center top;background-size:cover;filter:brightness(.38) saturate(.85);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}.nh-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0d1099,#0b0d1000 70%)}.nh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:min(40%,420px);pointer-events:none;background:linear-gradient(180deg,#0b0d1000,#14110c 70%,#0b0d10)}.nh>.nh-in{z-index:1}
 .nh-in{position:relative;padding:12px 12px 90px;max-width:1100px;margin:0 auto}
 .nh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nh-t{position:relative;overflow:hidden;border:1px solid #ffffff1a;background:#15181c;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;display:flex;align-items:flex-end;border-radius:4px;min-height:118px}
@@ -250,6 +261,12 @@ const s=document.createElement('style');s.textContent=`
 .nh-t.mg .nh-ch{position:relative;left:auto;right:auto;bottom:auto;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 12px}
 @media(min-width:760px){.nh-t.mg{grid-column:span 2;min-height:300px}.nh-t.mg .nh-img{background-image:var(--im);background-position:50% 55%}}
 .nh-gh{grid-column:1/-1;margin:12px 2px 0}
+.nh-sec{margin:0 0 6px}.nh-sh{display:flex;align-items:center;gap:8px;margin:20px 2px 10px}.nh-sh span{font-size:15px}.nh-sh b{font-family:"Kanit",sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;color:#eef1f4}.nh-sh small{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.22em;color:var(--g49a,#f2a93b);opacity:.85}.nh-sh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--g49a,#f2a93b) 55%,transparent),transparent)}
+.nh-sec .nh-grid{grid-template-columns:1fr 1fr}.nh-sec .nh-t{min-height:132px}.nh-sec .nh-t.d2,.nh-sec .nh-t.wb{grid-column:1/-1}.nh-sec .nh-fit>.nh-t:last-child:nth-child(odd),.nh-sec .nh-adv>.nh-t:last-child:nth-child(odd){grid-column:1/-1}
+.nh-sec .nh-fight .nh-t.d2{min-height:170px}.nh-sec .nh-one .nh-t{min-height:170px}
+@media(min-width:760px){.nh-sec .nh-grid{gap:10px}.nh-sec .nh-fight{grid-template-columns:repeat(4,1fr)}.nh-sec .nh-two{grid-template-columns:1fr 1fr}.nh-sec .nh-adv{grid-template-columns:repeat(3,1fr)}.nh-sec .nh-one{grid-template-columns:1fr}.nh-sec .nh-fit{grid-template-columns:repeat(var(--n,4),1fr)}
+ .nh-sec .nh-t.d2{grid-column:span 2}.nh-sec .nh-two .nh-t.d2,.nh-sec .nh-one .nh-t.wb{grid-column:auto}.nh-sec .nh-fight .nh-t{min-height:280px}.nh-sec .nh-adv .nh-t{min-height:210px}.nh-sec .nh-one .nh-t{min-height:230px}.nh-sec .nh-two .nh-t,.nh-sec .nh-fit .nh-t{min-height:160px}.nh-sec .nh-adv>.nh-t:last-child:nth-child(odd),.nh-sec .nh-fit>.nh-t:last-child:nth-child(odd){grid-column:auto}
+ .nh-sec .nh-fit .nh-t:last-child:nth-child(odd){grid-column:auto}.nh-sec .nh-t.cs .nh-ch{left:auto;right:auto;position:relative;flex-direction:row;padding:0 12px 12px}}
 .nh-t.sm{min-height:104px}.nh-t.w2,.nh-t.w3{grid-column:1/-1}
 .nh-t.cs{flex-direction:column;align-items:stretch;justify-content:flex-end}.nh-t.cs .nh-ar{display:none}
 .nh-t.cs .nh-ch{position:relative;left:auto;right:auto;bottom:auto;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}.nh-t.cs .nh-ch span{flex:1 1 auto;justify-content:center}
