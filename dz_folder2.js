@@ -31,8 +31,10 @@ function addDust(n,why){
 }
 const paid=()=>LS.get('dz2_paid',{});
 function pay(key,n){const P=paid();if(P[key])return 0;P[key]=1;LS.set('dz2_paid',P);addDust(n,'dossier');return n}
+/* tolerant match: phone keyboards add capitals / spaces / full-width characters */
+function codeOK(v){const t=String(v||'').normalize('NFKC').replace(/[\u200b-\u200f\u2060\ufeff\s\-_.·]/g,'').toLowerCase();return t===CODE}
 function tryCode(v,fromEl){
- if(String(v||'').trim().toLowerCase()!==CODE)return false;
+ if(!codeOK(v))return false;
  LS.set('dz2_all',true);
  const el=fromEl||document.querySelector('#stage .dz2');
  if(el){toast(el,'รหัสถูกต้อง · ปลดล็อกทุกแฟ้มและทุกบรรทัดที่ถูกปกปิด');const c=CTX.get(el);
@@ -265,11 +267,11 @@ function tabs(el,p,c){
    return '<button type="button" class="dz2-row'+(g.open?' open':'')+'" data-k="'+x.key+'"'+(g.open?'':' aria-disabled="true"')+'><div class="dz2-stamp2">'+x.tag+'</div><div><b>'+x.en+'</b><small>'+x.th+'</small>'+
    (g.open?'<em>CLEARED · เปิดอ่าน ▸</em>'+(x.key==='psych'&&!allOpen()&&!c.special?'<div class="dz2-prog"><i style="width:'+Math.min(100,Math.round(100*(g.raw||0)/14))+'%"></i></div><small>ชั้น '+((g.raw||0)>=14?3:(g.raw||0)>=10?2:1)+'/3 · ปลดผนึกลับที่ 14 แต้ม ('+Math.min(g.raw||0,14)+'/14)</small>':''):'<div class="dz2-prog"><i style="width:'+pc+'%"></i></div><em>LOCKED · '+g.have+'/'+g.need+' · '+x.what+'</em>')+'</div></button>'}).join('')+
   '<p class="dz2-hint">สิทธิ์เปิดอ่านได้จากผลเล่นจริง — ชนะ Brawl · เก็บมาสเตอรี · เล่นกับคู่หู/คู่ปรับของตัวละครนี้ · ปลดล็อกครั้งแรกได้รับฝุ่น ✨</p>'+
-  '<form class="dz2-code" autocomplete="off"><input type="text" inputmode="text" autocapitalize="none" spellcheck="false" placeholder="รหัสลับ" aria-label="รหัสลับ"><button type="submit">ใช้รหัส</button></form>';
+  '<form class="dz2-code" autocomplete="off"><input type="text" inputmode="text" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="รหัสลับ" aria-label="รหัสลับ"><button type="submit">ใช้รหัส</button></form>';
  el.querySelector('.dz-stack').appendChild(tray);
  const tb=document.createElement('button');tb.dataset.p=N;tb.className='dz2-intel';tb.innerHTML='INTEL'+(open?'<i>'+open+'</i>':'');
  nav.appendChild(tb);c.trayIdx=N;
- const cf=tray.querySelector('.dz2-code');if(cf)cf.addEventListener('submit',e=>{e.preventDefault();const i=cf.querySelector('input');if(tryCode(i.value,el))i.value='';else{toast(el,'รหัสไม่ถูกต้อง');i.select()}});
+ const cf=tray.querySelector('.dz2-code');if(cf)cf.addEventListener('submit',e=>{e.preventDefault();const i=cf.querySelector('input');if(tryCode(i.value,el))i.value='';else{const got=String(i.value||'').trim().slice(0,12);toast(el,'รหัสไม่ถูกต้อง'+(got?' · ได้รับ “'+got+'”':''));i.select()}});
  if(!allOpen()){let got=0;have.forEach(x=>{const g=c.gates[x.key];if(g&&g.open&&!c.special)got+=pay('intel|'+p.name+'|'+x.key,15)});if(got)setTimeout(()=>toast(el,'+'+got+' ฝุ่น ✨ · เปิดเอกสาร INTEL'),1800)}
  tray.querySelectorAll('.dz2-row').forEach(r=>r.addEventListener('click',()=>{
   const k=r.dataset.k,g=c.gates[k];
