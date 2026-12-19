@@ -123,6 +123,8 @@ function gunsmith(me,L,lv){const ws=wstats(me,L);if(!ws)return '';const used=Obj
 function open(){css();S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
  S.team=(S.team||[]).filter(i=>RGP[i]&&okP(RGP[i])).slice(0,S.n);if(SEL>=S.n)SEL=0;draw()}
 function draw(){const pool=roster(),rk=rankOf(S.xp),n=S.n,team=S.team,me=RGP[team[SEL]];
+ /* keep scroll positions across re-draws (picking a fighter / weapon / attachment re-renders the whole screen) */
+ const KS=(()=>{const q=x=>arBody.querySelector(x);return q('.opx')?{y:arBody.scrollTop,pk:(q('.opx-pick')||{}).scrollTop||0,ls:(q('.opx-ls')||{}).scrollTop||0,w:(q('.opx-w')||{}).scrollLeft||0}:null})();
  try{arRound.textContent='🎖️ ปฏิบัติการ 49'}catch(e){}
  let body='';
  if(me){const L=ld(me),ws=wstats(me,L),lv=wlv(me.name),nx=wNext(me.name);
@@ -140,6 +142,7 @@ function draw(){const pool=roster(),rk=rankOf(S.xp),n=S.n,team=S.team,me=RGP[tea
   ${body}
   <button class="opx-go" data-v="go" ${team.filter(i=>i!=null).length<n?'disabled':''}>ถัดไป · เพิร์กและโหมด</button>
   <p class="opx-note">ตัว BETA ที่ไม่มีค่าพลังเลือกเล่นไม่ได้ แต่จะเจอเป็นศัตรูได้ · XP อาวุธได้จากทั้ง Skirmish และ Operations</p></div>`);
+ if(KS){const q=x=>arBody.querySelector(x);try{arBody.scrollTop=KS.y;const p=q('.opx-pick');if(p)p.scrollTop=KS.pk;const l=q('.opx-ls');if(l)l.scrollTop=KS.ls;const w=q('.opx-w');if(w)w.scrollLeft=KS.w}catch(e){}}
  arBody.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act(b.dataset.v));
  const qi=arBody.querySelector('#opxQ');if(qi){qi.oninput=()=>{AQ=qi.value;const p=qi.selectionStart;draw();const n=arBody.querySelector('#opxQ');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}}
  const so=arBody.querySelector('#opxSo');if(so)so.onchange=()=>{ASO=so.value;draw()}}
