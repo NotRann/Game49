@@ -44,11 +44,12 @@ function tryCode(v,fromEl){
 let seqBuf='';
 document.addEventListener('keydown',e=>{
  const t=e.target;
- if(t&&t.tagName==='INPUT'&&e.key==='Enter'){if(tryCode(t.value)){t.value=''}return}
+ if(t&&t.tagName==='INPUT'&&e.key==='Enter'){if(!t.closest('.dz2-code'))tryCode(t.value);return}
  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
  if(e.key&&e.key.length===1){seqBuf=(seqBuf+e.key.toLowerCase()).slice(-CODE.length);if(seqBuf===CODE){seqBuf='';tryCode(CODE)}}
 },true);
-document.addEventListener('change',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&tryCode(t.value))t.value=''},true);
+/* never touch the text: the game's own 🔑 box (Dev Console, same code) must still read it */
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&!t.closest('.dz2-code'))tryCode(t.value)},true);
 
 /* ── clearance: earned, not random ── */
 function gate(key,c){
