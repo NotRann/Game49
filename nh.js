@@ -8,7 +8,7 @@ const IMG={brawl:['aad4946f127a9d9de12bf992dfa34a95','d59c5700bc6c84dd0a020dbc46
 const FB={cmd:'quest',team:'brawl',auto:'turn',td:'tower',mini:'mission',tourn:'brawl',rush:'surv',daily:'mission',bnet:'online',local:'turn',mine:'bgbattle',ww:'rogue',beta:'tower',quest:'mission',advc:'mission',codex:'bgstory',patch:'bgbattle'};
 const BP={tourn:'30% 40%',rush:'70% 35%',daily:'50% 70%',bnet:'60% 50%',local:'25% 50%',mine:'75% 60%',ww:'40% 30%',beta:'80% 40%',quest:'20% 60%',advc:'55% 45%',codex:'35% 55%',patch:'65% 65%'};
 const file=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:(IMG[k]?'/_blob/'+IMG[k][pc?1:0]:null);
-const FBG={cardtb:'turn'};
+const FBG={cardtb:'turn',vsbot:'team'};
 const urls=(k,pc)=>[file(k,pc),FBG[k]&&file(FBG[k],pc),!GH&&FB[k]&&file(FB[k],pc)].filter(Boolean).map(u=>`url('${u}')`).join(',');
 const bg=k=>`--im:${urls(k)};--pc:${urls(k,1)}${BP[k]?`;--bp:${BP[k]}`:''}`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -94,14 +94,14 @@ function brawlHub(){ROOT='battle';SET('MENU_G','bh');const t=document.getElement
  w.querySelector('[data-act=back]').onclick=()=>battleHub();
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,'bh');return}
   const k=b.dataset.k;if(k==='opx'){try{window.OPS&&OPS.open()}catch(err){console.warn('ops',err)}return}const m=BRAWL[k];if(m&&!fire(m[0],m[1],'bh'))window.menu('battle')})}
-const CTB={turn:['battle','mCpu'],online:['battle','mNet'],tower:['adv','mTower'],rogue:['adv','mRogue'],auto:['adv','mAuto'],local:['battle','m2p']};
+const CTB={vsbot:['battle','mCpu'],online:['battle','mNet'],tower:['adv','mTower'],rogue:['adv','mRogue'],auto:['adv','mAuto'],local:['battle','m2p']};
 function cardHub(){ROOT='battle';SET('MENU_G','ctb');const t=document.getElementById('arTitle');if(t)t.textContent='🃏 Card turn base';
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
  const tw=sub(()=>G('towerBest')(),0),ab=sub(()=>G('acBest')(),0);
  const w=hubWrap('mini',`
   <div class="nm-top"><button type="button" class="nm-back" data-act="back">‹ แบทเทิล</button><p class="nm-ti">🃏 Card turn base</p><span class="nm-sp"></span></div>
   <section class="nh-sec"><div class="nh-grid nh-b nh-adv" style="--n:6">
-   ${tile('turn','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
+   ${tile('vsbot','Versus Bot','VERSUS','สู้กับคอม 1v1–3v3 · เทิร์นเบส')}
    ${tile('online','ออนไลน์','ONLINE','2 เครื่อง · การ์ด · Brawl · ฟุตบอล · ใช้โค้ดห้อง')}
    ${tile('tower','Tower','TOWER','ไต่ไปเรื่อยๆ · สูงสุด '+(tw?'ชั้น '+tw:'-'))}
    ${tile('rogue','Roguelite','ROGUELITE','ผจญภัย 3 ชั้น อีเวนต์ ร้าน ไอเทม')}
