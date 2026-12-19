@@ -80,3 +80,7 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
 /* AN-94: hyperburst (2 rounds, very fast) with selectable full-auto */
 (function(D){if(!D||!D.SUBS||D.SUBS.ar.hb)return;D.SUBS.ar.hb=['Hyperburst','ยิงชุด 2 นัดเร็วมาก · กด B สลับเป็นอัตโนมัติได้',{burst:2,hyper:1,acc:12}];
  D.WP.forEach(w=>{if(w[2]==='ar'&&/^AN-94 \(MW19\)/.test(w[0]))w[3]='hb'})})(window.OPX_DATA);
+
+/* Warlord is a shotgun (MW4), not an assault rifle */
+(function(){const D=window.OPX_DATA;if(!D||!D.WP)return;const i=D.WP.findIndex(w=>w[0]==='Warlord'&&w[2]==='ar');if(i<0)return;
+ D.WP[i]=['Warlord','MW4','sg','au',130,105,8,10,2.7,3,'Warlord'];D.WREN=D.WREN||{};D.WREN['ar|Warlord']='sg|Warlord'})();
