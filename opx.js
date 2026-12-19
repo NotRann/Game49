@@ -332,7 +332,7 @@ function step(B,dt){const O=B.ops;O.t+=dt;O.bt=(O.bt||0)-dt;if(O.bt<=0){O.bt=.2;
 /* ---------- hooks ---------- */
 let OPS_IDS='';const _fight=brFight;brFight=function(ids,o){/* Ops only for the exact lineup launched from Operations; any other match turns it off */
  if(window.OPS_ON&&(!Array.isArray(ids)||ids.slice().sort((a,b)=>a-b).join(',')!==OPS_IDS||(o&&(o.tour||o.rush||o.surv||o.daily||o.net))))window.OPS_ON=0;
- const r=_fight.apply(this,arguments);try{const B=BR;if(window.OPS_ON&&B&&!B.sim&&!B.replay&&!B.ops)setup(B)}catch(e){console.warn('ops setup',e)}return r};
+ const r=_fight.apply(this,arguments);setTimeout(fieldCheck,4500);setTimeout(fieldCheck,9000);try{const B=BR;if(window.OPS_ON&&B&&!B.sim&&!B.replay&&!B.ops)setup(B)}catch(e){console.warn('ops setup',e)}return r};
 const _step=brStep;brStep=function(dt){const r=_step.apply(this,arguments);try{const B=BR;if(B&&B.ops&&!B.over)step(B,dt)}catch(e){console.warn('ops step',e)}return r};
 const _dmg=brDmg;brDmg=function(src,tgt,amt,kind,o={}){const B=BR;
  if(B&&B.ops&&src&&tgt&&src!==tgt&&src.s!==tgt.s&&tgt.hp>0&&kind!=='self'){
@@ -353,7 +353,15 @@ const _dmg=brDmg;brDmg=function(src,tgt,amt,kind,o={}){const B=BR;
     if(M.dbl){const a2=Math.round(amt*.6);setTimeout(()=>{try{if(BR===B&&!B.over&&tgt.hp>0&&src.hp>0)brDmg(src,tgt,a2,'hit')}catch(e){}},120)}}}}
  return _dmg.call(this,src,tgt,amt,kind,o)};
 /* statuses applied by allies → mark for combos */
-const _draw=brDraw;brDraw=function(){const B0=BR;let keep=null;if(B0&&B0.ops&&B0.obs){keep=B0.obs;B0.obs=keep.filter(o=>!o.mat&&!o.xdep)}let r;try{r=_draw.apply(this,arguments)}finally{if(keep)B0.obs=keep}try{const B=BR;if(B&&B.ops&&B.cx)draw2(B)}catch(e){}return r};
+/* field diagnostics: if the arena can't draw, say why on screen (screenshot-able) instead of staying blank */
+let DIAG_T=0;function diag(msg){if(DIAG_T&&Date.now()-DIAG_T<4000)return;DIAG_T=Date.now();try{let d=document.getElementById('g49diag');if(!d){d=document.createElement('div');d.id='g49diag';d.style.cssText='position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 64px);z-index:99999;background:#7f1d1d;color:#fff;font:12px/1.4 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;pointer-events:auto';d.onclick=()=>d.remove();document.body.appendChild(d)}d.textContent='⚠ แจ้ง Rann (แคปจอนี้): '+msg+'\n'+navigator.userAgent.replace(/^Mozilla\/5.0 /,'').slice(0,90)}catch(e){}}
+window.G49DIAG=diag;
+function fieldCheck(){const B=BR;if(!B||B.over)return;const c=document.getElementById('brC'),r=c&&c.getBoundingClientRect();const bad=[];
+ if(!c)bad.push('no #brC');else{if(!c.isConnected)bad.push('canvas detached');if(r.width<20||r.height<20)bad.push(`size ${Math.round(r.width)}x${Math.round(r.height)}`);if(!c.width||!c.height)bad.push(`buffer ${c.width}x${c.height}`);const cs=getComputedStyle(c);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)bad.push(`css ${cs.display}/${cs.visibility}/${cs.opacity}`)}
+ if(!B.cx)bad.push('no 2d context (canvas memory?)');else if(B.cv&&B.cv!==c)bad.push('drawing to another canvas');
+ if(B.cx&&B.cv){try{const p=B.cx.getImageData(Math.floor(B.cv.width/2),Math.floor(B.cv.height/2),1,1).data;if(p[3]===0)bad.push('canvas empty after draw')}catch(e){}}
+ if(bad.length)diag('field: '+bad.join(' · ')+` · W=${BR_W} map=${B.map} mode=${B.mode||'-'} ops=${window.OPS_ON?1:0}`)}
+const _draw=brDraw;brDraw=function(){const B0=BR;let keep=null;if(B0&&B0.ops&&B0.obs){keep=B0.obs;B0.obs=keep.filter(o=>!o.mat&&!o.xdep)}let r;try{r=_draw.apply(this,arguments)}catch(e){diag('draw: '+(e&&e.message||e)+' @ '+String(e&&e.stack||'').split('\n').slice(0,2).join(' | '))}finally{if(keep)B0.obs=keep}try{const B=BR;if(B&&B.ops&&B.cx)draw2(B)}catch(e){}return r};
 function matDraw(x,o,B){const m=o.mat;x.save();
  if(o.r){/* barrel */x.fillStyle='#b91c1c';x.beginPath();x.arc(o.x,o.y,o.r,0,6.3);x.fill();x.strokeStyle='#7f1d1d';x.lineWidth=2;x.stroke();x.beginPath();x.arc(o.x,o.y,o.r*.55,0,6.3);x.stroke();x.fillStyle='#fde68a';x.font='9px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('⚠',o.x,o.y);x.restore();return}
  const x0=o.x-o.w/2,y0=o.y-o.h/2;
