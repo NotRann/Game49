@@ -27,8 +27,8 @@ function tri(x,img,s,d){// affine-map triangle s (src px) → d (dst px)
  x.save();x.beginPath();x.moveTo(P0[0],P0[1]);x.lineTo(P1[0],P1[1]);x.lineTo(P2[0],P2[1]);x.closePath();x.clip();x.transform(a,b,c,dd,e,f);x.drawImage(img,0,0);x.restore()}
 function warp(x,img,q,N=6){const W=img.width,H=img.height,M=homo(q),qp=(_,u,v)=>M(u,v);// subdivided projective → affine tiles
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,v0=j/N,v1=(j+1)/N,s=[[u0*W,v0*H],[u1*W,v0*H],[u1*W,v1*H],[u0*W,v1*H]],d=[qp(q,u0,v0),qp(q,u1,v0),qp(q,u1,v1),qp(q,u0,v1)];
-  const pad=(p,c)=>{const dx=p[0]-c[0],dy=p[1]-c[1],l=Math.hypot(dx,dy)||1;return [p[0]+dx/l*1.2,p[1]+dy/l*1.2]},cx=(d[0][0]+d[2][0])/2,cy=(d[0][1]+d[2][1])/2,dp=d.map(p=>pad(p,[cx,cy]));
-  tri(x,img,[s[0],s[1],s[2]],[dp[0],dp[1],dp[2]]);tri(x,img,[s[0],s[2],s[3]],[dp[0],dp[2],dp[3]])}}
+  /* exact corners: tri() grows only its clip, so neighbouring tiles overlap with identical pixels (no doubled or sheared text) */
+  tri(x,img,[s[0],s[1],s[2]],[d[0],d[1],d[2]]);tri(x,img,[s[0],s[2],s[3]],[d[0],d[2],d[3]])}}
 function affine(x,img,q){const [a,b,,d]=q,w=img.width,h=img.height;x.save();x.transform((b[0]-a[0])/w,(b[1]-a[1])/w,(d[0]-a[0])/h,(d[1]-a[1])/h,a[0],a[1]);x.drawImage(img,0,0);x.restore()}
 /* colour work done per pixel: iOS Safari ignores CanvasRenderingContext2D.filter */
 function tone(img,w,h,mode,yb=.18){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
@@ -64,6 +64,7 @@ function grit(){const c=document.createElement('canvas');c.width=c.height=220;co
 
 function mount(I,opts){if(!I||I.dataset.tt)return false;I.dataset.tt=1;css();I.classList.add('tt');const k=pickScene();load(k).then(()=>start(I,opts||{},k)).catch(()=>{I.dataset.tt='';opts&&opts.fallback&&opts.fallback()});return true}
 
+const NVQ=[],TQ=[];
 const TMP=document.createElement('canvas'),TX=TMP.getContext('2d');
 function blendWarp(x,img,q,N,op){const M=x.getTransform(),cw=x.canvas.width,ch=x.canvas.height;if(TMP.width!==cw||TMP.height!==ch){TMP.width=cw;TMP.height=ch}
  const P=q.map(([a,b])=>[M.a*a+M.c*b+M.e,M.b*a+M.d*b+M.f]),x0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[0])))-2),y0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[1])))-2),x1=Math.min(cw,Math.ceil(Math.max(...P.map(p=>p[0])))+2),y1=Math.min(ch,Math.ceil(Math.max(...P.map(p=>p[1])))+2);if(x1<=x0||y1<=y0)return;
@@ -84,7 +85,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  const cache={};const pic=u=>{if(!u)return null;if(cache[u])return cache[u].complete&&cache[u].naturalWidth?cache[u]:null;const i=new Image();i.decoding='async';i.src=u;cache[u]=i;return null};
  const call=p=>{try{return (typeof DZ!=='undefined'&&DZ.call&&DZ.call(p))||''}catch(e){return ''}};
  /* screen + polaroid offscreen */
- const SW=420,SH=300,SR=2,sc=document.createElement('canvas');sc.width=SW*SR;sc.height=SH*SR;const s=sc.getContext('2d');
+ const SW=420,SH=300,SR=3,sc=document.createElement('canvas');sc.width=SW*SR;sc.height=SH*SR;const s=sc.getContext('2d');
  const pc=document.createElement('canvas');pc.width=240;pc.height=300;const pg=pc.getContext('2d');
  const grain=document.createElement('canvas');grain.width=grain.height=192;{const g=grain.getContext('2d'),d=g.createImageData(192,192);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)}
  const dust=[];for(let i=0;i<60;i++)dust.push({x:Math.random(),y:Math.random(),z:0.3+Math.random(),p:Math.random()*6.3});
@@ -95,17 +96,17 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
   const on=Math.min(1,age/0.18),flick=age<0.18?(Math.random()<0.5?0.4:1):1;s.globalAlpha=on*flick;
   const im=pic(p.img);
   s.fillStyle='rgba(159,211,106,.08)';s.fillRect(0,0,SW,SH);
-  if(im){p._nv=p._nv||tone(im,300,380,'nv');s.drawImage(p._nv,18,18,150,190)}
+  if(im){if(!p._nv){p._nv=tone(im,450,570,'nv');NVQ.push(p);while(NVQ.length>4){const q=NVQ.shift();if(q._nv){q._nv.width=q._nv.height=0;delete q._nv}}};s.drawImage(p._nv,18,18,150,190)}
   s.strokeStyle='rgba(159,211,106,.75)';s.lineWidth=2;s.strokeRect(18,18,150,190);
   s.fillStyle='#b6ea86';s.font='700 30px "Oswald",system-ui,sans-serif';s.textBaseline='top';s.fillText((call(p)||'—').toUpperCase().slice(0,12),184,20);
-  s.font='500 15px "Kanit",system-ui,sans-serif';s.fillStyle='rgba(182,234,134,.75)';s.fillText(String(p.name||'').split(' ')[0],184,58);
-  (p.s||[]).slice(0,5).forEach((v,k)=>{const y=96+k*22,w=Math.max(0,Math.min(1,v/5));s.fillStyle='rgba(182,234,134,.65)';s.font='600 12px ui-monospace,Menlo,monospace';s.fillText(SNM[k],184,y-1);s.fillStyle='rgba(159,211,106,.18)';s.fillRect(224,y,170,10);s.fillStyle='#9fd36a';s.fillRect(224,y,170*Math.min(1,w*Math.min(1,age/0.6)),10)});
-  s.font='600 12px ui-monospace,Menlo,monospace';s.fillStyle='rgba(182,234,134,.6)';s.fillText(`PCM-49 · FILE ${String((ci%people.length)+1).padStart(2,'0')}/${people.length}`,18,222);
-  s.fillText('● LINK',SW-80,222);s.fillStyle='rgba(159,211,106,.12)';s.fillRect(0,(t*90)%SH,SW,18);
-  s.globalAlpha=1;for(let y=0;y<SH;y+=2.5){s.fillStyle='rgba(0,0,0,.12)';s.fillRect(0,y,SW,1)}}
+  s.font='500 18px "Kanit",system-ui,sans-serif';s.fillStyle='rgba(182,234,134,.8)';s.fillText(String(p.name||'').split(' ')[0],184,56);
+  (p.s||[]).slice(0,5).forEach((v,k)=>{const y=96+k*22,w=Math.max(0,Math.min(1,v/5));s.fillStyle='rgba(182,234,134,.8)';s.font='700 14px ui-monospace,Menlo,monospace';s.fillText(SNM[k],184,y-3);s.fillStyle='rgba(159,211,106,.18)';s.fillRect(224,y,170,10);s.fillStyle='#9fd36a';s.fillRect(224,y,170*Math.min(1,w*Math.min(1,age/0.6)),10)});
+  s.font='700 14px ui-monospace,Menlo,monospace';s.fillStyle='rgba(182,234,134,.75)';s.fillText(`PCM-49 · FILE ${String((ci%people.length)+1).padStart(2,'0')}/${people.length}`,18,222);
+  s.fillText('● LINK',SW-86,222);s.fillStyle='rgba(159,211,106,.05)';s.fillRect(0,(t*90)%SH,SW,26);
+  s.globalAlpha=1;s.setTransform(1,0,0,1,0,0);s.fillStyle='rgba(0,0,0,.09)';for(let y=0;y<SH*SR;y+=SR*3)s.fillRect(0,y,SW*SR,SR)}
  function drawPol(t){pg.fillStyle='#d9d4c7';pg.fillRect(0,0,240,300);const u=photos.length?photos[pi%photos.length]:null,im=pic(u);
   const pu=photos.length>1?photos[(pi-1+photos.length)%photos.length]:null;if(pu&&TONE[pu]&&t-pT<1.2)pg.drawImage(TONE[pu],0,0);
-  if(im){const tc=TONE[u]||(TONE[u]=tone(im,240,300,'sepia',.12));pg.globalAlpha=Math.min(1,(t-pT)/1.2);pg.drawImage(tc,0,0);pg.globalAlpha=1}}
+  if(im){const tc=TONE[u]||(TONE[u]=tone(im,240,300,'sepia',.12),TQ.push(u),TQ.length>4&&(()=>{const k=TQ.shift();if(TONE[k]&&k!==u){TONE[k].width=TONE[k].height=0;delete TONE[k]}})(),TONE[u]);pg.globalAlpha=Math.min(1,(t-pT)/1.2);pg.drawImage(tc,0,0);pg.globalAlpha=1}}
  const TONE={};
  /* layout */
  let W=0,H=0,dpr=1,S=1,OX=0,OY=0;
@@ -177,7 +178,9 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
   g=x.createRadialGradient(W/2,H*0.55,Math.min(W,H)*0.3,W/2,H*0.55,Math.max(W,H)*0.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.72)');x.fillStyle=g;x.fillRect(0,0,W,H);
   if(!RM&&slow<20){x.globalAlpha=0.05;x.globalCompositeOperation='overlay';const ox=Math.random()*192,oy=Math.random()*192;const pat=x.createPattern(grain,'repeat');x.translate(-ox,-oy);x.fillStyle=pat;x.fillRect(ox,oy,W,H);x.setTransform(dpr,0,0,dpr,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1}
  }
- function stop(){cancelAnimationFrame(raf);removeEventListener('resize',ro);removeEventListener('deviceorientation',ori)}
+ function stop(){cancelAnimationFrame(raf);removeEventListener('resize',ro);removeEventListener('deviceorientation',ori);
+  /* iOS caps total canvas memory per page: free everything the title used so later screens (the arena) can draw */
+  try{[cv,TMP,sc,pc,cardL].forEach(c=>{if(c){c.width=c.height=0}});cardL=null;NVQ.forEach(q=>{if(q._nv){q._nv.width=q._nv.height=0;delete q._nv}});NVQ.length=0;Object.keys(TONE).forEach(k=>{TONE[k].width=TONE[k].height=0;delete TONE[k]});TQ.length=0}catch(e){}}
  raf=requestAnimationFrame(frame);people.slice(0,2).forEach(p=>pic(p.img));photos.slice(0,2).forEach(pic)}
 window.G49TITLE={mount,load};
 try{load()}catch(e){}

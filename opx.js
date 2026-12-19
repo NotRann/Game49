@@ -120,7 +120,7 @@ function gunsmith(me,L,lv){const ws=wstats(me,L);if(!ws)return '';const used=Obj
   <div class="opx-slots">${Object.keys(D.SLOTN).map(s=>{const i=L.att[s],a=i!=null?D.A[s][i]:null;return `<button class="opx-slt${OPEN===s?' on':''}${a?' eq':''}" data-v="sl:${s}"><small>${E(D.SLOTN[s])}</small><b>${a?E(a[0].split(' / ')[0]):'—'}</b></button>`}).join('')}</div>`;
  if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=lv<a[4],full=L.att[OPEN]==null&&used>=D.MAXATT;return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full?' lk':''}" data-v="${lk||full?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}</b><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small></span><em>${lk?'🔒 Lv '+a[4]:full?'เต็ม 5/5':''}</em></button>`}).join('')}</div>`;
  return h}
-function open(){css();window.OPS_ON=1;S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
+function open(){css();S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
  S.team=(S.team||[]).filter(i=>RGP[i]&&okP(RGP[i])).slice(0,S.n);if(SEL>=S.n)SEL=0;draw()}
 function draw(){const pool=roster(),rk=rankOf(S.xp),n=S.n,team=S.team,me=RGP[team[SEL]];
  try{arRound.textContent='🎖️ ปฏิบัติการ 49'}catch(e){}
@@ -166,7 +166,7 @@ function act(v){const [a,b,c]=v.split(':');const me=RGP[S.team[SEL]];
 function launch(){const n=S.n,mine=S.team.slice(0,n);if(mine.some(i=>i==null))return;
  const pool=RGP.map((p,i)=>[p,i]).filter(([p,i])=>p&&p.img&&!p.npc&&!mine.includes(i)&&(p.s||isBeta(p))&&!p.codeOnly);
  const foes=[];while(foes.length<n&&pool.length){const k=Math.floor(Math.random()*pool.length);foes.push(pool.splice(k,1)[0][1])}
- BR_N=n;window.OPS_ON=1;try{brIntro(mine.concat(foes))}catch(e){console.warn('ops intro',e)}}
+ BR_N=n;window.OPS_ON=1;OPS_IDS=mine.concat(foes).slice().sort((a,b)=>a-b).join(',');try{brIntro(mine.concat(foes))}catch(e){console.warn('ops intro',e)}}
 
 /* ---------- match setup ---------- */
 function aiLoad(p,rk){const c=wclass(p),cap=Math.max(3,Math.min(28,rk+2)),pool=cl=>WP.filter(w=>(Array.isArray(cl)?cl.includes(w[2]):w[2]===cl)&&w[9]<=cap);
@@ -330,7 +330,9 @@ function step(B,dt){const O=B.ops;O.t+=dt;O.bt=(O.bt||0)-dt;if(O.bt<=0){O.bt=.2;
  O.mn=O.mn.filter(m=>{if(m.arm>0){m.arm-=dt;return true}const r=m.k==='claymore'?55:42;const e=foesOf(B,m.o).find(e=>hyp(e.x-m.x,e.y-m.y)<r);if(!e)return true;boom(B,m.o,m.x,m.y,r+10,m.k==='claymore'?150:120);return false})}
 
 /* ---------- hooks ---------- */
-const _fight=brFight;brFight=function(ids,o){const r=_fight.apply(this,arguments);try{const B=BR;if(window.OPS_ON&&B&&!B.sim&&!B.replay&&!B.ops)setup(B)}catch(e){console.warn('ops setup',e)}return r};
+let OPS_IDS='';const _fight=brFight;brFight=function(ids,o){/* Ops only for the exact lineup launched from Operations; any other match turns it off */
+ if(window.OPS_ON&&(!Array.isArray(ids)||ids.slice().sort((a,b)=>a-b).join(',')!==OPS_IDS||(o&&(o.tour||o.rush||o.surv||o.daily||o.net))))window.OPS_ON=0;
+ const r=_fight.apply(this,arguments);try{const B=BR;if(window.OPS_ON&&B&&!B.sim&&!B.replay&&!B.ops)setup(B)}catch(e){console.warn('ops setup',e)}return r};
 const _step=brStep;brStep=function(dt){const r=_step.apply(this,arguments);try{const B=BR;if(B&&B.ops&&!B.over)step(B,dt)}catch(e){console.warn('ops step',e)}return r};
 const _dmg=brDmg;brDmg=function(src,tgt,amt,kind,o={}){const B=BR;
  if(B&&B.ops&&src&&tgt&&src!==tgt&&src.s!==tgt.s&&tgt.hp>0&&kind!=='self'){
