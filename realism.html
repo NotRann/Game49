@@ -128,7 +128,7 @@ svg.ic{display:inline-block;vertical-align:-3px;flex:none}#cond span svg{margin-
 <div class="scr" id="sPk"><div class="box"><small class="k">REALISM · เพิร์ก</small><h1>เลือกเพิร์ก 3 ช่อง</h1>
 <p>ช่อง 1 ใช้ได้ทันที ช่อง 2 ปลดล็อกที่ <b id="u2">0:45</b> ช่อง 3 ปลดล็อกที่ <b id="u3">1:40</b> ของแมตช์ เลือกช่องละ 1 ตัว</p>
 <div class="pcols" id="pcols"></div>
-<div class="opt"><label><input type="checkbox" id="oSnd" checked>เสียง</label><label><input type="checkbox" id="oBlood" checked>เลือด</label><label><input type="checkbox" id="oLight" checked>แสงแฟลช</label><label><input type="checkbox" id="oAssist" checked>เล็งช่วย</label><label><input type="checkbox" id="oAuto" checked>ยิงอัตโนมัติ</label><label><input type="checkbox" id="oLeft">มือซ้าย</label><label><input type="checkbox" id="oHap" checked>สั่น</label></div>
+<div class="opt"><label><input type="checkbox" id="oSnd" checked>เสียง</label><label><input type="checkbox" id="oBlood" checked>เลือด</label><label><input type="checkbox" id="oLight" checked>แสงแฟลช</label><label><input type="checkbox" id="oAssist" checked>เล็งช่วย</label><label><input type="checkbox" id="oAuto" checked>ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)</label><label><input type="checkbox" id="oLeft">มือซ้าย</label><label><input type="checkbox" id="oHap" checked>สั่น</label></div>
 <div class="row2"><button class="btn" id="bRnd">🎲 สุ่ม</button><button class="btn" id="bBk">‹ กลับ</button><button class="btn pri" id="bGo">ลงสนาม</button></div>
 <div class="keys" id="kh"><kbd>WASD</kbd> เดิน · เมาส์ เล็ง/ยิง · เมาส์ขวา ซูม (ซุ่มยิง) · <kbd>R</kbd> รีโหลด · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> หลัก/รอง/มีด · <kbd>Q</kbd> สลับล่าสุด · <kbd>E</kbd> เก็บ · <kbd>G</kbd> ระเบิด · <kbd>T</kbd> ยุทธวิธี · <kbd>F</kbd> สนาม · <kbd>X</kbd> สตรีค (เล็งด้วยเมาส์)<br>ล้อรักษา: <b>ค้าง</b> <kbd>H</kbd>/<kbd>C</kbd> แล้วเลื่อนเมาส์เลือก ปล่อยเพื่อใช้ · แตะเร็ว = รักษาอัตโนมัติ · ทางลัด <kbd>4</kbd> ผ้าพันแผล <kbd>5</kbd> ห้ามเลือดหนัก <kbd>6</kbd> เฝือก <kbd>7</kbd> ยาแก้ปวด <kbd>8</kbd> IFAK</div></div></div>
 <div id="buy"></div>
@@ -731,7 +731,7 @@ function aimTouch(p,dt,mx,my){let wf=TOUCH.fire;G.lockT=null;const w=gun(p).s,rn
   if(!w.melee&&(o.x<cam.x-20||o.x>cam.x+VW+20||o.y<cam.y-20||o.y>cam.y+VH+20))continue;
   if(d<bd){bd=d;tg=o}}
  if(TOUCH.drag)p.ang=Math.atan2(TOUCH.ay,TOUCH.ax);else if(hyp(mx,my)>.2&&!tg)p.ang=Math.atan2(my,mx);
- if(tg){G.lockT=tg;const ta=Math.atan2(tg.y-p.y,tg.x-p.x);if(opt.assist||(opt.auto&&!TOUCH.drag))p.ang+=angd(ta,p.ang)*Math.min(1,dt*(TOUCH.drag?6:16));if(opt.auto&&Math.abs(angd(ta,p.ang))<.1){wf=1;p.trig=0}}return wf}
+ if(tg){G.lockT=tg;const ta=Math.atan2(tg.y-p.y,tg.x-p.x);if(opt.assist||(opt.auto&&!TOUCH.drag))p.ang+=angd(ta,p.ang)*Math.min(1,dt*(TOUCH.drag?6:16));}return wf}
 function updCam(dt){const p=G.p,sn=['sn','mk'].includes(gun(p).s.c);let lx=0,ly=0;const e=has(p,'eagle')?1.25:1;if(!touch){const k=sn?(mouse.rmb?.5:.22):.07;lx=(mouse.sx-VW/2)*k*2*e;ly=(mouse.sy-VH/2)*k*2*e}else{const k=(sn?(TOUCH.zoom?300:120):60)*e;lx=Math.cos(p.ang)*k;ly=Math.sin(p.ang)*k}
  const tx=clamp(p.x+lx-VW/2,0,W-VW),ty=clamp(p.y+ly-VH/2,0,H-VH),f=1-Math.pow(.00002,dt);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;mouse.x=mouse.sx+cam.x;mouse.y=mouse.sy+cam.y}
 function devTick(p){if(!DEVON||p.dead)return;
