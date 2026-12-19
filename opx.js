@@ -93,7 +93,7 @@ function statRow(lab,base,val,max=100,suf=''){const a=Math.min(base,val)/max*100
 let AS='p',AC=null,ASB='',ASEL=null,AQ='',ASO='g',GS=0;
 const MECL=['kn','hv','du','sh','sp'];
 function slotsOf(me){return [['p','หลัก',['ar','br','smg','lmg','mk','sn','sg']],['s','รอง',['hg','ln']],['m','ประชิด',['me']]]}
-const fmOf=w=>{if(!w||w[2]==='me')return '';const X=((D.SUBS[w[2]]||{})[w[3]]||[0,0,{}])[2]||{},b=X.burst||0;return b?'BURST×'+b:(['ar','smg','lmg'].includes(w[2])||(w[2]==='hg'&&w[3]==='au'))?'AUTO':'SEMI'};
+const fmOf=w=>{if(!w||w[2]==='me')return '';if(w[2]==='br')return 'AUTO / SEMI';const X=((D.SUBS[w[2]]||{})[w[3]]||[0,0,{}])[2]||{},b=X.burst||0;return b?(X.hyper?'HYPERBURST×'+b+' / AUTO':'BURST×'+b):(['ar','smg','lmg'].includes(w[2])||(w[2]==='hg'&&w[3]==='au'))?'AUTO':'SEMI'};
 function stat5(w,b){const me=w[2]==='me',f=me?[['ดาเมจ',0],['ความเร็ว',1],['ระยะ',2]]:[['ดาเมจ',4],['RPM',5],['ระยะ',7],['แม็ก',6],['รีโหลด',8,1]];
  const val=(x,k)=>x[2]==='me'?D.MEL[x[3]][k]:x[k];
  return `<div class="opx-n${me?' m':''}">${f.map(([l,k,inv])=>{const v=val(w,k),bv=b&&b[2]===w[2]||b&&(b[2]==='me')===me?val(b,k):v,d=+(v-bv).toFixed(1),g=inv?d<0:d>0;return `<div><b>${v}</b><small>${l}</small><i class="${d?(g?'up':'dn'):''}">${d?(d>0?'+':'')+d:'—'}</i></div>`}).join('')}${fmOf(w)?`<div><b>${fmOf(w)}</b><small>โหมดยิง</small><i></i></div>`:''}</div>`}
