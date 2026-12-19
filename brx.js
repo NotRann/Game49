@@ -107,7 +107,7 @@ function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
  if(!O||!O.kit||!O.reward){alert('Operation ต้องใช้ opx.js เวอร์ชันล่าสุด (v10) · ลองรีเฟรชหน้าแบบล้างแคช');return brPick(back.slice(),1)}
  const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:ids.slice(n).map(i=>O.kit(i,1)),mode:(window.__OPM||{}).k||'tdm',map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev};
  if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='@media(pointer:coarse){html.rlm-on #a49p{display:none!important}}';document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
- let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=3';f.setAttribute('allow','autoplay');
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=6';f.setAttribute('allow','autoplay');
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
  const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
   if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');
@@ -325,7 +325,8 @@ const css=()=>{if(document.getElementById('oph-st'))return;const s=document.crea
 `;document.head.appendChild(s)};
 const E=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function close(){if(root){root.remove();root=null}document.removeEventListener('keydown',kd);kd=null}
-function draw(){if(!root)return;let h='<div class="o-w">';
+let lastV=null;
+function draw(){if(!root)return;const keep=lastV===view?root.scrollTop:0;lastV=view;let h='<div class="o-w">';
  const top=(t,s)=>`<div class="o-top"><button class="o-bk" data-v="bk" aria-label="กลับ">‹</button><div><h1>${t}</h1><div class="o-sub">${s}</div></div></div>`;
  if(view==='hub'){h+=top('OPERATION','สนามรบสมจริง · กระสุนจำกัด · ระบบแพทย์ · ที่กำบังทำลายได้')+
   `<button class="o-big" data-v="qm"><i>⚡</i><span><b>Quick Match</b><small>เลือกโหมดและแผนที่ แล้วลงสนามทันที</small></span></button>
@@ -337,7 +338,7 @@ function draw(){if(!root)return;let h='<div class="o-w">';
   '<div class="o-h">แผนที่</div><div class="o-r">'+MAPS.map(x=>`<button class="o-p${x[0]===selM?' on':''}" data-v="mp:${x[0]}">${x[1]} ${x[0]==='auto'?'แนะนำ · '+MN[m.map]:x[2]}</button>`).join('')+'</div>'+
   '<div class="o-h">ตัวเลือกก่อนเริ่มแมตช์</div><div class="o-r"><button class="o-p'+(OO.col?' on':'')+'" data-v="o:col">💥 สนามถล่ม (ขอบแผนที่พังทีละช่วง)</button><button class="o-p'+(OO.ev?' on':'')+'" data-v="o:ev">🌪️ เหตุการณ์สุ่ม (ลมแรง · เฮลิคอปเตอร์ส่องไฟ)</button></div>'+`<button class="o-go" data-v="go">เลือกกำลังพล ›</button>`}
  else{const cl=cleared();h+=top('OPERATION 49','ภารกิจต่อเนื่อง · ชนะเพื่อปลดล็อกด่านถัดไป')+MIS.map((x,i)=>{const ok=cl.includes(x.id),lk=i>0&&!cl.includes(MIS[i-1].id);return `<button class="o-big o-mis${lk?' lk':''}" data-v="${lk?'lock':'ms:'+x.id}"><i>${lk?'🔒':ok?'✅':'🎯'}</i><span><b>${E(x.n)}${ok?'<em class="o-tag ok">ผ่านแล้ว</em>':''}</b><small>${E(x.d)}</small></span></button>`}).join('')}
- h+=`<div class="o-msg">${E(msg)}</div></div>`;root.innerHTML=h;root.scrollTop=0;
+ h+=`<div class="o-msg">${E(msg)}</div></div>`;root.innerHTML=h;root.scrollTop=keep;
  root.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act(b.dataset.v))}
 function launch(k,map,n,mission){const m=OPM.find(x=>x.k===k);const mp=map==='auto'?m.map:map;
  window.__OPM={k,map:mp,col:mission?0:OO.col,ev:mission?0:OO.ev,nm:m.n,mn:MN[mp],onEnd:res=>{if(mission&&res&&res.win){const c=cleared();if(!c.includes(mission)){c.push(mission);LSs('op49',JSON.stringify(c))}}}};
@@ -350,7 +351,7 @@ function act(v){msg='';
  if(v.startsWith('o:')){const k=v.slice(2);OO[k]=OO[k]?0:1;LSs('opOpt',JSON.stringify(OO));return draw()}if(v.startsWith('m:')){selK=v.slice(2);return draw()}if(v.startsWith('n:')){selN=+v.slice(2);return draw()}if(v.startsWith('mp:')){selM=v.slice(3);return draw()}
  if(v==='go')return launch(selK,selM,selN);
  if(v.startsWith('ms:')){const x=MIS.find(q=>q.id===v.slice(3));if(x)launch(x.k,x.map,x.sz,x.id)}}
-window.OPHUB=function(view0){css();window.__OPM=null;if(root)root.remove();root=document.createElement('div');root.id='oph';document.body.appendChild(root);view=view0==='qm'||view0==='cp'?view0:'hub';msg='';
+window.OPHUB=function(view0){lastV=null;css();window.__OPM=null;if(root)root.remove();root=document.createElement('div');root.id='oph';document.body.appendChild(root);view=view0==='qm'||view0==='cp'?view0:'hub';msg='';
  kd=e=>{if(e.key==='Escape'){e.preventDefault();act('bk')}};document.addEventListener('keydown',kd);draw()};
 })();
 

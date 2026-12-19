@@ -46,15 +46,29 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
   ammo:{0:[['High Velocity',{vel:14,acc:-6},0],['5.56 High Grain',{r:4,vel:6,acc:-4},1]],
         2:[['FMJ Rounds',{pen:1,acc:2},0],['Armor Piercing',{pen:1,dmg:4,vel:-4},1]]}
  };
+ const LB={mag:['magazine capacity','',1],rl:['reload speed','',1],rof:['fire rate','',1],acc:['accuracy','',1],r:['range','',1],vel:['bullet velocity','',1],dmg:['damage','',1],sp:['move speed','',1],pen:['penetration','',0],fl:['flinch resistance','',0],sil:['suppressed shots','',0],loud:['laser/light beam','',0],th:['thermal vision','',0],nade:['extra grenade','',0]};
+ function txt(m){const P=[],C=[];for(const k in m){const v=m[k];if(!v)continue;
+   if(k==='sil'){P.push('Suppressed shots (quieter)');continue}if(k==='th'){P.push('Thermal vision');continue}if(k==='nade'){P.push('+1 grenade');continue}
+   if(k==='loud'){C.push('Beam visible to enemies (they notice you sooner)');continue}if(k==='fl'){P.push('Resists flinch when hit');continue}if(k==='pen'){P.push('Bullets pierce thin cover');continue}
+   const L=LB[k];if(!L)continue;if(v>0)P.push('+'+v+'% '+L[0]);else C.push(L[0]+' '+v+'%')}
+  return[P.join(' · '),C.join(' · ')]}
  const SPLIT=/ \/ /; // names that stay as one item unless a rule above exists, then split by " / " (cosmetic variants keep the same stats)
  const AMAP={};
  for(const s in D.A){const out=[],map=[];
   D.A[s].forEach((a,i)=>{map[i]=out.length;const rule=T[s]&&T[s][i];
-   if(rule){rule.forEach(v=>out.push([v[0],a[1],a[2],v[1],a[4]+v[2]]));return}
+   if(rule){rule.forEach(v=>{const t=txt(v[1]);out.push([v[0],t[0]||a[1],t[1]||a[2],v[1],a[4]+v[2]])});return}
    let name=a[0],parts=null;const par=/^(.*?)\s*\((.+)\)\s*$/.exec(name);
    if(par&&SPLIT.test(par[2])&&!/\d{3}/.test(par[2]))parts=par[2].split(SPLIT).map(x=>par[1]+' · '+x);
    else if(SPLIT.test(name)&&!par)parts=name.split(SPLIT);
    if(parts&&parts.length>1)parts.forEach((n,k)=>out.push([n.trim(),a[1],a[2],Object.assign({},a[3]),a[4]+k]));
    else out.push(a)});
   D.A[s]=out;AMAP[s]=map}
+ const OV={opt:{'G.I. Mini Reflex':{rof:-2,sp:2},'Cronen Mini Pro':{rof:-3,acc:3},'VLK 3.0x Optic':{acc:6,rof:-3},'JAK Glassless Optic':{acc:8,rof:-5},'Schlager 3.4x':{r:9,rof:-4},'Corio Eagleseye 2.5x':{r:6,rof:-2,acc:2},'Axial Arms 3x':{r:8,rof:-3},'Willis 3x':{r:7,acc:4,rof:-3},'Solozero NVG':{th:1,loud:1,acc:-2},'SZ Holotherm':{th:1,loud:1,r:4,rof:-3},'Microflex LED':{rof:1,sp:1},'Kepler Microflex':{acc:2},'Accu-Spot Reflex':{acc:3,rof:-1},'Volzhskiy Reflex':{sp:2,acc:1}},
+  muz:{'Zehmn35 Compensated Flash Hider':{acc:5,sp:1},'Ported Compensator':{acc:7,r:-2},'Muzzle Brake':{acc:6,fl:1},'Agency Suppressor':{sil:1,acc:4,r:-4},'GRU Suppressor':{sil:1,acc:7,r:-8}},
+  bar:{'Short Light Barrel':{sp:5,r:-7}},
+  ub:{'Commando Foregrip':{acc:6,sp:-4},'Field Agent Grip':{acc:8,sp:-6},'Spetsnaz Grip':{acc:5,sp:-2,rof:1},'Bruen Heavy Support Grip':{acc:7,sp:-2},'Kimura Ryn-03 Vertical Grip':{acc:5,rof:2},'Vertical Foregrip':{acc:6},'Precision Foregrip':{acc:8,rof:-2},'Launcher · HE':{nade:1,rof:-3,sp:-4},'Launcher · Drill':{nade:1,pen:1,rof:-4,sp:-4},'Launcher · Smoke':{nade:1,rof:-2,sp:-2}},
+  grip:{'Ergonomic Grip':{rof:3},'Quickdraw Grip':{rof:4,acc:-2}},
+  stk:{'Balanced Stock':{sp:3,acc:2},'Infiltrator Stock':{sp:5,acc:-1},'Light Stock':{sp:4}},
+  las:{'Tac Laser':{sp:4,rof:3,acc:6,loud:1},'VLK LZR 7mW':{sp:3,rof:4,acc:5,loud:1},'Strelok Laser':{acc:6,loud:1},'Target Laser':{acc:8,loud:1,sp:-1},'Ember Sighting Point':{acc:6,r:-6,loud:1},'Tiger Team Spotlight':{acc:5,r:-4,loud:1,fl:1}}};
+ for(const s in OV)(D.A[s]||[]).forEach(a=>{const m=OV[s][a[0]];if(m){a[3]=m;const t=txt(m);a[1]=t[0]||a[1];a[2]=t[1]||'No major drawbacks'}});
  D.AMAP=AMAP;D.AV=2})(window.OPX_DATA);

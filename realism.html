@@ -134,7 +134,7 @@ svg.ic{display:inline-block;vertical-align:-3px;flex:none}#cond span svg{margin-
 <script>
 window.__errs=[];window.addEventListener('error',function(e){var t=(e.message||'error')+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||'?');if(e.target&&e.target.src&&!e.message)t='โหลดไฟล์ไม่ได้: '+e.target.src.split('/').pop();window.__errs.push(t);var b=document.getElementById('errbox');if(b){b.style.display='block';b.textContent='REALISM error\n'+window.__errs.slice(-3).join('\n')}},true);
 </script>
-<script src="opx_data.js?v=6"></script>
+<script src="opx_data.js?v=7"></script>
 <script>
 if(!window.OPX_DATA){window.__errs.push('ไม่พบ opx_data.js ข้างไฟล์นี้');var b=document.getElementById('errbox');b.style.display='block';b.textContent='REALISM: ไม่พบ opx_data.js (ต้องวางไว้โฟลเดอร์เดียวกับ realism.html)'}
 </script>
@@ -387,7 +387,8 @@ function equip(a){a.mhp=100+(has(a,'iron')?25:0);a.hp=a.mhp;a.slots=buildSlots(a
  const P=has(a,'pocket')?1:0,De=has(a,'demo')?1:0,le=LE[a.kit.le]||LE.frag,ta=TA[a.kit.ta]||TA.flash;
  a.gr={le:{k:a.kit.le in LE?a.kit.le:'frag',n:le.n+P+De},ta:{k:a.kit.ta in TA?a.kit.ta:'flash',n:ta.n+P},fu:{k:a.kit.fu in FU?a.kit.fu:'medkit',cd:10,ch:1+P}};a.gr.le.n+=Math.max(0,Math.round((a.kit.mods&&a.kit.mods.nade)||0))}
 const gun=a=>a.slots[a.cur];
-function spawnPos(a){const M=MAPD||MAPS.yard,Q=M.sp[a.team?1:0];for(let i=0;i<60;i++){a.x=Q[0]+rnd(0,Q[2]);a.y=Q[1]+rnd(0,Q[3]);if(!inCover(a.x,a.y,18))return}const f=freeSpot(Q[0]+Q[2]/2,Q[1]+Q[3]/2);a.x=f[0];a.y=f[1]}
+function spawnPos(a){const M=MAPD||MAPS.yard,Q=M.sp[a.team?1:0];const Z=G&&G.zone;if(Z&&Math.max(Z.m,Z.tgt)>0){const zm=Math.max(Z.m,Z.tgt)+50,zy=Math.max(Z.m,Z.tgt)*.5+50,x0=zm,x1=W-zm,y0=zy,y1=H-zy;if(x1-x0>160&&y1-y0>120){const w=(x1-x0)*.38;for(let i=0;i<80;i++){a.x=a.team?x1-rnd(0,w):x0+rnd(0,w);a.y=rnd(y0,y1);if(!inCover(a.x,a.y,18))return}const f=freeSpot((x0+x1)/2,(y0+y1)/2);a.x=f[0];a.y=f[1];return}}
+ for(let i=0;i<60;i++){a.x=Q[0]+rnd(0,Q[2]);a.y=Q[1]+rnd(0,Q[3]);if(!inCover(a.x,a.y,18))return}const f=freeSpot(Q[0]+Q[2]/2,Q[1]+Q[3]/2);a.x=f[0];a.y=f[1]}
 function newGame(){loadMap(CFG.map);dctx.clearRect(0,0,W,H);
  G={t:0,A:0,B:0,bul:[],gren:[],mines:[],smoke:[],fire:[],fx:[],blood:[],crates:[],drops:[],flashes:[],pings:[],prints:[],feedL:[],acts:[],sched:[],marks:[],turrets:[],jam:[0,0],revMode:[0,0],cr:rnd(9,14),over:0,shake:0,lim:CFG.n*10,rev:[0,0],intel:rnd(8,14),T:{}};
  CFG.A.forEach((d,i)=>{const a=mkActor(d,0,i,i===0);G.acts.push(a)});CFG.B.forEach((d,i)=>G.acts.push(mkActor(d,1,i,false)));
@@ -504,7 +505,7 @@ function useField(a){const f=a.gr.fu;if(a.dead||f.ch<=0||f.cd>0||a.use)return;co
  else if(f.k==='drone'){G.rev[a.team]=Math.max(G.rev[a.team],G.t+6);G.revMode=G.revMode||[0,0];G.revMode[a.team]=5000}
  else if(f.k==='radar'){G.rev[a.team]=Math.max(G.rev[a.team],G.t+12);G.revMode=G.revMode||[0,0];G.revMode[a.team]=1000}
  else if(f.k==='rage')a.rage=10}
-function throwG(a,o){const sp=520,d=clamp(hyp(mouse.x-a.x,mouse.y-a.y),120,430);const dist=a.isP&&!touch?d:(a.tdist||330);G.gren.push(Object.assign({x:a.x,y:a.y,vx:Math.cos(a.ang)*sp*dist/420,vy:Math.sin(a.ang)*sp*dist/420,o:a,t:o.fuse||1,tm:o.t},o))}
+function throwG(a,o){const sp=520,d=clamp(hyp(mouse.x-a.x,mouse.y-a.y),120,430);const dist=a.isP&&!touch?d:(a.tdist||330);G.gren.push(Object.assign({x:a.x,y:a.y,vx:Math.cos(a.ang)*sp*dist/420,vy:Math.sin(a.ang)*sp*dist/420,o:a},o,{t:o.fuse||1,tm:o.t}))}
 function detonate(g){const o=g.o,t=g.tm;
  if(t==='nade'){explode(g.x,g.y,g.r,g.dmg,o,'ex')}
  else if(t==='fire'){G.fire.push({x:g.x,y:g.y,r:g.r,t:g.dur,dps:g.dps,o});snd('boom',.6,g.x,g.y)}
