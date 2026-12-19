@@ -49,7 +49,7 @@ function winNow(){try{if(PG==='main'){const BR=G('BR');if(BR&&!BR.over&&G('brEnd
 
 /* ── panel ── */
 let tab=null;
-const TABS={main:[['mod','🛡 Mod'],['tcg','🃏 การ์ด'],['bt','⚔️ แบทเทิล'],['ch','👤 ตัวละคร'],['st','📜 เรื่อง'],['md','🎮 โหมดอื่น'],['gen','⚙️ ทั่วไป']],
+const TABS={main:[['mod','🛡 Mod'],['tcg','🃏 การ์ด'],['bt','⚔️ แบทเทิล'],['ch','👤 ตัวละคร'],['st','📜 เรื่อง'],['md','🎮 โหมดอื่น'],['rl','🎯 OPERATION'],['gen','⚙️ ทั่วไป']],
  lt:[['lt','🧵 ด้ายสุดท้าย'],['gen','⚙️ ทั่วไป']],dg:[['dg','🗝 ดันเจี้ยน'],['gen','⚙️ ทั่วไป']],lw:[['lw','🛡 Lane War'],['gen','⚙️ ทั่วไป']],li:[['li','🖋 หมึกสุดท้าย'],['gen','⚙️ ทั่วไป']],xm:[['gen','⚙️ ทั่วไป']]}[PG];
 const B=(id,t,d,cls)=>`<button class="dv-b ${cls||''}" data-a="${id}"><b>${t}</b>${d?`<small>${d}</small>`:''}</button>`;
 const TG=(k,t,d)=>`<button class="dv-b dv-tg ${FL[k]?'on':''}" data-t="${k}"><b>${FL[k]?'🟢':'⚪'} ${t}</b>${d?`<small>${d}</small>`:''}</button>`;
@@ -85,6 +85,11 @@ function body(t){const T=window.TCG&&TCG.dev;
  case 'st':return `${H4('📜 Kardia')}<div class="dv-g">${[2,3,4,5,6].map(c=>B('kd'+c,'บทที่ '+c,'เซฟทดสอบ · เซฟจริงสำรองไว้')).join('')}${B('kdr','↩️ คืนเซฟจริง')}${B('kdE','🏁 ล้างตอนจบที่พบ')}</div>
   ${H4('👁 he.exe')}<div class="dv-g">${[1,2,3,4,5].map(n=>B('hx'+n,'คืนที่ '+n)).join('')}${B('hxD','✅ จบครบ')}</div>
   ${H4('🧵🖋 โหมดเรื่องแยกหน้า')}<p class="dv-n">เปิดด้ายสุดท้าย / หมึกสุดท้าย แล้วกด 🛠 ในหน้านั้นเพื่อใช้สูตรของโหมดนั้น</p><div class="dv-g">${B('goLT','🧵 เปิดด้ายสุดท้าย')}${B('goLI','🖋 เปิดหมึกสุดท้าย')}</div>`;
+ case 'rl':{const RK=[['uav','UAV'],['auav','Advanced UAV'],['cuav','Counter-UAV'],['radar','Personal Radar'],['care','Care Package'],['airdrop','Emergency Airdrop'],['cluster','Cluster Strike'],['mortar','Mortar Strike'],['airstrike','Precision Airstrike'],['cruise','Cruise Missile'],['cmine','Cluster Mine'],['bdrone','Bomb Drone'],['vtol','VTOL Jet'],['sentry','Sentry Gun'],['sturret','Shield Turret'],['jugg','Juggernaut Recon'],['emp','EMP']];const on=!!document.getElementById('rlm-fr');
+  return `${H4('🎯 OPERATION')}<p class="dv-n">${on?'✅ เชื่อมต่อกับแมตช์แล้ว · สวิตช์ทำงานทันที':'เปิดสวิตช์ REALISM ในหน้าเลือกตัวแล้วเริ่มแมตช์ · ปุ่มคำสั่งด้านล่างจะส่งเข้าแมตช์ที่กำลังเล่น'}</p>
+  <div class="dv-g">${TG('rlGod','อมตะ','HP เต็ม ไม่เลือดไหล ไม่กระดูกหัก')}${TG('rlAmmo','กระสุนไม่จำกัด')}${TG('rlCool','อุปกรณ์และฟิลด์ไม่จำกัด')}${TG('rlMeds','ยาเยอะ · ใช้ไว')}${TG('rlKs','มีสตรีคตลอด')}${TG('rlPerks','เพิร์กครบตั้งแต่เริ่ม')}${TG('rlOne','ยิงนัดเดียวตาย')}${TG('rlFast','วิ่งเร็ว ×1.6')}${TG('rlNoRec','ไม่มีแรงสะท้อน')}${TG('rlReveal','เห็นศัตรูทุกคน')}${TG('rlNoFog','ปิดหมอกและความมืด')}${TG('rlPassive','ศัตรูไม่ยิง')}</div>
+  ${H4('🎁 สตรีค')}<div class="dv-row"><select id="dvRk" style="flex:2">${RK.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><button class="dv-b sm" data-a="rlKs">ให้</button><button class="dv-b sm" data-a="rlKsUse">ใช้เลย</button></div>
+  ${H4('⚡ คำสั่งในแมตช์')}<div class="dv-g">${B('rlCmd:crate','📦 ดรอปกล่องซัพพลาย')}${B('rlCmd:crateKs','🎁 ดรอปกล่องสตรีค')}${B('rlCmd:refill','🔫 เติมกระสุนและของ')}${B('rlCmd:heal','❤️ รักษาเต็ม')}${B('rlCmd:bleed','🩸 ทดสอบ · เลือดไหลหนัก')}${B('rlCmd:fx','🦴 ทดสอบ · กระดูกหัก')}${B('rlCmd:pain','😣 ทดสอบ · ปวด')}${B('rlCmd:shield','🛡 โล่ +120')}${B('rlCmd:enemyStrike','☠️ ศัตรูเรียก Airstrike ใส่คุณ')}${B('rlCmd:time','⏩ +60 วินาที (ปลดเพิร์ก)')}${B('rlCmd:kill','💀 ศัตรูหมดแรง')}${B('rlCmd:win','🏆 ชนะทันที')}${B('rlCmd:lose','🏳️ แพ้ทันที')}</div>`}
  case 'md':return `<div class="dv-g">${B('wrU','🏃 เวรวุ่น · ปลดล็อกทุกกะ')}${B('cmU','🎖️ ผู้บังคับหมู่ · ปลดล็อกทุกภารกิจ')}${B('tdU','🧩 วอร์ดวน · ปลดล็อกทุกตัว')}${B('goDG','🗝 เปิดดันเจี้ยน')}${B('goLW','🛡 เปิด Lane War')}</div>`;
  case 'lt':return `<div class="dv-g">${TG('god','อมตะ','แกนและทีมไม่ลด')}${B('kill','💀 ศัตรูหมดแรง')}${B('ltMem','🧠 +500 ความทรงจำ')}${B('ltW','👁 พยาน +10')}${B('ltStage','🚪 ปลดล็อกทุกด่าน')}</div>`;
  case 'dg':return `<div class="dv-g">${TG('god','อมตะ')}${TG('ult','พลังเต็มตลอด')}${B('kill','💀 ศัตรูหมดแรง')}${B('dgC','🪙 +500 เหรียญ (รอบนี้)')}${B('dgG','💎 +1,000 อัญมณี')}</div>`;
@@ -94,7 +99,7 @@ function body(t){const T=window.TCG&&TCG.dev;
   return `${H4('🕒 เวลาจำลอง')}<p class="dv-n">${off?'⚠️ กำลังใช้เวลาจำลอง':'ใช้เวลาจริง'} · ทดสอบวันเกิด ซีซัน 03:13 คริสต์มาส</p>
   <div class="dv-row"><input id="dvTime" type="datetime-local" value="${cur}"><button class="dv-b sm" data-a="setTime">ตั้ง</button></div>
   <div class="dv-g">${B('t0313','🕒 วันนี้ 03:13')}${B('tXmas','🎄 25 ธ.ค.')}${B('tS1','🏁 เริ่มซีซัน 1')}${B('tReal','↩️ เวลาจริง')}</div>
-  ${H4('⚙️ อื่น ๆ')}<div class="dv-g">${B('perf',document.body.classList.contains('perf')?'⚡ ปิดโหมดลื่น':'⚡ เปิดโหมดลื่น')}${PG==='main'?B('pn','📋 แพตช์โน้ต'):''}${B('reload','↻ โหลดหน้าใหม่')}${B('off','🚪 ปิด Dev Console','ซ่อนปุ่ม 🛠 · ใส่ GRADER49 ใหม่ได้ทุกเมื่อ','warn')}</div>`}}
+  ${H4('⚙️ อื่น ๆ')}<div class="dv-g">${B('music','🎵 เปิดแผงเพลง')}${B('perf',document.body.classList.contains('perf')?'⚡ ปิดโหมดลื่น':'⚡ เปิดโหมดลื่น')}${PG==='main'?B('pn','📋 แพตช์โน้ต'):''}${B('reload','↻ โหลดหน้าใหม่')}${B('off','🚪 ปิด Dev Console','ซ่อนปุ่ม 🛠 · ใส่ GRADER49 ใหม่ได้ทุกเมื่อ','warn')}</div>`}}
  return ''}
 function open(t){tab=t||tab||TABS[0][0];let o=document.getElementById('dvP');if(!o){o=document.createElement('div');o.id='dvP';document.body.appendChild(o)}o.classList.add('on');render()}
 function render(){const o=document.getElementById('dvP');o.innerHTML=`<div class="dv-s"><div class="dv-h"><b>🛠 Dev Console</b><button class="dv-x" data-a="x" aria-label="ปิด">✕</button></div><nav class="dv-tabs">${TABS.map(([k,n])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</nav><div class="dv-bd">${body(tab)}</div></div>`;
@@ -106,8 +111,12 @@ function render(){const o=document.getElementById('dvP');o.innerHTML=`<div class
  if(tab==='mod')modLoad()}
 function reloadSoon(m){toast(m||'✅ เรียบร้อย · กำลังโหลดใหม่');setTimeout(()=>location.reload(),700)}
 function setTime(ms){const D=window.__realDate||Date;W('devTimeOff',ms-D.now());try{L.setItem('devTimeOff',String(Math.round(ms-D.now())))}catch(e){}reloadSoon('🕒 ตั้งเวลาแล้ว')}
+function rlSend(c,arg){const f=document.getElementById('rlm-fr');if(!f||!f.contentWindow){toast('เริ่มแมตช์ Operation ก่อน');return}f.contentWindow.postMessage({rlmDev:c,arg},'*');toast('✅ ส่งคำสั่งแล้ว')}
 function act(a,b){const T=window.TCG&&TCG.dev,$=s=>document.querySelector('#dvP '+s);
+ if(a.indexOf('rlCmd:')===0){rlSend(a.slice(6));return}
  try{switch(a){
+ case 'rlKs':rlSend('ks',$('#dvRk').value);return;case 'rlKsUse':rlSend('ksUse');return;
+ case 'music':{document.getElementById('dvP').classList.remove('on');const p=document.getElementById('a49p');if(p){p.classList.add('open')}else toast('ยังไม่มีแผงเพลง');return}
  case 'x':document.getElementById('dvP').classList.remove('on');return;
  case 'd1k':T.dust(1000);break;case 'd10k':T.dust(1e4);break;case 'd100k':T.dust(1e5);break;
  case 'pk':T.pack($('#dvPk').value,+$('#dvPkN').value||1);break;

@@ -93,7 +93,7 @@ function brawlHub(){ROOT='battle';SET('MENU_G','bh');const t=document.getElement
   </div>`,bg('bgbattle'));
  w.querySelector('[data-act=back]').onclick=()=>battleHub();
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,'bh');return}
-  const k=b.dataset.k;if(k==='opx'){try{window.OPS&&OPS.open()}catch(err){console.warn('ops',err)}return}const m=BRAWL[k];if(m&&!fire(m[0],m[1],'bh'))window.menu('battle')})}
+  const k=b.dataset.k;if(k==='opx'){try{if(window.OPHUB)OPHUB();else window.OPS&&OPS.open()}catch(err){console.warn('ops',err)}return}const m=BRAWL[k];if(m&&!fire(m[0],m[1],'bh'))window.menu('battle')})}
 const CTB={vsbot:['battle','mCpu'],online:['battle','mNet'],tower:['adv','mTower'],rogue:['adv','mRogue'],auto:['adv','mAuto'],local:['battle','m2p']};
 function cardHub(){ROOT='battle';SET('MENU_G','ctb');const t=document.getElementById('arTitle');if(t)t.textContent='🃏 Card turn base';
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
