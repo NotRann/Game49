@@ -27,8 +27,8 @@ const wlist=(c,sub)=>WP.filter(w=>w[2]===c&&(!sub||w[3]===sub));
 const firstFree=(c,sub)=>{const L=wlist(c,sub);return L.find(w=>w[9]<=1)||L[0]};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const isRanged=p=>!!wclass(p);
-function ld(p){const nm=p.name,c=wclass(p),L=S.ld[nm]=S.ld[nm]||{};['p','s','m'].forEach(k=>{if(L[k]&&D.WREN&&D.WREN[L[k]])L[k]=D.WREN[L[k]]});const P=wOf(L.p);
- if(c){if(!P||P[2]==='me'||['hg','ln'].includes(P[2]))L.p=K(firstFree(c));if(L.s==null||(L.s&&!wOf(L.s)))L.s=K(firstFree('hg'));if(!wOf(L.m))L.m=K(firstFree('me','kn'))}
+function ld(p){const nm=p.name,c=wclass(p)||'ar',L=S.ld[nm]=S.ld[nm]||{};['p','s','m'].forEach(k=>{if(L[k]&&D.WREN&&D.WREN[L[k]])L[k]=D.WREN[L[k]]});const P=wOf(L.p);
+ if(c){if(!P||P[2]==='me'||['hg','ln'].includes(P[2])){if(P&&P[2]==='me'&&!wOf(L.m))L.m=L.p;L.p=K(firstFree(c))}if(L.s==null||(L.s&&!wOf(L.s)))L.s=K(firstFree('hg'));if(!wOf(L.m))L.m=K(firstFree('me','kn'))}
  else{if(!P||P[2]!=='me')L.p=K(firstFree('me','kn'));if(L.s==null||(L.s&&!wOf(L.s))||(L.s&&wOf(L.s)[2]!=='hg'))L.s=K(firstFree('hg'));L.m=''}
  delete L.wi;L.att=L.att||{};if(D.AMAP&&L.av!==D.AV){for(const k in L.att){const m=D.AMAP[k];if(m&&m[L.att[k]]!=null)L.att[k]=m[L.att[k]]}L.av=D.AV}L.le=L.le||'frag';L.ta=L.ta||'flash';L.fu=L.fu||'medkit';if(L.camo==null)L.camo=-1;return L}
 function mods(p,L){const m={};Object.entries(L.att||{}).forEach(([s,i])=>{const a=(D.A[s]||[])[i];if(a)Object.entries(a[3]).forEach(([k,v])=>m[k]=(m[k]||0)+v)});return m}
@@ -92,10 +92,11 @@ function statRow(lab,base,val,max=100,suf=''){const a=Math.min(base,val)/max*100
 /* armory: slots → class rail → subtype chips → hero → sorted, searchable list */
 let AS='p',AC=null,ASB='',ASEL=null,AQ='',ASO='g',GS=0;
 const MECL=['kn','hv','du','sh','sp'];
-function slotsOf(me){return isRanged(me)?[['p','หลัก',['ar','br','smg','lmg','mk','sn','sg']],['s','รอง',['hg','ln']],['m','ประชิด',['me']]]:[['p','หลัก',['me']],['s','รอง',['hg']]]}
+function slotsOf(me){return [['p','หลัก',['ar','br','smg','lmg','mk','sn','sg']],['s','รอง',['hg','ln']],['m','ประชิด',['me']]]}
+const fmOf=w=>{if(!w||w[2]==='me')return '';const X=((D.SUBS[w[2]]||{})[w[3]]||[0,0,{}])[2]||{},b=X.burst||0;return b?'BURST×'+b:(['ar','smg','lmg'].includes(w[2])||(w[2]==='hg'&&w[3]==='au'))?'AUTO':'SEMI'};
 function stat5(w,b){const me=w[2]==='me',f=me?[['ดาเมจ',0],['ความเร็ว',1],['ระยะ',2]]:[['ดาเมจ',4],['RPM',5],['ระยะ',7],['แม็ก',6],['รีโหลด',8,1]];
  const val=(x,k)=>x[2]==='me'?D.MEL[x[3]][k]:x[k];
- return `<div class="opx-n${me?' m':''}">${f.map(([l,k,inv])=>{const v=val(w,k),bv=b&&b[2]===w[2]||b&&(b[2]==='me')===me?val(b,k):v,d=+(v-bv).toFixed(1),g=inv?d<0:d>0;return `<div><b>${v}</b><small>${l}</small><i class="${d?(g?'up':'dn'):''}">${d?(d>0?'+':'')+d:'—'}</i></div>`}).join('')}</div>`}
+ return `<div class="opx-n${me?' m':''}">${f.map(([l,k,inv])=>{const v=val(w,k),bv=b&&b[2]===w[2]||b&&(b[2]==='me')===me?val(b,k):v,d=+(v-bv).toFixed(1),g=inv?d<0:d>0;return `<div><b>${v}</b><small>${l}</small><i class="${d?(g?'up':'dn'):''}">${d?(d>0?'+':'')+d:'—'}</i></div>`}).join('')}${fmOf(w)?`<div><b>${fmOf(w)}</b><small>โหมดยิง</small><i></i></div>`:''}</div>`}
 function armory(me,L,lv,nx){const SL=slotsOf(me);if(!SL.find(s=>s[0]===AS))AS='p';const cur=SL.find(s=>s[0]===AS),eqk=L[AS],eqw=wOf(eqk);
  if(!AC||!cur[2].includes(AC)){AC=eqw?eqw[2]:cur[2][0];if(!cur[2].includes(AC))AC=cur[2][0];ASB=eqw&&eqw[2]===AC?(AC==='me'?eqw[3]:''):'';ASEL=eqk}
  const subs=Object.keys(D.SUBS[AC]),L0=wlist(AC,ASB||null),sel=wOf(ASEL)&&L0.includes(wOf(ASEL))?wOf(ASEL):(eqw&&L0.includes(eqw)?eqw:L0[0]);
@@ -112,20 +113,20 @@ function armory(me,L,lv,nx){const SL=slotsOf(me);if(!SL.find(s=>s[0]===AS))AS='p
  if(GS&&AS==='p'&&sel&&K(sel)===eqk&&sel[2]!=='me')h+=gunsmith(me,L,lv);
  else{h+=`<div class="opx-tl"><input id="opxQ" placeholder="ค้นหาอาวุธ…" value="${E(AQ)}"><select id="opxSo">${[['g','ตามเกม'],['u','ปลดล็อกก่อน'],['n','ชื่อ A–Z']].concat(AC==='me'?[]:[['d','ดาเมจ'],['f','ยิงเร็ว'],['r','ระยะ']]).map(([k,t])=>`<option value="${k}"${ASO===k?' selected':''}>${t}</option>`).join('')}</select></div><div class="opx-ls">`;
   let lg='';R.forEach(w=>{if(ASO==='g'&&w[1]!==lg){lg=w[1];h+=`<div class="opx-gh2"><span>${E(D.GAME[w[1]]||w[1])}</span><span>${R.filter(x=>x[1]===lg).length}</span></div>`}
-   const lk=w[9]>lv,on=K(w)===eqk,sb=SUBof(w);h+=`<button data-v="pw:${E(K(w))}" class="${w===sel?'on':''}${lk?' lk':''}"><span><b>${E(w[0])}</b><small>${ASO==='g'?'':E(w[1])+' · '}${E(sb[0])}${w[2]==='me'?'':` · ดาเมจ ${w[4]} · ${w[5]} RPM`}</small></span><em class="${on?'am':''}">${lk?'🔒 Lv '+w[9]:on?'✓':''}</em></button>`});
+   const lk=w[9]>lv,on=K(w)===eqk,sb=SUBof(w);h+=`<button data-v="pw:${E(K(w))}" class="${w===sel?'on':''}${lk?' lk':''}"><span><b>${E(w[0])}</b><small>${ASO==='g'?'':E(w[1])+' · '}${E(sb[0])}${w[2]==='me'?'':` · ${fmOf(w)} · ดาเมจ ${w[4]} · ${w[5]} RPM`}</small></span><em class="${on?'am':''}">${lk?'🔒 Lv '+w[9]:on?'✓':''}</em></button>`});
   h+=(R.length?'':'<p class="opx-note" style="text-align:center;padding:10px">ไม่พบอาวุธ</p>')+'</div>'}
  return h+`<p class="opx-note" style="margin-top:6px">เลเวลอาวุธของ ${E(me.name.split(' ')[0])}: ${lv}${nx?` · ${S.wxp[me.name]||0}/${nx} XP`:' · MAX'} · ใช้ปลดปืนและอุปกรณ์เสริม</p>`}
 function fxTxt(s,a){const m=a[3]||{},t=[];
  if(s==='opt'){const mm=/(\d+(?:\.\d+)?)\s*x/i.exec(a[0]+' '+(a[1]||'')),z=mm?parseFloat(mm[1]):1;t.push(z>1?'🔭 ซูม '+z+'x · มุมมองแคบลง เห็นไกลขึ้น':'👁️ มุมมองกว้างปกติ')}
  if(m.sil)t.push('🔇 ยิงแล้วไม่ขึ้นแผนที่ · แสงปากกระบอกน้อย');if(m.loud)t.push('📡 ศัตรูเห็นลำเลเซอร์ของคุณ');if(m.pen)t.push('🔩 เจาะผนังบางและที่กำบังได้');if(m.fl)t.push('💥 ทำให้เป้าหมายสะดุด');if(m.th)t.push('🌡️ มองทะลุควัน');
- if(m.mag)t.push(m.mag>0?'📦 จุกระสุนเพิ่ม':'📦 จุกระสุนน้อยลง');if(m.vel)t.push('➡️ กระสุนเร็วขึ้น');if(m.sp<0)t.push('🐢 เดินช้าลง');else if(m.sp>0)t.push('👟 ปรับตัวไวขึ้น');if(m.nade)t.push('💣 ระเบิดมือ +'+m.nade);
+ if(m.mag)t.push(m.mag>0?'📦 จุกระสุนเพิ่ม':'📦 จุกระสุนน้อยลง');if(m.vel)t.push('➡️ กระสุนเร็วขึ้น');if(m.sp<0)t.push('🐢 เดินช้าลง');else if(m.sp>0)t.push('👟 ปรับตัวไวขึ้น');if(m.nade)t.push('💣 ระเบิดมือ +'+m.nade);if(m.auto)t.push('🔫 ปืนยิงรัวเปลี่ยนเป็นยิงอัตโนมัติเต็มรูปแบบ (ใช้ได้กับปืนโหมด BURST เท่านั้น)');
  t.push('⚖️ น้ำหนัก −1.2% ความเร็ว');return t.join(' · ')}
 function fxSum(L){const att=L.att||{},t=[];let n=0,z=1,las=0,sil=0,pen=0;for(const s in att){const a=(D.A[s]||[])[att[s]];if(!a)continue;n++;const m=a[3]||{};if(s==='opt'){const mm=/(\d+(?:\.\d+)?)\s*x/i.exec(a[0]+' '+(a[1]||''));if(mm)z=Math.max(z,+mm[1])}if(m.loud)las=1;if(m.sil)sil=1;if(m.pen)pen=1}
  if(z>1)t.push('🔭 ซูม '+z+'x');if(las)t.push('📡 เลเซอร์ (ศัตรูเห็น)');if(sil)t.push('🔇 ชุดเงียบ');if(pen)t.push('🔩 เจาะที่กำบัง');if(n)t.push('⚖️ ความเร็ว −'+(n*1.2).toFixed(1)+'%');return t}
 function gunsmith(me,L,lv){const ws=wstats(me,L);if(!ws)return '';const used=Object.keys(L.att).length,b=prof(ws.w,{});
  let h=`${statRow('ระยะ',b.rng/9,ws.rng/9)}${statRow('ความคล่อง',b.mv*50,ws.mv*50)}${statRow('อัตรายิง',100/b.cd/2,100/ws.cd/2)}${statRow('ความนิ่ง',60-b.spr*300,60-ws.spr*300)}${statRow('กระสุน',b.mag,ws.mag,40)}${statRow('รีโหลด',100-b.rl*15,100-ws.rl*15)}
-  <div class="opx-fx">${fxSum(L).map(x=>`<i>${E(x)}</i>`).join('')}</div><p class="opx-note" style="margin-top:6px">ติดตั้ง ${used}/${D.MAXATT} ชิ้น${ws.sil?' · 🔇 เงียบ':''}${ws.th?' · 🌡️ Thermal':''}${ws.pen?' · 🔩 เจาะที่กำบัง':''}</p>
-  <div class="opx-slots">${Object.keys(D.SLOTN).map(s=>{const i=L.att[s],a=i!=null?D.A[s][i]:null;return `<button class="opx-slt${OPEN===s?' on':''}${a?' eq':''}" data-v="sl:${s}"><small>${E(D.SLOTN[s])}</small><b>${a?E(a[0].split(' / ')[0]):'—'}</b></button>`}).join('')}</div>`;
+  <div class="opx-fx">${fxSum(L).map(x=>`<i>${E(x)}</i>`).join('')}</div><p class="opx-note" style="margin-top:6px">ติดตั้ง ${used}/${D.MAXATT} ชิ้น${L.att.trg!=null&&/^BURST×[3-9]/.test(fmOf(wOf(L.p)))?' · 🔫 AUTO (ดัดแปลงแล้ว)':''}${ws.sil?' · 🔇 เงียบ':''}${ws.th?' · 🌡️ Thermal':''}${ws.pen?' · 🔩 เจาะที่กำบัง':''}</p>
+  <div class="opx-slots">${Object.keys(D.SLOTN).filter(s=>s!=='trg'||/^BURST×[3-9]/.test(fmOf(wOf(L.p)))).map(s=>{const i=L.att[s],a=i!=null?D.A[s][i]:null;return `<button class="opx-slt${OPEN===s?' on':''}${a?' eq':''}" data-v="sl:${s}"><small>${E(D.SLOTN[s])}</small><b>${a?E(a[0].split(' / ')[0]):'—'}</b></button>`}).join('')}</div>`;
  if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=lv<a[4],full=L.att[OPEN]==null&&used>=D.MAXATT;return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full?' lk':''}" data-v="${lk||full?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}</b><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small><small class="fx">${E(fxTxt(OPEN,a))}</small></span><em>${lk?'🔒 Lv '+a[4]:full?'เต็ม 5/5':''}</em></button>`}).join('')}</div>`;
  return h}
 function open(){css();S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
@@ -185,10 +186,10 @@ function launch(){const n=S.n,mine=S.team.slice(0,n);if(mine.some(i=>i==null))re
  BR_N=n;window.OPS_ON=1;OPS_IDS=mine.concat(foes).slice().sort((a,b)=>a-b).join(',');try{brIntro(mine.concat(foes))}catch(e){console.warn('ops intro',e)}}
 
 /* ---------- match setup ---------- */
-function aiLoad(p,rk){const c=wclass(p),cap=Math.max(3,Math.min(28,rk+2)),pool=cl=>WP.filter(w=>(Array.isArray(cl)?cl.includes(w[2]):w[2]===cl)&&w[9]<=cap);
+function aiLoad(p,rk){const c=wclass(p)||'ar',cap=Math.max(3,Math.min(28,rk+2)),pool=cl=>WP.filter(w=>(Array.isArray(cl)?cl.includes(w[2]):w[2]===cl)&&w[9]<=cap);
  const L={att:{},le:PICK(D.G.le.filter(g=>g[4]<=Math.max(6,rk+4)))[0],ta:PICK(D.G.ta.filter(g=>g[4]<=Math.max(6,rk+4)&&g[0]!=='nvg'))[0],fu:PICK(D.G.fu.filter(g=>g[4]<=Math.max(5,rk+3)))[0],camo:-1};
  if(c){L.p=K(PICK(Math.random()<.5?pool(c):pool(['ar','br','smg','lmg','mk','sn','sg'])));const r=Math.random();L.s=r<.55?K(PICK(pool('hg'))):r<.7?K(PICK(pool('ln'))):'';L.m=K(PICK(pool('me')));
-  const sl=Object.keys(D.SLOTN),na=Math.min(5,Math.floor(rk/6)+1);for(let k=0;k<na;k++){const s=PICK(sl);L.att[s]=Math.floor(Math.random()*D.A[s].length)}}
+  const sl=Object.keys(D.SLOTN).filter(s=>s!=='trg'||/^BURST×[3-9]/.test(fmOf(wOf(L.p)))),na=Math.min(5,Math.floor(rk/6)+1);for(let k=0;k<na;k++){const s=PICK(sl);L.att[s]=Math.floor(Math.random()*D.A[s].length)}}
  else{L.p=K(PICK(pool('me')));L.s=Math.random()<.6?K(PICK(pool('hg'))):''}
  return L}
 /* cover: three zones (open lanes, dense middle, mixed flanks) with materials */

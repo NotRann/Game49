@@ -72,3 +72,7 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
   las:{'Tac Laser':{sp:4,rof:3,acc:6,loud:1},'VLK LZR 7mW':{sp:3,rof:4,acc:5,loud:1},'Strelok Laser':{acc:6,loud:1},'Target Laser':{acc:8,loud:1,sp:-1},'Ember Sighting Point':{acc:6,r:-6,loud:1},'Tiger Team Spotlight':{acc:5,r:-4,loud:1,fl:1}}};
  for(const s in OV)(D.A[s]||[]).forEach(a=>{const m=OV[s][a[0]];if(m){a[3]=m;const t=txt(m);a[1]=t[0]||a[1];a[2]=t[1]||'No major drawbacks'}});
  D.AMAP=AMAP;D.AV=2})(window.OPX_DATA);
+
+/* fire-mode conversion: burst-only guns gain full-auto through the trigger slot */
+(function(D){if(!D||!D.A||D.SLOTN.trg)return;D.SLOTN.trg='ไกปืน / ระบบยิง';
+ D.A.trg=[['Auto Sear · Rapid','Converts BURST to full-auto · very fast cycling','Accuracy -6% · harder to control',{auto:1,acc:-6,rof:5},4],['Auto Sear · Controlled','Converts BURST to full-auto · steadier fire','Slower fire rate -8% · accuracy -2%',{auto:1,acc:-2,rof:-8},8]]})(window.OPX_DATA);
