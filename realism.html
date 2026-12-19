@@ -19,6 +19,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #feed{right:calc(10px + var(--sr));top:calc(46px + var(--st));display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:11.5px;max-width:55vw}
 #feed div{background:#0f1317cc;border-left:3px solid var(--a);padding:3px 9px;border-radius:0 8px 8px 0;animation:fi .25s both}
 @keyframes fi{from{opacity:0;transform:translateX(12px)}}
+#pmb{position:absolute;right:calc(10px + var(--sr));top:calc(8px + var(--st));z-index:4;width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:#0f1317cc;color:#e9edf0;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #mm{left:calc(10px + var(--sl));top:calc(52px + var(--st));width:120px;height:75px;border:1px solid var(--ln);border-radius:10px}
 #bl{left:calc(10px + var(--sl));bottom:calc(10px + var(--sb));display:flex;flex-direction:column;gap:6px;min-width:190px}
 .hpn{display:flex;align-items:baseline;gap:6px}.hpn b{font-size:26px}.hpn small{color:var(--mt);font-size:11px;letter-spacing:.14em}
@@ -128,6 +129,8 @@ svg.ic{display:inline-block;vertical-align:-3px;flex:none}#cond span svg{margin-
 <div class="opt"><label><input type="checkbox" id="oSnd" checked>เสียง</label><label><input type="checkbox" id="oBlood" checked>เลือด</label><label><input type="checkbox" id="oLight" checked>แสงแฟลช</label><label><input type="checkbox" id="oAssist" checked>เล็งช่วย</label><label><input type="checkbox" id="oAuto" checked>ยิงอัตโนมัติ</label><label><input type="checkbox" id="oLeft">มือซ้าย</label><label><input type="checkbox" id="oHap" checked>สั่น</label></div>
 <div class="row2"><button class="btn" id="bRnd">🎲 สุ่ม</button><button class="btn" id="bBk">‹ กลับ</button><button class="btn pri" id="bGo">ลงสนาม</button></div>
 <div class="keys" id="kh"><kbd>WASD</kbd> เดิน · เมาส์ เล็ง/ยิง · เมาส์ขวา ซูม (ซุ่มยิง) · <kbd>R</kbd> รีโหลด · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> หลัก/รอง/มีด · <kbd>Q</kbd> สลับล่าสุด · <kbd>E</kbd> เก็บ · <kbd>G</kbd> ระเบิด · <kbd>T</kbd> ยุทธวิธี · <kbd>F</kbd> สนาม · <kbd>X</kbd> สตรีค (เล็งด้วยเมาส์)<br>ล้อรักษา: <b>ค้าง</b> <kbd>H</kbd>/<kbd>C</kbd> แล้วเลื่อนเมาส์เลือก ปล่อยเพื่อใช้ · แตะเร็ว = รักษาอัตโนมัติ · ทางลัด <kbd>4</kbd> ผ้าพันแผล <kbd>5</kbd> ห้ามเลือดหนัก <kbd>6</kbd> เฝือก <kbd>7</kbd> ยาแก้ปวด <kbd>8</kbd> IFAK</div></div></div>
+<button id="pmb" aria-label="menu">☰</button>
+<div class="scr" id="sPs"><div class="box" style="max-width:420px;margin-top:12vh"><small class="k">OPERATION · หยุดเกม</small><h1>หยุดชั่วคราว</h1><p style="opacity:.7;font-size:13px">ออกจากแมตช์กลางคันจะไม่ได้รับรางวัลหรือคะแนนยศ</p><div class="row2" style="flex-direction:column"><button class="btn pri" id="pRs">▶ เล่นต่อ</button><button class="btn" id="pEx">✕ ออกจากแมตช์</button></div></div></div>
 <div class="scr" id="sEnd"><div class="box"><small class="k">REALISM · สรุปแมตช์</small><h1 id="eT">—</h1><div class="rs" id="eR"></div><p id="eP"></p><div class="row2"><button class="btn" id="eEx">‹ กลับเมนู</button><button class="btn pri" id="eAg">เล่นอีกครั้ง</button></div></div></div>
 </div>
 <div id="errbox" style="display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#7f1d1dee;color:#fff;font:12px/1.5 monospace;padding:10px 12px;border-radius:10px;white-space:pre-wrap;user-select:text;-webkit-user-select:text"></div>
@@ -784,7 +787,7 @@ $('sa').textContent=G.A;$('sb').textContent=G.B;const t=Math.floor(G.t);$('tm').
  if(touch){const near=G.drops.some(d=>hyp(d.x-p.x,d.y-p.y)<34);$('tE').style.display=near?'grid':'none';$('tZ').style.display=(['sn','mk'].includes(w.c))?'grid':'none';if(!['sn','mk'].includes(w.c)&&TOUCH.zoom){TOUCH.zoom=0;$('tZ').classList.remove('on')}}}
 /* ================= input ================= */
 const toW=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*VW,y:(e.clientY-r.top)/r.height*VH}};
-const play=()=>G&&!G.over&&$('sPk').className.indexOf('on')<0&&$('sEnd').className.indexOf('on')<0;
+const play=()=>G&&!G.over&&$('sPk').className.indexOf('on')<0&&$('sEnd').className.indexOf('on')<0&&$('sPs').className.indexOf('on')<0;
 addEventListener('keydown',e=>{if(!play())return;keys[e.code]=1;const p=G.p;if(p.dead)return;
  if(e.code==='KeyR')startReload(p);if(e.code==='Digit1')swapTo(p,0);if(e.code==='Digit2')swapTo(p,1);if(e.code==='Digit3')swapTo(p,2);if(e.code==='KeyQ')swapTo(p,p.last);
  if(e.code==='KeyG')useLethal(p);if(e.code==='KeyT')useTac(p);if(e.code==='KeyF')useField(p);
@@ -839,6 +842,10 @@ function drawPerks(){const c=$('pcols');c.innerHTML='';PERKS.forEach((L,si)=>{co
 function showPerks(){$('u2').textContent='0:45';$('u3').textContent='1:40';drawPerks();$('sPk').classList.add('on');if(touch)$('kh').style.display='none'}
 function start(cfg){CFG=cfg;$('sEnd').classList.remove('on');showPerks()}
 $('bRnd').onclick=()=>{PICKS=PERKS.map(L=>PICK(L)[0]);drawPerks()};
+const pOpen=()=>{if(!G||G.over||$('sPk').className.indexOf('on')>=0||$('sEnd').className.indexOf('on')>=0)return;if(typeof WH!=='undefined'&&WH.on)wheelClose();for(const k in keys)keys[k]=0;mouse.down=0;mouse.rmb=0;try{TOUCH.fire=0}catch(e){}$('sPs').classList.add('on')},pClose=()=>$('sPs').classList.remove('on');
+$('pmb').onclick=e=>{e.stopPropagation();pOpen()};$('pmb').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});$('pRs').onclick=pClose;
+$('pEx').onclick=()=>{pClose();try{parent.postMessage({rlm:'exit'},'*')}catch(e){}if(parent===window)location.reload()};
+addEventListener('keydown',e=>{if(e.code==='Escape'&&!(typeof WH!=='undefined'&&WH.on)){$('sPs').className.indexOf('on')>=0?pClose():pOpen()}});
 $('bBk').onclick=()=>{try{parent.postMessage({rlm:'exit'},'*')}catch(e){}if(parent===window)location.reload()};
 $('eEx').onclick=()=>{try{parent.postMessage({rlm:'exit'},'*')}catch(e){}if(parent===window)location.reload()};
 $('eAg').onclick=()=>{$('sEnd').classList.remove('on');showPerks()};
