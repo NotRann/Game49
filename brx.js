@@ -68,7 +68,7 @@ brPick=function(sel=[],keep){arRound.textContent='🎯 เลือกกำล�
  const rec=brRecent().filter(i=>pool.some(p=>p.i===i));
  simScr(`<div class="xb xb-sel"><div class="xb-top"><button class="xb-bk" data-v="back" aria-label="กลับเมนู">‹</button><div class="xb-ttl"><small>SQUAD SELECT</small><h2>เลือกกำลังพล</h2></div><div class="xb-mode">${[1,2,3].filter(x=>!MD||MD.sz.includes(x)).map(x=>`<button data-v="n${x}" class="${n===x?'on':''}">${x}v${x}</button>`).join('')}<button data-v="tour" title="ทัวร์นาเมนต์">🏆</button><button data-v="rush" title="Boss Rush">👑</button><button data-v="surv" title="Survival">🧟</button></div></div>
   ${MD?`<div class="xb-modes">${BM.MODES.map(m=>`<button data-v="md:${m.k}" class="${m.k===MD.k?'on':''}"><i>${m.ic}</i>${E(m.n)}</button>`).join('')}</div><p class="xb-md">${E(MD.d)}${MD.k==='rk'?` · ยศปัจจุบัน <b>${E(BM.rank().n)}</b> ${BM.rank().p}/100 · ทีม B สุ่มให้อัตโนมัติ`:''}</p>`:''}
-  ${tacOK()&&!(MD&&MD.k==='ar')?`<button class="xb-tac${TACON?' on':''}" data-v="tac" role="switch" aria-checked="${TACON}"><i class="xb-tk"><b></b></i><span><b>TACTICAL <em>${TACON?'เปิด':'ปิด'}</em></b><small>${TACON?'ก่อนลงสนาม เลือกปืน อุปกรณ์ และคาโมของทีมคุณ':'เปิดเพื่อเลือกปืน อุปกรณ์ และคาโมก่อนแมตช์'}</small></span><u>🔫</u></button>`:''}
+  ${tacOK()&&!(MD&&MD.k==='ar')?`<button class="xb-tac${TACON?' on':''}" data-v="tac" role="switch" aria-checked="${TACON}"><i class="xb-tk"><b></b></i><span><b>REALISM <em>${TACON?'เปิด':'ปิด'}</em></b><small>${TACON?'ยิงจริง กระสุนจำกัด ไม่มีสกิล · ใช้ชุดอาวุธที่คุณสร้าง':'เปิดโหมดยิงปืนสมจริง คุมตัวเองได้ มีกระสุนและแผลจริง'}</small></span><u>🔫</u></button>`:''}
   <div class="xb-strip"><div class="xb-side">${[...Array(n)].map((_,j)=>slot(j)).join('')}</div><span class="xb-vs">VS</span><div class="xb-side">${[...Array(n)].map((_,j)=>slot(n+j)).join('')}</div></div>
   ${n===1?brMatchStrip(sel,n):`${brSynChips(sel.slice(0,n).filter(x=>x!=null).map(i=>RGP[i]))}${brSynChips(sel.slice(n).filter(x=>x!=null).map(i=>RGP[i]))}${brMatchStrip(sel,n)}`}
   <div class="xb-prev"><div class="xb-ph"><img src="${P.img}" alt=""><span class="xb-st ${at>=0?'in':'pv'}">${at>=0?`● ลงสนาม · ${lab(at)}`:'◌ พรีวิว'}</span>${isBeta(P)?'<span class="xb-beta">BETA</span>':''}</div><div class="xb-pd"><small class="xb-cs">${E(un||'')}${cs&&un?' · ':''}${E(cs)}</small><b class="xb-pn">${E(nm1(P.name))}</b><small class="xb-kt">${E(k.t)}${isBeta(P)?'':` · ❤️ ${brHP(P)}`} · 🏆 ${W[P.name]||0}</small><div class="xb-rbs">${roleBadges(P)}</div>${bars(P)}
@@ -79,7 +79,7 @@ brPick=function(sel=[],keep){arRound.textContent='🎯 เลือกกำล�
   ${pkBar()}
   ${rec.length?`<div class="pk3-rec"><span>🕘 ล่าสุด</span>${rec.map(i=>`<button data-v="f:${i}"><img src="${RGP[i].img}" alt=""></button>`).join('')}</div>`:''}
   <div class="sim-pick pk3-grid xb-grid${PLF!=='all'?' plf':''}" data-plf="${E(PLF)}">${pool.map(tile).join('')}</div>
-  <div class="xb-bot"><button class="xb-btn" data-v="rnd">🎲 สุ่มทั้งหมด</button><button class="xb-btn pri" data-v="go" ${!full?'disabled':''}>${TACON&&tacOK()&&!(MD&&MD.k==='ar')?'ต่อไป · ชุดอาวุธ':'ต่อไป · ชุดปฏิบัติการ'} (${sel.filter(x=>x!=null).length}/${2*n})</button></div>
+  <div class="xb-bot"><button class="xb-btn" data-v="rnd">🎲 สุ่มทั้งหมด</button><button class="xb-btn pri" data-v="go" ${!full?'disabled':''}>${TACON&&tacOK()&&!(MD&&MD.k==='ar')?'ต่อไป · ชุดอาวุธ (REALISM)':'ต่อไป · ชุดปฏิบัติการ'} (${sel.filter(x=>x!=null).length}/${2*n})</button></div>
   <div class="xb-hint"><span><kbd>↵</kbd>ต่อไป</span><span><kbd>R</kbd>สุ่ม</span><span><kbd>Esc</kbd>เมนู</span></div></div>`);
  pkWire(arBody);
  const grid=arBody.querySelector('.xb-grid');const plStyle=()=>{grid.classList.toggle('plf',PLF!=='all');grid.dataset.plf=PLF;grid.querySelectorAll('.xb-t').forEach(t=>t.classList.toggle('plh',PLF!=='all'&&t.dataset.pl!==PLF))};plStyle();
@@ -103,8 +103,18 @@ brPick=function(sel=[],keep){arRound.textContent='🎯 เลือกกำล�
 /* Tactical switch (Brawl): on → gunsmith step first, off → straight to the perk screen as before */
 let TACON=LSg('brTact','0')==='1';
 const tacOK=()=>!!(window.OPS&&window.OPS.tactical);
+function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
+ if(!O||!O.kit||!O.reward){alert('REALISM ต้องใช้ opx.js เวอร์ชันล่าสุด (v10) · ลองรีเฟรชหน้าแบบล้างแคช');return brPick(back.slice(),1)}
+ const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:ids.slice(n).map(i=>O.kit(i,1))};
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=1';f.setAttribute('allow','autoplay');
+ f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
+ const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
+  if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');
+  else if(d.rlm==='end'){try{O.reward(d.res)}catch(x){}}
+  else if(d.rlm==='exit'){removeEventListener('message',on);f.remove();BR_FOC=null;brPick(back.slice(),1)}};
+ addEventListener('message',on)}
 function goNext(ids,back){const BM=window.BRM,MD=BM?BM.mod(BM.mode()):null;window.OPS_ON=0;
- if(TACON&&tacOK()&&!(MD&&MD.k==='ar')){const n=ids.length/2;return window.OPS.tactical(ids,n,()=>brIntro(ids),()=>{BR_FOC=null;brPick(back.slice(),1)})}
+ if(TACON&&tacOK()&&!(MD&&MD.k==='ar')){const n=ids.length/2;return window.OPS.tactical(ids,n,()=>rlmLaunch(ids,n,back),()=>{BR_FOC=null;brPick(back.slice(),1)})}
  return brIntro(ids)}
 let KH=null;function keyNav(map){keyOff();KH=e=>{if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if(document.getElementById('g49set'))return;const v=map[e.key];if(!v)return;const b=arBody.querySelector(`[data-v="${v}"]`);if(b&&!b.disabled){e.preventDefault();b.click()}};document.addEventListener('keydown',KH)}
 function keyOff(){if(KH)document.removeEventListener('keydown',KH);KH=null}

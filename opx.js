@@ -126,7 +126,7 @@ function open(){css();S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
 function draw(){const pool=roster(),rk=rankOf(S.xp),n=TACT?TACT.n:S.n,team=TACT?TACT.ids:S.team,me=RGP[team[SEL]];
  /* keep scroll positions across re-draws (picking a fighter / weapon / attachment re-renders the whole screen) */
  const KS=(()=>{const q=x=>arBody.querySelector(x);return q('.opx')?{y:arBody.scrollTop,pk:(q('.opx-pick')||{}).scrollTop||0,ls:(q('.opx-ls')||{}).scrollTop||0,w:(q('.opx-w')||{}).scrollLeft||0}:null})();
- try{arRound.textContent=TACT?'🎯 แทคติคอล · ชุดอาวุธ':'🎖️ ปฏิบัติการ 49'}catch(e){}
+ try{arRound.textContent=TACT?'🎯 เรียลลิซึม · ชุดอาวุธ':'🎖️ ปฏิบัติการ 49'}catch(e){}
  let body='';
  if(me){const L=ld(me),ws=wstats(me,L),lv=wlv(me.name),nx=wNext(me.name);
   const tabs=[['w','อาวุธ'],['g','อุปกรณ์'],['c','คาโม']];
@@ -136,12 +136,12 @@ function draw(){const pool=roster(),rk=rankOf(S.xp),n=TACT?TACT.n:S.n,team=TACT?
    body+=grp('le','อาวุธร้ายแรง','le')+grp('ta','อุปกรณ์ยุทธวิธี','ta')+grp('fu','Field Upgrade · ชาร์จระหว่างเกม','fu')+(nvOf(me)?`<p class="opx-note" style="margin-top:8px">🥽 ตัวแปรนี้มีกล้อง NV ในตัว · ช่องยุทธวิธีจึงใส่อย่างอื่นได้</p>`:'');
   }else{const k=S.ko[me.name]||0;body+=`<p class="opx-note">K.O. กับ ${E(me.name.split(' ')[0])} ใน Operations: ${k}</p><div class="opx-cm" style="margin-top:8px"><button class="${L.camo<0?'on':''}" data-v="cm:-1"><u style="background:#1f2633"></u><b>ไม่ใช้</b></button>${D.CAMO.map((c,i)=>{const ok=camoOK(me.name,i);return `<button class="${L.camo===i?'on':''}${ok?'':' lk'}" data-v="${ok?'cm:'+i:'x'}"><u style="background:${c[2]}"></u><b>${E(c[1])}</b><small>${ok?'ปลดแล้ว':E(c[3])}</small></button>`}).join('')}</div>`}
   body+='</div>'}
- simScr(`<div class="opx">${TACT?'<button type="button" class="opx-bk" data-v="tback">‹ กลับไปเลือกกำลังพล</button>':''}<div class="opx-hd"><div><h2>${TACT?'แทคติคอล · ชุดอาวุธ':'ปฏิบัติการ 49'}</h2><small>${TACT?'TACTICAL BRAWL · เลือกอาวุธ อุปกรณ์ และคาโมให้ทีมของคุณ':'OPERATIONS · เล่นคนเดียว · ศัตรูอาจเป็นตัว BETA'}</small></div><div class="opx-rk"><small>OPS RANK</small><b>${rk.r}</b><div class="opx-bar"><i style="width:${rk.cur/rk.need*100}%"></i></div></div></div>
+ simScr(`<div class="opx">${TACT?'<button type="button" class="opx-bk" data-v="tback">‹ กลับไปเลือกกำลังพล</button>':''}<div class="opx-hd"><div><h2>${TACT?'เรียลลิซึม · ชุดอาวุธ':'ปฏิบัติการ 49'}</h2><small>${TACT?'REALISM · เลือกอาวุธ อุปกรณ์ และคาโมให้ทีมของคุณ':'OPERATIONS · เล่นคนเดียว · ศัตรูอาจเป็นตัว BETA'}</small></div><div class="opx-rk"><small>OPS RANK</small><b>${rk.r}</b><div class="opx-bar"><i style="width:${rk.cur/rk.need*100}%"></i></div></div></div>
   ${TACT?'':`<div class="opx-seg">${[1,2,3].map(k=>`<button data-v="n:${k}" class="${n===k?'on':''}">${k}v${k} · แมพ ×${MAPX(k*2)}</button>`).join('')}</div>`}
   <div class="opx-team">${[...Array(n)].map((_,j)=>{const p=RGP[team[j]];return p?`<button class="opx-sl${j===SEL?' on':''}" data-v="sel:${j}"><img src="${E(p.img)}" alt=""><span style="min-width:0"><b>${E(p.name.split(' ')[0])}</b><small>${E(wName(p))}${nvOf(p)?' · 🥽':''}</small></span></button>`:`<button class="opx-sl em${j===SEL?' on':''}" data-v="sel:${j}">+ เลือกนักสู้</button>`}).join('')}</div>
   ${TACT?'':`<div class="opx-pick">${pool.map(([p,i])=>{const t=team.indexOf(i);return `<button data-v="pk:${i}" class="${team[SEL]===i?'on':''}${t>=0&&t!==SEL?' tk':''}" aria-label="${E(p.name)}"><img src="${E(p.img)}" alt="" loading="lazy">${nvOf(p)?'<i>🥽</i>':''}</button>`}).join('')}</div>`}
   ${body}
-  <button class="opx-go" data-v="go" ${team.filter(i=>i!=null).length<n?'disabled':''}>${TACT?'ต่อไป · เพิร์กและลงสนาม':'ถัดไป · เพิร์กและโหมด'}</button>
+  <button class="opx-go" data-v="go" ${team.filter(i=>i!=null).length<n?'disabled':''}>${TACT?'ต่อไป · เลือกเพิร์ก':'ถัดไป · เพิร์กและโหมด'}</button>
   <p class="opx-note">ตัว BETA ที่ไม่มีค่าพลังเลือกเล่นไม่ได้ แต่จะเจอเป็นศัตรูได้ · XP อาวุธได้จากทั้ง Skirmish และ Operations</p></div>`);
  if(KS){const q=x=>arBody.querySelector(x);try{arBody.scrollTop=KS.y;const p=q('.opx-pick');if(p)p.scrollTop=KS.pk;const l=q('.opx-ls');if(l)l.scrollTop=KS.ls;const w=q('.opx-w');if(w)w.scrollLeft=KS.w}catch(e){}}
  arBody.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act(b.dataset.v));
@@ -424,7 +424,9 @@ const _menu=window.menu;if(typeof _menu==='function')window.menu=function(){wind
 function simOps(ia,ib,La,Lb,map){const s=[ia,ib];BR_W=Math.round((BR_MAPS[map].sz||360)*1.6);BR={ids:s,n:1,sim:1,cc:{},f:[brF(RGP[ia],0),brF(RGP[ib],1)],pj:[],mins:[],pud:[],bombs:[],pu:[],fx:[],rings:[],beams:[],lobs:[],mines:[],booms:[],trucks:[],time:0,ot:1,colCd:0,puT:5,shake:0,over:null,feed:[],xload:[La,Lb]};
  const B=BR;try{brMapInit(B,map)}catch(e){}B.f[0].x=BR_W*.2;B.f[0].y=BR_W*.5;B.f[1].x=BR_W*.8;B.f[1].y=BR_W*.5;window.OPS_ON=1;setup(B);let n=0;while(!B.over&&n<60*240){brStep(1/60);n++}window.OPS_ON=0;
  const F=B.f,w=B.over?B.over.w:(F[0].hp/F[0].mx>=F[1].hp/F[1].mx?0:1);BR=null;return {w,t:n/60,to:!B.over}}
-window.OPS={open,tactical,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
+function kit(i,ai){const p=RGP[i];if(!p)return null;const rk=rankOf(S.xp).r,L=ai?aiLoad(p,rk):ld(p);return{name:String(p.name).split(' ')[0],img:p.img,kit:{p:L.p,s:L.s,m:L.m,mods:mods(p,L),le:L.le,ta:L.ta,fu:L.fu,camo:L.camo,nv:nvOf(p)}}}
+function reward(res){if(!res)return;const xp=40+(res.win?80:res.draw?30:0)+res.k*10+(res.heads||0)*5;S.xp+=xp;if(res.wep){S.wxp[res.wep]=(S.wxp[res.wep]||0)+res.k*20+(res.win?30:10)}save();return xp}
+window.OPS={open,tactical,kit,reward,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
 })();
 
 /* combat text: merge hit numbers per target, hide MISS, rate-limit small emoji pops, cap clutter (all Brawl modes) */
