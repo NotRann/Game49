@@ -76,3 +76,7 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
 /* fire-mode conversion: burst-only guns gain full-auto through the trigger slot */
 (function(D){if(!D||!D.A||D.SLOTN.trg)return;D.SLOTN.trg='ไกปืน / ระบบยิง';
  D.A.trg=[['Auto Sear · Rapid','Converts BURST to full-auto · very fast cycling','Accuracy -6% · harder to control',{auto:1,acc:-6,rof:5},4],['Auto Sear · Controlled','Converts BURST to full-auto · steadier fire','Slower fire rate -8% · accuracy -2%',{auto:1,acc:-2,rof:-8},8]]})(window.OPX_DATA);
+
+/* AN-94: hyperburst (2 rounds, very fast) with selectable full-auto */
+(function(D){if(!D||!D.SUBS||D.SUBS.ar.hb)return;D.SUBS.ar.hb=['Hyperburst','ยิงชุด 2 นัดเร็วมาก · กด B สลับเป็นอัตโนมัติได้',{burst:2,hyper:1,acc:12}];
+ D.WP.forEach(w=>{if(w[2]==='ar'&&/^AN-94 \(MW19\)/.test(w[0]))w[3]='hb'})})(window.OPX_DATA);
