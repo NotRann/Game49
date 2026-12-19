@@ -48,15 +48,15 @@ function css(){if(document.getElementById('ttCss'))return;const s=document.creat
 #hmIntro .tt-ui{position:absolute;inset:0;pointer-events:none;color:#f1efe9;font-family:"Oswald","Kanit",system-ui,sans-serif}
 .tt-logo{position:absolute;left:50%;top:var(--lt,12%);transform:translateX(-50%);text-align:center;white-space:nowrap;filter:drop-shadow(0 6px 24px #000c)}
 .tt-logo small{display:block;font-weight:700;font-size:clamp(18px,5vw,30px);letter-spacing:.02em;line-height:1}
-.tt-logo b{display:flex;align-items:stretch;justify-content:center;gap:.14em;font-weight:700;font-size:clamp(60px,18vw,150px);line-height:.86;letter-spacing:.01em;margin:.08em 0 .1em}
+.tt-logo b{display:flex;align-items:stretch;justify-content:center;gap:.14em;font-weight:700;font-size:clamp(44px,13.5vw,140px);line-height:.86;letter-spacing:.01em;margin:.08em 0 .1em}
 .tt-logo b i{font-style:normal}.tt-logo b em{font-style:normal;background:#f2a93b;color:#120d06;padding:0 .08em;line-height:.86}
 .tt-logo b,.tt-logo small{-webkit-mask-image:var(--grit);mask-image:var(--grit);-webkit-mask-size:220px;mask-size:220px}
-.tt-ui.land .tt-logo b{font-size:clamp(60px,15vh,140px)}.tt-ui.land .tt-logo small{font-size:clamp(16px,3.6vh,28px)}.tt-logo span{display:block;font-family:"Kanit",system-ui,sans-serif;font-weight:500;font-size:clamp(10px,2.7vw,15px);letter-spacing:.62em;margin-right:-.62em;opacity:.92}
+.tt-ui.land .tt-logo b{font-size:clamp(48px,14vh,130px)}.tt-ui.land .tt-logo small{font-size:clamp(16px,3.6vh,28px)}.tt-logo span{display:block;font-family:"Kanit",system-ui,sans-serif;font-weight:500;font-size:clamp(10px,2.7vw,15px);letter-spacing:.62em;margin-right:-.62em;opacity:.92}
 .tt-go{position:absolute;left:0;right:0;top:var(--gt,44%);text-align:center;font-family:"Kanit",system-ui,sans-serif;font-size:clamp(15px,4.2vw,20px);letter-spacing:.08em;text-shadow:0 2px 12px #000}
 .tt-go i{font-style:normal;opacity:.75;margin:0 .7em;font-size:.8em}
 .tt-top{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;font-family:"Kanit",system-ui,sans-serif;font-size:11px;letter-spacing:.08em;opacity:.7}
 .tt-ft{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));text-align:center;font-family:"Kanit",system-ui,sans-serif;font-size:10px;opacity:.45}
-@media (prefers-reduced-motion:reduce){.tt-go{animation:none}}`;document.head.appendChild(s)}
+@media (prefers-reduced-motion:reduce){.tt-go{animation:none}}}`;document.head.appendChild(s)}
 function grit(){const c=document.createElement('canvas');c.width=c.height=220;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,220,220);
  for(let i=0;i<1400;i++){g.fillStyle=`rgba(0,0,0,${Math.random()*0.55})`;const r=Math.random()*1.6+0.3;g.beginPath();g.arc(Math.random()*220,Math.random()*220,r,0,6.3);g.fill()}
  for(let i=0;i<26;i++){g.strokeStyle=`rgba(0,0,0,${0.25+Math.random()*0.3})`;g.lineWidth=Math.random()*1.2+0.3;g.beginPath();const x0=Math.random()*220,y0=Math.random()*220;g.moveTo(x0,y0);g.lineTo(x0+(Math.random()-.5)*60,y0+(Math.random()-.5)*20);g.stroke()}
@@ -71,7 +71,7 @@ function blendWarp(x,img,q,N,op){const M=x.getTransform(),cw=x.canvas.width,ch=x
  TX.setTransform(1,0,0,1,0,0);TX.clearRect(x0,y0,x1-x0,y1-y0);TX.setTransform(M);if(N===1)affine(TX,img,q);else warp(TX,img,q,N);x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation=op;x.drawImage(TMP,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore()}
 function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,IH,LAY,SCR,POL}=sc_;I.classList.add('tt');
  const cv=document.createElement('canvas');cv.className='tt-cv';I.appendChild(cv);const x=cv.getContext('2d');
- const ui=document.createElement('div');ui.className='tt-ui';ui.innerHTML=`<div class="tt-top">${E(o.top||'')}</div><div class="tt-logo"><small>PCM GAME</small><b><i>PCM</i><em>49</em></b><span>CLASS OF FORTY-NINE</span></div><div class="tt-go"><i>▷</i>แตะเพื่อเริ่ม<i>◁</i></div><div class="tt-ft">© 2026 PCM 49 · โปรเจกต์ของรุ่น</div>`;I.appendChild(ui);
+ const ui=document.createElement('div');ui.className='tt-ui';ui.innerHTML=`<div class="tt-top">${E(o.top||'')}</div><div class="tt-logo"><b><i>PCM</i><em>GAME</em></b><span>For PCM, by PCM</span></div><div class="tt-go"><i>▷</i>แตะเพื่อเริ่ม<i>◁</i></div><div class="tt-ft">© 2026 PCM 49 · โปรเจกต์ของรุ่น</div>`;I.appendChild(ui);
  try{ui.querySelector('.tt-logo').style.setProperty('--grit',`url(${grit()})`)}catch(e){}
  /* data */
  /* real PCM49 photos only: no secret / variant characters (their portraits are generated art), no PCM50 */
@@ -82,6 +82,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  o.photos=all.filter(p=>real(p)||(p&&p.cat==='β'&&/p49f\//.test(p.img||''))).map(p=>p.img);
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  people=shuf(people);const photos=shuf((o.photos||[]).filter(Boolean));
+
  const cache={};const pic=u=>{if(!u)return null;if(cache[u])return cache[u].complete&&cache[u].naturalWidth?cache[u]:null;const i=new Image();i.decoding='async';i.src=u;cache[u]=i;return null};
  const call=p=>{try{return (typeof DZ!=='undefined'&&DZ.call&&DZ.call(p))||''}catch(e){return ''}};
  /* screen + polaroid offscreen */
