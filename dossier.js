@@ -299,8 +299,7 @@ function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggl
  let sx=null,sy=0;const fo=el.querySelector('.dz-stack');
  let st0=0,spt='';fo.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;st0=performance.now();spt=e.pointerType});fo.addEventListener('pointercancel',()=>{sx=null});fo.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
   {const sl=window.getSelection&&String(getSelection());if(document.documentElement.classList.contains('g-noswipe')||spt==='mouse'||performance.now()-st0>600||(sl&&sl.trim()))return}
-  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){try{G('step')(dx<0?1:-1)}catch(_){}return}
-  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx)){cur=Math.max(0,Math.min(N-1,cur+(dy<0?1:-1)));go(cur);return}});
+  if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*2&&Math.abs(dy)<40){try{G('step')(dx<0?1:-1)}catch(_){}return}});
  const clk=s=>{const b=document.querySelector(s);b&&b.click()};
  el.querySelectorAll('.dz-acts button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;stamp(b);
   if(a==='foil'){if(window.V27&&V27.foil)V27.foil(p);else clk('#foilBtn')}
@@ -345,10 +344,10 @@ body.dz-on .acts,body.dz-on #app>.explain,body.dz-on #app .legend:not(.dz-key .l
 .dz-fold{position:relative;padding:22px 34px 14px 12px;background:linear-gradient(170deg,var(--mn),var(--mn2));border-radius:3px 10px 6px 6px;box-shadow:0 14px 40px #0008,inset 0 0 0 1px #0002}
 .dz-tab{position:absolute;top:-18px;left:16px;padding:4px 16px 6px;background:var(--mn);border-radius:8px 8px 0 0;font-family:"Special Elite","Sarabun",monospace;font-size:13px;letter-spacing:.12em;color:#3b2e1a;box-shadow:inset 0 1px 0 #fff3}
 .dz-back{position:absolute;inset:8px 30px 8px 8px;background:var(--mn2);border-radius:3px;filter:brightness(.92)}
-.dz-stack{position:relative;min-height:480px;touch-action:pan-y}
-.dz-p{position:absolute;inset:0;background:var(--pp);background-image:repeating-linear-gradient(0deg,transparent 0 27px,#0000000c 27px 28px);padding:14px 14px 16px;border-radius:2px;box-shadow:0 2px 6px #0003;transform:rotate(calc((var(--r,0)) * 1deg)) translateY(6px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s;overflow:hidden auto}
+.dz-stack{position:relative;min-height:300px;touch-action:pan-y}
+.dz-p{position:relative;display:none;background:var(--pp);background-image:repeating-linear-gradient(0deg,transparent 0 27px,#0000000c 27px 28px);padding:14px 14px 16px;border-radius:2px;box-shadow:0 2px 6px #0003;transform:rotate(calc((var(--r,0)) * 1deg)) translateY(6px);opacity:0;pointer-events:none;overflow:visible}
 .dz-p:nth-child(2){--r:-.8}.dz-p:nth-child(3){--r:.6}.dz-p:nth-child(4){--r:-.4}.dz-p:nth-child(5){--r:.9}
-.dz-p[data-on]{opacity:1;pointer-events:auto;transform:rotate(calc(var(--r,0) * .4deg));z-index:2}
+.dz-p[data-on]{display:block;opacity:1;pointer-events:auto;transform:rotate(calc(var(--r,0) * .4deg));z-index:2}
 .dz-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:10px}.dz-h span{font-weight:600;font-size:16px;letter-spacing:.06em}.dz-h small{font-family:"Special Elite",monospace;font-size:10.5px;opacity:.65}
 .dz-tabs{position:absolute;right:-1px;top:30px;display:flex;flex-direction:column;gap:4px;z-index:3}
 .dz-tabs button{writing-mode:vertical-rl;padding:10px 5px;border:0;border-radius:0 6px 6px 0;background:#e9dcc0;color:#5a4a30;font:600 11.5px "Sarabun",sans-serif;cursor:pointer;min-width:28px;box-shadow:inset 3px 0 4px #0002}

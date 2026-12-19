@@ -621,10 +621,13 @@ function mvMul(a){let m=WEIGHT(a)*(a.slow>0?.55:1)*(a.sw>0?.9:1)*(a.st.fx?.7:1)*
 function move(a,dt){const nx=a.x+a.vx*dt,ny=a.y+a.vy*dt;if(!inCover(nx,a.y,10))a.x=clamp(nx,12,W-12);if(!inCover(a.x,ny,10))a.y=clamp(ny,12,H-12)}
 function pickup(a){for(let i=G.crates.length-1;i>=0;i--){const c=G.crates[i];if(hyp(c.x-a.x,c.y-a.y)<24){const pr=a.slots[0],sc=a.slots[1];const got=[];if(pr&&!pr.melee&&total(pr)<pr.max){pr.res=Math.min(pr.max-pr.mag,pr.res+pr.s.mag);got.push('กระสุนหลัก')}if(sc&&!sc.melee&&total(sc)<sc.max){sc.res=Math.min(sc.max-sc.mag,sc.res+sc.s.mag);got.push('กระสุนรอง')}a.med.band++;got.push('ผ้าพันแผล');if(c.ks){const k=pickKS();if(a.ksq.length<2){a.ksq.push(k);got.push('สตรีค '+KS[k].n)}else got.push('สตรีคเต็ม')}if(Math.random()<.5){const k=PICK(['tq','splint','pain','ifak']);a.med[k]++;got.push(MEDS[k].n)}a.hp=Math.min(a.mhp,a.hp+15);G.crates.splice(i,1);a.nCrate=(a.nCrate||0)+1;feed((a.isP?'คุณ':a.name)+' เก็บกล่องซัพพลาย · '+got.join(' · '));snd('rl2',.9,a.x,a.y)}}
  for(let i=G.drops.length-1;i>=0;i--){const d=G.drops[i];if(hyp(d.x-a.x,d.y-a.y)<26&&(a.isP?a.wantPick:(aiNeed(a)))){const old=a.slots[0];G.drops.splice(i,1);if(old&&!old.melee&&total(old)>0)G.drops.push({x:a.x,y:a.y,g:{s:old.s,mag:old.mag,res:old.res,max:old.max},life:45});a.slots[0]={s:d.g.s,mag:d.g.mag,res:d.g.res,max:d.g.max};a.sw=.4;a.swMax=.4;a.rl=0;feed((a.isP?'คุณ':a.name)+' หยิบ '+d.g.s.n)}}a.wantPick=0}
-function aimTouch(p,dt,mx,my){let wf=TOUCH.fire;G.lockT=null;const w=gun(p).s,rng=w.melee?70:Math.min(900,w.spd*w.life*.85);let tg=null,bd=9;
- if(opt.assist||opt.auto)for(const o of foes(p)){const d=hyp(o.x-p.x,o.y-p.y);if(d>rng||!ray(p.x,p.y,o.x,o.y,true))continue;const df=Math.abs(angd(Math.atan2(o.y-p.y,o.x-p.x),p.ang));if(df<(TOUCH.drag?.32:.8)&&df<bd){bd=df;tg=o}}
+function aimTouch(p,dt,mx,my){let wf=TOUCH.fire;G.lockT=null;const w=gun(p).s,rng=w.melee?70:Math.min(1600,w.spd*w.life*.95);let tg=null,bd=1e9;
+ if(opt.assist||opt.auto)for(const o of foes(p)){const d=hyp(o.x-p.x,o.y-p.y);if(d>rng||!ray(p.x,p.y,o.x,o.y,true))continue;
+  if(TOUCH.drag){const df=Math.abs(angd(Math.atan2(o.y-p.y,o.x-p.x),p.ang));if(df<.32&&df<bd){bd=df;tg=o}continue}
+  if(!w.melee&&(o.x<cam.x-20||o.x>cam.x+VW+20||o.y<cam.y-20||o.y>cam.y+VH+20))continue;
+  if(d<bd){bd=d;tg=o}}
  if(TOUCH.drag)p.ang=Math.atan2(TOUCH.ay,TOUCH.ax);else if(hyp(mx,my)>.2&&!tg)p.ang=Math.atan2(my,mx);
- if(tg){G.lockT=tg;const ta=Math.atan2(tg.y-p.y,tg.x-p.x);if(opt.assist)p.ang+=angd(ta,p.ang)*Math.min(1,dt*(TOUCH.drag?6:12));if(opt.auto&&Math.abs(angd(ta,p.ang))<.1){wf=1;p.trig=0}}return wf}
+ if(tg){G.lockT=tg;const ta=Math.atan2(tg.y-p.y,tg.x-p.x);if(opt.assist||(opt.auto&&!TOUCH.drag))p.ang+=angd(ta,p.ang)*Math.min(1,dt*(TOUCH.drag?6:16));if(opt.auto&&Math.abs(angd(ta,p.ang))<.1){wf=1;p.trig=0}}return wf}
 function updCam(dt){const p=G.p,sn=['sn','mk'].includes(gun(p).s.c);let lx=0,ly=0;const e=has(p,'eagle')?1.25:1;if(!touch){const k=sn?(mouse.rmb?.5:.22):.07;lx=(mouse.sx-VW/2)*k*2*e;ly=(mouse.sy-VH/2)*k*2*e}else{const k=(sn?(TOUCH.zoom?300:120):60)*e;lx=Math.cos(p.ang)*k;ly=Math.sin(p.ang)*k}
  const tx=clamp(p.x+lx-VW/2,0,W-VW),ty=clamp(p.y+ly-VH/2,0,H-VH),f=1-Math.pow(.00002,dt);cam.x+=(tx-cam.x)*f;cam.y+=(ty-cam.y)*f;mouse.x=mouse.sx+cam.x;mouse.y=mouse.sy+cam.y}
 function devTick(p){if(!DEVON||p.dead)return;

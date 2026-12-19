@@ -530,8 +530,7 @@ function onGo(el,i){
  const tb=nav.querySelector('.dz2-intel');
  if(tb)tb.classList.toggle('on',i===c.trayIdx||intelIdxs.includes(i));
  const on=nav.querySelector('button.on:not(.dz2-hid)')||tb;
- if(on&&on.scrollIntoView&&!calm())try{on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}catch(e){}
- else if(on)try{nav.scrollLeft=on.offsetLeft-40}catch(e){}
+ if(on)try{const L=Math.max(0,on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2);if(nav.scrollTo&&!calm())nav.scrollTo({left:L,behavior:'smooth'});else nav.scrollLeft=L}catch(e){}
  if(c.onTally)c.onTally();
  if(c.onGrader)c.onGrader(i);
 }

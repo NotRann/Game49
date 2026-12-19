@@ -132,7 +132,7 @@ function animate(el,X){if(reduced()||el.classList.contains('open'))return;
 
 /* keep the stack as tall as its tallest page on narrow screens, so the page scrolls instead of the paper */
 function fit(el){const stack=el.querySelector('.dz-stack');if(!stack)return;if(innerWidth>=1000){stack.style.minHeight='';return}
- let h=0;el.querySelectorAll('.dz-p').forEach(x=>{h=Math.max(h,x.scrollHeight)});stack.style.minHeight=Math.min(h+4,1500)+'px'}
+ stack.style.minHeight=''}
 
 function enhance(el,p){const X=ctxOf(el,p),R=rng(X.seed+'|pr');
  el.style.setProperty('--pr',((R()*6-3)||1.2).toFixed(1)+'deg');el.style.setProperty('--gr',(5+Math.floor(R()*6))+'deg');el.style.setProperty('--gi',(.74+R()*.2).toFixed(2));
