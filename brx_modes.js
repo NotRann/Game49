@@ -95,8 +95,9 @@ function uavDraw(x,B){const W=BR_W;B.pings=(B.pings||[]).filter(p=>(p.t-=1/60)>0
  x.font='bold 13px sans-serif';x.textAlign='left';x.textBaseline='top';let y=6;[[0,'#facc15','📡 UAV ONLINE'],[1,'#f87171','⚠ UAV ศัตรู']].forEach(([s,c,t])=>{if(B.uav&&B.uav[s]>0){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(6,y,130,20);x.fillStyle=c;x.fillText(`${t} ${Math.ceil(B.uav[s])}s`,10,y+3);y+=24}});
  [[0,'⚡ EMP ใส่ทีมคุณ'],[1,'⚡ EMP ใส่ศัตรู']].forEach(([s,t])=>{if(B.emp&&B.emp[s]>0){x.fillStyle='rgba(0,0,0,.6)';x.fillRect(6,y,150,20);x.fillStyle='#93c5fd';x.fillText(`${t} ${Math.ceil(B.emp[s])}s`,10,y+3);y+=24}});x.restore()}
 function empDraw(x,B){if(!B.emp)return;const W=BR_W;x.save();
- if(B.emp[0]>0&&B.cmd){x.fillStyle='rgba(2,6,23,.55)';x.fillRect(0,0,W,W);x.strokeStyle='rgba(148,163,184,.18)';x.lineWidth=1;for(let i=0;i<26;i++){const y=Math.random()*W;x.beginPath();x.moveTo(0,y);x.lineTo(W,y+R(-4,4));x.stroke()}}
- B.f.forEach(f=>{if(f.hp<=0||f.bench||!(B.emp[f.s]>0))return;x.fillStyle='rgba(15,23,42,.55)';x.beginPath();x.arc(f.x,f.y,f.r+3,0,6.28);x.fill();x.strokeStyle='rgba(147,197,253,.8)';x.lineWidth=1.5;for(let i=0;i<4;i++){const a=Math.random()*6.28;x.beginPath();x.moveTo(f.x+Math.cos(a)*f.r,f.y+Math.sin(a)*f.r);x.lineTo(f.x+Math.cos(a)*(f.r+10),f.y+Math.sin(a)*(f.r+10)+R(-4,4));x.stroke()}});x.restore()}
+ if(B.empW){const k=B.empW.t;x.strokeStyle=`rgba(147,197,253,${.8*(1-k)})`;x.lineWidth=6*(1-k)+1;x.beginPath();x.arc(B.empW.x,B.empW.y,k*W*1.2,0,6.28);x.stroke()}
+ if(B.emp[0]>0){x.fillStyle='rgba(2,6,23,.5)';x.fillRect(0,0,W,W);x.strokeStyle='rgba(148,163,184,.22)';x.lineWidth=1;for(let i=0;i<40;i++){const y=Math.random()*W;x.beginPath();x.moveTo(0,y);x.lineTo(W,y+R(-4,4));x.stroke()}}
+ B.f.forEach(f=>{if(f.hp<=0||f.bench||!(B.emp[f.s]>0))return;x.font='12px sans-serif';x.textAlign='center';x.fillText('⚡',f.x,f.y-f.r-8);x.fillStyle='rgba(15,23,42,.55)';x.beginPath();x.arc(f.x,f.y,f.r+3,0,6.28);x.fill();x.strokeStyle='rgba(147,197,253,.8)';x.lineWidth=1.5;for(let i=0;i<4;i++){const a=Math.random()*6.28;x.beginPath();x.moveTo(f.x+Math.cos(a)*f.r,f.y+Math.sin(a)*f.r);x.lineTo(f.x+Math.cos(a)*(f.r+10),f.y+Math.sin(a)*(f.r+10)+R(-4,4));x.stroke()}});x.restore()}
 /* ============ AI movement: nav grid · flow fields · unstick · roles · spacing ============ */
 const CELL=18;
 function navBuild(B){const W=BR_W,n=Math.ceil(W/CELL),g=new Uint8Array(n*n),pad=14;
@@ -192,7 +193,7 @@ function mstep(B,dt){const k=B.mode,W=BR_W;B.xT+=dt;
  [0,1].forEach(s=>{if(B.emp&&B.emp[s]>0)B.f.forEach(f=>{if(f.s===s&&f.hp>0){f.st.sil=Math.max(f.st.sil||0,B.emp[s]);f.abT=Math.max(f.abT||0,B.emp[s])}});
   if(B.uav[s]>0){B.uavP=B.uavP||[0,0];B.uavP[s]-=dt;if(B.uavP[s]<=0){B.uavP[s]=1.5;B.pings=B.pings||[];B.f.forEach(f=>{if(f.s!==s&&f.hp>0&&!f.bench&&!f.pkSix){reveal(B,f,s,1.7);B.pings.push({x:f.x,y:f.y,s,t:1.5})}})}if(sideHas(B,s,f=>f.spec==='rs'))B.f.forEach(f=>{if(f.s===s&&f.hp>0){f.rsR=(f.rsR||0)+dt;if(f.rsR>=1){f.rsR=0;brHeal(f,f.mx*.01)}}})}
   B.f.forEach(f=>{if(f.s!==s||f.hp<=0||f.bench)return;if(f.pkIntel&&!f.intG){f.intG=1;B.xsp[s]=Math.min(15,B.xsp[s]+2)}if(f.spec==='r'||f.pkHawk)B.f.forEach(e=>{if(e.s!==s&&e.hp>0&&!e.bench&&((f.spec==='r'&&hyp(e.x-f.x,e.y-f.y)<220)||(f.pkHawk&&e.hp<e.mx*.5)))reveal(B,e,s,.3)})});
-  if(B.uav[s]>0)B.uav[s]-=dt;if(B.cuav[s]>0)B.cuav[s]-=dt;if(B.emp&&B.emp[s]>0)B.emp[s]-=dt});if(B.empFl>0)B.empFl-=dt;darkStep(B,dt);
+  if(B.uav[s]>0)B.uav[s]-=dt;if(B.cuav[s]>0)B.cuav[s]-=dt;if(B.emp&&B.emp[s]>0)B.emp[s]-=dt});if(B.empFl>0)B.empFl-=dt;if(B.empW){B.empW.t+=dt;if(B.empW.t>1)B.empW=null}darkStep(B,dt);
  B.fxx=B.fxx.filter(e=>fxStep(B,e,dt));
  /* AI streak use: side 1 always, side 0 when command off */
  [0,1].forEach(s=>{if(s===0&&B.cmd)return;if(!B.stkOn)return;const L=B.stk[s].filter(j=>B.xsp[s]>=cost(B,s,j));if(L.length&&Math.random()<dt*.6)useStreak(B,s,L[L.length-1])});
@@ -308,9 +309,9 @@ function useStreak(B,s,j){const S=STREAKS[j];if(!S||B.xsp[s]<cost(B,s,j)||B.over
   case'sentry':{const a=A[0];if(a)B.fxx.push({k:'sentry',s,x:a.x,y:a.y,t:15,cd:0})}break;
   case'medevac':B.fxx.push({k:'medevac',s,t:8,tk:0});if(B.M.resp)B.f.filter(f=>f.s===s&&f.hp<=0&&!(f.vip)).slice(0,1).forEach(f=>revive(B,f));break;
   case'air':{const g=E[0],hz=Math.random()<.5,ln=g?(hz?g.y:g.x):W/2;B.fxx.push({k:'air',s,hz,ln,w:1.6})}break;
-  case'emp':{B.emp=B.emp||[0,0];B.emp[en]=sideHas(B,en,f=>f.spec==='s')?3:6;B.empFl=1;B.xsp[en]=0;B.uav[en]=0;const n0=B.fxx.length;B.fxx=B.fxx.filter(e=>e.s!==en);
+  case'emp':{B.emp=B.emp||[0,0];B.emp[en]=sideHas(B,en,f=>f.spec==='s')?3:6;B.empFl=1;B.empW={x:A[0]?A[0].x:W/2,y:A[0]?A[0].y:W/2,t:0};ban(en===0?'⚡ โดน EMP! ระบบล่ม':'⚡ EMP ใส่ศัตรู!','#93c5fd');B.f.forEach(f=>{if(f.s===en&&f.hp>0)try{brPop(f.x,f.y-f.r-24,'⚡ ระบบล่ม','#93c5fd',13)}catch(e){}});B.xsp[en]=0;B.uav[en]=0;const n0=B.fxx.length;B.fxx=B.fxx.filter(e=>e.s!==en);
    const own=o=>o&&(o.s===en||(o.o&&o.o.s===en));['mins','mines','traps','tapes','booms','rats'].forEach(k=>{if(Array.isArray(B[k]))B[k]=B[k].filter(o=>!own(o.o||o))});B.f.forEach(f=>{if(f.s===en&&f.rats)f.rats=[]});
-   B.empFl=.6;feed(`⚡ EMP! ลบสิ่งของศัตรู ${n0-B.fxx.length} อย่าง`);break}
+   B.empFl=.9;feed(`⚡ EMP! ลบสิ่งของศัตรู ${n0-B.fxx.length} อย่าง`);break}
   case'attn':E.forEach(f=>{if(!f.st.inv)f.st.frz=Math.max(f.st.frz||0,2)});B.shake=.5;break;
   case'pen':E.forEach(f=>f.st.vul=[.25,8]);break}}
 function fxStep(B,e,dt){const en=1-e.s,E=alive(B,en),A=alive(B,e.s);

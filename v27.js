@@ -634,8 +634,8 @@ V27.mLine=mLine;
 /* Team Brawl big map + VS */
 let TB_BIG=0;V27.tb=n=>{TB_BIG=1;BR_N=n;try{brPick()}catch(e){console.warn(e)}};
 const _fight=brFight;
-brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=(TB_BIG||window.OPS_ON)&&ids.length>=4&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0;
- if(big){mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*(window.OPS_ON?(ids.length>=6?2.5:1.8):3.5))}
+brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e.remove());const big=((TB_BIG&&ids.length>=4)||window.OPS_ON)&&!o.surv&&!o.rush&&!o.tour&&!o.daily;let mk=null,sz0;
+ if(big){mk=o.map=o.map&&BR_MAPS[o.map]?o.map:brMapKey();sz0=BR_MAPS[mk].sz;BR_MAPS[mk].sz=Math.round((sz0||360)*(window.OPS_ON?(ids.length>=6?3:ids.length>=4?2.2:1.6):3.5))}
  let r;try{r=_fight.call(this,ids,o)}finally{if(big)BR_MAPS[mk].sz=sz0}
  try{const run=BR;if(run){if(big){run.big=1;run.cam=0;run.camF=null;run.lite=(navigator.hardwareConcurrency||4)<=4||innerWidth<500;try{if(!window.OPS_ON)brFeed('🗺️ แมพใหญ่ ×3.5 · แตะตัวละครเพื่อซูมตาม · แตะอีกครั้งเพื่อดูทั้งสนาม')}catch(e){}
    const cv=run.cv;cv.addEventListener('click',e=>{if(BR!==run||run.paused)return;e.stopImmediatePropagation();
@@ -644,7 +644,7 @@ brFight=function(ids,o){o=o||{};document.querySelectorAll('.v27sb').forEach(e=>e
     let best=null,bd=1e9;run.f.forEach(f=>{if(f.hp<=0||f.bench)return;const d=Math.hypot(f.x-wx,f.y-wy);if(d<bd){bd=d;best=f}});
     if(best&&bd<Math.max(90,best.r*2.5)){run.camF=best;run.cam=1;try{brPop(best.x,best.y-best.r-20,'🎥','#fff',18)}catch(er){}}},true)}vsShow(run,o)}}catch(e){console.warn('vs',e)}return r};
 const _draw=brDraw;
-brDraw=function(){const B0=BR;let sw=-1;if(B0&&B0.big){if(B0.cam&&(!B0.camF||B0.camF.hp<=0)){B0.cam=0;B0.camF=null}if(B0.cam&&B0.camF){sw=B0.f.indexOf(B0.camF);if(sw>0){const t=B0.f[0];B0.f[0]=B0.camF;B0.f[sw]=t}}}let r;try{r=_draw.apply(this,arguments)}finally{if(sw>0){const t=B0.f[0];B0.f[0]=B0.f[sw];B0.f[sw]=t}}try{const B=BR;if(B&&B.big&&B.cx&&B.cam){const x=B.cx,c=B.cv,s=Math.min(c.width,c.height)*.26,m=8*(window.devicePixelRatio||1);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=.85;x.fillStyle='rgba(2,6,23,.7)';x.fillRect(c.width-s-m,m,s,s);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.strokeRect(c.width-s-m,m,s,s);
+brDraw=function(){const B0=BR;let sw=-1;if(B0&&B0.big){if(B0.cam&&(!B0.camF||B0.camF.hp<=0)){B0.cam=0;B0.camF=null}if(B0.cam&&B0.camF){sw=B0.f.indexOf(B0.camF);if(sw>0){const t=B0.f[0];B0.f[0]=B0.camF;B0.f[sw]=t}}}let r;try{r=_draw.apply(this,arguments)}finally{if(sw>0){const t=B0.f[0];B0.f[0]=B0.f[sw];B0.f[sw]=t}}try{const B=BR;if(B&&B.big&&B.cx&&B.cam&&!(B.emp&&B.emp[0]>0)){const x=B.cx,c=B.cv,s=Math.min(c.width,c.height)*.26,m=8*(window.devicePixelRatio||1);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=.85;x.fillStyle='rgba(2,6,23,.7)';x.fillRect(c.width-s-m,m,s,s);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1;x.strokeRect(c.width-s-m,m,s,s);
   B.f.forEach((f,k)=>{if(f.hp<=0)return;x.fillStyle=f.s?'#f87171':'#facc15';const px=c.width-s-m+f.x/BR_W*s,py=m+f.y/BR_W*s;x.beginPath();x.arc(px,py,f===B.camF?5.5:3.5,0,6.28);x.fill();if(f===B.camF){x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke()}});x.restore()}}catch(e){}return r};
 /* hold the clock while the VS screen is up (fight loop already respects run.hold) */
 
@@ -944,8 +944,10 @@ try{PN_LIST.unshift({v:'2.7.1',d:'13 ธ.ค. 2569',ic:'🖋',t:'หมึกส
 try{PN_LIST.unshift({v:'2.8.0',d:'19 ธ.ค. 2569',ic:'🎖️',t:'ปฏิบัติการ 49 · เมนู Brawl ใหม่ · ซีซันพาส · หน้าไตเติลใหม่',tag:['battle'],l:[
  '🎬 หน้าไตเติลใหม่: โต๊ะอุปกรณ์แบบ 2.5D ขยับตามการเอียงเครื่อง · แท็บเล็ตเปิดแฟ้มเพื่อนรุ่น 49 ทีละคน · การ์ดตัวละครจริงบนโต๊ะ · มีทั้งแนวตั้งและแนวนอน',
  '🗳️ เมนู Brawl ใหม่ รวม 7 โหมดไว้ที่เดียว: Skirmish (ชื่อใหม่ของ Brawl เดิม) · Team Brawl · Survival · Daily Challenge · Tournament · Boss Rush · ปฏิบัติการ 49',
- '🎖️ ปฏิบัติการ 49 (Operations) โหมดใหม่: Gunsmith 72 อาวุธ · อุปกรณ์เสริม 75 ชิ้นใน 9 ช่อง (ใส่ได้ 5) · อาวุธร้ายแรง / อุปกรณ์ยุทธวิธี / Field Upgrade 25 แบบ พร้อมปุ่มใช้เอง · คาโมไล่ระดับถึงทองและ 49 · Ops Rank',
- '🔫 ในสนาม Operations: กระสุนและรีโหลด · ที่กำบังพังได้ · คอมโบทีม +30% · กล้อง NV ของหน่วยรบพิเศษ (แพ้แฟลชและ EMP) · แมพ 2v2 ×1.8 · 3v3 ×2.5 พร้อมมินิแมพ · ศัตรูอาจเป็นตัว BETA',
+ '🎖️ ปฏิบัติการ 49 (Operations) โหมดใหม่: คลังอาวุธ 338 ชิ้นจาก 7 ภาค (MW2019–MW4 · Cold War · BO6 · BO7) · นักสู้สายยิงใช้ได้ทุกปืน · ปืนพก/ลอนเชอร์เป็นอาวุธรอง · สายประชิดเลือกอาวุธประชิด 43 แบบ · เรียงตามเกม/ดาเมจ/ระยะ และค้นหาได้',
+ '🔫 อาวุธแต่ละประเภทเล่นต่างกัน: Burst ยิงชุด · Bullpup วิ่งไว · 7.62 กระแทกถอย · Belt-fed ต้องหมุนลำกล้องก่อนยิง · Anti-materiel ยิงทะลุที่กำบัง · โล่กันด้านหน้า · ปืนพกยิงตอนรีโหลด · Gunsmith อุปกรณ์เสริม 75 ชิ้น · อาวุธร้ายแรง/ยุทธวิธี/Field Upgrade 25 แบบ · คาโม',
+ '🧱 สนาม Operations ใหญ่ขึ้น: 1v1 ×1.6 · 2v2 ×2.2 · 3v3 ×3 พร้อมมินิแมพ · ที่กำบัง 6 วัสดุ (ไม้ · กระสอบทราย · คอนกรีต · เหล็ก · กระจก · ถังระเบิด) พังแล้วเหลือเศษชะลอการเดิน · กระสุนและรีโหลด · คอมโบทีม · กล้อง NV',
+ '⚡ EMP เห็นชัดขึ้น: คลื่นกระแทก · จอดับวูบ · ฝั่งที่โดนจอมืดมีสัญญาณรบกวน มินิแมพดับ ใช้อุปกรณ์/สกิล/อัลติไม่ได้ 6 วิ',
  '◆ เพิร์กใหม่ 5 อย่าง (เกราะกันสะเก็ด · เลือดเย็น · สปรินต์ · ตื่นตัว · ใจแข็ง) และเฉพาะ Operations อีก 6 · XP อาวุธได้จากทั้ง Skirmish และ Operations',
  '⚔️ Brawl: 12 โหมด (ยึดพื้นที่ · S&D · ยึดธง และอื่นๆ) · สตรีค 13 แบบ (UAV · EMP …) · Wink!! บนแมพมืด · หอนาฬิกาแมพเคลื่อนที่ · เพิร์ก 3 ชั้น + ความถนัด · AI หาทางเดิน แบ่งบทบาท',
  '🎟️ ซีซันพาสใหม่: แถบความคืบหน้าในหน้าแรก · ภารกิจรายวัน/รายสัปดาห์ · XP จากทุกโหมด · ทุกระดับได้การ์ดพร้อมของ Brawl หรือโปรไฟล์ (แบนเนอร์ VS · ป้ายชื่อ · เอฟเฟกต์ K.O. · ฉายา · กรอบบัตร) · แท็บล็อกเกอร์',
