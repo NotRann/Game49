@@ -96,6 +96,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wt{fill:#e9edf0;font:700 14px Kanit,Sarabun,sans-serif;text-anchor:middle;pointer-events:none}.wt.wsub{font-size:12px;fill:#aeb7bf;font-weight:500}.wn{fill:var(--a);font:800 17px Kanit,Sarabun,sans-serif;text-anchor:middle;pointer-events:none}.ws-ic{color:#e9edf0;pointer-events:none}
 #wdesc{min-height:46px;max-width:min(92vw,520px);text-align:center;font-size:12.5px;line-height:1.45;color:#cfd6dc;padding:0 10px}#wdesc b{color:#fff;display:block;font-size:14.5px}
 svg.ic{display:inline-block;vertical-align:-3px;flex:none}#cond span svg{margin-right:3px;vertical-align:-2px}
+#sn{display:none;pointer-events:auto;align-items:center;gap:8px;padding:6px 10px;border-color:#22d3ee99;cursor:pointer;max-width:300px;margin-top:4px}#sn b{font-size:12.5px;color:#a5f3fc}#sn small{display:block;opacity:.7;font-size:10.5px}#sn kbd{margin-left:auto}.touch #sn{display:none!important}#tS{display:none;color:#a5f3fc;border-color:#22d3ee88}
 #ks{display:none;pointer-events:auto;align-items:center;gap:8px;padding:6px 10px;border-color:#ef444499;cursor:pointer;max-width:300px;margin-top:4px}#ks .ksi{color:#ef4444;flex:none}#ks .kst{min-width:0}#ks .kst b{display:block;font-size:12.5px}#ks small{display:block;color:var(--mt);font-size:10px;line-height:1.3}#ks kbd{font:inherit;border:1px solid #ffffff40;border-radius:5px;padding:0 5px;font-size:10px;color:#e9edf0}#ks .ksn{font-style:normal;color:var(--mt);display:flex;align-items:center;gap:2px;font-size:10px}
 .touch #ks{display:none!important}#tK{display:none;color:#fca5a5;border-color:#ef444488}
 #xh.lk i{background:#ef4444}#xh.lk::after{content:"";position:absolute;width:30px;height:30px;margin:-15px;border:2px solid #ef4444;border-radius:50%;box-shadow:0 0 6px #000}
@@ -118,7 +119,7 @@ body.jamd::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:4
 <canvas class="hud" id="mm" width="240" height="150"></canvas>
 <div class="hud" id="hit"></div><div class="hud" id="alert"></div>
 <div class="hud card" id="use"><small id="usel">ใช้</small><div class="bar"><i id="usei" style="width:0"></i></div></div>
-<div class="hud" id="bl"><div class="card"><div class="hpn"><b id="hpv">100</b><small>HP</small></div><div class="bar hp"><i id="hpb" style="width:100%"></i></div><div id="cond"></div></div><div id="meds"></div><div id="gd"></div><div id="perks"></div><div class="card" id="ks"></div></div>
+<div class="hud" id="bl"><div class="card"><div class="hpn"><b id="hpv">100</b><small>HP</small></div><div class="bar hp"><i id="hpb" style="width:100%"></i></div><div id="cond"></div></div><div id="meds"></div><div id="gd"></div><div id="perks"></div><div class="card" id="ks"></div><div class="card" id="sn"></div></div>
 <div class="hud card" id="br"><div id="wn"><b id="wnm">—</b><small id="wty"></small></div><div id="am"><b id="a1">0</b><em id="a2">/ 0</em></div><div id="pips"></div><div id="st"><span id="stt"></span><div class="bar" id="stbar"><i style="width:0"></i></div></div><div id="slots"></div></div>
 <div class="hud" id="tc"><div id="zl"></div><div id="fs"><i></i></div>
 <button class="tb" id="fb" style="--x:22px;bottom:26px">ยิง</button>
@@ -130,7 +131,7 @@ body.jamd::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:4
 <button class="tb sm" id="tL" style="--x:200px;bottom:98px">ระเบิด</button>
 <button class="tb sm" id="tT" style="--x:130px;bottom:162px">ยุทธวิธี</button>
 <button class="tb sm" id="tF" style="--x:200px;bottom:162px">สนาม</button>
-<button class="tb sm" id="tK" style="--x:270px;bottom:98px"></button></div>
+<button class="tb sm" id="tK" style="--x:270px;bottom:98px"></button><button class="tb sm" id="tS" style="--x:270px;bottom:150px">📡</button></div>
 <div id="wheel"><div id="wbox"><svg id="wsvg" viewBox="-200 -200 400 400"></svg><div id="wdesc"></div></div></div>
 <div class="scr" id="sPk"><div class="box"><small class="k">REALISM · เพิร์ก</small><h1>เลือกเพิร์ก 3 ช่อง</h1>
 <p>ช่อง 1 ใช้ได้ทันที ช่อง 2 ปลดล็อกที่ <b id="u2">0:45</b> ช่อง 3 ปลดล็อกที่ <b id="u3">1:40</b> ของแมตช์ เลือกช่องละ 1 ตัว</p>
@@ -419,8 +420,8 @@ function zoneTick(dt){const Z=G.zone;if(!Z)return;Z.t+=dt;if(Z.m<Z.tgt)Z.m=Math.
 function evTick(dt){const E=G.ev;if(!E)return;
  if(E.k){E.t-=dt;if(E.k==='wind'){for(const a of G.acts){if(a.dead)continue;const nx=a.x+E.vx*dt,ny=a.y+E.vy*dt;if(!inCover(nx,a.y,10))a.x=clamp(nx,12,W-12);if(!inCover(a.x,ny,10))a.y=clamp(ny,12,H-12)}}
   else if(E.k==='heli'){E.hx+=E.vx*dt;E.hy+=E.vy*dt;for(const a of G.acts){if(a.dead||hyp(a.x-E.hx,a.y-E.hy)>130)continue;a.lit=Math.max(a.lit||0,.4);a.litR=900;a.mapT=Math.max(a.mapT||0,.4);a.mapHeli=1;a.mapR=2200}}
-  if(E.t<=0){if(E.k==='dark')for(const a of G.acts)if(a.ksq)a.ksq=a.ksq.filter(k=>k!=='wink');E.k=null;E.next=rnd(45,75)}return}
- E.next-=dt;if(E.next<=0){const rv=Math.random();if(rv<.3){E.k='dark';E.t=24;for(const a of G.acts)if(!a.dead&&a.ksq&&a.ksq.length<2)a.ksq.unshift('wink');alertT('ไฟดับ! มองเห็นแคบลง · ใช้ Sonar Pulse สแกนหาศัตรู');snd('dark',1);feed('ไฟดับ 24 วิ · ทุกคนได้ Sonar Pulse 1 ครั้ง')}else if(rv<.65){const an=rnd(0,6.28);E.k='wind';E.t=4;E.vx=Math.cos(an)*70;E.vy=Math.sin(an)*70;alertT('ลมแรง · ทุกคนถูกพัด 4 วิ')}else{const l=Math.random()<.5;E.k='heli';E.t=9;E.hx=l?60:W-60;E.hy=rnd(250,H-250);E.vx=(l?1:-1)*(W-120)/9;E.vy=rnd(-60,60);alertT('เฮลิคอปเตอร์ส่องไฟ · ใครอยู่ในแสงจะถูกเปิดเผย');snd('heli',.8)}}}
+  if(E.t<=0){if(E.k==='dark')for(const a of G.acts)a.sonar=0;E.k=null;E.next=E.emp?1e9:rnd(45,75)}return}
+ E.next-=dt;if(E.next<=0){const rv=Math.random();if(rv<.3){darkStart(24)}else if(rv<.65){const an=rnd(0,6.28);E.k='wind';E.t=4;E.vx=Math.cos(an)*70;E.vy=Math.sin(an)*70;alertT('ลมแรง · ทุกคนถูกพัด 4 วิ')}else{const l=Math.random()<.5;E.k='heli';E.t=9;E.hx=l?60:W-60;E.hy=rnd(250,H-250);E.vx=(l?1:-1)*(W-120)/9;E.vy=rnd(-60,60);alertT('เฮลิคอปเตอร์ส่องไฟ · ใครอยู่ในแสงจะถูกเปิดเผย');snd('heli',.8)}}}
 function zoneDraw(){const Z=G.zone,E=G.ev;if(!opt.light)winkDraw();ctx.save();
  if(Z&&(Z.m>0||Z.warn)){const mx=Z.m,my=Z.m*.5,tm=Z.tgt+(Z.warn?75:0),tx=tm,ty=tm*.5,q=.5+.5*Math.sin(G.t*8);ctx.fillStyle='rgba(150,20,20,.32)';ctx.fillRect(0,0,W,my);ctx.fillRect(0,H-my,W,my);ctx.fillRect(0,my,mx,H-2*my);ctx.fillRect(W-mx,my,mx,H-2*my);
   ctx.strokeStyle='rgba(239,68,68,.9)';ctx.lineWidth=3;ctx.setLineDash([14,10]);ctx.strokeRect(mx,my,W-2*mx,H-2*my);if(Z.warn){ctx.strokeStyle='rgba(251,191,36,'+(.4+.5*q)+')';ctx.strokeRect(tx,ty,W-2*tx,H-2*ty)}}
@@ -428,7 +429,10 @@ function zoneDraw(){const Z=G.zone,E=G.ev;if(!opt.light)winkDraw();ctx.save();
  ctx.restore()}
 
 function uavTick(dt){const U=G.uavs;if(!U||!U.length)return;for(const u of U){if(G.t>=u.end)continue;u.nx-=dt;if(u.nx<=0){u.nx=u.gap;const fl=u.n++%2;const L=u.t?(fl?0:1):(fl?1:0);G.winks.push({t:u.t,x:L?0:W,d:L?1:-1,u:1,v:W/4.2})}}G.uavs=U.filter(u=>G.t<u.end||G.winks.some(w=>w.u&&w.t===u.t))}
-function winkTick(dt){uavTick(dt);const WS=G.winks;if(!WS||!WS.length)return;for(const w of WS){const px=w.x;w.x+=w.d*(w.v||W/1.7)*dt;const lo=Math.min(px,w.x),hi=Math.max(px,w.x);for(const o of G.acts){if(o.dead||o.team===w.t||o.x<lo||o.x>hi||has(o,'ghost'))continue;if(w.u&&G.jam[w.t]>G.t)continue;o.wk=G.t+(w.u?3:3.5);o.wkT=w.t}}G.winks=WS.filter(w=>w.x>-80&&w.x<W+80)}
+function darkStart(t,why){if(!G.ev)G.ev={next:1e9,k:null,t:0,emp:1};const E=G.ev;const was=E.k==='dark'?E.t:0;E.k='dark';E.t=Math.max(was,t);for(const a of G.acts)if(!a.dead){a.sonar=1;a.snT=rnd(2,7)}snd('dark',1);alertT(why||'ไฟดับ! มองเห็นแคบลง · กด Sonar Pulse เพื่อสแกนหาศัตรู');feed('ไฟดับ '+t+' วิ · ทุกคนได้ Sonar Pulse 1 ครั้ง')}
+function useSonar(a){if(!a||a.dead||!a.sonar||!G||G.over||!(G.ev&&G.ev.k==='dark'))return false;a.sonar=0;const T=a.team;G.winks.push({t:T,x:T?W:0,d:T?-1:1});snd('wink',1);feed((a.isP?'คุณ':a.name)+' ใช้ Sonar Pulse');return true}
+function sonarAI(dt){if(!G.ev||G.ev.k!=='dark')return;for(const a of G.acts){if(a.isP||a.dead||!a.sonar)continue;a.snT=(a.snT||rnd(2,7))-dt;if(a.snT<=0)useSonar(a)}}
+function winkTick(dt){sonarAI(dt);uavTick(dt);const WS=G.winks;if(!WS||!WS.length)return;for(const w of WS){const px=w.x;w.x+=w.d*(w.v||W/1.7)*dt;const lo=Math.min(px,w.x),hi=Math.max(px,w.x);for(const o of G.acts){if(o.dead||o.team===w.t||o.x<lo||o.x>hi||has(o,'ghost'))continue;if(w.u&&G.jam[w.t]>G.t)continue;o.wk=G.t+(w.u?3:3.5);o.wkT=w.t}}G.winks=WS.filter(w=>w.x>-80&&w.x<W+80)}
 function winkDraw(){const WS=G.winks;ctx.save();ctx.globalCompositeOperation='lighter';for(const w of WS||[]){if(w.u)continue;const L=190,g=ctx.createLinearGradient(w.x-w.d*L,0,w.x,0),c=w.t?'244,63,94':'34,211,238';g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(1,'rgba('+c+',.35)');ctx.fillStyle=g;ctx.fillRect(w.d>0?w.x-L:w.x,0,L,H);ctx.shadowColor='rgb('+c+')';ctx.shadowBlur=24;ctx.fillStyle=w.t?'#ffe4e6':'#ecfeff';ctx.fillRect(w.x-2.5,0,5,H)}ctx.shadowBlur=0;for(const o of G.acts){if(o.dead||!(o.wk>G.t)||o.wkT!==G.p.team)continue;const a=Math.min(1,(o.wk-G.t)/1);ctx.globalAlpha=a;ctx.strokeStyle='#67e8f9';ctx.lineWidth=3;ctx.beginPath();ctx.arc(o.x,o.y,20+(1-a)*10,0,7);ctx.stroke()}ctx.restore()}
 function objTick(dt){winkTick(dt);zoneTick(dt);evTick(dt);const M=G.mode;if(M==='dom'||M==='hp')ptsTick(dt);else if(M==='kc')kcTick(dt);else if(G.sd)sdTick(dt)}
 function objGoal(a){const M=G.mode,j=a.idx*2.1+(a.team?1.3:0);
@@ -669,11 +673,11 @@ function castRay(x,y,an,range,th){const c=Math.cos(an),s=Math.sin(an);let d=0;fo
 function visPath(c,p,an0,fov,range,N,cone){c.beginPath();if(cone)c.moveTo(p.x,p.y);const th=gun(p).s.th;for(let i=0;i<=N;i++){const an=an0+fov*i/N,d=castRay(p.x,p.y,an,range,th);const x=p.x+Math.cos(an)*d,y=p.y+Math.sin(an)*d;if(i===0&&!cone)c.moveTo(x,y);else c.lineTo(x,y)}c.closePath()}
 
 /* ================= killstreaks (loot-crate pool, CoD-inspired) ================= */
-const KS={wink:{n:'Sonar Pulse',w:0,d:'คลื่นสแกนกวาดทั้งแมพ ศัตรูที่คลื่นผ่านถูกเปิดเผย 3.5 วิ'},uav:{n:'UAV',w:10,d:'เผยตำแหน่งศัตรูทั้งแมพบนมินิแมป 15 วิ'},auav:{n:'Advanced UAV',w:4,d:'เหมือน UAV แต่นานถึง 35 วิ'},cuav:{n:'Counter-UAV',w:7,d:'รบกวนมินิแมปและเรดาร์ของศัตรู 25 วิ'},radar:{n:'Personal Radar',w:8,d:'เรดาร์ส่วนตัว เห็นศัตรูในรัศมีใกล้ 30 วิ'},care:{n:'Care Package',w:8,d:'เรียกกล่องซัพพลายสตรีคลงใกล้ตัว'},airdrop:{n:'Emergency Airdrop',w:3,d:'เรียกกล่องซัพพลายสตรีค 3 กล่องรอบตัว'},
+const KS={uav:{n:'UAV',w:10,d:'เผยตำแหน่งศัตรูทั้งแมพบนมินิแมป 15 วิ'},auav:{n:'Advanced UAV',w:4,d:'เหมือน UAV แต่นานถึง 35 วิ'},cuav:{n:'Counter-UAV',w:7,d:'รบกวนมินิแมปและเรดาร์ของศัตรู 25 วิ'},radar:{n:'Personal Radar',w:8,d:'เรดาร์ส่วนตัว เห็นศัตรูในรัศมีใกล้ 30 วิ'},care:{n:'Care Package',w:8,d:'เรียกกล่องซัพพลายสตรีคลงใกล้ตัว'},airdrop:{n:'Emergency Airdrop',w:3,d:'เรียกกล่องซัพพลายสตรีค 3 กล่องรอบตัว'},
 cluster:{t:1,n:'Cluster Strike',w:7,d:'ปืนครกกระจุกยิง 5 จุดที่เล็ง'},mortar:{t:1,n:'Mortar Strike',w:6,d:'ถล่มครกต่อเนื่องบริเวณที่เล็ง'},airstrike:{t:1,n:'Precision Airstrike',w:5,d:'เครื่องบินคู่ทิ้งระเบิดเป็นแนวตรง 2 เลน'},cruise:{t:1,n:'Cruise Missile',w:4,d:'ขีปนาวุธแรงสูงตกที่จุดเล็ง'},cmine:{t:1,n:'Cluster Mine',w:6,d:'โปรยทุ่นระเบิดรอบจุดที่เล็ง'},bdrone:{t:1,n:'Bomb Drone',w:6,d:'โดรนบินพุ่งชนศัตรูที่ใกล้จุดเล็งที่สุด'},vtol:{t:1,n:'VTOL Jet',w:3,d:'เครื่องบินเจ็ตกราดระเบิดเป็นแนวยาว'},
 sentry:{n:'Sentry Gun',w:5,d:'ป้อมยิงอัตโนมัติ 40 วิ'},sturret:{n:'Shield Turret',w:5,d:'โล่ตั้งพื้นกันกระสุน 35 วิ'},jugg:{n:'Juggernaut Recon',w:2,d:'โล่หนา +120 แต่เดินช้าลง 40 วิ'},emp:{n:'EMP',w:4,d:'ศัตรูมึน 3.5 วิ และรบกวนเรดาร์ 12 วิ'}};
 const KSK=Object.keys(KS);
-function pickKS(){if(G&&G.ev&&G.ev.k==='dark'&&Math.random()<.6)return 'wink';let t=0;for(const k of KSK)t+=KS[k].w;let r=Math.random()*t;for(const k of KSK){r-=KS[k].w;if(r<=0)return k}return 'uav'}
+function pickKS(){let t=0;for(const k of KSK)t+=KS[k].w;let r=Math.random()*t;for(const k of KSK){r-=KS[k].w;if(r<=0)return k}return 'uav'}
 function sched(t,fn){G.sched.push({t,fn})}
 function mark(x,y,t,r,team){G.marks.push({x,y,t,t0:t,r,team})}
 const cx=(v,m)=>clamp(v,m,W-m),cy=(v,m)=>clamp(v,m,H-m);
@@ -685,8 +689,7 @@ function useStreak(a){const k=a.ksq&&a.ksq[0];if(!k||a.dead||a.use||!G||G.over)r
  a.ksq.shift();const T=a.team,E=1-T,mine=T===G.p.team;feed(mine?((a.isP?'คุณ':a.name)+' ใช้ '+d.n):'ศัตรูเรียก '+d.n);if(!mine&&d.t)alertT('ระวัง · ศัตรูเรียก '+d.n);else if(a.isP)alertT(d.n);snd('rl2',1,a.x,a.y);
  const ang=a.isP?a.ang:(tp?Math.atan2(tp.y-a.y,tp.x-a.x):a.ang),nx=-Math.sin(ang),ny=Math.cos(ang),ux=Math.cos(ang),uy=Math.sin(ang);
  switch(k){
- case 'wink':G.winks.push({t:T,x:T?W:0,d:T?-1:1});snd('wink',1);break;
- case 'uav':(G.uavs=G.uavs||[]).push({t:T,end:G.t+15,nx:0,gap:5.2,n:0});alertT&&a.isP&&alertT('UAV กำลังสแกน · เส้นสแกนกวาดมินิแมป');break;
+  case 'uav':(G.uavs=G.uavs||[]).push({t:T,end:G.t+15,nx:0,gap:5.2,n:0});alertT&&a.isP&&alertT('UAV กำลังสแกน · เส้นสแกนกวาดมินิแมป');break;
  case 'auav':(G.uavs=G.uavs||[]).push({t:T,end:G.t+35,nx:0,gap:4.4,n:0});alertT&&a.isP&&alertT('Advanced UAV กำลังสแกน');break;
  case 'cuav':G.jam[E]=Math.max(G.jam[E],G.t+25);break;
  case 'radar':a.rdr=30;break;
@@ -702,7 +705,7 @@ function useStreak(a){const k=a.ksq&&a.ksq[0];if(!k||a.dead||a.use||!G||G.over)r
  case 'sentry':{const sx=cx(a.x+Math.cos(a.ang)*42,20),sy=cy(a.y+Math.sin(a.ang)*42,20);G.turrets.push({x:inCover(sx,sy,6)?a.x:sx,y:inCover(sx,sy,6)?a.y:sy,team:T,hp:170,t:40,cd:0,ang:a.ang,stub:{team:T,name:'ป้อม '+a.name,isP:0,pk:[],k:0,d:0,dmg:0,hits:0,heads:0,shots:0,rage:0,hp:100,mhp:100,st:{},med:{}}});break}
  case 'sturret':{const px=a.x+Math.cos(a.ang)*50,py=a.y+Math.sin(a.ang)*50,v=Math.abs(Math.cos(a.ang))>.7;const c=v?{x:px-6,y:py-50,w:12,h:100,tmp:35}:{x:px-50,y:py-6,w:100,h:12,tmp:35};if(!inCover(px,py,2))cover.push(c);break}
  case 'jugg':a.ov=120;a.ovT=40;a.jug=40;break;
- case 'emp':for(const o of G.acts){if(o.dead||o.team===T)continue;o.stun=Math.max(o.stun,3.5);o.blind=Math.max(o.blind,1.2);if(o.isP)$('fl').style.opacity=.9}G.jam[E]=Math.max(G.jam[E],G.t+12);snd('boom',.6);break;
+ case 'emp':for(const o of G.acts){if(o.dead||o.team===T)continue;o.stun=Math.max(o.stun,3.5);o.blind=Math.max(o.blind,1.2);if(o.isP)$('fl').style.opacity=.9}G.jam[E]=Math.max(G.jam[E],G.t+12);snd('boom',.6);darkStart(16,'EMP! ไฟดับทั้งแมพ · กด Sonar Pulse เพื่อสแกนหาศัตรู');break;
  }return true}
 /* ================= AI ================= */
 const foes=a=>G.acts.filter(o=>o.team!==a.team&&!o.dead);
@@ -909,9 +912,10 @@ function mini(){const m=$('mm'),c=m.getContext('2d'),k=m.width/W,p=G.p;c.clearRe
  if(jam){for(let i=0;i<7;i++){const y=Math.floor(Math.random()*m.height),h=4+Math.floor(Math.random()*14),dx=Math.floor((Math.random()-.5)*34);c.drawImage(m,0,y,m.width,h,dx,y,m.width,h)}c.fillStyle='rgba(15,19,23,.55)';c.fillRect(0,0,m.width,m.height);if(Math.random()<.25){c.fillStyle='rgba(239,68,68,.18)';c.fillRect(0,0,m.width,m.height)}for(let i=0;i<70;i++){c.fillStyle='rgba(255,255,255,'+Math.random()*.25+')';c.fillRect(Math.random()*m.width,Math.random()*m.height,rnd(2,18),1.5)}}
  for(const pg of G.pings){if(jam||pg.team===p.team)continue;if(hyp(pg.x-p.x,pg.y-p.y)>pg.r)continue;c.strokeStyle='rgba(239,68,68,'+Math.min(1,pg.t/pg.m)+')';c.lineWidth=1;c.beginPath();c.arc(pg.x*k,pg.y*k,3+(1-pg.t/pg.m)*10,0,7);c.stroke()}}
 /* ================= HUD ================= */
-const xh=$('xh');let _h='',_g='',_m='',_p='',_k='',XG=12;$('ks').addEventListener('click',()=>{if(play())useStreak(G.p)});
+const xh=$('xh');let _h='',_g='',_m='',_p='',_k='',XG=12;$('ks').addEventListener('click',()=>{if(play())useStreak(G.p)});$('sn').addEventListener('click',()=>{if(play())useSonar(G.p)});$('tS').addEventListener('click',()=>{if(play())useSonar(G.p)});
 function hud(){objHud();const p=G.p,g=gun(p),w=g.s;if(WH.on&&performance.now()-WH.lb>160){WH.lb=performance.now();wheelBuild()}
- const q=p.ksq||[];let kh='';if(q.length){const kk=q[0],kd=KS[kk];kh='<span class="ksi">'+svgi(kk,28)+'</span><span class="kst"><b>'+kd.n+'</b><small>'+kd.d+'</small></span><kbd>X</kbd>'+(q[1]?'<i class="ksn">+'+svgi(q[1],14)+'</i>':'')}if(_k!==kh){_k=kh;const e=$('ks');e.innerHTML=kh;e.style.display=q.length?'flex':'none';$('tK').innerHTML=q.length?svgi(q[0],32):'';$('tK').style.display=q.length&&touch?'grid':'none'}
+ const q=p.ksq||[];let kh='';if(q.length){const kk=q[0],kd=KS[kk];kh='<span class="ksi">'+svgi(kk,28)+'</span><span class="kst"><b>'+kd.n+'</b><small>'+kd.d+'</small></span><kbd>X</kbd>'+(q[1]?'<i class="ksn">+'+svgi(q[1],14)+'</i>':'')}{const on=!!(p.sonar&&G.ev&&G.ev.k==='dark'&&!p.dead),sk=on?'1':'0';if(window._sk!==sk){window._sk=sk;const e=$('sn');e.innerHTML=on?'<span class="ksi" style="color:#22d3ee">'+svgi('wink',28)+'</span><span class="kst"><b>Sonar Pulse</b><small>คลื่นสแกนกวาดทั้งแมพ · เฉพาะตอนไฟดับ</small></span><kbd>V</kbd>':'';e.style.display=on?'flex':'none';$('tS').style.display=on&&touch?'grid':'none'}}
+ if(_k!==kh){_k=kh;const e=$('ks');e.innerHTML=kh;e.style.display=q.length?'flex':'none';$('tK').innerHTML=q.length?svgi(q[0],32):'';$('tK').style.display=q.length&&touch?'grid':'none'}
 $('sa').textContent=G.A;$('sb').textContent=G.B;const t=Math.floor(G.t);$('tm').textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
  $('hpv').textContent=Math.max(0,Math.ceil(p.hp));$('hpb').style.width=clamp(p.hp/p.mhp*100,0,100)+'%';
  const cd=[],chip=(c,ic,t)=>cd.push('<span class="'+c+'">'+svgi(ic,12)+t+'</span>');if(p.st.hb)chip('','bleed','เลือดไหลหนัก');else if(p.st.lb)chip('','bleed','เลือดไหล');if(p.st.fx)chip('fx','fracture','กระดูกหัก');if(p.st.pn>0)chip('pn','painc','ปวด');if(p.stim>0)chip('pn','stim','สติม');if(p.blind>0)chip('fx','blind','ตาบอด');if(p.stun>0)chip('fx','stun','มึน');if(p.ov>0)chip('pn','shield','โล่ '+Math.ceil(p.ov));if(p.jug>0)chip('fx','jugg','Juggernaut');if(p.rdr>0)chip('pn','radar','เรดาร์');
@@ -936,7 +940,7 @@ $('sa').textContent=G.A;$('sb').textContent=G.B;const t=Math.floor(G.t);$('tm').
 const toW=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*VW,y:(e.clientY-r.top)/r.height*VH}};
 const play=()=>G&&!G.over&&$('sPk').className.indexOf('on')<0&&$('sEnd').className.indexOf('on')<0&&$('sPs').className.indexOf('on')<0;
 /* ===== rebindable keys: pressed code -> default code of the action, so the rest of the code is unchanged ===== */
-const KACT=[['up','เดินขึ้น','KeyW'],['down','เดินลง','KeyS'],['left','เดินซ้าย','KeyA'],['right','เดินขวา','KeyD'],['reload','รีโหลด','KeyR'],['fm','สลับโหมดยิง','KeyB'],['s1','อาวุธหลัก','Digit1'],['s2','อาวุธรอง','Digit2'],['s3','มีด','Digit3'],['last','สลับอาวุธล่าสุด','KeyQ'],['le','ระเบิดสังหาร','KeyG'],['tac','ยุทธวิธี','KeyT'],['fld','Field Upgrade','KeyF'],['pick','เก็บของ','KeyE'],['wheel','เมนูแพทย์ (กดค้าง)','KeyH'],['m4','ผ้าพันแผล','Digit4'],['m5','สายรัดห้ามเลือด','Digit5'],['m6','เฝือก','Digit6'],['m7','ยาแก้ปวด','Digit7'],['m8','IFAK','Digit8'],['strk','Killstreak','KeyX'],['lock','ล็อกเป้า (เปิด/ปิด)','KeyL']];
+const KACT=[['up','เดินขึ้น','KeyW'],['down','เดินลง','KeyS'],['left','เดินซ้าย','KeyA'],['right','เดินขวา','KeyD'],['reload','รีโหลด','KeyR'],['fm','สลับโหมดยิง','KeyB'],['s1','อาวุธหลัก','Digit1'],['s2','อาวุธรอง','Digit2'],['s3','มีด','Digit3'],['last','สลับอาวุธล่าสุด','KeyQ'],['le','ระเบิดสังหาร','KeyG'],['tac','ยุทธวิธี','KeyT'],['fld','Field Upgrade','KeyF'],['pick','เก็บของ','KeyE'],['wheel','เมนูแพทย์ (กดค้าง)','KeyH'],['m4','ผ้าพันแผล','Digit4'],['m5','สายรัดห้ามเลือด','Digit5'],['m6','เฝือก','Digit6'],['m7','ยาแก้ปวด','Digit7'],['m8','IFAK','Digit8'],['strk','Killstreak','KeyX'],['sonar','Sonar Pulse (ไฟดับ)','KeyV'],['lock','ล็อกเป้า (เปิด/ปิด)','KeyL']];
 let KB={};try{KB=JSON.parse(localStorage.getItem('rlm_kb')||'{}')||{}}catch(_){}
 let REV={};function kbBuild(){REV={};KACT.forEach(a=>{const c=KB[a[0]]||a[2];REV[c]=a[2]})}kbBuild();
 const KDEF=new Set(KACT.map(a=>a[2]));
@@ -954,7 +958,7 @@ addEventListener('keydown',e=>{if(!kbWait)return;e.preventDefault();e.stopPropag
 addEventListener('keydown',e=>{if(!play())return;keys[kc(e)]=1;if(kc(e)==='KeyL'&&!e.repeat&&!G.p.dead){opt.dlock=opt.dlock?0:1;alertT(opt.dlock?'ล็อกเป้า: เปิด':'ล็อกเป้า: ปิด')}const p=G.p;if(p.dead)return;
  if(kc(e)==='KeyR')startReload(p);if(kc(e)==='KeyB')toggleFM(p);if(kc(e)==='Digit1')swapTo(p,0);if(kc(e)==='Digit2')swapTo(p,1);if(kc(e)==='Digit3')swapTo(p,2);if(kc(e)==='KeyQ')swapTo(p,p.last);
  if(kc(e)==='KeyG')useLethal(p);if(kc(e)==='KeyT')useTac(p);if(kc(e)==='KeyF')useField(p);
- const mk={Digit4:'band',Digit5:'tq',Digit6:'splint',Digit7:'pain',Digit8:'ifak'}[kc(e)];if(mk&&!startUse(p,mk))alertT(medWhy(p,mk));if(kc(e)==='KeyX')useStreak(p);if((kc(e)==='KeyH'||kc(e)==='KeyC')&&!e.repeat&&!WH.on){HOLD=performance.now();wheelOpen(true);WH.key=kc(e)}});
+ const mk={Digit4:'band',Digit5:'tq',Digit6:'splint',Digit7:'pain',Digit8:'ifak'}[kc(e)];if(mk&&!startUse(p,mk))alertT(medWhy(p,mk));if(kc(e)==='KeyX')useStreak(p);if(kc(e)==='KeyV')useSonar(p);if((kc(e)==='KeyH'||kc(e)==='KeyC')&&!e.repeat&&!WH.on){HOLD=performance.now();wheelOpen(true);WH.key=kc(e)}});
 addEventListener('keyup',e=>{keys[kc(e)]=0;if(WH.on&&WH.key===kc(e)){const held=performance.now()-HOLD;if(held<220){wheelClose();autoTreat(G.p)}else if(WH.hov)wheelPick(WH.hov);else wheelClose()}});
 cv.addEventListener('mousemove',e=>{const m=toW(e);mouse.sx=m.x;mouse.sy=m.y});
 cv.addEventListener('mousedown',e=>{const m=toW(e);mouse.sx=m.x;mouse.sy=m.y;if(e.button===2)mouse.rmb=1;else mouse.down=1});
