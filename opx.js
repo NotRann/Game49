@@ -27,7 +27,7 @@ const wlist=(c,sub)=>WP.filter(w=>w[2]===c&&(!sub||w[3]===sub));
 const firstFree=(c,sub)=>{const L=wlist(c,sub);return L.find(w=>w[9]<=1)||L[0]};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const isRanged=p=>!!wclass(p);
-function ld(p){const nm=p.name,c=wclass(p),L=S.ld[nm]=S.ld[nm]||{};const P=wOf(L.p);
+function ld(p){const nm=p.name,c=wclass(p),L=S.ld[nm]=S.ld[nm]||{};['p','s','m'].forEach(k=>{if(L[k]&&D.WREN&&D.WREN[L[k]])L[k]=D.WREN[L[k]]});const P=wOf(L.p);
  if(c){if(!P||P[2]==='me'||['hg','ln'].includes(P[2]))L.p=K(firstFree(c));if(L.s==null||(L.s&&!wOf(L.s)))L.s=K(firstFree('hg'));if(!wOf(L.m))L.m=K(firstFree('me','kn'))}
  else{if(!P||P[2]!=='me')L.p=K(firstFree('me','kn'));if(L.s==null||(L.s&&!wOf(L.s))||(L.s&&wOf(L.s)[2]!=='hg'))L.s=K(firstFree('hg'));L.m=''}
  delete L.wi;L.att=L.att||{};L.le=L.le||'frag';L.ta=L.ta||'flash';L.fu=L.fu||'medkit';if(L.camo==null)L.camo=-1;return L}
@@ -39,7 +39,7 @@ function prof(w,m){m=m||{};const c=w[2],C=D.CL2[c],X=SUBof(w)[2];
   cd:clamp(Math.sqrt(720/w[5]),.55,2.6)/(1+(m.rof||0)/100),
   dm:clamp(Math.sqrt(w[4]/30),.8,2.6)*C.b*(1+((X.dmg||0)+(m.dmg||0))/100),
   rng:clamp(110+w[7]*7.5,160,900)*(1+((X.rng||0)+(m.r||0))/100),
-  mag:Math.max(3,Math.round(w[6]/3.5*(1+((X.mag||0)+(m.mag||0))/100))),
+  mag:Math.max(3,Math.round(w[6]/3.5*(1+((X.mag||0)+(m.mag||0))/100))),magT:w[6]/w[5]*60*(1+((X.mag||0)+(m.mag||0))/100),
   rl:clamp(w[8]*.9,.8,4.5)*(1+((X.rl||0)-(m.rl||0))/100),
   mv:C.mv*(1+((X.sp||0)+(m.sp||0))/100),spr:C.sp*clamp(1-acc/40,.25,1.8),v:C.v*(1+(m.vel||0)/100),
   sil:!!(X.sil||m.sil),th:!!m.th,pen:!!(X.pen||m.pen),amr:!!X.amr,burst:X.burst||0,spin:!!X.spin,kb:!!X.kb,stag:X.stag||0,crit:X.crit||0,cov:X.cov||1}}
@@ -79,7 +79,7 @@ function css(){if(document.getElementById('opxCss'))return;const s=document.crea
 .opx-gb .ogb-me{flex-direction:row;gap:6px;justify-content:flex-start;text-align:left}.opx-gb .ogb-me img{width:30px;height:38px;object-fit:cover;object-position:50% 15%;border-radius:6px}.opx-gb .ogb-me span{font-size:12px;min-width:0}.opx-gb .ogb-me small{display:block;font-size:10.5px;color:#8f9aad}
 .opx-as{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-bottom:8px}.opx-as button{text-align:left;background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:7px 9px;color:#eceff4;font:inherit;cursor:pointer;min-width:0}.opx-as button.on{border-color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}.opx-as small{display:block;font-size:10.5px;color:var(--mu)}.opx-as b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .opx-w.sub{margin-top:4px}.opx-w.sub button{font-size:11.5px;padding:5px 9px;background:transparent}.opx-w button.on{background:rgba(242,169,59,.12)}
-.opx-hero{margin:8px 0;padding:12px;border-radius:12px;background:linear-gradient(135deg,#171c26,#10141b);border:1px solid var(--ln)}.opx-hero>small{color:var(--mu);font-size:11.5px}.opx-hero>b{display:block;font:700 24px "Oswald","Kanit",sans-serif;line-height:1.15;margin:2px 0}.opx-hero>p{margin:0;color:#cbd2dc;font-size:12.5px}
+.opx-hero{margin:8px 0;padding:12px;border-radius:12px;background:linear-gradient(135deg,#171c26,#10141b);border:1px solid var(--ln)}.opx-hero>small{color:var(--mu);font-size:11.5px}.opx-hero>b{display:block;font:700 24px "Oswald","Kanit",sans-serif;line-height:1.15;margin:2px 0}.opx-hero>b+small{display:block;margin:-2px 0 3px;font-size:11px}.opx-hero>p{margin:0;color:#cbd2dc;font-size:12.5px}
 .opx-n{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}.opx-n.m{grid-template-columns:repeat(3,1fr)}.opx-n div{background:#0b0e13;border-radius:8px;padding:6px 4px;text-align:center}.opx-n b{display:block;font:600 15px "Oswald",sans-serif}.opx-n small{font-size:10px;color:var(--mu)}.opx-n i{display:block;font-style:normal;font-size:10.5px;min-height:13px;color:var(--mu)}.opx-n i.up{color:#3fb950}.opx-n i.dn{color:#ef4444}
 .opx-ha{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--mu)}.opx-ha span{flex:1}.opx-ha .am,.opx-ls .am{color:var(--ac)}.opx-ha button{border:1px solid var(--ln);background:var(--s2);color:#eceff4;border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer}.opx-ha button.on{border-color:var(--ac);color:var(--ac)}.opx-ha button.pri{background:var(--ac);color:#1a1206;border-color:var(--ac);font-weight:600}
 .opx-tl{display:flex;gap:6px;margin:4px 0 6px}.opx-tl input{flex:1;min-width:0;background:var(--s2);border:1px solid var(--ln);border-radius:9px;color:#eceff4;padding:8px 10px;font:inherit;font-size:13px}.opx-tl select{background:var(--s2);border:1px solid var(--ln);border-radius:9px;color:#eceff4;padding:0 8px;font:inherit;font-size:12.5px}
@@ -100,12 +100,12 @@ function armory(me,L,lv,nx){const SL=slotsOf(me);if(!SL.find(s=>s[0]===AS))AS='p
  const subs=Object.keys(D.SUBS[AC]),L0=wlist(AC,ASB||null),sel=wOf(ASEL)&&L0.includes(wOf(ASEL))?wOf(ASEL):(eqw&&L0.includes(eqw)?eqw:L0[0]);
  const GOi=g=>{const i=D.GO.indexOf(g);return i<0?9:i};
  const SO={g:(a,b)=>GOi(a[1])-GOi(b[1])||a[9]-b[9],u:(a,b)=>a[9]-b[9]||a[0].localeCompare(b[0]),n:(a,b)=>a[0].localeCompare(b[0]),d:(a,b)=>b[4]-a[4],f:(a,b)=>b[5]-a[5],r:(a,b)=>b[7]-a[7]};
- const q=AQ.trim().toLowerCase(),R=L0.filter(w=>!q||w[0].toLowerCase().includes(q)).sort(SO[AC==='me'&&'dfr'.includes(ASO)?'g':ASO]);
+ const q=AQ.trim().toLowerCase(),R=L0.filter(w=>!q||w[0].toLowerCase().includes(q)||(w[10]||'').toLowerCase().includes(q)).sort(SO[AC==='me'&&'dfr'.includes(ASO)?'g':ASO]);
  let h=`<div class="opx-as">${SL.map(([k,n])=>{const w=wOf(L[k]);return `<button data-v="as:${k}" class="${k===AS?'on':''}"><small>${n}</small><b>${w?E(w[0]):'ไม่ใช้'}</b><small>${w?E(w[2]==='me'?D.SUBS.me[w[3]][0]:D.CL2[w[2]].s):'—'}</small></button>`}).join('')}</div>
  <div class="opx-w">${cur[2].map(c=>`<button data-v="ac:${c}" class="${c===AC?'on':''}">${E(D.CL2[c].s)} <span style="opacity:.6">${wlist(c).length}</span></button>`).join('')}${AS==='s'?`<button data-v="sx" class="${!L.s?'on':''}">ไม่ใช้</button>`:''}</div>
  <div class="opx-w sub"><button data-v="sb:" class="${!ASB?'on':''}">ทั้งหมด</button>${subs.map(k=>`<button data-v="sb:${k}" class="${ASB===k?'on':''}">${E(D.SUBS[AC][k][0])}</button>`).join('')}</div>`;
  if(sel){const sb=SUBof(sel),lk=sel[9]>lv,isEq=K(sel)===eqk;
-  h+=`<div class="opx-hero"><small>${E(D.CL2[sel[2]].n)} · ${E(sb[0])} · ${E(D.GAME[sel[1]]||sel[1])}</small><b>${E(sel[0])}</b><p>${E(sb[1])}</p>${stat5(sel,eqw)}
+  h+=`<div class="opx-hero"><small>${E(D.CL2[sel[2]].n)} · ${E(sb[0])} · ${E(D.GAME[sel[1]]||sel[1])}</small><b>${E(sel[0])}</b>${sel[10]&&sel[10]!==sel[0]?`<small>ในเกม CoD: ${E(sel[10])}</small>`:''}<p>${E(sb[1])}</p>${stat5(sel,eqw)}
    <div class="opx-ha">${isEq?'<span class="am">● ติดตั้งอยู่</span>':lk?`<span>🔒 ปลดที่เลเวลอาวุธ ${sel[9]} (ตอนนี้ ${lv})</span>`:`<span>เทียบกับ ${eqw?E(eqw[0]):'ไม่ใช้'}</span>`}
    ${AS==='p'&&isEq&&!['me'].includes(sel[2])?`<button data-v="gs" class="${GS?'on':''}">🔧 Gunsmith</button>`:''}${!isEq&&!lk?`<button class="pri" data-v="eq">ติดตั้ง</button>`:''}</div></div>`}
  if(GS&&AS==='p'&&sel&&K(sel)===eqk&&sel[2]!=='me')h+=gunsmith(me,L,lv);
@@ -187,10 +187,10 @@ function genCover(B){const W=BR_W;if(W<480)return;const out=[],N=Math.max(10,Mat
   const o=Object.assign({x:cx,y:cy,mat},SH[mat]());if(D.MAT[mat].hp){o.xhp=o.xmx=D.MAT[mat].hp}out.push(o)}
  B.obs=(B.obs||[]).concat(out);B.nav=null}
 function setup(B){const rk=rankOf(S.xp).r;B.ops={fx:[],mn:[],cb:0,seen:new WeakSet(),prev:[],t:0,rk,deb:[],bx:[]};
- B.f.forEach(f=>{const p=f.p,L=f.s===0?ld(p):aiLoad(p,rk);
+ B.f.forEach(f=>{const p=f.p,L=(B.xload&&B.xload[f.s])||(f.s===0?ld(p):aiLoad(p,rk));
   const W=wOf(L.p),ws=wstats(p,L);f.xo={L,ws};
   if(ws){f.xg=ws;f.bAspd=(f.bAspd||1)*ws.cd;f.bDmg=(f.bDmg||1)*ws.dm;f.sp*=ws.mv;f.xsil=ws.sil;f.xth=ws.th;f.xpen=ws.pen;f.xamr=ws.amr;f.xcov=ws.cov;
-   f.xmag=ws.mag;f.xam=ws.mag;f.xrlT=ws.rl;f.xrl=0}
+   {const fi=((f.w&&f.w.cd)||1)*(typeof BR_RCD!=='undefined'?BR_RCD:1)*f.bAspd;f.xmag=clamp(Math.round(2.4*ws.magT/fi),3,60)}f.xam=f.xmag;f.xrlT=ws.rl;f.xrl=0}
   else if(W&&W[2]==='me'){const X=SUBof(W)[2];f.xme=Object.assign({sub:W[3]},X);f.bAspd=(f.bAspd||1)*(1+(X.aspd||0)/100);f.bDmg=(f.bDmg||1)*(1+(X.dmg||0)/100);f.sp*=1+(X.sp||0)/100;f.xcov=X.cov||1}
   const SW=wOf(L.s);if(SW)f.xsec={w:SW,t:R(1,3)};
   const MW=ws?wOf(L.m):null;if(MW)f.xqm=Object.assign({sub:MW[3],t:0},SUBof(MW)[2]);
@@ -270,7 +270,7 @@ function coverHit(B,x,y,r,amt,kind,src){if(!B.obs)return 0;kind=kind||'x';let ch
 function shot(B,f){const G=f.xg;
  if(G&&G.spin&&B.time-(f.xlastS==null?-9:f.xlastS)>1.2){f.wT+=.45;try{brPop(f.x,f.y-f.r-20,'⚙️','#e5e7eb',12)}catch(e){}}
  f.xlastS=B.time;
- if(G&&G.burst){f.xbn=(f.xbn||0)+1;if(f.xbn%G.burst)f.wT=Math.min(f.wT,.085);else f.wT*=1.6}
+ if(G&&G.burst){f.xbn=(f.xbn||0)+1;if(f.xbn%G.burst){f.xbc=f.wT;f.wT=Math.min(f.wT,.085)}else f.wT=Math.max(f.wT,(f.xbc||f.wT)*G.burst*.92-(G.burst-1)*.085)}
  if(f.xmag&&f.xam>0){f.xam--;if(f.xam<=0){f.xrl=f.xrlT*(f.pkRl?0.85:1);f.xbn=0;try{brPop(f.x,f.y-f.r-20,f.xsec&&f.xsec.w[2]==='hg'?'🔄 สลับปืนพก':'🔄 รีโหลด','#e5e7eb',12)}catch(e){}}}}
 /* sidearm, launcher, quick melee, bleed */
 function arms(B,f,dt){const S2=f.xsec,e=near(B,f,BR_W);
@@ -278,8 +278,8 @@ function arms(B,f,dt){const S2=f.xsec,e=near(B,f,BR_W);
  if(!e||(B.emp&&B.emp[f.s]>0&&S2&&S2.w[2]==='ln'))return;const d=hyp(e.x-f.x,e.y-f.y),a=Math.atan2(e.y-f.y,e.x-f.x);
  if(S2){S2.t-=dt;const w=S2.w;
   if(w[2]==='hg'){const reach=(f.w&&f.w.r||40)+f.r+e.r+30,want=f.xg?f.xrl>0:d>reach;
-   if(want&&S2.t<=0&&d<320){S2.t=clamp(60/w[5]*1.8,.25,1.2);brShot(f,a+(Math.random()-.5)*.12,Math.max(3,Math.round(9*Math.sqrt(w[4]/28)*(f.bDmg||1))),{w:{spd:340,ic:'•',size:12}})}}
-  else if(w[2]==='ln'&&S2.t<=0&&d>110&&d<440){const gl=w[3]==='gl';S2.t=w[3]==='lk'?14:gl?7:11;
+   if(want&&S2.t<=0&&d<320){S2.t=clamp(60/w[5]*1.8,.25,1.2);brShot(f,a+(Math.random()-.5)*.12,Math.max(2,Math.round(6.5*Math.sqrt(w[4]/28)*(f.bDmg||1))),{w:{spd:340,ic:'•',size:12}})}}
+  else if(w[2]==='ln'&&S2.t<=0&&d>110&&d<440){const gl=w[3]==='gl';S2.t=w[3]==='lk'?18:gl?9:14;
    B.ops.fx.push({k:'rkt',o:f,sx:f.x,sy:f.y,x:e.x+R(-10,10),y:e.y+R(-10,10),tgt:w[3]==='lk'?e:null,t:gl?.9:.6,T:gl?.9:.6,r:gl?55:75,amt:Math.round((gl?60:100)*(f.bDmg||1)),gl});try{brPop(f.x,f.y-f.r-24,gl?'💣':'🚀','#fff',16)}catch(_){}}}
  const Q=f.xqm;if(Q){Q.t-=dt;if(Q.t<=0&&d<f.r+e.r+14){Q.t=1.2*(1+(Q.aspd||0)/100);const dm=Math.round(18*(1+(Q.dmg||0)/100)*(f.bDmg||1));brDmg(f,e,dm,'hit');if(Q.dbl)brDmg(f,e,Math.round(dm*.6),'hit');if(Q.stag&&e.st)e.st.slow=Math.max(e.st.slow||0,.6);try{brPop(f.x,f.y-f.r-20,'🔪','#fff',14)}catch(_){}}}
  /* AI: step off cover that is about to break */
@@ -293,6 +293,7 @@ function step(B,dt){const O=B.ops;O.t+=dt;O.bt=(O.bt||0)-dt;if(O.bt<=0){O.bt=.2;
  const cur=new Set(B.pj||[]);O.prev.forEach(p=>{if(cur.has(p)||!p.o)return;const f=p.o;const t=coverHit(B,p.x,p.y,8,(p.d||16)*(f.pkDemo?2:1)*0.5,'b',f);
   if(t&&(f.xpen||f.xamr)&&!p.hit){const sp=hyp(p.vx,p.vy)||1,ux=p.vx/sp,uy=p.vy/sp;const e=foesOf(B,f).find(e=>{const dx=e.x-p.x,dy=e.y-p.y,al=dx*ux+dy*uy;return al>0&&al<(f.xamr?320:180)&&Math.abs(dx*uy-dy*ux)<e.r+6});
    if(e){brDmg(f,e,Math.round((p.d||16)*(f.xamr?.85:.5)),'wp');O.fx.push({k:'zap',x:p.x,y:p.y,tx:e.x,ty:e.y,t:.18,T:.18});try{brPop(e.x,e.y-e.r-18,'🔩 ทะลุ!','#fde68a',12)}catch(_){}}}});O.prev=[...(B.pj||[])];
+ if(O.dq&&O.dq.length){O.dq=O.dq.filter(q=>{q.t-=dt;if(q.t>0)return true;if(q.g.hp>0&&q.s.hp>0&&!B.over)brDmg(q.s,q.g,q.a,'hit');return false})}
  /* exploding barrels, debris slow */
  if(O.bx.length){const L=O.bx;O.bx=[];L.forEach(b=>{const o=b.o||B.f.find(q=>q.s===0)||B.f[0];O.fx.push({k:'ex',x:b.x,y:b.y,r:80,t:.5,T:.5});B.shake=Math.max(B.shake||0,.35);
   B.f.forEach(e=>{if(e.hp<=0||e.bench||e.off)return;const d=hyp(e.x-b.x,e.y-b.y);if(d<80+e.r*.5)brDmg(e.s===o.s?e:o,e,Math.round(e.s===o.s?45:110*(d<35?1:.7)),e.s===o.s?'self':'hit',{raw:1})});coverHit(B,b.x,b.y,80,180,'x',o)})}
@@ -350,7 +351,7 @@ const _dmg=brDmg;brDmg=function(src,tgt,amt,kind,o={}){const B=BR;
     if(G.stag&&Math.random()<G.stag&&tgt.st)tgt.st.slow=Math.max(tgt.st.slow||0,.45)}
    if(M){if(M.stag&&Math.random()<M.stag&&tgt.st){tgt.st.slow=Math.max(tgt.st.slow||0,.6);try{brPop(tgt.x,tgt.y-tgt.r-14,'💫','#fde68a',13)}catch(e){}}
     if(M.dot)tgt.xbl={o:src,t:2,d:Math.max(2,Math.round(amt*.1)),k:0};
-    if(M.dbl){const a2=Math.round(amt*.6);setTimeout(()=>{try{if(BR===B&&!B.over&&tgt.hp>0&&src.hp>0)brDmg(src,tgt,a2,'hit')}catch(e){}},120)}}}}
+    if(M.dbl&&B.ops){(B.ops.dq=B.ops.dq||[]).push({t:.12,s:src,g:tgt,a:Math.round(amt*.6)})}}}}
  return _dmg.call(this,src,tgt,amt,kind,o)};
 /* statuses applied by allies → mark for combos */
 /* field diagnostics: if the arena can't draw, say why on screen (screenshot-able) instead of staying blank */
@@ -410,5 +411,22 @@ const _res=brResult;brResult=function(){const r=_res.apply(this,arguments);try{c
  const el=document.getElementById('brEnd');if(el){const d=document.createElement('div');d.className='opx-res';css();d.innerHTML=B.ops?`🎖️ <b>Operations</b> +${ox} XP · Rank ${r1}${r1>r0?' · <b>เลื่อนยศ!</b>':''} · คอมโบ ${B.ops.cb} · 🔫 XP อาวุธ +${wx}`:`🔫 XP อาวุธ +${wx} <span style="opacity:.7">(ใช้ปลดอุปกรณ์เสริมใน Operations)</span>`;(el.querySelector('.br-win,.br-card,div')||el).appendChild(d)}}catch(e){console.warn('ops res',e)}return r};
 /* leave Operations when going back to menus */
 const _menu=window.menu;if(typeof _menu==='function')window.menu=function(){window.OPS_ON=0;return _menu.apply(this,arguments)};
-window.OPS={open,state:()=>S,rankOf,wlv,wclass};
+/* headless balance sim (dev): mirror or mixed 1v1 with fixed loadouts */
+function simOps(ia,ib,La,Lb,map){const s=[ia,ib];BR_W=Math.round((BR_MAPS[map].sz||360)*1.6);BR={ids:s,n:1,sim:1,cc:{},f:[brF(RGP[ia],0),brF(RGP[ib],1)],pj:[],mins:[],pud:[],bombs:[],pu:[],fx:[],rings:[],beams:[],lobs:[],mines:[],booms:[],trucks:[],time:0,ot:1,colCd:0,puT:5,shake:0,over:null,feed:[],xload:[La,Lb]};
+ const B=BR;try{brMapInit(B,map)}catch(e){}B.f[0].x=BR_W*.2;B.f[0].y=BR_W*.5;B.f[1].x=BR_W*.8;B.f[1].y=BR_W*.5;window.OPS_ON=1;setup(B);let n=0;while(!B.over&&n<60*240){brStep(1/60);n++}window.OPS_ON=0;
+ const F=B.f,w=B.over?B.over.w:(F[0].hp/F[0].mx>=F[1].hp/F[1].mx?0:1);BR=null;return {w,t:n/60,to:!B.over}}
+window.OPS={open,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
+})();
+
+/* combat text: merge hit numbers per target, hide MISS, rate-limit small emoji pops, cap clutter (all Brawl modes) */
+(function(){if(typeof brPop!=='function')return;const _pop=brPop,NUM=/^(💥)?-(\d+)$/,WORD=/[0-9A-Za-z\u0E00-\u0E7F]/;
+ brPop=function(x,y,t,c,sz){const B=BR;if(!B||!B.fx)return _pop.apply(this,arguments);const s=String(t),now=B.time||0;sz=sz==null?18:sz;
+  if(s==='MISS')return;
+  const m=NUM.exec(s);
+  if(m){const d=+m[2],p=B.fx.find(q=>q.dmg!=null&&now-q.t0<.5&&Math.abs(q.x0-x)<34&&Math.abs(q.y0-y)<26);
+   if(p){p.dmg+=d;p.crit=p.crit||!!m[1];p.t=(p.crit?'💥':'')+'-'+p.dmg;p.life=Math.max(p.life,.95);p.sz=Math.min(30,Math.max(p.sz,13+Math.log2(1+p.dmg/15)*3));if(p.dmg>=150)p.c='#fbbf24';return}
+   _pop.call(this,x,y,t,c,sz);const q=B.fx[B.fx.length-1];if(q&&q.t===t){q.dmg=d;q.t0=now;q.x0=x;q.y0=y;q.crit=!!m[1]}return}
+  if(!WORD.test(s)&&s.length<=4&&sz<=18){B._pk=B._pk||{};const k=Math.round(x/48)+':'+Math.round(y/48);if(now-(B._pk[k]||-9)<.8)return;B._pk[k]=now}
+  _pop.call(this,x,y,t,c,sz);
+  const txt=B.fx.filter(q=>typeof q.t==='string'&&q.life>0);if(txt.length>16){const drop=txt.filter(q=>(q.sz||18)<=16).slice(0,txt.length-16);drop.forEach(q=>q.life=0)}};
 })();
