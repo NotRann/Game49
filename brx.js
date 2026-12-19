@@ -27,7 +27,7 @@ let SELP={};try{SELP=JSON.parse(LSg('brPerks','{}'))||{}}catch(e){}
 function perksOf(p){const s=(SELP[p.name]||[0,0,0]).slice(0,3);return s.map((j,t)=>{if(typeof j==='string')j=PK[t].findIndex(P=>P.k===j);else j=-1;let x=PK[t][j]?j:0;if(!okFor(PK[t][x],p))x=PK[t].findIndex(P=>okFor(P,p));return Math.max(0,x)})}
 function setPerk(p,t,j){const s=perksOf(p);s[t]=j;SELP[p.name]=s.map((x,i)=>PK[i][x].k);LSs('brPerks',JSON.stringify(SELP))}
 function rndPerks(p){const s=[0,1,2].map(t=>{const ok=PK[t].map((P,j)=>okFor(P,p)?j:-1).filter(j=>j>=0);return ok[Math.floor(Math.random()*ok.length)]});SELP[p.name]=s.map((x,i)=>PK[i][x].k);LSs('brPerks',JSON.stringify(SELP))}
-function specOf(sel){const c=sel.map((j,t)=>PK[t][j]&&PK[t][j].c),n={};c.forEach(x=>n[x]=(n[x]||0)+1);const k=Object.keys(n);if(k.length===1)return k[0];if(k.length===2)return k.sort((a,b)=>'ers'.indexOf(a)-'ers'.indexOf(b)).join('');return null}
+function specOf(sel){const c=sel.map((j,t)=>PK[t][j]&&PK[t][j].c).filter(Boolean),n={};c.forEach(x=>n[x]=(n[x]||0)+1);const k=Object.keys(n),O='ersdt';if(!k.length)return null;if(k.length===1)return k[0];return k.sort((a,b)=>O.indexOf(a)-O.indexOf(b)).join('')}
 
 /* ---------- stats: damage / range / speed (percentile across roster) ---------- */
 const RG={gun:300,beam:330,zzz:300,agent:300,wth:360,cone:260,boom:240,lob:260,mine:110,summon:220,glitch:200};
@@ -207,7 +207,7 @@ function act(B,f,t){f.pkA[t]=1;const P=PK[t][f.pk[t]];f.pkFl=B.time;f.pkLog.push
   case'rof':f.bAspd=(f.bAspd||1)/1.15;break;case'aim':f.w=Object.assign({},f.w,{spd:(f.w.spd||320)*1.12},f.w.r&&f.w.r<900?{r:f.w.r*1.12}:{});break;case'cqc':f.bDmg=(f.bDmg||1)*1.12;break;case'reload':f.pkRl=1;break;case'ultc':f.bUlt=(f.bUlt||1)*1.15;break;
   case'team':B.f.filter(x=>x.s===f.s&&x.hp>0&&!x.bench).forEach(x=>x.sh=Math.min(300,(x.sh||0)+80));break;
   case'hawk':f.pkHawk=1;break;case'sixth':f.pkSix=1;break;case'track':f.pkTrack=1;break;case'intel':f.pkIntel=1;break;case'informant':f.pkInf=1;break;
-  case'undying':f.pkUnd=1;break;case'hunt':f.pkHunt=1;break;case'medic':f.pkMed=1;break;case'rage':f.pkRage=1;break;case'reflect':f.pkRef=.15;break;case'final':f.pkFin=1;break}
+  case'undying':f.pkUnd=1;break;case'hunt':f.pkHunt=1;break;case'medic':f.pkMed=1;break;case'rage':f.pkRage=1;break;case'reflect':f.pkRef=.15;break;case'final':f.pkFin=1;break;case'skin':f.pkSkin=1;break;case'adren':f.pkAdr=1;f.adK=(f.kos||[]).length;break;case'bond':f.pkBond=1;break;case'pierce':f.pkPrc=1;break;case'opener':f.pkOpn=1;break;case'quicksig':f.pkQs=1;break;case'leader':f.pkLead=1;break;case'follow':f.pkFol=1;break;case'scout':B.f.filter(x=>x.s!==f.s&&x.hp>0).forEach(x=>x.pkExp=(B.time||0)+4);break;case'encircle':f.pkEnc=1;break;case'revenge':f.pkRev=1;{const fl=B.f.filter(y=>y.s===f.s&&y!==f&&y.hp<=0).length;if(fl)f.ult=Math.min(100,(f.ult||0)+30*fl)}break;case'lastst':f.pkLast=1;break;case'surge':f.pkSrg=1;f.srU=f.ulN||0;break;case'rescuer':f.pkRes=1;B.f.filter(y=>y.s===f.s&&y.hp>0&&!y.off).forEach(y=>brHeal(y,y.mx*.12));break}
  try{brPop(f.x,f.y-f.r-34,'◆ '+P.n,TC[t],15);brFeed(`📻 ${nm1(f.p.name)}: ${P.n} ทำงาน`)}catch(e){}}
 const _step=brStep;brStep=function(dt){const r=_step.apply(this,arguments);try{const B=BR;if(B&&B.pkOn&&!B.over)B.f.forEach(f=>{if(!f.pk||f.hp<=0||f.bench||f.off)return;f.pkT+=dt;const g=f.pkT+f.pkB;f.pkG=g;
   for(let t=0;t<3;t++)if(!f.pkA[t]&&g>=TT[t])act(B,f,t);
@@ -218,12 +218,29 @@ const _step=brStep;brStep=function(dt){const r=_step.apply(this,arguments);try{c
   if(f.pkMed===1&&f.hp<f.mx*.4){f.pkMed=2;f.pkN++;brHeal(f,f.mx*.1);brFeed(`📻 ${nm1(f.p.name)}: พยาบาลสนาม!`)}
   if(f.spec==='e'){if(f.eT>0){f.eT-=dt;if(f.eT<=0){f.sp/=1.15;f.bDmg=(f.bDmg||1)/1.1}}else if((f.dealt||0)-(f.eD||0)>=400||(f.kos||[]).length>(f.eK||0)){f.eD=f.dealt||0;f.eK=(f.kos||[]).length;f.eT=5;f.sp*=1.15;f.bDmg=(f.bDmg||1)*1.1;brHeal(f,f.mx*.05);brPop(f.x,f.y-f.r-30,'⚔️ บุกตะลุย!','#e24b4a',15)}}
   if(f.spec==='es'&&(f.ulN||0)>(f.esU||0)){f.esU=f.ulN;f.sh=Math.min(300,(f.sh||0)+80);if(B.xsp)B.xsp[f.s]=Math.min(15,B.xsp[f.s]+2);brPop(f.x,f.y-f.r-30,'♟️ +2','#3fb950',15)}
-  if(f.pkRage===1&&f.hp<f.mx*.3){f.pkRage=2;f.pkN++;f.bAspd=(f.bAspd||1)/1.2;f.sp*=1.1;brPop(f.x,f.y-f.r-34,'◆ คลั่ง!',TC[2],16)}})}catch(e){}return r};
+  if(f.spec&&!f.mnOn){f.mnOn=1;const L=f.spec.length,k=(L===1||['er','es','rs'].includes(f.spec))?0:L===2?1.5:1;if(f.spec==='d')f.mnDR=.1;if(k)[...f.spec].forEach(c=>{if(c==='e')f.bDmg=(f.bDmg||1)*(1+.05*k);else if(c==='r')f.mnDodge=(f.mnDodge||0)+.03*k;else if(c==='s')f.bUlt=(f.bUlt||1)*(1+.08*k);else if(c==='d')f.mnDR=(f.mnDR||0)+.04*k;else if(c==='t')f.mnHeal=(f.mnHeal||0)+.008*k})}
+  if(f.mnHeal){f.mnT=(f.mnT||0)+dt;if(f.mnT>=4){f.mnT=0;brHeal(f,f.mx*f.mnHeal)}}
+  if(f.spec==='d'){f.dT=(f.dT||0)+dt;if(f.dT>=8){f.dT=0;f.sh=Math.min(300,(f.sh||0)+Math.round(f.mx*.05));brPop(f.x,f.y-f.r-30,'🛡️ โล่','#f2a93b',13)}}
+  if(f.spec==='t'){f.tT=(f.tT||0)+dt;if(f.tT>=6){f.tT=0;const al=B.f.filter(y=>y.s===f.s&&y!==f&&y.hp>0&&!y.bench&&!y.off).sort((a,b)=>a.hp/a.mx-b.hp/b.mx)[0];if(al&&al.hp<al.mx){brHeal(al,al.mx*.06);brPop(al.x,al.y-al.r-26,'💜 +6%','#c084fc',13)}else if(!al)brHeal(f,f.mx*.03)}}
+  if(f.pkAdr){const n=(f.kos||[]).length;if(n>(f.adK||0)){f.adK=n;f.pkN++;brHeal(f,f.mx*.08);brPop(f.x,f.y-f.r-30,'💉 +8%','#e24b4a',13)}}
+  if(f.pkBond){const nr=B.f.some(y=>y!==f&&y.s===f.s&&y.hp>0&&!y.off);if(nr&&!f.bndOn){f.bndOn=1;f.sp*=1.1}else if(!nr&&f.bndOn){f.bndOn=0;f.sp/=1.1}}
+  if(f.pkSrg){if((f.ulN||0)>(f.srU||0)){f.srU=f.ulN;f.srT=5;if(!f.srOn){f.srOn=1;f.bDmg=(f.bDmg||1)*1.25;f.pkN++;brPop(f.x,f.y-f.r-30,'🔥 พลังพุ่ง','#3fb950',14)}}if(f.srOn){f.srT-=dt;if(f.srT<=0){f.srOn=0;f.bDmg/=1.25}}}
+  if(f.pkLast&&!f.lstOn&&!B.f.some(y=>y!==f&&y.s===f.s&&y.hp>0&&!y.off)){f.lstOn=1;f.pkN++;f.bDmg=(f.bDmg||1)*1.2;f.pkDR=(f.pkDR||0)+.1;brPop(f.x,f.y-f.r-30,'🚩 คนสุดท้าย','#f2a93b',15)}
+  if(f.pkRage===1&&f.hp<f.mx*.3){f.pkRage=2;f.pkN++;f.bAspd=(f.bAspd||1)/1.2;f.sp*=1.1;brPop(f.x,f.y-f.r-34,'◆ คลั่ง!',TC[2],16)}});
+ if(B&&B.pkOn&&!B.over){const tm=B.time||0;
+  B.f.forEach(x=>{if(x.hp>0){x.dSeen=0;const F=B.focus&&B.focus[1-x.s];const on=!!(F&&F.o===x&&tm<F.until&&B.f.some(y=>y.s!==x.s&&y.hp>0&&y.pkEnc));if(on&&!x.encOn){x.encOn=1;x.sp*=.85}else if(!on&&x.encOn){x.encOn=0;x.sp/=.85}return}
+   if(x.bench||x.off||x.dSeen)return;x.dSeen=1;const al=B.f.filter(y=>y.s===x.s&&y!==x&&y.hp>0&&!y.off);
+   al.forEach(y=>{if(y.pkRev){y.ult=Math.min(100,(y.ult||0)+30);y.pkN=(y.pkN||0)+1;try{brPop(y.x,y.y-y.r-30,'⚡ ล้างแค้น','#c084fc',14)}catch(e){}}});
+   if(al.some(y=>y.pkRes)){al.filter(y=>!y.bench).forEach(y=>brHeal(y,y.mx*.08));try{brFeed('📻 ผู้ช่วยชีวิต: ทีมฟื้น 8%')}catch(e){}}})}
+ }catch(e){}return r};
 const _dmg=brDmg;brDmg=function(src,tgt,amt,kind,o={}){const B=BR;
  if(!B||!B.pkOn||!src||!tgt||B.over||tgt.hp<=0||tgt.off)return _dmg.apply(this,arguments);
  const foe=src!==tgt&&src.s!==tgt.s&&kind!=='self';
- if(foe&&kind!=='dot'&&kind!=='refl'&&tgt.pkDodge&&Math.random()<tgt.pkDodge){tgt.pkN=(tgt.pkN||0)+1;try{brPop(tgt.x,tgt.y-tgt.r-14,'หลบ!','#5dcaa5',15)}catch(e){}return}
- if(foe){src.lastC=tgt.lastC=B.time||0;let m=1;if(tgt.pkDR)m*=1-tgt.pkDR;if(tgt.pkFlak&&kind==='hit'&&o&&o.raw)m*=1-tgt.pkFlak;
+ if(foe&&kind!=='dot'&&kind!=='refl'&&(tgt.pkDodge||tgt.mnDodge)&&Math.random()<(tgt.pkDodge||0)+(tgt.mnDodge||0)){tgt.pkN=(tgt.pkN||0)+1;try{brPop(tgt.x,tgt.y-tgt.r-14,'หลบ!','#5dcaa5',15)}catch(e){}return}
+ if(foe){const idle=(B.time||0)-(src.lastC||0)>5;src.lastC=tgt.lastC=B.time||0;let m=1;
+  if(src.pkOpn&&idle){m*=1.25;try{brPop(src.x,src.y-src.r-24,'ลงมือก่อน!','#e24b4a',13)}catch(e){}}if(src.pkPrc&&(tgt.sh||0)>0)m*=1.15;if(tgt.mnDR)m*=1-tgt.mnDR;if(tgt.pkSkin&&kind==='dot')m*=.7;if(tgt.pkExp&&(B.time||0)<tgt.pkExp)m*=1.1;
+  {const F=B.focus&&B.focus[src.s];if(F&&F.o===tgt&&(B.time||0)<F.until&&B.f.some(y=>y.s===src.s&&y.hp>0&&y.pkLead))m*=1.1;const R=B.rally&&B.rally[tgt.s];if(R&&R.t>0&&B.f.some(y=>y.s===tgt.s&&y.hp>0&&y.pkFol))m*=.92}
+if(tgt.pkDR)m*=1-tgt.pkDR;if(tgt.pkFlak&&kind==='hit'&&o&&o.raw)m*=1-tgt.pkFlak;
   if(tgt.pkAl&&Math.hypot(src.x-tgt.x,src.y-tgt.y)>180&&(B.time||0)-(tgt.alT||-99)>8){tgt.alT=B.time||0;tgt.sh=Math.min(300,(tgt.sh||0)+Math.round(tgt.mx*.06));tgt.pkN=(tgt.pkN||0)+1;try{brPop(tgt.x,tgt.y-tgt.r-30,'⚠️ ตื่นตัว','#378add',13)}catch(e){}}if(src.pkHunt&&tgt.hp<tgt.mx*.3)m*=1.15;if(src.pkFin&&kind==='ult')m*=1.2;amt*=m}
  let und=0,u0=0;if(foe&&tgt.pkUnd===1&&!tgt.rev){tgt.rev=1.5/tgt.mx;und=1;u0=tgt.ult}
  const hp0=tgt.hp,sh0=tgt.sh||0;const r=_dmg.call(this,src,tgt,amt,kind,o);
@@ -260,8 +277,8 @@ codex=function(tab='f',sel=null){const top=String(tab).split(':')[0];
  if(top!=='pk'&&top!=='m'){const r=_cx.apply(this,arguments);try{const t=arBody.querySelector('.cx-tabs');if(t){t.innerHTML=cxTabs(top);t.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>codex(b.dataset.v.slice(2)))}arBody.querySelector('.ar-wrap')?.classList.add('xb-cx');cxHead(top)}catch(e){}return r}
  arRound.textContent='📖 คลังข่าวกรอง';let body='';const sub=String(tab).split(':')[1];
  if(top==='pk'){const CT=D.CAT,oct=(c1,c2,c3,ic)=>`<div class="xb-oct" style="--c1:${c1};--c2:${c2};--c3:${c3}"><i>${ic}</i></div>`;
-  body=`<p class="ar-sub">เลือกเพิร์กชั้นละ 1 อย่างในหน้าชุดปฏิบัติการ · ชั้น 1 ทำงานทันที · ชั้น 2 ที่ T+0:15 · ชั้น 3 ที่ T+0:30 · เพิร์กแต่ละอย่างมีสายของมัน เลือกสายเดียวกันครบหรือผสมสองสายเพื่อรับความถนัด</p>
-  <p class="cx-h">ความถนัด <small>6</small></p><div class="xb-cxs">${Object.entries(D.SPEC).map(([k,S])=>{const cs=k.length===1?[k,k,k]:[k[0],k[1],k[1]];return `<div class="xb-spec">${oct(CT[cs[0]].col,CT[cs[1]].col,CT[cs[2]].col,S.ic)}<div class="xb-spt"><small>${E(S.en)}</small><b>${E(S.n)}</b><em>${E(S.d)}</em><span class="xb-req">ต้องใช้: ${E(S.req)}</span></div></div>`}).join('')}</div>`+
+  body=`<p class="ar-sub">เลือกเพิร์กชั้นละ 1 อย่างในหน้าชุดปฏิบัติการ · ชั้น 1 ทำงานทันที · ชั้น 2 ที่ T+0:15 · ชั้น 3 ที่ T+0:30 · เพิร์กทุกอย่างอยู่ใน 5 สาย (บุกตะลุย · ลาดตระเวน · วางแผน · ผู้พิทักษ์ · สนับสนุน) เลือกสายเดียวกันครบ 3 ช่อง ผสมสองสาย หรือผสมสามสาย แต่ละแบบให้ความถนัดไม่เหมือนกัน</p>
+  <p class="cx-h">ความถนัด <small>${Object.keys(D.SPEC).length}</small></p><div class="xb-cxs">${Object.entries(D.SPEC).map(([k,S])=>{const cs=k.length===1?[k,k,k]:k.length===2?[k[0],k[1],k[1]]:[k[0],k[1],k[2]];return `<div class="xb-spec">${oct(CT[cs[0]].col,CT[cs[1]].col,CT[cs[2]].col,S.ic)}<div class="xb-spt"><small>${E(S.en)}</small><b>${E(S.n)}</b><em>${E(S.d)}</em><span class="xb-req">ต้องใช้: ${E(S.req)}</span></div></div>`}).join('')}</div>`+
   Object.entries(CT).map(([c,C])=>`<p class="cx-h" style="color:${C.col}">${C.en} · ${C.n}</p><div class="xb-cxp">${PK.map((L,t)=>L.map(P=>P.c===c?`<div class="xb-cxc" style="--cc:${C.col}">${ico(P,t,44)}<span><small class="xb-tier">ชั้น ${t+1} · ${D.TN[t]} · ${t?`T+0:${TT[t]}`:'ทันที'}</small><b>${E(P.n)}</b>${P.ops?'<em>เฉพาะ Operations</em>':P.only?`<em>${P.only==='r'?'เฉพาะระยะไกล':'เฉพาะระยะประชิด'}</em>`:''}<small>${E(P.d)}</small><i>${E(P.lore)}</i></span></div>`:'').join('')).join('')}</div>`).join('')+
   `<p class="cx-h">ไฮบริด</p><div class="tr-path"><div><b>ไฮบริด · ฮีล 60%</b><br><small>ตัวละครที่มีทั้งบทบาทซัพพอร์ตและบทบาทสายดาเมจ ฮีลได้ผลเพียง 60%</small></div></div>`}
  else if(sub&&BR_MAPS[sub]){const M=BR_MAPS[sub],L=D.LORE[sub]||[M.n,'',''],ks=Object.keys(BR_MAPS),i=ks.indexOf(sub),pv=ks[(i-1+ks.length)%ks.length],nx=ks[(i+1)%ks.length];
