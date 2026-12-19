@@ -84,3 +84,18 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
 /* Warlord is a shotgun (MW4), not an assault rifle */
 (function(){const D=window.OPX_DATA;if(!D||!D.WP)return;const i=D.WP.findIndex(w=>w[0]==='Warlord'&&w[2]==='ar');if(i<0)return;
  D.WP[i]=['Warlord','MW4','sg','au',130,105,8,10,2.7,3,'Warlord'];D.WREN=D.WREN||{};D.WREN['ar|Warlord']='sg|Warlord'})();
+
+/* ===== pistol attachments (secondary weapon): 6 slots, 5 options each, every option has a different stat mix ===== */
+(function(){const D=window.OPX_DATA;if(!D||!D.A)return;
+ const LB={dmg:'ดาเมจ',acc:'ความแม่น',rof:'ความเร็วยิง',r:'ระยะ',sp:'ความเร็วเดิน',vel:'ความเร็วกระสุน',mag:'ความจุแม็ก',rl:'ความเร็วรีโหลด'};
+ const txt=m=>{const u=[],d=[];for(const k in m){if(!LB[k])continue;(m[k]>0?u:d).push((m[k]>0?'+':'')+m[k]+'% '+LB[k])}return[u.join(' · '),d.join(' · ')]};
+ const mk=(n,m,lv)=>{const t=txt(m);return[n,t[0],t[1],m,lv]};
+ D.PSLOTN={pmuz:'ปากลำกล้อง',pbar:'ลำกล้อง',plas:'เลเซอร์',popt:'ศูนย์เล็ง',pmag:'แม็กกาซีน',pamm:'กระสุน'};
+ D.PSLOTS=Object.keys(D.PSLOTN);D.PMAX=3;
+ D.A.pmuz=[mk('Pistol Comp Mk I',{acc:4,rof:-2},2),mk('Pistol Suppressor',{acc:2,r:-6,sp:-1},5),mk('Flash Hider',{acc:3,sp:1,r:-2},8),mk('Muzzle Brake',{acc:6,sp:-2},12),mk('Heavy Compensator',{acc:8,rof:-5,sp:-2},16)];
+ D.A.pbar=[mk('Short Barrel',{sp:3,r:-8,acc:-1},2),mk('Match Barrel',{acc:5,r:6,sp:-2},5),mk('Long Slide',{r:10,acc:2,sp:-3},8),mk('Ported Barrel',{rof:4,acc:-3},12),mk('Heavy Barrel',{dmg:6,rof:-4,sp:-2},16)];
+ D.A.plas=[mk('Red Pistol Laser',{acc:5,sp:-1},3),mk('Tac Light Laser',{acc:3,r:3},6),mk('Quick Aim Laser',{acc:2,sp:2,rof:-1},9),mk('Pointer Dot',{acc:7,sp:-3},13),mk('Dual Beam Laser',{acc:4,r:4,sp:-2},17)];
+ D.A.popt=[mk('Mini Dot',{acc:4,r:2,sp:-1},2),mk('Micro Reflex',{acc:3,sp:1,r:1},4),mk('Holo Mini',{acc:6,r:3,sp:-3},9),mk('Iron Sight Kit',{sp:2,acc:2,rof:1},6),mk('Compact Optic',{acc:5,r:5,sp:-4},14)];
+ D.A.pmag=[mk('Extended Mag I',{mag:25,rl:-4,sp:-1},2),mk('Extended Mag II',{mag:50,rl:-9,sp:-2},7),mk('Fast Mag',{mag:-10,rl:12},4),mk('Pistol Drum',{mag:100,rl:-15,sp:-4,rof:-2},15),mk('Quick Draw Grip',{rl:6,mag:5},10)];
+ D.A.pamm=[mk('Hollow Point',{dmg:8,r:-6},3),mk('FMJ Pistol Rounds',{r:6,dmg:-3},2),mk('High Velocity',{vel:15,r:5,dmg:-2},8),mk('Subsonic Rounds',{acc:4,vel:-10,r:-4},11),mk('+P Rounds',{dmg:12,acc:-5,rof:-2},14),mk('Match Grade',{acc:6},17)];
+})();

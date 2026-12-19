@@ -60,13 +60,13 @@ brPick=function(sel=[],keep){arRound.textContent='🎯 เลือกกำล�
  if(BR_ACT>=2*n)BR_ACT=0;if(sel[BR_ACT]!=null){const e=sel.findIndex(x=>x==null);if(e>=0)BR_ACT=e}
  const foc=BR_FOC!=null&&pool.some(p=>p.i===BR_FOC)?BR_FOC:(sel[BR_ACT]!=null?sel[BR_ACT]:pool[0].i);
  const full=sel.every(x=>x!=null),sideOf=j=>j<n?0:1,lab=j=>`${sideOf(j)?'B':'A'}${j%n+1}`;
- const slot=j=>{const id=sel[j],p=id!=null?RGP[id]:null,act=j===BR_ACT;return `<div class="xb-sl s${sideOf(j)}${act?' act':''}"><button class="xb-slb" data-v="s:${j}" aria-label="ช่อง ${lab(j)}">${p?`<img src="${p.img}" alt=""><span><b>${E(nm(p))}</b><small>${lab(j)}${n>1&&j%n===0?' · หัวหน้า':''}</small></span>`:`<span class="em"><b>${lab(j)}</b><small>${act?'เลือกด้านล่าง':'ว่าง'}</small></span>`}</button>${p?`<button class="xb-slx" data-v="x:${j}" aria-label="ล้างช่อง">✕</button>`:`<button class="xb-slx" data-v="rs:${j}" aria-label="สุ่มช่องนี้">🎲</button>`}</div>`};
+ const slot=j=>{const id=sel[j],p=id!=null?RGP[id]:null,act=j===BR_ACT;return `<div class="xb-sl s${sideOf(j)}${act?' act':''}"><button class="xb-slb" data-v="s:${j}" aria-label="ช่อง ${lab(j)}">${p?`${window.SQ?SQ.badge(p,22,'cor'):''}<img src="${p.img}" alt=""><span><b>${E(nm(p))}</b><small>${lab(j)}${n>1&&j%n===0?' · หัวหน้า':''}</small></span>`:`<span class="em"><b>${lab(j)}</b><small>${act?'เลือกด้านล่าง':'ว่าง'}</small></span>`}</button>${p?`<button class="xb-slx" data-v="x:${j}" aria-label="ล้างช่อง">✕</button>`:`<button class="xb-slx" data-v="rs:${j}" aria-label="สุ่มช่องนี้">🎲</button>`}</div>`};
  const P=RGP[foc],k=kitOf(P),at=sel.indexOf(foc),un=unitOf(P),cs=callOf(P);
  const pls=[...new Set(pool.map(platOf).filter(Boolean))].sort((a,b)=>PLO.indexOf(a)-PLO.indexOf(b));if(PLF!=='all'&&!pls.includes(PLF))PLF='all';
  const fam={};pool.forEach(q=>{const b=famK(q);(fam[b]=fam[b]||[]).push(q)});
- const tile=p=>{const q=sel.indexOf(p.i),w=W[p.name]||0,fm=(fam[famK(p)]||[]).length;return `<button class="sp pk3-t xb-t${q>=0?' on s'+sideOf(q):''}${p.i===foc?' foc':''}" data-pl="${E(platOf(p))}" style="--rc:${(BR_CLS[brClassOf(p)]||{}).col||'#888'}" data-v="f:${p.i}" ${pkAttrs(p)}>${pkRole(p)}${favs.includes(p.i)?'<span class="pk3-fv">⭐</span>':''}<img src="${p.img}" alt="" loading="lazy"><b>${E(nm(p))}</b><small>${E(unitOf(p)||k.t)}</small>${w?`<span class="pk3-w">🏆${w}</span>`:''}${q>=0?`<i class="xb-q s${sideOf(q)}">${lab(q)}</i>`:''}${fm>1?`<span class="xb-fm">◆${fm}</span>`:''}</button>`};
+ const tile=p=>{const q=sel.indexOf(p.i),w=W[p.name]||0,fm=(fam[famK(p)]||[]).length;return `<button class="sp pk3-t xb-t${q>=0?' on s'+sideOf(q):''}${p.i===foc?' foc':''}" data-pl="${E(platOf(p))}" style="--rc:${(BR_CLS[brClassOf(p)]||{}).col||'#888'}" data-v="f:${p.i}" ${pkAttrs(p)}>${pkRole(p)}${favs.includes(p.i)?'<span class="pk3-fv">⭐</span>':''}${window.SQ?SQ.badge(p,24,'cor'):''}<img src="${p.img}" alt="" loading="lazy"><b>${E(nm(p))}</b><small>${E(unitOf(p)||k.t)}</small>${w?`<span class="pk3-w">🏆${w}</span>`:''}${q>=0?`<i class="xb-q s${sideOf(q)}">${lab(q)}</i>`:''}${fm>1?`<span class="xb-fm">◆${fm}</span>`:''}</button>`};
  const rec=brRecent().filter(i=>pool.some(p=>p.i===i));
- simScr(`<div class="xb xb-sel"><div class="xb-top"><button class="xb-bk" data-v="back" aria-label="กลับเมนู">‹</button><div class="xb-ttl"><small>SQUAD SELECT</small><h2>เลือกกำลังพล</h2></div><div class="xb-mode">${[1,2,3,5].filter(x=>!SZ||SZ.includes(x)).map(x=>`<button data-v="n${x}" class="${n===x?'on':''}">${x}v${x}</button>`).join('')}${window.__OPM?'':`<button data-v="tour" title="ทัวร์นาเมนต์">🏆</button><button data-v="rush" title="Boss Rush">👑</button><button data-v="surv" title="Survival">🧟</button>`}</div></div>
+ simScr(`<div class="xb xb-sel"><div class="xb-top"><button class="xb-bk" data-v="back" aria-label="กลับเมนู">‹</button><div class="xb-ttl"><small>SQUAD SELECT</small><h2>เลือกกำลังพล</h2></div><div class="xb-mode">${[1,2,3,5,6].filter(x=>!SZ||SZ.includes(x)).map(x=>`<button data-v="n${x}" class="${n===x?'on':''}">${x}v${x}</button>`).join('')}${window.__OPM?'':`<button data-v="tour" title="ทัวร์นาเมนต์">🏆</button><button data-v="rush" title="Boss Rush">👑</button><button data-v="surv" title="Survival">🧟</button>`}</div></div>
   ${window.__OPM?`<p class="xb-md">🎖️ <b>OPERATION · ${E(window.__OPM.nm)}</b> · แผนที่ ${E(window.__OPM.mn)}</p>`:MD?`<div class="xb-modes">${BM.MODES.map(m=>`<button data-v="md:${m.k}" class="${m.k===MD.k?'on':''}"><i>${m.ic}</i>${E(m.n)}</button>`).join('')}</div><p class="xb-md">${E(MD.d)}${MD.k==='rk'?` · ยศปัจจุบัน <b>${E(BM.rank().n)}</b> ${BM.rank().p}/100 · ทีม B สุ่มให้อัตโนมัติ`:''}</p>`:''}
   ${false?`<button class="xb-tac${TACON?' on':''}" data-v="tac" role="switch" aria-checked="${TACON}"><i class="xb-tk"><b></b></i><span><b>REALISM <em>${TACON?'เปิด':'ปิด'}</em></b><small>${TACON?'ยิงจริง กระสุนจำกัด ไม่มีสกิล · ใช้ชุดอาวุธที่คุณสร้าง':'เปิดโหมดยิงปืนสมจริง คุมตัวเองได้ มีกระสุนและแผลจริง'}</small></span><u>🔫</u></button>`:''}
   <div class="xb-strip"><div class="xb-side">${[...Array(n)].map((_,j)=>slot(j)).join('')}</div><span class="xb-vs">VS</span><div class="xb-side">${[...Array(n)].map((_,j)=>slot(n+j)).join('')}</div></div>
@@ -105,13 +105,15 @@ let TACON=false;
 const tacOK=()=>!!(window.OPS&&window.OPS.tactical);
 function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
  if(!O||!O.kit||!O.reward){alert('Operation ต้องใช้ opx.js เวอร์ชันล่าสุด (v10) · ลองรีเฟรชหน้าแบบล้างแคช');return brPick(back.slice(),1)}
- const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:ids.slice(n).map(i=>O.kit(i,1)),mode:(window.__OPM||{}).k||'tdm',map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev};
+ const mk0=(window.__OPM||{}).k||'tdm';let bIds=ids.slice(n);if((mk0==='ffa'||mk0==='gg')&&typeof RGP!=='undefined'){const used=new Set(ids),pool=RGP.map((p,i)=>i).filter(i=>!used.has(i)&&RGP[i]&&(!O.okP||true));for(let q=pool.length-1;q>0;q--){const r=Math.floor(Math.random()*(q+1));[pool[q],pool[r]]=[pool[r],pool[q]]}bIds=bIds.concat(pool.slice(0,6))}
+ const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:bIds.map(i=>O.kit(i,1)),mode:mk0,map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev};
  if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='@media(pointer:coarse){html.rlm-on #a49p{display:none!important}}';document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
- let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=12';f.setAttribute('allow','autoplay');
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=21';f.setAttribute('allow','autoplay');
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
  const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
   if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');
   else if(d.rlm==='end'){try{O.reward(d.res)}catch(x){}try{window.__OPM&&window.__OPM.onEnd&&window.__OPM.onEnd(d.res)}catch(x){}}
+  else if(d.rlm==='loadout'){const pid=ids[0],back2=()=>{f.style.display='';const k=O.kit(pid,0);if(k)f.contentWindow.postMessage({rlm:'kit',kit:k.kit},'*')};f.style.display='none';try{O.tactical([pid],1,back2,()=>{f.style.display=''})}catch(x){f.style.display=''}}
   else if(d.rlm==='exit'){removeEventListener('message',on);f.remove();document.documentElement.classList.remove('rlm-on');BR_FOC=null;brPick(back.slice(),1)}};
  addEventListener('message',on)}
 function goNext(ids,back){const BM=window.BRM,MD=BM?BM.mod(BM.mode()):null;window.OPS_ON=0;
@@ -245,7 +247,7 @@ const _res=brResult;brResult=function(){const r=_res.apply(this,arguments);try{c
  w.insertAdjacentHTML('beforeend',`<div class="xb-mvp">MVP · <b>${E(nm1(mvp.p.name))}</b> · ดาเมจ ${Math.round(mvp.dealt||0)}</div>${rep?`<div class="xb-prep"><small>เพิร์กที่ทำงาน</small>${rep}</div>`:''}`)}catch(e){}return r};
 
 /* ---------- VS overlay extras (used by v27 vsShow) ---------- */
-function vsInfo(f){try{const u=unitOf(f.p),pk=f.pk||(BR&&BR.custom&&PERK_ON()&&!f.p.npc?(BRX.ovr&&BRX.ovr[f.p.name])||perksOf(f.p):null),C=(G0('BR_CLS')||{})[rolesOf(f.p).c]||{},st=isBeta(f.p)?null:statsOf(f.p);return `${u?`<em class="xb-vu">${E(u)}</em>`:''}<em class="xb-vc">${C.ic||''} ${E(C.n||'')}</em>${st?`<i class="xb-vb">${st.map((v,i)=>`<u><s style="width:${v}%"></s></u>`).join('')}</i>`:''}${pk?`<i class="xb-vp">${pk.map((j,t)=>ico(PK[t][j],t,26)).join('')}</i>`:''}`}catch(e){return ''}}
+function vsInfo(f){try{const sqb=window.SQ?SQ.badge(f.p,34,'cor-r'):'';const u=unitOf(f.p),pk=f.pk||(BR&&BR.custom&&PERK_ON()&&!f.p.npc?(BRX.ovr&&BRX.ovr[f.p.name])||perksOf(f.p):null),C=(G0('BR_CLS')||{})[rolesOf(f.p).c]||{},st=isBeta(f.p)?null:statsOf(f.p);return `${sqb}${u?`<em class="xb-vu">${E(u)}</em>`:''}<em class="xb-vc">${C.ic||''} ${E(C.n||'')}</em>${st?`<i class="xb-vb">${st.map((v,i)=>`<u><s style="width:${v}%"></s></u>`).join('')}</i>`:''}${pk?`<i class="xb-vp">${pk.map((j,t)=>ico(PK[t][j],t,26)).join('')}</i>`:''}`}catch(e){return ''}}
 function vsMid(run){try{const M=BR_MAPS[run.map]||{};return `<em class="xb-vm">${M.ic||''} ${E(M.n||'')}</em><i class="xb-cd">T−3</i>`}catch(e){return ''}}
 function vsEnhance(){try{const ov=document.querySelector('.v27vs');if(!ov||ov.classList.contains('xb-vs'))return;const B=BR,k=B&&B.map,M=k&&BR_MAPS[k]||{},MD=window.BRM?BRM.mod(BRM.cur()):null;ov.classList.add('xb-vs');
  ov.insertAdjacentHTML('afterbegin',`<div class="xv-bg" style="--mb:${M.bg||'#222'};background-image:url(img/map/${k}.jpg)"></div><div class="xv-grid"></div><div class="xv-scan"></div><div class="xv-slash"></div><div class="xv-flash"></div><div class="xv-top"><span>ปฏิบัติการ</span><b>${MD?MD.ic+' '+E(MD.n):'⚔️ ปะทะ'}</b><i>${E(M.ic||'')} ${E(M.n||'')}</i></div>`)}catch(e){}}
@@ -286,13 +288,14 @@ homeBtn();addEventListener('load',homeBtn);
 /* ============ OPERATION hub (Quick Match / Operation 49 / Coming Soon) ============ */
 (function(){
 const OPM=[
- {k:'tdm',ic:'⚔️',n:'ดวลทีม',d:'ล้างศัตรูให้ถึงจำนวนคิลที่กำหนด',sz:[1,2,3],map:'yard'},
+ {k:'tdm',ic:'⚔️',n:'ดวลทีม',d:'ล้างศัตรูให้ถึงจำนวนคิลที่กำหนด',sz:[1,2,3,5,6],map:'yard'},
+ {k:'ffa',ic:'🎯',n:'สู้ทุกคน',d:'ทุกคนเป็นศัตรูกันหมด 8 คน · ใครถึง 25 คิลก่อนชนะ · เกิดใหม่ได้ไม่จำกัด',sz:[1],map:'yard'},
  {k:'sd',ic:'💣',n:'ค้นหาและทำลาย',d:'ชีวิตเดียวต่อรอบ · ฝ่ายบุกวางระเบิด ฝ่ายรับถอด · ชนะ 4 รอบ · 5v5 เท่านั้น',sz:[5],map:'vill'},
- {k:'dom',ic:'🚩',n:'ยึดพื้นที่',d:'ยืนในวงเพื่อยึดจุด A B C · ถึง 120 แต้มชนะ',sz:[2,3],map:'yard'},
- {k:'hp',ic:'📍',n:'จุดร้อน',d:'จุดเดียวย้ายทุก 40 วิ · ยืนคนเดียวเพื่อได้แต้ม',sz:[2,3],map:'roof'},
- {k:'kc',ic:'🏷️',n:'ไล่ล่า',d:'เก็บป้ายคนที่ล้ม · เก็บป้ายเพื่อนเพื่อปฏิเสธ',sz:[2,3],map:'ware'},
- {k:'gg',ic:'🔫',n:'ไต่อาวุธ',d:'ฆ่าแล้วเปลี่ยนปืนทีละขั้น 10 ขั้น · ขั้นสุดท้ายคือมีด',sz:[1,2,3],map:'yard'},
- {k:'ls',ic:'🗿',n:'ยืนหยัดคนสุดท้าย',d:'ไม่เกิดใหม่ · ทีมที่เหลือรอดชนะรอบ · ชนะ 3 รอบ',sz:[2,3],map:'ware'}];
+ {k:'dom',ic:'🚩',n:'ยึดพื้นที่',d:'ยืนในวงเพื่อยึดจุด A B C · ถึง 120 แต้มชนะ',sz:[2,3,5,6],map:'yard'},
+ {k:'hp',ic:'📍',n:'จุดร้อน',d:'จุดเดียวย้ายทุก 40 วิ · ยืนคนเดียวเพื่อได้แต้ม',sz:[2,3,5,6],map:'roof'},
+ {k:'kc',ic:'🏷️',n:'ไล่ล่า',d:'เก็บป้ายคนที่ล้ม · เก็บป้ายเพื่อนเพื่อปฏิเสธ',sz:[2,3,5,6],map:'ware'},
+ {k:'gg',ic:'🔫',n:'ไต่อาวุธ',d:'ทุกคนสู้กัน 8 คน · ฆ่าแล้วเปลี่ยนปืนทีละขั้น 10 ขั้น · ขั้นสุดท้ายคือมีด · ใครถึงก่อนชนะ',sz:[1],map:'yard'},
+ {k:'ls',ic:'🗿',n:'ยืนหยัดคนสุดท้าย',d:'1v1 ต่อเนื่อง · ฆ่าแล้วศัตรูใหม่ถือปืนสุ่มและแข็งแกร่งขึ้นเรื่อยๆ ไม่จำกัด · ตายคือจบ',sz:[1],map:'ware'}];
 const LOCKED=[['🏳️','ยึดธง'],['🛏️','คุ้มกัน'],['🎖️','ตัวเป้า'],['🏅','จัดอันดับ']];
 const MAPS=[['auto','🎯','แนะนำ'],['yard','🏭','ลานโรงงาน'],['ware','🏚️','โกดัง'],['roof','🏢','ดาดฟ้า'],['vill','🏘️','หมู่บ้านร้าง']];
 const MN={yard:'ลานโรงงาน',ware:'โกดัง',roof:'ดาดฟ้า',vill:'หมู่บ้านร้าง'};

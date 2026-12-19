@@ -30,7 +30,7 @@ const isRanged=p=>!!wclass(p);
 function ld(p){const nm=p.name,c=wclass(p)||'ar',L=S.ld[nm]=S.ld[nm]||{};['p','s','m'].forEach(k=>{if(L[k]&&D.WREN&&D.WREN[L[k]])L[k]=D.WREN[L[k]]});const P=wOf(L.p);
  if(c){if(!P||P[2]==='me'||['hg','ln'].includes(P[2])){if(P&&P[2]==='me'&&!wOf(L.m))L.m=L.p;L.p=K(firstFree(c))}if(L.s==null||(L.s&&!wOf(L.s)))L.s=K(firstFree('hg'));if(!wOf(L.m))L.m=K(firstFree('me','kn'))}
  else{if(!P||P[2]!=='me')L.p=K(firstFree('me','kn'));if(L.s==null||(L.s&&!wOf(L.s))||(L.s&&wOf(L.s)[2]!=='hg'))L.s=K(firstFree('hg'));L.m=''}
- delete L.wi;L.att=L.att||{};if(D.AMAP&&L.av!==D.AV){for(const k in L.att){const m=D.AMAP[k];if(m&&m[L.att[k]]!=null)L.att[k]=m[L.att[k]]}L.av=D.AV}L.le=L.le||'frag';L.ta=L.ta||'flash';L.fu=L.fu||'medkit';if(L.camo==null)L.camo=-1;return L}
+ delete L.wi;L.att=L.att||{};L.satt=L.satt||{};if(D.AMAP&&L.av!==D.AV){for(const k in L.att){const m=D.AMAP[k];if(m&&m[L.att[k]]!=null)L.att[k]=m[L.att[k]]}L.av=D.AV}L.le=L.le||'frag';L.ta=L.ta||'flash';L.fu=L.fu||'medkit';if(L.camo==null)L.camo=-1;return L}
 function mods(p,L){const m={};Object.entries(L.att||{}).forEach(([s,i])=>{const a=(D.A[s]||[])[i];if(a)Object.entries(a[3]).forEach(([k,v])=>m[k]=(m[k]||0)+v)});return m}
 /* a gun's sheet stats become multipliers on the fighter's own attack */
 function prof(w,m){m=m||{};const c=w[2],C=D.CL2[c],X=SUBof(w)[2];
@@ -69,7 +69,7 @@ function css(){if(document.getElementById('opxCss'))return;const s=document.crea
 .opx-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px}
 .opx-slt{border:1px solid var(--ln);background:var(--s2);border-radius:10px;padding:7px 9px;text-align:left;color:#eceff4;font:inherit;cursor:pointer}.opx-slt.on{border-color:var(--ac)}.opx-slt small{display:block;color:var(--mu);font-size:11px}.opx-slt b{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.opx-slt.eq b{color:var(--ac)}
 .opx-opts{display:flex;flex-direction:column;gap:5px;margin-top:8px}.opx-op{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--ln);background:#11141b;border-radius:10px;padding:8px 10px;color:#eceff4;font:inherit;text-align:left;cursor:pointer}
-.opx-op.on{border-color:var(--ac);background:#1b1810}.opx-op.lk{opacity:.45;cursor:default}.opx-op b{font-weight:500;font-size:13px}.opx-op small{display:block;font-size:11px;color:var(--mu)}.opx-op small.fx{color:#8fb3d1;font-size:10.5px;margin-top:3px;line-height:1.35}.opx-fx{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}.opx-fx i{font-style:normal;font-size:11px;border:1px solid var(--ln);background:#11141b;border-radius:99px;padding:2px 8px;color:#cfd8e3}.opx-op em{font-style:normal;font-size:11px;white-space:nowrap}
+.opx-chips{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}.opx-chips i{font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid #fff2;background:#ffffff0d;white-space:nowrap}.opx-chips i.up{color:#4ade80;border-color:#4ade8066;background:#4ade8014}.opx-chips i.dn{color:#f87171;border-color:#f8717166;background:#f8717114}.opx-chips i.fl{color:#fbbf24;border-color:#fbbf2466}.opx-op.on{border-color:var(--ac);background:#1b1810}.opx-op.lk{opacity:.45;cursor:default}.opx-op b{font-weight:500;font-size:13px}.opx-op small{display:block;font-size:11px;color:var(--mu)}.opx-op small.fx{color:#8fb3d1;font-size:10.5px;margin-top:3px;line-height:1.35}.opx-fx{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}.opx-fx i{font-style:normal;font-size:11px;border:1px solid var(--ln);background:#11141b;border-radius:99px;padding:2px 8px;color:#cfd8e3}.opx-op em{font-style:normal;font-size:11px;white-space:nowrap}
 .opx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.opx-gh{color:var(--mu);font-size:12px;margin:10px 0 6px}
 .opx-cm{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.opx-cm button{border:1px solid var(--ln);background:var(--s2);border-radius:10px;padding:8px;color:#eceff4;font:inherit;text-align:left;cursor:pointer}.opx-cm button.on{border-color:var(--ac)}.opx-cm button.lk{opacity:.45}.opx-cm u{display:block;height:24px;border-radius:6px;margin-bottom:6px}.opx-cm small{display:block;color:var(--mu);font-size:11px}
 .opx-go{width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#1a1206;font:700 16px "Kanit",sans-serif;cursor:pointer}.opx-go:disabled{opacity:.45}
@@ -109,13 +109,15 @@ function armory(me,L,lv,nx){const SL=slotsOf(me);if(!SL.find(s=>s[0]===AS))AS='p
  if(sel){const sb=SUBof(sel),lk=sel[9]>lv,isEq=K(sel)===eqk;
   h+=`<div class="opx-hero"><small>${E(D.CL2[sel[2]].n)} · ${E(sb[0])} · ${E(D.GAME[sel[1]]||sel[1])}</small><b>${E(sel[0])}</b>${sel[10]&&sel[10]!==sel[0]?`<small>ในเกม CoD: ${E(sel[10])}</small>`:''}<p>${E(sb[1])}</p>${stat5(sel,eqw)}
    <div class="opx-ha">${isEq?'<span class="am">● ติดตั้งอยู่</span>':lk?`<span>🔒 ปลดที่เลเวลอาวุธ ${sel[9]} (ตอนนี้ ${lv})</span>`:`<span>เทียบกับ ${eqw?E(eqw[0]):'ไม่ใช้'}</span>`}
-   ${AS==='p'&&isEq&&!['me'].includes(sel[2])?`<button data-v="gs" class="${GS?'on':''}">🔧 Gunsmith</button>`:''}${!isEq&&!lk?`<button class="pri" data-v="eq">ติดตั้ง</button>`:''}</div></div>`}
- if(GS&&AS==='p'&&sel&&K(sel)===eqk&&sel[2]!=='me')h+=gunsmith(me,L,lv);
+   ${((AS==='p'&&isEq&&!['me'].includes(sel[2]))||(AS==='s'&&isEq&&sel[2]==='hg'&&D.PSLOTS))?`<button data-v="gs" class="${GS?'on':''}">🔧 Gunsmith</button>`:''}${!isEq&&!lk?`<button class="pri" data-v="eq">ติดตั้ง</button>`:''}</div></div>`}
+ if(GS&&((AS==='p'&&sel&&K(sel)===eqk&&sel[2]!=='me')||(AS==='s'&&sel&&K(sel)===eqk&&sel[2]==='hg')))h+=gunsmith(me,L,lv);
  else{h+=`<div class="opx-tl"><input id="opxQ" placeholder="ค้นหาอาวุธ…" value="${E(AQ)}"><select id="opxSo">${[['g','ตามเกม'],['u','ปลดล็อกก่อน'],['n','ชื่อ A–Z']].concat(AC==='me'?[]:[['d','ดาเมจ'],['f','ยิงเร็ว'],['r','ระยะ']]).map(([k,t])=>`<option value="${k}"${ASO===k?' selected':''}>${t}</option>`).join('')}</select></div><div class="opx-ls">`;
   let lg='';R.forEach(w=>{if(ASO==='g'&&w[1]!==lg){lg=w[1];h+=`<div class="opx-gh2"><span>${E(D.GAME[w[1]]||w[1])}</span><span>${R.filter(x=>x[1]===lg).length}</span></div>`}
    const lk=w[9]>lv,on=K(w)===eqk,sb=SUBof(w);h+=`<button data-v="pw:${E(K(w))}" class="${w===sel?'on':''}${lk?' lk':''}"><span><b>${E(w[0])}</b><small>${ASO==='g'?'':E(w[1])+' · '}${E(sb[0])}${w[2]==='me'?'':` · ${fmOf(w)} · ดาเมจ ${w[4]} · ${w[5]} RPM`}</small></span><em class="${on?'am':''}">${lk?'🔒 Lv '+w[9]:on?'✓':''}</em></button>`});
   h+=(R.length?'':'<p class="opx-note" style="text-align:center;padding:10px">ไม่พบอาวุธ</p>')+'</div>'}
  return h+`<p class="opx-note" style="margin-top:6px">เลเวลอาวุธของ ${E(me.name.split(' ')[0])}: ${lv}${nx?` · ${S.wxp[me.name]||0}/${nx} XP`:' · MAX'} · ใช้ปลดปืนและอุปกรณ์เสริม</p>`}
+const CH=[['dmg','ดาเมจ'],['acc','ความแม่น'],['r','ระยะ'],['rof','ความเร็วยิง'],['vel','ความเร็วกระสุน'],['sp','ความเร็วเดิน'],['mag','แม็ก'],['rl','รีโหลดเร็ว']],CF=[['sil','🔇 เงียบ'],['th','🌡️ Thermal'],['pen','🔩 เจาะ'],['fl','💥 สะดุด'],['nade','💣 ระเบิด'],['auto','🔫 ออโต้'],['loud','📡 ถูกเห็น']];
+function chips(m){m=m||{};const o=CH.filter(([k])=>m[k]).map(([k,l])=>`<i class="${m[k]>0?'up':'dn'}">${l} ${m[k]>0?'+':'−'}${Math.abs(m[k])}%</i>`);CF.forEach(([k,l])=>{if(m[k])o.push(`<i class="fl${k==='loud'?' dn':''}">${l}${k==='nade'?' +'+m[k]:''}</i>`)});return o.join('')||'<i>—</i>'}
 function fxTxt(s,a){const m=a[3]||{},t=[];
  if(s==='opt'){const mm=/(\d+(?:\.\d+)?)\s*x/i.exec(a[0]+' '+(a[1]||'')),z=mm?parseFloat(mm[1]):1;t.push(z>1?'🔭 ซูม '+z+'x · มุมมองแคบลง เห็นไกลขึ้น':'👁️ มุมมองกว้างปกติ')}
  if(m.sil)t.push('🔇 ยิงแล้วไม่ขึ้นแผนที่ · แสงปากกระบอกน้อย');if(m.loud)t.push('📡 ศัตรูเห็นลำเลเซอร์ของคุณ');if(m.pen)t.push('🔩 เจาะผนังบางและที่กำบังได้');if(m.fl)t.push('💥 ทำให้เป้าหมายสะดุด');if(m.th)t.push('🌡️ มองทะลุควัน');
@@ -123,11 +125,11 @@ function fxTxt(s,a){const m=a[3]||{},t=[];
  t.push('⚖️ น้ำหนัก −1.2% ความเร็ว');return t.join(' · ')}
 function fxSum(L){const att=L.att||{},t=[];let n=0,z=1,las=0,sil=0,pen=0;for(const s in att){const a=(D.A[s]||[])[att[s]];if(!a)continue;n++;const m=a[3]||{};if(s==='opt'){const mm=/(\d+(?:\.\d+)?)\s*x/i.exec(a[0]+' '+(a[1]||''));if(mm)z=Math.max(z,+mm[1])}if(m.loud)las=1;if(m.sil)sil=1;if(m.pen)pen=1}
  if(z>1)t.push('🔭 ซูม '+z+'x');if(las)t.push('📡 เลเซอร์ (ศัตรูเห็น)');if(sil)t.push('🔇 ชุดเงียบ');if(pen)t.push('🔩 เจาะที่กำบัง');if(n)t.push('⚖️ ความเร็ว −'+(n*1.2).toFixed(1)+'%');return t}
-function gunsmith(me,L,lv){const ws=wstats(me,L);if(!ws)return '';const used=Object.keys(L.att).length,b=prof(ws.w,{});
+function gunsmith(me,L0,lv){const PS=AS==='s',L=PS?{p:L0.s,att:L0.satt||{}}:L0,MX=PS?D.PMAX:D.MAXATT,SK=PS?D.PSLOTS:Object.keys(D.SLOTN).filter(s=>s!=='trg'||/^BURST×[3-9]/.test(fmOf(wOf(L.p)))),SN=s=>D.SLOTN[s]||(D.PSLOTN||{})[s]||s;const ws=PS?(wOf(L.p)?prof(wOf(L.p),mods(me,L)):null):wstats(me,L);if(!ws)return '';const used=Object.keys(L.att).length,b=prof(ws.w,{});
  let h=`${statRow('ระยะ',b.rng/9,ws.rng/9)}${statRow('ความคล่อง',b.mv*50,ws.mv*50)}${statRow('อัตรายิง',100/b.cd/2,100/ws.cd/2)}${statRow('ความนิ่ง',60-b.spr*300,60-ws.spr*300)}${statRow('กระสุน',b.mag,ws.mag,40)}${statRow('รีโหลด',100-b.rl*15,100-ws.rl*15)}
-  <div class="opx-fx">${fxSum(L).map(x=>`<i>${E(x)}</i>`).join('')}</div><p class="opx-note" style="margin-top:6px">ติดตั้ง ${used}/${D.MAXATT} ชิ้น${L.att.trg!=null&&/^BURST×[3-9]/.test(fmOf(wOf(L.p)))?' · 🔫 AUTO (ดัดแปลงแล้ว)':''}${ws.sil?' · 🔇 เงียบ':''}${ws.th?' · 🌡️ Thermal':''}${ws.pen?' · 🔩 เจาะที่กำบัง':''}</p>
-  <div class="opx-slots">${Object.keys(D.SLOTN).filter(s=>s!=='trg'||/^BURST×[3-9]/.test(fmOf(wOf(L.p)))).map(s=>{const i=L.att[s],a=i!=null?D.A[s][i]:null;return `<button class="opx-slt${OPEN===s?' on':''}${a?' eq':''}" data-v="sl:${s}"><small>${E(D.SLOTN[s])}</small><b>${a?E(a[0].split(' / ')[0]):'—'}</b></button>`}).join('')}</div>`;
- if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=lv<a[4],full=L.att[OPEN]==null&&used>=D.MAXATT;return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full?' lk':''}" data-v="${lk||full?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}</b><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small><small class="fx">${E(fxTxt(OPEN,a))}</small></span><em>${lk?'🔒 Lv '+a[4]:full?'เต็ม 5/5':''}</em></button>`}).join('')}</div>`;
+  <div class="opx-fx">${fxSum(L).map(x=>`<i>${E(x)}</i>`).join('')}</div><p class="opx-note" style="margin-top:6px">ติดตั้ง ${used}/${MX} ชิ้น${L.att.trg!=null&&/^BURST×[3-9]/.test(fmOf(wOf(L.p)))?' · 🔫 AUTO (ดัดแปลงแล้ว)':''}${ws.sil?' · 🔇 เงียบ':''}${ws.th?' · 🌡️ Thermal':''}${ws.pen?' · 🔩 เจาะที่กำบัง':''}</p>
+  <div class="opx-slots">${SK.map(s=>{const i=L.att[s],a=i!=null?D.A[s][i]:null;return `<button class="opx-slt${OPEN===s?' on':''}${a?' eq':''}" data-v="sl:${s}"><small>${E(SN(s))}</small><b>${a?E(a[0].split(' / ')[0]):'—'}</b></button>`}).join('')}</div>`;
+ if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=lv<a[4],full=L.att[OPEN]==null&&used>=MX;return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full?' lk':''}" data-v="${lk||full?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}</b><span class="opx-chips">${chips(a[3])}</span><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small><small class="fx">${E(PS?'':fxTxt(OPEN,a))}</small></span><em>${lk?'🔒 Lv '+a[4]:full?'เต็ม '+MX+'/'+MX:''}</em></button>`}).join('')}</div>`;
  return h}
 function open(){css();S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
  S.team=(S.team||[]).filter(i=>RGP[i]&&okP(RGP[i])).slice(0,S.n);if(SEL>=S.n)SEL=0;draw()}
@@ -168,11 +170,11 @@ function act(v){const [a,b,c]=v.split(':');const me=RGP[(TACT?TACT.ids:S.team)[S
   else if(a==='ac'){AC=b;ASB='';ASEL=null;GS=0}
   else if(a==='sb'){ASB=b;ASEL=null}
   else if(a==='pw'){ASEL=v.slice(3);GS=0}
-  else if(a==='eq'){const w=wOf(ASEL)||wlist(AC,ASB||null)[0];if(w&&w[9]<=wlv(me.name)){if(AS==='p'&&K(w)!==L.p)L.att={};L[AS]=K(w)}}
-  else if(a==='sx'){L.s=''}
+  else if(a==='eq'){const w=wOf(ASEL)||wlist(AC,ASB||null)[0];if(w&&w[9]<=wlv(me.name)){if(AS==='p'&&K(w)!==L.p)L.att={};if(AS==='s'&&K(w)!==L.s)L.satt={};L[AS]=K(w)}}
+  else if(a==='sx'){L.s='';L.satt={}}
   else if(a==='gs'){GS=!GS;OPEN=null}
   else if(a==='sl'){OPEN=OPEN===b?null:b}
-  else if(a==='at'){if(+c<0)delete L.att[b];else L.att[b]=+c}
+  else if(a==='at'){const T=AS==='s'?(L.satt=L.satt||{}):L.att;if(+c<0)delete T[b];else T[b]=+c}
   else if(a==='gr'){L[b]=c}
   else if(a==='cm'){L.camo=+b}}
  if(a==='go'){save();return TACT?goTact():launch()}
@@ -188,7 +190,7 @@ function launch(){const n=S.n,mine=S.team.slice(0,n);if(mine.some(i=>i==null))re
 /* ---------- match setup ---------- */
 function aiLoad(p,rk){const c=wclass(p)||'ar',cap=Math.max(3,Math.min(28,rk+2)),pool=cl=>WP.filter(w=>(Array.isArray(cl)?cl.includes(w[2]):w[2]===cl)&&w[9]<=cap);
  const L={att:{},le:PICK(D.G.le.filter(g=>g[4]<=Math.max(6,rk+4)))[0],ta:PICK(D.G.ta.filter(g=>g[4]<=Math.max(6,rk+4)&&g[0]!=='nvg'))[0],fu:PICK(D.G.fu.filter(g=>g[4]<=Math.max(5,rk+3)))[0],camo:-1};
- if(c){L.p=K(PICK(Math.random()<.5?pool(c):pool(['ar','br','smg','lmg','mk','sn','sg'])));const r=Math.random();L.s=r<.55?K(PICK(pool('hg'))):r<.7?K(PICK(pool('ln'))):'';L.m=K(PICK(pool('me')));
+ if(c){L.p=K(PICK(Math.random()<.5?pool(c):pool(['ar','br','smg','lmg','mk','sn','sg'])));const r=Math.random();L.s=r<.55?K(PICK(pool('hg'))):r<.7?K(PICK(pool('ln'))):'';L.m=K(PICK(pool('me')));L.satt={};if(L.s&&(wOf(L.s)||[])[2]==='hg'&&D.PSLOTS){const np=Math.min(D.PMAX,Math.floor(rk/8));for(let k=0;k<np;k++){const q=PICK(D.PSLOTS);L.satt[q]=Math.floor(Math.random()*D.A[q].length)}}
   const sl=Object.keys(D.SLOTN).filter(s=>s!=='trg'||/^BURST×[3-9]/.test(fmOf(wOf(L.p)))),na=Math.min(5,Math.floor(rk/6)+1);for(let k=0;k<na;k++){const s=PICK(sl);L.att[s]=Math.floor(Math.random()*D.A[s].length)}}
  else{L.p=K(PICK(pool('me')));L.s=Math.random()<.6?K(PICK(pool('hg'))):''}
  return L}
@@ -432,7 +434,7 @@ const _menu=window.menu;if(typeof _menu==='function')window.menu=function(){wind
 function simOps(ia,ib,La,Lb,map){const s=[ia,ib];BR_W=Math.round((BR_MAPS[map].sz||360)*1.6);BR={ids:s,n:1,sim:1,cc:{},f:[brF(RGP[ia],0),brF(RGP[ib],1)],pj:[],mins:[],pud:[],bombs:[],pu:[],fx:[],rings:[],beams:[],lobs:[],mines:[],booms:[],trucks:[],time:0,ot:1,colCd:0,puT:5,shake:0,over:null,feed:[],xload:[La,Lb]};
  const B=BR;try{brMapInit(B,map)}catch(e){}B.f[0].x=BR_W*.2;B.f[0].y=BR_W*.5;B.f[1].x=BR_W*.8;B.f[1].y=BR_W*.5;window.OPS_ON=1;setup(B);let n=0;while(!B.over&&n<60*240){brStep(1/60);n++}window.OPS_ON=0;
  const F=B.f,w=B.over?B.over.w:(F[0].hp/F[0].mx>=F[1].hp/F[1].mx?0:1);BR=null;return {w,t:n/60,to:!B.over}}
-function kit(i,ai){const p=RGP[i];if(!p)return null;const rk=rankOf(S.xp).r,L=ai?aiLoad(p,rk):ld(p);return{name:String(p.name).split(' ')[0],img:p.img,kit:{p:L.p,s:L.s,m:L.m,mods:mods(p,L),att:Object.assign({},L.att),le:L.le,ta:L.ta,fu:L.fu,camo:L.camo,nv:nvOf(p)}}}
+function kit(i,ai){const p=RGP[i];if(!p)return null;const rk=rankOf(S.xp).r,L=ai?aiLoad(p,rk):ld(p);return{name:String(p.name).split(' ')[0],img:p.img,kit:{p:L.p,s:L.s,m:L.m,mods:mods(p,L),smods:mods(p,{att:L.satt||{}}),att:Object.assign({},L.att),le:L.le,ta:L.ta,fu:L.fu,camo:L.camo,nv:nvOf(p)}}}
 function reward(res){if(!res)return;const xp=40+(res.win?80:res.draw?30:0)+res.k*10+(res.heads||0)*5;S.xp+=xp;if(res.wep){S.wxp[res.wep]=(S.wxp[res.wep]||0)+res.k*20+(res.win?30:10)}save();return xp}
 window.OPS={open,tactical,kit,reward,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
 })();
