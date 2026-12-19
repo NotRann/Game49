@@ -10,7 +10,7 @@ html,body{margin:0;height:100%;background:#080a0d;color:#e9edf0;font-family:"Kan
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cv{cursor:none}
 .hud{position:absolute;pointer-events:none;font-variant-numeric:tabular-nums}
-#obj{left:50%;transform:translateX(-50%);top:calc(56px + var(--st));font-size:12px;letter-spacing:.04em;background:#0f1317cc;border:1px solid var(--ln);border-radius:10px;padding:4px 12px;pointer-events:none;white-space:nowrap;color:#e5e7eb}#obj:empty{display:none}#obj b{margin:0 3px}#obj .a{color:var(--y)}#obj .b{color:#f87171}
+#obj{left:50%;transform:translateX(-50%);top:calc(56px + var(--st));font-size:12px;letter-spacing:.04em;background:#0f1317cc;border:1px solid var(--ln);border-radius:10px;padding:4px 12px;pointer-events:none;white-space:nowrap;color:#e5e7eb}#obj:empty{display:none}#obj b{margin:0 3px}#obj .a{color:var(--y)}#obj .b{color:#f87171}#obj{font-size:clamp(14px,3.6vw,19px);font-weight:700;padding:7px 16px;background:#080b0eeb;border:1.5px solid #ffffff55;border-radius:12px;box-shadow:0 4px 18px #000a;text-shadow:0 1px 3px #000}#obj .a,#obj .b{font-size:1.3em;font-weight:900;margin:0 5px}#obj .rl{padding:2px 9px;border-radius:7px;font-weight:900;letter-spacing:.03em}#obj .rl.at{background:#f2a93b;color:#1a1204}#obj .rl.df{background:#3b82f6;color:#fff}
 .pill{background:#0f1317cc;border:1px solid var(--ln);border-radius:12px;padding:5px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12px;letter-spacing:.06em}
 .pill b{font-size:18px;margin:0 6px}.pill .a{color:var(--y)}.pill .b{color:#f87171}
 .card{background:#0f1317d9;border:1px solid var(--ln);border-radius:14px;padding:8px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -20,7 +20,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #feed div{background:#0f1317cc;border-left:3px solid var(--a);padding:3px 9px;border-radius:0 8px 8px 0;animation:fi .25s both}
 @keyframes fi{from{opacity:0;transform:translateX(12px)}}
 #pmb{position:absolute;right:calc(10px + var(--sr));top:calc(8px + var(--st));z-index:4;width:38px;height:38px;border-radius:10px;border:1px solid var(--ln);background:#0f1317cc;color:#e9edf0;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-#buy{position:absolute;left:50%;transform:translateX(-50%);top:calc(92px + var(--st));z-index:4;width:min(560px,94vw);background:#0f1317ee;border:1px solid var(--ln);border-radius:14px;padding:10px;display:none;box-shadow:0 8px 30px #0008}#buy.on{display:block}#buy .bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px}#buy .bh b{letter-spacing:.06em}#buy .bc{color:#f2a93b;font-weight:800;font-size:17px}#buy .bi{display:grid;grid-template-columns:1fr 1fr;gap:6px}#buy button.it{min-height:48px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:#e9edf0;font:inherit;text-align:left;padding:6px 9px;display:flex;gap:8px;align-items:center;cursor:pointer;touch-action:manipulation}#buy button.it small{display:block;opacity:.65;font-size:10.5px}#buy button.it b{font-size:12.5px}#buy button.it i{font-style:normal;font-size:20px}#buy button.it em{margin-left:auto;font-style:normal;color:#f2a93b;font-weight:700;font-size:12.5px}#buy button.it[disabled]{opacity:.38}#buy .bg{width:100%;margin-top:8px;min-height:44px;border-radius:10px;border:0;background:#f2a93b;color:#14110a;font:inherit;font-weight:800;cursor:pointer}
+#buy{position:absolute;left:50%;transform:translateX(-50%);top:calc(92px + var(--st));z-index:4;width:min(560px,94vw);background:#0f1317ee;border:1px solid var(--ln);border-radius:14px;padding:10px;display:none;box-shadow:0 8px 30px #0008}#buy.on{display:block}#buy .bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:13px}#buy .bh b{letter-spacing:.06em}#buy .bc{color:#f2a93b;font-weight:800;font-size:17px}#buy .bi{display:grid;grid-template-columns:1fr 1fr;gap:6px}#buy button.it{min-height:48px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);color:#e9edf0;font:inherit;text-align:left;padding:6px 9px;display:flex;gap:8px;align-items:center;cursor:pointer;touch-action:manipulation}#buy button.it small{display:block;opacity:.65;font-size:10.5px}#buy button.it b{font-size:12.5px}#buy button.it i{font-style:normal;font-size:20px}#buy button.it em{margin-left:auto;font-style:normal;color:#f2a93b;font-weight:700;font-size:12.5px}#buy button.it[disabled]{opacity:.38}#buy{top:calc(112px + var(--st));max-height:calc(100vh - 190px);overflow-y:auto}#buy .bt2{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}#buy .bt2 button{flex:1;min-height:34px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:#e9edf0;font:inherit;font-size:11.5px;cursor:pointer;padding:0 6px}#buy .bt2 button.on{background:#f2a93b;color:#14110a;border-color:#f2a93b;font-weight:800}#buy .bn{font-size:11.5px;opacity:.8;margin:2px 0 6px}#buy .bw{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:34vh;overflow-y:auto;padding-right:2px}#buy button.it.own{border-color:#f2a93b}#buy .bg{width:100%;margin-top:8px;min-height:44px;border-radius:10px;border:0;background:#f2a93b;color:#14110a;font:inherit;font-weight:800;cursor:pointer}
 #wty{pointer-events:auto;cursor:pointer;touch-action:manipulation}
 #mm{left:calc(10px + var(--sl));top:calc(52px + var(--st));width:120px;height:75px;border:1px solid var(--ln);border-radius:10px}
 #bl{left:calc(10px + var(--sl));bottom:calc(10px + var(--sb));display:flex;flex-direction:column;gap:6px;min-width:190px}
@@ -52,7 +52,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sl.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a)}.sl.on b{color:#fff}.sl.mt{opacity:.35}
 #xh{left:0;top:0;width:0;height:0}#xh i{position:absolute;background:#fff;box-shadow:0 0 2px #000;width:2px;height:8px;margin:-4px 0 0 -1px}#xh .d{width:2px;height:2px;margin:-1px}#xh.rl i{background:var(--a)}
 #hit{left:50%;top:44%;transform:translate(-50%,-50%);font-weight:800;font-size:15px;opacity:0;letter-spacing:.1em;text-shadow:0 0 6px #000}
-#alert{left:50%;top:calc(12% + var(--st));transform:translateX(-50%);font-size:12px;letter-spacing:.18em;color:var(--a);opacity:0;background:#0f1317cc;border:1px solid var(--a);border-radius:999px;padding:4px 14px;white-space:nowrap}
+#alert{left:50%;top:calc(max(12%,118px) + var(--st));transform:translateX(-50%);font-size:12px;letter-spacing:.18em;color:var(--a);opacity:0;background:#0f1317cc;border:1px solid var(--a);border-radius:999px;padding:4px 14px;white-space:nowrap}
 #alert.on{animation:al 2.6s both}@keyframes al{0%{opacity:0;transform:translate(-50%,-8px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 #vig{inset:0;background:radial-gradient(transparent 55%,#a00a 130%);opacity:0;transition:opacity .25s}
 #fl{inset:0;background:#fff;opacity:0}
@@ -330,21 +330,53 @@ function sdCheck(){const S=G.sd;if(!S||S.st!=='live')return;const al=[0,1].map(t
  if(G.mode==='ls'){if(!al[0]&&!al[1])sdEnd(-1,'ตายทั้งสองฝ่าย');else if(!al[0])sdEnd(1,'ทีมคุณถูกกวาดล้าง');else if(!al[1])sdEnd(0,'กวาดล้างศัตรูหมด');return}
  if(!al[1-S.att])sdEnd(S.att,'ฝ่ายรับถูกกวาดล้าง');else if(!al[S.att]&&!S.bomb)sdEnd(1-S.att,'ฝ่ายบุกถูกกวาดล้าง')}
 /* ===== OPERATION: buy phase + AI roles (S&D) ===== */
-const BUYT=20,CASH0=800;
+const BUYT=22,CASH0=1000;
+/* S&D economy: everyone starts every round with a pistol (+knife) only; guns, armor, grenades and medical items are bought */
+const GP={sg:900,smg:1000,mk:2200,ar:2400,br:2600,lmg:3000,sn:3600};
+const GCN={smg:'SMG',sg:'ลูกซอง',ar:'ไรเฟิล',br:'Battle Rifle',mk:'Marksman',lmg:'LMG',sn:'สไนเปอร์'};
+const MEDI=[['band','ผ้าพันแผล','🩹',100,5],['pain','ยาแก้ปวด','💊',150,4],['splint','เฝือก','🦴',150,4],['tq','สายรัดห้ามเลือด','🎗️',150,4],['ifak','ชุดปฐมพยาบาล IFAK','🧰',250,3]];
 const SHOP=[
- {k:'arm',n:'เกราะ',ic:'🛡️',p:650,d:'HP สูงสุด +25 · คงอยู่ถ้ารอดรอบนี้',ok:a=>!a.buy.arm},
- {k:'le',n:'ระเบิดสังหาร',ic:'💣',p:300,d:'+1 ลูก (สูงสุด 3)',ok:a=>a.gr.le.n<3},
- {k:'ta',n:'อุปกรณ์ยุทธวิธี',ic:'💨',p:200,d:'+1 ชิ้น (สูงสุด 3)',ok:a=>a.gr.ta.n<3},
- {k:'med',n:'ชุดปฐมพยาบาล',ic:'🧰',p:250,d:'+1 IFAK (สูงสุด 3)',ok:a=>a.med.ifak<3},
- {k:'ammo',n:'แม็กสำรอง',ic:'🔫',p:150,d:'+1 แม็กปืนหลัก',ok:a=>{const g=a.slots&&a.slots[0];return !!(g&&!g.melee&&g.res<g.s.mag*6)}}];
-function buyDo(a,k){const it=SHOP.find(x=>x.k===k);if(!it||(a.cash||0)<it.p||!it.ok(a))return false;a.cash-=it.p;
- if(k==='arm'){a.buy.arm=1;a.mhp+=25;a.hp+=25}else if(k==='le')a.gr.le.n++;else if(k==='ta')a.gr.ta.n++;else if(k==='med')a.med.ifak++;else if(k==='ammo'){const g=a.slots[0];g.res+=g.s.mag;g.max=Math.max(g.max||0,g.res)}return true}
+ {k:'arm',t:'eq',n:'เกราะ',ic:'🛡️',p:650,d:'HP สูงสุด +25 · คงอยู่ถ้ารอดรอบนี้',ok:a=>!a.buy.arm},
+ {k:'le',t:'eq',n:'ระเบิดสังหาร',ic:'💣',p:300,d:'+1 ลูก (สูงสุด 3)',ok:a=>a.gr.le.n<3},
+ {k:'ta',t:'eq',n:'อุปกรณ์ยุทธวิธี',ic:'💨',p:200,d:'+1 ชิ้น (สูงสุด 3)',ok:a=>a.gr.ta.n<3},
+ {k:'ammo',t:'eq',n:'แม็กสำรอง',ic:'🔫',p:150,d:'+1 แม็กอาวุธหลัก',ok:a=>{const g=a.slots&&a.slots[0];return !!(g&&!g.melee&&g.res<g.s.mag*6)}},
+ ...MEDI.map(m=>({k:m[0],t:'med',n:m[1],ic:m[2],p:m[3],d:'+1 (สูงสุด '+m[4]+')',ok:a=>a.med[m[0]]<m[4]}))];
+const HGOF=a=>{const w=wOfK(a.kit.s);return w&&w[2]==='hg'?a.kit.s:K(firstWp('hg'))};
+function wOfK(k){if(!k)return null;const n=k.split('|').slice(1).join('|');return D.WP.find(w=>w[0]===n)}
+function sdKit(a){if(G.mode!=='sd')return a.kit;const g=a.buy&&a.buy.gun,h=HGOF(a);return g?Object.assign({},a.kit,{p:g.p,s:h,mods:g.mods||{}}):Object.assign({},a.kit,{p:h,s:'',mods:{}})}
+function giveSlots(a){a.slots=buildSlots(sdKit(a),a);if(G.mode==='sd'&&!(a.buy&&a.buy.gun))a.slots[1]=null;a.cur=0}
+function ownGun(a){const w=wOfK(a.kit.p);return w&&GP[w[2]]?{p:a.kit.p,mods:a.kit.mods||{},cls:w[2],n:w[0],price:GP[w[2]]}:null}
+function buyGun(a,g){if(!g||(a.cash||0)<g.price)return false;const o=a.buy.gun;if(o&&o.p===g.p)return false;a.cash-=g.price;if(o)a.cash+=Math.floor(o.price*.5);a.buy.gun=g;giveSlots(a);return true}
+function buyDo(a,k){if(k[0]==='w'&&k[1]===':'){const q=k.slice(2),g=q==='own'?ownGun(a):(()=>{const w=D.WP[+q];return w&&GP[w[2]]?{p:K(w),mods:{},cls:w[2],n:w[0],price:GP[w[2]]}:null})();return buyGun(a,g)}
+ const it=SHOP.find(x=>x.k===k);if(!it||(a.cash||0)<it.p||!it.ok(a))return false;a.cash-=it.p;
+ if(k==='arm'){a.buy.arm=1;a.mhp+=25;a.hp+=25}else if(k==='le')a.gr.le.n++;else if(k==='ta')a.gr.ta.n++;else if(k==='ammo'){const g=a.slots[0];g.res+=g.s.mag;g.max=Math.max(g.max||0,g.res)}else if(a.med[k]!=null)a.med[k]++;return true}
+let buyTab='gun',buyCls='';
 function buyUI(){const e=$('buy'),S=G&&G.sd,p=G&&G.p;if(!e)return;if(!S||!S.buy||S.frz<=0){e.classList.remove('on');return}
- e.classList.add('on');e.innerHTML='<div class="bh"><b>ช่วงซื้ออุปกรณ์ · <span id="buyT">'+Math.ceil(S.frz)+'</span> วิ</b><span class="bc">$'+(p.cash||0)+'</span></div><div class="bi">'+SHOP.map(it=>'<button class="it" data-b="'+it.k+'"'+((p.cash||0)<it.p||!it.ok(p)?' disabled':'')+'><i>'+it.ic+'</i><span><b>'+it.n+'</b><small>'+it.d+'</small></span><em>$'+it.p+'</em></button>').join('')+'</div><button class="bg" id="buyGo">พร้อมแล้ว ▶</button>';
- e.querySelectorAll('[data-b]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();if(buyDo(p,b.dataset.b)){snd('click',1);buyUI()}});$('buyGo').onclick=ev=>{ev.stopPropagation();S.frz=Math.min(S.frz,.5)}}
+ e.classList.add('on');const og=ownGun(p),cur=p.buy.gun;if(!buyCls)buyCls=og?og.cls:'smg';
+ const btn=(k,ic,n,d,pr,dis,on)=>'<button class="it'+(on?' own':'')+'" data-b="'+k+'"'+(dis?' disabled':'')+'><i>'+ic+'</i><span><b>'+n+'</b><small>'+d+'</small></span><em>'+(pr?'$'+pr:'✓')+'</em></button>';
+ let body='';
+ if(buyTab==='gun'){
+  body+='<div class="bn">อาวุธตอนนี้: '+(cur?cur.n+' ('+GCN[cur.cls]+')':'ปืนพกเท่านั้น')+(cur?' · ขายคืนครึ่งราคาถ้าเปลี่ยน':'')+'</div>';
+  if(og)body+='<div class="bi">'+btn('w:own','⭐','ปืนหลักในชุดของคุณ',og.n+' + ตัวเสริม',og.price,(p.cash||0)<og.price||(cur&&cur.p===og.p),cur&&cur.p===og.p)+'</div>';
+  body+='<div class="bt2">'+Object.keys(GP).map(c=>'<button data-c="'+c+'" class="'+(c===buyCls?'on':'')+'">'+GCN[c]+' $'+GP[c]+'</button>').join('')+'</div><div class="bw">'+
+   D.WP.map((w,i)=>w[2]===buyCls?btn('w:'+i,'🔫',w[0],'ดาเมจ '+w[4]+' · '+w[5]+' rpm · แม็ก '+w[6],GP[buyCls],(p.cash||0)<GP[buyCls]||(cur&&cur.p===K(w)),cur&&cur.p===K(w)):'').join('')+'</div>'}
+ else body='<div class="bi">'+SHOP.filter(it=>it.t===buyTab).map(it=>btn(it.k,it.ic,it.n,it.d,it.p,(p.cash||0)<it.p||!it.ok(p),0)).join('')+'</div>';
+ e.innerHTML='<div class="bh"><b>ช่วงซื้อของ · <span id="buyT">'+Math.ceil(S.frz)+'</span> วิ</b><span class="bc">$'+(p.cash||0)+'</span></div><div class="bt2 tabs">'+[['gun','🔫 อาวุธ'],['eq','🛡️ อุปกรณ์'],['med','🩹 การแพทย์']].map(t=>'<button data-t="'+t[0]+'" class="'+(t[0]===buyTab?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+body+'<button class="bg" id="buyGo">พร้อมแล้ว ▶</button>';
+ const sc=e.querySelector('.bw');if(sc&&buyUI.sc)sc.scrollTop=buyUI.sc;
+ e.querySelectorAll('[data-t]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();buyTab=b.dataset.t;buyUI.sc=0;buyUI()});
+ e.querySelectorAll('[data-c]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();buyCls=b.dataset.c;buyUI.sc=0;buyUI()});
+ e.querySelectorAll('[data-b]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const w=e.querySelector('.bw');buyUI.sc=w?w.scrollTop:0;if(buyDo(p,b.dataset.b)){snd('click',1);buyUI()}});$('buyGo').onclick=ev=>{ev.stopPropagation();S.frz=Math.min(S.frz,.5)}}
+/* AI shopping: random gun, but what it can afford follows its money; leftovers go to armor, grenades and medical items */
+function aiBuy(a){const own=ownGun(a);let g=null;const cash=a.cash||0;
+ if(!a.buy.gun||Math.random()<.15){const cl=Object.keys(GP).filter(c=>GP[c]<=cash);
+  const save=cash<GP.ar&&cash>=GP.smg&&Math.random()<.3;
+  if(cl.length&&!save){const wt=cl.map(c=>Math.pow(GP[c],1.4));let r=Math.random()*wt.reduce((x,y)=>x+y,0),c=cl[0];for(let i=0;i<cl.length;i++){r-=wt[i];if(r<=0){c=cl[i];break}}
+   if(own&&own.cls===c&&Math.random()<.4)g=own;else{const L=D.WP.filter(w=>w[2]===c);const w=L[Math.floor(Math.random()*L.length)];g={p:K(w),mods:{},cls:c,n:w[0],price:GP[c]}}}}
+ if(g&&(!a.buy.gun||GP[g.cls]>GP[a.buy.gun.cls]))buyGun(a,g);
+ let n=0;while(n++<10){const L=SHOP.filter(it=>it.k!=='ammo'&&(a.cash||0)>=it.p&&it.ok(a)&&(it.k!=='arm'||Math.random()<.8));if(!L.length||Math.random()<.1)break;buyDo(a,L[Math.floor(Math.random()*L.length)].k)}}
 function buyStart(first){const S=G.sd;if(!S||G.mode!=='sd')return;G.acts.forEach(a=>{a.buy=a.buy||{};if(first)a.cash=CASH0});
- for(const a of G.acts){if(a.isP)continue;let n=0;while(n++<8){const L=SHOP.filter(it=>(a.cash||0)>=it.p&&it.ok(a));if(!L.length||Math.random()<.12)break;buyDo(a,L[Math.floor(Math.random()*L.length)].k)}}
- S.frz=BUYT;S.buy=1;buyUI();alertT('ช่วงซื้ออุปกรณ์ · '+BUYT+' วิ')}
+ for(const a of G.acts)if(!a.isP)aiBuy(a);
+ buyUI();S.frz=BUYT;S.buy=1;buyUI();alertT('ช่วงซื้อของ · '+BUYT+' วินาที')}
 function buyTick(){const S=G.sd,e=$('buyT');if(e)e.textContent=Math.max(0,Math.ceil(S.frz));if(S.frz<=0){S.buy=0;$('buy').classList.remove('on');alertT('เริ่มรอบ!')}}
 function cashAward(w){if(G.mode!=='sd')return;for(const a of G.acts){a.cash=Math.min(9000,(a.cash||0)+(w<0?1900:a.team===w?3000:1900)+(a.kr||0)*300);a.kr=0}}
 function roleAssign(){if(G.mode!=='sd')return;for(const t of [0,1]){const L=G.acts.filter(a=>a.team===t&&!a.isP);const nr=L.length>=5?2:L.length>=3?1:0;const arr=L.map((_,i)=>i<nr?'roam':'hold');for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}let h=0;L.forEach((a,i)=>{a.role=arr[i];a.rsite=arr[i]==='hold'?(h++%2):0;a.rw=null})}}
@@ -397,7 +429,7 @@ function objHud(){const e=$('obj');if(!e)return;const M=G.mode,S=G.sd;let t='';
  else if(M==='hp')t='จุด <b>'+G.ob.pts[G.ob.cur].n+'</b> · ย้ายใน '+Math.ceil(G.ob.rot)+' วิ';
  else if(M==='kc')t='ป้ายบนพื้น <b>'+G.tags.length+'</b>';
  else if(M==='gg')t='อาวุธ <b>'+((G.p.ggi||0)+1)+'/'+GGL.length+'</b> · '+gun(G.p).s.n;
- else if(S){const al=[0,1].map(x=>G.acts.filter(a=>a.team===x&&!a.dead).length);t='รอบ '+S.r+' · '+(M==='sd'?(S.att===G.p.team?'ฝ่ายบุก':'ฝ่ายรับ')+' · ':'')+'<b class="a">'+al[0]+'</b>v<b class="b">'+al[1]+'</b> · '+Math.max(0,Math.ceil(S.t))+' วิ';
+ else if(S){const al=[0,1].map(x=>G.acts.filter(a=>a.team===x&&!a.dead).length);t='รอบ '+S.r+' · '+(M==='sd'?(S.att===G.p.team?'<span class="rl at">⚔ ฝ่ายบุก</span>':'<span class="rl df">🛡 ฝ่ายรับ</span>')+' · ':'')+'<b class="a">'+al[0]+'</b>v<b class="b">'+al[1]+'</b> · '+Math.max(0,Math.ceil(S.t))+' วิ';
   if(S.frz>0)t+=S.buy?' · ช่วงซื้อ '+Math.ceil(S.frz)+' วิ':' · เตรียมตัว';else if(M==='sd'){if(S.bomb)t+=' · 💣 '+Math.ceil(S.bomb.t)+' วิ'+(S.df>0?' · ถอด '+bar(S.df/6):'');else if(S.pl>0)t+=' · วาง '+bar(S.pl/4)}}
  if(t!==_ob){_ob=t;e.innerHTML=t}}
 function objDraw(){const M=G.mode;zoneDraw();ctx.save();ctx.lineWidth=2;ctx.textAlign='center';
@@ -437,7 +469,7 @@ function buildSlots(kit,a){const m=kit.mods||{};let p=mkSpec(kit.p,m),s=kit.s?mk
 function mkActor(def,team,idx,isP){const kit=def.kit;const a={team,idx,isP,fx:attFx(kit),name:def.name||'—',img:def.img,kit,x:0,y:0,hp:100,mhp:100,ang:team?Math.PI:0,cur:0,last:0,cd:0,sw:0,swMax:.3,rl:0,rlMax:1,rlS:0,rec:0,slow:0,flash:0,dead:0,vx:0,vy:0,mel:0,pk:[],trig:0,bq:0,blind:0,stun:0,stim:0,nvg:0,rage:0,sil:0,trophy:0,inv:0,lastHit:0,ls:0,
   k:0,d:0,dmg:0,shots:0,hits:0,heads:0,st:{lb:0,hb:0,fx:0,pn:0,pnI:0},use:null,med:{band:2,tq:1,splint:1,pain:1,ifak:1},ai:{k:rnd(0,9),state:'fight'},trail:0,fs:0};
  a.pk=isP?PICKS.slice():PERKS.map(L=>PICK(L)[0]);return a}
-function equip(a){a.mhp=100+(has(a,'iron')?25:0)+(a.buy&&a.buy.arm?25:0);a.hp=a.mhp;a.slots=buildSlots(a.kit,a);a.cur=0;a.last=0;a.rl=0;a.sw=0;a.cd=0;a.bq=0;a.dead=0;a.st={lb:0,hb:0,fx:0,pn:0,pnI:0};a.use=null;a.ls=0;a.blind=0;a.stun=0;a.stim=0;a.nvg=0;a.rage=0;a.sil=0;a.trophy=0;a.slow=0;a.rec=0;
+function equip(a){a.sus=0;a.mhp=100+(has(a,'iron')?25:0)+(a.buy&&a.buy.arm?25:0);a.hp=a.mhp;giveSlots(a);a.last=0;a.rl=0;a.sw=0;a.cd=0;a.bq=0;a.dead=0;a.st={lb:0,hb:0,fx:0,pn:0,pnI:0};a.use=null;a.ls=0;a.blind=0;a.stun=0;a.stim=0;a.nvg=0;a.rage=0;a.sil=0;a.trophy=0;a.slow=0;a.rec=0;
  a.ksq=[];a.ov=0;a.ovT=0;a.jug=0;a.rdr=0;a.med={band:2,tq:1,splint:1,pain:1,ifak:1+(a.kit.fu==='medkit'?1:0)};
  const P=has(a,'pocket')?1:0,De=has(a,'demo')?1:0,le=LE[a.kit.le]||LE.frag,ta=TA[a.kit.ta]||TA.flash;
  a.gr={le:{k:a.kit.le in LE?a.kit.le:'frag',n:le.n+P+De},ta:{k:a.kit.ta in TA?a.kit.ta:'flash',n:ta.n+P},fu:{k:a.kit.fu in FU?a.kit.fu:'medkit',cd:10,ch:1+P}};a.gr.le.n+=Math.max(0,Math.round((a.kit.mods&&a.kit.mods.nade)||0))}
@@ -483,12 +515,14 @@ function snd(kind,vol=1,x,y,cls){if(!opt.snd)return;try{const c=ac();if(c.state=
 /* ================= actions ================= */
 const swapMul=a=>(has(a,'fasthands')?.7:1)*(has(a,'amped')?.6:1)*(a.st.fx?1.5:1);
 const rlMul=a=>(has(a,'fasthands')?.8:1)*(a.st.fx?1.5:1);
-function swapTo(a,i){if(i===a.cur||a.sw>0||a.dead||!a.slots[i])return;if(a.use)cancelUse(a);a.last=a.cur;a.cur=i;a.rl=0;a.rlS=0;a.bq=0;const w=gun(a).s;a.sw=w.sw*swapMul(a);a.swMax=a.sw;snd('rl1',.6,a.x,a.y)}
+function swapTo(a,i){if(i===a.cur||a.sw>0||a.dead||!a.slots[i])return;a.sus=0;if(a.use)cancelUse(a);a.last=a.cur;a.cur=i;a.rl=0;a.rlS=0;a.bq=0;const w=gun(a).s;a.sw=w.sw*swapMul(a);a.swMax=a.sw;snd('rl1',.6,a.x,a.y)}
 function startReload(a){const g=gun(a);if(g.melee||a.rl>0||a.sw>0||g.mag>=g.s.mag||g.res<=0||a.use)return;a.rl=(g.s.shell?g.s.rl/g.s.mag:g.s.rl)*rlMul(a);a.rlMax=a.rl;a.rlS=g.s.shell?1:0;snd('rl1',.8,a.x,a.y)}
 function noise(a,r,kind){if(!G||a.sil>0||has(a,'ghost')&&kind==='step')return;G.pings.push({x:a.x,y:a.y,r,t:2.2,team:a.team,m:2.2})}
 /* damage falloff: full damage up close, fades past effective range, bullets keep flying (weak) instead of vanishing */
 function fallF(trav,b){const r=trav/Math.max(1,b.rng);let f;if(b.sg){f=r<=.5?1:r<=1?1-.5*((r-.5)/.5):Math.max(.12,.5-.38*((r-1)/.7))}else{f=r<=.55?1:r<=1?1-.35*((r-.55)/.45):Math.max(.2,.65-.45*((r-1)/1.6))}if(b.sn)f=Math.max(f,.55);return f}
 const MODES=(auto,burst,hyper)=>hyper?['hb','auto','semi']:burst?['burst','semi']:auto?['auto','semi']:[];
+/* sustained fire: the longer you hold the trigger, the wider the spread, recovering when you pause */
+function bloomOf(a){const g=gun(a),w=g&&g.s;if(!w||w.melee||w.c==='sg'||!a.sus)return 0;const gap=G.t-(a.lsT||0),n=Math.max(0,a.sus-Math.max(0,gap-.22)*18);return Math.min(.2,Math.max(0,n-2)*(w.auto?.0065:.0035))}
 function toggleFM(a){const g=gun(a);if(!g||g.melee||a.dead)return;const w=g.s;if(!w.modes||w.modes.length<2)return;w.mi=(w.mi+1)%w.modes.length;const m=w.modes[w.mi];
  if(m==='auto'){w.auto=1;w.burst=0}else if(m==='semi'){w.auto=0;w.burst=0}else{w.auto=0;w.burst=w.b0}a.bq=0;a.bqB=0;
  if(a.isP){alertT('โหมดยิง: '+(m==='auto'?'AUTO':m==='semi'?'SEMI':(m==='hb'?'HYPERBURST×':'BURST×')+w.b0));snd('click',.8,a.x,a.y)}}
@@ -510,7 +544,8 @@ function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)return 0;
  if(a.rlS){a.rl=0;a.rlS=0}
  g.mag--;a.shots++;
  const mv=hyp(a.vx,a.vy)>20&&!has(a,'gungho'),stillB=has(a,'marks')&&!mv?.8:1;
- let spr=(w.spr*(mv?1.7:1)*stillB+a.rec)*(has(a,'steady')?.75:1)*(a.st.fx?1.4:1)*(a.st.pn>0?1.2:1)*(a.blind>0?3:1)*(a.stun>0?2:1);
+ {const gap=G.t-(a.lsT||0);if(gap>.22)a.sus=Math.max(0,(a.sus||0)-(gap-.22)*18);a.sus=(a.sus||0)+1;a.lsT=G.t}
+ let spr=(w.spr*(mv?1.7:1)*stillB+a.rec+bloomOf(a))*(has(a,'steady')?.75:1)*(a.st.fx?1.4:1)*(a.st.pn>0?1.2:1)*(a.blind>0?3:1)*(a.stun>0?2:1);
  if(!a.isP&&a.aimK)spr*=a.aimK;
  const gx=a.x+Math.cos(a.ang)*16,gy=a.y+Math.sin(a.ang)*16;
  for(let i=0;i<w.pel;i++){const an=a.ang+(Math.random()+Math.random()-1)*spr;G.bul.push({x:gx,y:gy,sx:gx,sy:gy,vx:Math.cos(an)*w.spd,vy:Math.sin(an)*w.spd,l:w.life*(w.shell?1.7:2.6),dmg:w.dmg,o:a,k:w.k,rng:w.rng,pen:w.pen,pp:0,fl:w.fl,sn:w.c==='sn',sg:w.shell?1:0})}
@@ -853,7 +888,7 @@ $('sa').textContent=G.A;$('sb').textContent=G.B;const t=Math.floor(G.t);$('tm').
  const ph=PERKS.map((L,i)=>{const pk=L.find(q=>q[0]===p.pk[i]);const on=G.t>=UNL[i];return '<i class="'+(on?'on':'')+'">'+(pk?pico(pk[0],18,on):'')+(pk?pk[1]:'—')+(on?'':' · '+Math.ceil(UNL[i]-G.t)+'s')+'</i>'}).join('');if(_p!==ph){$('perks').innerHTML=ph;_p=ph}
  const mv=hyp(p.vx,p.vy)>20&&!has(p,'gungho');const kr=cv.getBoundingClientRect(),sc2=kr.width/VW;
  let tx,ty,lk=false;if(touch){const L=G.lockT&&!G.lockT.dead&&G.lockT.vis?G.lockT:null;lk=!!L;tx=L?L.x:p.x+Math.cos(p.ang)*170;ty=L?L.y:p.y+Math.sin(p.ang)*170}else{tx=mouse.x;ty=mouse.y}
- const dist=hyp(tx-p.x,ty-p.y),spr=g.melee?0:((w.spr||.05)*(mv?1.7:1)*(has(p,'steady')?.75:1)*(p.st.fx?1.4:1)*(p.st.pn>0?1.2:1)+p.rec),gT=g.melee?9:clamp(spr*dist*sc2+7,8,48);XG+=(gT-XG)*.35;
+ const dist=hyp(tx-p.x,ty-p.y),spr=g.melee?0:((w.spr||.05)*(mv?1.7:1)*(has(p,'steady')?.75:1)*(p.st.fx?1.4:1)*(p.st.pn>0?1.2:1)+p.rec+bloomOf(p)),gT=g.melee?9:clamp(spr*dist*sc2+7,8,48);XG+=(gT-XG)*.35;
  xh.style.transform='translate('+((tx-cam.x)*sc2)+'px,'+((ty-cam.y)*sc2)+'px)';const is=xh.children;
  is[0].style.transform='translateY('+(-XG-4)+'px)';is[1].style.transform='translateY('+(XG+4)+'px)';is[2].style.transform='rotate(90deg) translateY('+(-XG-4)+'px)';is[3].style.transform='rotate(90deg) translateY('+(XG+4)+'px)';
  xh.classList.toggle('rl',p.rl>0||p.sw>0||!!p.use);xh.classList.toggle('lk',lk);xh.style.opacity=(touch&&!lk&&!TOUCH.drag)?.4:1;
