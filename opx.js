@@ -30,7 +30,7 @@ const isRanged=p=>!!wclass(p);
 function ld(p){const nm=p.name,c=wclass(p),L=S.ld[nm]=S.ld[nm]||{};['p','s','m'].forEach(k=>{if(L[k]&&D.WREN&&D.WREN[L[k]])L[k]=D.WREN[L[k]]});const P=wOf(L.p);
  if(c){if(!P||P[2]==='me'||['hg','ln'].includes(P[2]))L.p=K(firstFree(c));if(L.s==null||(L.s&&!wOf(L.s)))L.s=K(firstFree('hg'));if(!wOf(L.m))L.m=K(firstFree('me','kn'))}
  else{if(!P||P[2]!=='me')L.p=K(firstFree('me','kn'));if(L.s==null||(L.s&&!wOf(L.s))||(L.s&&wOf(L.s)[2]!=='hg'))L.s=K(firstFree('hg'));L.m=''}
- delete L.wi;L.att=L.att||{};L.le=L.le||'frag';L.ta=L.ta||'flash';L.fu=L.fu||'medkit';if(L.camo==null)L.camo=-1;return L}
+ delete L.wi;L.att=L.att||{};if(D.AMAP&&L.av!==D.AV){for(const k in L.att){const m=D.AMAP[k];if(m&&m[L.att[k]]!=null)L.att[k]=m[L.att[k]]}L.av=D.AV}L.le=L.le||'frag';L.ta=L.ta||'flash';L.fu=L.fu||'medkit';if(L.camo==null)L.camo=-1;return L}
 function mods(p,L){const m={};Object.entries(L.att||{}).forEach(([s,i])=>{const a=(D.A[s]||[])[i];if(a)Object.entries(a[3]).forEach(([k,v])=>m[k]=(m[k]||0)+v)});return m}
 /* a gun's sheet stats become multipliers on the fighter's own attack */
 function prof(w,m){m=m||{};const c=w[2],C=D.CL2[c],X=SUBof(w)[2];

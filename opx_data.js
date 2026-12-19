@@ -25,3 +25,36 @@ D.SUBS={
 D.MEL={kn:[55,1.6,1.2],hv:[95,.7,1.6],du:[40,2.2,1.1],sh:[35,.9,1],sp:[70,1.2,1.4]};
 D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทราย',hp:800,b:.35,x:1.5},conc:{n:'คอนกรีต',hp:1400,b:.08,x:1},metal:{n:'เหล็ก',hp:0},glass:{n:'กระจก',hp:25,b:1,x:1},barrel:{n:'ถังระเบิด',hp:60,b:1,x:3}};
 })(window.OPX_DATA);
+
+/* ===== v2: split "A / B / C" attachment entries into separately selectable variants =====
+   Each original entry becomes N entries (same slot, same position, per-variant stats + unlock level).
+   D.AMAP[slot][oldIndex] = index of its first variant, used to migrate saved loadouts. */
+(function(D){if(!D||!D.A||D.AV===2)return;
+ const T={ // slot -> oldIndex -> array of [name,mods,levelOffset]
+  mag:{0:[['Extended Mag I',{mag:15,rl:-8,sp:-1},0],['Extended Mag II',{mag:30,rl:-15,sp:-3},2],['Extended Mag III',{mag:45,rl:-22,sp:-4},4]],
+       1:[['Fast Mag',{rl:15,mag:-5},0],['Flip Mag',{rl:25,mag:-10},2],['Sleight of Hand',{rl:35,mag:-20},4]],
+       2:[['Caliber Conversion · .300 BLK',{r:8,rof:6,mag:-8},0],['Caliber Conversion · 5.45',{r:4,rof:12,mag:-5},1],['Caliber Conversion · 10mm',{r:-2,rof:16,mag:-15},2]]},
+  bar:{0:[['Long Barrel Mk I',{r:6,vel:6,acc:3,dmg:3,rof:-2,sp:-2},0],['Corvus Custom Barrel',{r:8,vel:8,acc:5,dmg:5,rof:-3,sp:-3},2],['FFS 26.4" Barrel',{r:10,vel:12,acc:7,dmg:7,rof:-4,sp:-5},4]],
+       1:[['Short Barrel Mk I',{sp:3,rof:2,r:-4,acc:-3},0],['No-Length Barrel',{sp:5,rof:4,r:-8,acc:-6},2],['Tactical Barrel',{sp:4,rof:3,r:-6,acc:-5},1]],
+       3:[['Short Light Barrel',{sp:4,r:-6},0],['Light Barrel',{sp:3,r:-3},1]]},
+  stk:{0:[['No Stock',{sp:5,acc:-7},0],['Collapsed Stock',{sp:3,acc:-3},1]],
+       1:[['Tactical Stock',{sp:2,rof:2,acc:-2},0],['Light Stock Mk I',{sp:3,rof:3,acc:-4},1],['Ultralight Stock',{sp:5,rof:4,acc:-6},2]],
+       2:[['Heavy Stock',{acc:7,rof:-4,sp:-5},0],['Assault Stock',{acc:5,rof:-2,sp:-3},1]],
+       3:[['Raider Stock',{sp:4,acc:-5},0],['KGB Skeletal Stock',{sp:5,acc:-6},1]]},
+  grip:{1:[['Rubberized Grip',{acc:2},0],['Recoil Control Grip',{acc:3,sp:-1},1]],
+        2:[['Airborne Elastic Wrap',{rof:3,fl:1,sp:-4},0],['Serpent Wrap',{rof:4,fl:1,sp:-5},1]]},
+  ammo:{0:[['High Velocity',{vel:14,acc:-6},0],['5.56 High Grain',{r:4,vel:6,acc:-4},1]],
+        2:[['FMJ Rounds',{pen:1,acc:2},0],['Armor Piercing',{pen:1,dmg:4,vel:-4},1]]}
+ };
+ const SPLIT=/ \/ /; // names that stay as one item unless a rule above exists, then split by " / " (cosmetic variants keep the same stats)
+ const AMAP={};
+ for(const s in D.A){const out=[],map=[];
+  D.A[s].forEach((a,i)=>{map[i]=out.length;const rule=T[s]&&T[s][i];
+   if(rule){rule.forEach(v=>out.push([v[0],a[1],a[2],v[1],a[4]+v[2]]));return}
+   let name=a[0],parts=null;const par=/^(.*?)\s*\((.+)\)\s*$/.exec(name);
+   if(par&&SPLIT.test(par[2])&&!/\d{3}/.test(par[2]))parts=par[2].split(SPLIT).map(x=>par[1]+' · '+x);
+   else if(SPLIT.test(name)&&!par)parts=name.split(SPLIT);
+   if(parts&&parts.length>1)parts.forEach((n,k)=>out.push([n.trim(),a[1],a[2],Object.assign({},a[3]),a[4]+k]));
+   else out.push(a)});
+  D.A[s]=out;AMAP[s]=map}
+ D.AMAP=AMAP;D.AV=2})(window.OPX_DATA);
