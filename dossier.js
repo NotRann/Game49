@@ -34,7 +34,7 @@ const is48=p=>!!(p.pcm||p.cat==='ก'||p.cat==='ข'||p.name==='นายเซ�
 const isDev=p=>p&&/^รัญชน์ เทวา/.test(p.name);
 const DEVBIO=`รัญชน์ เข้าประจำการรุ่น 49 ในฐานะช่างภาพประจำรุ่น ภาพเกือบทุกใบที่รุ่นใช้เป็นความทรงจำมาจากกล้องของเขา และในช่วงหลัง ทุกบรรทัดของเกมนี้ก็ผ่านมือเขามาเช่นกัน เขามักอยู่หลังกล้องหรือหลังหน้าจอ จึงแทบไม่มีภาพของตัวเองในอัลบั้มรุ่น</p><p class="dz-type">แฟ้มทุกเล่มในตู้นี้ถูกเขียน ถูกให้คะแนน และถูกจัดเรียงโดยใครสักคน ไม่มีใครในรุ่นจำได้ว่าใครอาสา เมื่อถามเขา เขาตอบเพียงว่า “มีคนต้องทำ” แล้วกลับไปทำงานต่อ งานของตัวเองยังค้างอยู่เหมือนเดิม</p><p class="dz-type"><s class="dz-red">ผู้ประเมิน: ร.</s> ในสนาม เขาเล็งด้วยสายตาช่างภาพ คือรอจังหวะที่ใช่แล้วกดครั้งเดียว ผู้ตรวจแฟ้มบันทึกไว้ว่าลายมือในช่องผลประเมินของทุกแฟ้ม <u>คล้ายกับลายมือในแฟ้มนี้อย่างน่าประหลาด</u> และแฟ้มนี้เป็นแฟ้มเดียวที่ช่องผู้ประเมินว่างเปล่า`;
 let SQ=null,SQn=-1;
-function SQB(p,s,c){try{if(!window.SQ)return '';const x=/^รัญชน์ เทวา/.test(p.name)?'Zulu':(sqBuild()[p.name]||{}).w;const h=x?window.SQ.logo(x,s,c):'';return c?h:h?h+' ':''}catch(e){return ''}}
+function SQB(p,s,c){try{if(!window.SQ)return '';const x=p._sq||(/^รัญชน์ เทวา/.test(p.name)?'Zulu':(sqBuild()[p.name]||{}).w);const h=x?window.SQ.logo(x,s,c):'';return c?h:h?h+' ':''}catch(e){return ''}}
 function sqBuild(){const A=((G('ALLP')?G('ALLP')():G('PEOPLE'))||[]).filter(q=>!/[·]/.test(q.name));if(SQ&&SQn===A.length)return SQ;SQn=A.length;SQ={};
  const WIN=G('WIN')||{},OV=window.DZ_LEAD||{},er=q=>{const w=WIN[q.name.split(' ')[0]];return w&&!q.secret&&!q.npc?w[1]:0};
  const gk=q=>isDev(q)?null:q.cat==='ง'?'A':q.cat==='จ'?'B':q.cat==='β'?'D':q.cat==='50m'?'F':q.cat==='50f'?'K':q.cat==='ญ'?'J':q.cat==='ก'?'M':(q.cat==='ข'||q.pcm)?'N':q.cat==='ลับ'?'S':null;
@@ -55,7 +55,7 @@ const DZSQ=p=>{try{if(isDev(p))return '';const s=sqBuild()[p.name];if(!s)return 
  const row=(q,lab,star)=>{const t=sqBuild()[q.name];return `<button class="dz-sqr${q.name===p.name?' me':''}" data-go="${esc(q.name)}"><img src="${q.img}" alt=""><span class="dz-sqc">${star}${t?` ${t.t}-${t.pos}`:''}</span><b>${esc(cs(q))}</b><small>${lab}</small></button>`};
  const lab=q=>{const t=sqBuild()[q.name];return t.role==='plt'?'หัวหน้าหมวด':t.role==='tl'?'หัวหน้าหน่วย':'ลูกทีม'},st=q=>{const t=sqBuild()[q.name];return t.role==='plt'?'★★':t.role==='tl'?'★':'·'};
  const team=s.team.filter(q=>!(s.t===1&&q===s.plt));
- return `<div class="dz-sq"><div class="dz-sqh">หน่วย ${esc(s.w.toUpperCase())}${s.role!=='mem'?` · <b>${s.role==='plt'?'★★ หัวหน้าหมวด':'★ หัวหน้าหน่วย'}</b>`:''}</div>${row(s.plt,'หัวหน้าหมวด','★★')}<div class="dz-sqt">ทีม ${s.t}</div>${team.map(q=>row(q,lab(q),st(q))).join('')}</div>`}catch(e){return ''}};
+ return `<div class="dz-sq"><div class="dz-sqh">${SQB({name:'',_sq:s.w},34,'dz-sqC')}หน่วย ${esc(s.w.toUpperCase())}${s.role!=='mem'?` · <b>${s.role==='plt'?'★★ หัวหน้าหมวด':'★ หัวหน้าหน่วย'}</b>`:''}</div>${row(s.plt,'หัวหน้าหมวด','★★')}<div class="dz-sqt">ทีม ${s.t}</div>${team.map(q=>row(q,lab(q),st(q))).join('')}</div>`}catch(e){return ''}};
 const DZ_LO=p=>{let k;try{k=G('brKit')(p)}catch(e){}if(!k)return '<p class="dz-type">ไม่มีข้อมูลอุปกรณ์</p>';
  const K=window.DZ_KIT||{},tp=K[p.name]||K[p.name.split(' ')[0]]||[],WK=G('BR_WK')||{},C=(G('BR_CLS')||{})[G('brClassOf')(p)]||{},cs=(()=>{try{return nick(p)}catch(e){return p.name}})();
  const D=(f,a)=>{try{return f(a)}catch(e){return ''}},wpD=D(G('brWpD'),k.wp),abD=k.ab.d||D(G('brED'),k.ab.e),ulD=k.ul.d||D(G('brED'),k.ul.e);
@@ -163,8 +163,8 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
  const mini=(x,l)=>x?`<button class="dz-mini" data-go="${esc(x.name)}"><img src="${x.img}" alt=""><span>${l}<b>${esc(nick(x))}</b></span></button>`:'';
  const tallyNote=q5&&h32(p.name+'t')%3===0?`<i class="dz-tally">${esc(pk(['นับแล้ว · ยังอยู่','ชื่อนี้ไม่ได้หายไปไหน','อย่าลืมคนนี้นะ R.','ฉันเก็บไว้ในสมุดแล้ว'],p.name))} 🦊</i>`:'';
  const papers=[
-  ['ประจำตัว',`<div class="dz-id">${isDev(p)?'<i class="dz-dvs">ผู้ประเมิน / ผู้ถูกประเมิน</i>':''}<div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div><dl>
-    <dt>CALLSIGN</dt><dd class="dz-cs">${SQB(p,30)}${esc(cs)}${DZU(p)?` <small class="dz-un">(${DZU(p)})</small>`:''}</dd><dt>ชื่อ</dt><dd>${esc(p.pcm&&p.real?p.real:p.name)}</dd><dt>สังกัด</dt><dd>${r[0]}</dd>
+  ['ประจำตัว',`<div class="dz-id">${isDev(p)?'<i class="dz-dvs">ผู้ประเมิน / ผู้ถูกประเมิน</i>':''}<div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div>${SQB(p,84,'dz-sqA')}${SQB(p,300,'dz-sqW')}<dl>
+    <dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}${DZU(p)?` <small class="dz-un">(${DZU(p)})</small>`:''}</dd><dt>ชื่อ</dt><dd>${esc(p.pcm&&p.real?p.real:p.name)}</dd><dt>สังกัด</dt><dd>${r[0]}</dd>
     <dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd>${k?`<dt>ความชำนาญ</dt><dd>${esc(k)}</dd>`:''}<dt>สถานะ</dt><dd>${cmd?esc(cmd):isSpecial(p)?'ไม่ทราบ':'ประจำการ'}</dd></dl></div>${DZSQ(p)}
     <div class="dz-row"><div class="dz-patch dz-${r[2]}"><span>${esc(c.ic||'★')}</span><small>${r[0]}</small></div><div class="dz-dialS"></div><div class="dz-grade"><small>OVERALL</small><b>${esc(g)}</b><span>${(+p.ov).toFixed(1)}</span></div></div>`],
   ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
