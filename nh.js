@@ -8,7 +8,7 @@ const IMG={brawl:['aad4946f127a9d9de12bf992dfa34a95','d59c5700bc6c84dd0a020dbc46
 const FB={cmd:'quest',team:'brawl',auto:'turn',td:'tower',mini:'mission',tourn:'brawl',rush:'surv',daily:'mission',bnet:'online',local:'turn',mine:'bgbattle',ww:'rogue',beta:'tower',quest:'mission',advc:'mission',codex:'bgstory',patch:'bgbattle',smash:'brawl',tactb:'brawl',breach:'ops'};
 const BP={tactb:'40% 55%',tourn:'30% 40%',rush:'70% 35%',daily:'50% 70%',bnet:'60% 50%',local:'25% 50%',mine:'75% 60%',ww:'40% 30%',beta:'80% 40%',quest:'20% 60%',advc:'55% 45%',codex:'35% 55%',patch:'65% 65%',smash:'68% 50%'};
 const file=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:(IMG[k]?'/_blob/'+IMG[k][pc?1:0]:null);
-const FBG={cardtb:'turn',vsbot:'team',smash:'brawl'};
+const FBG={cardtb:'turn',vsbot:'team',smash:'brawl',q6:'bgstory'};
 const urls=(k,pc)=>[file(k,pc),FBG[k]&&file(FBG[k],pc),!GH&&FB[k]&&file(FB[k],pc)].filter(Boolean).map(u=>`url('${u}')`).join(',');
 const bg=k=>`--im:${urls(k)};--pc:${urls(k,1)}${BP[k]?`;--bp:${BP[k]}`:''}`;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -171,12 +171,12 @@ function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU
    ${st(3,'kardia','Kardia','THE OTHER SIDE OF THE CARD',prog(3))}
    ${st(4,'lt','ด้ายสุดท้าย','THE LAST THREAD',prog(4))}
    ${st(5,'li','หมึกสุดท้าย','THE LAST INK',prog(5))}
-  </div>${keepR?`<button class="nh-recap" style="${bg('bgstory')}"><i class="nh-img"></i><span class="nh-tx"><small>STORY SO FAR</small><b>📖 เรื่องที่ผ่านมา</b><span>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย เท่าที่เล่นถึง</span></span><i class="nh-ar">›</i></button>`:''}${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
+  ${tile('q6','<em class="nh-q">Q6</em> THE DEAD FREQUENCY','Q6 · THE DEAD FREQUENCY','นีออนนัวร์ · โทรศัพท์ที่ไม่ควรรับสาย','<span class="nh-beta">BETA</span>','nh-q6')}</div>${keepR?`<button class="nh-recap" style="${bg('bgstory')}"><i class="nh-img"></i><span class="nh-tx"><small>STORY SO FAR</small><b>📖 เรื่องที่ผ่านมา</b><span>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย เท่าที่เล่นถึง</span></span><i class="nh-ar">›</i></button>`:''}${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
  const nb=w.querySelector('.nh-bar');if(bar)nb.appendChild(bar);if(keepR){hidden.appendChild(keepR);const rc=w.querySelector('.nh-recap');rc.onclick=()=>keepR.click()}w.querySelector('.nh-in').appendChild(keep);w.appendChild(hidden);
  const sh=document.createElement('div');sh.className='nh-sheet';sh.hidden=true;sh.innerHTML='<div class="nh-shb"><div class="nh-shh"><b>👁️ he.exe</b><button class="nh-shx" aria-label="ปิด">✕</button></div></div>';sh.querySelector('.nh-shb').appendChild(hxS);w.appendChild(sh);
  sh.onclick=e=>{if(e.target===sh||e.target.closest('.nh-shx'))sh.hidden=true};
  const map={q:'mQ1',hexe:'mHx',kardia:'mRPG',lt:'mBetaLT',li:'mLastInk'};
- w.querySelectorAll('.nh-t[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='q'){battleHub();return}if(k==='hexe'&&hxS.querySelectorAll('button').length>1){sh.hidden=false;return}const e=document.getElementById(map[k]);if(e)e.click()})}
+ w.querySelectorAll('.nh-t[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='q'){battleHub();return}if(k==='q6'){location.href='q6/index.html';return}if(k==='hexe'&&hxS.querySelectorAll('button').length>1){sh.hidden=false;return}const e=document.getElementById(map[k]);if(e)e.click()})}
 /* ---------- inside menus (Battle / Adventure / Minigames lists): search · section chips · recents · compact rows ---------- */
 const RC='nhRecent',recGet=()=>{try{return JSON.parse(localStorage.getItem(RC)||'[]')}catch(e){return[]}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#arBody .mv-c[id]');if(!b)return;
@@ -230,7 +230,7 @@ const s=document.createElement('style');s.textContent=`
 .nh-in{position:relative;padding:12px 12px 90px;max-width:1100px;margin:0 auto}
 .nh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nh-t{position:relative;overflow:hidden;border:1px solid #ffffff1a;background:#15181c;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;display:flex;align-items:flex-end;border-radius:4px;min-height:118px}
-.nh-t.big,.nh-t.wide,.nh-s5 .nh-t:first-child{grid-column:1/-1;min-height:150px}
+.nh-t.big,.nh-t.wide,.nh-s5 .nh-t:first-child{grid-column:1/-1;min-height:150px}.nh-s5 .nh-t.nh-q6{grid-column:1/-1;min-height:110px}.nh-beta{position:absolute;top:10px;right:10px;z-index:3;background:#ffb43a;color:#14161d;font:800 10px/1 'Oswald',system-ui,sans-serif;letter-spacing:.18em;padding:4px 8px;border-radius:3px;font-style:normal;box-shadow:0 2px 8px #0008}
 .nh-img{position:absolute;inset:0;background-image:var(--im);background-position:var(--bp,50% 45%);background-size:cover;filter:saturate(.85) brightness(.8);transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .nh-t::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0b0d10f0 0%,#0b0d1066 55%,transparent 85%)}
 .nh-t::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g49a,#f2a93b);transform:scaleY(0);transition:transform .2s;z-index:2}
