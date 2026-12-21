@@ -5,8 +5,8 @@ const GH=/github\.io|localhost|127\.0|file:/.test(location.href);
 const IMG={brawl:['aad4946f127a9d9de12bf992dfa34a95','d59c5700bc6c84dd0a020dbc46cf2697'],turn:['fb9d2dc3b0972f109193986b57ef17dc','6c3a5d9207ad87e2d28d824cf8734a55'],surv:['560cb89bd57132793c667688509370b0','2f3abff00a6e926bbd2d055b41da089c'],tower:['732358dc06fc55e1cb82d4dc585118fb','0c1d388d213c2e76424357e2701ac16f'],rogue:['fbe3af6614340bce979a0db512e42998','3cd7ae63129ac89afd6a527647bbed64'],online:['13b778afabcb782d567d210104694496','bb6c46626d311d8e8f54bd20dd54e63a'],mission:['25448f9484a97eb977e928468232c1ce','059b277833552b42f6a8ee23bf72e576'],kardia:['150ba857dcd18ed3cb4298fbd2dc8364','b8ce84db72dfe9abacc33e2765627bdb'],hexe:['3ff5f8e641bf02d4e44953e667d9f7be','d7b3da902af86c95b93a750edef42091'],lt:['55b7238a78390ce147581a976beb2064','c444f3fbf24f1edc078f4030b7b9c916'],li:['9fc2b7ae0d074f1ad4b7fc67a55a67ac','1d699dc00207010853104bcf85ea0c75'],q:['99da659e2f77a4f9ba0462e2e6bf5c9e','654e6625425128557833e0976895d4cb'],bgbattle:['50ce2b9318acecf49b2f31ab6d57b5d7','2d0c39f273943f25db3aa31e758ac494'],bgstory:['25a4baf98c0ab156710502f7a6caa72a','adcfe69fccd2d72106ba46a5650fd0c7']};
 /* tiles without their own art yet fall back to a themed image (CSS layers: own file on top, fallback below).
    Drop img/menu/b_<key>.jpg (+ img/menu/pc/b_<key>.jpg) and it takes over automatically. */
-const FB={cmd:'quest',team:'brawl',auto:'turn',td:'tower',mini:'mission',tourn:'brawl',rush:'surv',daily:'mission',bnet:'online',local:'turn',mine:'bgbattle',ww:'rogue',beta:'tower',quest:'mission',advc:'mission',codex:'bgstory',patch:'bgbattle',smash:'brawl'};
-const BP={tourn:'30% 40%',rush:'70% 35%',daily:'50% 70%',bnet:'60% 50%',local:'25% 50%',mine:'75% 60%',ww:'40% 30%',beta:'80% 40%',quest:'20% 60%',advc:'55% 45%',codex:'35% 55%',patch:'65% 65%',smash:'68% 50%'};
+const FB={cmd:'quest',team:'brawl',auto:'turn',td:'tower',mini:'mission',tourn:'brawl',rush:'surv',daily:'mission',bnet:'online',local:'turn',mine:'bgbattle',ww:'rogue',beta:'tower',quest:'mission',advc:'mission',codex:'bgstory',patch:'bgbattle',smash:'brawl',tactb:'brawl',breach:'ops'};
+const BP={tactb:'40% 55%',tourn:'30% 40%',rush:'70% 35%',daily:'50% 70%',bnet:'60% 50%',local:'25% 50%',mine:'75% 60%',ww:'40% 30%',beta:'80% 40%',quest:'20% 60%',advc:'55% 45%',codex:'35% 55%',patch:'65% 65%',smash:'68% 50%'};
 const file=(k,pc)=>GH?`img/menu/${pc?'pc/':''}b_${k}.jpg`:(IMG[k]?'/_blob/'+IMG[k][pc?1:0]:null);
 const FBG={cardtb:'turn',vsbot:'team',smash:'brawl'};
 const urls=(k,pc)=>[file(k,pc),FBG[k]&&file(FBG[k],pc),!GH&&FB[k]&&file(FB[k],pc)].filter(Boolean).map(u=>`url('${u}')`).join(',');
@@ -41,12 +41,14 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
  const mineRow=[tile('mine','ตัวละครของฉัน','MY CHARACTERS','สร้างตัวเองได้ · ใช้ได้ทุกโหมด','','sm'),tile('quest','เควสต์ร่าง','QUESTS','ทุกร่างลับได้จากเควสต์ · Mastery','','sm'),calOn?tile('advc','ปฏิทินคริสต์มาส','ADVENT','เปิดวันละช่อง · 1–25 ธ.ค.','','sm'):'',tile('codex','Codex','CODEX','คู่ปรับ · ซินเนอร์จี · แผนที่ · ท่าทุกคน','','sm')].filter(Boolean);
  const w=hubWrap('battle',`
   ${svB.length?`<p class="nh-h nh-sh"><span>▶️</span><b>เล่นต่อ</b><small>CONTINUE</small></p><div class="nh-sv">${svB.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
-  ${sec('⚔️','ต่อสู้','FIGHT',3,'nh-two',
+  ${sec('⚔️','ต่อสู้','FIGHT',4,'nh-two',
    tile('brawlhub','Brawl','BRAWL','Skirmish · Team · Survival · Daily · Tournament · Boss Rush · Operations · Local Play','<em></em>','d2')+
    tile('cardtb','Card turn base','CARD TURN BASE','Versus Bot · Online · Tower · Roguelite · Auto Battle · Local Play','','d2')+
+   tile('tactb','Tactical Brawl','TACTICAL BRAWL','ตัวละครสู้เอง · คุณสั่งแผน · PUSH / HOLD / FLANK · ข่าวกรอง · ซีรีส์ 2 ใน 3','','wb')+
    tile('smash','Smash 49','SMASH 49','ตีให้กระเด็นตกขอบ · 1v1 / FFA · สกิลเฉพาะตัว · แมพสุ่ม + อีเวนต์ · Observe','','wb'))}
-  ${sec('🎖️','กลยุทธ์','STRATEGY',2,'nh-two',
+  ${sec('🎖️','กลยุทธ์','STRATEGY',3,'nh-two',
    tile('mission','ผู้บังคับหมู่ 49','COMMANDER','แทคติกตาราง 8×8 · 12 ภารกิจ · เลื่อนยศ','','sm d2')+
+   tile('breach','REALISM: BREACH','BREACH','เคลียร์อาคารหลายชั้น · ตัวประกัน · เก็บกู้ · จับกุม · ตัดสินใจก่อนใช้กำลัง','','sm d2')+
    tile('td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู','','sm d2'))}
   ${sec('🕹️','มินิเกม','MINI GAMES',1,'nh-one',
    tile('mini','มินิเกม','MINI GAMES','Arcade · วอร์ดวน 49 · กีฬา · Simulation · เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm','','wb'))}
@@ -59,6 +61,8 @@ function battleHub(){ROOT='battle';SET('MENU_G','');const t=document.getElementB
   const map={brawl:['battle','mBrawl'],team:['battle','mTB2'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD'],tourn:['battle','mTour'],rush:['battle','mRush'],daily:['battle','mDaily'],bnet:['battle','mNetB'],local:['battle','m2p'],mine:['battle','mMine'],ww:['adv','mWL'],beta:['battle','mBetaDg'],quest:['battle','mQB'],advc:['battle','mAdv']};
   if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,k==='mini'?'mini':undefined);return}
   if(k==='smash'){if(window.SM)SM.open();return}
+  if(k==='breach'){if(window.BXU)BXU.open();return}
+  if(k==='tactb'){if(window.TB)TB.open();return}
   if(k==='brawlhub'){brawlHub();return}
   if(k==='cardtb'){cardHub();return}
   if(k==='mission'){fire('adv','mCmd');return}

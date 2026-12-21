@@ -21,7 +21,7 @@ function enhance(){const b=B();if(!b||busy)return;const tiles=b.querySelectorAll
   if(bar){if(!bar.classList.contains('npk-bot'))bar.classList.add('npk-bot');let tr=bar.querySelector('.npk-tray');if(!tr){tr=document.createElement('div');tr.className='npk-tray';bar.insertBefore(tr,bar.firstChild)}
    const sl=[...b.querySelectorAll('.team .slot img,.pk3-slot img,.pk2-side img.on')].map(i=>i.src);const on=sl.length?sl:[...b.querySelectorAll('[data-pn].on img')].map(i=>i.src);const html=on.length?on.slice(0,6).map(src=>`<img src="${src}" alt="">`).join('')+(on.length>6?`<b>+${on.length-6}</b>`:''):'<small>แตะเพื่อเลือก · กดค้างเพื่อดูค่าพลัง</small>';if(tr.innerHTML!==html)tr.innerHTML=html}
  }finally{busy=0}}
-function peek(t){const p=byName(t.dataset.pt);if(!p)return;const L=G('LABELS')||['Academic','Muscle','Military','Social','Workskill'];
+function peek(t){const p=byName(t.dataset.pt);if(!p)return;if(window.CH&&CH.profile){CH.profile(p,{on:t.classList.contains('on'),onPick:()=>t.click()});return}const L=G('LABELS')||['Academic','Muscle','Military','Social','Workskill'];
  let cls={ic:'',n:''},hp=0,kit=null;try{cls=(G('BR_CLS')||{})[G('brClassOf')(p)]||cls}catch(e){}try{hp=G('brHP')(p)}catch(e){}try{kit=G('brKit')(p)}catch(e){}
  const st=p.s||[],sel=t.classList.contains('on');
  const o=document.createElement('div');o.className='npk-peek';o.innerHTML=`<div class="npk-sh" role="dialog" aria-label="${esc(p.name)}"><div class="npk-hd"><img src="${p.img}" alt=""><div><small>${esc(cls.ic||'')} ${esc(cls.n||'')}${hp?' · HP '+hp:''}</small><h3>${esc(p.pcm&&p.real?p.real:p.name)}</h3>${kit&&kit.t?`<p class="npk-kt">${esc(kit.t)}</p>`:''}<span class="npk-ov">${esc(grade(p.ov))} <b>${(+p.ov||0).toFixed(1)}</b></span></div></div>
