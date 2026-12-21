@@ -164,6 +164,7 @@ function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU
  const ids=['mRecap','mQ1','mHx','mHxS','mP2','mP2B','mRPG','mBetaLT','mLastInk'];const other=[...old.querySelectorAll('.mv-g > button')].filter(b=>!ids.includes(b.id)&&!b.dataset.hxr);other.forEach(e=>keep.appendChild(e));
  const hidden=document.createElement('div');hidden.hidden=true;['mQ1','mRPG','mBetaLT','mLastInk'].forEach(id=>{const e=document.getElementById(id);if(e)hidden.appendChild(e)});
  const st=(i,k,t,en,sub)=>tile(k,`<em class="nh-q">Q${i}</em> ${t}`,en,`${esc(qT(i))}${sub?'<br>'+esc(sub):''}`,'');
+ const q6c=(()=>{try{const d=JSON.parse(localStorage.getItem('g49_q6')||'{}'),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++)if(m['m'+(i<10?'0':'')+i]&&m['m'+(i<10?'0':'')+i].done)n++;const p1=n===15&&['preserved_record','final_edit','dead_frequency','next_line'].includes(d.ending);return p1&&d.part2&&d.part2.done?2:p1?1:0}catch(e){return 0}})();
  const w=hubWrap('story',`<div class="nh-bar"></div>
   <div class="nh-grid nh-s5">
    ${st(1,'q','PCM Game','CLASS 49',prog(1))}
@@ -171,7 +172,7 @@ function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU
    ${st(3,'kardia','Kardia','THE OTHER SIDE OF THE CARD',prog(3))}
    ${st(4,'lt','ด้ายสุดท้าย','THE LAST THREAD',prog(4))}
    ${st(5,'li','หมึกสุดท้าย','THE LAST INK',prog(5))}
-  ${tile('q6','<em class="nh-q">Q6</em> THE DEAD FREQUENCY','Q6 · THE DEAD FREQUENCY','Late-1980s neon-noir thriller','<span class="nh-beta">BETA</span>','nh-q6')}</div>${keepR?`<button class="nh-recap" style="${bg('bgstory')}"><i class="nh-img"></i><span class="nh-tx"><small>STORY SO FAR</small><b>📖 เรื่องที่ผ่านมา</b><span>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย เท่าที่เล่นถึง</span></span><i class="nh-ar">›</i></button>`:''}${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
+  ${q6c===0?tile('q6','<em class="nh-q">Q6</em> THE DEAD FREQUENCY','Q6 · THE DEAD FREQUENCY','Late-1980s neon-noir thriller','<span class="nh-beta">BETA</span>','nh-q6'):q6c===1?tile('q6','<em class="nh-q">Q6</em> THE MORNING AFTER','PART II · TRANSMISSION RECEIVED','Part I · The Dead Frequency · archived','','nh-q6'):tile('q6','<em class="nh-q">—</em> ','NO ACTIVE TRANSMISSION','','','nh-q6')}</div>${keepR?`<button class="nh-recap" style="${bg('bgstory')}"><i class="nh-img"></i><span class="nh-tx"><small>STORY SO FAR</small><b>📖 เรื่องที่ผ่านมา</b><span>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย เท่าที่เล่นถึง</span></span><i class="nh-ar">›</i></button>`:''}${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
  const nb=w.querySelector('.nh-bar');if(bar)nb.appendChild(bar);if(keepR){hidden.appendChild(keepR);const rc=w.querySelector('.nh-recap');rc.onclick=()=>keepR.click()}w.querySelector('.nh-in').appendChild(keep);w.appendChild(hidden);
  const sh=document.createElement('div');sh.className='nh-sheet';sh.hidden=true;sh.innerHTML='<div class="nh-shb"><div class="nh-shh"><b>👁️ he.exe</b><button class="nh-shx" aria-label="ปิด">✕</button></div></div>';sh.querySelector('.nh-shb').appendChild(hxS);w.appendChild(sh);
  sh.onclick=e=>{if(e.target===sh||e.target.closest('.nh-shx'))sh.hidden=true};
