@@ -1,3 +1,18 @@
-{"name":"q6-the-dead-frequency","private":true,"version":"0.1.0","type":"module",
-"scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},
-"dependencies":{"phaser":"4.3.0"},"devDependencies":{"vite":"^6.0.0"}}
+{
+ "name": "q6-the-dead-frequency",
+ "private": true,
+ "version": "0.1.0",
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "node tools/check_strings.mjs && vite build",
+  "preview": "vite preview",
+  "check": "node tools/check_strings.mjs"
+ },
+ "dependencies": {
+  "phaser": "4.3.0"
+ },
+ "devDependencies": {
+  "vite": "^6.0.0"
+ }
+}
