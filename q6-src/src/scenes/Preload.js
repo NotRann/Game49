@@ -11,6 +11,7 @@ export class Preload extends Phaser.Scene {
     this.load.on('progress', v => { bar.width = 120 * v; });
     const M = MANIFEST;
     M.images.forEach(a => this.load.image(a.key, a.url));
+    M.atlases.forEach(a => this.load.atlas(a.key, a.png, a.json));
     M.spritesheets.forEach(a => this.load.spritesheet(a.key, a.url, { frameWidth: a.frameWidth, frameHeight: a.frameHeight }));
     M.tilemaps.forEach(a => this.load.tilemapTiledJSON(a.key, a.url));
     M.audio.forEach(a => this.load.audio(a.key, audioUrls(a.key)));
@@ -20,6 +21,6 @@ export class Preload extends Phaser.Scene {
     const g = this.make.graphics({ x: 0, y: 0, add: false });
     g.fillStyle(0xffffff).fillRect(0, 0, 1, 1); g.generateTexture('px', 1, 1); g.clear();
     g.fillStyle(0x000000, .22).fillRect(0, 0, 2, 1); g.generateTexture('scan', 2, 2); g.destroy();
-    this.scene.start('Hub');
+    this.scene.start('Missions');
   }
 }
