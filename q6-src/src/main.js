@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { Boot } from './scenes/Boot.js';
 import { Preload } from './scenes/Preload.js';
-import { Hub } from './scenes/Hub.js';
+import { Missions } from './scenes/Missions.js';
+import { M01 } from './scenes/M01.js';
 import { Save } from './core/save.js';
 
 // Internal resolution 480×270, 16px tiles, nearest-neighbour scaling (crisp pixels).
@@ -14,7 +15,7 @@ const game = new Phaser.Game({
   physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 }, debug: false } },
   input: { activePointers: 3 },        // two thumbs + one spare for twin-stick play
   fps: { target: 60, smoothStep: true },
-  scene: [Boot, Preload, Hub]
+  scene: [Boot, Preload, Missions, M01]
 });
 window.Q6 = { game, Save, RES };       // for debugging / tests only
 export default game;
