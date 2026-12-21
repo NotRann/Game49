@@ -37,3 +37,6 @@ export function completeMission(save, id, result) {
   p[id] = { done: true, score: result.score, rank: result.rank, best: Math.max(old.best || 0, result.score), time: result.time, collect: result.collect || old.collect || [] };
   save.updated = Date.now();
 }
+
+// ---- Merged campaign (Part I = Q6 THE DEAD FREQUENCY, Part II = THE MORNING AFTER). Part II has NO playable content yet.
+export const PART2_AVAILABLE = false;

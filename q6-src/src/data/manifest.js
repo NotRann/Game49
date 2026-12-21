@@ -1,6 +1,6 @@
 // Single list of everything Preload loads. Add files here only; scenes never call load.* directly.
 // paths are relative to q6/ (public/ is copied as-is by Vite).
-const SFX = ['ring', 'shot', 'hit', 'swing', 'pickup', 'alert', 'hurt', 'door', 'click', 'empty', 'ko', 'alarm', 'amb_room', 'amb_rain', 'tape_play', 'dial'];
+const SFX = ['ring', 'shot', 'hit', 'swing', 'pickup', 'alert', 'hurt', 'door', 'click', 'empty', 'ko', 'alarm', 'amb_room', 'amb_rain', 'tape_play', 'dial', 'menu_q6', 'menu_morning', 'menu_final'];
 export const MANIFEST = {
   images: [],
   atlases: [{ key: 'chars', png: 'art/chars.png', json: 'art/chars.json' }, { key: 'props', png: 'art/props.png', json: 'art/props.json' }],
