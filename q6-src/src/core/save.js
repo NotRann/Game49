@@ -8,13 +8,17 @@ const blank = () => ({
   tapes: [],            // collected cassette ids
   secrets: [],          // discovered secret ids
   flags: {},            // narrative flags / decisions
-  endings: [],
+  endings: [],          // endings reached (history)
+  ending: null,         // the Q6 ending the player CHOSE to finish with (kept independent of menu state)
+  part2: { done: false },   // Part II completion, independent of Part I
+  menuSeen: 0,          // highest menu state whose transition has been shown (0 original, 1 part II unlocked, 2 final)
   settings: { music: 0.7, sfx: 0.9, shake: true, scanlines: true, aimAssist: true, stickSide: 'left', lang: 'th' },
   apartment: { stage: 0 }
 });
 let data = null;
 const merge = (base, src) => {
   if (!src || typeof src !== 'object') return base;
+  if (!Array.isArray(base) && Object.keys(base).length === 0) return { ...src };   // free-form maps (flags, progress.missions): keep every saved key
   for (const k of Object.keys(base)) {
     if (!(k in src)) continue;
     const b = base[k], s = src[k];
