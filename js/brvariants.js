@@ -122,6 +122,7 @@ const css=`.bv-ov{position:fixed;inset:0;z-index:2147483000;background:#0b0f14;c
 .bv-x{min-width:44px;min-height:44px;border:0;border-radius:12px;background:#1f2937;color:#e5e7eb;font-size:18px}
 .bv-main{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:12px;padding:12px;align-content:start}
 .bv-prev{width:100%;max-width:min(100%,56vh);aspect-ratio:1;justify-self:center;border-radius:14px;border:2px solid #334155;background:#111;display:block}
+@media (max-width:899px){.bv-prev{max-width:min(100%,34vh)}}
 .bv-info h2{margin:0 0 2px;font-size:20px}.bv-info .th{color:#fbbf24;font-weight:700;font-size:14px}.bv-info p{margin:6px 0;color:#cbd5e1;font-size:14px;line-height:1.45}
 .bv-ind{display:grid;gap:6px;margin:8px 0}.bv-ind div{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:8px;font-size:12px;color:#94a3b8}.bv-ind i{display:block;height:8px;border-radius:5px;background:#1f2937;overflow:hidden}.bv-ind i u{display:block;height:100%;border-radius:5px;text-decoration:none}
 .bv-diff{margin:6px 0 0;padding-left:18px;font-size:13px;color:#e2e8f0;line-height:1.5}.bv-meta{font-size:12px;color:#94a3b8;margin-top:6px}
@@ -141,7 +142,8 @@ function paintPreview(cv,id,t,fighters){const W=540,S=build(id,W),px=cv.width,k=
   try{drawOverlay(x,B,W,t||0,fs)}catch(e){}window.__bvW=0}
 BVAR.paintPreview=paintPreview;
 function stat(label,v,col){return `<div>${label}<i><u style="width:${Math.max(0,Math.min(100,v))}%;background:${col}"></u></i><span>${v}%</span></div>`}
-function openUI(onDone){if(document.getElementById('bvOv'))return;if(!document.getElementById('bvCss')){const st=document.createElement('style');st.id='bvCss';st.textContent=css;document.head.appendChild(st)}
+const addCss=BVAR.css=()=>{if(!document.getElementById('bvCss')){const st=document.createElement('style');st.id='bvCss';st.textContent=css;document.head.appendChild(st)}};
+function openUI(onDone){if(document.getElementById('bvOv'))return;addCss();
   const cur=BVAR.sel();let pick=cur||'standard';const ov=document.createElement('div');ov.className='bv-ov';ov.id='bvOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','เลือกสภาพสนามวอร์ด');
   ov.innerHTML=`<div class="bv-top"><button class="bv-x" aria-label="ปิด">✕</button><div><b>${BR_MAPS[MAP].ic} ${BR_MAPS[MAP].n}</b><small>เลือกสภาพสนาม · สนามเดียว 6 สภาพ</small></div></div>
    <div class="bv-main"><canvas class="bv-prev" id="bvBig" width="540" height="540"></canvas><div class="bv-info" id="bvInfo"></div></div>

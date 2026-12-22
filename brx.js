@@ -179,13 +179,13 @@ brIntro=function(ids){const n=ids.length/2,P=ids.map(i=>RGP[i]);arRound.textCont
 const MIMG=k=>`img/map/${k}.jpg`;
 function mapPrev(k){const M=BR_MAPS[k];return `<div class="xb-mpv" style="--mb:${M.bg||'#334'}"><span class="xb-mic">${M.ic}</span><img src="${MIMG(k)}" alt="" onerror="this.remove()"></div>`}
 function lv(n,c){return `<i class="xb-lv">${[0,1,2].map(i=>`<b class="${i<n?'on':''}" style="${i<n?`background:${c}`:''}"></b>`).join('')}</i>`}
-function mapSel(ids){arRound.textContent='🗺️ พื้นที่ปฏิบัติการ';const keys=Object.keys(BR_MAPS),cur=BR_MAP==='rnd'||!BR_MAPS[BR_MAP]?'rnd':BR_MAP,fair=FAIR_ON();
+function mapSel(ids){arRound.textContent='🗺️ พื้นที่ปฏิบัติการ';try{BVAR.css()}catch(e){}const keys=Object.keys(BR_MAPS),cur=BR_MAP==='rnd'||!BR_MAPS[BR_MAP]?'rnd':BR_MAP,fair=FAIR_ON();
  const k=cur==='rnd'?null:cur,M=k&&BR_MAPS[k],L=k&&D.LORE[k];
  const pool=fair?keys.filter(x=>D.FAIR.includes(x)):keys;
  simScr(`<div class="xb xb-map"><div class="xb-top"><button class="xb-bk" data-v="back" aria-label="กลับ">‹</button><h2>พื้นที่ปฏิบัติการ</h2><span class="xb-tag">${keys.length} แผนที่</span></div>
   <div class="xb-cols"><div class="xb-lc">${k?`<div class="xb-mhero">${mapPrev(k)}<div class="xb-mcap"><small>GRID ${String(keys.indexOf(k)+1).padStart(2,'0')}${D.FAIR.includes(k)?' · ยุติธรรม':''}</small><b>${M.ic} ${E(M.n)}</b></div></div>
    ${L?`<p class="xb-lore">${E(L[1])}</p>`:''}<p class="xb-rule">${E(M.d)}</p>
-   <div class="xb-mst"><span>ขนาด</span>${lv(M.sz?(M.sz>=540?3:2):1,'#f2a93b')}<span>ที่กำบัง</span>${lv(D.CV[k]||0,'#f2a93b')}<span>อันตราย</span>${lv(D.HZ[k]||0,'#e24b4a')}</div>`
+   <div class="xb-mst"><span>ขนาด</span>${lv(M.sz?(M.sz>=540?3:2):1,'#f2a93b')}<span>ที่กำบัง</span>${lv(D.CV[k]||0,'#f2a93b')}<span>อันตราย</span>${lv(D.HZ[k]||0,'#e24b4a')}</div>${window.BAREN?BAREN.btn(k):''}`
   :`<div class="xb-mhero rnd"><div class="xb-mpv" style="--mb:#1b2128"><span class="xb-mic">🎲</span></div><div class="xb-mcap"><small>สุ่มทุกแมตช์</small><b>🎲 สุ่มแผนที่</b></div></div><p class="xb-rule">สุ่มจาก ${pool.length} แผนที่${fair?' (เฉพาะแผนที่ยุติธรรม)':''}</p>`}
   </div><div class="xb-rc"><div class="xb-h">สุ่มเฉพาะแผนที่ยุติธรรม <button class="xb-sw${fair?' on':''}" data-v="fair">${fair?'เปิด':'ปิด'}</button></div>
   <div class="xb-mg"><button class="xb-mt${cur==='rnd'?' on':''}" data-v="m:rnd"><span class="xb-mpv" style="--mb:#1b2128"><span class="xb-mic">🎲</span></span><b>สุ่ม</b></button>${keys.map(x=>{const m=BR_MAPS[x];return `<button class="xb-mt${cur===x?' on':''}${fair&&!D.FAIR.includes(x)?' uf':''}" data-v="m:${x}">${mapPrev(x)}<b>${m.ic} ${E(m.n)}</b></button>`}).join('')}</div></div></div>

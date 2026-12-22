@@ -87,7 +87,7 @@ function netStart(){const P=NET.P;if(!P||!P.ready||!NET.ready)return;const n=NET
   if(!netIdx(opp))return toast('เครื่องคุณไม่มีการ์ดบางใบของเพื่อน');
   const seed=(Math.random()*4294967296)>>>0,st={id:Date.now().toString(36)+Math.floor(Math.random()*1e4),game:NET.game,n,seed,p0:NET.picks.slice(),p1:opp};
   if(NET.game==='card'){st.first=seed&1;st.modOn=NET.modOn;st.modI=Math.floor(((seed>>>3)%997)/997*QB_MODS.length);st.evOn=NET.evOn;st.rules=qrGet()}
-  if(NET.game==='br'){st.map=brMapKey();st.brc=Object.assign({},BRC);st.variant=(st.map==='ward'&&window.BVAR)?BVAR.sel():null}
+  if(NET.game==='br'){st.map=brMapKey();st.brc=Object.assign({},BRC);st.variant=window.BAREN?BAREN.anyVariant(st.map):(st.map==='ward'&&window.BVAR)?BVAR.sel():null}
   if(NET.game==='fb')st.pitch=FB_PITCH[NET.pitch]?NET.pitch:'c';
   netP({start:st,ph:'play'});netBegin(st)}
 function netBegin(st){const side=NET.role==='host'?0:1,p0=netIdx(st.p0),p1=netIdx(st.p1);
@@ -97,8 +97,8 @@ function netBegin(st){const side=NET.role==='host'?0:1,p0=netIdx(st.p0),p1=netId
   if(st.game==='card'){NET_RNG=brRng(st.seed);NET_QR=st.rules&&typeof st.rules==='object'?st.rules:null;const mod=st.modOn?QB_MODS[Math.max(0,Math.min(QB_MODS.length-1,st.modI|0))]:null;
     const cfg={cpu:false,size:st.n,modOn:!!st.modOn,mod,evOn:!!st.evOn,first:st.first?1:0,net:{side}};document.getElementById('arTitle').textContent='🌐 การ์ดออนไลน์';startBattle(cfg,[p0,p1]);arRound.textContent=`🌐 คุณ = ผู้เล่น ${side+1}`;netCardTick()}
   if(st.game==='br'){NET.saved={brc:Object.assign({},BRC),spd:BR_SPEED};if(st.brc&&typeof st.brc==='object')['ft','hp','pu','sd','ev'].forEach(k=>{if(st.brc[k]!==undefined)BRC[k]=st.brc[k]});BR_SPEED=1;
-    if(st.variant&&!(window.BVAR&&BVAR.has(st.variant)&&st.map==='ward')){toast('เครื่องนี้ไม่รู้จักสภาพสนามที่เลือก · รีเฟรชทั้งสองเครื่อง');NET.ph='lobby';return netDraw()}
-    brFight(p0.concat(p1),{seed:st.seed>>>0,map:BR_MAPS[st.map]?st.map:undefined,variant:(st.map==='ward'&&st.variant&&window.BVAR&&BVAR.has(st.variant))?st.variant:null,sup:[null,null],net:{side}})}
+    if(!BR_MAPS[st.map]||st.variant&&!(window.BAREN?BAREN.known(st.map,st.variant):window.BVAR&&BVAR.has(st.variant)&&st.map==='ward')){toast('เครื่องนี้ไม่รู้จักสภาพสนามที่เลือก · รีเฟรชทั้งสองเครื่อง');NET.ph='lobby';return netDraw()}
+    brFight(p0.concat(p1),{seed:st.seed>>>0,map:BR_MAPS[st.map]?st.map:undefined,variant:st.variant||null,sup:[null,null],net:{side}})}
   if(st.game==='fb'){document.getElementById('arTitle').textContent='⚽ ฟุตบอลออนไลน์';fbStart(p0,p1,{net:{side},rng:brRng(st.seed),n:st.n,pitch:FB_PITCH[st.pitch]?st.pitch:'c',side})}}
 /* --- card: lockstep moves through presence --- */
 const _rgAct0=rgAct;

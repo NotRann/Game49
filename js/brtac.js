@@ -63,7 +63,7 @@ window.brStep=function(dt){const B=BR;
  return _step(dt)};
 
 const _draw=window.brDraw;
-window.brDraw=function(){_draw.apply(this,arguments);const B=BR;if(!B||B.cam||!B.cv||!B.cx||B.over&&B.over.t>1.5)return;try{tacDraw(B)}catch(e){}};
+window.brDraw=function(){_draw.apply(this,arguments);const B=BR;if(!B||B.cam&&!B.arView||!B.cv||!B.cx||B.over&&B.over.t>1.5)return;try{tacDraw(B)}catch(e){}};
 
 function ring(x,X,Y,r,col,w,dash){x.beginPath();x.arc(X,Y,r,0,6.2832);x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.stroke();x.setLineDash([])}
 function tacDraw(B){const x=B.cx,c=B.cv,S=c.width/BR_W,t=B.time;x.save();x.setTransform(S,0,0,S,0,0);
@@ -133,7 +133,7 @@ function setup(){const B=BR;if(!B||!B.cv||B.__tac)return;B.__tac=1;
  bar.appendChild(more);
  document.addEventListener('click',e=>{if(!more.contains(e.target))more.classList.remove('open')},true);
  /* canvas taps (capture: run before the paused-inspect handler) */
- B.cv.addEventListener('click',e=>{if(!B.tacOn||!B.tacMode||B.over)return;e.stopImmediatePropagation();e.preventDefault();const q=B.cv.getBoundingClientRect(),wx=(e.clientX-q.left)/q.width*BR_W,wy=(e.clientY-q.top)/q.height*BR_W;
+ B.cv.addEventListener('click',e=>{if(!B.tacOn||!B.tacMode||B.over)return;e.stopImmediatePropagation();e.preventDefault();const q=B.cv.getBoundingClientRect(),[wx,wy]=B.ar?BAREN.toWorld(B,B.cv,e):[(e.clientX-q.left)/q.width*BR_W,(e.clientY-q.top)/q.height*BR_W];
   if(B.tacMode==='rally')return doRally(B,Math.max(20,Math.min(BR_W-20,wx)),Math.max(20,Math.min(BR_W-20,wy)));
   let best=null,bd=1e9;for(const f of B.f){if(f.s===0||f.hp<=0||f.bench||f.off)continue;const d=Math.hypot(f.x-wx,f.y-wy)-f.r;if(d<bd){bd=d;best=f}}if(best)doFocus(B,best)},true);
  /* card taps */
