@@ -12,10 +12,10 @@ UPDATE: a **transitional Phaser match runtime** now exists at `realism/play.html
 | 5 | Perk selection 3 slots + timed unlock labels | `drawPerks` | DONE (PerkScene) | headless d/l/p, save restore, corrupt save | in-match unlock timing not yet in Phaser |
 | 6 | Perk insignias | diamond icons | DONE (both runtimes) | see insignia report | — |
 | 7 | Player movement / aim | `move`, `aimTouch` | PART — logic verbatim (same code); input still legacy DOM | — | port |
-| 8 | Weapons/fire/reload/recoil/attachments | `fire/startReload/attFx` | PART — logic verbatim; seeded run identical for first 622 frames | — | port, seed-compare |
-| 9 | Damage/zones/bleed/death/respawn | `hurt/kill` | PART — verbatim; divergence after first elimination under investigation | — | port |
+| 8 | Weapons/fire/reload/recoil/attachments | `fire/startReload/attFx` | PART — logic verbatim; seeded run identical for 2400 frames (TDM) | — | port, seed-compare |
+| 9 | Damage/zones/bleed/death/respawn | `hurt/kill` | PART — verbatim; kills/score identical in seeded 40 s run | — | port |
 | 10 | Grenades/tactical/field/meds/killstreaks | `LE/TA/FU/MEDS/KS` | NONE | — | port |
-| 11 | AI | `ai/aiWeapon/navStep` | PART — verbatim; identical for 10 s seeded | — | port |
+| 11 | AI | `ai/aiWeapon/navStep` | PART — verbatim; identical for 40 s seeded | — | port |
 | 12 | Maps/cover/destruction/nav | `MAPS,cover,navBuild` | PART — maps/cover rendered by Phaser, matches legacy side-by-side for seeded map | — | port |
 | 13 | Modes (8) + zone/events | `modeInit…evTick` | PART — logic verbatim; renderers for dom/hp/kc/sd objectives, zone, heli, UAV sweeps, lasers, turrets, marks written but only tdm was run | — | port |
 | 14 | HUD/minimap/feed/wheel | DOM HUD | NONE | — | rebuild |

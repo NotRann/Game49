@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import json,sys
 INIT="""
-(()=>{let s=12345;let s2=999;const r2=()=>{s2=s2+0x6D2B79F5|0;let t=Math.imul(s2^s2>>>15,1|s2);return((t^t>>>14)>>>0)/4294967296};window.__seed=v=>{s=v};window.__rc=0;Math.random=()=>{if(/at (render|mini)\b/.test(new Error().stack))return r2();window.__rc++;s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+(()=>{let s=12345;let s2=999;const r2=()=>{s2=s2+0x6D2B79F5|0;let t=Math.imul(s2^s2>>>15,1|s2);return((t^t>>>14)>>>0)/4294967296};window.__seed=v=>{s=v};window.__rc=0;Math.random=()=>{if(/at (render|mini) /.test(new Error().stack))return r2();window.__rc++;s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 window.__q=[];window.requestAnimationFrame=cb=>{window.__q.push(cb);return 1};
 const pn=performance.now.bind(performance);let T=0;performance.now=()=>T;window.__setT=v=>{T=v};})();
 """
@@ -20,7 +20,7 @@ with sync_playwright() as p:
         if tag=='legacy': pg.evaluate('()=>{__setT(0);const c=__q.splice(0);c.forEach(f=>f(0))}')
         else: pg.evaluate('()=>{RLM_SIM.step(0);__rlmScene.visSync(RLM_SIM.G)}')
         fr=[]
-        for sec in range(1,13):
+        for sec in range(1,41):
             for f in range(60):
                 if tag=='legacy': pg.evaluate("(t)=>{__setT(t);const c=__q.splice(0);c.forEach(f=>f(t))}", ((sec-1)*60+f+1)*16)
                 else: pg.evaluate("()=>{RLM_SIM.step(16);__rlmScene.visSync(RLM_SIM.G)}")

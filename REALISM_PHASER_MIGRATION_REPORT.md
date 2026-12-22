@@ -14,7 +14,7 @@
 | Phase 9 parent integration | **Partially** — ParentBridge written; not round-trip tested |
 | Phase 10 audio | **Not implemented** |
 | Phase 11 performance | **Not measured** |
-| Phase 12 parity tests | **Matrix updated; seeded sim comparison harness (`realism/tools/parity_test.py`): 4 actors' positions/HP/kills identical for 622 frames (~10 s), then diverge after the first elimination (cause not yet found). 30-step list not run.** |
+| Phase 12 parity tests | **Matrix updated; seeded sim comparison harness (`realism/tools/parity_test.py`): 4 actors' positions/HP/kills/score identical for 2400 frames (40 s, including eliminations) in the seeded TDM scenario. The earlier 'divergence after first kill' was a bug in the test harness (a mis-escaped regex), now fixed. 30-step list not run.** |
 | Phase 13 retire old engine | **Deliberately not done** — Phaser runtime is not at parity; production keeps the legacy runtime |
 | Perk Insignia overhaul | **Completed** (see its report) |
 
