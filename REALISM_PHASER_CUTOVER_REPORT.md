@@ -27,3 +27,11 @@ The Phaser runtime (`realism/play.html`) is a *transitional* build: the gameplay
 3. Real-device mobile pass (iOS Safari, Android Chrome) and measured performance ≥ legacy.
 4. Promote HUD / touch / audio v2 / pause / match-end from opt-in to default with parity evidence.
 5. Native (non-verbatim) simulation modules are a separate, large refactor and are **not started**.
+
+## Seeded parity sweep (2026-12-22, Chromium headless, software GL)
+Tool: `realism/tools/parity_test.py <mode> <map> <seconds> <seed>` — runs `realism.html` and `realism/play.html` with the same seed, steps both at a fixed 16 ms per frame and compares simulation state every frame (positions, HP, kills, score, objective state, mode state), reported per second.
+| Sweep | Result |
+|---|---|
+| 8 modes (tdm ffa sd dom hp kc gg ls) × 5 maps (yard ware roof vill night), 4 s each, seed 11 | **40 / 40 identical** |
+| 6 objective modes (sd dom hp kc gg ls) × (yard, night), 20 s each, seed 5 | **12 / 12 identical** (240 / 240 seconds) |
+Not covered: the night map only with its default light variant (the 5 variants Blackout / Emergency / Searchlight / Combat Damaged were not swept), runs long enough for every mode to reach its win condition, results payload, AI at other seeds, non-seeded behaviour. Because the Phaser build runs the same extracted simulation, identical state shows the Phaser loop/step wiring is faithful; it is not evidence about a native rewrite, and says nothing about rendering, HUD, input, audio or devices.
