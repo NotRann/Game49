@@ -27,6 +27,15 @@ const SEC2=[
  {k:'mini',n:'มินิเกม',ok:()=>!!(window.NH&&NH.mini),run:()=>PCM.launcher.handoff('mini','MINI',()=>NH.mini())},
  {k:'notes',n:'แพตช์โน้ต',ok:()=>!!(window.NH&&typeof G('mnAll')==='function'),run:()=>PCM.launcher.handoff('notes','NOTES',()=>{NH.battle();G('mnAll')()})}];
 
+/* ---- routes: every main-menu section has an address (?hq=play|campaign|operators|arsenal|progress|challenges|settings — a query param, because the game's own core.js owns location.hash for its #ng/#jo category switch).
+   Menu highlight and the PLAY view are addressable and Back closes PLAY; overlays owned by other modules (settings, season pass…) are not
+   re-opened from a bare URL — only the section is selected, so a shared link never launches an engine by itself. ---- */
+const routeOf=()=>{const k=new URLSearchParams(location.search).get('hq')||'';return /^[a-z]+$/.test(k)?k:''};
+function setRoute(k,push){try{const u=new URL(location.href);if(u.searchParams.get('hq')===k&&!push)return;u.searchParams.set('hq',k);history[push?'pushState':'replaceState']({pcm:1,play:push?1:0},'',u.pathname+u.search+u.hash)}catch(e){}}
+function applyRoute(){const k=routeOf();if(!R||!k)return false;const L=secs(),i=L.findIndex(x=>x.k===k);if(i<0)return false;
+ if(k==='play'||k==='campaign'){if(view!=='play')openPlay(k==='campaign'?'campaign':undefined,true);else if(k==='campaign'){const c=R.querySelector('.pc[data-e="campaign"]');c&&c.dispatchEvent(new Event('focusin'))}}
+ else{if(view==='play')closePlay(true);pick(i,true)}return true}
+window.addEventListener('popstate',()=>{if(!R||R.querySelector('.hq-int:not(.out)'))return;const wantPlay=!!(history.state&&history.state.play);if(view==='play'&&!wantPlay){closePlay(true);const k=routeOf(),L=secs(),i=L.findIndex(x=>x.k===k);if(i>=0)pick(i,true);return}applyRoute()||(view==='play'&&closePlay(true))});
 /* ---- DOM ---- */
 let R=null,stage=null,sel=0,view='menu',playFocus=null,introT=[],kd=null,busy=false,curtain=null;
 const reduced=()=>S.gfx.reduced();
@@ -38,6 +47,8 @@ function css(){if(document.getElementById('pcmHqCss'))return;const s=document.cr
 #pcmHQ #hmIntro.pcm-stage{position:absolute;inset:0;z-index:0;cursor:default;transform:none;background:#070605 center/cover no-repeat;opacity:0;transition:opacity .9s ease}#pcmHQ.on #hmIntro.pcm-stage{opacity:1}#pcmHQ.quick #hmIntro.pcm-stage{transition-duration:.5s}
 #pcmHQ .tt-ui{display:none!important}
 #pcmHQ .hq-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#07080cf5 0%,#07080cd0 30%,#07080c55 55%,transparent 75%),linear-gradient(0deg,#07080ccc 0%,transparent 28%),linear-gradient(180deg,#07080c99 0%,transparent 22%)}
+/* the season-XP toast (#bpXP) is above HQ in z-order; it is informational, so it must never swallow taps meant for HQ */
+body:has(#pcmHQ) #bpXP{pointer-events:none!important}
 /* top bar */
 .hq-top{z-index:2;position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(18px + env(safe-area-inset-top)) max(24px,4vw) 0;gap:16px;pointer-events:none}.hq-top>*{pointer-events:auto}
 .hq-brand{font-family:"Oswald","Kanit",sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,30px);letter-spacing:.04em;display:flex;align-items:stretch;gap:.14em;line-height:1}.hq-brand em{font-style:normal;background:var(--ac);color:#120d06;padding:0 .12em}
@@ -77,7 +88,11 @@ function css(){if(document.getElementById('pcmHqCss'))return;const s=document.cr
 .pc .a{min-height:44px;padding:8px 14px;border:1px solid #ffffff3d;background:#07080c99;display:flex;flex-direction:column;justify-content:center}.pc .a b{font:600 14px "Oswald","Kanit";letter-spacing:.1em}.pc .a span{font-size:10.5px;color:var(--mut)}
 .pc .a.pri{background:var(--ac);color:#120d06;border-color:var(--ac)}.pc .a.pri span{color:#120d06b0}.pc .a:hover:not(:disabled),.pc .a:focus-visible{border-color:var(--ac);outline:0}.pc .a.pri:hover{filter:brightness(1.08)}
 .pc .a:disabled{opacity:.45;cursor:not-allowed}.pc .why{font-size:11.5px;color:#e9a6a0;margin-top:6px}
-.pc:not(.on) ul,.pc:not(.on) .pc-acts .a:not(.pri){display:none}
+.pc .brief{margin-top:8px;border-top:1px solid #ffffff22;padding-top:8px;max-width:46em}.pc .pbh{display:flex;justify-content:space-between;font:600 10px "Oswald";letter-spacing:.24em;color:var(--mut);margin-bottom:6px}.pc .pbh em{font-style:normal;color:#c0584d}
+.pc .brief dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px;line-height:1.4}.pc .brief dt{font:500 10.5px "Oswald";letter-spacing:.16em;color:var(--ac);padding-top:2px}.pc .brief dd{margin:0;color:#dfe3e6;position:relative;overflow:hidden}
+.pc .brief dd::after{content:'';position:absolute;inset:1px 0;background:#000;transform-origin:right;transform:scaleX(0);opacity:0}
+.pc.on .brief dd::after{animation:hqRed .7s var(--d,0ms) cubic-bezier(.2,.8,.3,1) both}@keyframes hqRed{0%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:1}}
+.pc:not(.on) .brief,.pc:not(.on) ul,.pc:not(.on) .pc-acts .a:not(.pri){display:none}
 /* overlays */
 .hq-int{position:absolute;inset:0;background:#000;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1.1s ease}.hq-int.out{opacity:0;pointer-events:none}
 .hq-lk{font-family:"Oswald","Kanit",sans-serif;font-weight:700;display:flex;gap:.14em;font-size:clamp(54px,15vw,150px);line-height:.9;opacity:0;transform:translateY(6px);letter-spacing:.01em}.hq-lk em{font-style:normal;background:var(--ac);color:#120d06;padding:0 .08em;opacity:0;transition:opacity .8s}
@@ -98,8 +113,8 @@ function css(){if(document.getElementById('pcmHqCss'))return;const s=document.cr
  .hq-ctx{display:none}.hq-sec2{margin:8px 0 0 6px;gap:14px}
  .hp-c{flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}.pc{flex:none;min-height:250px}.pc.on{flex-grow:0;min-height:370px}.pc:not(.on) .pc-acts .a.pri{display:flex}
 }
-@media (max-height:460px) and (min-aspect-ratio:11/10){.hq-nav{top:70px;transform:none;gap:0}.hq-n{min-height:34px;padding:2px 14px}.hq-n b{font-size:clamp(17px,4.6vh,24px)}.hq-sec2{margin-top:2px}.hq-sec2 button{min-height:32px}.hq-top{padding-top:calc(10px + env(safe-area-inset-top))}.pc ul{display:none!important}.pc .pc-acts .a span{display:none}.pc .pc-acts .a{min-height:36px;padding:4px 10px}.pc .why{margin-top:2px}.hq-ctx{padding:12px 14px;width:min(340px,36vw)}.hq-ctx h3{font-size:19px;margin:2px 0 4px}.hq-ctx p{font-size:12px}.hq-prof .bar{display:none}.hq-ft{display:none}.pc>.in{padding:10px 12px}.pc p{display:none}.pc.on p{display:block}}
-@media (prefers-reduced-motion:reduce){#pcmHQ *{animation:none!important;transition:none!important}}body.perf #pcmHQ *{animation:none!important;transition-duration:.01s!important}
+@media (max-height:460px) and (min-aspect-ratio:11/10){.hq-nav{top:70px;transform:none;gap:0}.hq-n{min-height:34px;padding:2px 14px}.hq-n b{font-size:clamp(17px,4.6vh,24px)}.hq-sec2{margin-top:2px}.hq-sec2 button{min-height:32px}.hq-top{padding-top:calc(10px + env(safe-area-inset-top))}.pc ul,.pc .brief{display:none!important}.pc .pc-acts .a span{display:none}.pc .pc-acts .a{min-height:36px;padding:4px 10px}.pc .why{margin-top:2px}.hq-ctx{padding:12px 14px;width:min(340px,36vw)}.hq-ctx h3{font-size:19px;margin:2px 0 4px}.hq-ctx p{font-size:12px}.hq-prof .bar{display:none}.hq-ft{display:none}.pc>.in{padding:10px 12px}.pc p{display:none}.pc.on p{display:block}}
+@media (prefers-reduced-motion:reduce){#pcmHQ .brief dd::after{display:none}#pcmHQ *{animation:none!important;transition:none!important}}body.perf #pcmHQ .brief dd::after{display:none}body.perf #pcmHQ *{animation:none!important;transition-duration:.01s!important}
 `;document.head.appendChild(s)}
 
 function profHTML(){const p=S.profile();const nm=p.name?esc(p.name):'PCM';const pct=Math.max(0,Math.min(100,p.tierPct||0));
@@ -111,7 +126,7 @@ function build(){css();R=document.createElement('div');R.id='pcmHQ';R.setAttribu
  <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div class="hq-prof" id="hqProf"></div></div>
  <nav class="hq-nav hq-ui" id="hqNav" aria-label="เมนูหลัก"></nav><aside class="hq-ctx hq-ui" id="hqCtx" aria-live="polite"></aside>
  <div class="hq-ft hq-ui">↑ ↓ เลือก · ENTER ยืนยัน · ESC ย้อนกลับ</div>
- <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();mountStage()}
+ <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();mountStage();S.safe(()=>PCM.intel&&PCM.intel.mount(R))}
 
 function drawProf(){const e=R&&R.querySelector('#hqProf');if(e)e.innerHTML=profHTML()}
 function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length)sel=0;const n=S.notify();
@@ -119,7 +134,7 @@ function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length
  `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
  nav.querySelectorAll('.hq-n').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{pick(i);S.audio.sfx('tap');L[i].run()};if(!S.gfx.touch())b.onmouseenter=()=>{if(view==='menu')pick(i,true)};b.onfocus=()=>pick(i,true)});
  nav.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.audio.sfx('tap');SEC2.find(x=>x.k===b.dataset.x).run()});drawCtx()}
-function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(!quiet)S.audio.sfx('tap')}
+function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;if(view==='menu'&&L[sel])setRoute(L[sel].k);R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(!quiet)S.audio.sfx('tap')}
 function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();let meta='';
  if(s.k==='progress'&&p.tierMax)meta=`${esc(p.season)} · Lv ${p.tier}/${p.tierMax}`;
  else if(s.k==='arsenal'&&p.ops)meta=`OPS RANK ${p.ops.rank} · ${p.ops.pct}%`;
@@ -140,7 +155,7 @@ function introMode(){const pref=S.LS('g49intro'),seen=S.LS('pcmHqSeen');
 function clearIntro(){introT.forEach(clearTimeout);introT=[]}
 function finishIntro(){clearIntro();const I=R&&R.querySelector('.hq-int');S.SS('pcmHqSeen',today());S.audio.ambience(false);
  R.classList.add('on','ui');if(I){I.classList.add('out');setTimeout(()=>I.remove(),reduced()?10:1200)}
- view='menu';S.nav.go('hq')}
+ view='menu';S.nav.go('hq');if(!applyRoute()){const L=secs();L[sel]&&setRoute(L[sel].k)}}
 function runIntro(mode){
  if(mode==='none'||mode==='quick'||reduced()){R.classList.add(mode==='quick'?'quick':'q');requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.add('on');introT.push(setTimeout(finishIntro,reduced()?60:(mode==='none'?30:380)))}));return}
  const I=document.createElement('div');I.className='hq-int';I.innerHTML=`<div class="hq-lk" id="il"><span>PCM</span><em>GAME</em></div><div class="hq-rule" id="ir"></div><div class="hq-sub" id="is">FOR PCM · BY PCM</div><button class="hq-skip" id="isk" aria-label="ข้ามอินโทร">ข้าม · SKIP</button><div class="hq-hint" id="ih">${S.audio.unlocked()?'':'แตะเพื่อเปิดเสียง · '}แตะที่ใดก็ได้เพื่อข้าม</div>`;R.appendChild(I);
@@ -153,11 +168,13 @@ function runIntro(mode){
  if(S.audio.unlocked()){amb=true;S.audio.ambience(true)}}
 
 /* ---- PLAY ---- */
+function briefHTML(e){const B=e.briefing||[];if(!B.length)return `<ul>${e.featured.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+ return `<div class="brief"><div class="pbh"><span>BRIEFING</span><em>PCM-INTERNAL</em></div><dl>${B.map((r,i)=>`<dt>${esc(r.k)}</dt><dd style="--d:${i*110}ms"><span>${esc(r.live?S.safe(r.live,''):r.v)}</span></dd>`).join('')}</dl></div>`}
 function cardHTML(e,i){const sm=S.safe(()=>e.summary(),{}),av=S.safe(()=>e.available(),{ok:true});
  return `<article class="pc" data-e="${e.id}" style="--ac:${e.accent};--art:url('${e.art}')"><div class="art"></div><div class="in"><small>${esc(e.tagline.toUpperCase())}</small><h3>${esc(e.displayName)}</h3><p>${esc(e.description)}</p>
- <ul>${e.featured.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="meta">${esc(sm.line||'')}</div>
+ ${briefHTML(e)}<div class="meta">${esc(sm.line||'')}</div>
  <div class="pc-acts">${e.actions.map((a,k)=>{const sub=a.live?S.safe(a.live,a.sub):a.sub;return `<button class="a${k===0?' pri':''}" data-a="${a.id}"><b>${esc(a.label)}</b><span>${esc(sub||'')}</span></button>`}).join('')}</div><div class="why" role="status"></div></div></article>`}
-function openPlay(focus){view='play';S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
+function openPlay(focus,fromRoute){view='play';if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
  P.innerHTML=`<div class="hp-h"><button id="hpBack" aria-label="กลับ">‹</button><div><h2>PLAY</h2><span>เลือกประสบการณ์ · แต่ละอันมีเซฟและหน้าตาของตัวเอง</span></div></div><div class="hp-c">${L.map(cardHTML).join('')}</div>`;
  P.classList.add('on');R.querySelector('#hqNav').setAttribute('inert','');
  const last=S.LS('pcmLast');playFocus=focus||(L.find(e=>e.id===last)||L[0]).id;
@@ -168,7 +185,7 @@ function openPlay(focus){view='play';S.nav.go('play');const P=R.querySelector('#
  /* availability is async (entry-file check): disable + explain, never silently fail */
  L.forEach(e=>Promise.resolve(S.safe(()=>e.available(),{ok:true})).then(av=>{if(av&&av.ok===false){const c=P.querySelector(`.pc[data-e="${e.id}"]`);if(!c)return;c.querySelectorAll('.a').forEach(b=>b.disabled=true);c.querySelector('.why').textContent=av.reason||''}}));
 }
-function closePlay(){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');S.audio.sfx('back')}
+function closePlay(fromRoute){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');if(fromRoute!==true){const L=secs();setRoute(L[sel]?L[sel].k:'play')}S.audio.sfx('back')}
 
 /* ---- launch hand-off ---- */
 function curtainOn(label){if(!curtain){curtain=document.createElement('div');curtain.className='hq-cur';curtain.innerHTML='<span></span>';document.body.appendChild(curtain)}curtain.firstChild.textContent=label||'';requestAnimationFrame(()=>curtain.classList.add('on'))}
@@ -195,11 +212,11 @@ function show(o){o=o||{};if(R&&document.body.contains(R)){R.style.display='';ret
  const mode=o.quick?'quick':introMode();runIntro(mode);S.nav.go('hq')}
 function hide(keepPage){if(!R)return;clearIntro();S.audio.ambience(false);document.removeEventListener('keydown',onKey);
  /* dispose the stage (stops its animation loop and frees its canvases) */
- R.remove();R=null;stage=null;view='menu';if(keepPage)S.nav.go('app')}
+ S.safe(()=>PCM.intel&&PCM.intel.unmount());R.remove();R=null;stage=null;view='menu';if(keepPage)S.nav.go('app')}
 
 /* ---- take over from home.js ---- */
 (function(){const H=document.getElementById('g49home');if(H)H.remove();const x=document.getElementById('nhIntroHide');x&&x.remove();
- const prev=window.G49HOME;window.G49HOME={show:()=>show({quick:true}),redraw:()=>{if(R){drawProf();drawNav()}},classic:prev,_hq:true};
+ const prev=window.G49HOME;window.G49HOME={show:()=>show({quick:true}),redraw:()=>{if(R){drawProf();drawNav();S.safe(()=>PCM.intel&&PCM.intel.refresh())}},classic:prev,_hq:true};
  /* first paint: whatever the previous boot step hid stays hidden under HQ, which covers the screen */
  const boot=()=>show();
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();

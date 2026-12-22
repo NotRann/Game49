@@ -64,6 +64,7 @@ engines.register({id:'realism',displayName:'REALISM',accent:'#9db39c',art:'img/m
  capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
  featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','NVG + แผนที่กลางคืน 5 สภาพแสง','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
  entryPoint:'realism.html?v=27',
+ briefing:[{k:'MODES',v:'8 · TDM FFA S&D DOM HP KC GG LS'},{k:'MAPS',v:'6 · รวมด่านกลางคืน'},{k:'NIGHT',v:'Standard · Blackout · Emergency · Searchlight · Combat Damaged'},{k:'RUNTIME',v:'Legacy canvas (production) · Phaser = ทดสอบเท่านั้น'}],
  async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
  summary:()=>{const o=S.safe(()=>OPS.state(),null);return o?{line:'Rank '+OPS.rankOf(o.xp||0).r}:{}},
@@ -79,6 +80,7 @@ engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/
  capabilities:['Skirmish · Team · Survival','Daily · Tournament · Boss Rush','arena variants','destructible arenas','online'],
  featured:['Skirmish · Team · Survival · Daily','Tournament · Boss Rush · Operations','สนามซากกำแพง พังได้ทุกอย่าง','แมพวอร์ด 6 สภาพสนาม'],
  entryPoint:'index.html (in-page)',
+ briefing:[{k:'MODES',v:'Skirmish · Team · Survival · Daily · Tournament · Boss Rush'},{k:'ARENA',v:'ซากกำแพง · พังได้ทุกชิ้น'},{k:'WARD',v:'6 สภาพสนาม · Standard Ruined Structural Industrial Night Disaster'},{k:'ONLINE',v:'ผ่านฮับ Brawl'}],
  available:()=>window.NH&&NH.brawl?{ok:true}:{ok:false,reason:'เมนู Brawl ยังโหลดไม่เสร็จ'},
  actions:[
   {id:'hub',label:'Brawl',sub:'ทุกโหมดในที่เดียว',run:()=>{NH.brawl()}},
@@ -91,6 +93,7 @@ engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img
  capabilities:['story hub','Q1–Q5','Q6'],
  featured:['Kardia · ด้ายสุดท้าย · หมึกสุดท้าย','เล่นต่อจากเซฟเดิม','Q6 (BETA) · เซฟแยกของตัวเอง'],
  entryPoint:'index.html (story hub) · q6/index.html',
+ briefing:[{k:'STORY',v:'Kardia · ด้ายสุดท้าย · หมึกสุดท้าย'},{k:'SAVE',v:'เล่นต่อจากเซฟเดิม'},{k:'Q6',live:()=>q6Progress()+'/15 ภารกิจ · BETA · เซฟแยก'}],
  available:()=>window.NH&&NH.story?{ok:true}:{ok:false,reason:'เมนูเนื้อเรื่องยังโหลดไม่เสร็จ'},
  summary:()=>{const n=q6Progress();return{line:n?'Q6 · '+n+'/15 ภารกิจ':''}},
  actions:[

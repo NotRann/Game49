@@ -54,3 +54,10 @@ Classification: **Implemented+tested(E/A)** = automated or browser-emulated only
 
 ## 6. Balance / canon / saves
 No gameplay, balance, progression, weapon, map or campaign content was touched. No existing storage key was renamed, removed or reshaped; the frontend adds `pcmHome`, `pcmHqSeen`, `pcmLast` only.
+
+## Milestone 3 (HQ intel layer, briefings, routes)
+- `frontend/pcm_intel.js`: surveillance-style monitor (existing menu art, grayscale + scanlines, 1 Hz clock, 9 s cross-fade; stopped when hidden/reduced-motion/Performance Mode; desktop landscape ≥1000×680 only) and CASE FILE panel (season, Ops rank, last deployment, build, Q6 15-cell strip: finished missions amber, unfinished blacked out). Data is read-only from existing saves; no story text is shown or redacted.
+- Per-engine BRIEFING dossier on PLAY cards (`briefing` field in the launcher registry): Realism (8 modes, 6 maps, 5 night variants, runtime status "Legacy canvas (production) · Phaser = test only"), Brawl, Campaign (live Q6 progress). Values un-redact on activation (CSS; off for reduced-motion/perf). Hidden on short landscape phones.
+- Routes: each section has an address `?hq=play|campaign|operators|arsenal|progress|challenges|settings` (query param — the game's core.js owns `location.hash`). Deep link selects the section / opens PLAY; Back closes PLAY; unknown routes are ignored; a URL never launches an engine or overlay by itself. Test: `frontend/tests/hq_routes.py`.
+- Fix: season-XP toast `#bpXP` no longer swallows taps while HQ is open.
+- Tests (Chromium, emulated): hq_integration 43/43, hq_mobile 28/28, route script manual-pass. Not tested: real devices/Safari/Firefox, audio, real-GPU perf. Documented unchanged: the legacy document behind HQ is 422px wide at 390px viewport (pre-existing, covered by the fixed HQ layer).

@@ -21,9 +21,10 @@ with sync_playwright() as p:
         check(f'[{name}] action buttons ≥ 36px tall', all(x['h'] >= 36 for x in c['bs']) and len(c['bs']) >= 3, [x['h'] for x in c['bs']])
         pg.screenshot(path=f'/tmp/m_{W}x{H}_play.png')
         # tap Brawl card then its main action → arena opens → close → HQ back
-        pg.evaluate("document.querySelector('.pc[data-e=brawl]').scrollIntoView()"); pg.tap('.pc[data-e=brawl]'); pg.wait_for_timeout(500)
-        pg.evaluate("document.querySelector('.pc[data-e=brawl] .a.pri').scrollIntoView({block:'center'})"); pg.wait_for_timeout(200)
-        pg.tap('.pc[data-e=brawl] .a.pri'); pg.wait_for_function("!document.getElementById('arena').hidden", timeout=6000)
+        pg.evaluate("document.querySelector('.pc[data-e=brawl]').scrollIntoView()"); pg.tap('.pc[data-e=brawl] h3'); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelector('.pc[data-e=brawl] .a.pri').scrollIntoView({block:'center'})"); pg.wait_for_timeout(900)
+        bb = pg.locator('.pc[data-e=brawl] .a.pri').bounding_box(); pg.touchscreen.tap(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2)  # explicit touch at the button centre (after the card has settled)
+        pg.wait_for_function("!document.getElementById('arena').hidden", timeout=6000)
         check(f'[{name}] tap Brawl → hub opens, HQ hidden', pg.evaluate("!PCM.hq.state().visible"))
         for _ in range(5):
             if pg.evaluate("document.getElementById('arena').hidden"): break
