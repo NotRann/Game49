@@ -134,7 +134,7 @@ const css=`.bv-ov{position:fixed;inset:0;z-index:2147483000;background:#0b0f14;c
 .bv-open{display:block;width:100%;min-height:46px;margin:8px 0;border:1px solid #475569;border-radius:12px;background:#1e293b;color:#fde68a;font-weight:700;font-size:14px;cursor:pointer}
 @media (min-width:900px){.bv-main{grid-template-columns:minmax(380px,1.1fr) minmax(320px,1fr);align-items:start;padding:18px 28px}.bv-prev{max-width:min(100%,max(300px,calc(100vh - 340px)))}.bv-c{flex:0 0 150px}.bv-cards{justify-content:center}}`;
 function paintPreview(cv,id,t,fighters){const W=540,S=build(id,W),px=cv.width,k=px/W,x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,px,px);x.setTransform(k,0,0,k,0,0);window.__bvW=W;
-  x.fillStyle=BR_MAPS[MAP].bg;x.fillRect(0,0,W,W);x.globalAlpha=.13;x.font='22px sans-serif';x.textAlign='center';x.textBaseline='middle';for(let j=0;j<14;j++)x.fillText(BR_MAPS[MAP].deco||'',((j*97)%13)/13*W+14,((j*53)%11)/11*W+14);x.globalAlpha=1;
+  x.fillStyle=BR_MAPS[MAP].bg;x.fillRect(0,0,W,W);const wf=window.BAREN&&BAREN.wardFloor(x,W);x.globalAlpha=wf?0:.13;x.font='22px sans-serif';x.textAlign='center';x.textBaseline='middle';for(let j=0;j<14;j++)x.fillText(BR_MAPS[MAP].deco||'',((j*97)%13)/13*W+14,((j*53)%11)/11*W+14);x.globalAlpha=1;
   const B={var:S,obs:S.obs,dst:{fx:[],oc:null},time:t||0,ev:null};if(id==='industrial')S.warn=[{x:S.obs.find(o=>o.panel===0).x,y:S.obs.find(o=>o.panel===0).y,t:.4,T:1,panel:0}];if(id==='disaster')S.warn=[{x:W*.5,y:W*.5,t:.6,T:1.4,deb:1}];
   S.obs.forEach(o=>{if(id==='ruined'||id==='disaster'){}});
   try{brEvDraw(x,B)}catch(e){}

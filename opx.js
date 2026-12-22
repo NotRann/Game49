@@ -431,7 +431,7 @@ const _res=brResult;brResult=function(){const r=_res.apply(this,arguments);try{c
 /* leave Operations when going back to menus */
 const _menu=window.menu;if(typeof _menu==='function')window.menu=function(){window.OPS_ON=0;return _menu.apply(this,arguments)};
 /* headless balance sim (dev): mirror or mixed 1v1 with fixed loadouts */
-function simOps(ia,ib,La,Lb,map){const s=[ia,ib];BR_W=Math.round((BR_MAPS[map].sz||360)*1.6);BR={ids:s,n:1,sim:1,cc:{},f:[brF(RGP[ia],0),brF(RGP[ib],1)],pj:[],mins:[],pud:[],bombs:[],pu:[],fx:[],rings:[],beams:[],lobs:[],mines:[],booms:[],trucks:[],time:0,ot:1,colCd:0,puT:5,shake:0,over:null,feed:[],xload:[La,Lb]};
+function simOps(ia,ib,La,Lb,map){const s=[ia,ib];BR_W=Math.round((BR_MAPS[map].tb||BR_MAPS[map].sz||360)*1.6);BR={ids:s,n:1,sim:1,cc:{},f:[brF(RGP[ia],0),brF(RGP[ib],1)],pj:[],mins:[],pud:[],bombs:[],pu:[],fx:[],rings:[],beams:[],lobs:[],mines:[],booms:[],trucks:[],time:0,ot:1,colCd:0,puT:5,shake:0,over:null,feed:[],xload:[La,Lb]};
  const B=BR;try{brMapInit(B,map)}catch(e){}B.f[0].x=BR_W*.2;B.f[0].y=BR_W*.5;B.f[1].x=BR_W*.8;B.f[1].y=BR_W*.5;window.OPS_ON=1;setup(B);let n=0;while(!B.over&&n<60*240){brStep(1/60);n++}window.OPS_ON=0;
  const F=B.f,w=B.over?B.over.w:(F[0].hp/F[0].mx>=F[1].hp/F[1].mx?0:1);BR=null;return {w,t:n/60,to:!B.over}}
 function kit(i,ai){const p=RGP[i];if(!p)return null;const rk=rankOf(S.xp).r,L=ai?aiLoad(p,rk):ld(p);return{name:String(p.name).split(' ')[0],img:p.img,kit:{p:L.p,s:L.s,m:L.m,mods:mods(p,L),smods:mods(p,{att:L.satt||{}}),att:Object.assign({},L.att),le:L.le,ta:L.ta,fu:L.fu,camo:L.camo,nv:nvOf(p)}}}

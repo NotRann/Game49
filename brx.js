@@ -185,7 +185,7 @@ function mapSel(ids){arRound.textContent='🗺️ พื้นที่ปฏิ
  simScr(`<div class="xb xb-map"><div class="xb-top"><button class="xb-bk" data-v="back" aria-label="กลับ">‹</button><h2>พื้นที่ปฏิบัติการ</h2><span class="xb-tag">${keys.length} แผนที่</span></div>
   <div class="xb-cols"><div class="xb-lc">${k?`<div class="xb-mhero">${mapPrev(k)}<div class="xb-mcap"><small>GRID ${String(keys.indexOf(k)+1).padStart(2,'0')}${D.FAIR.includes(k)?' · ยุติธรรม':''}</small><b>${M.ic} ${E(M.n)}</b></div></div>
    ${L?`<p class="xb-lore">${E(L[1])}</p>`:''}<p class="xb-rule">${E(M.d)}</p>
-   <div class="xb-mst"><span>ขนาด</span>${lv(M.sz?(M.sz>=540?3:2):1,'#f2a93b')}<span>ที่กำบัง</span>${lv(D.CV[k]||0,'#f2a93b')}<span>อันตราย</span>${lv(D.HZ[k]||0,'#e24b4a')}</div>${window.BAREN?BAREN.btn(k):''}`
+   <div class="xb-mst"><span>ขนาด</span>${lv(M.sz>=680?3:M.sz>=600?2:1,'#f2a93b')}<span>ที่กำบัง</span>${lv(D.CV[k]||0,'#f2a93b')}<span>อันตราย</span>${lv(D.HZ[k]||0,'#e24b4a')}</div>${window.BAREN?BAREN.btn(k):''}`
   :`<div class="xb-mhero rnd"><div class="xb-mpv" style="--mb:#1b2128"><span class="xb-mic">🎲</span></div><div class="xb-mcap"><small>สุ่มทุกแมตช์</small><b>🎲 สุ่มแผนที่</b></div></div><p class="xb-rule">สุ่มจาก ${pool.length} แผนที่${fair?' (เฉพาะแผนที่ยุติธรรม)':''}</p>`}
   </div><div class="xb-rc"><div class="xb-h">สุ่มเฉพาะแผนที่ยุติธรรม <button class="xb-sw${fair?' on':''}" data-v="fair">${fair?'เปิด':'ปิด'}</button></div>
   <div class="xb-mg"><button class="xb-mt${cur==='rnd'?' on':''}" data-v="m:rnd"><span class="xb-mpv" style="--mb:#1b2128"><span class="xb-mic">🎲</span></span><b>สุ่ม</b></button>${keys.map(x=>{const m=BR_MAPS[x];return `<button class="xb-mt${cur===x?' on':''}${fair&&!D.FAIR.includes(x)?' uf':''}" data-v="m:${x}">${mapPrev(x)}<b>${m.ic} ${E(m.n)}</b></button>`}).join('')}</div></div></div>
@@ -294,7 +294,7 @@ codex=function(tab='f',sel=null){const top=String(tab).split(':')[0];
    <div class="xb-mhero">${mapPrev(sub)}<div class="xb-mcap"><small>GRID ${String(i+1).padStart(2,'0')}${D.FAIR.includes(sub)?' · ยุติธรรม':''}</small><b>${M.ic} ${E(M.n)}</b></div></div>
    <p class="cx-h">${E(L[0])}</p><p class="xb-lore">${E(L[1])}</p><p class="xb-lore">${E(L[2])}</p>
    <p class="cx-h">กฎของพื้นที่</p><p class="xb-rule">${E(M.d)}</p>
-   <div class="xb-mst"><span>ขนาด</span>${lv(M.sz?(M.sz>=540?3:2):1,'#f2a93b')}<span>ที่กำบัง</span>${lv(D.CV[sub]||0,'#f2a93b')}<span>อันตราย</span>${lv(D.HZ[sub]||0,'#e24b4a')}</div>`}
+   <div class="xb-mst"><span>ขนาด</span>${lv(M.sz>=680?3:M.sz>=600?2:1,'#f2a93b')}<span>ที่กำบัง</span>${lv(D.CV[sub]||0,'#f2a93b')}<span>อันตราย</span>${lv(D.HZ[sub]||0,'#e24b4a')}</div>`}
  else{const ks=Object.keys(BR_MAPS);body=`<p class="ar-sub">${ks.length} พื้นที่ · แตะเพื่ออ่านประวัติและกฎ</p><div class="xb-mg">${ks.map(x=>{const m=BR_MAPS[x];return `<button class="xb-mt" data-v="t:m:${x}">${mapPrev(x)}<b>${m.ic} ${E(m.n)}</b></button>`}).join('')}</div>
    <p class="cx-h">กฎทุกพื้นที่</p><div class="tr-path"><div><b>☠️ Sudden Death</b><br><small>หลังเวลาที่ตั้งไว้ สนามหดตัว ทุกคนเสียเลือด</small></div><div><b>⚖️ แผนที่ยุติธรรม</b><br><small>เปิดในหน้าเลือกพื้นที่ สุ่มเฉพาะแผนที่ที่ไม่มีอันตรายรุนแรง</small></div></div>`}
  simScr(`<p class="ar-h">📖 คลังข่าวกรอง</p><div class="ac-btns main cx-tabs">${cxTabs(top)}</div>${body}<button class="ar-btn" data-v="back" style="justify-content:center;margin-top:10px">กลับเมนู</button>`);arBody.querySelector('.ar-wrap')?.classList.add('xb-cx');

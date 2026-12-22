@@ -699,7 +699,7 @@ function advOpen(){const old=document.getElementById('v27adv');if(old)old.remove
  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}const b=e.target.closest('.adv-d.can');if(!b)return;const d=+b.dataset.d;ADV[d]=Date.now();
   if(d===7)ADV.map=1;if(d===14)ADV.boost=Date.now()+864e5;LSs('g49adv',ADV);_avail=null;addXmasMap();const R=ADVR(d);try{uiToast(`${R[0]} วันที่ ${d}: ${R[1]}${d!==25&&d!==7&&d!==14&&d!==21&&advTrial()?' · '+advTrial():''}`)}catch(e){}draw();try{achCheck()}catch(e){}}}
 V27.adv=advOpen;
-function addXmasMap(){if(!ADV.map||BR_MAPS.xmas)return;BR_MAPS.xmas={n:'ลานคริสต์มาส',ic:'🎄',bg:'#1e3a5f',d:'❄️ พื้นน้ำแข็งลื่น · 🎁 ของขวัญหล่นจากฟ้าทุก 8 วินาที',deco:'🎄'}}
+function addXmasMap(){if(!ADV.map||BR_MAPS.xmas)return;BR_MAPS.xmas={n:'ลานคริสต์มาส',ic:'🎄',bg:'#1e3a5f',sz:560,tb:360,d:'❄️ พื้นน้ำแข็งลื่น · 🎁 ของขวัญหล่นจากฟ้าทุก 8 วินาที',deco:'🎄'}}
 addXmasMap();
 const _mi=brMapInit;brMapInit=function(B,k){const x=k==='xmas';const r=_mi.call(this,B,x?'ice':k);if(x){B.map='ice';B.xmas=1;B.v27gift=8}return r};
 const _st2=brStep;brStep=function(dt){const r=_st2.apply(this,arguments);try{const B=BR;if(B&&B.xmas&&!B.over){B.v27gift-=dt;if(B.v27gift<=0){B.v27gift=8;B.pu.push({x:40+Math.random()*(BR_W-80),y:40+Math.random()*(BR_W-80),k:'food'})}}}catch(e){}return r};
@@ -993,6 +993,13 @@ try{PN_LIST.unshift({v:'3.0',d:'22 ธ.ค. 2569',ic:'🌙',t:'อัปเด�
  '🛡️ มีทางแก้ทุกท่า: ตีให้เสียจังหวะตอนชาร์จ ปัดกระสุน พังป้อม พังตู้ และคนที่พุ่งพลาดจะมึนเอง',
  '⚖️ ปรับสมดุลจากการจำลองบอทหลายหมื่นไฟต์ · อัลติเว้นอย่างน้อย 5 วิ และโดนสตันซ้ำติดกันจะสั้นลง',
  '🌐 แก้บั๊ก: Brawl ออนไลน์สองเครื่องอาจเห็นผลไม่ตรงกัน · รีเฟรชหน้าทั้งสองเครื่องก่อนเล่น']});
+ PN_LIST.unshift({v:'3.3',d:'23 ธ.ค. 2569',ic:'🏗️',t:'Brawl: สนามใหม่ 5 แห่ง และยกเครื่องสนามเดิมทั้งหมด',tag:['battle'],l:[
+ '🏗️ สนามใหม่: ลานอุตสาหกรรม สถานีรถไฟใต้ดิน เมืองเก่า เหมืองหิน โรงไฟฟ้า แต่ละแห่งมีสภาพสนาม 4 แบบ เลือกได้ที่หน้าแผนที่',
+ '💥 สนามเดิมทั้งหมดกว้างขึ้น พื้นวาดใหม่ มีที่กำบังตามธีมที่พังได้ · กฎประจำสนามเดิมยังอยู่ครบ',
+ '🔴 ที่กำบังบังเลเซอร์และกระสุนป้อมได้ แต่จะค่อยๆ พัง · รถ ควาย และดัมเบลที่วิ่งผ่านชนที่กำบังแตก',
+ '🎥 กล้องตามการต่อสู้และซูมให้พอดี มีลูกศรบอกคนที่อยู่นอกจอ',
+ '🧭 ตัวละครรู้จักเดินอ้อมกำแพงและหลุม และหลบจุดที่เตือนไว้ (แต่ไม่ทุกครั้ง)',
+ '🌐 เล่นออนไลน์: รีเฟรชหน้าทั้งสองเครื่องก่อน ไม่อย่างนั้นสนามจะไม่ตรงกัน']});
  if(typeof MODE_NOTES!=='undefined'&&MODE_NOTES.gen){const P=PN_LIST[0];MODE_NOTES.gen.n='v'+P.v+' · '+P.t.split(' · ')[0];MODE_NOTES.gen.ic=P.ic;MODE_NOTES.gen.v='p'+P.v;MODE_NOTES.gen.l=P.l}}catch(e){}
 
 /* style */

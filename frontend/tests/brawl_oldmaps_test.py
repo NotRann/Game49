@@ -1,0 +1,51 @@
+"""The older Brawl maps after the rework (js/brclassics.js on the engine in js/brarenas.js): layout, fights, each map's own hazard, cover against hazards, modes, screens. Emulated Chromium only."""
+import sys,os,json
+_src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'brawl_arenas_test.py')).read().split('with sync_playwright')[0];exec(_src)
+KEYS="['classic','dorm','parade','library','canteen','ward','cross','rail','laser','tiles','volcano','pool','ice','portal','court','desert','or','dark','range','storm','exam','poll','gym','amb','fair','farm','roof','kara','lab','haunt','clock','ruins']"
+RUN="""([keys,N])=>{const o={},t0=performance.now();for(const m of keys){const q=o[m]={un:0,t:0,oob:0,err:'',self:0,all:0,brk:0,freed:0,mel:0,rng:0,mm:0,ms:0,st:0,mir:0,mn:0,n0:0};for(let k=0;k<N;k++){const mir=k%3===2,A=__ALL[(k*17+5)%__ALL.length],C=mir?A:__ALL[(k*31+11)%__ALL.length];__seed(k*7+m.length);BR_W=BR_MAPS[m].sz||360;
+  const od=brDmg;brDmg=function(s,t,a,kind){const h=t?t.hp+(t.sh||0):0,r=od.apply(this,arguments);const d=t?Math.max(0,h-t.hp-(t.sh||0)):0;q.all+=d;if(s===t)q.self+=d;return r};
+  try{__mk([A],[C],m);q.n0=BR.obs.length;const t1=performance.now();const t=__run(240,()=>{q.st++;for(const f of BR.f)if(f.hp>0&&!(f.x>0&&f.y>0&&f.x<BR_W&&f.y<BR_W))q.oob++});q.ms+=performance.now()-t1;q.t+=t/N;if(!BR.over)q.un++;else if(mir){q.mn++;q.mir+=BR.over.w===0}else{const cl=f=>['melee','swipe','aura','orbit','tether','spin','chain'].includes(f.w.k),a=cl(BR.f[0]),b=cl(BR.f[1]);q.kinds=(q.kinds||{});BR.f.forEach(f=>q.kinds[f.w.k]=(q.kinds[f.w.k]||0)+1);if(a!==b){q.mm++;q.mel+=(BR.over.w===0)===a}}q.brk+=BR.dst?BR.dst.destroyed:0;q.freed+=(BR.ar&&BR.ar.freed)||0}catch(e){q.err=e.stack.slice(0,300)}finally{brDmg=od}}}BR=null;return o}"""
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);pg=boot(b);K=pg.evaluate(KEYS);print(pg.evaluate("__run.toString().slice(0,300)")) if len(sys.argv)>1 else 0
+    N=30;new={}
+    for i in range(0,len(K),8): new.update(pg.evaluate(RUN,[K[i:i+8],N]))
+    old={};pb=boot(b,block=True) if False else None
+    c=b.new_context(viewport={'width':1100,'height':800});pb=c.new_page();pb.route('**/brclassics.js*',lambda r:r.abort());pb.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.2')");pb.goto('http://localhost:8797/index.html?v=old');pb.wait_for_function("!!window.BAREN&&document.readyState==='complete'",timeout=60000);pb.wait_for_timeout(3500);pb.evaluate(LIB)
+    for i in range(0,len(K),8): old.update(pb.evaluate(RUN,[K[i:i+8],N]))
+    c.close();json.dump([old,new],open('/tmp/old_new.json','w'))
+    ck('%d fights on 32 maps: every one finishes, none crashes'%(N*len(K)),all(not q['un'] and not q['err'] for q in new.values()),[(k,q['un'],q['err']) for k,q in new.items() if q['un'] or q['err']])
+    ck('nobody stays outside the arena (single frames only)',all(q['oob']<=15 for q in new.values()),{k:q['oob'] for k,q in new.items() if q['oob']})
+    print('map: seconds old>new, hazard share old>new, broken per fight, freed, ms per step old>new')
+    for k in K: a,z=old[k],new[k];print('  %-8s %3.0f>%3.0f s  %2.0f>%2.0f %%  %.1f of %d  %d  %.3f>%.3f'%(k,a['t'],z['t'],100*a['self']/a['all'],100*z['self']/z['all'],z['brk']/N,z['n0'],z['freed'],a['ms']/a['st'],z['ms']/z['st']))
+    ck('fights last 12 to 75 s on average',all(12<=q['t']<=75 for q in new.values()),{k:round(q['t']) for k,q in new.items() if not 12<=q['t']<=75})
+    sm=lambda D,f:sum(q[f] for q in D.values());print('close-range weapons beat long-range ones, all maps: old %.0f %% new %.0f %% (%d fights)'%(100*sm(old,'mel')/sm(old,'mm'),100*sm(new,'mel')/sm(new,'mm'),sm(new,'mm')))
+    r=100*sm(new,'mir')/sm(new,'mn');ck('mirror fights over all maps: neither side favoured (42 to 58 %)',42<=r<=58,round(r))
+    ck('cover breaks on every map with cover',all(q['brk']>0 for k,q in new.items()),{k:q['brk'] for k,q in new.items() if not q['brk']})
+    ck('no page errors',not pg.W,pg.W[:3])
+    # each map's own rule still happens
+    r=pg.evaluate("""()=>{const o={};const go=(m,s,fn)=>{__seed(5);BR_W=BR_MAPS[m].sz;__mk([__ALL[3]],[__ALL[9]],m);BR.f.forEach(f=>{f.hp=f.mx=1e6;f.ult=-1e9;f.abT=1e9;f.wT=1e9});for(let i=0;i<s*60;i++){fn(BR,i);brStep(1/60)}return BR};const see=(m,s,t)=>{let n=0;go(m,s,B=>{if(t(B))n++});return n>0};
+      o.dorm=see('dorm',25,B=>B.f[0].st.frz>1);o.parade=see('parade',18,B=>B.f[0].st.frz>.8);o.canteen=see('canteen',12,B=>B.pu.some(u=>u.k==='food'&&u.x===BR_W/2&&u.y===BR_W/2));o.cross=see('cross',10,B=>B.peds.length>3);o.rail=see('rail',10,B=>B.trains.some(t=>t.t<=0));o.laser=see('laser',5,B=>B.laser.on);o.tiles=see('tiles',5,B=>B.tiles.sel);o.volcano=see('volcano',10,B=>B.lava.length);o.pool=see('pool',20,B=>B.f[0].inPool||B.f[1].inPool);o.court=see('court',1,B=>B.balls.length===2);o.desert=see('desert',12,B=>B.wind>0);o.dark=see('dark',14,B=>B.darkT>0);o.range=see('range',5,B=>B.nb.length);o.storm=see('storm',6,B=>B.strikes.length);o.clock=see('clock',12,B=>B.xclk&&B.xclk.pend);
+      {let n=0;go('or',4,(B)=>{const z=B.pads[0],f=B.f[0];f.x=z.x;f.y=z.y;f.hp=Math.min(f.hp,5e5);if(f.hp>5e5)n++});o.or=BR.f[0].hp>5e5||n>0}{let n=0;go('portal',3,(B,i)=>{const f=B.f[0];if(i===10){f.x=B.pads[0].x;f.y=B.pads[0].y}if(i===12&&f.x>BR_W*.6)n=1});o.portal=n===1}
+      for(const m of['exam','poll','gym','amb','fair','farm','roof','kara','lab','haunt'])o[m]=see(m,16,B=>B.ev&&B.ev.k);return o}""");ck("each map's own rule still runs",all(r.values()),[k for k,v in r.items() if not v])
+    r=pg.evaluate("""()=>{const o={},st=(m)=>{__seed(5);BR_W=BR_MAPS[m].sz;__mk([__ALL[3]],[__ALL[9]],m);const B=BR;B.f.forEach((f,i)=>{f.hp=f.mx=1e6;f.ult=-1e9;f.abT=1e9;f.wT=1e9;f.x=60+i*(BR_W-120);f.y=BR_W*.5;f.st.frz=99});return B},P=(B,p)=>B.obs.find(q=>q.paint===p);
+      {const B=st('laser'),q=P(B,'barrier'),f=B.f[0],a=Math.atan2(q.y-BR_W/2,q.x-BR_W/2),d=Math.hypot(q.x-BR_W/2,q.y-BR_W/2)+70;const hot=(c)=>{f.x=BR_W/2+Math.cos(a)*d;f.y=BR_W/2+Math.sin(a)*d;const h=f.hp;f.lzA=0;f.burn=0;for(let i=0;i<30;i++){B.laser.on=1;B.laser.t=2;brLaserStep(B,1/60,[f]);B.laser.a=a}return h-f.hp};B.laser.a=a;o.laserBlocked=hot()===0;const h=q.hp;for(let i=0;i<60;i++){B.laser.a=a;B.laser.on=1;B.laser.t=2;f.st.frz=9;brStep(1/60)}o.laserWearsCover=q.hp<h;B.obs=B.obs.filter(z=>z!==q);o.laserHitsOpen=hot()>0}
+      {const B=st('amb'),q=P(B,'ambu');B.ev={k:'ambu',w:0,t:1.2,obj:[],hz:true,lane:q.y,dir:1,p:-60,hit:new Set(),sp:700,dmg:60,n:1};for(let i=0;i<60;i++)brStep(1/60);o.vehicleSmashesCover=!B.obs.includes(q)}
+      {const B=st('court'),q=P(B,'rack'),h=q.hp,l=B.balls[0];l.x=q.x-80;l.y=q.y;l.vx=170;l.vy=0;let mx=0;for(let i=0;i<40;i++){brStep(1/60);mx=Math.max(mx,l.x)}o.ballBounces=mx<q.x&&q.hp<h&&l.vx<0}
+      {const B=st('range'),q=B.obs.find(z=>z.paint==='sandbag'&&z.y<BR_W*.3),h=q.hp;B.nb=[{x:q.x-60,y:q.y,vx:300,vy:0,life:2}];for(let i=0;i<30;i++)brStep(1/60);o.bulletStops=q.hp<h||[q.hp,h,JSON.stringify(B.nb)]}
+      {const B=st('storm'),q=P(B,'sandbag'),h=q.hp;B.strikes.push({x:q.x,y:q.y,t:.05});for(let i=0;i<10;i++)brStep(1/60);o.lightningHurtsCover=q.hp<h}
+      {const B=st('storm'),q=P(B,'truck');B.pu.push({x:q.x,y:q.y,k:'heal'});brStep(1/60);const u=B.pu[B.pu.length-1];o.boxNotInCover=!BAREN.solid(B,u.x,u.y,18)}
+      {const go=()=>{__seed(77);BR_W=BR_MAPS.gym.sz;__mk([__ALL[3]],[__ALL[60]],'gym');__run(40);return JSON.stringify([BR.f.map(f=>[f.x,f.y,f.hp]),BR.obs.map(q=>q.hp)])};o.sameSeedSameFight=go()===go()}
+      {for(const v of BVAR.ids){__seed(3);__mk([__ALL[3]],[__ALL[60]],'ward');BR.opt={variant:v};brMapInit(BR,'ward');if(!BR.var||!BR.ar.ward||BR.var.id!==v)o['ward '+v]=false}o.wardSixVariants=true}
+      BR=null;return o}""");[ck('cover: '+k,v is True,v) for k,v in r.items()]
+    # modes with objectives: cover is off the zones; every map in every mode runs
+    r=pg.evaluate("""async()=>{const bad=[];arena.hidden=false;for(const [m,md] of [['classic','dom'],['storm','hp'],['clock','ctf'],['farm','esc'],['exam','sd'],['library','dom'],['subway','hp'],['quarry','esc']]){BRM.setMode(md);BR_MAP=m;BR_N=2;try{BRM.start([__ALL[4].i,__ALL[12].i,__ALL[50].i,__ALL[70].i])}catch(e){bad.push([m,md,String(e)])}await new Promise(r=>setTimeout(r,500));const B=BR;if(!B){bad.push([m,md,'no fight']);continue}for(let i=0;i<200;i++)try{brStep(1/60)}catch(e){bad.push([m,md,e.message]);break}const Z=(B.pts||[]).map(p=>[p.x,p.y]).concat((B.xhz?B.xhz.L:[]).map(p=>[p[0]*BR_W,p[1]*BR_W]),B.xsd?B.xsd.site.map(s=>[s.x,s.y]):[]);for(const [x,y] of Z)if(BAREN.solid(B,x,y,30))bad.push([m,md,'cover on zone',Math.round(x),Math.round(y)]);if(B.mode!==md)bad.push([m,md,'mode is '+B.mode])}BR=null;return bad}""");ck('objective modes: cover never stands on a zone',not r,r[:6])
+    ck('no page errors after modes',not pg.W,pg.W[:3])
+    # real screens
+    for nm,w,h,t,d in(('desktop',1280,800,False,1),('phone',390,844,True,3)):
+        pg=boot(b,w,h,t,d);pg.evaluate("arena.hidden=false;document.body.style.overflow='hidden';BR_N=1;0");pg.evaluate("document.getElementById('pcmHQ')&&document.getElementById('pcmHQ').remove()");F={}
+        for m in ['classic','rail','pool','volcano','portal','clock','ward','laser','haunt','court','cross','storm']:
+            pg.evaluate("m=>{BR_MAP=m;SER=null;brFight([__ALL[4].i,__ALL[50].i],{map:m})}",m);pg.wait_for_timeout(1200);pg.evaluate("m=>{const B=BR;document.querySelectorAll('.v27vs').forEach(e=>e.remove());B.f.forEach(f=>f.hp=f.mx=9000);for(let i=0;i<60*({rail:7,volcano:9.4,storm:4.6,cross:7.5}[m]||4);i++)brStep(1/60);if(m==='rail'&&B.trains[0]){B.trains[0].t=0;B.trains[0].x=BR_W*.6}}",m);pg.wait_for_timeout(500)
+            F[m]=pg.evaluate("()=>{const B=BR,v=B.arView,c=B.cv.getBoundingClientRect();return [Math.round(v&&v.w),Math.round(30/v.w*c.width),B.arErr||'',B.map]}");pg.locator('canvas').first.screenshot(path=f'/tmp/om_{nm}_{m}.png') if False else pg.screenshot(path=f'/tmp/om_{nm}_{m}.png')
+        ck(nm+': camera on, no drawing errors, fighters at least 17 px',all(f[0] and f[1]>=17 and not f[2] and f[3]==m for m,f in F.items()),F);ck(nm+': no page errors',not pg.W,pg.W[:3])
+    b.close()
+print(n,'checks',bad,'failed')
