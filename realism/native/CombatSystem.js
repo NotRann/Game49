@@ -5,7 +5,7 @@ import { has } from './PlayerSystem.js';
 import { endMatch } from './ProgressionSystem.js';
 import { explode } from './ProjectileSystem.js';
 import { total } from './WeaponSystem.js';
-import { DEVON, ENV, MEDS, hyp, opt } from './data.js';
+import { DEVON, ENV, MEDN, MEDS, hyp, opt } from './data.js';
 import { emit } from './events.js';
 import { rnd } from './util.js';
 
@@ -50,3 +50,6 @@ export function conditionTick(a,dt){
   if(S.hb)a.hp-=4.5*dt;else if(S.lb)a.hp-=1.2*dt;if((S.hb||S.lb)&&(a.trail-=dt)<=0){a.trail=S.hb?.25:.6;emit('blood:drip',a);MS.G.prints.push({x:a.x,y:a.y,t:7,team:a.team,b:1})}
   if(a.hp<=0&&!a.dead){if(has(a,'last')&&!a.ls){a.ls=1;a.hp=1;a.inv=2}else kill(a,null,'')}
   if(!a.dead&&hyp(a.vx,a.vy)>40&&(a.fs-=dt)<=0){a.fs=.28;MS.G.prints.push({x:a.x,y:a.y,t:5,team:a.team});if(!has(a,'silent')&&a.sil<=0&&!has(a,'ghost'))noise(a,170*(ENV.E?ENV.E.step:1),'step');if(!has(a,'silent')&&a.sil<=0&&(a.isP||hyp(a.x-MS.G.p.x,a.y-MS.G.p.y)<420))emit('sound','step',a.isP?.5:.8,a.isP?null:a.x,a.isP?null:a.y)}}
+/* does the player need this item now, and if it cannot be used, why */
+export function medNeed(p,k){return !!((k==='band'&&p.st.lb)||(k==='tq'&&p.st.hb)||(k==='splint'&&p.st.fx)||(k==='pain'&&p.st.pn>0)||(k==='ifak'&&p.hp<p.mhp*.6))}
+export function medWhy(p,k){if(p.use)return 'กำลังใช้ไอเท็มอยู่';if(p.med[k]<=0)return 'หมดแล้ว · '+MEDN[k][0];if(k==='tq')return 'ไม่มีเลือดไหลหนัก';if(k==='splint')return 'กระดูกไม่หัก';if(k==='pain')return p.st.pnI>0?'ยาแก้ปวดยังออกฤทธิ์อยู่':'ไม่ได้ปวด';if(k==='band'||k==='ifak')return 'HP เต็มและไม่มีเลือดไหล';return 'ใช้ไม่ได้ตอนนี้'}

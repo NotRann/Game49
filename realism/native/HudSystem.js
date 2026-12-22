@@ -1,6 +1,7 @@
 /* Realism native simulation. HudSystem. */
 import { MS } from './state.js';
-import { autoTreat, startUse } from './CombatSystem.js';
+import { medNeed } from './CombatSystem.js';
+import { wheelClose } from './InputSystem.js';
 import { objHud } from './ObjectiveHud.js';
 import { has } from './PlayerSystem.js';
 import { bloomOf, gun } from './WeaponSystem.js';
@@ -67,8 +68,6 @@ $('sa').textContent=MS.G.A;$('sb').textContent=MS.G.B;const t=Math.floor(MS.G.t)
  if(MS.touch){const near=MS.G.drops.some(d=>hyp(d.x-p.x,d.y-p.y)<34);$('tE').style.display=near?'grid':'none';$('tZ').style.display=(['sn','mk'].includes(w.c))?'grid':'none';if(!['sn','mk'].includes(w.c)&&TOUCH.zoom){TOUCH.zoom=0;$('tZ').classList.remove('on')}}}
 export function hudApply(){document.documentElement.style.setProperty('--hs',HUDP.s);document.documentElement.style.setProperty('--ho',HUDP.o);const a=$('pHs'),b=$('pHo');if(a)a.textContent='🎛 ขนาดปุ่มทัช '+Math.round(HUDP.s*100)+'%';if(b)b.textContent='👁 ความเข้มปุ่มทัช '+Math.round(HUDP.o*100)+'%';try{localStorage.setItem('rlm_hud',JSON.stringify(HUDP))}catch(_){}}
 export function hudCyc(k,L){const i=L.indexOf(HUDP[k]);HUDP[k]=L[(i+1)%L.length];hudApply()}
-export function medNeed(p,k){return !!((k==='band'&&p.st.lb)||(k==='tq'&&p.st.hb)||(k==='splint'&&p.st.fx)||(k==='pain'&&p.st.pn>0)||(k==='ifak'&&p.hp<p.mhp*.6))}
-export function medWhy(p,k){if(p.use)return 'กำลังใช้ไอเท็มอยู่';if(p.med[k]<=0)return 'หมดแล้ว · '+MEDN[k][0];if(k==='tq')return 'ไม่มีเลือดไหลหนัก';if(k==='splint')return 'กระดูกไม่หัก';if(k==='pain')return p.st.pnI>0?'ยาแก้ปวดยังออกฤทธิ์อยู่':'ไม่ได้ปวด';if(k==='band'||k==='ifak')return 'HP เต็มและไม่มีเลือดไหล';return 'ใช้ไม่ได้ตอนนี้'}
 export function wheelDesc(){const p=MS.G.p;const k=WH.hov;let h;
  if(k&&k!=='auto'){const M=MEDS[k];h='<b>'+MEDN[k][0]+' ×'+p.med[k]+'</b>'+MEDN[k][1]+' · ใช้ '+(M.t*(has(p,'medic')?.65:1)).toFixed(1)+' วิ'+(medNeed(p,k)?' <span style="color:var(--a)">· จำเป็นตอนนี้</span>':'')}
  else if(k==='auto')h='<b>รักษาอัตโนมัติ</b>เลือกไอเท็มให้เองตามอาการที่หนักที่สุด';
@@ -81,9 +80,8 @@ export function wheelBuild(){const p=MS.G.p;const R=190,r=80,pol=(rad,deg)=>[Mat
   const m=pol(135,a0+34.5);h+='<svg class="ws-ic" x="'+(m[0]-24).toFixed(1)+'" y="'+(m[1]-38).toFixed(1)+'" width="48" height="48" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg><text class="wt" x="'+m[0].toFixed(1)+'" y="'+(m[1]+22).toFixed(1)+'">'+MEDN[k][0]+'</text><text class="wn" x="'+(m[0]+30).toFixed(1)+'" y="'+(m[1]-26).toFixed(1)+'">×'+p.med[k]+'</text>'});
  h+='<circle class="wc'+(WH.hov==='auto'?' hov':'')+'" data-k="auto" r="68"/><text class="wt" y="-4">รักษา</text><text class="wt wsub" y="17">อัตโนมัติ</text>';
  $('wsvg').innerHTML=h;$('wdesc').innerHTML=wheelDesc()}
-export function wheelOpen(byKey){if(!MS.G||MS.G.over||MS.G.p.dead||WH.on)return;WH.on=1;WH.hov=null;WH.lb=performance.now();$('wheel').classList.add('on');wheelBuild()}
-export function wheelClose(){WH.on=0;WH.key=null;$('wheel').classList.remove('on')}
-export function wheelPick(k){const p=MS.G.p;if(k==='auto'){if(!autoTreat(p))alertT('ไม่มีอะไรต้องรักษา')}else if(!startUse(p,k))alertT(medWhy(p,k));wheelClose()}
+/* the wheel's state belongs to InputSystem; this shows it */
+export function wheelShow(on){if(on)WH.lb=performance.now();$('wheel').classList.toggle('on',!!on);if(on)wheelBuild()}
 export function wheelAt(e){const r=$('wsvg').getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=hyp(dx,dy)/(r.width/400);if(d<68)return 'auto';if(d>200)return null;const deg=Math.atan2(dy,dx)*180/Math.PI;return MEDORD[Math.floor(((deg+126+720)%360)/72)]}
 /* ================= screens ================= */
 export function drawPerks(){const c=$('pcols');c.innerHTML='';PERKS.forEach((L,si)=>{const col=document.createElement('div');col.className='pcol';col.innerHTML='<h3>ช่อง '+(si+1)+'<small>'+(si?'ปลดล็อกที่ '+Math.floor(UNL[si]/60)+':'+String(UNL[si]%60).padStart(2,'0'):'ใช้ทันที')+'</small></h3>';L.forEach(([k,n,d])=>{const b=document.createElement('button');b.className='pk'+(MS.PICKS[si]===k?' on':'');b.innerHTML=pico(k,40,MS.PICKS[si]===k?'selected':'default')+'<span><b>'+n+'</b><small>'+d+'</small></span>';b.onclick=()=>{MS.PICKS[si]=k;try{localStorage.setItem('rlmPerks',JSON.stringify(MS.PICKS))}catch(e){}drawPerks()};col.appendChild(b)});c.appendChild(col)})}

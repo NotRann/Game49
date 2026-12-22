@@ -1,24 +1,15 @@
-/* Realism native simulation. AISystem. */
+/* Realism native simulation. AISystem: what a bot sees, wants, buys and does. Paths come from NavSystem. No page access. */
 import { MS } from './state.js';
 import { autoTreat } from './CombatSystem.js';
 import { foes, useField, useLethal, useSonar, useStreak, useTac } from './EquipmentSystem.js';
 import { buyDo, buyGun, objGoal, ownGun } from './ObjectiveSystem.js';
 import { fovOf, has, inCone, mvMul } from './PlayerSystem.js';
+import { navStep } from './NavSystem.js';
 import { fire, gun, laserOn, startReload, swapTo, total } from './WeaponSystem.js';
-import { coverAt, freeSpot, outZone, ray, slBeam } from './WorldSystem.js';
-import { D, DEVON, ENV, GP, H, KS, LE, NC, NF, NT, NX, NY, SHOP, W, hyp } from './data.js';
+import { freeSpot, outZone, ray, slBeam } from './WorldSystem.js';
+import { D, DEVON, ENV, GP, H, KS, LE, NT, SHOP, W, hyp } from './data.js';
 import { K, angd, clamp, rnd } from './util.js';
 
-export function navBuild(){MS.NAV=new Uint8Array(NX*NY);for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)MS.NAV[j*NX+i]=coverAt(i*NC+NC/2,j*NC+NC/2,14)||ENV.burning(i*NC+NC/2,j*NC+NC/2,14)?1:0;MS.NAVv=MS.CV;MS.NAVn=MS.cover.length;NF.clear()}
-export function navField(tx,ty){const ti=clamp(Math.floor(tx/NC),0,NX-1),tj=clamp(Math.floor(ty/NC),0,NY-1),key=ti+','+tj;let f=NF.get(key);if(f)return f;
- let s=tj*NX+ti;if(MS.NAV[s]){let best=-1,bd=1e9;for(let j=Math.max(0,tj-4);j<=Math.min(NY-1,tj+4);j++)for(let i=Math.max(0,ti-4);i<=Math.min(NX-1,ti+4);i++)if(!MS.NAV[j*NX+i]){const d=(i-ti)*(i-ti)+(j-tj)*(j-tj);if(d<bd){bd=d;best=j*NX+i}}if(best<0)return null;s=best}
- f=new Int16Array(NX*NY).fill(-1);const q=new Int32Array(NX*NY);let h=0,t=0;f[s]=0;q[t++]=s;
- while(h<t){const c=q[h++],ci=c%NX,cj=(c/NX)|0,d=f[c]+1;for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){if(!di&&!dj)continue;const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=NX||nj>=NY)continue;const n=nj*NX+ni;if(f[n]>=0||MS.NAV[n])continue;if(di&&dj&&(MS.NAV[cj*NX+ni]||MS.NAV[nj*NX+ci]))continue;f[n]=d;q[t++]=n}}
- if(NF.size>40)NF.clear();NF.set(key,f);return f}
-export function navStep(a,tx,ty){if(!MS.NAV||MS.NAVv!==MS.CV||(MS.NAVn!==MS.cover.length&&MS.G.t-MS.NAVt>.7)){navBuild();MS.NAVt=MS.G.t}const f=navField(tx,ty);if(!f)return[tx,ty];
- const ci=clamp(Math.floor(a.x/NC),0,NX-1),cj=clamp(Math.floor(a.y/NC),0,NY-1);let bv=f[cj*NX+ci],bi=ci,bj=cj;if(bv<0)bv=1e9;
- for(let dj=-1;dj<=1;dj++)for(let di=-1;di<=1;di++){const ni=ci+di,nj=cj+dj;if(ni<0||nj<0||ni>=NX||nj>=NY)continue;const v=f[nj*NX+ni];if(v>=0&&v<bv){bv=v;bi=ni;bj=nj}}
- if(bi===ci&&bj===cj)return[tx,ty];return[bi*NC+NC/2,bj*NC+NC/2]}
 /* AI shopping: random gun, but what it can afford follows its money; leftovers go to armor, grenades and medical items */
 export function aiBuy(a){const own=ownGun(a);let g=null;const cash=a.cash||0;
  if(!a.buy.gun||Math.random()<.15){const cl=Object.keys(GP).filter(c=>GP[c]<=cash);
@@ -48,38 +39,49 @@ export function aiWeapon(a,tgt,d,dt){const A=a.ai,pr=a.slots[0],sc=a.slots[1];A.
   }else if(a.cur===1&&pr.mag>0&&ok(pr))want=0;
  }
  if(want!==a.cur&&a.slots[want]){swapTo(a,want);A.wt=.9}}
-export function ai(a,dt){if(a.dead)return;const A=a.ai;A.k+=dt;let g=gun(a);const pr=a.slots[0],sc=a.slots[1];
- const emp=x=>x&&!x.melee&&total(x)<=0;
- // treat
+/* ---- one bot, one frame. The stages run in this order, and the order is part of the rules (it fixes who draws which random number). ---- */
+const GO={x:0,y:0,fire:0};   /* where to walk and whether to pull the trigger; refilled for every bot, every frame */
+/* 1. treat wounds after a quiet moment, spend a killstreak */
+function aiUpkeep(a,dt){const A=a.ai;
  if(!a.use&&MS.G.t-a.lastHit>1.6){if((a.st.hb||a.hp<a.mhp*.5||a.st.fx&&Math.random()<.02||a.st.lb&&Math.random()<.03))autoTreat(a)}
- if(a.ksq&&a.ksq.length){A.ks=(A.ks===undefined?rnd(3,7):A.ks)-dt;if(A.ks<=0){A.ks=rnd(3,6);const t0=A.lastT;if(!KS[a.ksq[0]].t||(t0&&!t0.dead))useStreak(a)}}
- const enemies=foes(a);let tgt=null,bd=1e9;
- a.alert=Math.max(0,(a.alert||0)-dt);const fv=fovOf(a),fvL=MS.G.night?fovOf(a,true):fv;for(const o of enemies){let d=hyp(o.x-a.x,o.y-a.y);const fq=(MS.G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)?1.25:1);if(d>det*(MS.G.jam[a.team]>MS.G.t?.6:1))continue;if(!ray(a.x,a.y,o.x,o.y,true))continue;if(a.blind>0)continue;if(!(a.alert>0)&&!inCone(a,o,fq.fov,Math.min(det,fq.range)))continue;if(d<bd){bd=d;tgt=o}}
- aiWeapon(a,tgt,bd,dt);g=gun(a);
- // scavenging
- let tx=a.x,ty=a.y,want=0;const needAmmo=aiNeed(a)||(!pr.melee&&total(pr)+(sc?total(sc):0)<(pr.s.mag*1.2));A.state='fight';
- if(needAmmo&&!(tgt&&bd<260)){let best=null,b2=1e9;for(const c of MS.G.crates){const d=hyp(c.x-a.x,c.y-a.y);if(d<b2){b2=d;best=c}}for(const d0 of MS.G.drops){const d=hyp(d0.x-a.x,d0.y-a.y)+60;if(d<b2){b2=d;best=d0}}if(best&&b2<900){tx=best.x;ty=best.y;A.state='scav'}}
- if(tgt){const ang=Math.atan2(tgt.y-a.y,tgt.x-a.x),d=bd;A.seen=(A.seen||0)+dt;A.lastT=tgt;a.ang+=clamp(angd(ang,a.ang),-1,1)*Math.min(1,dt*(g.melee?9:6));
-  if(A.state==='fight'){const w=g.s,ideal=g.melee?28:pr.melee?100:w.c==='sn'?460:w.c==='sg'?120:w.c==='smg'?170:w.c==='hg'?150:250;const dir=(pr.melee&&!g.melee)?(d>100?1:0):d>ideal+40?1:d<ideal-40?-1:0;
-   tx=a.x+Math.cos(ang)*60*dir+Math.cos(ang+Math.PI/2)*Math.sin(A.k*1.3)*60;ty=a.y+Math.sin(ang)*60*dir+Math.sin(ang+Math.PI/2)*Math.sin(A.k*1.3)*60;if(g.melee){tx=tgt.x;ty=tgt.y}
-   const inR=g.melee?d<w.rng+10:d<w.rng*.85;const react=.5+(has(tgt,'cold')?.4:0);a.aimK=has(tgt,'cold')?1.3:1;
-   if(inR&&Math.abs(angd(ang,a.ang))<.14+(w.spr||0)&&A.seen>react&&MS.G.t>3)want=1}
-  // gadgets
-  A.gt=(A.gt||rnd(3,7))-dt;if(A.gt<=0&&d>140&&d<420){A.gt=rnd(5,10);a.tdist=Math.min(d,400);const r=Math.random();if(r<.4&&a.gr.le.n>0&&LE[a.gr.le.k]&&LE[a.gr.le.k].t!=='mine')useLethal(a);else if(r<.7&&a.gr.ta.n>0&&['flash','smoke','stun'].includes(a.gr.ta.k))useTac(a);else if(a.gr.fu.ch>0&&a.gr.fu.cd<=0&&['rage','radar','drone','trophy','cover'].includes(a.gr.fu.k))useField(a)}
- }else{A.seen=0;if(A.state==='fight'){const me=a.team?MS.G.acts.find(o=>!o.team&&o.isP):null;const ally=a.team?null:MS.G.p;let tp=ally&&ally!==a?ally:null;const nearest=enemies.length?enemies.reduce((b,o)=>hyp(o.x-a.x,o.y-a.y)<hyp(b.x-a.x,b.y-a.y)?o:b):null;
-   if(a.team||a===MS.G.p){if(nearest){tx=nearest.x;ty=nearest.y}}else{const dd=tp?hyp(tp.x-a.x,tp.y-a.y):0;if(dd>220&&tp){tx=tp.x+Math.cos(a.idx*2)*90;ty=tp.y+Math.sin(a.idx*2)*90}else if(nearest&&Math.random()<.02){A.wp=nearest}if(A.wp&&dd<=220){tx=A.wp.x;ty=A.wp.y}}
-   const og=MS.G.mode!=='tdm'?objGoal(a):null;if(og){tx=og.x;ty=og.y}
-   const an=Math.atan2(ty-a.y,tx-a.x);if(hyp(tx-a.x,ty-a.y)>15)a.ang+=clamp(angd(an,a.ang),-1,1)*Math.min(1,dt*4)+Math.sin(A.k*1.7)*dt*.9}}
- // reload when safe
+ if(a.ksq&&a.ksq.length){A.ks=(A.ks===undefined?rnd(3,7):A.ks)-dt;if(A.ks<=0){A.ks=rnd(3,6);const t0=A.lastT;if(!KS[a.ksq[0]].t||(t0&&!t0.dead))useStreak(a)}}}
+/* 2. the nearest enemy it can really see: distance, cover, smoke, view cone, light, perks */
+export function aiSee(a,dt,enemies){let tgt=null,bd=1e9;
+ a.alert=Math.max(0,(a.alert||0)-dt);const fv=fovOf(a),fvL=MS.G.night?fovOf(a,true):fv;
+ for(const o of enemies){const d=hyp(o.x-a.x,o.y-a.y);const fq=(MS.G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)?1.25:1);
+  if(d>det*(MS.G.jam[a.team]>MS.G.t?.6:1))continue;if(!ray(a.x,a.y,o.x,o.y,true))continue;if(a.blind>0)continue;if(!(a.alert>0)&&!inCone(a,o,fq.fov,Math.min(det,fq.range)))continue;if(d<bd){bd=d;tgt=o}}
+ return[tgt,bd]}
+/* 3. low on ammunition and not pressed: walk to a crate or a dropped gun */
+function aiScavenge(a,tgt,bd){const A=a.ai,pr=a.slots[0],sc=a.slots[1];const needAmmo=aiNeed(a)||(!pr.melee&&total(pr)+(sc?total(sc):0)<(pr.s.mag*1.2));A.state='fight';
+ if(needAmmo&&!(tgt&&bd<260)){let best=null,b2=1e9;for(const c of MS.G.crates){const d=hyp(c.x-a.x,c.y-a.y);if(d<b2){b2=d;best=c}}for(const d0 of MS.G.drops){const d=hyp(d0.x-a.x,d0.y-a.y)+60;if(d<b2){b2=d;best=d0}}if(best&&b2<900){GO.x=best.x;GO.y=best.y;A.state='scav'}}}
+/* 4a. enemy in sight: turn, keep the range of the weapon, shoot after the reaction time, now and then a gadget */
+function aiFight(a,tgt,d,g,dt){const A=a.ai,pr=a.slots[0],ang=Math.atan2(tgt.y-a.y,tgt.x-a.x);A.seen=(A.seen||0)+dt;A.lastT=tgt;a.ang+=clamp(angd(ang,a.ang),-1,1)*Math.min(1,dt*(g.melee?9:6));
+ if(A.state==='fight'){const w=g.s,ideal=g.melee?28:pr.melee?100:w.c==='sn'?460:w.c==='sg'?120:w.c==='smg'?170:w.c==='hg'?150:250;const dir=(pr.melee&&!g.melee)?(d>100?1:0):d>ideal+40?1:d<ideal-40?-1:0;
+  GO.x=a.x+Math.cos(ang)*60*dir+Math.cos(ang+Math.PI/2)*Math.sin(A.k*1.3)*60;GO.y=a.y+Math.sin(ang)*60*dir+Math.sin(ang+Math.PI/2)*Math.sin(A.k*1.3)*60;if(g.melee){GO.x=tgt.x;GO.y=tgt.y}
+  const inR=g.melee?d<w.rng+10:d<w.rng*.85;const react=.5+(has(tgt,'cold')?.4:0);a.aimK=has(tgt,'cold')?1.3:1;
+  if(inR&&Math.abs(angd(ang,a.ang))<.14+(w.spr||0)&&A.seen>react&&MS.G.t>3)GO.fire=1}
+ A.gt=(A.gt||rnd(3,7))-dt;if(A.gt<=0&&d>140&&d<420){A.gt=rnd(5,10);a.tdist=Math.min(d,400);const r=Math.random();if(r<.4&&a.gr.le.n>0&&LE[a.gr.le.k]&&LE[a.gr.le.k].t!=='mine')useLethal(a);else if(r<.7&&a.gr.ta.n>0&&['flash','smoke','stun'].includes(a.gr.ta.k))useTac(a);else if(a.gr.fu.ch>0&&a.gr.fu.cd<=0&&['rage','radar','drone','trophy','cover'].includes(a.gr.fu.k))useField(a)}}
+/* 4b. nobody in sight: the goal of the mode, else follow the player or look for the nearest enemy */
+function aiRoam(a,enemies,dt){const A=a.ai;A.seen=0;if(A.state!=='fight')return;
+ const p=MS.G.p,tp=a.team||a===p?null:p;const nearest=enemies.length?enemies.reduce((b,o)=>hyp(o.x-a.x,o.y-a.y)<hyp(b.x-a.x,b.y-a.y)?o:b):null;
+ if(a.team||a===p){if(nearest){GO.x=nearest.x;GO.y=nearest.y}}
+ else{const dd=tp?hyp(tp.x-a.x,tp.y-a.y):0;if(dd>220&&tp){GO.x=tp.x+Math.cos(a.idx*2)*90;GO.y=tp.y+Math.sin(a.idx*2)*90}else if(nearest&&Math.random()<.02){A.wp=nearest}if(A.wp&&dd<=220){GO.x=A.wp.x;GO.y=A.wp.y}}
+ const og=MS.G.mode!=='tdm'?objGoal(a):null;if(og){GO.x=og.x;GO.y=og.y}
+ const an=Math.atan2(GO.y-a.y,GO.x-a.x);if(hyp(GO.x-a.x,GO.y-a.y)>15)a.ang+=clamp(angd(an,a.ang),-1,1)*Math.min(1,dt*4)+Math.sin(A.k*1.7)*dt*.9}
+/* 5. reload when safe, fire in bursts */
+function aiTrigger(a,g,tgt,bd,dt){const A=a.ai;
  if(!g.melee&&g.mag<g.s.mag*.3&&g.res>0&&a.rl<=0&&!(tgt&&bd<170))startReload(a);
- if(DEVON&&MS.DF.rlPassive&&a.team===1)want=0;
- if(want){A.burst=(A.burst||0)+dt;if(g.s.auto?(A.burst%1.6<.9):(A.burst%.9<.2||['sn','sg','mk'].includes(g.s.c)))fire(a)}
+ if(DEVON&&MS.DF.rlPassive&&a.team===1)GO.fire=0;
+ if(GO.fire){A.burst=(A.burst||0)+dt;if(g.s.auto?(A.burst%1.6<.9):(A.burst%.9<.2||['sn','sg','mk'].includes(g.s.c)))fire(a)}}
+/* 6. from goal to feet: leave the closing zone, path around cover and fire, get unstuck, wait for a searchlight to pass */
+function aiSteer(a,tgt,dt){const A=a.ai;let tx=GO.x,ty=GO.y;
  if(MS.G.zone&&MS.G.zone.m>0&&outZone(a.x,a.y,60)){tx=W/2;ty=H/2}
  if(hyp(tx-a.x,ty-a.y)>70&&(!ray(a.x,a.y,tx,ty)||ENV.fireLine(a.x,a.y,tx,ty))){const nv=navStep(a,tx,ty);tx=nv[0];ty=nv[1];if(!tgt)a.ang+=clamp(angd(Math.atan2(ty-a.y,tx-a.x),a.ang),-1,1)*Math.min(1,dt*5)}
- // unstick
  const mvd=hyp(a.x-(A.px||0),a.y-(A.py||0));A.sT=(A.sT||0)+dt;if(A.sT>.5){if(mvd<8&&hyp(tx-a.x,ty-a.y)>20){A.det=1.1;A.ds=Math.random()<.5?1:-1}A.px=a.x;A.py=a.y;A.sT=0}
  if(A.det>0){A.det-=dt;const an=Math.atan2(ty-a.y,tx-a.x)+A.ds*1.4;tx=a.x+Math.cos(an)*80;ty=a.y+Math.sin(an)*80}
  if(MS.G.night&&MS.G.night.sl.length&&!tgt){const ux=tx-a.x,uy=ty-a.y,ul=hyp(ux,uy)||1,px=a.x+ux/ul*60,py=a.y+uy/ul*60;if(!slBeam(a.x,a.y)&&slBeam(px,py)){A.slw=(A.slw||0)+dt;if(A.slw<2.5){tx=a.x;ty=a.y}}else if(!slBeam(px,py))A.slw=0}
  const dx=tx-a.x,dy=ty-a.y,d=hyp(dx,dy)||1;const sp=140*mvMul(a)*.95;if(d>8){a.vx=dx/d*sp;a.vy=dy/d*sp}else a.vx=a.vy=0}
+export function ai(a,dt){if(a.dead)return;a.ai.k+=dt;aiUpkeep(a,dt);const enemies=foes(a),[tgt,bd]=aiSee(a,dt,enemies);aiWeapon(a,tgt,bd,dt);const g=gun(a);
+ GO.x=a.x;GO.y=a.y;GO.fire=0;aiScavenge(a,tgt,bd);if(tgt)aiFight(a,tgt,bd,g,dt);else aiRoam(a,enemies,dt);aiTrigger(a,g,tgt,bd,dt);aiSteer(a,tgt,dt)}
 /* ================= movement & update ================= */
 export const WEIGHT=a=>{const w=gun(a).s;return (has(a,'light')?1.04:(w.mv||1))*(a.fx?a.fx.wt:1)};

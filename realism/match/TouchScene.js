@@ -1,5 +1,5 @@
 /* TouchScene — touch controls of the Phaser runtime. On automatically whenever the simulation is in touch mode (RLM_SIM.touch); asleep with keyboard + mouse.
- * It writes ONLY the state the simulation reads: RLM_SIM.TOUCH {mx,my,on, ax,ay,drag, fire, zoom} (consumed by update()/aimTouch in the sim) and calls the sim's own actions.
+ * It writes ONLY the state the simulation reads: RLM_SIM.TOUCH {mx,my,on, ax,ay,drag, fire, zoom} (consumed by update()/aimTouch in the sim) and calls the simulation's commands.
  *   move half : floating stick, any direction
  *   aim half  : drag anywhere outside a button = aim without firing; the fire button can also be dragged to aim while firing
  *   each finger owns one control (claim). compose() derives TOUCH from the live claims, so lifting one finger can never leave another control's value behind.
@@ -54,7 +54,7 @@ export class TouchScene extends Phaser.Scene {
   hit(L, st, x, y) { let best = null, bd = 1e9; for (const k in L.btn) { if (st[k] && !st[k].vis) continue; const b = L.btn[k], d = Math.hypot(x - b.x, y - b.y) - b.r; if (d <= 7 && d < bd) { bd = d; best = k; } } return best; }
   note(s) { this.stat.last = s; this.stat.at = performance.now(); }
   down(p) {
-    this.stat.down++; if (!this.live()) return; if (this.claims.has(p.id)) this.drop(p.id);                                                     // Phaser reuses pointer objects
+    if (!p.wasTouch) return; this.stat.down++; if (!this.live()) return; if (this.claims.has(p.id)) this.drop(p.id);                                                     // Phaser reuses pointer objects
     const st = this.state(); if (!st) return; const L = this.layout(), k = this.hit(L, st, p.x, p.y), c = { k, ptr: p, ox: p.x, oy: p.y, dx: 0, dy: 0, on: 0 };
     if (k) { if (S.opt.hap && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { } } this.claims.set(p.id, c); if (k !== 'fire' && !st[k].dim) this.act(k); this.note(k); }
     else {
@@ -79,11 +79,7 @@ export class TouchScene extends Phaser.Scene {
   reconcile() { let n = 0; for (const [id, c] of this.claims) if (!c.ptr.isDown) { this.drop(id); n++; } if (n) { this.stat.lost += n; this.compose(); } }
   releaseAll(write = true) { this.claims.clear(); if (write) { const T = S.TOUCH; T.mx = T.my = 0; T.fire = 0; T.drag = 0; } }
   act(k) {
-    const G = S.G, p = G && G.p, R = window.__rlm; if (!p || !R) return;
-    switch (k) {
-      case 'reload': R.startReload(p); break; case 'swap': R.swapTo(p, (p.cur + 1) % 3); break; case 'pick': p.wantPick = 1; break; case 'meds': S.WH.on ? R.wheelClose() : R.wheelOpen(); break;
-      case 'ks': R.useStreak(p); break; case 'lethal': R.useLethal(p); break; case 'tac': R.useTac(p); break; case 'field': R.useField(p); break; case 'zoom': S.TOUCH.zoom = S.TOUCH.zoom ? 0 : 1; break; case 'sonar': S.useSonar(p); break;
-    }
+    S.command(k);                                                                                       // button names are command names (native/InputSystem.js)
   }
   /* ---------- draw ---------- */
   text(key, x, y, str, size, color, a, bold) {
