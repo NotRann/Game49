@@ -8,13 +8,13 @@ No other maps' data, weapons, damage, perks or saves were changed. New localStor
 
 ## Layout (2000×1240, single floor; left-right mirror symmetric, N/S deliberately different)
 - Spawns: standard W/E rects (60,420 / 1810,420, 130×400).
-- **Command building** (centre, 320×440): concrete shell, two doors on each of the four sides, internal wood partitions and a pillar, boarded (shoot-through, breakable) wood panels as “windows”.
+- **Command building** (centre, 320×440): concrete shell, two doors on each of the four sides, internal wood partitions and a pillar, **real glass windows** (new material `g`, 12 hp): block movement, shatter on one hit and the round continues, see-through and light passes.
 - **Barracks** ×2 (NW/NE): concrete rooms with 3 doors, internal partition, boarded window.
 - **Motor pool** ×2 (SW/SE): open-fronted walled yard with vehicle blocks (metal cover) — flank route.
 - Fence lines (thin wood/metal) forming alleys, crates, barrels (explosive), **guard towers** N and S (searchlight bases), **generator shed** S-centre (door N).
 - 20 fragile **lamps** (12×12, 30 hp) = light sources, using new material `l` through the existing cover system.
 - Objectives: capture/hardpoint points (560,620) (1000,620) (1440,620); S&D sites (1000,215) north tower yard and (1000,1030) south generator yard. Points and sites verified outside cover.
-- Not implemented: multiple elevations (engine is single-plane); true glass windows (boarded wood panels used instead).
+- Not implemented: multiple elevations (engine is single-plane; see limitations).
 
 ## Visibility mechanics (sim level, shared by player and AI)
 - Night = `fovOf` dark rules always on: without NVG range ×0.42 (≈344 px) and FOV ×0.72; with NVG ×0.70 (≈574 px) and ×0.92.
@@ -39,4 +39,10 @@ Quick Match → map row has “🌙 ด่านเรดาร์ยามค�
 NVG battery on night map 40 s (18 s elsewhere); lamp radius 190; emergency 150; exit 60; lit threshold 0.35; washout recovery 0.5/s; searchlight length/period/arc as above; darkness alpha 0.90.
 
 ## Known limitations
-Single floor; no real windows; AI does not avoid searchlights; fire does no damage; legacy (production) NVG view lacks bloom sprites and fade-in; Phaser NVG is opt-in runtime only; sound for alarm/generator not added.
+Single floor: a real second floor needs engine support (a floor id per actor/bullet/cover, stairs, per-floor vision, navigation and minimap) — a separate engine task, not a map change. Fire does no damage. Legacy (production) NVG view lacks bloom sprites and fade-in; the Phaser NVG look is in the opt-in runtime.
+
+## Added after review (follow-up commit)
+- Glass windows (barracks north wall, command-building side walls): 4 per map.
+- AI avoids stepping into a searchlight beam: if not engaged it holds up to 2.5 s before crossing (never freezes). Measured over 85–120 s dom/hp: max hold 2.43 s, no stalls.
+- Sounds `glass`, `lamp` (breaking), `pwr` (generator destroyed), `alarm` (emergency variant, every 2.4 s, positional at the command building), in the legacy synth and in Audio v2. Nobody has listened to them; offline renders are non-silent and unclipped.
+- **Bug found and fixed while testing:** the searchlight origin sat inside the tower's cover rectangle, so the beam's line-of-sight test always failed and beams lit nobody — the first version of the Searchlight variant was visual only. Origins moved outside the towers: a target in the beam now gets light 1.0 and NVG washout 0.9, and shooting the beam head turns it off.

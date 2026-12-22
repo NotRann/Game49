@@ -17,6 +17,15 @@
 | Generator destroyed via `dmgCover`: power 0, lamp light 0.84 → 0 | pass |
 | Seeded legacy-vs-Phaser parity after changes: tdm/yard 8 s, sd/ware 8 s | PASS 8/8, 8/8 (existing maps unaffected) |
 | Parent→child `start{cfg:{map:'night',nv:'blackout'}}` into `realism.html?v=27` | variant applied |
+## Follow-up tests (glass, beams, AI, sound)
+| Test | Result |
+|---|---|
+| Glass: line of sight passes, a shot shatters it and the round continues | pass |
+| Beam hit: target in beam light 1.0, outside 0, NVG washout 0.9, beam head destroyed → beam off | pass (this test exposed the beam-origin bug) |
+| AI beam avoidance, dom 85 s / hp 120 s: holds occurred, max 2.43 s, bots still scored (dom 120:92) | pass; 0 holds in the no-beam variant |
+| New sounds, offline render peak 0.15–0.59, none silent | pass; not listened to |
+| 8 modes on the search variant after changes: connected, no errors; parity tdm/yard 6 s | pass |
+
 ## Browser / UI
 - Screenshots (docs/realism/night_*.png): std, NVG (Phaser), NVG (legacy), NVG washout, searchlight, blackout, emergency, damaged, mobile selection screen.
 - Quick Match UI at 390 px and 1280 px: map button, 5 variant chips, preview image load; no horizontal overflow; variant persisted in `rlmNightVar`; `__OPM` carried `map:'night', nv:'emerg'` at launch (that object is cleared by existing parent code afterwards for every map — pre-existing; end-to-end click-through from the menu into a running night match was **not** tested).
