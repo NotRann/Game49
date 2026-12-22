@@ -1,9 +1,8 @@
 /* Realism native simulation. WorldSystem: map, collision queries, light and events. No page, canvas or sound access: it announces through events.js. */
 import { MS } from './state.js';
 import { hurt } from './CombatSystem.js';
-import { vis } from './PlayerSystem.js';
-import { fire, gun } from './WeaponSystem.js';
-import { ENV, FLOORS, H, MAPS, NT, NVARS, QNV, VAR, W, ZMAX, cv, hyp, kx } from './data.js';
+import { gun } from './WeaponSystem.js';
+import { ENV, FLOORS, H, MAPS, NT, NVARS, QNV, VAR, W, ZMAX, hyp } from './data.js';
 import { emit } from './events.js';
 import { R, angd, clamp, rnd } from './util.js';
 
@@ -90,8 +89,6 @@ export function nvExposure(a){let e=a.flash>0?1:0;const N=MS.G.night;
 export function nightStep(dt){const N=MS.G.night;if(N.alarm){N.al=(N.al==null?0:N.al)-dt;if(N.al<=0){N.al=2.4;emit('sound','alarm',.45,1000,620)}}N.t-=dt;const tick=N.t<=0;if(tick){N.t=NT.tick;for(const a of MS.G.acts)a.lv=a.dead?0:lightAt(a.x,a.y)}
  for(const a of MS.G.acts){if(a.nvg>0&&!a.dead){const e=nvExposure(a);a.nvW=Math.max(Math.max(0,(a.nvW||0)-dt*NT.rec),e)}else if(a.nvW)a.nvW=Math.max(0,a.nvW-dt*NT.rec)}}
 export function nightLamp(c){MS.G.fx.push({x:c.x+6,y:c.y+6,t:.25,k:'spark'});emit('sound','lamp',.8,c.x+6,c.y+6)}
-export function nightHoles(kx,L){const N=MS.G.night;for(const l of N.L){if(!nOn(l))continue;L(l.x,l.y,l.r,l.pulse?.8:.88)}
- for(const s of N.sl){if(!slOn(s))continue;const a=slAng(s),g=kx.createRadialGradient(s.x,s.y,20,s.x,s.y,NT.slLen);g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,.35)');kx.fillStyle=g;kx.beginPath();kx.moveTo(s.x,s.y);kx.arc(s.x,s.y,NT.slLen,a-NT.slHalf,a+NT.slHalf);kx.closePath();kx.fill()}}
 export function traceTick(dt){
  for(let i=MS.G.pings.length-1;i>=0;i--){MS.G.pings[i].t-=dt;if(MS.G.pings[i].t<=0)MS.G.pings.splice(i,1)}
  for(let i=MS.G.prints.length-1;i>=0;i--){MS.G.prints[i].t-=dt;if(MS.G.prints[i].t<=0)MS.G.prints.splice(i,1)}}

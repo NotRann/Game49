@@ -1,6 +1,5 @@
 /* Realism native simulation. DestructionSystem: cover damage and its consequences. No page, canvas or sound access: it announces through events.js. */
 import { MS } from './state.js';
-import { cx, cy } from './EquipmentSystem.js';
 import { explode } from './ProjectileSystem.js';
 import { nightLamp } from './WorldSystem.js';
 import { ENV, hyp } from './data.js';

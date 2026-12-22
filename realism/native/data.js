@@ -1,19 +1,16 @@
-/* Realism native simulation. Static tables, canvases and the starting values of the match state. Evaluated before anything runs. */
+/* Realism native simulation. Static tables and the starting values of the match state. Evaluated before anything runs. No page access, so the rules also run without a browser. */
 import { MS } from './state.js';
-import { readDF } from './match.js';
-import { $, PICK, R, _wrap, mqOK, ring, seg } from './util.js';
+import { PICK, R, mqOK, ring, seg } from './util.js';
 
+export function readDF(){if(!DEVON)return;try{MS.DF=JSON.parse(localStorage.getItem('devFlags')||'{}')||{}}catch(e){MS.DF={}}}
 if(!window.OPX_DATA)throw new Error('OPX_DATA missing');
 export const D=window.OPX_DATA;
-export const cv=$('cv');
-export const ctx=cv.getContext('2d');
 export const hyp=Math.hypot;
 export const DEVON=(()=>{try{return localStorage.getItem('dev')==='1'}catch(e){return false}})();
 MS.DF={};
 readDF();
-setInterval(readDF,400);
-MS.touch=/[?&]touch=1/.test(location.search)||(!/[?&]touch=0/.test(location.search)&&(mqOK('(pointer:coarse)')||((navigator.maxTouchPoints||0)>0&&!mqOK('(any-pointer:fine)'))));
-document.body.classList.toggle('touch',MS.touch);
+export const QS=typeof location==='undefined'?'':location.search;
+MS.touch=/[?&]touch=1/.test(QS)||(!/[?&]touch=0/.test(QS)&&(mqOK('(pointer:coarse)')||((navigator.maxTouchPoints||0)>0&&!mqOK('(any-pointer:fine)'))));
 MS.VW=1000;
 MS.VH=620;
 export const W=2000;
@@ -122,7 +119,7 @@ export const MAPS={
 export const ENV=window.RLM_ENV({R,seg,ring,W,H});
 Object.assign(MAPS,ENV.D.maps);
 export const FLOORS={night:['#171d24','#1a2026','#161c20','#1b1f24'],yard:['#1e2730','#232a2c','#1f2a24','#2a2724'],ware:['#1f242b','#26252a','#1c2528','#2a2824'],roof:['#232a31','#1f2630','#2b2a2a','#202b2d'],vill:['#222a22','#2a2620','#1f2a26','#26262c']};
-export const QNV=(new URLSearchParams(location.search)).get('nv')||'';
+export const QNV=(new URLSearchParams(QS)).get('nv')||'';
 /* navigation for bots (grid flood-fill so they walk around walls and through doors) */
 export const NC=40;
 export const NX=Math.ceil(W/NC);
@@ -162,20 +159,6 @@ export const cam={x:0,y:0};
 export const mouse={x:500,y:300,sx:500,sy:300,down:0,rmb:0};
 export const TOUCH={mx:0,my:0,ax:0,ay:0,fire:0,on:0,drag:0,zoom:0};
 export const opt={camLead:0,snd:1,blood:1,light:1,assist:1,auto:1,hap:1,left:0,qauto:1};
-export const dec=document.createElement('canvas');
-dec.width=W;
-dec.height=H;
-export const dctx=dec.getContext('2d');
-export const RLMD={dec:1,cdec:1};
-_wrap(dctx,'dec');
-export const fogC=document.createElement('canvas');
-fogC.width=MS.VW;
-fogC.height=MS.VH;
-export const fog=fogC.getContext('2d');
-export const dark=document.createElement('canvas');
-dark.width=MS.VW;
-dark.height=MS.VH;
-export const kx=dark.getContext('2d');
 export const IMG={};
 MS.PICKS=(()=>{try{return JSON.parse(localStorage.getItem('rlmPerks'))}catch(e){return null}})();
 if(!Array.isArray(MS.PICKS)||MS.PICKS.length!==3)MS.PICKS=PERKS.map(L=>PICK(L)[0]);
@@ -190,11 +173,6 @@ export const SNDG=new Set(['shot','sil','rlout','rlin','bolt','pump','shell','sw
 export const SNDU=new Set(['click','buy','kill','hit','head','hurt','hb','ring']);
 /* ===== shell casings: eject while firing, land on the floor and stay until the cap is reached ===== */
 export const CASMAX=700;
-export const cdec=document.createElement('canvas');
-cdec.width=W;
-cdec.height=H;
-export const cctx=cdec.getContext('2d');
-_wrap(cctx,'cdec');
 MS.CASF=[];
 /* ================= vision (field of view) ================= */
 export const NEAR=95;
@@ -209,7 +187,6 @@ export const NT={bat:40,lampR:190,emR:150,exitR:60,lit:.35,nvRange:.7,noNv:.42,n
 export const NVARS={std:{n:'Standard Night'},blackout:{n:'Blackout'},emerg:{n:'Emergency'},search:{n:'Searchlight'},damaged:{n:'Combat Damaged'}};
 MS.NVGR=null;
 /* ================= HUD ================= */
-export const xh=$('xh');
 MS._h='';
 MS._g='';
 MS._m='';

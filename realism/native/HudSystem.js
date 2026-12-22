@@ -1,10 +1,11 @@
 /* Realism native simulation. HudSystem. */
-import { objHud } from './ObjectiveHud.js';
 import { MS } from './state.js';
 import { autoTreat, startUse } from './CombatSystem.js';
+import { objHud } from './ObjectiveHud.js';
 import { has } from './PlayerSystem.js';
 import { bloomOf, gun } from './WeaponSystem.js';
-import { ENV, FU, HB, HUDP, IC, KS, LE, MEDN, MEDORD, MEDS, PERKS, TA, TOUCH, UNL, W, WH, cam, ctx, cv, hyp, keys, mouse, opt, xh } from './data.js';
+import { ENV, FU, HB, HUDP, IC, KS, LE, MEDN, MEDORD, MEDS, PERKS, TA, TOUCH, UNL, W, WH, cam, hyp, keys, mouse, opt } from './data.js';
+import { ctx, cv, xh } from './surface.js';
 import { $, clamp, pico, rnd, svgi } from './util.js';
 
 export function feed(t){try{(window.RLM_FEED=window.RLM_FEED||[]).push({t,at:performance.now()});if(window.RLM_FEED.length>20)window.RLM_FEED.shift()}catch(e){}const f=$('feed');const d=document.createElement('div');d.textContent=t;f.appendChild(d);while(f.children.length>3)f.firstChild.remove();setTimeout(()=>d.remove(),4200)}

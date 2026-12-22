@@ -1,14 +1,13 @@
-/* Realism native simulation. PlayerSystem. */
+/* Realism native simulation. PlayerSystem: actors, equipment, spawning, movement, vision. No page, canvas or sound access: it announces through events.js. */
 import { MS } from './state.js';
 import { WEIGHT, ai, aiNeed } from './AISystem.js';
 import { conditionTick } from './CombatSystem.js';
 import { foes, pickKS } from './EquipmentSystem.js';
-import { feed } from './HudSystem.js';
 import { giveSlots } from './ObjectiveSystem.js';
-import { snd } from './SoundSystem.js';
 import { fire, gun, mkGun, mkSpec, reloadTick, total } from './WeaponSystem.js';
 import { freeSpot, inCover, ray } from './WorldSystem.js';
 import { D, DEVON, ENV, FU, H, KS, LE, MAPS, MEDS, NEAR, NT, PERKS, TA, TOUCH, UNL, W, cam, hyp, mouse, opt } from './data.js';
+import { emit } from './events.js';
 import { K, PICK, angd, clamp, firstWp, rnd } from './util.js';
 
 export const has=(a,k)=>{if(!a.pk)return false;const i=a.pk.indexOf(k);if(i<0)return false;const s=PERKS.findIndex((L,si)=>L.some(p=>p[0]===k));return !MS.G||MS.G.t>=UNL[s]||(DEVON&&!!MS.DF.rlPerks)};
@@ -45,8 +44,8 @@ export function seen(p,a){for(const o of MS.G.acts){if(o.team!==p.team||o.dead)c
 export function seen2(p,x,y){const f=fovOf(p);return inCone(p,{x,y},f.fov,f.range)}
 export function mvMul(a){let m=WEIGHT(a)*(a.slow>0?.55:1)*(a.sw>0?.9:1)*(a.st.fx?.7:1)*(a.stim>0?1.3:1)*(a.stun>0?.55:1)*(has(a,'doubletime')?1.1:1)*(a.rage>0?1.15:1)*(a.use?.55:1)*(a.jug>0?.85:1)*(a.isP&&DEVON&&MS.DF.rlFast?1.6:1)*(a.use&&has(a,'tough')?1:1)*(ENV.wet(a.x,a.y)?ENV.WET:1);if(has(a,'rage')&&a.hp<a.mhp*.35)m*=1.1;if(gun(a).melee)m*=1.15;if(a.st.hb||a.st.lb)m*=.97;return m}
 export function move(a,dt){const nx=a.x+a.vx*dt,ny=a.y+a.vy*dt;if(!inCover(nx,a.y,10))a.x=clamp(nx,12,W-12);if(!inCover(a.x,ny,10))a.y=clamp(ny,12,H-12)}
-export function pickup(a){for(let i=MS.G.crates.length-1;i>=0;i--){const c=MS.G.crates[i];if(hyp(c.x-a.x,c.y-a.y)<24){const pr=a.slots[0],sc=a.slots[1];const got=[];if(pr&&!pr.melee&&total(pr)<pr.max){pr.res=Math.min(pr.max-pr.mag,pr.res+pr.s.mag);got.push('กระสุนหลัก')}if(sc&&!sc.melee&&total(sc)<sc.max){sc.res=Math.min(sc.max-sc.mag,sc.res+sc.s.mag);got.push('กระสุนรอง')}a.med.band++;got.push('ผ้าพันแผล');if(c.ks){const k=pickKS();if(a.ksq.length<2){a.ksq.push(k);got.push('สตรีค '+KS[k].n)}else got.push('สตรีคเต็ม')}if(Math.random()<.5){const k=PICK(['tq','splint','pain','ifak']);a.med[k]++;got.push(MEDS[k].n)}a.hp=Math.min(a.mhp,a.hp+15);MS.G.crates.splice(i,1);a.nCrate=(a.nCrate||0)+1;feed((a.isP?'คุณ':a.name)+' เก็บกล่องซัพพลาย · '+got.join(' · '));snd('rl2',.9,a.x,a.y)}}
- for(let i=MS.G.drops.length-1;i>=0;i--){const d=MS.G.drops[i];if(hyp(d.x-a.x,d.y-a.y)<26&&(a.isP?a.wantPick:(aiNeed(a)))){const old=a.slots[0];MS.G.drops.splice(i,1);if(old&&!old.melee&&total(old)>0)MS.G.drops.push({x:a.x,y:a.y,g:{s:old.s,mag:old.mag,res:old.res,max:old.max},life:45});a.slots[0]={s:d.g.s,mag:d.g.mag,res:d.g.res,max:d.g.max};a.sw=.4;a.swMax=.4;a.rl=0;feed((a.isP?'คุณ':a.name)+' หยิบ '+d.g.s.n)}}a.wantPick=0}
+export function pickup(a){for(let i=MS.G.crates.length-1;i>=0;i--){const c=MS.G.crates[i];if(hyp(c.x-a.x,c.y-a.y)<24){const pr=a.slots[0],sc=a.slots[1];const got=[];if(pr&&!pr.melee&&total(pr)<pr.max){pr.res=Math.min(pr.max-pr.mag,pr.res+pr.s.mag);got.push('กระสุนหลัก')}if(sc&&!sc.melee&&total(sc)<sc.max){sc.res=Math.min(sc.max-sc.mag,sc.res+sc.s.mag);got.push('กระสุนรอง')}a.med.band++;got.push('ผ้าพันแผล');if(c.ks){const k=pickKS();if(a.ksq.length<2){a.ksq.push(k);got.push('สตรีค '+KS[k].n)}else got.push('สตรีคเต็ม')}if(Math.random()<.5){const k=PICK(['tq','splint','pain','ifak']);a.med[k]++;got.push(MEDS[k].n)}a.hp=Math.min(a.mhp,a.hp+15);MS.G.crates.splice(i,1);a.nCrate=(a.nCrate||0)+1;emit('feed',(a.isP?'คุณ':a.name)+' เก็บกล่องซัพพลาย · '+got.join(' · '));emit('sound','rl2',.9,a.x,a.y)}}
+ for(let i=MS.G.drops.length-1;i>=0;i--){const d=MS.G.drops[i];if(hyp(d.x-a.x,d.y-a.y)<26&&(a.isP?a.wantPick:(aiNeed(a)))){const old=a.slots[0];MS.G.drops.splice(i,1);if(old&&!old.melee&&total(old)>0)MS.G.drops.push({x:a.x,y:a.y,g:{s:old.s,mag:old.mag,res:old.res,max:old.max},life:45});a.slots[0]={s:d.g.s,mag:d.g.mag,res:d.g.res,max:d.g.max};a.sw=.4;a.swMax=.4;a.rl=0;emit('feed',(a.isP?'คุณ':a.name)+' หยิบ '+d.g.s.n)}}a.wantPick=0}
 export function pickLock(p){const w=gun(p).s,rng=w.melee?70:Math.min(1600,w.spd*w.life*.95);let tg=null,bd=1e9;
  for(const o of foes(p)){const d=hyp(o.x-p.x,o.y-p.y);if(d>rng||!ray(p.x,p.y,o.x,o.y,true))continue;
   if(!w.melee&&(o.x<cam.x-20||o.x>cam.x+MS.VW+20||o.y<cam.y-20||o.y>cam.y+MS.VH+20))continue;
@@ -59,7 +58,7 @@ export function updCam(dt){const p=MS.G.p,sn=['sn','mk'].includes(gun(p).s.c);le
 /* respawn wait; true while the actor must not act this frame */
 export function respawnTick(a,dt){
   if(MS.G.sd&&MS.G.sd.frz>0){a.vx=a.vy=0;return true}
-  if(a.dead){if(MS.G.noResp&&!(MS.G.mode==='ls'&&!a.isP))return true;a.rt-=dt;if(a.rt<=0){if(a.isP&&MS.G.pendKit){a.kit=Object.assign({},a.kit,MS.G.pendKit);a.fx=attFx(a.kit);MS.G.pendKit=null;feed('ชุดอาวุธใหม่พร้อมใช้งาน')}equip(a);spawnPos(a);a.inv=1.5;if(a.isP){cam.x=clamp(a.x-MS.VW/2,0,W-MS.VW);cam.y=clamp(a.y-MS.VH/2,0,H-MS.VH)}}return true}
+  if(a.dead){if(MS.G.noResp&&!(MS.G.mode==='ls'&&!a.isP))return true;a.rt-=dt;if(a.rt<=0){if(a.isP&&MS.G.pendKit){a.kit=Object.assign({},a.kit,MS.G.pendKit);a.fx=attFx(a.kit);MS.G.pendKit=null;emit('feed','ชุดอาวุธใหม่พร้อมใช้งาน')}equip(a);spawnPos(a);a.inv=1.5;if(a.isP){cam.x=clamp(a.x-MS.VW/2,0,W-MS.VW);cam.y=clamp(a.y-MS.VH/2,0,H-MS.VH)}}return true}
   
   return false}
 /* fire-rate, burst and effect timers of one actor */

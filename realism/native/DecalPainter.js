@@ -1,7 +1,8 @@
 /* Realism native simulation. Paints permanent marks (ground pattern, rubble, blood) on the decal canvas. */
 import { MS } from './state.js';
 import { sr, sri } from './WorldSystem.js';
-import { ENV, H, MAT, W, dctx, opt } from './data.js';
+import { ENV, H, MAT, W, opt } from './data.js';
+import { cctx, dctx } from './surface.js';
 import { rnd } from './util.js';
 
 export function decorMap(){if(!MS.DECOR)return;const sv=MS.SEED;MS.SEED=MS.DECOR.seed;const k=MS.DECOR.k,d=dctx;d.save();
@@ -17,3 +18,7 @@ export function paintRubble(c){const M=MAT[c.mat]||MAT.t;dctx.fillStyle='rgba(16
 /* permanent marks on the ground canvas. Fired by events; decides nothing. */
 export function repaintMap(){dctx.clearRect(0,0,W,H);decorMap();ENV.ground(dctx,MS.MAPD)}
 export function paintBlood(b){if(opt.blood){dctx.fillStyle='rgba(110,8,10,.5)';dctx.beginPath();dctx.arc(b.x,b.y,b.r,0,7);dctx.fill()}}
+export function casDraw(c){cctx.save();cctx.translate(c.x,c.y);cctx.rotate(c.r);cctx.fillStyle='rgba(0,0,0,.35)';cctx.fillRect(-c.l/2+.8,-c.w/2+.8,c.l,c.w);cctx.fillStyle=c.col;cctx.fillRect(-c.l/2,-c.w/2,c.l,c.w);cctx.fillStyle='rgba(255,255,255,.35)';cctx.fillRect(-c.l/2,-c.w/2,c.l,Math.max(.6,c.w*.28));cctx.restore()}
+export function clearCasings(){cctx.clearRect(0,0,W,H)}
+export function paintDrip(a){if(opt.blood){dctx.fillStyle='rgba(120,10,12,.5)';dctx.beginPath();dctx.arc(a.x,a.y,rnd(1.5,3),0,7);dctx.fill()}}
+export function paintPool(o){if(opt.blood)for(let i=0;i<22;i++){dctx.fillStyle='rgba(120,10,12,.55)';dctx.beginPath();dctx.arc(o.x+rnd(-16,16),o.y+rnd(-16,16),rnd(2,6),0,7);dctx.fill()}}

@@ -1,8 +1,8 @@
 # Realism: Phaser migration matrix
 
-First measured at commit ec28d2d (2026-12-22); updated the same day after step 1.
+First measured at commit ec28d2d (2026-12-22); updated the same day after step 3.
 
-**Status: steps 1 and 2 of 6 done. The Phaser build no longer loads the extracted legacy simulation. The old engine is still the production default.**
+**Status: steps 1 to 3 of 6 done. The Phaser build no longer loads the extracted legacy simulation. The old engine is still the production default.**
 
 What step 1 changed: see `REALISM_PHASER_NATIVE_ARCHITECTURE.md`. In the table below, "Legacy" now means *the rules were moved unchanged into the named module of `realism/native/`, and still need the native work in the last column*.
 
@@ -44,7 +44,7 @@ Each step must keep seeded matches identical to the old build, frame by frame, b
 
 1. **State and modules. DONE.** One `MatchState` object holds the 44 changing values; constants are exported from their modules. The simulation generator is retired.
 2. **World, Destruction, Objective. DONE.** These modules have no page, canvas or sound access; they announce through `events.js`. Drawing moved to `DecalPainter.js`, the objective display and buy menu to `ObjectiveHud.js`. Checked again: 80 / 80 and 41 / 41 identical.
-3. **Weapon, Projectile, Combat, Equipment.** `update` is already split into 19 ordered steps.
+3. **Weapon, Projectile, Combat, Equipment, Player. DONE.** No page, canvas or sound access; a match runs in plain Node. Checked again: 80 / 80, 41 / 41, and 10 / 10 with a scripted player.
 4. **AI**, then **Input** and **Progression**.
 5. **HUD, menus, audio** become default in the Phaser build.
 6. **Validation**, then the default switch. Old engine kept for rollback.
@@ -53,7 +53,9 @@ Each step must keep seeded matches identical to the old build, frame by frame, b
 | Test | Covers | Last result |
 |---|---|---|
 | `map_sweep.py 30 11 3 all` | 10 maps x 8 modes, every frame, 30 s | 80 / 80 identical |
-| `map_sweep.py 60 9 3 vars` | 41 variants (30 s after step 1, 60 s before it) | 41 / 41 identical |
+| `PLAY=1 map_sweep.py 60 11 3 ...` | scripted player, every gear item, one match per map | 10 / 10 identical |
+| `sim_test.mjs` | rules in plain Node | 76 checks, 0 failed, 2 known faults |
+| `map_sweep.py 30 9 3 vars` | 41 variants, 30 s | 41 / 41 identical |
 | `mobile_input_test.py` | touch and desktop input, emulated | 54 / 54 |
 | `launch_roundtrip.py` | launch, forced end, reward, exit | pass |
 

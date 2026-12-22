@@ -1,0 +1,30 @@
+/* Realism native simulation. Everything that needs a page: canvases and page elements shared by painters, HUD and the Phaser scenes. Rule modules never import this. */
+import { MS } from './state.js';
+import { H, W, readDF } from './data.js';
+import { $ } from './util.js';
+
+export const _wrap=(c,k)=>{for(const m of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage','fillText']){const f=c[m];c[m]=function(){RLMD[k]=1;return f.apply(this,arguments)}}};
+export const cv=$('cv');
+export const ctx=cv.getContext('2d');
+setInterval(readDF,400);
+document.body.classList.toggle('touch',MS.touch);
+export const dec=document.createElement('canvas');
+dec.width=W;
+dec.height=H;
+export const dctx=dec.getContext('2d');
+export const RLMD={dec:1,cdec:1};
+_wrap(dctx,'dec');
+export const fogC=document.createElement('canvas');
+fogC.width=MS.VW;
+fogC.height=MS.VH;
+export const fog=fogC.getContext('2d');
+export const dark=document.createElement('canvas');
+dark.width=MS.VW;
+dark.height=MS.VH;
+export const kx=dark.getContext('2d');
+export const cdec=document.createElement('canvas');
+cdec.width=W;
+cdec.height=H;
+export const cctx=cdec.getContext('2d');
+_wrap(cctx,'cdec');
+export const xh=$('xh');

@@ -6,7 +6,6 @@ import { snd } from './SoundSystem.js';
 import { gun } from './WeaponSystem.js';
 import { bar } from './WorldSystem.js';
 import { D, GCN, GGL, GP, MODEN, SHOP } from './data.js';
-import { on } from './events.js';
 import { $, K } from './util.js';
 
 export function modeHud(){const M=MS.G.mode;$('mode').textContent='OPERATION · '+MODEN[M];$('lim').textContent=M==='tdm'?'ถึง '+MS.G.lim+' คิล':M==='dom'||M==='hp'?'ถึง '+MS.G.lim+' แต้ม':M==='kc'?'ถึง '+MS.G.lim+' ป้าย':M==='gg'?'ไต่ '+MS.G.lim+' ขั้น':M==='ffa'?'ถึง '+MS.G.lim+' คิล':M==='ls'?'ไม่จำกัด · ตายคือจบ':'ชนะ '+MS.G.lim+' รอบ';

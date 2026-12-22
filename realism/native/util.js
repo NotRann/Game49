@@ -1,5 +1,5 @@
 /* Realism native simulation. Small helpers. */
-import { D, IC, IMG, MAT, RLMD, WBY, opt } from './data.js';
+import { D, IC, IMG, MAT, WBY, opt } from './data.js';
 
 export const $=id=>document.getElementById(id);
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -19,7 +19,6 @@ export function seg(L,hor,fixed,a,b,t,m,gaps){let cur=a;const gs=(gaps||[]).slic
  if(b>cur)hor?R(L,cur,fixed,b-cur,t,m):R(L,fixed,cur,t,b-cur,m)}
 export function ring(L,x,y,w,h,t,m,g){g=g||{};seg(L,1,y,x,x+w,t,m,g.t);seg(L,1,y+h-t,x,x+w,t,m,g.b);seg(L,0,x,y+t,y+h-t,t,m,g.l);seg(L,0,x+w-t,y+t,y+h-t,t,m,g.r)}
 export const vib=n=>{if(opt.hap&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
-export const _wrap=(c,k)=>{for(const m of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage','fillText']){const f=c[m];c[m]=function(){RLMD[k]=1;return f.apply(this,arguments)}}};
 export const img=src=>{if(!src)return null;if(IMG[src])return IMG[src];const i=new Image();i.src=src;IMG[src]=i;return i};
 /* ================= config ================= */
 export const isMe=k=>{const w=WBY[k];return w&&w[2]==='me'};

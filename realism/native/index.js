@@ -1,32 +1,36 @@
 /* Realism native simulation. Entry: event listeners, parent messages and the interface the Phaser scenes use. */
-import { MS } from './state.js';
 import './data.js';
+import './surface.js';
+import { MS } from './state.js';
 import { navBuild, navField, navStep } from './AISystem.js';
 import { autoTreat, hurt, kill, startUse } from './CombatSystem.js';
+import { casDraw, clearCasings, paintBlood, paintDrip, paintPool, paintRubble, repaintMap } from './DecalPainter.js';
 import { dmgCover } from './DestructionSystem.js';
 import { foes, useField, useLethal, useSonar, useStreak, useTac, winkTick } from './EquipmentSystem.js';
-import { drawPerks, hudApply, hudCyc, medNeed, medWhy, mini, pClose, pOpen, showPerks, wheelAt, wheelBuild, wheelClose, wheelOpen, wheelPick } from './HudSystem.js';
+import { alertT, drawPerks, feed, hud, hudApply, hudCyc, medNeed, medWhy, mini, pClose, pOpen, showPerks, wheelAt, wheelBuild, wheelClose, wheelOpen, wheelPick } from './HudSystem.js';
 import { inputReset, kbBuild, kbClose, kbOpen, kbSave, kbUI, kc, setTouch, toW } from './InputSystem.js';
+import { fadeFlash, flash, hitMarker, showResult, vignette } from './MatchHud.js';
+import { nightHoles } from './NightMask.js';
+import { buyUI, modeHud, objHud } from './ObjectiveHud.js';
 import { modeInit, sdEnd } from './ObjectiveSystem.js';
 import { attFx, equip, fovOf, has, pickLock, seen, seen2 } from './PlayerSystem.js';
-import { ac } from './SoundSystem.js';
+import { ac, snd } from './SoundSystem.js';
 import { ejectCase, fire, gun, laserOn, mkSpec, startReload, swapTo, toggleFM } from './WeaponSystem.js';
-import { castRay, coverAt, freeSpot, lightAt, loadMap, nOn, nightHoles, nightInit, ray, slAng, slBeam, slHit, slOn, visPath } from './WorldSystem.js';
-import { ART, DEVON, ENV, FU, GGL, H, HUDP, KACT, KS, LE, MAPS, MAT, MEDS, MODEN, NEAR, NT, PERKS, RLMD, TA, TOUCH, UNL, VAR, W, WH, cam, cdec, cv, dark, dec, fog, fogC, hyp, keys, kx, mouse, opt } from './data.js';
-import { demoCfg, devCmd, newGame, play, size, start, step } from './match.js';
-import { PICK, clamp, img, mqOK, svgi } from './util.js';
+import { castRay, coverAt, freeSpot, lightAt, loadMap, nOn, nightInit, ray, slAng, slBeam, slHit, slOn, visPath } from './WorldSystem.js';
+import { ART, DEVON, ENV, FU, GGL, H, HUDP, KACT, KS, LE, MAPS, MAT, MEDS, MODEN, NEAR, NT, PERKS, TA, TOUCH, UNL, VAR, W, WH, cam, hyp, keys, mouse, opt } from './data.js';
 import { on } from './events.js';
-import { alertT, feed } from './HudSystem.js';
-import { snd } from './SoundSystem.js';
-import { $ } from './util.js';
-import { buyUI, modeHud, objHud } from './ObjectiveHud.js';
-import { paintBlood, paintRubble, repaintMap } from './DecalPainter.js';
+import { play, size, start, step } from './loop.js';
+import { demoCfg, devCmd, newGame } from './match.js';
+import { RLMD, cdec, cv, dark, dec, fog, fogC, kx } from './surface.js';
+import { $, PICK, clamp, img, mqOK, svgi, vib } from './util.js';
 
 /* who listens to the rule systems */
 on('alert', alertT); on('feed', feed); on('sound', snd);
 on('cover:destroyed', paintRubble); on('blood:landed', paintBlood); on('map:repaint', repaintMap);
 on('mode:chosen', (m) => { const b = $('pLd'); if (b) b.style.display = m === 'gg' || m === 'ls' || m === 'sd' ? 'none' : ''; });
-on('mode:ready', modeHud); on('objective:changed', objHud); on('buy:changed', buyUI);
+on('mode:ready', modeHud); on('match:created', () => { $('feed').innerHTML = ''; }); on('match:over', showResult);
+on('hit:marker', hitMarker); on('hurt:vignette', vignette); on('screen:flash', flash); on('frame:fade', fadeFlash); on('frame:end', hud); on('vibrate', vib);
+on('casing:landed', casDraw); on('casings:clear', clearCasings); on('blood:drip', paintDrip); on('blood:pool', paintPool); on('objective:changed', objHud); on('buy:changed', buyUI);
 on('buy:time', (t) => { const e = $('buyT'); if (e) e.textContent = Math.max(0, Math.ceil(t)); });
 on('buy:closed', () => $('buy').classList.remove('on'));
 
