@@ -1,4 +1,4 @@
-/* Realism AudioSystem v2 — opt-in (`?audio=v2` on realism/play.html). Replaces the legacy snd() synth when active; legacy stays as the fallback.
+/* Realism AudioSystem: the only sound of the Phaser build. native/index.js passes every 'sound' event here.
  *  - ONE AudioContext, created lazily on first sound/gesture, suspended while the tab is hidden.
  *  - Buses (gun / world / ui) read the EXISTING settings opt.vg / opt.vw / opt.vu and opt.snd (no new save keys).
  *  - Voice manager: max concurrent voices (fewer on touch), priorities (player damage/UI never dropped, ricochets/steps first to go),
@@ -76,7 +76,7 @@ export function recipe(k, kind, cls, t, o, lite) {
   return .1;
 }
 class AudioSystem {
-  constructor() { this.on = false; this.c = null; this.voices = []; this.last = {}; this.log = []; this.stat = { played: 0, dropped: 0, stolen: 0, limited: 0, culled: 0, occluded: 0 }; this.rng = mkRng(0x9e3779b9); this.mut = 0; }
+  constructor() { this.c = null; this.voices = []; this.last = {}; this.log = []; this.stat = { played: 0, dropped: 0, stolen: 0, limited: 0, culled: 0, occluded: 0 }; this.rng = mkRng(0x9e3779b9); this.mut = 0; }
   init() {
     if (this.c) return this.c; const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; const c = this.c = new C();
     this.NB = noiseBuf(c, this.rng); this.k = kit(c, this.NB, this.rng); this.k.rng = this.rng;
@@ -87,6 +87,8 @@ class AudioSystem {
     document.addEventListener('visibilitychange', () => { try { document.hidden ? c.suspend() : c.resume(); } catch (e) { } });
     return c;
   }
+  /* browsers start sound only after a tap or key: called when the player deploys */
+  unlock() { const c = this.init(); if (c && c.state === 'suspended') c.resume(); }
   get max() { return S && S.touch ? 14 : 28; }
   vol(b) { const o = S.opt; return (b === 'g' ? o.vg : b === 'u' ? o.vu : o.vw) ?? 1; }
   play(kind, vol = 1, x, y, cls) {

@@ -1,7 +1,6 @@
 /* Realism native simulation. Small helpers. */
 import { D, IC, IMG, MAT, WBY, opt } from './data.js';
 
-export const $=id=>document.getElementById(id);
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const rnd=(a,b)=>a+Math.random()*(b-a);
 export const PICK=a=>a[Math.floor(Math.random()*a.length)];

@@ -4,11 +4,12 @@
  *   aim half  : drag anywhere outside a button = aim without firing; the fire button can also be dragged to aim while firing
  *   each finger owns one control (claim). compose() derives TOUCH from the live claims, so lifting one finger can never leave another control's value behind.
  * Stuck-input guard: every frame, claims whose Phaser pointer is no longer down are dropped, and everything is dropped on blur / app switch / rotation / pause / shutdown. */
+import { RES, take, taken, uiCam } from './UIKit.js';
 const S = window.RLM_SIM, AMB = 0xf2a93b, DEAD = 10;
 export class TouchScene extends Phaser.Scene {
   constructor() { super('Touch'); }
   create() {
-    this.input.topOnly = false; this.g = this.add.graphics().setDepth(1); this.tx = new Map(); this.im = new Map(); this.want = new Set(); this.used = new Set();
+    uiCam(this); this.input.topOnly = false; this.g = this.add.graphics().setDepth(1); this.tx = new Map(); this.im = new Map(); this.want = new Set(); this.used = new Set();
     this.claims = new Map(); this.stat = { down: 0, move: 0, up: 0, last: '', at: 0, lost: 0 }; this.ins = this.readInsets(); this.wasLive = false;
     const I = this.input; I.on('pointerdown', this.down, this); I.on('pointermove', this.move, this); I.on('pointerup', this.up, this); I.on('pointerupoutside', this.up, this); I.on('gameout', this.reconcile, this);
     this.rel = () => this.releaseAll(false); addEventListener('rlm-inputreset', this.rel);
@@ -26,7 +27,7 @@ export class TouchScene extends Phaser.Scene {
   /* ---------- layout: one function for drawing, hit-testing and tests ----------
    * Buttons sit on arcs around the fire button, all inside the aim half. Diameter never below 48 CSS px at 100 % scale. */
   layout() {
-    const W = this.scale.width, H = this.scale.height, HP = S.HUDP || { s: 1, o: 1 }, left = !!S.opt.left, I = this.ins, port = H > W;
+    const W = this.scale.width / RES.k, H = this.scale.height / RES.k, HP = S.HUDP || { s: 1, o: 1 }, left = !!S.opt.left, I = this.ins, port = H > W;
     let u = Math.max(.86, Math.min(1.35, Math.min(W, H) / 390)) * (HP.s || 1); const m = 14;
     const room = (port ? W * .62 : W * .5) - m - (left ? I.l : I.r), tall = H - I.b - I.t - m - 60; u = Math.min(u, room / (port ? 236 : 276), tall / 287, left && !port ? (H - I.t - I.b - 155) / 219 : 9);       // keep the cluster inside its half whatever the saved scale
     const fr = 46 * u, sr = Math.max(24, 27 * u), sx = left ? 1 : -1, fx = left ? I.l + m + fr : W - I.r - m - fr, fy = H - I.b - m - fr - 4;
@@ -50,24 +51,24 @@ export class TouchScene extends Phaser.Scene {
     };
   }
   /* ---------- input ---------- */
-  live() { return !!(S.touch && S.G && S.G.p && S.play()); }
+  live() { return !!(S.touch && S.G && S.G.p && S.play() && !S.ui.buying()); }
   hit(L, st, x, y) { let best = null, bd = 1e9; for (const k in L.btn) { if (st[k] && !st[k].vis) continue; const b = L.btn[k], d = Math.hypot(x - b.x, y - b.y) - b.r; if (d <= 7 && d < bd) { bd = d; best = k; } } return best; }
   note(s) { this.stat.last = s; this.stat.at = performance.now(); }
   down(p) {
-    if (!p.wasTouch) return; this.stat.down++; if (!this.live()) return; if (this.claims.has(p.id)) this.drop(p.id);                                                     // Phaser reuses pointer objects
-    const st = this.state(); if (!st) return; const L = this.layout(), k = this.hit(L, st, p.x, p.y), c = { k, ptr: p, ox: p.x, oy: p.y, dx: 0, dy: 0, on: 0 };
-    if (k) { if (S.opt.hap && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { } } this.claims.set(p.id, c); if (k !== 'fire' && !st[k].dim) this.act(k); this.note(k); }
+    if (!p.wasTouch || taken(p)) return; this.stat.down++; if (!this.live()) return; const px = p.x / RES.k, py = p.y / RES.k; if (window.__rlmHud && __rlmHud.over(px, py)) return; if (this.claims.has(p.id)) this.drop(p.id);                                                     // Phaser reuses pointer objects
+    const st = this.state(); if (!st) return; const L = this.layout(), k = this.hit(L, st, px, py), c = { k, ptr: p, ox: px, oy: py, dx: 0, dy: 0, on: 0 };
+    if (k) { if (S.opt.hap && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { } } this.claims.set(p.id, c); take(p); if (k !== 'fire' && !st[k].dim) this.act(k); this.note(k); }
     else {
-      const In = (z) => p.x >= z.x0 && p.x <= z.x1 && p.y >= z.y0, has = (q) => [...this.claims.values()].some((v) => v.k === q);
-      if (In(L.stickZone) && !has('stick')) c.k = 'stick'; else if (In(L.aimZone) && !has('aim')) c.k = 'aim'; else return; this.claims.set(p.id, c); this.note(c.k);
+      const In = (z) => px >= z.x0 && px <= z.x1 && py >= z.y0, has = (q) => [...this.claims.values()].some((v) => v.k === q);
+      if (In(L.stickZone) && !has('stick')) c.k = 'stick'; else if (In(L.aimZone) && !has('aim')) c.k = 'aim'; else return; this.claims.set(p.id, c); take(p); this.note(c.k);
     }
     this.compose();
   }
   move(p) {
-    const c = this.claims.get(p.id); if (!c) return; this.stat.move++; const L = this.layout();
-    if (c.k === 'stick') { const R = L.stickR; let dx = (p.x - c.ox) / R, dy = (p.y - c.oy) / R; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; c.ox = p.x - dx * R; c.oy = p.y - dy * R; } c.dx = l < .12 ? 0 : dx; c.dy = l < .12 ? 0 : dy; }
-    else if (c.k === 'aim') { const dx = p.x - c.ox, dy = p.y - c.oy, d = Math.hypot(dx, dy); if (d > DEAD) { c.on = 1; c.dx = dx / d; c.dy = dy / d; } if (d > 60) { c.ox = p.x - dx / d * 60; c.oy = p.y - dy / d * 60; } }   // the origin follows, so turning back is immediate
-    else if (c.k === 'fire') { const f = L.btn.fire, dx = p.x - f.x, dy = p.y - f.y, d = Math.hypot(dx, dy); c.on = d > 26 * L.u ? 1 : 0; if (c.on) { c.dx = dx / d; c.dy = dy / d; } } else return;
+    const c = this.claims.get(p.id); if (!c) return; this.stat.move++; const px = p.x / RES.k, py = p.y / RES.k; const L = this.layout();
+    if (c.k === 'stick') { const R = L.stickR; let dx = (px - c.ox) / R, dy = (py - c.oy) / R; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; c.ox = px - dx * R; c.oy = py - dy * R; } c.dx = l < .12 ? 0 : dx; c.dy = l < .12 ? 0 : dy; }
+    else if (c.k === 'aim') { const dx = px - c.ox, dy = py - c.oy, d = Math.hypot(dx, dy); if (d > DEAD) { c.on = 1; c.dx = dx / d; c.dy = dy / d; } if (d > 60) { c.ox = px - dx / d * 60; c.oy = py - dy / d * 60; } }   // the origin follows, so turning back is immediate
+    else if (c.k === 'fire') { const f = L.btn.fire, dx = px - f.x, dy = py - f.y, d = Math.hypot(dx, dy); c.on = d > 26 * L.u ? 1 : 0; if (c.on) { c.dx = dx / d; c.dy = dy / d; } } else return;
     this.compose();
   }
   up(p) { this.stat.up++; if (this.claims.has(p.id)) { this.drop(p.id); this.compose(); } }
@@ -86,9 +87,9 @@ export class TouchScene extends Phaser.Scene {
     let t = this.tx.get(key); if (!t) { t = this.add.text(0, 0, '', { fontFamily: 'Kanit,system-ui,sans-serif' }).setOrigin(.5).setDepth(3).setResolution(Math.min(3, devicePixelRatio || 1)); this.tx.set(key, t); } size = Math.round(size);
     if (t._s !== size || t._c !== color) { t.setStyle({ fontFamily: 'Kanit,system-ui,sans-serif', fontSize: size + 'px', color, fontStyle: bold ? 'bold' : '' }); t._s = size; t._c = color; } if (t._x !== str) { t.setText(str); t._x = str; } t.setPosition(x, y).setAlpha(a).setVisible(true); this.used.add(t);
   }
-  icon(key, name, x, y, size, a) {                                                                      // the game's own line icons (svgi) as textures; three extra glyphs drawn here
+  icon(key, name, x, y, size, a) {                                                                      // the game's own line icons (IC) as textures; three extra glyphs drawn here
     const own = { reload: '<path d="M29 14A11 11 0 1 0 31 22M30 8V15H23"/>', swap: '<path d="M10 15H30M25 10 30 15 25 20M30 26H10M15 21 10 26 15 31"/>', pick: '<path d="M20 8V24M13 18 20 25 27 18M10 31H30"/>', zoom: '<circle cx="18" cy="18" r="9"/><path d="M25 25 32 32M18 13V23M13 18H23"/>' }, tk = 'tc-' + name;
-    if (!this.textures.exists(tk)) { if (this.want.has(tk)) return; this.want.add(tk); const svg = (own[name] ? '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + own[name] + '</svg>' : S.svgi(name, 96)).replace(/ (width|height)="[^"]*"/g, '').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"').replace(/currentColor/g, '#ffffff'), i = new Image(); i.onload = () => { if (this.textures && !this.textures.exists(tk)) this.textures.addImage(tk, i); }; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return; }
+    if (!this.textures.exists(tk)) { if (this.want.has(tk)) return; this.want.add(tk); const svg = ('<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + (own[name] || S.IC[name] || '') + '</svg>').replace(/ (width|height)="[^"]*"/g, '').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"').replace(/currentColor/g, '#ffffff'), i = new Image(); i.onload = () => { if (this.textures && !this.textures.exists(tk)) this.textures.addImage(tk, i); }; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return; }
     let o = this.im.get(key); if (!o) { o = this.add.image(0, 0, tk).setDepth(2); this.im.set(key, o); } if (o.texture.key !== tk) o.setTexture(tk); o.setPosition(x, y).setDisplaySize(size, size).setAlpha(a).setVisible(true); this.used.add(o);
   }
   update() {
@@ -102,7 +103,6 @@ export class TouchScene extends Phaser.Scene {
         this.icon(k, s.ic, b.x, b.y - 5, b.r * 1.05, a); this.text(k + 'l', b.x, b.y + b.r * .56, s.lb, Math.max(10, 10 * u), '#ffffff', a);
         if (s.bd !== '' && s.bd != null) { const bx = b.x + b.r * .72, by = b.y - b.r * .72; g.fillStyle(0x0b0e11, a).fillCircle(bx, by, 10); g.lineStyle(1, AMB, .8 * a).strokeCircle(bx, by, 10); this.text(k + 'b', bx, by, String(s.bd), 11, '#ffd88a', a, 1); }
       }
-      const k2 = (L.left ? 1 : 0) + ':' + (L.port ? Math.round(L.H - L.topY + 10) : 0); if (k2 !== this.hudK) { this.hudK = k2; const b = document.body; b.classList.toggle('tcleft', L.left); b.classList.toggle('tcport', L.port); b.style.setProperty('--tcb', (L.H - L.topY + 10) + 'px'); }   // the DOM panels step aside for the buttons
       const c = held.get('stick'), sx = c ? c.ox : L.home.x, sy = c ? c.oy : L.home.y, f = c ? 1 : .55; g.fillStyle(0x0b0e11, .32 * o * f).fillCircle(sx, sy, L.stickR); g.lineStyle(2, 0xffffff, .5 * o * f).strokeCircle(sx, sy, L.stickR); g.fillStyle(c ? AMB : 0xffffff, (c ? .8 : .4) * o).fillCircle(sx + (c ? c.dx : 0) * L.stickR * .62, sy + (c ? c.dy : 0) * L.stickR * .62, 21 * u);
       const q = held.get('aim'); if (q) { g.lineStyle(1.5, 0xffffff, .35 * o).strokeCircle(q.ox, q.oy, 34); if (q.on) { g.lineStyle(3, AMB, .8 * o).lineBetween(q.ox, q.oy, q.ox + q.dx * 34, q.oy + q.dy * 34); } }
       const F = held.get('fire'); if (F && F.on) { const b = L.btn.fire; g.lineStyle(3, 0xffffff, .6 * o).lineBetween(b.x, b.y, b.x + F.dx * b.r * 1.35, b.y + F.dy * b.r * 1.35); }

@@ -1,54 +1,49 @@
-/* MenuScene — Phaser-native pause menu and match-end summary (opt-in: realism/play.html?menu=phaser).
- * Logic is NOT duplicated: the legacy DOM screens (#sPs, #sEnd) stay in the page, hidden, and remain the single source of truth for state and behaviour.
- * This scene (a) mirrors their text/state every frame, (b) renders a Phaser panel while a screen is open, and (c) activates a control by calling .click()
- * on the matching hidden DOM button, so resume / change loadout / key bindings / HUD size & opacity / exit / play again / back-to-menu behave exactly as before
- * (including the parent postMessage contract).  NOT migrated: perk picker / loadout (#sPk) and key-binding editor (#sKb) — still DOM. */
-const AMB = 0xf2a93b;
-const $ = (id) => document.getElementById(id);
+/* MenuScene: perk selection and options, pause, key bindings, match result. State and actions are in native/UiState.js; this scene lays them out.
+ * Mouse, touch (drag scrolls), and keyboard (arrows or Tab, Enter, Escape) all work. */
+import { Kit, COL, RES, take, uiCam } from './UIKit.js';
+const S = window.RLM_SIM, U = S.ui, UI = U.UI, clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const TOG = [['snd', 'เสียง'], ['blood', 'เลือด'], ['light', 'แสงแฟลช'], ['assist', 'เล็งช่วย'], ['auto', 'ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)'], ['dlock', 'ล็อกเป้าบนคอม (กด L สลับ)'], ['camLead', 'กล้องเลื่อนตามทิศเล็ง (มือถือ)'], ['left', 'มือซ้าย'], ['hap', 'สั่น']], VOL = [['vg', 'เสียงปืน'], ['vw', 'เสียงฉาก'], ['vu', 'เสียงระบบ']];
+const HELP = ['WASD เดิน · เมาส์ เล็งและยิง · เมาส์ขวา ซูม (ซุ่มยิง)', 'R รีโหลด · 1 2 3 หรือล้อเมาส์ เปลี่ยนอาวุธ · Q สลับล่าสุด · E เก็บของ', 'G ระเบิด · T ยุทธวิธี · F สนาม · X สตรีค (เล็งด้วยเมาส์)', 'ล้อรักษา: ค้าง H แล้วเลื่อนเมาส์เลือก ปล่อยเพื่อใช้ · แตะเร็ว = อัตโนมัติ · ทางลัด 4–8'];
 export class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
   create() {
-    this.g = this.add.graphics().setDepth(1); this.tx = new Map(); this.btns = []; this.open = null; this.press = null;
-    this.input.on('pointerdown', (p) => this.down(p)); this.input.on('pointerup', (p) => this.up(p));
-    this.input.on('pointermove', (p) => { this.hov = this.at(p.x, p.y); });
+    uiCam(this); const k = this.k = new Kit(this), r = () => RES.k, I = this.input, on = () => UI.screen; I.on('pointerdown', (p) => { if (on()) take(p), k.down(p.id, p.x / r(), p.y / r()); }); I.on('pointermove', (p) => { if (on()) k.move(p.id, p.x / r(), p.y / r()); }); const up = (p) => { if (on()) k.up(p.id, p.x / r(), p.y / r()); }; I.on('pointerup', up); I.on('pointerupoutside', up); I.on('wheel', (p, o, dx, dy) => { if (on()) k.wheel(dy); });
+    I.keyboard.on('keydown', (e) => { if (U.keyPressed(e.code)) { e.preventDefault(); this.ate = e; return; } if (e.code === 'Escape') { if (!e.repeat) U.escape(); return; } if (UI.screen) k.key(e); }); window.__rlmMenu = this;
   }
-  which() { return $('sEnd') && $('sEnd').classList.contains('on') ? 'end' : $('sPs') && $('sPs').classList.contains('on') ? 'pause' : null; }
-  T(key, x, y, str, size, color, o = {}) {
-    let t = this.tx.get(key); if (!t) { t = this.add.text(0, 0, '', { fontFamily: 'system-ui,sans-serif' }).setDepth(2); this.tx.set(key, t); }
-    if (t._s !== size || t._c !== color || t._b !== !!o.bold || t._w !== o.w) { t.setStyle({ fontFamily: 'system-ui,sans-serif', fontSize: size + 'px', color, fontStyle: o.bold ? 'bold' : '', wordWrap: o.w ? { width: o.w } : undefined, align: o.align || 'left' }); t._s = size; t._c = color; t._b = !!o.bold; t._w = o.w; }
-    if (t._str !== str) { t.setText(str); t._str = str; } t.setOrigin(o.ox == null ? .5 : o.ox, o.oy == null ? 0 : o.oy).setPosition(x, y).setAlpha(o.a == null ? 1 : o.a).setVisible(true); this.used.add(key); return t;
-  }
-  at(x, y) { for (const b of this.btns) if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return b; return null; }
-  down(p) { if (!this.open) return; this.press = this.at(p.x, p.y); }
-  up(p) { if (!this.open) return; const b = this.at(p.x, p.y); if (b && b === this.press) this.fire(b); this.press = null; }
-  fire(b) { const el = $(b.id); if (el) { try { if (navigator.vibrate && window.RLM_SIM && window.RLM_SIM.opt.hap) navigator.vibrate(8); } catch (e) { } el.click(); } }
   update() {
-    this.g.clear(); this.used = new Set(); const w = this.which(); this.btns = [];
-    if (w !== this.open) { this.open = w; this.press = null; document.body.classList.toggle('pm-open', !!w); }
-    if (!w) { this.tx.forEach((t) => t.setVisible(false)); return; }
-    const W = this.scale.width, H = this.scale.height, u = Math.max(.85, Math.min(1.5, Math.min(W, H) / 420)), pw = Math.min(W - 24, 440 * u), cx = W / 2;
-    this.g.fillStyle(0x05070a, .78).fillRect(0, 0, W, H);
-    const items = w === 'pause' ? ['pRs', 'pLd', 'pKb', 'pHs', 'pHo', 'pEx'] : ['eAg', 'eEx'], bh = Math.max(44, 46 * u * .9), gap = 8 * u;
-    const head = w === 'pause' ? 96 * u : 150 * u + (Math.ceil(($('eR') ? $('eR').children.length : 6) / 3)) * 58 * u;
-    const ph = head + items.length * (bh + gap) + 22 * u, py = Math.max(10, (H - ph) / 2), px = cx - pw / 2;
-    this.g.fillStyle(0x0f1317, .97).fillRoundedRect(px, py, pw, ph, 12).lineStyle(1.5, AMB, .5).strokeRoundedRect(px, py, pw, ph, 12);
-    let y = py + 16 * u;
-    if (w === 'pause') {
-      this.T('k', cx, y, 'OPERATION · หยุดเกม', 11 * u, '#f2a93b', { bold: 1 }); this.T('h', cx, y + 18 * u, 'หยุดชั่วคราว', 26 * u, '#f5e9d0', { bold: 1 });
-      const p = document.querySelector('#sPs p'); this.T('n', cx, y + 54 * u, p ? p.textContent : '', 11 * u, '#9ca3af', { w: pw - 30 * u, align: 'center' });
-    } else {
-      this.T('k', cx, y, 'REALISM · สรุปแมตช์', 11 * u, '#f2a93b', { bold: 1 }); this.T('h', cx, y + 18 * u, $('eT').textContent, 24 * u, '#f5e9d0', { bold: 1, w: pw - 30 * u, align: 'center' });
-      const cells = [...($('eR') ? $('eR').children : [])], cw = (pw - 32 * u) / 3, sy = y + 70 * u;
-      cells.forEach((c, i) => { const col = i % 3, row = Math.floor(i / 3), x = px + 16 * u + col * cw, yy = sy + row * 58 * u; this.g.fillStyle(0xffffff, .06).fillRoundedRect(x + 3, yy, cw - 6, 52 * u, 8);
-        const b = c.querySelector('b'), s = c.querySelector('small'); this.T('sv' + i, x + cw / 2, yy + 6 * u, b ? b.textContent : '', 22 * u, '#f5e9d0', { bold: 1 }); this.T('sl' + i, x + cw / 2, yy + 33 * u, s ? s.textContent : '', 11 * u, '#9ca3af'); });
-      this.T('n', cx, sy + Math.ceil(cells.length / 3) * 58 * u + 2, $('eP').textContent, 11 * u, '#9ca3af', { w: pw - 30 * u, align: 'center' });
-    }
-    let by = py + head;
-    items.forEach((id, i) => {
-      const el = $(id); if (!el) return; const b = { id, x: px + 16 * u, y: by, w: pw - 32 * u, h: bh }, pri = el.classList.contains('pri'), on = this.press === b.id || (this.press && this.press.id === id), hv = this.hov && this.hov.id === id;
-      this.btns.push(b); this.g.fillStyle(pri ? AMB : 0xffffff, pri ? (on ? .85 : .95) : (on ? .22 : hv ? .14 : .08)).fillRoundedRect(b.x, b.y, b.w, b.h, 9); this.g.lineStyle(1.5, pri ? AMB : 0xffffff, pri ? 1 : .25).strokeRoundedRect(b.x, b.y, b.w, b.h, 9);
-      this.T('b' + i, cx, b.y + b.h / 2 - 8 * u, el.textContent.trim(), 14 * u, pri ? '#1a1206' : '#f5e9d0', { bold: pri ? 1 : 0, w: b.w - 16 * u, align: 'center' }); by += bh + gap;
-    });
-    this.tx.forEach((t, k) => { if (!this.used.has(k)) t.setVisible(false); });
+    const k = this.k, s = UI.screen; if (s !== this.was) { this.was = s; k.foc = k.press = null; for (const q in k.scroll) k.scroll[q].v = 0; } if (!s || (s === 'end' && !UI.result)) return k.hide(); k.begin(); const W = k.W, H = k.H; k.g.fillStyle(0x07090c, s === 'pause' ? .84 : s === 'end' ? .92 : 1).fillRect(0, 0, W, H); this[s](k, W, H); k.end();
+  }
+  /* full-screen page with a fixed header and footer; returns the scrolling body */
+  page(k, W, H, id, title, sub, content, foot = 64) {
+    const I = k.ins, w = Math.min(980, W - 20 - I.l - I.r), x = I.l + (W - I.l - I.r - w) / 2, top = I.t + (H < 430 ? 46 : 70), bot = foot + I.b; this.pg = { x, w }; const y = k.area(id, x, top, w, H - top - bot, content); k.layer(1); k.g.fillStyle(0x07090c, 1).fillRect(0, 0, W, top - 2).fillRect(0, H - bot, W, bot); k.g.lineStyle(1, COL.amb, .5).lineBetween(x, top - 3, x + w, top - 3);
+    if (H < 430) { const t = k.text('ti', x, I.t + 22, title, 19, COL.txt, { bold: 1 }); k.text('su', x + t.width + 14, I.t + 23, sub, 11.5, COL.mut, { w: w - t.width - 14 }); } else { k.text('ti', x, I.t + 25, title, 24, COL.txt, { bold: 1 }); k.text('su', x, I.t + 51, sub, 13, COL.mut, { w }); } k.layer(0); return { x, y, w, fy: H - bot + 8 };
+  }
+  foot(k, b, items) { k.endArea(); const n = items.length, tw = b.w - (n - 1) * 8, sum = items.reduce((s, q) => s + q.f, 0); let x = b.x; for (const q of items) { const w = tw * q.f / sum; k.button({ id: q.id, x, y: b.fy, w, h: 48, label: q.t, pri: q.pri, act: q.act, size: 15 }); x += w + 8; } }
+  perks(k, W, H) {
+    const I = k.ins, w = Math.min(980, W - 20 - I.l - I.r), cols = w > 620 ? 3 : 1, cw = (w - (cols - 1) * 10 - 8) / cols, ih = 56, PC = cols === 3 ? 1 : w > 460 ? 2 : 1, cell = cols === 3 ? cw : (cw - (PC - 1) * 6) / PC, colH = S.PERKS.map((L) => 34 + Math.ceil(L.length / PC) * (ih + 6)), ph = cols === 3 ? Math.max(...colH) : colH.reduce((a, b) => a + b + 8, 0), oc = w > 760 ? 3 : w > 460 ? 2 : 1, oh = 34 + Math.ceil((TOG.length + 1) / oc) * 50 + Math.ceil(3 / oc) * 54, hh = S.touch ? 0 : 30 + HELP.length * 20;
+    const b = this.page(k, W, H, 'perks', 'เลือกเพิร์ก 3 ช่อง', 'ช่อง 1 ใช้ได้ทันที · ช่อง 2 ที่ ' + clock(S.UNL[1]) + ' · ช่อง 3 ที่ ' + clock(S.UNL[2]) + ' ของแมตช์', ph + oh + hh + 14); let y = b.y;
+    S.PERKS.forEach((L, si) => { const cx = cols === 3 ? b.x + si * (cw + 10) : b.x, cy = cols === 3 ? b.y : y; k.text('h' + si, cx, cy + 17, 'ช่อง ' + (si + 1), 15, COL.ambT, { bold: 1 }); k.text('hs' + si, cx + cw, cy + 18, si ? 'ปลดล็อกที่ ' + clock(S.UNL[si]) : 'ใช้ทันที', 12, COL.mut, { ox: 1 });
+      L.forEach(([id, n, d], i) => { const x = cx + (i % PC) * (cell + 6), yy = cy + 34 + Math.floor(i / PC) * (ih + 6), on = S.PICKS[si] === id, q = k.button({ id: 'pk' + si + id, x, y: yy, w: cell, h: ih, on, act: () => U.pick(si, id) }); if (q.gone) return; k.perk('pi' + si + id, id, x + 28, yy + ih / 2, 40, on ? 'selected' : 'default', 1); k.text('pn' + si + id, x + 54, yy + 16, n, 14, COL.txt, { bold: 1, w: cell - 62 }); k.text('pd' + si + id, x + 54, yy + 38, d, 11.5, COL.mut, { w: cell - 62 }); }); if (cols !== 3) y += colH[si] + 8; });
+    y = b.y + ph + 8; k.text('ot', b.x, y + 14, 'ตั้งค่า', 15, COL.ambT, { bold: 1 }); y += 32; const ow = (b.w - 8 - (oc - 1) * 8) / oc, at = (i) => [b.x + (i % oc) * (ow + 8), y + Math.floor(i / oc) * 50];
+    TOG.forEach(([o, n], i) => { const [x, yy] = at(i), on = !!UI.o[o], q = k.button({ id: 'o' + o, x, y: yy, w: ow, h: 44, act: () => { UI.o[o] = on ? 0 : 1; } }); if (q.gone) return; k.text('on' + o, x + 12, yy + 22, n, 13, COL.txt, { w: ow - 70 }); k.g.fillStyle(on ? COL.amb : 0xffffff, on ? 1 : .2).fillRoundedRect(x + ow - 48, yy + 12, 38, 20, 10); k.g.fillStyle(on ? 0x14100a : 0xffffff, 1).fillCircle(x + ow - (on ? 20 : 38), yy + 22, 7); });
+    { const [x, yy] = at(TOG.length); k.button({ id: 'okb', x, y: yy, w: ow, h: 44, label: 'ตั้งค่าปุ่มลัด', size: 13, act: U.openKeys }); } y += Math.ceil((TOG.length + 1) / oc) * 50 + 4;
+    VOL.forEach(([o, n], i) => { const x = b.x + (i % oc) * (ow + 8), yy = y + Math.floor(i / oc) * 54, v = UI.o[o], q = k.button({ id: 'v' + o, x, y: yy, w: ow, h: 46, val: v / 1.5, act: () => { }, drag: (f) => { UI.o[o] = Math.round(Math.max(0, Math.min(1, f)) * 15) / 10; } }); if (q.gone) return; k.text('vn' + o, x + 12, yy + 15, n, 12.5, COL.txt); k.text('vv' + o, x + ow - 12, yy + 15, Math.round(v * 100) + '%', 12.5, COL.ambT, { ox: 1 }); k.bar(x + 12, yy + 31, ow - 24, 5, v / 1.5, COL.amb); k.g.fillStyle(0xffffff, 1).fillCircle(x + 12 + (ow - 24) * v / 1.5, yy + 33.5, 7); }); y += Math.ceil(3 / oc) * 54;
+    if (!S.touch) HELP.forEach((s, i) => k.text('hp' + i, b.x, y + 20 + i * 20, s, 12, COL.mut, { w: b.w - 8 }));
+    this.foot(k, b, [{ id: 'back', t: 'กลับ', f: 1, act: U.quit }, { id: 'rnd', t: 'สุ่ม', f: 1, act: U.randomPerks }, { id: 'go', t: 'ลงสนาม', f: 2, pri: 1, act: U.deploy }]);
+  }
+  pause(k, W, H) {
+    const I = k.ins, two = H < 470, bw = Math.min(W - 24, two ? 620 : 420), it = [['res', 'เล่นต่อ', U.resume, 1], ['load', 'เปลี่ยนชุดอาวุธ (มีผลตอนเกิดใหม่)', U.changeLoadout], ['keys', 'ตั้งค่าปุ่มลัด', U.openKeys], ['hs', 'ขนาด HUD และปุ่ม ' + Math.round(S.HUDP.s * 100) + '%', () => U.cycleHud('s')], ['ho', 'ความเข้ม HUD และปุ่ม ' + Math.round(S.HUDP.o * 100) + '%', () => U.cycleHud('o')], ['quit', 'ออกจากแมตช์', U.quit]], C = two ? 2 : 1, R = Math.ceil(it.length / C), hh = 84, h = hh + R * 54 + 14, x = (W - bw) / 2, y = Math.max(I.t + 6, (H - h) / 2);
+    k.panel(x, y, bw, h, 1, 12, COL.pnl, .98); k.text('ti', W / 2, y + 28, 'หยุดชั่วคราว', 23, COL.txt, { ox: .5, bold: 1 }); k.text('su', W / 2, y + 58, 'ออกจากแมตช์กลางคันจะไม่ได้รับรางวัลหรือคะแนนยศ', 12.5, COL.mut, { ox: .5, w: bw - 24 }); const cw = (bw - 28 - (C - 1) * 8) / C; it.forEach(([id, t, act, pri], i) => k.button({ id, x: x + 14 + (i % C) * (cw + 8), y: y + hh + Math.floor(i / C) * 54, w: cw, h: 48, label: t, act, pri }));
+    const A = UI.alert, n = performance.now(); if (A && n - A.at < 2200) k.text('al', W / 2, Math.min(H - 14, y + h + 16), A.t, 14, COL.ambT, { ox: .5, bold: 1, w: W - 20 });
+  }
+  keys(k, W, H) {
+    const w = Math.min(980, W - 20 - k.ins.l - k.ins.r), C = w > 620 ? 2 : 1, L = U.keyRows(), b = this.page(k, W, H, 'keys', 'ปุ่มลัด', 'กดที่ช่อง แล้วกดปุ่มใหม่บนคีย์บอร์ด (Esc = ยกเลิก) ถ้าซ้ำกันจะสลับให้', Math.ceil(L.length / C) * 50 + 4), cw = (b.w - 8 - (C - 1) * 8) / C;
+    L.forEach((q, i) => { const x = b.x + (i % C) * (cw + 8), y = b.y + Math.floor(i / C) * 50, r = k.button({ id: 'kb' + q.k, x, y, w: cw, h: 44, on: q.wait, act: () => { UI.keyWait = q.k; } }); if (r.gone) return; k.text('kn' + q.k, x + 12, y + 22, q.n, 13.5, COL.txt, { w: cw - 100 }); k.text('kc' + q.k, x + cw - 12, y + 22, q.wait ? 'กดปุ่ม…' : q.c, 14, q.wait || q.ch ? COL.ambT : COL.mut, { ox: 1, bold: 1 }); });
+    this.foot(k, b, [{ id: 'krs', t: 'คืนค่าเริ่มต้น', f: 1, act: U.clearKeys }, { id: 'kok', t: 'เสร็จ', f: 1, pri: 1, act: U.closeKeys }]);
+  }
+  end(k, W, H) {
+    const r = UI.result, C = H < 430 ? 6 : 3, R = Math.ceil(r.rows.length / C), bw = Math.min(W - 24, C === 6 ? 720 : 480), ch = 66, h = 92 + R * (ch + 8) + 28 + 62, x = (W - bw) / 2, y = Math.max(8, (H - h) / 2), cw = (bw - 28 - (C - 1) * 8) / C; k.panel(x, y, bw, h, 1, 12, COL.pnl, .98); k.text('k', W / 2, y + 22, 'สรุปแมตช์', 13, COL.ambT, { ox: .5, bold: 1 }); k.text('ti', W / 2, y + 54, r.title, 24, COL.txt, { ox: .5, bold: 1, w: bw - 24 });
+    r.rows.forEach(([n, v], i) => { const cx = x + 14 + (i % C) * (cw + 8), cy = y + 86 + Math.floor(i / C) * (ch + 8); k.g.fillStyle(0xffffff, .06).fillRoundedRect(cx, cy, cw, ch, 8); k.text('rv' + i, cx + cw / 2, cy + 25, v, 23, COL.txt, { ox: .5, bold: 1, w: cw - 8 }); k.text('rn' + i, cx + cw / 2, cy + 50, n, 12, COL.mut, { ox: .5, w: cw - 8 }); });
+    k.text('no', W / 2, y + h - 76, r.note, 12, COL.mut, { ox: .5, w: bw - 24 }); const w = (bw - 36) / 2; k.button({ id: 'exit', x: x + 14, y: y + h - 60, w, h: 48, label: 'กลับเมนู', act: U.quit }); k.button({ id: 'again', x: x + 22 + w, y: y + h - 60, w, h: 48, pri: 1, label: 'เล่นอีกครั้ง', act: U.openPerks });
   }
 }

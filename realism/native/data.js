@@ -146,11 +146,8 @@ export const SHOP=[
  {k:'ta',t:'eq',n:'อุปกรณ์ยุทธวิธี',ic:'💨',p:200,d:'+1 ชิ้น (สูงสุด 3)',ok:a=>a.gr.ta.n<3},
  {k:'ammo',t:'eq',n:'แม็กสำรอง',ic:'🔫',p:150,d:'+1 แม็กอาวุธหลัก',ok:a=>{const g=a.slots&&a.slots[0];return !!(g&&!g.melee&&g.res<g.s.mag*6)}},
  ...MEDI.map(m=>({k:m[0],t:'med',n:m[1],ic:m[2],p:m[3],d:'+1 (สูงสุด '+m[4]+')',ok:a=>a.med[m[0]]<m[4]}))];
-MS.buyTab='gun';
-MS.buyCls='';
 /* ===== optional: collapsing arena + random events ===== */
 export const ZMAX=300;
-MS._ob='';
 MS.G=null;
 MS.CFG=null;
 export const last=0;
@@ -163,14 +160,6 @@ export const IMG={};
 MS.PICKS=(()=>{try{return JSON.parse(localStorage.getItem('rlmPerks'))}catch(e){return null}})();
 if(!Array.isArray(MS.PICKS)||MS.PICKS.length!==3)MS.PICKS=PERKS.map(L=>PICK(L)[0]);
 /* ================= audio ================= */
-MS.AC=null;
-MS.MB=null;
-MS.NB=null;
-MS.SND_N=0;
-export const SH={ar:[2500,.05,900,.11,140,50,.1,600,.35,.25],smg:[3200,.04,1300,.08,190,80,.08,900,.22,.2],lmg:[2200,.05,700,.13,110,45,.12,500,.4,.28],br:[2300,.06,600,.17,100,40,.15,450,.5,.3],mk:[2600,.06,700,.15,95,38,.14,420,.55,.32],sn:[3000,.06,450,.24,80,30,.24,380,1,.4],sg:[1800,.09,500,.22,90,35,.2,420,.55,.3],hg:[3500,.04,1400,.07,220,90,.06,800,.25,.18],ln:[1200,.1,400,.3,70,28,.3,300,1,.35]};
-/* snd(kind, vol, x, y [, cls]) - positional: x,y world coords (omit = non-positional) */
-export const SNDG=new Set(['shot','sil','rlout','rlin','bolt','pump','shell','swap','rl1','rl2']);
-export const SNDU=new Set(['click','buy','kill','hit','head','hurt','hb','ring']);
 /* ===== shell casings: eject while firing, land on the floor and stay until the cap is reached ===== */
 export const CASMAX=700;
 MS.CASF=[];
@@ -185,22 +174,13 @@ export const KSK=Object.keys(KS);
  * G.night = {v,power,L:lights,sl:searchlights,fires,t}. Everything here is deterministic (no Math.random) so seeded runs stay reproducible. */
 export const NT={bat:40,lampR:190,emR:150,exitR:60,lit:.35,nvRange:.7,noNv:.42,nvFov:.92,noFov:.72,rec:.5,slLen:760,slHalf:.17,slAmp:.95,slPer:9,dim:.9,tick:.15};
 export const NVARS={std:{n:'Standard Night'},blackout:{n:'Blackout'},emerg:{n:'Emergency'},search:{n:'Searchlight'},damaged:{n:'Combat Damaged'}};
-MS.NVGR=null;
 /* ================= HUD ================= */
-MS._h='';
-MS._g='';
-MS._m='';
-MS._p='';
-MS._k='';
-MS.XG=12;
-export const HB={};
 /* ===== rebindable keys: pressed code -> default code of the action, so the rest of the code is unchanged ===== */
 export const KACT=[['up','เดินขึ้น','KeyW'],['down','เดินลง','KeyS'],['left','เดินซ้าย','KeyA'],['right','เดินขวา','KeyD'],['reload','รีโหลด','KeyR'],['fm','สลับโหมดยิง','KeyB'],['s1','อาวุธหลัก','Digit1'],['s2','อาวุธรอง','Digit2'],['s3','มีด','Digit3'],['last','สลับอาวุธล่าสุด','KeyQ'],['le','ระเบิดสังหาร','KeyG'],['tac','ยุทธวิธี','KeyT'],['fld','Field Upgrade','KeyF'],['pick','เก็บของ','KeyE'],['wheel','เมนูแพทย์ (กดค้าง)','KeyH'],['m4','ผ้าพันแผล','Digit4'],['m5','สายรัดห้ามเลือด','Digit5'],['m6','เฝือก','Digit6'],['m7','ยาแก้ปวด','Digit7'],['m8','IFAK','Digit8'],['strk','Killstreak','KeyX'],['sonar','Sonar Pulse (ไฟดับ)','KeyV'],['lock','ล็อกเป้า (เปิด/ปิด)','KeyL']];
 export const HUDP={s:1,o:1};
 MS.KB={};
 MS.REV={};
 export const KDEF=new Set(KACT.map(a=>a[2]));
-MS.kbWait=null;
 /* ================= healing wheel ================= */
 export const MEDORD=['ifak','tq','splint','pain','band'];
 export const MEDN={band:['ผ้าพันแผล','หยุดเลือดไหลเบา · ฟื้น HP เล็กน้อย'],tq:['ห้ามเลือดหนัก','หยุดเลือดไหลหนักและเบา'],splint:['เฝือก','รักษากระดูกหัก (ที่ทำให้เดินช้า รีโหลดช้า เล็งแย่)'],pain:['ยาแก้ปวด','ลดอาการปวด ยิงนิ่งขึ้น ประมาณ 70 วินาที'],ifak:['IFAK','ฟื้น HP และหยุดเลือดทุกชนิด · ใช้เวลานานที่สุด']};

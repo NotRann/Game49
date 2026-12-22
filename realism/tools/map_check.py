@@ -5,7 +5,7 @@ import sys,json
 RT=sys.argv[1] if len(sys.argv)>1 else 'legacy';SEEDS=int(sys.argv[2]) if len(sys.argv)>2 else 3;ONLY=sys.argv[3] if len(sys.argv)>3 else ''
 URL={'legacy':'realism.html','phaser':'realism/play.html'}[RT]
 JS=r"""async([map,nv,seed])=>{const r=__rlm,W=2000,H=1240,NC=40,NX=50,NY=31,out={bad:[]};window.__sdr=0;
- const cfg=Object.assign(r.demoCfg(2),{seed,mode:'dom',map,nv});r.start(cfg);document.getElementById('bGo').click();
+ const cfg=Object.assign(r.demoCfg(2),{seed,mode:'dom',map,nv});r.start(cfg);(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.deploy():document.getElementById('bGo').click());
  const G=r.G(),E=r.ENV.E;out.v=E.v;if(E.v!==nv)out.bad.push('variant '+E.v);
  const sp=r.SP(),mid=q=>r.freeSpot(q[0]+q[2]/2,q[1]+q[3]/2),A=mid(sp[0]),Bp=mid(sp[1]);
  const cell=p=>Math.floor(p[1]/NC)*NX+Math.floor(p[0]/NC);

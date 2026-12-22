@@ -32,7 +32,7 @@ with sync_playwright() as p:
         pg.evaluate(STUB)
         cfg="Object.assign(__rlm.demoCfg(%d),{seed:%d,mode:'%s',map:'%s'%s})"%(N,SEED,MODE,MAP,'' if NV=='-' else ",nv:'%s'"%NV)
         pg.evaluate("()=>{__phase=1;__seed(777);__rlm.start(%s)}"%cfg)
-        pg.evaluate("()=>{__seed(%d);document.getElementById('cv').dispatchEvent(new MouseEvent('mousemove',{clientX:800,clientY:320,bubbles:true}));document.getElementById('bGo').click();__phase=2}"%(SEED*31+7))
+        pg.evaluate("()=>{__seed(%d);document.getElementById('cv').dispatchEvent(new MouseEvent('mousemove',{clientX:800,clientY:320,bubbles:true}));(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.deploy():document.getElementById('bGo').click());__phase=2}"%(SEED*31+7))
         if ph: pg.evaluate("()=>{RLM_SIM.step(0);__rlmScene.visSync(RLM_SIM.G)}")
         else: pg.evaluate("()=>{const c=__q.splice(0);c.forEach(f=>f(0))}")
         f=0;over=0

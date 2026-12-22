@@ -2,7 +2,7 @@
  * The simulation (realism/native/) is stepped from Phaser's update(); this scene draws the whole world
  * with Phaser game objects: Graphics (cover, actors, bullets, fx, zones, lasers), pooled Text, a Phaser camera (zoom/scroll/shake) and two mask layers
  * (field-of-view fog + lighting) held in CanvasTextures because they are per-pixel alpha masks. Baked decals (blood/casings) are CanvasTextures too.
- * HUD + minimap + input are still the legacy DOM layer in this transitional build (see REALISM_PHASER_MIGRATION_REPORT.md). */
+ * HUD, menus and input are scenes of their own (HudScene, MenuScene, InputScene, TouchScene). */
 import { EffectsSystem } from './EffectsSystem.js';
 const S = window.RLM_SIM;
 const C = (s) => parseInt(s.slice(1), 16);
@@ -26,12 +26,12 @@ export class MatchScene extends Phaser.Scene {
     this.scale.on('resize', () => this.fitCam());
     this.fitCam();
     window.__rlmScene = this;
-    if (this.scene.get('Night')) this.scene.launch('Night'); this.scene.launch('Input'); if (this.scene.get('Hud')) this.scene.launch('Hud'); if (this.scene.get('Touch')) this.scene.launch('Touch'); if (this.scene.get('Menu')) this.scene.launch('Menu');   // Phaser-native HUD (opt-in ?hud=phaser)
+    if (this.scene.get('Night')) this.scene.launch('Night'); this.scene.launch('Input'); this.scene.launch('Hud'); this.scene.launch('Touch'); this.scene.launch('Menu');
   }
   fitCam() { this.cameras.main.setSize(this.scale.width, this.scale.height); }
   txt(key, x, y, str, size, color, bold) {
     let t = this.pool.get(key);
-    if (!t) { t = this.add.text(0, 0, '', { fontFamily: 'system-ui,sans-serif' }).setOrigin(.5).setDepth(4.2); this.pool.set(key, t); }
+    if (!t) { t = this.add.text(0, 0, '', { fontFamily: 'Kanit,system-ui,sans-serif' }).setResolution(2).setOrigin(.5).setDepth(4.2); this.pool.set(key, t); }
     t.setStyle({ fontSize: size + 'px', color, fontStyle: bold ? 'bold' : '' }); t.setText(str).setPosition(x, y).setVisible(true); this.used.add(key); return t;
   }
   rot(g, x, y, ang, ox, oy, w, h, color, alpha = 1) {      // rectangle (ox,oy,w,h) in actor-local space, rotated by ang about (x,y)
@@ -43,7 +43,7 @@ export class MatchScene extends Phaser.Scene {
     seg(x, y, x + w, y); seg(x + w, y, x + w, y + h); seg(x + w, y + h, x, y + h); seg(x, y + h, x, y);
   }
   update(time, delta) {
-    if (window.RLM_AUDIO && window.RLM_AUDIO.on) window.RLM_AUDIO.update(delta / 1000);
+    if (window.RLM_AUDIO) window.RLM_AUDIO.update(delta / 1000);
     const now = performance.now(); this._dt = this._t ? now - this._t : 16.7; S.step(this._dt); this._t = now;
     const G = S.G; if (!G) return;
     this.frame++; this.used.clear();
@@ -61,7 +61,7 @@ export class MatchScene extends Phaser.Scene {
     this.drawLight(G, cam, VW, VH);
     this.drawTop(G, cam, VW, VH);
     for (const [k, t] of this.pool) if (!this.used.has(k)) t.setVisible(false);
-    S.mini();
+   
   }
   drawFloor() {
     const g = this.gFloor; g.clear(); g.fillStyle(C(S.FLOOR), 1).fillRect(0, 0, S.W, S.H);
@@ -169,7 +169,7 @@ export class MatchScene extends Phaser.Scene {
   drawTop(G, cam, VW, VH) {
     const g = this.gT, ga = this.gTAdd, p = G.p, W = S.W, H = S.H; g.clear(); ga.clear();
     const Z = G.zone, E = G.ev, M = G.mode, N = S.ENV.E;
-    if (N && N.wx && !document.body.classList.contains('perf')) this.prims(g, S.ART.wx(N.wx, G.t, cam, VW, VH, Math.sin(G.t * .55) < 0 ? 1 : 0));
+    if (N && N.wx && !S.lowFx) this.prims(g, S.ART.wx(N.wx, G.t, cam, VW, VH, Math.sin(G.t * .55) < 0 ? 1 : 0));
     // map-hazard zone (shrinking red border) + event helicopter light
     if (Z && (Z.m > 0 || Z.warn)) {
       const mx = Z.m, my = Z.m * .5, tm = Z.tgt + (Z.warn ? 75 : 0), q = .5 + .5 * Math.sin(G.t * 8);

@@ -1,87 +1,109 @@
-/* HudScene — Phaser-native in-match HUD (opt-in: realism/play.html?hud=phaser, desktop only in this build).
- * Reads the simulation (RLM_SIM.G / gun() / PERKS …) and draws: mode+score+timer, HP/conditions, weapon+ammo+pips+status+slots, equipment (G/T/F), meds,
- * perk insignias (PIN vector art, locked/active), kill feed, minimap (the sim's own mini() canvas shown as a Phaser texture).
- * It never writes to the simulation. HUD scale/opacity come from the saved `rlm_hud` preference (read through RLM_SIM.HUDP).
- * Not covered here (still legacy DOM): crosshair, objective indicators (#obj), alerts, pause/end/loadout screens, touch buttons, medical wheel, killstreak tray. */
-const S = window.RLM_SIM;
-const AMB = '#f2a93b', MUT = '#8d98a3', TXT = '#e8edf2', YEL = '#facc15', RED = '#f87171', PNL = 0x0f1317;
-const FONT = 'system-ui,"Segoe UI",sans-serif';
+/* HudScene: everything on screen while a match runs. Texts and numbers come from native/UiState.js; this scene only decides where they go and draws them.
+ * Desktop: full panels. Touch: a compact set along the top edge, clear of the sticks and buttons (TouchScene). Left-handed touch mirrors it.
+ * Controls (pause, medicine, streak, fire mode, wheel, shop) act through the same commands as keys and touch buttons. over(x, y) tells the other input scenes that a point belongs to the HUD. */
+import { Kit, COL, RES, take, taken, uiCam } from './UIKit.js';
+const S = window.RLM_SIM, U = S.ui, UI = U.UI, TONE = { a: COL.yel, b: COL.red, '': COL.mut, '*': COL.txt }, CT = { r: 0xf87171, y: 0xfacc15, g: 0x86efac }, CS = { r: '#fca5a5', y: '#fde68a', g: '#bbf7d0' };
 export class HudScene extends Phaser.Scene {
   constructor() { super('Hud'); }
   create() {
-    this.g = this.add.graphics().setDepth(1);
-    this.tx = new Map(); this.pins = []; this.pinKey = '';
-    this.mmTex = this.textures.addCanvas('rlm-mm', document.getElementById('mm')); this.mm = this.add.image(0, 0, 'rlm-mm').setOrigin(0).setDepth(1.5);
-    this.mmT = 0; this.cameras.main.setBackgroundColor('rgba(0,0,0,0)');
-    this.scale.on('resize', () => this.cameras.main.setSize(this.scale.width, this.scale.height));
-    window.__rlmHud = this;
+    uiCam(this); this.k = new Kit(this); this.mm = this.add.graphics().setDepth(1); this.mmT = 1e9; this.gap = 12; this.rects = {}; const I = this.input, k = () => RES.k;
+    I.on('pointerdown', (p) => { if (!taken(p) && this.over(p.x / k(), p.y / k())) { take(p); this.down(p, p.x / k(), p.y / k()); } }); I.on('pointermove', (p) => this.move(p, p.x / k(), p.y / k()));
+    const up = (p) => this.k.up(p.id, p.x / k(), p.y / k()); I.on('pointerup', up); I.on('pointerupoutside', up); I.on('wheel', (p, o, dx, dy) => { if (U.buying()) this.k.wheel(dy); }); window.__rlmHud = this;
   }
-  T(key, x, y, str, size, color, o = {}) {
-    let t = this.tx.get(key);
-    if (!t) { t = this.add.text(0, 0, '', { fontFamily: FONT }).setDepth(2); this.tx.set(key, t); }
-    if (t._s !== size || t._c !== color || t._b !== !!o.bold) { t.setStyle({ fontFamily: FONT, fontSize: size + 'px', color, fontStyle: o.bold ? 'bold' : '' }); t._s = size; t._c = color; t._b = !!o.bold; }
-    if (t._str !== str) { t.setText(str); t._str = str; }
-    t.setOrigin(o.ox == null ? 0 : o.ox, o.oy == null ? 0 : o.oy).setPosition(x, y).setAlpha(o.a == null ? 1 : o.a).setVisible(true); this.used.add(key); return t;
+  /* does this point belong to the HUD (then it is neither aim, stick nor trigger)? */
+  over(x, y) { if (!S.play()) return false; if (S.WH.on) return true; const b = this.shop; return !!(b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) || !!this.k.at(x, y); }
+  wheelAt(x, y) { const w = this.whl; if (!w) return null; const dx = x - w.x, dy = y - w.y, d = Math.hypot(dx, dy) / w.r * 200; if (d < 68) return 'auto'; if (d > 200) return null; return S.MEDORD[Math.floor(((Math.atan2(dy, dx) * 180 / Math.PI + 126 + 720) % 360) / 72)]; }
+  down(p, x, y) { if (S.WH.on) { const q = this.wheelAt(x, y); S.WH.hov = q; if (q) S.wheelPick(q); else if (!S.WH.key) S.wheelClose(); return; } this.k.down(p.id, x, y); }
+  move(p, x, y) { if (S.WH.on) S.WH.hov = this.wheelAt(x, y); this.k.move(p.id, x, y); }
+  update(t, dt) {
+    const k = this.k, G = S.G, live = G && G.p && UI.screen !== 'perks' && UI.screen !== 'end' && !G.over; if (!live) { k.hide(); this.mm.setVisible(false); this.shop = this.whl = null; this.rects = {}; return; }
+    k.begin(); this.rects = {}; const W = k.W, H = k.H, p = G.p, now = performance.now(), a = S.HUDP.o == null ? 1 : S.HUDP.o, T = !!S.touch, u = T ? Math.max(.9, Math.min(1.2, Math.min(W, H) / 390)) : Math.max(.82, Math.min(1.45, Math.min(W / 1.5, H) / 720)) * (S.HUDP.s || 1);
+    this.edge(k, W, H, now); this.cross(k, W, H, p, T, dt);
+    if (T) this.compact(k, W, H, p, G, u, a, now); else this.full(k, W, H, p, G, u, a, now);
+    this.notes(k, W, H, p, G, u, now, T); this.shop = null; if (U.buying()) this.drawShop(k, W, H, T); this.whl = null; if (S.WH.on) this.wheel(k, W, H, p, T); k.end();
   }
-  panel(x, y, w, h, a) { this.g.fillStyle(PNL, .78 * a).fillRoundedRect(x, y, w, h, 8); this.g.lineStyle(1, 0xffffff, .11 * a).strokeRoundedRect(x, y, w, h, 8); }
-  ensurePins(p) {
-    const ids = p.pk.map((k) => 'rlm:' + k).join(','); if (ids === this.pinKey || !window.PIN) return; this.pinKey = ids; this.pins.forEach((i) => i.destroy()); this.pins = [];
-    const dpr = Math.min(3, window.devicePixelRatio || 1);
-    p.pk.forEach((k, i) => { const id = 'rlm:' + k; if (!PIN.has(id)) return; ['locked', 'active'].forEach((st) => { const key = 'hp:' + id + ':' + st; if (!this.textures.exists(key)) this.load.svg(key, PIN.dataUriB64(id, 48, { state: st }), { width: Math.round(48 * dpr) }); }); });
-    this.load.once('complete', () => { this.pins = p.pk.map((k, i) => { const id = 'rlm:' + k; const im = this.add.image(0, 0, 'hp:' + id + ':locked').setDepth(2).setVisible(false); im._id = id; return im; }); }); this.load.start();
+  /* red edge when hit, white-out after a flash */
+  edge(k, W, H, now) {
+    const h = 1 - (now - UI.hurtAt) / 420, g = k.g; if (h > 0) { const d = Math.min(W, H) * .2, c = 0xdc1e1e, q = .55 * h; g.fillGradientStyle(c, c, c, c, q, q, 0, 0).fillRect(0, 0, W, d); g.fillGradientStyle(c, c, c, c, 0, 0, q, q).fillRect(0, H - d, W, d); g.fillGradientStyle(c, c, c, c, q, 0, q, 0).fillRect(0, 0, d, H); g.fillGradientStyle(c, c, c, c, 0, q, 0, q).fillRect(W - d, 0, d, H); }
+    if (UI.flash > .01) k.G[2].fillStyle(0xffffff, Math.min(1, UI.flash)).fillRect(0, 0, W, H);
   }
-  update() {
-    const G = S.G; this.used = new Set(); this.g.clear();
-    if (!G || !G.p) { this.tx.forEach((t) => t.setVisible(false)); this.mm.setVisible(false); this.pins.forEach((i) => i.setVisible(false)); return; }
-    const p = G.p, g = S.gun(p), w = g.s, W = this.scale.width, H = this.scale.height, HP = S.HUDP || { s: 1, o: 1 };
-    const TCH = !!S.touch, u = Math.max(.75, Math.min(1.5, Math.min(W, H) / 720)) * (TCH ? 1 : (HP.s || 1)), a = HP.o == null ? 1 : HP.o, m = 14 * u;
-    /* ---- top: mode / score / timer ---- */
-    const t = Math.floor(G.t), tm = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'), cx = W / 2;
-    this.panel(cx - 120 * u, m * .6, 240 * u, 50 * u, a);
-    this.T('mode', cx, m * .6 + 6 * u, 'OPERATION · ' + (S.MODEN[G.mode] || G.mode), 10 * u, AMB, { ox: .5, bold: 1 });
-    this.T('sa', cx - 34 * u, m * .6 + 18 * u, String(G.A), 22 * u, YEL, { ox: 1, bold: 1 }); this.T('sc', cx - 26 * u, m * .6 + 20 * u, ':', 20 * u, MUT, { ox: .5 }); this.T('sb', cx - 18 * u, m * .6 + 18 * u, String(G.B), 22 * u, RED, { ox: 0, bold: 1 });
-    this.T('tm', cx + 42 * u, m * .6 + 21 * u, tm, 17 * u, TXT, { ox: 0, bold: 1 });
-    const lim = G.mode === 'tdm' ? 'ถึง ' + G.lim + ' คิล' : (G.mode === 'dom' || G.mode === 'hp') ? 'ถึง ' + G.lim + ' แต้ม' : G.mode === 'kc' ? 'ถึง ' + G.lim + ' แท็ก' : '';
-    this.T('lim', cx, m * .6 + 46 * u, lim, 9 * u, MUT, { ox: .5, a: lim ? 1 : 0 });
-    /* ---- minimap (top-left) ---- */
-    const mmw = Math.min(240, W * (TCH ? .24 : .28)) , mk = mmw / 240; this.mmT += this.game.loop.delta; if (this.mmT > 120) { this.mmT = 0; try { S.mini(); this.mmTex.refresh(); } catch (e) { } }
-    this.mm.setVisible(true).setPosition(m, m).setDisplaySize(mmw, 150 * mk).setAlpha(a); this.g.lineStyle(1, 0xffffff, .16 * a).strokeRect(m, m, mmw, 150 * mk);
-    /* ---- kill feed (top-right) ---- */
-    const now = performance.now(), fd = S.FEED.filter((f) => now - f.at < 4200).slice(-4);
-    fd.forEach((f, i) => { const al = Math.min(1, (4200 - (now - f.at)) / 600); if (TCH) this.T('fd' + i, cx, m * .6 + 56 * u + i * 16 * u, f.t, 11 * u, TXT, { ox: .5, a: al * a }); else this.T('fd' + i, W - m, m + i * 20 * u, f.t, 12 * u, TXT, { ox: 1, a: al * a }); });
-    /* ---- bottom-left: HP, conditions, perks ---- */
-    const u0 = u; { const u = TCH ? u0 * .8 : u0;
-    const bx = m, bw = 250 * u, hy = TCH ? m + 150 * mk + 6 : H - m - 150 * u;
-    this.panel(bx, hy, bw, 150 * u, a);
-    const hpf = Math.max(0, Math.min(1, p.hp / p.mhp)), hc = hpf > .5 ? 0x4ade80 : hpf > .25 ? 0xfacc15 : 0xef4444;
-    this.T('hpv', bx + 12 * u, hy + 8 * u, String(Math.max(0, Math.ceil(p.hp))), 30 * u, TXT, { bold: 1 }); this.T('hpl', bx + 12 * u + 64 * u, hy + 24 * u, 'HP', 11 * u, MUT);
-    this.g.fillStyle(0xffffff, .1 * a).fillRoundedRect(bx + 12 * u, hy + 46 * u, bw - 24 * u, 8 * u, 4); this.g.fillStyle(hc, a).fillRoundedRect(bx + 12 * u, hy + 46 * u, (bw - 24 * u) * hpf, 8 * u, 4);
-    if (p.ov > 0) { this.g.lineStyle(2, 0x38bdf8, a).strokeRoundedRect(bx + 12 * u, hy + 46 * u, bw - 24 * u, 8 * u, 4); }
-    const cond = []; if (p.st.hb) cond.push('เลือดไหลหนัก'); else if (p.st.lb) cond.push('เลือดไหล'); if (p.st.fx) cond.push('กระดูกหัก'); if (p.st.pn > 0) cond.push('ปวด'); if (p.stim > 0) cond.push('สติม'); if (p.blind > 0) cond.push('ตาบอด'); if (p.stun > 0) cond.push('มึน'); if (p.ov > 0) cond.push('โล่ ' + Math.ceil(p.ov)); if (p.jug > 0) cond.push('Juggernaut'); if (p.rdr > 0) cond.push('เรดาร์');
-    this.T('cond', bx + 12 * u, hy + 60 * u, cond.join(' · '), 10 * u, '#fca5a5', { a: cond.length ? 1 : 0 });
-    const gr = p.gr, fcd = gr.fu.cd >= 900 ? '—' : gr.fu.cd > 0 ? Math.ceil(gr.fu.cd) + 's' : 'พร้อม';
-    [['G', S.LE[gr.le.k] ? gr.le.k : 'frag', gr.le.n, gr.le.n <= 0], ['T', S.TA[gr.ta.k] ? gr.ta.k : 'flash', gr.ta.n, gr.ta.n <= 0], ['F', gr.fu.k, fcd, gr.fu.ch <= 0 || gr.fu.cd > 0]].forEach(([k, nm, v, off], i) => {
-      const x = bx + 12 * u + i * 76 * u, y = hy + 78 * u; this.g.fillStyle(0xffffff, off ? .04 : .09).fillRoundedRect(x, y, 70 * u, 24 * u, 5);
-      this.T('eq' + i, x + 6 * u, y + 5 * u, k + '  ' + v, 12 * u, off ? MUT : TXT, { bold: 1 }); });
-    const meds = Object.keys(S.MEDS).map((k) => S.MEDS[k].k + '×' + p.med[k]).join('   ');
-    this.T('meds', bx + 12 * u, hy + 108 * u, meds, 10 * u, MUT);
-    this.ensurePins(p);
-    p.pk.forEach((k, i) => { const on = G.t >= S.UNL[i], x = bx + 12 * u + i * 76 * u, y = hy + 124 * u, im = this.pins[i];
-      if (im) { const key = 'hp:rlm:' + k + ':' + (on ? 'active' : 'locked'); if (this.textures.exists(key) && im.texture.key !== key) im.setTexture(key); im.setVisible(true).setPosition(x + 10 * u, y + 11 * u).setDisplaySize(20 * u, 20 * u).setAlpha(a); }
-      const L = S.PERKS[i].find((q) => q[0] === k); this.T('pk' + i, x + 24 * u, y + 4 * u, (L ? L[1] : '—') + (on ? '' : ' ' + Math.ceil(S.UNL[i] - G.t) + 's'), 9.5 * u, on ? TXT : MUT, { a: on ? 1 : .8 }); });
-    /* ---- bottom-right: weapon ---- */
-    const rw = 290 * u, rx = W - m - rw, ry = TCH ? m + 56 * u0 : H - m - 150 * u; this.panel(rx, ry, rw, 150 * u, a);
-    this.T('wn', rx + 12 * u, ry + 8 * u, w.n, 16 * u, TXT, { bold: 1 });
-    this.T('wty', rx + 12 * u, ry + 28 * u, String(w.t).toUpperCase() + (w.melee ? '' : ' · ' + (w.burst ? (w.hyper ? 'HYPERBURST×' : 'BURST×') + w.burst : w.auto ? 'AUTO' : 'SEMI') + (w.modes && w.modes.length > 1 ? ' · [B]' : '')), 9.5 * u, AMB);
-    const low = !g.melee && g.mag <= Math.ceil(w.mag * .25);
-    this.T('a1', rx + 12 * u, ry + 42 * u, g.melee ? '∞' : String(g.mag), 34 * u, low ? '#fca5a5' : TXT, { bold: 1 }); this.T('a2', rx + 12 * u + (g.melee ? 40 : 62) * u, ry + 62 * u, g.melee ? 'ไม่ใช้กระสุน' : '/ ' + g.res, 13 * u, MUT);
-    if (!g.melee) { const n = Math.min(w.mag, 40), per = Math.min(10 * u, (rw - 24 * u) / n - 1.5); for (let i = 0; i < n; i++) { this.g.fillStyle(i < g.mag ? 0xf2a93b : 0xffffff, i < g.mag ? a : .12 * a).fillRect(rx + 12 * u + i * (per + 1.5), ry + 92 * u, per, 8 * u); } }
-    let stt = 'พร้อม', bp = 0; if (p.use) { stt = S.MEDS[p.use.k].n + ' ' + p.use.t.toFixed(1) + 's'; bp = 1 - p.use.t / p.use.tot; } else if (p.sw > 0) { stt = 'สลับ ' + p.sw.toFixed(2) + 's'; bp = 1 - p.sw / p.swMax; } else if (p.rl > 0) { stt = (w.shell ? 'ใส่กระสุน' : 'รีโหลด ' + p.rl.toFixed(1) + 's'); bp = 1 - p.rl / p.rlMax; } else if (!g.melee && g.mag <= 0 && g.res <= 0) stt = 'กระสุนหมด · สลับอาวุธ'; else if (!g.melee && g.mag <= 0) stt = 'แมกว่าง'; else if (p.st.fx) stt = 'กระดูกหัก · ช้า เล็งแย่';
-    this.T('stt', rx + 12 * u, ry + 104 * u, stt, 10 * u, bp > 0 ? AMB : MUT); this.g.fillStyle(0xffffff, .1 * a).fillRect(rx + 12 * u, ry + 118 * u, rw - 24 * u, 3 * u); this.g.fillStyle(0xf2a93b, a).fillRect(rx + 12 * u, ry + 118 * u, (rw - 24 * u) * bp, 3 * u);
-    const sl = p.slots.map((q, i) => q ? { i, q } : null).filter(Boolean);
-    sl.forEach(({ i, q }, j) => { const on = i === p.cur; this.T('sl' + j, rx + 12 * u + j * ((rw - 24 * u) / 3), ry + 128 * u, (i + 1) + ' ' + (q.melee ? 'ประชิด' : q.mag + '/' + q.res), 10 * u, on ? AMB : MUT, { bold: on }); });
-    for (let j = sl.length; j < 3; j++) this.T('sl' + j, 0, 0, '', 10, MUT, { a: 0 });
-    }
-    this.tx.forEach((tt, k) => { if (!this.used.has(k)) tt.setVisible(false); });
+  cross(k, W, H, p, T, dt) {
+    if (p.dead) return; const s = W / S.VW, L = S.G.lockT && !S.G.lockT.dead ? S.G.lockT : null; let tx, ty, lk = 0; if (T || (S.opt.dlock && L)) { const q = L && (L.vis || !T) ? L : null; lk = q ? 1 : 0; tx = q ? q.x : p.x + Math.cos(p.ang) * 170; ty = q ? q.y : p.y + Math.sin(p.ang) * 170; } else { tx = S.mouse.x; ty = S.mouse.y; }
+    this.gap += (U.spread(p, S.hyp(tx - p.x, ty - p.y), s) - this.gap) * Math.min(1, dt * .026); const x = (tx - S.cam.x) * s, y = (ty - S.cam.y) * s, q = this.gap, g = k.g, busy = p.rl > 0 || p.sw > 0 || p.use, c = lk ? 0xef4444 : 0xffffff, al = T && !lk && !S.TOUCH.drag ? .4 : busy ? .35 : .95;
+    for (const [w, col, m] of [[4, 0x000000, .45], [2, c, 1]]) { g.lineStyle(w, col, al * m); g.lineBetween(x, y - q - 9, x, y - q); g.lineBetween(x, y + q, x, y + q + 9); g.lineBetween(x - q - 9, y, x - q, y); g.lineBetween(x + q, y, x + q + 9, y); } g.fillStyle(c, al).fillCircle(x, y, 1.6); if (lk) g.lineStyle(1.5, c, .9).strokeCircle(x, y, q + 13);
+  }
+  /* score, clock and objective, centred on x */
+  top(k, x, y, u, a, G) {
+    const t = Math.floor(G.t), tm = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'), w = 172 * u, h = 34 * u; k.panel(x - w / 2, y, w, h, a); this.rects.top = { x: x - w / 2, y, w, h };
+    k.text('sa', x - 40 * u, y + h / 2, G.A, 19 * u, COL.yel, { ox: 1, bold: 1, a }); k.text('sc', x - 32 * u, y + h / 2, ':', 16 * u, COL.mut, { ox: .5, a }); k.text('sb', x - 24 * u, y + h / 2, G.B, 19 * u, COL.red, { bold: 1, a }); k.text('tm', x + 76 * u, y + h / 2, tm, 15 * u, COL.txt, { ox: 1, bold: 1, a }); return y + h;
+  }
+  objective(k, x, y, u, a, max) {
+    const o = U.objective(); if (!o.length) return y; let w = 0; const T = o.map(([s, c], i) => { const t = k.text('ob' + i, 0, y + 11 * u, s, 12 * u, TONE[c], { bold: c, a }); w += t.width + 6 * u; return t; }); w -= 6 * u; const f = Math.min(1, max / w); let q = x - w * f / 2; k.g.fillStyle(COL.bg, .55 * a).fillRoundedRect(q - 8, y, w * f + 16, 22 * u, 6); for (const t of T) { t.setScale(f).setPosition(q, y + 11 * u); q += (t.width + 6 * u) * f; }
+    const b = U.objectiveBar(); y += 24 * u; if (b) { k.text('obb', x, y + 9 * u, b[0], 12 * u, COL.ambT, { ox: .5, bold: 1 }); k.bar(x - 70 * u, y + 19 * u, 140 * u, 5 * u, b[1], COL.amb); y += 28 * u; } return y;
+  }
+  map(x, y, w, a) {
+    const m = this.mm, G = S.G, p = G.p; m.setVisible(true).setPosition(x, y).setAlpha(a).setScale(w / 240); this.rects.map = { x, y, w, h: w * .62 }; this.mmT += this.game.loop.delta; if (this.mmT < 90) return; this.mmT = 0; m.clear(); const h = 240 * S.H / S.W, s = 240 / S.W;
+    const R = (c, al, x, y, w, h) => m.fillStyle(c, al).fillRect(x, y, w, h), C = (c, al, x, y, r) => m.fillStyle(c, al).fillCircle(x, y, r); R(COL.pnl, .9, 0, 0, 240, h); for (const v of S.cover) R(0x46525d, 1, v.x * s, v.y * s, Math.max(2, v.w * s), Math.max(2, v.h * s)); if (S.ENV.E) for (const q of S.ENV.E.hid) if (q.room && !q.open) R(0x46525d, 1, q.room[0] * s, q.room[1] * s, q.room[2] * s, q.room[3] * s);
+    m.lineStyle(1, 0xffffff, .28).strokeRect(S.cam.x * s, S.cam.y * s, S.VW * s, S.VH * s); for (const q of G.crates) R(COL.amb, 1, q.x * s - 2, q.y * s - 2, 4, 4);
+    if (G.ob && G.ob.pts) G.ob.pts.forEach((q, i) => { if (G.mode === 'hp' && i !== G.ob.cur) return; m.lineStyle(1.8, q.o === 0 ? 0xfacc15 : q.o === 1 ? 0xef4444 : 0xcbd5e1, 1).strokeCircle(q.x * s, q.y * s, 6); }); if (G.sd && G.mode === 'sd') { m.lineStyle(1.5, 0xfbbf24, 1); for (const q of G.sd.sites) m.strokeRect(q.x * s - 4, q.y * s - 4, 8, 8); if (G.sd.bomb) R(0xef4444, 1, G.sd.bomb.x * s - 3, G.sd.bomb.y * s - 3, 6, 6); }
+    if (G.zone && G.zone.m > 0) { const zx = G.zone.m * s, zy = zx / 2; m.fillStyle(0xb41e1e, .35).fillRect(0, 0, 240, zy).fillRect(0, h - zy, 240, zy).fillRect(0, zy, zx, h - 2 * zy).fillRect(240 - zx, zy, zx, h - 2 * zy); } for (const q of G.tags || []) R(q.team === p.team ? 0x4ade80 : 0xf87171, 1, q.x * s - 1.5, q.y * s - 1.5, 3, 3); for (const w of G.winks || []) if (w.t === p.team) { R(0x22d3ee, .22, w.d > 0 ? w.x * s - 30 : w.x * s, 0, 30, h); R(0x67e8f9, 1, w.x * s - 1, 0, 2, h); }
+    const jam = G.jam[p.team] > G.t, det = 900 * (S.has(p, 'eagle') ? 1.5 : 1), rev = G.rev[p.team] > G.t && !jam, rm = G.revMode ? G.revMode[p.team] : 0;
+    for (const o of G.acts) { if (o.dead) continue; if (o.team === p.team) { C(o === p ? 0xfacc15 : 0xfde68a, 1, o.x * s, o.y * s, o === p ? 3.4 : 2.7); continue; } const d = S.hyp(o.x - p.x, o.y - p.y), gh = S.has(o, 'ghost'); let v = o.vis && (!gh || d < 350) && o.sil <= 0 && d < det; if (o.wk > G.t && o.wkT === p.team) v = true; if (o.mapT > 0 && o.mapHeli && d < o.mapR) v = true; if (p.rdr > 0 && d < 650 && !gh) v = true; if (jam) v = false; if (rev && d < rm && !gh) v = true; if (v) C(0xef4444, 1, o.x * s, o.y * s, 3); }
+    if (jam) { R(COL.pnl, .6, 0, 0, 240, h); this.sd = this.sd || 7; const r = () => (this.sd = this.sd * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 60; i++) R(0xffffff, r() * .3, r() * 240, r() * h, 2 + r() * 16, 1.5); } else for (const q of G.pings) { if (q.team === p.team || S.hyp(q.x - p.x, q.y - p.y) > q.r) continue; m.lineStyle(1, 0xef4444, Math.min(1, q.t / q.m)).strokeCircle(q.x * s, q.y * s, 3 + (1 - q.t / q.m) * 10); } m.lineStyle(1.2, 0xffffff, .3).strokeRect(0, 0, 240, h);
+  }
+  hp(k, x, y, w, u, p, a) { const f = Math.max(0, Math.min(1, p.hp / p.mhp)); k.text('hp', x, y + 12 * u, Math.max(0, Math.ceil(p.hp)), 23 * u, f > .25 ? COL.txt : COL.red, { bold: 1, a }); k.text('hpl', x + 46 * u, y + 15 * u, 'HP', 11 * u, COL.mut, { a }); k.bar(x, y + 26 * u, w, 7 * u, f, f > .5 ? 0x4ade80 : f > .25 ? 0xfacc15 : 0xef4444, a); if (p.ov > 0) k.g.lineStyle(2, 0x38bdf8, a).strokeRect(x, y + 26 * u, w, 7 * u); }
+  chips(k, x, y, u, p, a, max) { let q = x; U.conditions(p).forEach(([ic, s, c], i) => { const t = k.text('cd' + i, q + 19 * u, y + 9 * u, s, 11 * u, CS[c], { a }), w = t.width + 25 * u; if (q + w > x + max) { t.setVisible(false); return; } k.g.fillStyle(CT[c], .16 * a).fillRoundedRect(q, y, w, 18 * u, 5); k.icon('ci' + i, ic, q + 10 * u, y + 9 * u, 15 * u, a, CT[c]); q += w + 5 * u; }); }
+  gun(k, x, y, w, u, p, a, big) {                                                                            // right-aligned block for desktop, one row for touch
+    const g = S.gun(p), s = g.s, low = !g.melee && g.mag <= Math.ceil(s.mag * .25), [txt, f] = U.status(p);
+    if (!big) { k.text('gn', x + w - 8, y + 11 * u, s.n, 12 * u, COL.txt, { ox: 1, bold: 1, w: w - 16, a }); k.text('gm', x + w - 8, y + 29 * u, g.melee ? 'ประชิด' : g.mag + ' / ' + g.res, 17 * u, low ? '#fca5a5' : COL.ambT, { ox: 1, bold: 1, a }); if (txt) k.text('gs', x + 8, y + 29 * u, txt, 10.5 * u, COL.mut, { w: w - 90 * u, a }); if (f > 0) k.bar(x + 8, y + 40 * u, w - 16, 3, f, COL.amb, a); return; }
+    k.text('gn', x + 12 * u, y + 17 * u, s.n, 16 * u, COL.txt, { bold: 1, w: w - 24 * u, a }); const mode = s.modes && s.modes.length > 1; k.text('gt', x + 12 * u, y + 36 * u, U.weaponLine(s) + (mode ? ' · [B] สลับ' : ''), 11 * u, COL.ambT, { a }); if (mode) k.button({ id: 'fm', x: x + 6 * u, y: y + 26 * u, w: w - 12 * u, h: 20 * u, bare: 1, nokey: 1, act: () => S.command('firemode') });
+    const am = k.text('gm', x + 12 * u, y + 64 * u, g.melee ? '∞' : g.mag, 32 * u, low ? '#fca5a5' : COL.txt, { bold: 1, a }); k.text('gr', x + 18 * u + am.width, y + 70 * u, g.melee ? 'ไม่ใช้กระสุน' : '/ ' + g.res, 14 * u, COL.mut, { a });
+    if (!g.melee) { const n = Math.min(s.mag, 40), q = (w - 24 * u) / n, bw = Math.min(9 * u, q - 1.5); for (let i = 0; i < n; i++) k.g.fillStyle(i < g.mag ? COL.amb : 0xffffff, (i < g.mag ? 1 : .14) * a).fillRect(x + 12 * u + i * (bw + 1.5), y + 88 * u, bw, 7 * u); }
+    k.text('gs', x + 12 * u, y + 108 * u, txt || 'พร้อม', 12 * u, f > 0 ? COL.ambT : COL.mut, { a }); k.bar(x + 12 * u, y + 119 * u, w - 24 * u, 3 * u, f, COL.amb, a);
+    p.slots.forEach((q, i) => { if (!q) return; const on = i === p.cur, r = y + (132 + i * 19) * u; k.text('s' + i, x + 12 * u, r + 7 * u, (i + 1) + '  ' + q.s.n, 12 * u, on ? COL.ambT : COL.mut, { bold: on, w: w - 100 * u, a }); k.text('sm' + i, x + w - 12 * u, r + 7 * u, q.melee ? 'ประชิด' : q.mag + '/' + q.res, 12 * u, on ? COL.ambT : COL.mut, { ox: 1, bold: on, a }); });
+  }
+  full(k, W, H, p, G, u, a, now) {
+    const m = 14, cx = W / 2; k.text('md', cx, m + 5 * u, S.MODEN[G.mode] + ' · ' + U.limitText(), 11 * u, COL.ambT, { ox: .5, bold: 1, a }); this.objective(k, cx, this.top(k, cx, m + 14 * u, u, a, G) + 5 * u, u, a, W * .5); this.map(m, m, Math.min(240 * u, W * .26), a);
+    k.button({ id: 'pause', x: W - m - 40, y: m, w: 40, h: 40, act: U.pause, nokey: 1, a }); for (let i = 0; i < 3; i++) k.g.fillStyle(0xffffff, .9 * a).fillRect(W - m - 28, m + 13 + i * 6, 16, 2);
+    const w = 268 * u, h = 176 * u, x = m, y = H - m - h; k.panel(x, y, w, h, a); this.rects.left = { x, y, w, h }; this.hp(k, x + 12 * u, y + 8 * u, w - 24 * u, u, p, a); this.chips(k, x + 84 * u, y + 10 * u, u, p, a, w - 90 * u);
+    S.MEDORD.slice().sort((q, r) => S.MEDS[q].k - S.MEDS[r].k).forEach((q, i) => { const bw = (w - 24 * u - 16) / 5, bx = x + 12 * u + i * (bw + 4), by = y + 52 * u, need = S.medNeed(p, q), no = p.med[q] <= 0; k.button({ id: 'med' + q, x: bx, y: by, w: bw, h: 34 * u, on: need && !no, act: () => S.command(q), nokey: 1, a: no ? .45 * a : a, r: 6 }); k.icon('mi' + i, q, bx + bw * .36, by + 14 * u, 22 * u, no ? .4 * a : a, need ? COL.amb : 0xffffff); k.text('mn' + i, bx + bw - 5, by + 24 * u, p.med[q], 12 * u, COL.txt, { ox: 1, bold: 1, a }); k.text('mk' + i, bx + 5, by + 27 * u, S.MEDS[q].k, 10 * u, COL.mut, { a }); });
+    const gr = p.gr; [['G', gr.le.k, gr.le.n, gr.le.n <= 0], ['T', gr.ta.k, gr.ta.n, gr.ta.n <= 0], ['F', gr.fu.k, U.fieldText(p), gr.fu.ch <= 0 || gr.fu.cd > 0]].forEach(([key, ic, v, off], i) => { const bw = (w - 24 * u - 8) / 3, bx = x + 12 * u + i * (bw + 4), by = y + 92 * u, al = a * (off ? .5 : 1); k.g.fillStyle(0xffffff, .08 * al).fillRoundedRect(bx, by, bw, 28 * u, 6); k.text('gk' + i, bx + 6, by + 14 * u, key, 11 * u, COL.mut, { bold: 1, a }); k.icon('gi' + i, ic, bx + 28 * u, by + 14 * u, 22 * u, al); k.text('gv' + i, bx + bw - 7, by + 14 * u, v, 13 * u, COL.txt, { ox: 1, bold: 1, a: al }); });
+    U.perkRow(p).forEach((q, i) => { const bw = (w - 24 * u) / 3, bx = x + 12 * u + i * bw, by = y + 128 * u; k.perk('p' + i, q.k, bx + 13 * u, by + 13 * u, (q.fresh ? 30 : 25) * u, q.on ? 'active' : 'locked', a); k.text('pn' + i, bx + 29 * u, by + 8 * u, q.n, 11 * u, q.on ? COL.txt : COL.mut, { w: bw - 32 * u, a }); k.text('pt' + i, bx + 29 * u, by + 22 * u, q.on ? 'ใช้งานอยู่' : 'อีก ' + q.left + ' วิ', 10 * u, q.on ? COL.grn : COL.mut, { w: bw - 32 * u, a }); });
+    let ty = y - 8; const tray = (id, ic, key, n, d, col, act) => { const th = 46 * u; ty -= th; k.button({ id, x, y: ty, w, h: th, act, on: 1, nokey: 1, a }); k.icon(id + 'i', ic, x + 24 * u, ty + th / 2, 32 * u, a, col); k.text(id + 'n', x + 46 * u, ty + 15 * u, n, 13 * u, COL.txt, { bold: 1, a, w: w - 84 * u }); k.text(id + 'd', x + 46 * u, ty + 32 * u, d, 10.5 * u, COL.mut, { a, w: w - 84 * u }); k.text(id + 'k', x + w - 12 * u, ty + th / 2, key, 14 * u, COL.ambT, { ox: 1, bold: 1, a }); ty -= 6; };
+    const q = p.ksq || []; if (q.length) tray('ks', q[0], 'X' + (q[1] ? ' +1' : ''), S.KS[q[0]].n, S.KS[q[0]].d, COL.amb, () => S.command('ks')); if (p.sonar && G.ev && G.ev.k === 'dark' && !p.dead) tray('sn', 'wink', 'V', 'Sonar Pulse', 'คลื่นสแกนกวาดทั้งแมพ · เฉพาะตอนไฟดับ', 0x22d3ee, () => S.command('sonar'));
+    const gw = 286 * u, gh = 192 * u; k.panel(W - m - gw, H - m - gh, gw, gh, a); this.rects.right = { x: W - m - gw, y: H - m - gh, w: gw, h: gh }; this.gun(k, W - m - gw, H - m - gh, gw, u, p, a, 1); this.feed(k, W - m, m + 58, u, now, 1, a);
+  }
+  compact(k, W, H, p, G, u, a, now) {
+    const I = k.ins, m = 8, L = I.l + m, R = W - I.r - m, y0 = I.t + m, port = H > W, flip = !!S.opt.left && !port, mw = port ? Math.min(132, W * .34) : Math.min(150, W * .2, H * .34), pb = 48, mh = mw * .62;
+    const px = R - pb; k.button({ id: 'pause', x: px, y: y0, w: pb, h: pb, act: U.pause, nokey: 1, a }); for (let i = 0; i < 3; i++) k.g.fillStyle(0xffffff, .9 * a).fillRect(px + 15, y0 + 17 + i * 6, 18, 2); this.rects.pause = { x: px, y: y0, w: pb, h: pb };
+    const gw = Math.min(176 * u, port ? W * .4 : W * .24), gx = flip ? L : port ? R - gw : px - 6 - gw, gy = port ? y0 + pb + 6 : y0, mx = flip ? px - 6 - mw : L; this.map(mx, y0, mw, a); k.panel(gx, gy, gw, 45 * u, a); this.rects.gun = { x: gx, y: gy, w: gw, h: 45 * u }; this.gun(k, gx, gy, gw, u, p, a, 0);
+    const hy = y0 + mh + 5; k.panel(mx, hy, mw, 42 * u, a); this.rects.hp = { x: mx, y: hy, w: mw, h: 42 * u }; this.hp(k, mx + 8, hy + 2, mw - 16, u, p, a); U.perkRow(p).forEach((q, i) => k.perk('p' + i, q.k, mx + mw - (2 - i) * 19 * u - 14 * u, hy + 13 * u, 17 * u, q.on ? 'active' : 'locked', a * (q.on ? 1 : .55)));
+    const a0 = port ? mx + mw + 6 : Math.min(mx + mw, gx + gw) + 6, a1 = port ? px - 6 : Math.max(gx, mx) - 6, cx = (a0 + a1) / 2, tu = Math.min(u, (a1 - a0) / 172); let y = this.top(k, cx, y0, Math.max(.72, tu), a, G) + 4; if (port) y = Math.max(y, hy + 42 * u + 6); const ox = port ? W / 2 : cx; y = this.objective(k, ox, y, u, a, port ? W - 24 : a1 - a0); this.chips(k, port ? L : ox - 100 * u, y + 2, u, p, a, port ? W * .9 : 260 * u); this.feedY = y + (U.conditions(p).length ? 26 * u : 6); this.feed(k, ox, this.feedY, u, now, .5, a);
+  }
+  feed(k, x, y, u, now, ox, a) { const F = UI.feed.filter((f) => now - f.at < 4200).slice(-3); F.forEach((f, i) => k.text('fd' + i, x, y + (8 + i * 18) * u, f.t, 12 * u, COL.txt, { ox, a: Math.min(1, (4200 - now + f.at) / 600) * a }).setShadow(0, 1, '#000', 3)); }
+  notes(k, W, H, p, G, u, now, T) {
+    k.layer(1); const A = UI.alert, h = UI.hit; if (A && now - A.at < 2200) { const q = Math.min(1, (2200 - now + A.at) / 400); const t = k.text('al', W / 2, H * .3, A.t, 19 * u, COL.ambT, { ox: .5, bold: 1, w: W - 40, a: q }); const w = t.width * t.scaleX + 28; k.G[0].fillStyle(COL.bg, .7 * q).fillRoundedRect(W / 2 - w / 2, H * .3 - 17 * u, w, 34 * u, 8); }
+    if (h && now - h.at < 850) k.text('ht', W / 2, H * .42, (h.zone === 'head' ? 'HEADSHOT ' : '') + '-' + h.d, 20 * u, h.zone === 'head' ? COL.ambT : '#ffffff', { ox: .5, bold: 1, a: Math.min(1, (850 - now + h.at) / 500) }).setShadow(0, 1, '#000', 4);
+    if (p.use) { const [t, f] = U.status(p), w = 190 * u, y = H * (T ? .56 : .66); k.panel(W / 2 - w / 2, y, w, 38 * u); k.icon('ui', p.use.k, W / 2 - w / 2 + 20 * u, y + 16 * u, 24 * u, 1, COL.amb); k.text('ut', W / 2 - w / 2 + 38 * u, y + 15 * u, t, 13 * u, COL.txt, { bold: 1, w: w - 48 * u }); k.bar(W / 2 - w / 2 + 8, y + 30 * u, w - 16, 4 * u, f, COL.amb); }
+    if (p.dead && !G.noResp) { k.text('dd', W / 2, H * .5, 'เกิดใหม่ใน ' + Math.max(0, Math.ceil(p.rt)) + ' วิ', 20 * u, COL.txt, { ox: .5, bold: 1 }); }
+    k.layer(0);
+  }
+  /* medical wheel: five items around, automatic treatment in the middle */
+  wheel(k, W, H, p, T) {
+    k.layer(2); const g = k.g, r = Math.min(200, (Math.min(W, H - 60) - 24) / 2), x = W / 2, y = (H - 44) / 2, s = r / 200, h = S.WH.hov, D = Math.PI / 180; this.whl = { x, y, r }; g.fillStyle(0x05070a, .62).fillRect(0, 0, W, H);
+    S.MEDORD.forEach((q, i) => { const a0 = (-126 + 72 * i + 1.5) * D, a1 = a0 + 69 * D, need = S.medNeed(p, q), no = p.med[q] <= 0, on = h === q; g.beginPath(); g.arc(x, y, r, a0, a1); g.arc(x, y, 80 * s, a1, a0, true); g.closePath(); g.fillStyle(on ? COL.amb : COL.pnl, on ? .55 : .94).fillPath(); g.lineStyle(need ? 2.5 : 1, need ? COL.amb : 0xffffff, need ? 1 : .3).strokePath();
+      const c = a0 + 34.5 * D, ix = x + Math.cos(c) * 138 * s, iy = y + Math.sin(c) * 138 * s, al = no ? .35 : 1; k.icon('wi' + i, q, ix, iy - 12 * s, 46 * s, al, need ? COL.amb : 0xffffff); k.text('wt' + i, ix, iy + 24 * s, S.MEDN[q][0], Math.max(11, 13 * s), COL.txt, { ox: .5, bold: 1, a: al, w: 104 * s }); k.text('wn' + i, ix + 32 * s, iy - 26 * s, '×' + p.med[q], Math.max(11, 13 * s), COL.ambT, { ox: .5, bold: 1, a: al }); });
+    const au = h === 'auto'; g.fillStyle(au ? COL.amb : COL.pnl, au ? .6 : .96).fillCircle(x, y, 68 * s); g.lineStyle(1.5, COL.amb, .8).strokeCircle(x, y, 68 * s); k.text('wa', x, y - 8 * s, 'รักษา', Math.max(13, 17 * s), COL.txt, { ox: .5, bold: 1 }); k.text('wb', x, y + 14 * s, 'อัตโนมัติ', Math.max(11, 12 * s), COL.mut, { ox: .5 });
+    const [n, d] = U.wheelText(); k.text('wd', x, y + r + 14, n, 14, COL.txt, { ox: .5, bold: 1, w: W - 24 }); k.text('we', x, y + r + 33, d, 12, COL.mut, { ox: .5, w: W - 24 }); k.layer(0);
+  }
+  /* bomb-mode shop */
+  drawShop(k, W, H, T) {
+    const I = k.ins, w = Math.min(560, W - 16 - I.l - I.r), h = Math.min(430, H - 16 - I.t - I.b), x = (W - w) / 2, y = (H - h) / 2 + (I.t - I.b) / 2, p = S.G.p, gun = UI.buyTab === 'gun', cl = Object.keys(S.GP), per = w < 500 ? 4 : cl.length, rows = gun ? Math.ceil(cl.length / per) : 0, hh = 92 + rows * 40, fh = 58, cols = w > 460 ? 2 : 1, ih = 52, items = U.buyItems(); this.shop = { x, y, w, h };
+    k.layer(0).panel(x, y, w, h, 1, 10, COL.pnl, 1); const iy = k.area('shop' + UI.buyTab + UI.buyCls, x + 8, y + hh, w - 16, h - hh - fh, Math.ceil(items.length / cols) * (ih + 6)), iw = (w - 16 - (cols - 1) * 6 - 6) / cols;
+    items.forEach((it, i) => { const bx = x + 8 + (i % cols) * (iw + 6), by = iy + Math.floor(i / cols) * (ih + 6), b = k.button({ id: 'it' + it.k, x: bx, y: by, w: iw, h: ih, off: it.off, on: it.has, act: () => U.buy(it.k) }); if (b.gone) return; const ic = it.ic && k.icon('sh' + i, it.ic, bx + 22, by + ih / 2, 28, it.off ? .4 : 1), tx = bx + (ic ? 42 : 12), al = it.off && !it.has ? .5 : 1; k.text('in' + i, tx, by + 17, it.n, 13.5, COL.txt, { bold: 1, w: iw - (tx - bx) - 62, a: al }); k.text('id' + i, tx, by + 36, it.d, 11, COL.mut, { w: iw - (tx - bx) - 62, a: al }); k.text('ip' + i, bx + iw - 10, by + ih / 2, it.has ? 'มีแล้ว' : '$' + it.p, 14, it.has ? COL.grn : COL.ambT, { ox: 1, bold: 1, a: al }); });
+    k.endArea(); const g = k.g; g.fillStyle(COL.pnl, 1).fillRoundedRect(x + 1, y + 1, w - 2, hh - 4, { tl: 10, tr: 10, bl: 0, br: 0 }).fillRoundedRect(x + 1, y + h - fh + 2, w - 2, fh - 3, { tl: 0, tr: 0, bl: 10, br: 10 });
+    k.text('bt', x + 14, y + 20, 'ช่วงซื้อของ · ' + Math.ceil(S.G.sd.frz) + ' วิ', 15, COL.txt, { bold: 1 }); k.text('bc', x + w - 14, y + 20, '$' + (p.cash || 0), 18, COL.grn, { ox: 1, bold: 1 }); [['gun', 'อาวุธ'], ['eq', 'อุปกรณ์'], ['med', 'การแพทย์']].forEach(([t, n], i) => k.button({ id: 'tb' + t, x: x + 8 + i * (w - 10) / 3, y: y + 38, w: (w - 28) / 3, h: 44, on: UI.buyTab === t, label: n, act: () => { UI.buyTab = t; } }));
+    if (gun) cl.forEach((c, i) => { const bw = (w - 16 - (per - 1) * 4) / per; k.button({ id: 'cl' + c, x: x + 8 + (i % per) * (bw + 4), y: y + 88 + Math.floor(i / per) * 40, w: bw, h: 36, size: 12.5, on: UI.buyCls === c, label: S.GCN[c], act: () => { UI.buyCls = c; } }); });
+    const go = 150; k.button({ id: 'rdy', x: x + w - go - 8, y: y + h - 52, w: go, h: 44, pri: 1, label: 'พร้อมแล้ว', act: U.buyReady }); if (gun) k.text('bn', x + 14, y + h - 30, 'ตอนนี้: ' + U.buyNow(), 12, COL.mut, { w: w - go - 36 }); k.layer(0);
   }
 }

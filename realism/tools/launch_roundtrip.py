@@ -13,8 +13,8 @@ with sync_playwright() as p:
         for i in range(6):
             if pg.query_selector('#rlm-fr'): break
             t=pg.evaluate("(()=>{const b=[...document.querySelectorAll('#arena button')].filter(b=>b.offsetParent&&!b.disabled).find(b=>/^go|start|next/.test(b.dataset.v||'')||/ลงสนาม|เริ่ม|พร้อม|ต่อไป|ถัดไป/.test(b.textContent));if(b){b.click();return b.textContent.trim().slice(0,30)}return 'none'})()");print('  step',t);pg.wait_for_timeout(700)
-        fr=pg.wait_for_selector('#rlm-fr',timeout=5000).content_frame();fr.wait_for_function("window.__rlm&&document.getElementById('sPk')&&document.getElementById('sPk').classList.contains('on')",timeout=20000);fr.evaluate("document.getElementById('bGo').click()");pg.wait_for_timeout(2500)
+        fr=pg.wait_for_selector('#rlm-fr',timeout=5000).content_frame();fr.wait_for_function("window.__rlm&&(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.UI.screen==='perks'&&!!window.__rlmMenu:document.getElementById('sPk')&&document.getElementById('sPk').classList.contains('on'))",timeout=20000);fr.evaluate("(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.deploy():document.getElementById('bGo').click())");pg.wait_for_timeout(2500)
         G="(window.RLM_SIM?RLM_SIM.G:__rlm.G())";print('RT',rt or 'legacy',fr.url.split('/')[-1],fr.evaluate(f"[__rlm.ENV.E.map,__rlm.ENV.E.v,{G}.t.toFixed(1),{G}.mode,{G}.acts.length,!!window.__rlmPhaser]"))
         pg.screenshot(path=f'/tmp/lp_{rt or "legacy"}.png')
         fr.evaluate(f"(()=>{{const G={G};G.p.k=5;G.A=G.lim-1;__rlm.kill(G.acts.find(a=>a.team===1&&!a.dead),G.p,'head')}})()");pg.wait_for_timeout(2500);print('  end',pg.evaluate("__m.map(x=>x.rlm)"),pg.evaluate("(__m.find(x=>x.rlm=='end')||{}).res"),'xp',xp0,'->',pg.evaluate("OPS.state().xp"))
-        fr.evaluate("document.getElementById('eEx').click()");pg.wait_for_timeout(1200);print('  exit frame gone',pg.evaluate("!document.getElementById('rlm-fr')"),'errs',er)
+        fr.evaluate("(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.quit():document.getElementById('eEx').click())");pg.wait_for_timeout(1200);print('  exit frame gone',pg.evaluate("!document.getElementById('rlm-fr')"),'errs',er)

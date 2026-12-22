@@ -1,80 +1,42 @@
-/* Realism native simulation. Entry: event listeners, parent messages and the interface the Phaser scenes use. */
+/* Realism native simulation. Entry: who listens to the rules, browser events that belong to no control, and the interface the Phaser scenes use. */
 import './data.js';
-import './surface.js';
 import { MS } from './state.js';
 import { navBuild, navField, navStep } from './NavSystem.js';
 import { autoTreat, hurt, kill, medNeed, startUse } from './CombatSystem.js';
 import { casDraw, clearCasings, paintBlood, paintDrip, paintPool, paintRubble, repaintMap } from './DecalPainter.js';
 import { dmgCover } from './DestructionSystem.js';
 import { foes, useField, useLethal, useSonar, useStreak, useTac, winkTick } from './EquipmentSystem.js';
-import { alertT, drawPerks, feed, hud, hudApply, hudCyc, mini, pClose, pOpen, showPerks, wheelAt, wheelBuild, wheelShow } from './HudSystem.js';
 import { command, gate, inputReset, keyDown, keyUp, mouseButton, mouseMove, mouseWheel, setTouch, wheelClose, wheelOpen, wheelPick } from './InputSystem.js';
-import './KeyBindingsMenu.js';
-import './DomTouch.js';
 import { alone, leave, listen, tell } from './ParentBridge.js';
-import { fadeFlash, flash, hitMarker, showResult, vignette } from './MatchHud.js';
+import * as ui from './UiState.js';
+import './Storage.js';
 import { nightHoles } from './NightMask.js';
-import { buyUI, modeHud, objHud } from './ObjectiveHud.js';
 import { modeInit, sdEnd } from './ObjectiveSystem.js';
 import { attFx, equip, fovOf, has, pickLock, seen, seen2 } from './PlayerSystem.js';
-import { resultOf } from './ProgressionSystem.js';
-import { ac, snd } from './SoundSystem.js';
 import { ejectCase, fire, gun, laserOn, mkSpec, startReload, swapTo, toggleFM } from './WeaponSystem.js';
 import { castRay, coverAt, freeSpot, lightAt, loadMap, nOn, nightInit, ray, slAng, slBeam, slHit, slOn, visPath } from './WorldSystem.js';
-import { ART, DEVON, ENV, FU, GGL, H, HUDP, KACT, KS, LE, MAPS, MAT, MEDS, MODEN, NEAR, NT, PERKS, TA, TOUCH, UNL, VAR, W, WH, cam, hyp, keys, mouse, opt } from './data.js';
+import { ART, DEVON, ENV, FU, GCN, GGL, GP, H, HUDP, IC, KS, LE, MAPS, MAT, MEDN, MEDORD, MEDS, MODEN, NEAR, NT, PERKS, TA, TOUCH, UNL, VAR, W, WH, cam, hyp, mouse, opt } from './data.js';
 import { on } from './events.js';
 import { play, size, start, step } from './loop.js';
-import { demoCfg, devCmd, newGame } from './match.js';
-import { RLMD, cdec, cv, dark, dec, fog, fogC, kx } from './surface.js';
-import { $, PICK, clamp, img, mqOK, svgi, vib } from './util.js';
+import { demoCfg, devCmd } from './match.js';
+import { RLMD, cdec, dec } from './surface.js';
+import { clamp, mqOK, vib } from './util.js';
 
-/* who listens to the rule systems */
-on('alert', alertT); on('feed', feed); on('sound', snd);
-on('cover:destroyed', paintRubble); on('blood:landed', paintBlood); on('map:repaint', repaintMap);
-on('mode:chosen', (m) => { const b = $('pLd'); if (b) b.style.display = m === 'gg' || m === 'ls' || m === 'sd' ? 'none' : ''; });
-on('mode:ready', modeHud); on('match:created', () => { $('feed').innerHTML = ''; }); on('match:over', (win, draw) => setTimeout(() => { showResult(win, draw); tell('end', { res: resultOf(win, draw) }); }, 900));
-on('hit:marker', hitMarker); on('hurt:vignette', vignette); on('screen:flash', flash); on('frame:fade', fadeFlash); on('frame:end', hud); on('vibrate', vib);
-on('casing:landed', casDraw); on('casings:clear', clearCasings); on('blood:drip', paintDrip); on('blood:pool', paintPool); on('objective:changed', objHud); on('buy:changed', buyUI);
-on('buy:time', (t) => { const e = $('buyT'); if (e) e.textContent = Math.max(0, Math.ceil(t)); });
-on('wheel', wheelShow); on('input:reset', () => dispatchEvent(new Event('rlm-inputreset')));
-on('touch:mode', (v) => { document.body.classList.toggle('touch', v); const h = $('kh'); if (h && v) h.style.display = 'none'; size(); dispatchEvent(new Event('rlm-touchmode')); });
-gate.open = play; gate.now = () => performance.now();
-on('buy:closed', () => $('buy').classList.remove('on'));
+/* rules -> page. Screen texts are collected by UiState, sounds are played by realism/audio/AudioSystem.js */
+on('sound', (kind, vol, x, y, cls) => { if (opt.snd && window.RLM_AUDIO) window.RLM_AUDIO.play(kind, vol, x, y, cls); });
+on('cover:destroyed', paintRubble); on('blood:landed', paintBlood); on('map:repaint', repaintMap); on('casing:landed', casDraw); on('casings:clear', clearCasings); on('blood:drip', paintDrip); on('blood:pool', paintPool);
+on('vibrate', vib); on('input:reset', () => dispatchEvent(new Event('rlm-inputreset'))); on('touch:mode', () => dispatchEvent(new Event('rlm-touchmode')));
+on('match:over', (win, draw) => setTimeout(() => tell('end', { res: ui.showResult(win, draw) }), 900)); on('leave:exit', leave); on('leave:loadout', () => tell('loadout'));
+gate.open = play; gate.now = () => performance.now(); ui.UI.alone = alone;
 
-try{Object.assign(HUDP,JSON.parse(localStorage.getItem('rlm_hud')||'{}'))}catch(_){}
-for(const [id,c] of [['ks','ks'],['sn','sonar']])$(id).addEventListener('click',()=>command(c));
-setTimeout(()=>{hudApply();const a=$('pHs'),b=$('pHo');if(a)a.onclick=()=>hudCyc('s',[.85,1,1.15]);if(b)b.onclick=()=>hudCyc('o',[1,.75,.5])},0);
-addEventListener('blur',inputReset);
-addEventListener('pagehide',inputReset);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)inputReset()});
-addEventListener('orientationchange',inputReset);
-addEventListener('pointerdown',e=>{if(e.pointerType==='touch')setTouch(true)},true);
-addEventListener('pointermove',e=>{if(MS.touch&&e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2&&mqOK('(any-pointer:fine)'))setTouch(false)},true);
-['contextmenu','selectstart','dragstart','gesturestart'].forEach(ev=>document.addEventListener(ev,e=>{if(!e.target.closest||!e.target.closest('.scr'))e.preventDefault()}));
-document.addEventListener('touchstart',e=>{if(e.target.closest&&!e.target.closest('.scr')&&e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener('touchmove',e=>{if(e.target.closest&&!e.target.closest('.scr'))e.preventDefault()},{passive:false});
-$('meds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)command(b.dataset.k)});
-$('wheel').addEventListener('pointermove',e=>{const k=wheelAt(e);if(k!==WH.hov){WH.hov=k;wheelBuild()}});
-$('wheel').addEventListener('pointerdown',e=>{e.preventDefault();const k=wheelAt(e);WH.hov=k;if(k)wheelPick(k);else if(!WH.key)wheelClose()});
-addEventListener('keydown',e=>{if(e.code==='Escape'&&WH.on)wheelClose()});
-$('bRnd').onclick=()=>{MS.PICKS=PERKS.map(L=>PICK(L)[0]);drawPerks()};
-$('wty').onclick=e=>{e.stopPropagation();command('firemode')};
-$('pmb').onclick=e=>{e.stopPropagation();pOpen()};
-$('pmb').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
-$('pRs').onclick=pClose;
-$('pLd').onclick=()=>{if(alone){alert('ใช้ได้เฉพาะเมื่อเล่นจากเมนู Operation');return}tell('loadout')};
-$('pEx').onclick=()=>{pClose();leave()};
-addEventListener('keydown',e=>{if(e.code==='Escape'&&!(typeof WH!=='undefined'&&WH.on)){$('sPs').className.indexOf('on')>=0?pClose():pOpen()}});
-$('bBk').onclick=leave;
-$('eEx').onclick=leave;
-$('eAg').onclick=()=>{$('sEnd').classList.remove('on');showPerks()};
-$('bGo').onclick=()=>{opt.snd=$('oSnd').checked?1:0;opt.blood=$('oBlood').checked?1:0;opt.light=$('oLight').checked?1:0;opt.assist=$('oAssist').checked?1:0;opt.auto=$('oAuto').checked?1:0;opt.vg=+$('oVg').value;opt.vw=+$('oVw').value;opt.vu=+$('oVu').value;opt.camLead=$('oCam')&&$('oCam').checked?1:0;opt.dlock=$('oDl')&&$('oDl').checked?1:0;opt.hap=$('oHap').checked?1:0;opt.left=$('oLeft').checked?1:0;document.body.classList.toggle('lh',!!opt.left);
- $('sPk').classList.remove('on');newGame();try{ac();if(MS.AC.state==='suspended')MS.AC.resume()}catch(e){}};
-addEventListener('resize',size);
-addEventListener('orientationchange',()=>setTimeout(size,200));
-size();
-listen();
-setTimeout(()=>{if(!MS.CFG){const n=+(/[?&]n=(\d)/.exec(location.search)||[0,1])[1]||1;start(demoCfg(n))}},500);
-window.__rlm={ENV,W,H,dec:()=>dec,FLOOR:()=>MS.FLOOR,MAT,freeSpot,navField:(x,y)=>{navBuild();return navField(x,y)},NAVG:()=>MS.NAV,castRay,wet:ENV.wet,hurt,kill,snd,startReload,fovOf,winkTick,pickLock,foes,ray,cam:()=>cam,KBG:()=>[MS.KB,MS.REV,MS.kbWait],OPT:()=>opt,toggleFM,ejectCase,casStat:()=>[MS.CASF.length,MS.G.cases?MS.G.cases.length:0],SP:()=>MS.SPAWN||MS.MAPD.sp,VAR:()=>VAR,loadMap,MAPS,modeInit,coverAt,dmgCover,navStep,cover:()=>MS.cover,PTS:()=>MS.PTS,SITES:()=>MS.SITES,sdEnd,GGL,attFx,laserOn,devCmd,useStreak,KS,wheelOpen,wheelClose,wheelPick,snd,G:()=>MS.G,has,PERKS,mkSpec,start,demoCfg,startUse,useLethal,useTac,useField,fire,swapTo,startReload,autoTreat,hurt,equip};
-window.RLM_SIM={command,keyDown,keyUp,mouseMove,mouseButton,mouseWheel,setTouch,inputReset,useSonar,svgi,ENV,ART,RLMD,step,mini,get G(){return MS.G},get cfg(){return MS.CFG},cam,mouse,TOUCH,opt,get touch(){return MS.touch},get cover(){return MS.cover},get FLOOR(){return MS.FLOOR},MAT,get CASF(){return MS.CASF},dec,cdec,fogC,fog,dark,kx,
- get VW(){return MS.VW},get VH(){return MS.VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return MS.DF},ray,dmgCover,slBeam,nightHoles,nOn,lightAt,nightInit,nOn,slOn,slHit,slAng,NT,play,PERKS,UNL,MEDS,LE,TA,MODEN,get HUDP(){return HUDP},medNeed,WH,FU,KS,get FEED(){return window.RLM_FEED||[]}};
+/* let go of everything when the page loses the player; notice a finger or a real mouse on hybrid devices */
+addEventListener('blur', inputReset); addEventListener('pagehide', inputReset); addEventListener('orientationchange', inputReset); document.addEventListener('visibilitychange', () => { if (document.hidden) inputReset(); });
+addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') setTouch(true); }, true);
+addEventListener('pointermove', (e) => { if (MS.touch && e.pointerType === 'mouse' && Math.abs(e.movementX) + Math.abs(e.movementY) > 2 && mqOK('(any-pointer:fine)')) setTouch(false); }, true);
+for (const ev of ['contextmenu', 'selectstart', 'dragstart', 'gesturestart']) document.addEventListener(ev, (e) => e.preventDefault());
+document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+size(innerWidth, innerHeight); listen();
+setTimeout(() => { if (!MS.CFG) { const n = +(/[?&]n=(\d)/.exec(location.search) || [0, 1])[1] || 1; start(demoCfg(n)); } }, 500);
+window.__rlm={ENV,W,H,dec:()=>dec,FLOOR:()=>MS.FLOOR,MAT,freeSpot,navField:(x,y)=>{navBuild();return navField(x,y)},NAVG:()=>MS.NAV,castRay,wet:ENV.wet,hurt,kill,startReload,fovOf,winkTick,pickLock,foes,ray,cam:()=>cam,KBG:()=>[MS.KB,MS.REV,MS.kbWait],OPT:()=>opt,toggleFM,ejectCase,casStat:()=>[MS.CASF.length,MS.G.cases?MS.G.cases.length:0],SP:()=>MS.SPAWN||MS.MAPD.sp,VAR:()=>VAR,loadMap,MAPS,modeInit,coverAt,dmgCover,navStep,cover:()=>MS.cover,PTS:()=>MS.PTS,SITES:()=>MS.SITES,sdEnd,GGL,attFx,laserOn,devCmd,useStreak,KS,wheelOpen,wheelClose,wheelPick,G:()=>MS.G,has,PERKS,mkSpec,start,demoCfg,startUse,useLethal,useTac,useField,fire,swapTo,startReload,autoTreat,hurt,equip};
+window.RLM_SIM={ui,on,command,keyDown,keyUp,mouseMove,mouseButton,mouseWheel,setTouch,inputReset,wheelOpen,wheelClose,wheelPick,useSonar,ENV,ART,IC,RLMD,step,size,get G(){return MS.G},get cfg(){return MS.CFG},get PICKS(){return MS.PICKS},cam,mouse,TOUCH,opt,get touch(){return MS.touch},get cover(){return MS.cover},get FLOOR(){return MS.FLOOR},MAT,get CASF(){return MS.CASF},dec,cdec,
+ get VW(){return MS.VW},get VH(){return MS.VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,clamp,hyp,get DEVON(){return DEVON},get DF(){return MS.DF},ray,dmgCover,slBeam,nightHoles,nOn,lightAt,nightInit,slOn,slHit,slAng,NT,play,PERKS,UNL,MEDS,MEDN,MEDORD,LE,TA,GP,GCN,MODEN,HUDP,medNeed,WH,FU,KS};

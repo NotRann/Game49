@@ -1,7 +1,7 @@
 """Do bots really use a hidden entrance once it is open - and never before? For every hidden entrance, in both builds:
 bot on one side, its only target on the other; run 10 s sealed, then break the panels with real weapon damage through the engine and run again."""
 from playwright.sync_api import sync_playwright
-JS=r"""([ph,map,hi,nv])=>{const r=__rlm,Q=window.RLM_SIM||r;window.__sdr=0;r.start(Object.assign(r.demoCfg(1),{seed:4,mode:'tdm',map,nv,novar:1}));document.getElementById('bGo').click();const G=r.G(),E=r.ENV.E,h=E.hid[hi],bot=G.acts[1],p=G.p,o={id:h.id};
+JS=r"""([ph,map,hi,nv])=>{const r=__rlm,Q=window.RLM_SIM||r;window.__sdr=0;r.start(Object.assign(r.demoCfg(1),{seed:4,mode:'tdm',map,nv,novar:1}));(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.deploy():document.getElementById('bGo').click());const G=r.G(),E=r.ENV.E,h=E.hid[hi],bot=G.acts[1],p=G.p,o={id:h.id};
  const inR=(x,y)=>h.room&&x>h.room[0]-2&&x<h.room[0]+h.room[2]+2&&y>h.room[1]-2&&y<h.room[1]+h.room[3]+2;
  const side=e=>{const c=e.c,L=c.w>=c.h,m=[c.x+c.w/2,c.y+c.h/2];return L?[[m[0],m[1]-40],[m[0],m[1]+40]]:[[m[0]-40,m[1]],[m[0]+40,m[1]]]};
  const S=h.room?[h.ents[0],h.ents[1]].map(e=>side(e).find(q=>!inR(q[0],q[1]))):side(h.ents[0]);
