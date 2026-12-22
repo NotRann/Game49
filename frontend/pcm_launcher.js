@@ -1,0 +1,100 @@
+/* PCM frontend · multi-engine launcher: registry + lifecycle + adapters over the entry points that already exist.
+   The launcher owns presentation hand-off only. It never talks to an engine's simulation, never renames a save,
+   and never changes the Realism parent⇄child postMessage contract (brx.js rlmLaunch keeps owning that iframe). */
+(function(){'use strict';
+const PCM=window.PCM,S=PCM.svc;
+const REG=[];
+const exists={};   /* HEAD-check cache: validates that an engine's entry file is deployed */
+const head=u=>exists[u]||(exists[u]=fetch(u,{method:'HEAD',cache:'no-store'}).then(r=>({ok:r.ok,known:true,status:r.status})).catch(()=>({ok:true,known:false})));
+
+const engines=PCM.engines={
+ register(d){
+  if(!d||!d.id||!d.displayName||!Array.isArray(d.actions)||!d.actions.length||d.actions.some(a=>typeof a.run!=='function'))throw new Error('engine definition incomplete: '+(d&&d.id));
+  if(REG.some(e=>e.id===d.id))throw new Error('engine already registered: '+d.id);
+  REG.push(Object.assign({capabilities:[],featured:[],accent:'#f2a93b',tagline:'',description:'',art:'',available:()=>({ok:true}),summary:()=>({})},d));return d.id},
+ list:()=>REG.slice(),get:id=>REG.find(e=>e.id===id)};
+
+/* ---------- lifecycle ---------- */
+const L={state:'idle',cur:null,t0:0,seen:false,miss:0,timer:0,hooks:{out:()=>Promise.resolve(),back:()=>{},error:()=>{}}};
+const vis=el=>!!el&&el.isConnected&&!el.hidden&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
+/* is any engine UI (or an existing overlay we hand off to) on screen? */
+const inEngine=()=>vis(document.getElementById('arena'))||!!document.getElementById('oph')||!!document.getElementById('rlm-fr')||document.body.classList.contains('tcg-open')||
+ !!document.getElementById('g49bp')||!!document.getElementById('g49set')||!!document.querySelector('[data-pcm-engine]');
+
+function stopWatch(){clearInterval(L.timer);L.timer=0}
+function restore(kind,info){stopWatch();const was=L.cur;L.state='idle';L.cur=null;L.seen=false;L.miss=0;
+ try{kind==='error'?L.hooks.error(info,was):L.hooks.back(info,was)}catch(e){console.warn('pcm restore',e)}}
+function watch(){stopWatch();L.t0=Date.now();L.seen=false;L.miss=0;
+ L.timer=setInterval(()=>{if(L.state!=='active'){stopWatch();return}
+  if(inEngine()){L.seen=true;L.miss=0;return}
+  L.miss++;
+  if(L.seen&&L.miss>=3)restore('back',{reason:'closed'});                                  /* engine UI went away → back to HQ */
+  else if(!L.seen&&Date.now()-L.t0>4500)restore('error',{reason:'no-engine-ui',msg:'เอนจินไม่ตอบสนอง · ลองอีกครั้ง'}); /* launch call returned but nothing opened */
+ },400)}
+
+const launcher=PCM.launcher={
+ hooks:L.hooks,get state(){return L.state},get current(){return L.cur},
+ inEngine,
+ launch(id,actionId,cfg){const e=engines.get(id);return e?launcher._go(e,actionId,cfg):Promise.resolve({ok:false,reason:'unknown-engine'})},
+ /* hand-off to an existing overlay that is not an engine (season pass, settings, collection…): same lifecycle, never registered */
+ handoff(key,label,run){return launcher._go({id:'ui:'+key,displayName:label,available:()=>({ok:true}),actions:[{id:'open',run}]},'open')},
+ async _go(e,actionId,cfg){const id=e.id;
+  if(L.state!=='idle')return{ok:false,reason:'busy'};                                      /* duplicate-launch prevention */
+  L.state='launching';L.cur={id,action:actionId||e.actions[0].id};
+  let av;try{av=await e.available()}catch(x){av={ok:false,reason:String(x&&x.message||x)}}
+  if(!av||!av.ok){const was=L.cur;L.state='idle';L.cur=null;L.hooks.error({reason:'unavailable',msg:av&&av.reason||'ไม่พร้อมใช้งาน'},was);return{ok:false,reason:'unavailable'}}
+  const a=e.actions.find(x=>x.id===L.cur.action)||e.actions[0];
+  try{S.SS('pcmLast',id)}catch(x){}
+  try{await L.hooks.out(e,a)}catch(x){}
+  try{const r=a.run(cfg||{})||{};L.state='active';S.nav.go('engine:'+id);if(!r.navigates)watch();return{ok:true,navigates:!!r.navigates}}
+  catch(x){console.warn('pcm launch failed',id,x);const was=L.cur;L.state='idle';L.cur=null;L.hooks.error({reason:'exception',msg:'เปิดไม่สำเร็จ: '+(x&&x.message||x)},was);return{ok:false,reason:'exception'}}},
+ /* explicit return (used by 🏠 and tests); the watcher does the same thing when the engine closes itself */
+ returnToHQ(){if(L.state==='idle')return false;restore('back',{reason:'manual'});return true},
+ _l:L};
+
+/* ---------- adapters ---------- */
+const G=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
+const openArenaOnce=()=>{const a=document.getElementById('arena');if(a&&a.hidden&&typeof G('openArena')==='function')G('openArena')()};
+const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++){const k='m'+(i<10?'0':'')+i;if(m[k]&&m[k].done)n++}return n};
+
+/* REALISM — launches through Operations (OPHUB), which owns loadout, rewards and the realism.html iframe contract.
+   The Phaser runtime is not offered: it is non-production until the parity/real-device criteria in REALISM_PHASER_MIGRATION_REPORT.md are met. */
+engines.register({id:'realism',displayName:'REALISM',accent:'#9db39c',art:'img/menu/op_tdm.jpg',
+ tagline:'Tactical military combat',description:'ปฏิบัติการสมจริง กระสุนจำกัด ระบบแพทย์ อุปกรณ์ยุทธวิธี ที่กำบังพังได้ และแผนที่กลางคืนพร้อม NVG',
+ capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
+ featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','NVG + แผนที่กลางคืน 5 สภาพแสง','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
+ entryPoint:'realism.html?v=27',
+ async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
+  const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
+ summary:()=>{const o=S.safe(()=>OPS.state(),null);return o?{line:'Rank '+OPS.rankOf(o.xp||0).r}:{}},
+ actions:[
+  {id:'qm',label:'Quick Match',sub:'เลือกโหมด · แผนที่ · แล้วลงสนาม',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
+  {id:'cp',label:'Operation 49',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
+  {id:'arsenal',label:'Arsenal',sub:'ชุดอาวุธ · อุปกรณ์ · คาโม',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
+  {id:'breach',label:'Realism: Breach',sub:'เคลียร์อาคารหลายชั้น',run:()=>{if(!window.BXU)throw new Error('BXU');BXU.open()}}]});
+
+/* BRAWL — in-page canvas engine, entered through the existing hub (online/lockstep untouched) */
+engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/b_brawl.jpg',
+ tagline:'Arena combat',description:'สู้กันในสนาม ตัวละครรุ่น 49 สกิล อัลติ ที่กำบังและกำแพงพังได้ สนามเปลี่ยนสภาพได้',
+ capabilities:['Skirmish · Team · Survival','Daily · Tournament · Boss Rush','arena variants','destructible arenas','online'],
+ featured:['Skirmish · Team · Survival · Daily','Tournament · Boss Rush · Operations','สนามซากกำแพง พังได้ทุกอย่าง','แมพวอร์ด 6 สภาพสนาม'],
+ entryPoint:'index.html (in-page)',
+ available:()=>window.NH&&NH.brawl?{ok:true}:{ok:false,reason:'เมนู Brawl ยังโหลดไม่เสร็จ'},
+ actions:[
+  {id:'hub',label:'Brawl',sub:'ทุกโหมดในที่เดียว',run:()=>{NH.brawl()}},
+  {id:'smash',label:'Smash 49',sub:'ตีให้กระเด็นตกขอบ',run:()=>{if(!window.SM)throw new Error('SM');openArenaOnce();SM.open()}},
+  {id:'tact',label:'Tactical Brawl',sub:'สั่งแผน PUSH / HOLD / FLANK',run:()=>{if(!window.TB)throw new Error('TB');openArenaOnce();TB.open()}}]});
+
+/* CAMPAIGN — Story hub (in-page) and Q6 (separate page, full navigation; progress stays in its own save) */
+engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',
+ tagline:'Single-player narrative',description:'เนื้อเรื่องของรุ่น 49 เล่นต่อจากเซฟเดิม ทุกบทและทุกฉากจบอยู่ครบ',
+ capabilities:['story hub','Q1–Q5','Q6'],
+ featured:['Kardia · ด้ายสุดท้าย · หมึกสุดท้าย','เล่นต่อจากเซฟเดิม','Q6 (BETA) · เซฟแยกของตัวเอง'],
+ entryPoint:'index.html (story hub) · q6/index.html',
+ available:()=>window.NH&&NH.story?{ok:true}:{ok:false,reason:'เมนูเนื้อเรื่องยังโหลดไม่เสร็จ'},
+ summary:()=>{const n=q6Progress();return{line:n?'Q6 · '+n+'/15 ภารกิจ':''}},
+ actions:[
+  {id:'story',label:'Story',sub:'ทุกเรื่อง · เล่นต่อ',run:()=>{NH.story()}},
+  {id:'q6',label:'Q6',sub:'BETA · เซฟแยก',live:()=>{const n=q6Progress();return n?n+'/15 ภารกิจ · เล่นต่อ':'BETA · เริ่มใหม่'},
+   run:()=>{location.href='q6/index.html';return{navigates:true}}}]});
+})();

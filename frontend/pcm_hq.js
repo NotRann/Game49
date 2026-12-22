@@ -1,0 +1,207 @@
+/* PCM frontend · HQ — cinematic intro + headquarters main menu + PLAY selector.
+   Replaces the look of home.js (the classic screen stays available: ?home=classic, or localStorage pcmHome='classic').
+   Owns presentation and navigation only. Gameplay, saves and engine messaging stay in their own modules.
+   Background stage = the existing title.js still-life (G49TITLE) so there is one renderer, not two. */
+(function(){'use strict';
+const PCM=window.PCM,S=PCM&&PCM.svc;if(!S||!PCM.launcher)return;
+const q=new URLSearchParams(location.search);
+if(q.has('nohome')||q.get('home')==='classic'||S.LS('pcmHome')==='classic'||!window.G49HOME)return;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
+const G=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
+/* the legacy brief gate: home.js clicked #start before handing off to any feature; keep that behaviour */
+const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!document.body.classList.contains('started'))b.click()}catch(e){}};
+
+/* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
+const SECS=[
+ {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign — เลือกแล้วลุยเลย',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
+ {k:'campaign',n:'CAMPAIGN',th:'เนื้อเรื่อง',d:'เล่นต่อจากเซฟเดิม · Kardia · ด้ายสุดท้าย · หมึกสุดท้าย · Q6',ok:()=>!!PCM.engines.get('campaign'),run:()=>openPlay('campaign')},
+ {k:'operators',n:'OPERATORS',th:'ตัวละคร',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',ok:()=>true,run:()=>{ensureStarted();hide(true)}},
+ {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ชุดอาวุธ อุปกรณ์ คาโม ของปฏิบัติการ 49',ok:()=>!!(window.OPS&&OPS.open&&window.NH),run:()=>PCM.launcher.launch('realism','arsenal')},
+ {k:'progress',n:'PROGRESSION',th:'ซีซันพาส',d:'เส้นทางรางวัลของซีซัน',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
+ {k:'challenges',n:'CHALLENGES',th:'ภารกิจ',d:'ภารกิจรายวัน · รายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.G49BP&&G49BP.open),run:()=>PCM.launcher.handoff('challenges','CHALLENGES',()=>G49BP.open(1))},
+ {k:'settings',n:'SETTINGS',th:'ตั้งค่า',d:'เสียง · ประสิทธิภาพ · การควบคุม · เซฟ · แพตช์โน้ต',ok:()=>!!(window.G49S&&G49S.open),run:()=>PCM.launcher.handoff('settings','SETTINGS',()=>G49S.open())}];
+/* secondary (restrained): features that existed on the old home and the ☰ sheet — kept reachable, not promoted */
+const SEC2=[
+ {k:'cards',n:'การ์ด 49',ok:()=>!!(window.TCG&&TCG.open),run:()=>PCM.launcher.handoff('tcg','CARDS',()=>TCG.open('hub'))},
+ {k:'mini',n:'มินิเกม',ok:()=>!!(window.NH&&NH.mini),run:()=>PCM.launcher.handoff('mini','MINI',()=>NH.mini())},
+ {k:'notes',n:'แพตช์โน้ต',ok:()=>!!(window.NH&&typeof G('mnAll')==='function'),run:()=>PCM.launcher.handoff('notes','NOTES',()=>{NH.battle();G('mnAll')()})}];
+
+/* ---- DOM ---- */
+let R=null,stage=null,sel=0,view='menu',playFocus=null,introT=[],kd=null,busy=false,curtain=null;
+const reduced=()=>S.gfx.reduced();
+const secs=()=>SECS.filter(s=>{try{return s.ok()}catch(e){return false}});
+
+function css(){if(document.getElementById('pcmHqCss'))return;const s=document.createElement('style');s.id='pcmHqCss';s.textContent=`
+#pcmHQ{--ac:#f2a93b;--ink:#eef1f4;--mut:#aab2ba;--line:#ffffff1f;position:fixed;inset:0;z-index:2147470000;background:#07080c;color:var(--ink);font-family:"Kanit",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#pcmHQ *{box-sizing:border-box}:where(#pcmHQ) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+#pcmHQ #hmIntro.pcm-stage{position:absolute;inset:0;z-index:0;cursor:default;transform:none;background:#070605 center/cover no-repeat;opacity:0;transition:opacity .9s ease}#pcmHQ.on #hmIntro.pcm-stage{opacity:1}#pcmHQ.quick #hmIntro.pcm-stage{transition-duration:.5s}
+#pcmHQ .tt-ui{display:none!important}
+#pcmHQ .hq-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#07080cf5 0%,#07080cd0 30%,#07080c55 55%,transparent 75%),linear-gradient(0deg,#07080ccc 0%,transparent 28%),linear-gradient(180deg,#07080c99 0%,transparent 22%)}
+/* top bar */
+.hq-top{z-index:2;position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(18px + env(safe-area-inset-top)) max(24px,4vw) 0;gap:16px;pointer-events:none}.hq-top>*{pointer-events:auto}
+.hq-brand{font-family:"Oswald","Kanit",sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,30px);letter-spacing:.04em;display:flex;align-items:stretch;gap:.14em;line-height:1}.hq-brand em{font-style:normal;background:var(--ac);color:#120d06;padding:0 .12em}
+.hq-brand small{display:block;font:500 10px "Kanit";letter-spacing:.5em;color:var(--mut);margin-top:6px}
+.hq-prof{display:flex;align-items:center;gap:12px;font-size:12.5px;color:#d6dbe0;background:#07080c99;border:1px solid var(--line);padding:7px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+.hq-prof b{font-weight:600;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hq-prof .bar{display:block;width:84px;height:3px;background:#ffffff26;margin-top:5px}.hq-prof .bar i{display:block;height:100%;background:var(--ac)}
+.hq-prof .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #f2a93b44;flex:none}
+/* nav */
+.hq-nav{z-index:2;position:absolute;left:max(24px,4.5vw);top:50%;transform:translateY(-46%);display:flex;flex-direction:column;gap:clamp(2px,.8vh,8px);width:min(440px,44vw)}
+.hq-n{position:relative;display:flex;align-items:baseline;gap:14px;padding:clamp(4px,1vh,10px) 14px;min-height:44px;opacity:.62;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.3,1)}
+.hq-n::before{content:'';position:absolute;left:0;top:14%;bottom:14%;width:3px;background:var(--ac);transform:scaleY(0);transition:transform .22s}
+.hq-n i{font:500 11px "Oswald";letter-spacing:.18em;color:var(--mut);font-style:normal;width:2em;flex:none}
+.hq-n b{font-family:"Oswald","Kanit",sans-serif;font-weight:600;font-size:clamp(20px,4.9vh,38px);letter-spacing:.07em;line-height:1.05}.hq-n span{font-size:12px;color:var(--mut);margin-left:auto;white-space:nowrap}
+.hq-n.on{opacity:1;transform:translateX(8px)}.hq-n.on::before{transform:none}.hq-n.on i{color:var(--ac)}
+.hq-n:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hq-sec2{display:flex;gap:18px;margin:clamp(6px,1.6vh,16px) 0 0 14px;flex-wrap:wrap}.hq-sec2 button{font-size:12.5px;color:var(--mut);letter-spacing:.04em;padding:8px 2px;min-height:36px;border-bottom:1px solid transparent}.hq-sec2 button:hover,.hq-sec2 button:focus-visible{color:var(--ink);border-color:var(--ac);outline:0}
+.hq-sec2 em{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-left:6px;vertical-align:middle}
+/* context */
+.hq-ctx{z-index:2;position:absolute;right:max(24px,4.5vw);bottom:calc(46px + env(safe-area-inset-bottom));width:min(400px,32vw);padding:18px 20px;background:#07080ccc;border:1px solid var(--line);border-left:3px solid var(--ac);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:hqUp .3s both}
+@keyframes hqUp{from{opacity:0;transform:translateY(8px)}}
+.hq-ctx small{font:600 10.5px "Oswald";letter-spacing:.26em;color:var(--ac)}.hq-ctx h3{margin:4px 0 6px;font:600 24px "Oswald","Kanit";letter-spacing:.06em}.hq-ctx p{margin:0;font-size:13px;line-height:1.5;color:#cdd3d9}
+.hq-ctx .meta{margin-top:10px;font-size:11.5px;color:var(--mut)}
+.hq-ft{z-index:2;position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));text-align:center;font-size:10.5px;letter-spacing:.14em;color:#8a929a}
+/* PLAY */
+.hq-play{z-index:3;position:absolute;inset:0;display:none;flex-direction:column;background:#07080cd9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:calc(14px + env(safe-area-inset-top)) max(16px,3vw) calc(14px + env(safe-area-inset-bottom))}
+.hq-play.on{display:flex;animation:hqF .3s both}@keyframes hqF{from{opacity:0}}
+.hp-h{display:flex;align-items:center;gap:14px;flex:none;margin-bottom:10px}.hp-h button{min-width:44px;min-height:44px;font-size:26px;border:1px solid var(--line);text-align:center}
+.hp-h h2{margin:0;font:600 26px "Oswald","Kanit";letter-spacing:.1em}.hp-h span{font-size:12px;color:var(--mut)}
+.hp-c{flex:1;min-height:0;display:flex;gap:12px}
+.pc{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:1px solid var(--line);background:#0e1013;display:flex;flex-direction:column;justify-content:flex-end;transition:flex-grow .35s cubic-bezier(.2,.8,.3,1),border-color .2s}
+.pc.on{flex-grow:1.5;border-color:var(--ac)}.pc .art{position:absolute;inset:0;background:var(--art) center/cover;filter:brightness(.5) saturate(.85);transition:filter .3s,transform .6s}.pc.on .art{filter:brightness(.72) saturate(1);transform:scale(1.03)}
+.pc::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#07080cf5 0%,#07080c99 42%,transparent 72%)}
+.pc>.in>*{flex:none}.pc>.in{flex:none;position:relative;z-index:1;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.pc small{font:600 10.5px "Oswald";letter-spacing:.26em;color:var(--ac)}.pc{container-type:inline-size}.pc h3{margin:0;font:700 clamp(20px,min(13cqw,5.4vh),44px) "Oswald","Kanit";overflow-wrap:anywhere;letter-spacing:.06em;line-height:1}
+.pc p{margin:2px 0 0;font-size:13px;line-height:1.5;color:#d3d8dd}.pc ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12px;color:#b9c0c7}.pc li::before{content:'';display:inline-block;width:5px;height:5px;background:var(--ac);margin-right:8px;vertical-align:middle}
+.pc .meta{font-size:11.5px;color:var(--ac);margin-top:4px;min-height:1em}.pc .pc-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pc .a{min-height:44px;padding:8px 14px;border:1px solid #ffffff3d;background:#07080c99;display:flex;flex-direction:column;justify-content:center}.pc .a b{font:600 14px "Oswald","Kanit";letter-spacing:.1em}.pc .a span{font-size:10.5px;color:var(--mut)}
+.pc .a.pri{background:var(--ac);color:#120d06;border-color:var(--ac)}.pc .a.pri span{color:#120d06b0}.pc .a:hover:not(:disabled),.pc .a:focus-visible{border-color:var(--ac);outline:0}.pc .a.pri:hover{filter:brightness(1.08)}
+.pc .a:disabled{opacity:.45;cursor:not-allowed}.pc .why{font-size:11.5px;color:#e9a6a0;margin-top:6px}
+.pc:not(.on) ul,.pc:not(.on) .pc-acts .a:not(.pri){display:none}
+/* overlays */
+.hq-int{position:absolute;inset:0;background:#000;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1.1s ease}.hq-int.out{opacity:0;pointer-events:none}
+.hq-lk{font-family:"Oswald","Kanit",sans-serif;font-weight:700;display:flex;gap:.14em;font-size:clamp(54px,15vw,150px);line-height:.9;opacity:0;transform:translateY(6px);letter-spacing:.01em}.hq-lk em{font-style:normal;background:var(--ac);color:#120d06;padding:0 .08em;opacity:0;transition:opacity .8s}
+.hq-lk.a{opacity:1;transform:none;transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.3,1)}.hq-lk.b em{opacity:1}
+.hq-rule{width:0;height:1px;background:var(--ac);margin:18px 0 12px;transition:width 1.2s cubic-bezier(.2,.8,.3,1)}.hq-rule.a{width:min(280px,50vw)}
+.hq-sub{font:500 clamp(10px,1.8vw,14px) "Kanit";letter-spacing:.62em;margin-right:-.62em;color:var(--mut);opacity:0;transition:opacity .9s}.hq-sub.a{opacity:1}
+.hq-skip{position:absolute;right:max(18px,3vw);top:calc(16px + env(safe-area-inset-top));min-height:44px;padding:0 14px;font-size:12px;letter-spacing:.14em;color:var(--mut);border:1px solid var(--line)!important;opacity:0;transition:opacity .5s}.hq-skip.a{opacity:1}.hq-skip:hover,.hq-skip:focus-visible{color:var(--ink);outline:0}
+.hq-hint{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.18em;color:#6f767d;opacity:0;transition:opacity .6s}.hq-hint.a{opacity:1}
+.hq-ui{opacity:0;transition:opacity .6s}#pcmHQ.ui .hq-ui{opacity:1}
+.hq-cur{position:fixed;inset:0;z-index:2147470500;background:#000;opacity:0;pointer-events:none;transition:opacity .28s}.hq-cur.on{opacity:1;pointer-events:auto}.hq-cur span{position:absolute;left:0;right:0;top:50%;text-align:center;font:600 13px "Oswald","Kanit";letter-spacing:.4em;color:var(--mut)}
+.hq-err{position:absolute;left:50%;bottom:calc(60px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;max-width:min(520px,92vw);background:#1a0f0e;border:1px solid #c0584d;padding:12px 16px;font-size:13px;display:flex;gap:14px;align-items:center}.hq-err button{min-height:36px;padding:0 12px;border:1px solid #ffffff3d}
+/* portrait / narrow: not the desktop menu shrunk — a bottom sheet of full-width rows, context folded into the rows */
+@media (max-aspect-ratio:11/10),(max-width:720px){
+ .hq-shade{background:linear-gradient(0deg,#07080cf5 0%,#07080ccc 46%,transparent 66%),linear-gradient(180deg,#07080c99 0%,transparent 20%)}
+ .hq-top{flex-direction:column;align-items:flex-start;gap:10px}.hq-prof{font-size:12px;padding:6px 10px}
+ .hq-nav{left:0;right:0;top:auto;bottom:calc(28px + env(safe-area-inset-bottom));transform:none;width:auto;padding:0 18px;max-height:62vh;overflow-y:auto;gap:0;-webkit-overflow-scrolling:touch}
+ .hq-n{min-height:58px;padding:8px 6px;border-bottom:1px solid #ffffff12;align-items:center;flex-wrap:wrap;column-gap:14px;row-gap:0;opacity:.92}.hq-n b{font-size:21px}.hq-n.on{transform:none}.hq-n span{flex:1 0 100%;margin:0 0 0 calc(2em + 14px);font-size:11.5px;white-space:normal;text-align:left;line-height:1.3}.hq-n i{align-self:center}
+ .hq-ctx{display:none}.hq-sec2{margin:8px 0 0 6px;gap:14px}
+ .hp-c{flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}.pc{flex:none;min-height:250px}.pc.on{flex-grow:0;min-height:370px}.pc:not(.on) .pc-acts .a.pri{display:flex}
+}
+@media (max-height:460px) and (min-aspect-ratio:11/10){.hq-nav{top:70px;transform:none;gap:0}.hq-n{min-height:34px;padding:2px 14px}.hq-n b{font-size:clamp(17px,4.6vh,24px)}.hq-sec2{margin-top:2px}.hq-sec2 button{min-height:32px}.hq-top{padding-top:calc(10px + env(safe-area-inset-top))}.pc ul{display:none!important}.pc .pc-acts .a span{display:none}.pc .pc-acts .a{min-height:36px;padding:4px 10px}.pc .why{margin-top:2px}.hq-ctx{padding:12px 14px;width:min(340px,36vw)}.hq-ctx h3{font-size:19px;margin:2px 0 4px}.hq-ctx p{font-size:12px}.hq-prof .bar{display:none}.hq-ft{display:none}.pc>.in{padding:10px 12px}.pc p{display:none}.pc.on p{display:block}}
+@media (prefers-reduced-motion:reduce){#pcmHQ *{animation:none!important;transition:none!important}}body.perf #pcmHQ *{animation:none!important;transition-duration:.01s!important}
+`;document.head.appendChild(s)}
+
+function profHTML(){const p=S.profile();const nm=p.name?esc(p.name):'PCM';const pct=Math.max(0,Math.min(100,p.tierPct||0));
+ return `${p.dot?'<i class="dot" title="มีของรอรับ"></i>':''}<div><b>${nm}</b>${p.tierMax?`<span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span>`:''}</div>`+
+ (p.tierMax?`<div>Lv ${p.tier}<small style="color:var(--mut)"> / ${p.tierMax}</small></div>`:'')+(p.ops?`<div title="Operations rank">OPS ${p.ops.rank}</div>`:'')+`<div>✨ ${(p.dust||0).toLocaleString()}</div>`}
+
+function build(){css();R=document.createElement('div');R.id='pcmHQ';R.setAttribute('role','dialog');R.setAttribute('aria-label','PCM Game HQ');
+ R.innerHTML=`<div class="pcm-stage" id="hmIntro"></div><div class="hq-shade"></div>
+ <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div class="hq-prof" id="hqProf"></div></div>
+ <nav class="hq-nav hq-ui" id="hqNav" aria-label="เมนูหลัก"></nav><aside class="hq-ctx hq-ui" id="hqCtx" aria-live="polite"></aside>
+ <div class="hq-ft hq-ui">↑ ↓ เลือก · ENTER ยืนยัน · ESC ย้อนกลับ</div>
+ <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();mountStage()}
+
+function drawProf(){const e=R&&R.querySelector('#hqProf');if(e)e.innerHTML=profHTML()}
+function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length)sel=0;const n=S.notify();
+ nav.innerHTML=L.map((s,i)=>`<button class="hq-n${i===sel?' on':''}" data-i="${i}" role="menuitem"><i>${String(i+1).padStart(2,'0')}</i><b>${s.n}</b><span>${esc(s.th)}</span></button>`).join('')+
+ `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
+ nav.querySelectorAll('.hq-n').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{pick(i);S.audio.sfx('tap');L[i].run()};if(!S.gfx.touch())b.onmouseenter=()=>{if(view==='menu')pick(i,true)};b.onfocus=()=>pick(i,true)});
+ nav.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.audio.sfx('tap');SEC2.find(x=>x.k===b.dataset.x).run()});drawCtx()}
+function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(!quiet)S.audio.sfx('tap')}
+function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();let meta='';
+ if(s.k==='progress'&&p.tierMax)meta=`${esc(p.season)} · Lv ${p.tier}/${p.tierMax}`;
+ else if(s.k==='arsenal'&&p.ops)meta=`OPS RANK ${p.ops.rank} · ${p.ops.pct}%`;
+ else if(s.k==='campaign'){const e=PCM.engines.get('campaign');meta=(e&&e.summary().line)||''}
+ else if(s.k==='play'){const l=S.LS('pcmLast'),e=l&&PCM.engines.get(l);meta=e?'ล่าสุด: '+e.displayName:''}
+ const c=R.querySelector('#hqCtx');c.style.animation='none';void c.offsetWidth;c.style.animation='';c.innerHTML=`<small>${String(sel+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</small><h3>${s.n}</h3><p>${esc(s.d)}</p>${meta?`<div class="meta">${meta}</div>`:''}`}
+
+/* ---- stage: reuse the title.js renderer; dispose it whenever HQ is hidden (frees canvas memory on iOS) ---- */
+function mountStage(){stage=R.querySelector('#hmIntro');
+ const photos=S.safe(()=>{const pool=typeof ALLP==='function'?ALLP():(typeof PEOPLE!=='undefined'?PEOPLE:[]);return pool.filter(p=>p&&p.img).map(p=>p.img)},[]);
+ let ok=false;try{ok=!!(window.G49TITLE&&G49TITLE.mount(stage,{photos,top:'',fallback:()=>stageFallback()}))}catch(e){}
+ if(!ok)stageFallback()}
+function stageFallback(){if(stage)stage.style.backgroundImage="linear-gradient(#07080c66,#07080c66),url('img/menu/b_ops.jpg')"}
+
+/* ---- intro ---- */
+function introMode(){const pref=S.LS('g49intro'),seen=S.LS('pcmHqSeen');
+ if(pref==='skip')return'none';if(!seen)return'full';if(pref==='always')return'full';if(pref==='daily')return seen!==today()?'full':'quick';return'quick'}
+function clearIntro(){introT.forEach(clearTimeout);introT=[]}
+function finishIntro(){clearIntro();const I=R&&R.querySelector('.hq-int');S.SS('pcmHqSeen',today());S.audio.ambience(false);
+ R.classList.add('on','ui');if(I){I.classList.add('out');setTimeout(()=>I.remove(),reduced()?10:1200)}
+ view='menu';S.nav.go('hq')}
+function runIntro(mode){
+ if(mode==='none'||mode==='quick'||reduced()){R.classList.add(mode==='quick'?'quick':'q');requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.add('on');introT.push(setTimeout(finishIntro,reduced()?60:(mode==='none'?30:380)))}));return}
+ const I=document.createElement('div');I.className='hq-int';I.innerHTML=`<div class="hq-lk" id="il"><span>PCM</span><em>GAME</em></div><div class="hq-rule" id="ir"></div><div class="hq-sub" id="is">FOR PCM · BY PCM</div><button class="hq-skip" id="isk" aria-label="ข้ามอินโทร">ข้าม · SKIP</button><div class="hq-hint" id="ih">${S.audio.unlocked()?'':'แตะเพื่อเปิดเสียง · '}แตะที่ใดก็ได้เพื่อข้าม</div>`;R.appendChild(I);
+ const $=id=>I.querySelector('#'+id),T=(ms,f)=>introT.push(setTimeout(f,ms));
+ let amb=false;const gesture=()=>{if(!amb&&S.audio.unlocked()){amb=true;S.audio.ambience(true)}};
+ I.addEventListener('pointerdown',e=>{gesture();setTimeout(finishIntro,60)});
+ $('isk').onclick=e=>{e.stopPropagation();finishIntro()};
+ T(300,()=>{$('il').classList.add('a');$('isk').classList.add('a')});T(900,()=>$('ir').classList.add('a'));T(1500,()=>$('il').classList.add('b'));T(1900,()=>$('is').classList.add('a'));T(2300,()=>$('ih').classList.add('a'));
+ T(3500,()=>{R.classList.add('on');S.audio.sfx('whoosh')});T(4300,()=>{R.classList.add('ui');I.classList.add('out')});T(5500,finishIntro);
+ if(S.audio.unlocked()){amb=true;S.audio.ambience(true)}}
+
+/* ---- PLAY ---- */
+function cardHTML(e,i){const sm=S.safe(()=>e.summary(),{}),av=S.safe(()=>e.available(),{ok:true});
+ return `<article class="pc" data-e="${e.id}" style="--ac:${e.accent};--art:url('${e.art}')"><div class="art"></div><div class="in"><small>${esc(e.tagline.toUpperCase())}</small><h3>${esc(e.displayName)}</h3><p>${esc(e.description)}</p>
+ <ul>${e.featured.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="meta">${esc(sm.line||'')}</div>
+ <div class="pc-acts">${e.actions.map((a,k)=>{const sub=a.live?S.safe(a.live,a.sub):a.sub;return `<button class="a${k===0?' pri':''}" data-a="${a.id}"><b>${esc(a.label)}</b><span>${esc(sub||'')}</span></button>`}).join('')}</div><div class="why" role="status"></div></div></article>`}
+function openPlay(focus){view='play';S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
+ P.innerHTML=`<div class="hp-h"><button id="hpBack" aria-label="กลับ">‹</button><div><h2>PLAY</h2><span>เลือกประสบการณ์ · แต่ละอันมีเซฟและหน้าตาของตัวเอง</span></div></div><div class="hp-c">${L.map(cardHTML).join('')}</div>`;
+ P.classList.add('on');R.querySelector('#hqNav').setAttribute('inert','');
+ const last=S.LS('pcmLast');playFocus=focus||(L.find(e=>e.id===last)||L[0]).id;
+ const set=id=>{playFocus=id;P.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.dataset.e===id))};set(playFocus);
+ P.querySelector('#hpBack').onclick=()=>closePlay();
+ P.querySelectorAll('.pc').forEach(c=>{c.addEventListener('mouseenter',()=>{if(!S.gfx.touch())set(c.dataset.e)});c.addEventListener('click',()=>set(c.dataset.e));c.addEventListener('focusin',()=>set(c.dataset.e))
+  c.querySelectorAll('.a').forEach(b=>b.onclick=ev=>{ev.stopPropagation();set(c.dataset.e);S.audio.sfx('tap');go(c.dataset.e,b.dataset.a,c)})});
+ /* availability is async (entry-file check): disable + explain, never silently fail */
+ L.forEach(e=>Promise.resolve(S.safe(()=>e.available(),{ok:true})).then(av=>{if(av&&av.ok===false){const c=P.querySelector(`.pc[data-e="${e.id}"]`);if(!c)return;c.querySelectorAll('.a').forEach(b=>b.disabled=true);c.querySelector('.why').textContent=av.reason||''}}));
+}
+function closePlay(){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');S.audio.sfx('back')}
+
+/* ---- launch hand-off ---- */
+function curtainOn(label){if(!curtain){curtain=document.createElement('div');curtain.className='hq-cur';curtain.innerHTML='<span></span>';document.body.appendChild(curtain)}curtain.firstChild.textContent=label||'';requestAnimationFrame(()=>curtain.classList.add('on'))}
+function curtainOff(){if(!curtain)return;const c=curtain;curtain=null;c.classList.remove('on');setTimeout(()=>c.remove(),420)}
+async function go(eid,aid,card){if(busy||PCM.launcher.state!=='idle')return;busy=true;try{await PCM.launcher.launch(eid,aid)}finally{busy=false}}
+
+function toast(msg,retry){if(!R)return;R.querySelectorAll('.hq-err').forEach(x=>x.remove());const t=document.createElement('div');t.className='hq-err';t.setAttribute('role','alert');t.innerHTML=`<span>${esc(msg)}</span><button>ปิด</button>`;
+ t.querySelector('button').onclick=()=>t.remove();R.appendChild(t);setTimeout(()=>t.remove(),9000)}
+
+PCM.launcher.hooks.out=(e,a)=>new Promise(res=>{ensureStarted();S.audio.sfx('whoosh');curtainOn(e.displayName);setTimeout(()=>{hide();res();setTimeout(curtainOff,reduced()?60:380)},reduced()?40:300)});
+PCM.launcher.hooks.back=()=>{show({quick:true})};
+PCM.launcher.hooks.error=(info)=>{curtainOff();if(!R||!document.body.contains(R))show({quick:true});setTimeout(()=>toast((info&&info.msg)||'เปิดไม่สำเร็จ'),120)};
+
+/* ---- show / hide ---- */
+function onKey(e){if(!R||!document.body.contains(R)||R.style.display==='none'||busy)return;
+ if(R.querySelector('.hq-int:not(.out)')){if(['Enter',' ','Escape'].includes(e.key)){e.preventDefault();finishIntro()}return}
+ if(view==='play'){if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();closePlay()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const L=PCM.engines.list(),i=L.findIndex(x=>x.id===playFocus),n=L[(i+(e.key==='ArrowRight'?1:-1)+L.length)%L.length];const c=R.querySelector(`.pc[data-e="${n.id}"] .a.pri`);c&&c.focus()}return}
+ if(e.key==='Enter'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#pcmHQ'))){e.preventDefault();const t=secs()[sel];t&&(S.audio.sfx('tap'),t.run());return}
+ if(e.key==='ArrowDown'||e.key==='s'){e.preventDefault();pick(sel+1);focusSel()}else if(e.key==='ArrowUp'||e.key==='w'){e.preventDefault();pick(sel-1);focusSel()}}
+function focusSel(){try{R.querySelectorAll('.hq-n')[sel].focus({preventScroll:true})}catch(e){}}
+
+function show(o){o=o||{};if(R&&document.body.contains(R)){R.style.display='';return}
+ build();document.addEventListener('keydown',onKey);
+ const mode=o.quick?'quick':introMode();runIntro(mode);S.nav.go('hq')}
+function hide(keepPage){if(!R)return;clearIntro();S.audio.ambience(false);document.removeEventListener('keydown',onKey);
+ /* dispose the stage (stops its animation loop and frees its canvases) */
+ R.remove();R=null;stage=null;view='menu';if(keepPage)S.nav.go('app')}
+
+/* ---- take over from home.js ---- */
+(function(){const H=document.getElementById('g49home');if(H)H.remove();const x=document.getElementById('nhIntroHide');x&&x.remove();
+ const prev=window.G49HOME;window.G49HOME={show:()=>show({quick:true}),redraw:()=>{if(R){drawProf();drawNav()}},classic:prev,_hq:true};
+ /* first paint: whatever the previous boot step hid stays hidden under HQ, which covers the screen */
+ const boot=()=>show();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();
+PCM.hq={show:()=>show({quick:true}),hide,state:()=>({visible:!!R,view,sel,intro:!!(R&&R.querySelector('.hq-int:not(.out)'))}),skip:()=>finishIntro(),introMode,sections:()=>secs().map(s=>s.k)};
+})();
