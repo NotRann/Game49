@@ -20,7 +20,7 @@ const unitOf=p=>{try{return (window.DZ&&DZ.unit&&DZ.unit(p))||''}catch(e){return
 const callOf=p=>{try{return (window.DZ&&DZ.call&&DZ.call(p))||''}catch(e){return ''}};
 
 /* ---------- perk icons ---------- */
-function ico(P,t,sz=30,cls=''){const c=P&&P.c&&D.CAT?D.CAT[P.c].col:TC[t];return `<svg class="xb-pi ${cls}" width="${sz}" height="${sz}" viewBox="0 0 40 40" style="color:${c}" role="img" aria-label="${E(P?P.n:'')}"><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)" fill="#0e1216" stroke="currentColor" stroke-width="1.4"/>${P?`<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(20 20) scale(.6) translate(-20 -20)">${P.g}</g>`:''}</svg>`}
+function ico(P,t,sz=30,cls='',state){if(P&&window.PIN&&PIN.has('brx:'+P.k))return PIN.brx(P,sz,state||'default').replace('class="pin ','class="xb-pi '+cls+' pin ').replace('<svg ','<svg style="color:'+D.CAT[P.c].col+'" ');const c=P&&P.c&&D.CAT?D.CAT[P.c].col:TC[t];return `<svg class="xb-pi ${cls}" width="${sz}" height="${sz}" viewBox="0 0 40 40" style="color:${c}" role="img" aria-label="${E(P?P.n:'')}"><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)" fill="#0e1216" stroke="currentColor" stroke-width="1.4"/>${P?`<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(20 20) scale(.6) translate(-20 -20)">${P.g}</g>`:''}</svg>`}
 
 /* ---------- perk selection storage ---------- */
 let SELP={};try{SELP=JSON.parse(LSg('brPerks','{}'))||{}}catch(e){}
@@ -108,7 +108,7 @@ function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
  const mk0=(window.__OPM||{}).k||'tdm';let bIds=ids.slice(n);if((mk0==='ffa'||mk0==='gg')&&typeof RGP!=='undefined'){const used=new Set(ids),pool=RGP.map((p,i)=>i).filter(i=>!used.has(i)&&RGP[i]&&(!O.okP||true));for(let q=pool.length-1;q>0;q--){const r=Math.floor(Math.random()*(q+1));[pool[q],pool[r]]=[pool[r],pool[q]]}bIds=bIds.concat(pool.slice(0,6))}
  const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:bIds.map(i=>O.kit(i,1)),mode:mk0,map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev};
  if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='@media(pointer:coarse){html.rlm-on #a49p{display:none!important}}';document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
- let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=24';f.setAttribute('allow','autoplay');
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=25';f.setAttribute('allow','autoplay');
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
  const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
   if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');
@@ -129,8 +129,8 @@ brIntro=function(ids){const n=ids.length/2,P=ids.map(i=>RGP[i]);arRound.textCont
  const p=P[LF],k=kitOf(p),sel=perksOf(p),pk=PERK_ON(),hpM=LONG_ON()?1.6:1;
  const tab=(q,j)=>`<button class="xb-ft s${j<n?0:1}${j===LF?' on':''}" data-v="lf:${j}"><img src="${q.img}" alt=""><span>${E(nm(q))}</span></button>`;
  const CT=D.CAT,sp=specOf(sel),SP=sp&&D.SPEC[sp];
- const pslot=t=>{const P0=PK[t][sel[t]];return `<button class="xb-ps${t===LT?' on':''}" style="--cc:${CT[P0.c].col}" data-v="lt:${t}">${ico(P0,t,34)}<span><small>เพิร์ก ${t+1} · ${D.TN[t]} · <i class="xb-cc">${CT[P0.c].n}</i></small><b>${E(P0.n)}</b></span><em>${t?`T+0:${TT[t]}`:'ทันที'}</em></button>`};
- const popt=(P0,j)=>{const ok=okFor(P0,p);return `<button style="--cc:${CT[P0.c].col}" class="xb-po${sel[LT]===j?' on':''}${ok?'':' lk'}" data-v="${ok?'pk:'+j:'lk'}"${ok?'':' aria-disabled="true"'}>${ok?ico(P0,LT,30):'<span class="xb-lk">🔒</span>'}<span><b>${E(P0.n)} <i class="xb-cd">${CT[P0.c].n}</i></b><small>${ok?E(P0.d):(P0.only==='r'?'เฉพาะระยะไกล':'เฉพาะระยะประชิด')}</small></span></button>`};
+ const pslot=t=>{const P0=PK[t][sel[t]];return `<button class="xb-ps${t===LT?' on':''}" style="--cc:${CT[P0.c].col}" data-v="lt:${t}">${ico(P0,t,34,'','selected')}<span><small>เพิร์ก ${t+1} · ${D.TN[t]} · <i class="xb-cc">${CT[P0.c].n}</i></small><b>${E(P0.n)}</b></span><em>${t?`T+0:${TT[t]}`:'ทันที'}</em></button>`};
+ const popt=(P0,j)=>{const ok=okFor(P0,p);return `<button style="--cc:${CT[P0.c].col}" class="xb-po${sel[LT]===j?' on':''}${ok?'':' lk'}" data-v="${ok?'pk:'+j:'lk'}"${ok?'':' aria-disabled="true"'}>${ok?ico(P0,LT,30,'',sel[LT]===j?'selected':'default'):ico(P0,LT,30,'','locked')}<span><b>${E(P0.n)} <i class="xb-cd">${CT[P0.c].n}</i></b><small>${ok?E(P0.d):(P0.only==='r'?'เฉพาะระยะไกล':'เฉพาะระยะประชิด')}</small></span></button>`};
  const sideHP=s=>P.slice(s*n,s*n+n).reduce((a,q)=>a+Math.round(brHP(q)*hpM),0);
  simScr(`<div class="xb xb-load"><div class="xb-top"><button class="xb-bk" data-v="swap" aria-label="เปลี่ยนตัว">‹</button><h2>ชุดปฏิบัติการ</h2><span class="xb-tag">${n}v${n} · BRAWL</span></div>
   <div class="xb-fts"><div>${P.slice(0,n).map((q,j)=>tab(q,j)).join('')}</div><span class="xb-vs">VS</span><div>${P.slice(n).map((q,j)=>tab(q,n+j)).join('')}</div></div>
@@ -254,13 +254,13 @@ const _heal=brHeal;brHeal=function(f,n){if(f&&f.hyb&&BR&&BR.bx)n*=.6;return _hea
 /* ---------- HUD: perk line + T+ clock ---------- */
 const _hud=brHud;brHud=function(){const r=_hud.apply(this,arguments);try{const B=BR;if(!B||!B.bx)return r;
  if(B.clk){const t=Math.floor(B.time),m=Math.floor(t/60),s=t%60;B.clk.textContent=`T+${m}:${String(s).padStart(2,'0')}${B.ot>1?` · ×${B.ot}`:''}${B.sdAt&&B.time>=B.sdAt?' · SUDDEN DEATH':''}`;B.clk.classList.toggle('sd',!!(B.sdAt&&B.time>=B.sdAt))}
- if(B.pkOn)B.f.forEach((f,k)=>{const h=B.hud[k];if(!h||!h.pl)return;const g=f.pkG||0;h.pln.style.width=Math.min(100,g/TT[2]*100)+'%';h.pnd.forEach((e,t)=>e.classList.toggle('on',!!f.pkA[t]));h.pl.classList.toggle('fl',B.time-(f.pkFl??-9)<.8)})}catch(e){}return r};
+ if(B.pkOn)B.f.forEach((f,k)=>{const h=B.hud[k];if(!h||!h.pl)return;const g=f.pkG||0;h.pln.style.width=Math.min(100,g/TT[2]*100)+'%';h.pnd.forEach((e,t)=>{const on=!!f.pkA[t];if(on!==e.classList.contains('on')){e.classList.toggle('on',on);e.innerHTML=ico(PK[t][f.pk[t]],t,20,'',on?'active':'default')}});h.pl.classList.toggle('fl',B.time-(f.pkFl??-9)<.8)})}catch(e){}return r};
 
 /* ---------- result: stamp + perk report ---------- */
 const _res=brResult;brResult=function(){const r=_res.apply(this,arguments);try{const B=BR,el=document.getElementById('brEnd'),w=el&&el.querySelector('.br-win');if(!B||!w)return r;
  const W=B.f.filter(f=>f.s===B.over.w),mvp=W.reduce((a,b)=>(b.dealt||0)>(a.dealt||0)?b:a);
  w.insertAdjacentHTML('afterbegin',`<div class="xb-stamp">ภารกิจสำเร็จ · ทีม ${B.over.w?'B':'A'}</div>`);
- const rep=B.f.filter(f=>f.pkLog&&f.pkLog.length).map(f=>`<span class="s${f.s}"><b>${E(nm1(f.p.name))}</b> ${f.pk.map((j,t)=>f.pkA[t]?ico(PK[t][j],t,18):'').join('')}${f.pkN?` <em>ทริกเกอร์ ${f.pkN}</em>`:''}</span>`).join('');
+ const rep=B.f.filter(f=>f.pkLog&&f.pkLog.length).map(f=>`<span class="s${f.s}"><b>${E(nm1(f.p.name))}</b> ${f.pk.map((j,t)=>f.pkA[t]?ico(PK[t][j],t,18,'','active'):'').join('')}${f.pkN?` <em>ทริกเกอร์ ${f.pkN}</em>`:''}</span>`).join('');
  w.insertAdjacentHTML('beforeend',`<div class="xb-mvp">MVP · <b>${E(nm1(mvp.p.name))}</b> · ดาเมจ ${Math.round(mvp.dealt||0)}</div>${rep?`<div class="xb-prep"><small>เพิร์กที่ทำงาน</small>${rep}</div>`:''}`)}catch(e){}return r};
 
 /* ---------- VS overlay extras (used by v27 vsShow) ---------- */
