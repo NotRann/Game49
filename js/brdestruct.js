@@ -12,6 +12,11 @@ const DST_MAT={
   metal:   {hp:320, col:'#7b8794', dk:'#2b3440', name:'โลหะ'}       // highest
 };
 const DST_BOOM_DMG=80;      // damage an explosion deals to an obstacle at its centre (linear falloff to 25% at the edge)
+const DST_MELEE_MUL=.6;     // melee fighters strike a touched obstacle for weapon damage x this ...
+const DST_MELEE_CD=1.0;     // ... once per this many seconds, only while no enemy is within touching range
+const DST_ABIL_MUL=.5;      // abilities/ultimates that hit an enemy splash nearby obstacles for this fraction of the hit
+const DST_ABIL_R=55;        // splash radius around the hit enemy (obstacle edge distance)
+const DST_ABIL_GATE=.3;     // an obstacle can take at most one ability splash per this many seconds (multi-hit ults)
 const DST_PROJ_DEFAULT=10;  // used when a projectile has no numeric damage
 /* [x,y,w,h,material] as fractions of the arena. Mirrored left/right so neither side is favoured. */
 const DST_LAYOUT=(()=>{const L=[[.5,.5,.06,.22,'metal'],[.36,.3,.05,.16,'wood'],[.36,.7,.05,.16,'wood'],[.3,.5,.12,.05,'brick'],[.42,.15,.14,.045,'concrete'],[.42,.85,.14,.045,'concrete'],[.22,.28,.05,.05,'wood'],[.22,.72,.05,.05,'wood']];
@@ -38,6 +43,11 @@ const _ms=brMapStep;brMapStep=function(B,dt){
     for(const q of B.pj||[]){if(q.dstHit)continue;for(const o of ob){if(o.hp>0&&inside(o,q.x,q.y)){q.dstHit=1;hurt(B,o,typeof q.d==='number'?q.d:DST_PROJ_DEFAULT);break}}}
     for(const b of B.booms||[]){if(B.dst.seen.has(b))continue;B.dst.seen.add(b);
       for(const o of ob){const cx=Math.max(o.x-o.w/2,Math.min(o.x+o.w/2,b.x)),cy=Math.max(o.y-o.h/2,Math.min(o.y+o.h/2,b.y)),d=Math.hypot(b.x-cx,b.y-cy);if(d<=b.r)hurt(B,o,DST_BOOM_DMG*(1-.75*d/b.r))}}
+    /* melee: a melee-weapon fighter touching an obstacle (and not engaged with an enemy) hits it */
+    for(const f of B.f||[]){if(f.hp<=0||f.bench||f.off||!f.w||f.w.k!=='melee')continue;f.dstT=(f.dstT||0)-dt;if(f.dstT>0)continue;
+      let engaged=false;for(const e of B.f)if(e.s!==f.s&&e.hp>0&&!e.bench&&!e.off&&Math.hypot(e.x-f.x,e.y-f.y)<f.r+e.r+10){engaged=true;break}if(engaged)continue;
+      let best=null,bd=1e9;for(const o of ob){if(o.hp<=0)continue;const cx=Math.max(o.x-o.w/2,Math.min(o.x+o.w/2,f.x)),cy=Math.max(o.y-o.h/2,Math.min(o.y+o.h/2,f.y)),d=Math.hypot(f.x-cx,f.y-cy)-f.r;if(d<3&&d<bd){bd=d;best=o}}
+      if(best){let w0=25;try{w0=brWd(f)}catch(e){}f.dstT=DST_MELEE_CD;hurt(B,best,w0*DST_MELEE_MUL);for(let i=0;i<4;i++){const a=R()*6.283;B.dst.fx.push({x:(f.x+best.x)/2,y:(f.y+best.y)/2,vx:Math.cos(a)*90,vy:Math.sin(a)*90,l:.3,L:.3,s:2,c:DST_MAT[best.mat].col})}}}
     const P=B.dst.fx;let w=0;for(const p of P){p.l-=dt;if(p.l<=0)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93;P[w++]=p}P.length=w}
   _ms(B,dt)};
 const _ed=brEvDraw;brEvDraw=function(x,B){_ed(x,B);if(!B||!B.dst)return;
@@ -52,6 +62,10 @@ const _ed=brEvDraw;brEvDraw=function(x,B){_ed(x,B);if(!B||!B.dst)return;
     x.strokeStyle='#1c1917';x.lineWidth=2;x.strokeRect(x0,y0,o.w,o.h)}
   for(const p of B.dst.fx){const t=p.l/p.L;x.globalAlpha=p.puff?t*.45:Math.min(1,t*2);x.fillStyle=p.c;if(p.puff){x.beginPath();x.arc(p.x,p.y,p.s*(1.2-.4*t),0,6.28);x.fill()}else x.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}x.globalAlpha=1};
 /* core.js draws any unknown obstacle as a 📚 circle: hide destructible ones from its own pass (we paint them in brEvDraw) */
+const _dm=brDmg;brDmg=function(src,tgt,amt,kind,o){const B=typeof BR!=='undefined'?BR:null;
+  if(B&&B.dst&&B.obs&&src&&tgt&&src.s!==tgt.s&&(kind==='ult'||kind==='ab')&&tgt.hp>0&&amt>0){for(const ob of B.obs){if(!ob.dst||ob.hp<=0)continue;const cx=Math.max(ob.x-ob.w/2,Math.min(ob.x+ob.w/2,tgt.x)),cy=Math.max(ob.y-ob.h/2,Math.min(ob.y+ob.h/2,tgt.y));
+    if(Math.hypot(tgt.x-cx,tgt.y-cy)-tgt.r>DST_ABIL_R)continue;if((ob.abT||0)>B.time)continue;ob.abT=B.time+DST_ABIL_GATE;hurt(B,ob,amt*DST_ABIL_MUL)}}
+  return _dm.apply(this,arguments)};
 const _bd=brDraw;brDraw=function(){const B=typeof BR!=='undefined'?BR:null;if(!B||!B.dst||!B.obs)return _bd.apply(this,arguments);const ob=B.obs;B.obsDraw=ob;B.obs=ob.filter(o=>!o.dst);try{return _bd.apply(this,arguments)}finally{B.obs=ob;B.obsDraw=null}};
 window.DST={hurt,stage,inside};
 })();

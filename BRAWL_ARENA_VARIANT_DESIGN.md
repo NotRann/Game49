@@ -40,7 +40,7 @@ Brawl online = lockstep over Claude `room` presence (`js/online.js`). Added: hos
 
 ## 6. Not done / limits
 - No real second floor; pits are impassable holes.
-- Melee/most abilities still don't damage obstacles (projectiles/explosions only).
+- Melee and ability splash now damage obstacles (see `BRAWL_DESTRUCTION_SYSTEM_REPORT.md` update); rays and abilities that miss everyone still don't.
 - Variants ignored in Survival, Boss Rush, Daily and tournaments (by design, listed as unsupported).
 - Fight AI does not avoid hazards or exploit destruction.
 - Not in Phaser; Canvas2D only.
