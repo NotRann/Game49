@@ -26,7 +26,7 @@ js = js.replace("const cctx=cdec.getContext('2d');", "const cctx=cdec.getContext
 if(!js.includes('_wrap(cctx')||!js.includes('_wrap(dctx'))throw new Error('decal wrap failed');
 // 3. export the state the Phaser renderer needs (read-only views)
 const exp = `window.RLM_SIM={RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
- get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play};`;
+ get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play};`;
 const endIdx = js.lastIndexOf('})();');
 js = js.slice(0, endIdx) + exp + '\n' + js.slice(endIdx);
 fs.writeFileSync(new URL('../sim/legacy_sim.js', import.meta.url),

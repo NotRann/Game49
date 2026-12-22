@@ -3,6 +3,7 @@
  * with Phaser game objects: Graphics (cover, actors, bullets, fx, zones, lasers), pooled Text, a Phaser camera (zoom/scroll/shake) and two mask layers
  * (field-of-view fog + lighting) held in CanvasTextures because they are per-pixel alpha masks. Baked decals (blood/casings) are CanvasTextures too.
  * HUD + minimap + input are still the legacy DOM layer in this transitional build (see REALISM_PHASER_MIGRATION_REPORT.md). */
+import { EffectsSystem } from './EffectsSystem.js';
 const S = window.RLM_SIM;
 const C = (s) => parseInt(s.slice(1), 16);
 const TAU = Math.PI * 2;
@@ -19,6 +20,7 @@ export class MatchScene extends Phaser.Scene {
     this.texFog = this.textures.addCanvas('rlm-fog', this.cvFog); this.imgFog = this.add.image(0, 0, 'rlm-fog').setOrigin(0).setDepth(3);
     this.gT = this.add.graphics().setDepth(4);
     this.gTAdd = this.add.graphics().setDepth(4.5).setBlendMode(Phaser.BlendModes.ADD);
+    this.fx = new EffectsSystem(this, S);
     this.pool = new Map(); this.used = new Set(); this.frame = 0; this.gref = null; this.floorKey = '';
     this.cameras.main.setBackgroundColor('#080a0d');
     this.scale.on('resize', () => this.fitCam());
@@ -40,7 +42,7 @@ export class MatchScene extends Phaser.Scene {
     seg(x, y, x + w, y); seg(x + w, y, x + w, y + h); seg(x + w, y + h, x, y + h); seg(x, y + h, x, y);
   }
   update(time, delta) {
-    const now = performance.now(); S.step(this._t ? now - this._t : 16.7); this._t = now;
+    const now = performance.now(); this._dt = this._t ? now - this._t : 16.7; S.step(this._dt); this._t = now;
     const G = S.G; if (!G) return;
     this.frame++; this.used.clear();
     const cam = S.cam, VW = S.VW, VH = S.VH, W = this.scale.width, H = this.scale.height, z = W / VW;
@@ -51,7 +53,9 @@ export class MatchScene extends Phaser.Scene {
     if (G !== this.gref || S.FLOOR + '|' + S.cover.length === '') { }
     if (G !== this.gref) { this.gref = G; this.drawFloor(); this.texDec.refresh(); this.texCdec.refresh(); S.RLMD.dec = S.RLMD.cdec = 0; }
     if (this.frame % 6 === 0) { if (S.RLMD.dec) { S.RLMD.dec = 0; this.texDec.refresh(); } if (S.RLMD.cdec) { S.RLMD.cdec = 0; this.texCdec.refresh(); } }   // baked decals: upload only when drawn into (max 10 Hz)
+    this.fx.update(G, Math.min(.05, (this._dt || 16) / 1000), cam, VW, VH);
     this.drawWorld(G, cam, VW, VH);
+    this.fx.draw(cam, VW, VH);
     this.drawLight(G, cam, VW, VH);
     this.drawTop(G, cam, VW, VH);
     for (const [k, t] of this.pool) if (!this.used.has(k)) t.setVisible(false);
@@ -90,7 +94,13 @@ export class MatchScene extends Phaser.Scene {
       g.fillStyle(C(M.c), 1).fillRect(v.x, v.y, v.w, v.h); g.fillStyle(C(M.c2), 1).fillRect(v.x + 3, v.y + 3, Math.max(2, v.w - 6), Math.max(2, v.h - 6));
       g.lineStyle(1, 0xffffff, .08).strokeRect(v.x + .5, v.y + .5, v.w - 1, v.h - 1);
       if (v.mat === 'b') g.fillStyle(0xfbbf24, 1).fillRect(v.x + v.w / 2 - 2.5, v.y + 3, 5, v.h - 6);
-      if (v.hp != null && v.mat !== 'x' && v.hp < v.mhp * .7) { const k = ((v.x * 7 + v.y * 3) | 0) % 5; g.lineStyle(1.3, 0x000000, .6); g.beginPath(); g.moveTo(v.x + v.w * .2, v.y + v.h * .12); g.lineTo(v.x + v.w * .5, v.y + v.h * (.4 + k / 25)); g.lineTo(v.x + v.w * .8, v.y + v.h * .88); g.strokePath(); }
+      if (v.hp != null && v.mat !== 'x' && v.hp < v.mhp * .7) {       // damage stages (visual only, driven by the sim's real hp): 1 damaged · 2 critical · 3 near-destroyed
+        const r = v.hp / v.mhp, st = r < .2 ? 3 : r < .4 ? 2 : 1, k = ((v.x * 7 + v.y * 3) | 0) % 5;
+        if (st >= 2) g.fillStyle(0x000000, st === 3 ? .34 : .18).fillRect(v.x, v.y, v.w, v.h);
+        g.lineStyle(1.3, 0x000000, .6); g.beginPath(); g.moveTo(v.x + v.w * .2, v.y + v.h * .12); g.lineTo(v.x + v.w * .5, v.y + v.h * (.4 + k / 25)); g.lineTo(v.x + v.w * .8, v.y + v.h * .88); g.strokePath();
+        if (st >= 2) { g.beginPath(); g.moveTo(v.x + v.w * .75, v.y + v.h * .08); g.lineTo(v.x + v.w * .55, v.y + v.h * .5); g.lineTo(v.x + v.w * .3, v.y + v.h * .92); g.strokePath(); g.fillStyle(0x000000, .5).fillTriangle(v.x, v.y, v.x + Math.min(10, v.w / 3), v.y, v.x, v.y + Math.min(10, v.h / 3)); }
+        if (st >= 3) { g.beginPath(); g.moveTo(v.x + v.w * .05, v.y + v.h * .55); g.lineTo(v.x + v.w * .5, v.y + v.h * .45); g.lineTo(v.x + v.w * .95, v.y + v.h * .6); g.strokePath(); }
+      }
     }
     this.visSync(G);
     for (const b of G.bul) { const l = Math.hypot(b.vx, b.vy), k = Math.min(b.sn ? 44 : 26, l * .03); g.lineStyle(b.kn ? 3 : 2, 0xffd78c, .95).lineBetween(b.x, b.y, b.x - b.vx / l * k, b.y - b.vy / l * k); }

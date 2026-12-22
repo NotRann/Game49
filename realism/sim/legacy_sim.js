@@ -835,5 +835,5 @@ try{parent.postMessage({rlm:'ready'},'*')}catch(e){}
 setTimeout(()=>{if(!CFG){const n=+(/[?&]n=(\d)/.exec(location.search)||[0,1])[1]||1;start(demoCfg(n))}},500);
 window.__rlm={hurt,kill,snd,startReload,fovOf,winkTick,pickLock,foes,ray,cam:()=>cam,KBG:()=>[KB,REV,kbWait],OPT:()=>opt,toggleFM,ejectCase,casStat:()=>[CASF.length,G.cases?G.cases.length:0],SP:()=>SPAWN||MAPD.sp,VAR:()=>VAR,loadMap,MAPS,modeInit,coverAt,dmgCover,navStep,cover:()=>cover,PTS:()=>PTS,SITES:()=>SITES,sdEnd,GGL,attFx,laserOn,devCmd,useStreak,KS,wheelOpen,wheelClose,wheelPick,snd,G:()=>G,has,PERKS,mkSpec,start,demoCfg,startUse,useLethal,useTac,useField,fire,swapTo,startReload,autoTreat,hurt,equip};
 window.RLM_SIM={RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
- get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play};
+ get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play};
 })();
