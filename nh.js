@@ -163,17 +163,21 @@ function storyHub(){ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU
   const go=box.querySelector('.nh-p2go');if(go)go.onclick=()=>p2Launch(+go.dataset.act)}
  const ids=['mRecap','mQ1','mHx','mHxS','mP2','mP2B','mRPG','mBetaLT','mLastInk'];const other=[...old.querySelectorAll('.mv-g > button')].filter(b=>!ids.includes(b.id)&&!b.dataset.hxr);other.forEach(e=>keep.appendChild(e));
  const hidden=document.createElement('div');hidden.hidden=true;['mQ1','mRPG','mBetaLT','mLastInk'].forEach(id=>{const e=document.getElementById(id);if(e)hidden.appendChild(e)});
- const st=(i,k,t,en,sub)=>tile(k,`<em class="nh-q">Q${i}</em> ${t}`,en,`${esc(qT(i))}${sub?'<br>'+esc(sub):''}`,'');
+ const DESC={1:'ห้องเรียนหนึ่งห้อง นักเรียนสี่สิบเก้าคน และเกมที่ไม่มีใครขอให้เล่น',2:'ไฟล์ที่ไม่ควรเปิด และกล้องที่ยังบันทึกอยู่ตอนไม่มีใครดู',3:'อีกด้านของการ์ดใบเดียวกัน ในโลกที่ทุกคนมีป้ายติดตัว',4:'พยานคนสุดท้าย และเรื่องที่ต้องมีคนพูดซ้ำให้ยังเป็นจริง',5:'บทสุดท้ายในห้องเรียน และสิ่งที่ยังเขียนไม่เสร็จ'};
+ const st=(i,k,t,en,sub)=>tile(k,`<em class="nh-q">Q${i}</em> ${t}`,en,`${esc(DESC[i])}${sub?'<br>'+esc(sub):''}`,'');
+ const tr=(lab,h,cls)=>`<div class="nh-tr ${cls||''}"><i class="nh-dot">${lab}</i>${h}</div>`;
  const q6c=(()=>{try{const d=JSON.parse(localStorage.getItem('g49_q6')||'{}'),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++)if(m['m'+(i<10?'0':'')+i]&&m['m'+(i<10?'0':'')+i].done)n++;const p1=n===15&&['preserved_record','final_edit','dead_frequency','next_line'].includes(d.ending);return p1&&d.part2&&d.part2.done?2:p1?1:0}catch(e){return 0}})();
  const w=hubWrap('story',`<div class="nh-bar"></div>
-  <div class="nh-grid nh-s5">
-   ${st(1,'q','PCM Game','CLASS 49',prog(1))}
-   ${hx?st(2,'hexe','he.exe','HE.EXE',prog(2)):`<div class="nh-t nh-lock" style="${bg('hexe')}"><i class="nh-img"></i><span class="nh-tx"><small>Q2</small><b>🔒 ???</b><span>ยังไม่ถึงเวลา</span></span></div>`}
-   ${st(3,'kardia','Kardia','THE OTHER SIDE OF THE CARD',prog(3))}
-   ${st(4,'lt','ด้ายสุดท้าย','THE LAST THREAD',prog(4))}
-   ${st(5,'li','หมึกสุดท้าย','THE LAST INK',prog(5))}
-  ${q6c===0?tile('q6','<em class="nh-q">Q6</em> THE DEAD FREQUENCY','Q6 · THE DEAD FREQUENCY','Late-1980s neon-noir thriller','<span class="nh-beta">BETA</span>','nh-q6'):q6c===1?tile('q6','<em class="nh-q">Q6</em> THE MORNING AFTER','PART II · TRANSMISSION RECEIVED','Part I · The Dead Frequency · archived','','nh-q6'):tile('q6','<em class="nh-q">—</em> ','NO ACTIVE TRANSMISSION','','','nh-q6')}</div>${keepR?`<button class="nh-recap" style="${bg('bgstory')}"><i class="nh-img"></i><span class="nh-tx"><small>STORY SO FAR</small><b>📖 เรื่องที่ผ่านมา</b><span>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย เท่าที่เล่นถึง</span></span><i class="nh-ar">›</i></button>`:''}${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
- const nb=w.querySelector('.nh-bar');if(bar)nb.appendChild(bar);if(keepR){hidden.appendChild(keepR);const rc=w.querySelector('.nh-recap');rc.onclick=()=>keepR.click()}w.querySelector('.nh-in').appendChild(keep);w.appendChild(hidden);
+  <div class="nh-tl">
+   <p class="nh-tlh">TIMELINE</p>
+   ${tr('Q1',st(1,'q','PCM Game','CLASS 49',prog(1)))}
+   ${tr('Q2',hx?st(2,'hexe','he.exe','HE.EXE',prog(2)):`<div class="nh-t nh-lock" style="${bg('hexe')}"><i class="nh-img"></i><span class="nh-tx"><small>Q2</small><b>🔒 ???</b><span>ยังไม่ถึงเวลา</span></span></div>`)}
+   ${tr('Q3',st(3,'kardia','Kardia','THE OTHER SIDE OF THE CARD',prog(3)))}
+   ${tr('Q4',st(4,'lt','ด้ายสุดท้าย','THE LAST THREAD',prog(4)))}
+   ${tr('Q5',st(5,'li','หมึกสุดท้าย','THE LAST INK',prog(5)),'nh-last')}
+   <p class="nh-tlh nh-unk">UNKNOWN TIMELINE</p>
+   ${tr('?',q6c===0?tile('q6','<em class="nh-q">Q6</em> THE DEAD FREQUENCY','Q6 · THE DEAD FREQUENCY','เทปม้วนเดียว กับสายที่ดังก่อนเวลา','<span class="nh-beta">BETA</span>','nh-q6'):q6c===1?tile('q6','<em class="nh-q">Q6</em> THE MORNING AFTER','PART II · TRANSMISSION RECEIVED','Part I · The Dead Frequency · archived','','nh-q6'):tile('q6','<em class="nh-q">—</em> ','NO ACTIVE TRANSMISSION','','','nh-q6'),'nh-unk')}</div>${keepR?`<button class="nh-recap" style="${bg('bgstory')}"><i class="nh-img"></i><span class="nh-tx"><small>STORY SO FAR</small><b>📖 เรื่องที่ผ่านมา</b><span>สรุป Kardia · he.exe · ด้ายสุดท้าย · หมึกสุดท้าย เท่าที่เล่นถึง</span></span><i class="nh-ar">›</i></button>`:''}${keep.children.length?'<p class="nh-h">เพิ่มเติม</p>':''}`);
+ const nb=w.querySelector('.nh-bar');if(nb)nb.remove();if(keepR){hidden.appendChild(keepR);const rc=w.querySelector('.nh-recap');rc.onclick=()=>keepR.click()}w.querySelector('.nh-in').appendChild(keep);w.appendChild(hidden);
  const sh=document.createElement('div');sh.className='nh-sheet';sh.hidden=true;sh.innerHTML='<div class="nh-shb"><div class="nh-shh"><b>👁️ he.exe</b><button class="nh-shx" aria-label="ปิด">✕</button></div></div>';sh.querySelector('.nh-shb').appendChild(hxS);w.appendChild(sh);
  sh.onclick=e=>{if(e.target===sh||e.target.closest('.nh-shx'))sh.hidden=true};
  const map={q:'mQ1',hexe:'mHx',kardia:'mRPG',lt:'mBetaLT',li:'mLastInk'};
@@ -230,6 +234,12 @@ const s=document.createElement('style');s.textContent=`
 .nh-bg{position:absolute;left:0;right:0;top:0;height:min(100%,max(720px,100vh));background-image:var(--im);background-position:center top;background-size:cover;filter:brightness(.38) saturate(.85);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}.nh-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b0d1099,#0b0d1000 70%)}.nh::after{content:'';position:absolute;left:0;right:0;bottom:0;height:min(40%,420px);pointer-events:none;background:linear-gradient(180deg,#0b0d1000,#14110c 70%,#0b0d10)}.nh>.nh-in{z-index:1}
 .nh-in{position:relative;padding:12px 12px 90px;max-width:1100px;margin:0 auto}
 .nh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nh-tl{position:relative;padding-left:46px;display:flex;flex-direction:column;gap:10px}.nh-tr::before{content:"";position:absolute;left:-27px;top:34px;bottom:-14px;width:2px;background:#f2a93bb0}.nh-tr.nh-last::before,.nh-tr.nh-unk::before{display:none}
+.nh-tlh{margin:0;font:700 10px 'Oswald',system-ui,sans-serif;letter-spacing:.3em;color:var(--g49a,#f2a93b);opacity:.85}.nh-tlh.nh-unk{margin-top:8px;color:#9aa7b4}
+.nh-tr{position:relative}.nh-tr .nh-t{width:100%;min-height:96px;grid-column:auto}.nh-tr .nh-t:first-child{min-height:96px}
+.nh-dot{position:absolute;left:-46px;top:12px;width:40px;height:22px;display:flex;align-items:center;justify-content:center;font:700 11px 'Oswald',system-ui,sans-serif;font-style:normal;letter-spacing:.08em;color:#14161d;background:var(--g49a,#f2a93b);border-radius:11px;z-index:2}
+.nh-tr.nh-unk .nh-dot{background:#14161d;color:#9aa7b4;border:2px dashed #9aa7b4;width:36px;left:-44px}.nh-tr.nh-unk .nh-t{border-style:dashed;border-color:#9aa7b466}
+.nh-tl .nh-t.nh-q6{grid-column:auto;min-height:96px}
 .nh-t{position:relative;overflow:hidden;border:1px solid #ffffff1a;background:#15181c;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;display:flex;align-items:flex-end;border-radius:4px;min-height:118px}
 .nh-t.big,.nh-t.wide,.nh-s5 .nh-t:first-child{grid-column:1/-1;min-height:150px}.nh-s5 .nh-t.nh-q6{grid-column:1/-1;min-height:110px}.nh-beta{position:absolute;top:10px;right:10px;z-index:3;background:#ffb43a;color:#14161d;font:800 10px/1 'Oswald',system-ui,sans-serif;letter-spacing:.18em;padding:4px 8px;border-radius:3px;font-style:normal;box-shadow:0 2px 8px #0008}
 .nh-img{position:absolute;inset:0;background-image:var(--im);background-position:var(--bp,50% 45%);background-size:cover;filter:saturate(.85) brightness(.8);transition:transform .5s cubic-bezier(.2,.8,.3,1)}

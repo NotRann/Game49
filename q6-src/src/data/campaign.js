@@ -8,7 +8,8 @@ export const ACTS = [
   { n: 4, title: 'THE LAST TRANSMISSION', from: 13, to: 15 }
 ];
 export const PERSPECTIVES = { recorder: 'THE RECORDER', operator: 'THE PREVIOUS OPERATOR', inspector: 'THE INSPECTOR', aftermath: 'THE AFTERMATH', all: 'ALL FOUR' };
-const M = (n, title, persp, scene = null) => ({ n, id: 'm' + String(n).padStart(2, '0'), title, persp, scene });
+const BUILT = 8;   // missions 01–08 are playable; 09–15 are listed but have no gameplay yet (scene: null)
+const M = (n, title, persp, scene = 'Level') => ({ n, id: 'm' + String(n).padStart(2, '0'), title, persp, scene: n <= BUILT ? scene : null });
 export const MISSIONS = [
   M(1, 'FIRST RING', 'recorder', 'M01'), M(2, 'THE INSPECTOR', 'inspector'), M(3, 'NO VACANCY', 'operator'), M(4, 'AFTER HOURS', 'recorder'),
   M(5, 'MISSING FRAMES', 'aftermath'), M(6, 'PLAYBACK', 'recorder'), M(7, 'THE HOST', 'operator'), M(8, 'FALSE ADDRESS', 'inspector'),

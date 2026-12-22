@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { Boot } from './scenes/Boot.js';
 import { Preload } from './scenes/Preload.js';
 import { Missions } from './scenes/Missions.js';
+import { Level } from './engine/Level.js';
 import { M01 } from './scenes/M01.js';
 import { Save } from './core/save.js';
 
@@ -15,7 +16,7 @@ const game = new Phaser.Game({
   physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 }, debug: false } },
   input: { activePointers: 3 },        // two thumbs + one spare for twin-stick play
   fps: { target: 60, smoothStep: true },
-  scene: [Boot, Preload, Missions, M01]
+  scene: [Boot, Preload, Missions, M01, Level]
 });
 window.Q6 = { game, Save, RES };       // for debugging / tests only
 export default game;

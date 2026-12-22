@@ -19,12 +19,19 @@ export class Controls {
   buildTouch() {
     injectCSS('q6touch', `.q6st{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:#37e6ff14;border:2px solid #37e6ff55;touch-action:none}
 .q6st i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#37e6ff55;border:2px solid #37e6ffaa}
-.q6tb{position:absolute;width:62px;height:62px;border-radius:50%;background:#0a1020cc;border:2px solid #ff2e9a99;color:#f2fbff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;touch-action:none}`);
+.q6tb{position:absolute;width:64px;height:64px;border-radius:50%;background:#0a1020cc;border:2px solid #ff2e9a99;color:#f2fbff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;touch-action:none}
+.q6sl{left:calc(18px + env(safe-area-inset-left))}.q6sr{right:calc(18px + env(safe-area-inset-right))}
+.q6b-act{right:172px;bottom:92px;width:72px;height:72px;font-size:14px}.q6b-wpn{right:172px;bottom:22px}.q6b-snk{left:172px;bottom:22px}
+@media (orientation:portrait){
+.q6st{width:128px;height:128px;bottom:calc(18px + env(safe-area-inset-bottom))}
+.q6b-act{right:calc(18px + env(safe-area-inset-right));bottom:calc(166px + env(safe-area-inset-bottom));width:84px;height:84px;font-size:16px}
+.q6b-wpn{right:116px;bottom:calc(166px + env(safe-area-inset-bottom))}
+.q6b-snk{left:calc(18px + env(safe-area-inset-left));bottom:calc(166px + env(safe-area-inset-bottom));width:84px;height:84px}}`);
     this.dom = [];
     const mk = (cls, style, html) => { const e = el('div', cls, html); Object.assign(e.style, style); this.dom.push(e); return e; };
-    const L = mk('q6st', { left: 'calc(18px + env(safe-area-inset-left))' }, '<i></i>'), R = mk('q6st', { right: 'calc(18px + env(safe-area-inset-right))' }, '<i></i>');
+    const L = mk('q6st q6sl', {}, '<i></i>'), R = mk('q6st q6sr', {}, '<i></i>');
     const bt = (t, style) => mk('q6tb', style, t);
-    const act = bt('ACT', { right: '172px', bottom: '92px' }), wpn = bt('WPN', { right: '172px', bottom: '22px' }), snk = bt('SNEAK', { left: '172px', bottom: '22px' });
+    const act = bt('ACT', {}); act.classList.add('q6b-act'); const wpn = bt('WPN', {}); wpn.classList.add('q6b-wpn'); const snk = bt('SNEAK', {}); snk.classList.add('q6b-snk');
     this.sneakToggle = false;
     const press = (e, f) => { e.addEventListener('pointerdown', (ev) => { ev.preventDefault(); f(); }); };
     press(act, () => { this.edges.act = true; }); press(wpn, () => { this.edges.wpn = true; });

@@ -10,6 +10,7 @@ import { el, clearUI, injectCSS } from '../ui/dom.js';
 import { Board } from '../ui/board.js';
 import { BOARD, FORM, FORM_LABEL, BRIEF, NOBRIEF, EVIDENCE, CONNECTIONS, KIND_LABEL } from '../data/board.js';
 import { Flags } from '../core/flags.js';
+import { loadMission } from '../missions/index.js';
 const CSSTXT = `
 .q6ms{position:absolute;left:50%;top:calc(var(--k) * 64 + env(safe-area-inset-top));transform:translateX(-50%);width:min(820px,94vw);bottom:calc(58px + env(safe-area-inset-bottom));overflow:auto;-webkit-overflow-scrolling:touch;font-family:system-ui,sans-serif}
 .q6ms h3{margin:14px 0 6px;font:800 12px monospace;letter-spacing:.2em;color:#ffb43a}
@@ -39,6 +40,8 @@ const CSSTXT = `
 .q6dos{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(var(--k) * 60 + 8px);bottom:calc(60px + env(safe-area-inset-bottom));width:min(360px,92vw);overflow:auto;background:#10100cf2;border:1px solid #8a7a4a;border-top:4px solid #a1241f;color:#e8e2cc;padding:14px 16px;z-index:50;pointer-events:auto;font:500 14px/1.5 system-ui,sans-serif;box-shadow:-8px 0 24px #000a}
 .q6dos h2{margin:10px 0 4px;font:800 19px monospace;letter-spacing:.08em;color:#efe6c0}.q6dos .k{font:700 10px monospace;letter-spacing:.2em;color:#9d9576;margin-top:10px}.q6dos p{margin:2px 0}.q6dos .dim{color:#8a8571}.q6dos ul{margin:2px 0;padding-left:18px}.q6dos a{color:#37e6ff;cursor:pointer;text-decoration:underline}.q6dos em{color:#9d9576;font-size:11px}
 .q6dos .bk{background:transparent;color:#cdbf86;border:1px solid #8a7a4a;padding:8px 12px;font:700 12px monospace;cursor:pointer;letter-spacing:.1em}.q6dos .go{display:block;width:100%;margin-top:14px;background:#a1241f;color:#fff;border:0;padding:13px;font:800 14px monospace;letter-spacing:.14em;cursor:pointer}
+@media (max-height:520px) and (orientation:landscape){.q6dos{width:min(300px,42vw);padding:8px 12px;font-size:12px;top:6px;bottom:6px}.q6dos h2{font-size:15px;margin:6px 0 2px}.q6dos .go{padding:10px;margin-top:8px}}
+.q6dos .go{position:sticky;bottom:-8px}
 @media (max-width:700px){.q6dos{top:auto;right:6px;left:6px;width:auto;bottom:calc(52px + env(safe-area-inset-bottom));max-height:58vh}}
 `;
 export class Missions extends Phaser.Scene {
@@ -91,6 +94,7 @@ export class Missions extends Phaser.Scene {
   }
   // ---------------------------------------------------------------- board helpers
   boxFor(rank) { const top = ['calc(var(--k) * 60 + 4px)', 'calc(var(--k) * 78 + 4px)', 'calc(var(--k) * 66 + 4px)'][rank]; return { left: 'calc(10px + env(safe-area-inset-left))', right: 'calc(10px + env(safe-area-inset-right))', top, bottom: 'calc(56px + env(safe-area-inset-bottom))' }; }
+  startMission(m) { if (m.scene === 'M01') { this.scene.start('M01', { stage: 'apt1' }); return; } loadMission(m.id).then(mod => this.scene.start('Level', { mod })).catch(e => { console.error('[Q6] mission load failed', e); alert('Mission failed to load'); }); }
   statusOf(m, d) { const rec = d.progress.missions[m.id]; return rec?.done ? `COMPLETED · RANK ${rec.rank} · ${rec.score}` : !isUnlocked(m, d) ? 'LOCKED' : implemented(m) ? 'AVAILABLE' : 'NOT PLAYABLE YET'; }
   doc(title, body) { const ov = el('div', 'q6ov'); const c = el('div', 'q6card', `<h2>${title}</h2><div>${body}</div>`, ov); const x = el('button', '', 'CLOSE', c); x.onclick = () => ov.remove(); }
   // ---------------------------------------------------------------- Part I investigation board (primary in state 0, "archive" in states 1-2)
@@ -147,7 +151,7 @@ export class Missions extends Phaser.Scene {
     const html = `<h2>${publicTitle(m, d)}</h2><div class="k">MISSION ${num} · ${PERSPECTIVES[m.persp]}</div><div class="k">STATUS</div><p>${this.statusOf(m, d)}</p><div class="k">BRIEFING</div><p>${BRIEF[m.id] || NOBRIEF}</p>`
       + `<div class="k">EVIDENCE ON FILE</div>${ev.length ? '<ul>' + ev.map(e => `<li><a data-e="${e.id}">${e.title}</a></li>`).join('') + '</ul>' : '<p class="dim">None recovered.</p>'}`
       + `<div class="k">KNOWN CONNECTIONS</div>${cons.length ? '<ul>' + cons.map(c => `<li><a data-c="${c.id}">${c.tag} · ${nm(c.a === m.id ? c.b : c.a)} <em>${c.kind}</em></a></li>`).join('') + '</ul>' : '<p class="dim">None established.</p>'}`;
-    this.panel(html, implemented(m) ? [{ t: rec?.done ? 'REPLAY MISSION' : 'START MISSION', f: () => this.scene.start(m.scene, { stage: 'apt1' }) }] : []);
+    this.panel(html, implemented(m) ? [{ t: rec?.done ? 'REPLAY MISSION' : 'START MISSION', f: () => this.startMission(m) }] : []);
     this.pn.querySelectorAll('[data-e]').forEach(a => a.onclick = () => { const e = EVIDENCE.find(x => x.id === a.dataset.e); this.doc(e.title, e.body); });
     this.pn.querySelectorAll('[data-c]').forEach(a => a.onclick = () => this.connPanel(CONNECTIONS.find(x => x.id === a.dataset.c), d));
   }
