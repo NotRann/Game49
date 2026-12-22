@@ -26,7 +26,7 @@ export class MatchScene extends Phaser.Scene {
     this.scale.on('resize', () => this.fitCam());
     this.fitCam();
     window.__rlmScene = this;
-    if (this.scene.get('Hud')) this.scene.launch('Hud'); if (this.scene.get('Touch')) this.scene.launch('Touch');   // Phaser-native HUD (opt-in ?hud=phaser)
+    if (this.scene.get('Hud')) this.scene.launch('Hud'); if (this.scene.get('Touch')) this.scene.launch('Touch'); if (this.scene.get('Menu')) this.scene.launch('Menu');   // Phaser-native HUD (opt-in ?hud=phaser)
   }
   fitCam() { this.cameras.main.setSize(this.scale.width, this.scale.height); }
   txt(key, x, y, str, size, color, bold) {
