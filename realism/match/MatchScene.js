@@ -43,6 +43,7 @@ export class MatchScene extends Phaser.Scene {
     seg(x, y, x + w, y); seg(x + w, y, x + w, y + h); seg(x + w, y + h, x, y + h); seg(x, y + h, x, y);
   }
   update(time, delta) {
+    if (window.RLM_AUDIO && window.RLM_AUDIO.on) window.RLM_AUDIO.update(delta / 1000);
     const now = performance.now(); this._dt = this._t ? now - this._t : 16.7; S.step(this._dt); this._t = now;
     const G = S.G; if (!G) return;
     this.frame++; this.used.clear();

@@ -25,6 +25,9 @@ js = js.replace("const dctx=dec.getContext('2d');", "const dctx=dec.getContext('
 js = js.replace("function feed(t){", "function feed(t){try{(window.RLM_FEED=window.RLM_FEED||[]).push({t,at:performance.now()});if(window.RLM_FEED.length>20)window.RLM_FEED.shift()}catch(e){}");
 js = js.replace("const cctx=cdec.getContext('2d');", "const cctx=cdec.getContext('2d');_wrap(cctx,'cdec');");
 if(!js.includes('_wrap(cctx')||!js.includes('_wrap(dctx'))throw new Error('decal wrap failed');
+// 2c. audio v2 hook (no-op unless window.RLM_AUDIO.on) + material passed to ricochet
+{const a="function snd(kind,vol=1,x,y,cls){if(!opt.snd)return;";if(!js.includes(a))throw new Error('snd not found');js=js.replace(a,a+"if(window.RLM_AUDIO&&window.RLM_AUDIO.on)return window.RLM_AUDIO.play(kind,vol,x,y,cls);");
+const r="snd('ric',.45,b.x,b.y)";if(!js.includes(r))throw new Error('ric not found');js=js.replace(r,"snd('ric',.45,b.x,b.y,cc.mat)");}
 // 3. export the state the Phaser renderer needs (read-only views)
 const exp = `window.RLM_SIM={RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
  get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play,PERKS,UNL,MEDS,LE,TA,MODEN,get HUDP(){return HUDP},medNeed,WH,FU,KS,get FEED(){return window.RLM_FEED||[]}};`;

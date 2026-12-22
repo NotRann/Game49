@@ -5,6 +5,8 @@ if (PHUD) document.body.classList.add('phud');
 import { TouchScene } from './TouchScene.js';
 const PTOUCH = new URLSearchParams(location.search).get('tc') === 'phaser' && !!(window.RLM_SIM && window.RLM_SIM.touch);   // opt-in
 if (PTOUCH) document.body.classList.add('ptouch');
+const PAUD = new URLSearchParams(location.search).get('audio') === 'v2';   // opt-in
+if (PAUD) import('../audio/AudioSystem.js').then(() => { window.RLM_AUDIO.on = true; });
 if (window.__rlmPhaser) throw new Error('Realism Phaser already running');           // never two Phaser instances
 const dpr = Math.min(2, window.devicePixelRatio || 1);
 const game = new Phaser.Game({

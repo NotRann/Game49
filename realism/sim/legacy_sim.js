@@ -347,7 +347,7 @@ function tn(t,f0,f1,d,vol,out,type,dl){const c=AC,o=c.createOscillator(),g=c.cre
 const SH={ar:[2500,.05,900,.11,140,50,.1,600,.35,.25],smg:[3200,.04,1300,.08,190,80,.08,900,.22,.2],lmg:[2200,.05,700,.13,110,45,.12,500,.4,.28],br:[2300,.06,600,.17,100,40,.15,450,.5,.3],mk:[2600,.06,700,.15,95,38,.14,420,.55,.32],sn:[3000,.06,450,.24,80,30,.24,380,1,.4],sg:[1800,.09,500,.22,90,35,.2,420,.55,.3],hg:[3500,.04,1400,.07,220,90,.06,800,.25,.18],ln:[1200,.1,400,.3,70,28,.3,300,1,.35]};
 /* snd(kind, vol, x, y [, cls]) - positional: x,y world coords (omit = non-positional) */
 const SNDG=new Set(['shot','sil','rlout','rlin','bolt','pump','shell','swap','rl1','rl2']),SNDU=new Set(['click','buy','kill','hit','head','hurt','hb','ring']);
-function snd(kind,vol=1,x,y,cls){if(!opt.snd)return;try{const c=ac();if(c.state==='suspended')c.resume();if(++SND_N>400)SND_N=0;
+function snd(kind,vol=1,x,y,cls){if(!opt.snd)return;if(window.RLM_AUDIO&&window.RLM_AUDIO.on)return window.RLM_AUDIO.play(kind,vol,x,y,cls);try{const c=ac();if(c.state==='suspended')c.resume();if(++SND_N>400)SND_N=0;
  vol*=SNDG.has(kind)?(opt.vg==null?1:opt.vg):SNDU.has(kind)?(opt.vu==null?1:opt.vu):(opt.vw==null?1:opt.vw);const t=c.currentTime,o=outFor(x,y,.5*vol);if(!o)return;const pf=({hg:1.3,smg:1.15,ar:1,br:.92,mk:.9,lmg:.72,sn:.85,sg:.8})[cls]||1;
  if(kind==='shot'){const p=SH[cls]||SH.ar;nz(t,p[1],'highpass',p[0],.7,.9,o);nz(t,p[3],'lowpass',p[2],.8,1,o);tn(t,p[4],p[5],p[6],.9,o);nz(t,p[8],'bandpass',p[7],.6,p[9],o,.8,.035);if(cls==='sn'||cls==='sg')nz(t,.5,'bandpass',300,.5,.14,o,.6,.16)}
  else if(kind==='rlout'){nz(t,.03,'bandpass',2400*pf,3,.7,o);nz(t,.09,'lowpass',1300*pf,1,.35,o,1,.03);tn(t,260*pf,120*pf,.07,.3,o,'triangle',.02)}
@@ -640,7 +640,7 @@ function update(dt){const p=G.p;G.t+=dt;devTick(p);updCam(dt);
  // bullets
  for(let i=G.bul.length-1;i>=0;i--){const b=G.bul[i];let alive=1;const steps=Math.ceil(hyp(b.vx,b.vy)*dt/6);for(let s=0;s<steps&&alive;s++){b.x+=b.vx*dt/steps;b.y+=b.vy*dt/steps;
    if(b.x<0||b.y<0||b.x>W||b.y>H){alive=0;break}
-   {const cc=coverAt(b.x,b.y);if(cc){if(cc!==b.in){if(Math.random()<.3)snd('ric',.45,b.x,b.y);const thin=cc.mat==='w'||(cc.mat==='b')||(Math.min(cc.w,cc.h)<=26&&cc.mat!=='x');dmgCover(cc,b.dmg*(b.pen?1.4:.9)*(b.k==='sentry'?.5:1),b.o);
+   {const cc=coverAt(b.x,b.y);if(cc){if(cc!==b.in){if(Math.random()<.3)snd('ric',.45,b.x,b.y,cc.mat);const thin=cc.mat==='w'||(cc.mat==='b')||(Math.min(cc.w,cc.h)<=26&&cc.mat!=='x');dmgCover(cc,b.dmg*(b.pen?1.4:.9)*(b.k==='sentry'?.5:1),b.o);
      if(b.pen&&thin&&(b.pc||0)<2&&cc.mat!=='x'){b.pc=(b.pc||0)+1;b.dmg*=.6;b.in=cc}else{alive=0;G.fx.push({x:b.x,y:b.y,t:.25,k:'spark'});break}}}else b.in=null}
    for(const t of G.turrets){if(t.team!==b.o.team&&(b.x-t.x)*(b.x-t.x)+(b.y-t.y)*(b.y-t.y)<150){t.hp-=b.dmg;alive=0;G.fx.push({x:b.x,y:b.y,t:.2,k:'spark'});break}}
    if(!alive)break;
