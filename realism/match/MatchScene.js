@@ -26,7 +26,7 @@ export class MatchScene extends Phaser.Scene {
     this.scale.on('resize', () => this.fitCam());
     this.fitCam();
     window.__rlmScene = this;
-    if (this.scene.get('Hud')) this.scene.launch('Hud'); if (this.scene.get('Touch')) this.scene.launch('Touch'); if (this.scene.get('Menu')) this.scene.launch('Menu');   // Phaser-native HUD (opt-in ?hud=phaser)
+    if (this.scene.get('Night')) this.scene.launch('Night'); if (this.scene.get('Hud')) this.scene.launch('Hud'); if (this.scene.get('Touch')) this.scene.launch('Touch'); if (this.scene.get('Menu')) this.scene.launch('Menu');   // Phaser-native HUD (opt-in ?hud=phaser)
   }
   fitCam() { this.cameras.main.setSize(this.scale.width, this.scale.height); }
   txt(key, x, y, str, size, color, bold) {
@@ -117,6 +117,12 @@ export class MatchScene extends Phaser.Scene {
     }
   }
   /* lighting (night/EMP events) + field-of-view fog: per-pixel alpha masks computed into CanvasTextures */
+  /* coloured light spill for night-map light sources (additive, cheap concentric discs; searchlights as a lit wedge) */
+  nightGlow(G) {
+    const N = G.night, g = this.gAdd, hex = (l) => l._c != null ? l._c : (l._c = parseInt((l.col || '#ffffff').slice(1), 16));
+    for (const l of N.L) { if (!S.nOn(l)) continue; const c = hex(l), k = l.pulse ? .5 + .5 * Math.sin(G.t * 5 + (l.ph || 0)) : 1; g.fillStyle(c, .05 * k).fillCircle(l.x, l.y, l.r * .9); g.fillStyle(c, .07 * k).fillCircle(l.x, l.y, l.r * .55); g.fillStyle(c, .10 * k).fillCircle(l.x, l.y, l.r * .22); }
+    for (const s of N.sl) { if (!S.slOn(s)) continue; const a = S.slAng(s), h = S.NT.slHalf; g.fillStyle(0xcfe8ff, .07); g.beginPath(); g.moveTo(s.x, s.y); g.arc(s.x, s.y, S.NT.slLen, a - h, a + h, false); g.closePath(); g.fillPath(); g.fillStyle(0xffffff, .12).fillCircle(s.x + Math.cos(a) * 14, s.y + Math.sin(a) * 14, 9); }
+  }
   drawLight(G, cam, VW, VH) {
     const p = G.p, clamp = S.clamp, hyp = S.hyp, Q = .5, mw = Math.max(8, Math.round(VW * Q)), mh = Math.max(8, Math.round(VH * Q));   // masks are soft: render at half resolution
     if (this.cvFog.width !== mw || this.cvFog.height !== mh) {
@@ -127,7 +133,7 @@ export class MatchScene extends Phaser.Scene {
     this.imgDark.setVisible(false); this.imgFog.setVisible(false); this.gAdd.clear();
     if (S.opt.light && !(S.DEVON && S.DF.rlNoFog)) {
       kx.setTransform(Q, 0, 0, Q, -cam.x * Q, -cam.y * Q); kx.globalCompositeOperation = 'source-over'; kx.clearRect(cam.x, cam.y, VW, VH);
-      const DK = G.ev && G.ev.k === 'dark'; kx.fillStyle = DK ? 'rgba(1,2,5,.93)' : 'rgba(3,5,9,.5)'; kx.fillRect(cam.x, cam.y, VW, VH); kx.globalCompositeOperation = 'destination-out';
+      const DK = (G.ev && G.ev.k === 'dark') || !!G.night; kx.fillStyle = G.night ? 'rgba(1,2,5,' + S.NT.dim + ')' : DK ? 'rgba(1,2,5,.93)' : 'rgba(3,5,9,.5)'; kx.fillRect(cam.x, cam.y, VW, VH); kx.globalCompositeOperation = 'destination-out';
       const L = (x, y, r, a) => { const g = kx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); kx.fillStyle = g; kx.beginPath(); kx.arc(x, y, r, 0, 7); kx.fill(); };
       for (const a of G.acts) if (!a.dead && (a.isP || a.vis)) L(a.x, a.y, (a.isP ? (230 * (S.has(a, 'cat') ? 1.5 : 1) * (a.nvg > 0 ? 1.6 : 1)) : 130) * (DK ? (a.nvg > 0 ? .65 : .4) : 1), a.isP ? .9 : .55);
       const V = (x, y) => S.seen2(p, x, y);
@@ -135,7 +141,9 @@ export class MatchScene extends Phaser.Scene {
       for (const f of G.flashes) if (f.own || V(f.x, f.y)) L(f.x, f.y, f.r, clamp(f.t / .09, 0, 1) * .98);
       for (const b of G.bul) if (b.o.team === p.team || V(b.x, b.y)) L(b.x, b.y, 22, .5);
       for (const f of G.fire) if (V(f.x, f.y)) L(f.x, f.y, f.r * 1.8, .7);
+      if (G.night) S.nightHoles(kx, L);
       kx.globalCompositeOperation = 'source-over'; this.texDark.refresh(); this.imgDark.setVisible(true);
+      if (G.night) this.nightGlow(G);
       for (const f of G.flashes) { const k = clamp(f.t / .09, 0, 1); this.gAdd.fillStyle(0xffbe64, .32 * k * .5).fillCircle(f.x, f.y, f.r); this.gAdd.fillStyle(0xffbe64, .32 * k * .5).fillCircle(f.x, f.y, f.r * .5); }
     }
     if (!p.dead && !(S.DEVON && S.DF.rlNoFog)) {

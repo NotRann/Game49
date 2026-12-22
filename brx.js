@@ -106,9 +106,9 @@ const tacOK=()=>!!(window.OPS&&window.OPS.tactical);
 function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
  if(!O||!O.kit||!O.reward){alert('Operation ต้องใช้ opx.js เวอร์ชันล่าสุด (v10) · ลองรีเฟรชหน้าแบบล้างแคช');return brPick(back.slice(),1)}
  const mk0=(window.__OPM||{}).k||'tdm';let bIds=ids.slice(n);if((mk0==='ffa'||mk0==='gg')&&typeof RGP!=='undefined'){const used=new Set(ids),pool=RGP.map((p,i)=>i).filter(i=>!used.has(i)&&RGP[i]&&(!O.okP||true));for(let q=pool.length-1;q>0;q--){const r=Math.floor(Math.random()*(q+1));[pool[q],pool[r]]=[pool[r],pool[q]]}bIds=bIds.concat(pool.slice(0,6))}
- const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:bIds.map(i=>O.kit(i,1)),mode:mk0,map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev};
+ const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:bIds.map(i=>O.kit(i,1)),mode:mk0,map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev,nv:(window.__OPM||{}).nv};
  if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='@media(pointer:coarse){html.rlm-on #a49p{display:none!important}}';document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
- let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=26';f.setAttribute('allow','autoplay');
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src='realism.html?v=27';f.setAttribute('allow','autoplay');
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
  const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
   if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');
@@ -314,15 +314,15 @@ const OPM=[
  {k:'gg',ic:'🔫',n:'ไต่อาวุธ',d:'ทุกคนสู้กัน 8 คน · ฆ่าแล้วเปลี่ยนปืนทีละขั้น 10 ขั้น · ขั้นสุดท้ายคือมีด · ใครถึงก่อนชนะ',sz:[1],map:'yard'},
  {k:'ls',ic:'🗿',n:'ยืนหยัดคนสุดท้าย',d:'1v1 ต่อเนื่อง · ฆ่าแล้วศัตรูใหม่ถือปืนสุ่มและแข็งแกร่งขึ้นเรื่อยๆ ไม่จำกัด · ตายคือจบ',sz:[1],map:'ware'}];
 const LOCKED=[['🏳️','ยึดธง'],['🛏️','คุ้มกัน'],['🎖️','ตัวเป้า'],['🏅','จัดอันดับ']];
-const MAPS=[['auto','🎯','แนะนำ'],['yard','🏭','ลานโรงงาน'],['ware','🏚️','โกดัง'],['roof','🏢','ดาดฟ้า'],['vill','🏘️','หมู่บ้านร้าง']];
-const MN={yard:'ลานโรงงาน',ware:'โกดัง',roof:'ดาดฟ้า',vill:'หมู่บ้านร้าง'};
+const MAPS=[['auto','🎯','แนะนำ'],['yard','🏭','ลานโรงงาน'],['ware','🏚️','โกดัง'],['roof','🏢','ดาดฟ้า'],['vill','🏘️','หมู่บ้านร้าง'],['night','🌙','ด่านเรดาร์ยามค่ำ · กลางคืน']];
+const MN={yard:'ลานโรงงาน',ware:'โกดัง',roof:'ดาดฟ้า',vill:'หมู่บ้านร้าง',night:'ด่านเรดาร์ยามค่ำ'};
 const MIS=[
  {id:'m1',n:'ปฏิบัติการ 1 · บุกหมู่บ้าน',d:'ค้นหาและทำลาย 5v5 · หมู่บ้านร้าง',k:'sd',map:'vill',sz:5},
  {id:'m2',n:'ปฏิบัติการ 2 · ยึดลานโรงงาน',d:'ยึดพื้นที่ 3v3 · ลานโรงงาน',k:'dom',map:'yard',sz:3},
  {id:'m3',n:'ปฏิบัติการ 3 · ดาดฟ้า',d:'จุดร้อน 3v3 · ดาดฟ้า',k:'hp',map:'roof',sz:3},
  {id:'m4',n:'ปฏิบัติการ 4 · โกดังสุดท้าย',d:'ยืนหยัดคนสุดท้าย 3v3 · โกดัง',k:'ls',map:'ware',sz:3},
  {id:'m5',n:'ปฏิบัติการ 5 · ไต่อาวุธ',d:'ไต่อาวุธ 1v1 · ลานโรงงาน',k:'gg',map:'yard',sz:1}];
-let root=null,view='hub',selK='sd',selN=3,selM='auto',msg='',kd=null;const OO=(()=>{try{return Object.assign({col:0,ev:0},JSON.parse(LSg('opOpt','{}')))}catch(e){return{col:0,ev:0}}})();
+let root=null,view='hub',selK='sd',selN=3,selM='auto',msg='',kd=null;const NVV=[['std','🌙','ปกติ','คืนปกติ · ไฟตะเกียงทั่วด่าน'],['blackout','⚫','ไฟดับ','ไฟส่วนใหญ่ดับ · เหลือแค่ไฟทางออกสีเขียว'],['emerg','🚨','ฉุกเฉิน','ไฟฉุกเฉินสีแดงกะพริบ'],['search','🔦','ไฟส่อง','ไฟสปอตไลท์หมุนกวาดสนาม · ทำลายหัวไฟได้'],['damaged','🔥','เสียหาย','ไฟชำรุดกะพริบ ควัน เศษซาก ไฟลุก']];let selNV=(()=>{try{const v=LSg('rlmNightVar','std');return NVV.some(x=>x[0]===v)?v:'std'}catch(e){return'std'}})();const OO=(()=>{try{return Object.assign({col:0,ev:0},JSON.parse(LSg('opOpt','{}')))}catch(e){return{col:0,ev:0}}})();
 const cleared=()=>{try{return JSON.parse(LSg('op49','[]'))||[]}catch(e){return[]}};
 const css=()=>{if(document.getElementById('oph-st'))return;const s=document.createElement('style');s.id='oph-st';s.textContent=`
 #oph{position:fixed;inset:0;z-index:9000;background:radial-gradient(1100px 560px at 15% -10%,#1d2735,#0a0d12 70%);color:#e8edf3;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(12px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));font-family:inherit}
@@ -356,19 +356,20 @@ function draw(){if(!root)return;const keep=lastV===view?root.scrollTop:0;lastV=v
   h+=top('QUICK MATCH','เลือกโหมด · ขนาดทีม · แผนที่')+'<div class="o-h">โหมด</div><div class="o-g">'+OPM.map(x=>`<button class="o-c im${x.k===selK?' on':''}" style="--bg:url('img/menu/op_${x.k}.jpg')" data-v="m:${x.k}"><i>${x.ic}</i><span><b>${E(x.n)}</b><small>${E(x.d)}</small></span></button>`).join('')+LOCKED.map(x=>`<button class="o-c lk" data-v="soon"><i>${x[0]}</i><span><b>${E(x[1])}</b><small>เร็วๆ นี้</small></span></button>`).join('')+'</div>'+
   '<div class="o-h">ขนาดทีม</div><div class="o-r">'+m.sz.map(n=>`<button class="o-p${n===selN?' on':''}" data-v="n:${n}">${n}v${n}</button>`).join('')+'</div>'+
   '<div class="o-h">แผนที่</div><div class="o-r">'+MAPS.map(x=>`<button class="o-p${x[0]===selM?' on':''}" data-v="mp:${x[0]}">${x[1]} ${x[0]==='auto'?'แนะนำ · '+MN[m.map]:x[2]}</button>`).join('')+'</div>'+
+  (selM==='night'?'<div class="o-h">🌙 ปฏิบัติการกลางคืน · สภาพแสง</div><div class="o-r">'+NVV.map(x=>`<button class="o-p${x[0]===selNV?' on':''}" data-v="nv:${x[0]}">${x[1]} ${x[2]}</button>`).join('')+'</div><img src="img/menu/map_night.png" alt="แผนที่ ด่านเรดาร์ยามค่ำ" style="width:100%;max-width:420px;border-radius:8px;display:block;margin:6px 0"><div class="o-msg" style="text-align:left;margin:6px 0">'+E((NVV.find(x=>x[0]===selNV)||NVV[0])[3])+'<br>🥽 ใส่ NVG (อุปกรณ์ยุทธวิธี) ไว้ในชุดอาวุธเพื่อมองเห็นไกลขึ้นในที่มืด · แสงจ้า แฟลช และการระเบิดทำให้ภาพขาวชั่วคราว · มองทะลุกำแพงหรือควันไม่ได้<br>โหมดที่รองรับ: ทั้ง 8 โหมด (ทดสอบด้วยการจำลองเบื้องต้น ยังไม่ผ่านการเล่นจริง)</div>':'')+
   '<div class="o-h">ตัวเลือกก่อนเริ่มแมตช์</div><div class="o-r"><button class="o-p'+(OO.col?' on':'')+'" data-v="o:col">💥 สนามถล่ม (ขอบแผนที่พังทีละช่วง)</button><button class="o-p'+(OO.ev?' on':'')+'" data-v="o:ev">🌪️ เหตุการณ์สุ่ม (ลมแรง · เฮลิคอปเตอร์ส่องไฟ)</button></div>'+`<button class="o-go" data-v="go">เลือกกำลังพล ›</button>`}
  else{const cl=cleared();h+=top('OPERATION 49','ภารกิจต่อเนื่อง · ชนะเพื่อปลดล็อกด่านถัดไป')+MIS.map((x,i)=>{const ok=cl.includes(x.id),lk=i>0&&!cl.includes(MIS[i-1].id);return `<button class="o-big o-mis${lk?' lk':''}" data-v="${lk?'lock':'ms:'+x.id}"><i>${lk?'🔒':ok?'✅':'🎯'}</i><span><b>${E(x.n)}${ok?'<em class="o-tag ok">ผ่านแล้ว</em>':''}</b><small>${E(x.d)}</small></span></button>`}).join('')}
  h+=`<div class="o-msg">${E(msg)}</div></div>`;root.innerHTML=h;root.scrollTop=keep;
  root.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act(b.dataset.v))}
 function launch(k,map,n,mission){const m=OPM.find(x=>x.k===k);const mp=map==='auto'?m.map:map;
- window.__OPM={k,sz:m.sz,map:mp,col:mission?0:OO.col,ev:mission?0:OO.ev,nm:m.n,mn:MN[mp],onEnd:res=>{if(mission&&res&&res.win){const c=cleared();if(!c.includes(mission)){c.push(mission);LSs('op49',JSON.stringify(c))}}}};
+ window.__OPM={k,sz:m.sz,map:mp,nv:mp==='night'?selNV:undefined,col:mission?0:OO.col,ev:mission?0:OO.ev,nm:m.n,mn:MN[mp],onEnd:res=>{if(mission&&res&&res.win){const c=cleared();if(!c.includes(mission)){c.push(mission);LSs('op49',JSON.stringify(c))}}}};
  try{window.BRM&&BRM.setMode('brawl')}catch(e){}BR_N=n;LSs('brN',n);close();
  const ar=document.getElementById('arena');if(ar&&ar.hidden&&typeof openArena==='function')openArena();BR_ACT=0;BR_FOC=null;brPick([])}
 function act(v){msg='';
  if(v==='bk'){if(view==='hub'){close();return}view='hub';return draw()}
  if(v==='qm'||v==='cp'){view=v;return draw()}
  if(v==='breach'){close();if(window.BXU)BXU.open();return}if(v==='soon'){msg='เร็วๆ นี้ · ยังไม่เปิดให้เล่น';return draw()}if(v==='lock'){msg='ต้องผ่านภารกิจก่อนหน้าก่อน';return draw()}
- if(v.startsWith('o:')){const k=v.slice(2);OO[k]=OO[k]?0:1;LSs('opOpt',JSON.stringify(OO));return draw()}if(v.startsWith('m:')){selK=v.slice(2);return draw()}if(v.startsWith('n:')){selN=+v.slice(2);return draw()}if(v.startsWith('mp:')){selM=v.slice(3);return draw()}
+ if(v.startsWith('o:')){const k=v.slice(2);OO[k]=OO[k]?0:1;LSs('opOpt',JSON.stringify(OO));return draw()}if(v.startsWith('m:')){selK=v.slice(2);return draw()}if(v.startsWith('n:')){selN=+v.slice(2);return draw()}if(v.startsWith('mp:')){selM=v.slice(3);return draw()}if(v.startsWith('nv:')){selNV=v.slice(3);LSs('rlmNightVar',selNV);return draw()}
  if(v==='go')return launch(selK,selM,selN);
  if(v.startsWith('ms:')){const x=MIS.find(q=>q.id===v.slice(3));if(x)launch(x.k,x.map,x.sz,x.id)}}
 window.OPHUB=function(view0){lastV=null;css();window.__OPM=null;if(root)root.remove();root=document.createElement('div');root.id='oph';document.body.appendChild(root);view=view0==='qm'||view0==='cp'?view0:'hub';msg='';

@@ -4,6 +4,7 @@ const PHUD = new URLSearchParams(location.search).get('hud') === 'phaser';   // 
 if (PHUD) document.body.classList.add('phud');
 import { TouchScene } from './TouchScene.js';
 import { MenuScene } from './MenuScene.js';
+import { NightScene } from './NightScene.js';
 const PMENU = new URLSearchParams(location.search).get('menu') === 'phaser';   // opt-in
 if (PMENU) document.body.classList.add('pmenu');
 const PTOUCH = new URLSearchParams(location.search).get('tc') === 'phaser' && !!(window.RLM_SIM && window.RLM_SIM.touch);   // opt-in
@@ -16,6 +17,6 @@ const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'phaser', backgroundColor: '#080a0d', resolution: dpr,
   scale: { mode: Phaser.Scale.RESIZE, width: '100%', height: '100%' },
   render: { antialias: true, powerPreference: 'high-performance' }, input: { mouse: PMENU, touch: PTOUCH || PMENU, keyboard: false, activePointers: 4 },   // input still handled by the legacy DOM layer in this build
-  physics: { default: 'arcade' }, fps: { target: 60, smoothStep: false }, scene: [MatchScene].concat(PHUD ? [HudScene] : [], PTOUCH ? [TouchScene] : [], PMENU ? [MenuScene] : []),
+  physics: { default: 'arcade' }, fps: { target: 60, smoothStep: false }, scene: [MatchScene, NightScene].concat(PHUD ? [HudScene] : [], PTOUCH ? [TouchScene] : [], PMENU ? [MenuScene] : []),
 });
 window.__rlmPhaser = game;
