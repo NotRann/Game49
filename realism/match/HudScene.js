@@ -34,7 +34,7 @@ export class HudScene extends Phaser.Scene {
     const G = S.G; this.used = new Set(); this.g.clear();
     if (!G || !G.p) { this.tx.forEach((t) => t.setVisible(false)); this.mm.setVisible(false); this.pins.forEach((i) => i.setVisible(false)); return; }
     const p = G.p, g = S.gun(p), w = g.s, W = this.scale.width, H = this.scale.height, HP = S.HUDP || { s: 1, o: 1 };
-    const u = Math.max(.75, Math.min(1.5, Math.min(W, H) / 720)) * (HP.s || 1), a = HP.o == null ? 1 : HP.o, m = 14 * u;
+    const TCH = !!S.touch, u = Math.max(.75, Math.min(1.5, Math.min(W, H) / 720)) * (TCH ? 1 : (HP.s || 1)), a = HP.o == null ? 1 : HP.o, m = 14 * u;
     /* ---- top: mode / score / timer ---- */
     const t = Math.floor(G.t), tm = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'), cx = W / 2;
     this.panel(cx - 120 * u, m * .6, 240 * u, 50 * u, a);
@@ -44,13 +44,14 @@ export class HudScene extends Phaser.Scene {
     const lim = G.mode === 'tdm' ? 'ถึง ' + G.lim + ' คิล' : (G.mode === 'dom' || G.mode === 'hp') ? 'ถึง ' + G.lim + ' แต้ม' : G.mode === 'kc' ? 'ถึง ' + G.lim + ' แท็ก' : '';
     this.T('lim', cx, m * .6 + 46 * u, lim, 9 * u, MUT, { ox: .5, a: lim ? 1 : 0 });
     /* ---- minimap (top-left) ---- */
-    const mmw = Math.min(240, W * .28) , mk = mmw / 240; this.mmT += this.game.loop.delta; if (this.mmT > 120) { this.mmT = 0; try { S.mini(); this.mmTex.refresh(); } catch (e) { } }
+    const mmw = Math.min(240, W * (TCH ? .24 : .28)) , mk = mmw / 240; this.mmT += this.game.loop.delta; if (this.mmT > 120) { this.mmT = 0; try { S.mini(); this.mmTex.refresh(); } catch (e) { } }
     this.mm.setVisible(true).setPosition(m, m).setDisplaySize(mmw, 150 * mk).setAlpha(a); this.g.lineStyle(1, 0xffffff, .16 * a).strokeRect(m, m, mmw, 150 * mk);
     /* ---- kill feed (top-right) ---- */
     const now = performance.now(), fd = S.FEED.filter((f) => now - f.at < 4200).slice(-4);
-    fd.forEach((f, i) => { const al = Math.min(1, (4200 - (now - f.at)) / 600); this.T('fd' + i, W - m, m + i * 20 * u, f.t, 12 * u, TXT, { ox: 1, a: al * a }); });
+    fd.forEach((f, i) => { const al = Math.min(1, (4200 - (now - f.at)) / 600); if (TCH) this.T('fd' + i, cx, m * .6 + 56 * u + i * 16 * u, f.t, 11 * u, TXT, { ox: .5, a: al * a }); else this.T('fd' + i, W - m, m + i * 20 * u, f.t, 12 * u, TXT, { ox: 1, a: al * a }); });
     /* ---- bottom-left: HP, conditions, perks ---- */
-    const bx = m, bw = 250 * u, hy = H - m - 150 * u;
+    const u0 = u; { const u = TCH ? u0 * .8 : u0;
+    const bx = m, bw = 250 * u, hy = TCH ? m + 150 * mk + 6 : H - m - 150 * u;
     this.panel(bx, hy, bw, 150 * u, a);
     const hpf = Math.max(0, Math.min(1, p.hp / p.mhp)), hc = hpf > .5 ? 0x4ade80 : hpf > .25 ? 0xfacc15 : 0xef4444;
     this.T('hpv', bx + 12 * u, hy + 8 * u, String(Math.max(0, Math.ceil(p.hp))), 30 * u, TXT, { bold: 1 }); this.T('hpl', bx + 12 * u + 64 * u, hy + 24 * u, 'HP', 11 * u, MUT);
@@ -69,7 +70,7 @@ export class HudScene extends Phaser.Scene {
       if (im) { const key = 'hp:rlm:' + k + ':' + (on ? 'active' : 'locked'); if (this.textures.exists(key) && im.texture.key !== key) im.setTexture(key); im.setVisible(true).setPosition(x + 10 * u, y + 11 * u).setDisplaySize(20 * u, 20 * u).setAlpha(a); }
       const L = S.PERKS[i].find((q) => q[0] === k); this.T('pk' + i, x + 24 * u, y + 4 * u, (L ? L[1] : '—') + (on ? '' : ' ' + Math.ceil(S.UNL[i] - G.t) + 's'), 9.5 * u, on ? TXT : MUT, { a: on ? 1 : .8 }); });
     /* ---- bottom-right: weapon ---- */
-    const rw = 290 * u, rx = W - m - rw, ry = H - m - 150 * u; this.panel(rx, ry, rw, 150 * u, a);
+    const rw = 290 * u, rx = W - m - rw, ry = TCH ? m + 56 * u0 : H - m - 150 * u; this.panel(rx, ry, rw, 150 * u, a);
     this.T('wn', rx + 12 * u, ry + 8 * u, w.n, 16 * u, TXT, { bold: 1 });
     this.T('wty', rx + 12 * u, ry + 28 * u, String(w.t).toUpperCase() + (w.melee ? '' : ' · ' + (w.burst ? (w.hyper ? 'HYPERBURST×' : 'BURST×') + w.burst : w.auto ? 'AUTO' : 'SEMI') + (w.modes && w.modes.length > 1 ? ' · [B]' : '')), 9.5 * u, AMB);
     const low = !g.melee && g.mag <= Math.ceil(w.mag * .25);
@@ -80,6 +81,7 @@ export class HudScene extends Phaser.Scene {
     const sl = p.slots.map((q, i) => q ? { i, q } : null).filter(Boolean);
     sl.forEach(({ i, q }, j) => { const on = i === p.cur; this.T('sl' + j, rx + 12 * u + j * ((rw - 24 * u) / 3), ry + 128 * u, (i + 1) + ' ' + (q.melee ? 'ประชิด' : q.mag + '/' + q.res), 10 * u, on ? AMB : MUT, { bold: on }); });
     for (let j = sl.length; j < 3; j++) this.T('sl' + j, 0, 0, '', 10, MUT, { a: 0 });
+    }
     this.tx.forEach((tt, k) => { if (!this.used.has(k)) tt.setVisible(false); });
   }
 }

@@ -27,7 +27,7 @@ js = js.replace("const cctx=cdec.getContext('2d');", "const cctx=cdec.getContext
 if(!js.includes('_wrap(cctx')||!js.includes('_wrap(dctx'))throw new Error('decal wrap failed');
 // 3. export the state the Phaser renderer needs (read-only views)
 const exp = `window.RLM_SIM={RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
- get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play,PERKS,UNL,MEDS,LE,TA,MODEN,get HUDP(){return HUDP},medNeed,get FEED(){return window.RLM_FEED||[]}};`;
+ get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play,PERKS,UNL,MEDS,LE,TA,MODEN,get HUDP(){return HUDP},medNeed,WH,FU,KS,get FEED(){return window.RLM_FEED||[]}};`;
 const endIdx = js.lastIndexOf('})();');
 js = js.slice(0, endIdx) + exp + '\n' + js.slice(endIdx);
 fs.writeFileSync(new URL('../sim/legacy_sim.js', import.meta.url),
@@ -38,6 +38,6 @@ const s0 = h.indexOf('<script>\n(()=>{');
 h = h.slice(0, s0) + '<script src="vendor/phaser-4.3.0.min.js"></script>\n<script src="sim/legacy_sim.js"></script>\n<script type="module" src="match/boot.js"></script>\n</body></html>\n';
 h = h.replace('<div id="stage">\n<canvas id="cv"></canvas>', '<div id="stage">\n<div id="phaser"></div>\n<canvas id="cv"></canvas>');
 h = h.replace(/src="(perk_insignia|realism_perks_data|opx_data)\.js/g, 'src="../$1.js');
-h = h.replace('</style>', '#phaser{position:absolute;inset:0}#phaser canvas{width:100%;height:100%;display:block}#cv{background:transparent;z-index:1}body.phud #top,body.phud #feed,body.phud #bl,body.phud #br,body.phud #mm{display:none!important}</style>');
+h = h.replace('</style>', '#phaser{position:absolute;inset:0}#phaser canvas{width:100%;height:100%;display:block}#cv{background:transparent;z-index:1}body.ptouch #tc{display:none!important}body.ptouch #cv{pointer-events:none}body.ptouch,body.ptouch #phaser canvas{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}body.phud #top,body.phud #feed,body.phud #bl,body.phud #br,body.phud #mm{display:none!important}</style>');
 fs.writeFileSync(new URL('../play.html', import.meta.url), h);
 console.log('sim lines', js.split('\n').length, 'dropped', DROP.join(','));
