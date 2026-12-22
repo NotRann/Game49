@@ -301,10 +301,12 @@ const _d=brDmg;let filmB=0;brDmg=function(src,tgt,amt,kind,o){try{if(tgt&&src&&s
   return r};
 const _st=window.sigStep;window.sigStep=function(B,dt){_st&&_st(B,dt);if(B.over)return;
  /* shared limits for all 115 characters: 5 s between ultimates, and an enemy stun right after another one lasts only a third */
- for(const f of B.f){if(f.ulN!==f.xuN){f.xuN=f.ulN;f.xul=B.time+(f.k.ul.e.timestop?14:5)}if(f.ult>95&&B.time<f.xul)f.ult=95;
+ for(const f of B.f){if(f.ulN!==f.xuN){f.xuN=f.ulN;f.xul=B.time+(f.k.ul.e.timestop?14:5)}
   const z=f.st.frz>0,own=f.st.slp||f.st.ctr||f.asl||(f.g&&f.g.zz>B.time)||f.focus||f.kbm||B.ts;if(z&&!own){if(!f.xz){f.xz=1;if(B.time<(f.xfz||0)&&f.st.frz>.25)f.st.frz*=.33;f.xzt=0;f.xzl=f.st.frz}else if(f.st.frz>f.xzl+.05){const add=f.st.frz-f.xzl;f.st.frz=f.xzl+add*.33}f.xzl=f.st.frz;f.xzt+=dt;if(f.xzt>3.2)delete f.st.frz}else if(f.xz){f.xz=0;f.xfz=B.time+2.5}}
  if(!B.ts){for(const q of B.pj)if(q.xx)try{q.xx(q,dt)}catch(e){q.xx=null}}
  if(B.xe&&B.xe.length&&!B.ts){const L=B.xe;B.xe=[];const K=L.filter(e=>{e.t-=dt;if(!e.o||e.o.hp<=0||e.o.bench)return false;try{return (e.step(e,dt)!==false)&&e.t>0}catch(x){if(!e.er)console.warn('brsig ent',e.k,x);return false}});B.xe=K.concat(B.xe);if(B.xe.length>90)B.xe.splice(0,B.xe.length-90)}};
+/* checked first thing every frame: pickups and combo rewards can also fill the bar */
+const _bs=brStep;brStep=function(dt){if(BR&&BR.f)for(const f of BR.f)if(f.ult>95&&BR.time<f.xul)f.ult=95;return _bs.apply(this,arguments)};
 const _dr=window.sigDraw;window.sigDraw=function(B,x){if(B.sim)return;x.save();x.font='16px sans-serif';x.textAlign='center';x.textBaseline='middle';(B.xe||[]).forEach(e=>{try{e.draw&&e.draw(x,e)}catch(z){}});B.f.forEach(f=>{const w=f.w;if(!live(f)||!w||w.k!=='x'||!f.m)return;const M=A[w.m];try{M.draw&&M.draw(f,x,f.m,w.P)}catch(z){}if(f.xfilm&&f.xfilm.u>T())txt(x,'🎞️',f.x,f.y-f.r-12,14)});x.restore();_dr&&_dr(B,x)};
 /* names and descriptions shown in kits, codex and dossiers */
 if(typeof brWpD==='function'){const _wd=brWpD;brWpD=function(w){return w&&w.m&&w.md?w.md:_wd.apply(this,arguments)}}
