@@ -38,7 +38,7 @@ export const APT = {
     { k: 'fridge', x: 3, y: 3, s: 1 }, { k: 'counter', x: 4, y: 3, s: 1 }, { k: 'table', x: 5, y: 6, s: 1 },
     { k: 'bed', x: 14, y: 3, s: 1 }, { k: 'couch', x: 8, y: 10, s: 1 }, { k: 'plant', x: 16, y: 10, s: 0 }, { k: 'shelf', x: 10, y: 3, s: 1 }
   ],
-  start: { x: 9.5, y: 8 }, startReturn: { x: 9.5, y: 11 }, exit: { x: 9, y: 12 }
+  start: { x: 9.5, y: 8 }, startReturn: { x: 9.5, y: 11.5 }, exit: { x: 9, y: 12 }
 };
 // interactables in apartment (id used by scene logic)
 export const APT_OBJ = [

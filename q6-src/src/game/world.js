@@ -11,8 +11,14 @@ export class World {
     const t = this.t, x0 = Math.floor((px - r) / t), x1 = Math.floor((px + r) / t), y0 = Math.floor((py - r) / t), y1 = Math.floor((py + r) / t);
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (this.isSolidTile(x, y)) return true; return false;
   }
+  // an actor that overlaps furniture or a wall can never move again: put it on the nearest free spot (only ever happens at a bad spawn point)
+  free(a, r = 5) {
+    if (!this.blocked(a.x, a.y, r)) return false;
+    for (let d = 2; d <= this.t * 4; d += 2) for (let i = 0; i < 16; i++) { const x = a.x + Math.cos(i * Math.PI / 8) * d, y = a.y + Math.sin(i * Math.PI / 8) * d; if (!this.blocked(x, y, r)) { a.x = x; a.y = y; return true; } }
+    return false;
+  }
   // slide movement: try x then y so actors glide along walls
-  move(a, dx, dy, r = 5) { if (!this.blocked(a.x + dx, a.y, r)) a.x += dx; if (!this.blocked(a.x, a.y + dy, r)) a.y += dy; }
+  move(a, dx, dy, r = 5) { this.free(a, r); if (!this.blocked(a.x + dx, a.y, r)) a.x += dx; if (!this.blocked(a.x, a.y + dy, r)) a.y += dy; }
   // number of distinct solid tiles crossed by the segment (0 = clear line of sight)
   wallsBetween(x0, y0, x1, y1) {
     const t = this.t, d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / 5)); let last = -1, c = 0;
