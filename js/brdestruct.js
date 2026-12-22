@@ -17,12 +17,12 @@ const DST_PROJ_DEFAULT=10;  // used when a projectile has no numeric damage
 const DST_LAYOUT=(()=>{const L=[[.5,.5,.06,.22,'metal'],[.36,.3,.05,.16,'wood'],[.36,.7,.05,.16,'wood'],[.3,.5,.12,.05,'brick'],[.42,.15,.14,.045,'concrete'],[.42,.85,.14,.045,'concrete'],[.22,.28,.05,.05,'wood'],[.22,.72,.05,.05,'wood']];
   const out=[];L.forEach(([x,y,w,h,m])=>{out.push([x,y,w,h,m]);if(Math.abs(x-.5)>.001)out.push([1-x,y,w,h,m])});return out})();
 let SEED=0x1234abcd;const R=()=>{SEED^=SEED<<13;SEED^=SEED>>>17;SEED^=SEED<<5;return((SEED>>>0)%1e6)/1e6};
-window.DST_MAT=DST_MAT;
+window.DST_MAT=DST_MAT;window.DST_PAINT=window.DST_PAINT||{};
 if(typeof BR_MAPS!=='undefined')BR_MAPS.ruins={n:'ซากกำแพง',ic:'🧱',bg:'#3f3a36',sz:480,d:'🧱 ทุกอย่างพังได้: ไม้พังง่ายสุด โลหะทนสุด กระสุนและระเบิดทำลายกำแพงและที่กำบัง'};
 const stage=o=>o.hp>o.mhp*.66?0:o.hp>o.mhp*.33?1:2;
 function inside(o,x,y){return Math.abs(x-o.x)<o.w/2&&Math.abs(y-o.y)<o.h/2}
 function hurt(B,o,d){if(o.hp<=0||!(d>0))return;const s0=stage(o);o.hp-=d;
-  if(o.hp<=0){o.hp=0;const i=B.obs.indexOf(o);if(i>=0)B.obs.splice(i,1);B.dst.destroyed++;B.dst.log.push({t:+B.time.toFixed(2),mat:o.mat});
+  if(o.hp<=0){o.hp=0;const i=B.obs.indexOf(o);if(i>=0)B.obs.splice(i,1);B.dst.destroyed++;B.dst.log.push({t:+B.time.toFixed(2),mat:o.mat});try{o.onBreak&&o.onBreak(B,o)}catch(e){}
     const M=DST_MAT[o.mat];for(let i=0;i<14;i++){const a=R()*6.283,sp=40+R()*150;B.dst.fx.push({x:o.x+(R()-.5)*o.w,y:o.y+(R()-.5)*o.h,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:.5+R()*.6,L:1.1,s:2+R()*3,c:R()<.5?M.col:M.dk})}
     B.dst.fx.push({x:o.x,y:o.y,vx:0,vy:0,l:.7,L:.7,s:Math.max(o.w,o.h)*.7,c:'#a8a29e',puff:1});B.shake=Math.max(B.shake||0,.12);
     if(!B.sim)try{snd('hz')}catch(e){}}
@@ -41,7 +41,8 @@ const _ms=brMapStep;brMapStep=function(B,dt){
     const P=B.dst.fx;let w=0;for(const p of P){p.l-=dt;if(p.l<=0)continue;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.93;p.vy*=.93;P[w++]=p}P.length=w}
   _ms(B,dt)};
 const _ed=brEvDraw;brEvDraw=function(x,B){_ed(x,B);if(!B||!B.dst)return;
-  for(const o of B.obs){if(!o.dst)continue;const M=DST_MAT[o.mat],s=stage(o),x0=o.x-o.w/2,y0=o.y-o.h/2;
+  for(const o of (B.obsDraw||B.obs)){if(!o.dst)continue;const M=DST_MAT[o.mat],s=stage(o),x0=o.x-o.w/2,y0=o.y-o.h/2;
+    if(o.paint&&DST_PAINT[o.paint]){DST_PAINT[o.paint](x,o,s,M);continue}
     x.fillStyle=M.dk;x.fillRect(x0,y0,o.w,o.h);x.fillStyle=M.col;x.fillRect(x0+2,y0+2,o.w-4,o.h-4);
     if(o.mat==='brick'){x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;for(let yy=y0+8;yy<y0+o.h;yy+=8){x.beginPath();x.moveTo(x0,yy);x.lineTo(x0+o.w,yy);x.stroke()}}
     else if(o.mat==='wood'){x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=1;const v=o.w<o.h;for(let t=6;t<(v?o.w:o.h);t+=7){x.beginPath();if(v){x.moveTo(x0+t,y0);x.lineTo(x0+t,y0+o.h)}else{x.moveTo(x0,y0+t);x.lineTo(x0+o.w,y0+t)}x.stroke()}}
@@ -50,4 +51,7 @@ const _ed=brEvDraw;brEvDraw=function(x,B){_ed(x,B);if(!B||!B.dst)return;
     if(s>=2){x.fillStyle='rgba(0,0,0,.28)';x.fillRect(x0,y0,o.w,o.h);x.beginPath();x.moveTo(x0+o.w*.8,y0);x.lineTo(x0+o.w*.55,y0+o.h*.45);x.lineTo(x0+o.w*.9,y0+o.h);x.stroke()}
     x.strokeStyle='#1c1917';x.lineWidth=2;x.strokeRect(x0,y0,o.w,o.h)}
   for(const p of B.dst.fx){const t=p.l/p.L;x.globalAlpha=p.puff?t*.45:Math.min(1,t*2);x.fillStyle=p.c;if(p.puff){x.beginPath();x.arc(p.x,p.y,p.s*(1.2-.4*t),0,6.28);x.fill()}else x.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}x.globalAlpha=1};
+/* core.js draws any unknown obstacle as a 📚 circle: hide destructible ones from its own pass (we paint them in brEvDraw) */
+const _bd=brDraw;brDraw=function(){const B=typeof BR!=='undefined'?BR:null;if(!B||!B.dst||!B.obs)return _bd.apply(this,arguments);const ob=B.obs;B.obsDraw=ob;B.obs=ob.filter(o=>!o.dst);try{return _bd.apply(this,arguments)}finally{B.obs=ob;B.obsDraw=null}};
+window.DST={hurt,stage,inside};
 })();
