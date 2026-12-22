@@ -332,7 +332,7 @@ function newGame(){loadMap(CFG.map);dctx.clearRect(0,0,W,H);decorMap();casClear(
  CFG.A.forEach((d,i)=>{const a=mkActor(d,0,i,i===0);G.acts.push(a)});CFG.B.forEach((d,i)=>G.acts.push(mkActor(d,1,i,false)));
  G.p=G.acts[0];modeInit();G.acts.forEach(a=>{equip(a);spawnPos(a)});roleAssign();buyStart(1);cam.x=clamp(G.p.x-VW/2,0,W-VW);cam.y=clamp(G.p.y-VH/2,0,H-VH);
  $('feed').innerHTML='';modeHud();feed('เริ่มแมตช์ · '+gun(G.p).s.n);if(VAR.txt)feed('แผนที่สุ่ม · '+VAR.txt);G.mmCache=null}
-function feed(t){const f=$('feed');const d=document.createElement('div');d.textContent=t;f.appendChild(d);while(f.children.length>3)f.firstChild.remove();setTimeout(()=>d.remove(),4200)}
+function feed(t){try{(window.RLM_FEED=window.RLM_FEED||[]).push({t,at:performance.now()});if(window.RLM_FEED.length>20)window.RLM_FEED.shift()}catch(e){}const f=$('feed');const d=document.createElement('div');d.textContent=t;f.appendChild(d);while(f.children.length>3)f.firstChild.remove();setTimeout(()=>d.remove(),4200)}
 function alertT(t){const a=$('alert');a.textContent=t;a.classList.remove('on');void a.offsetWidth;a.classList.add('on')}
 /* ================= audio ================= */
 let AC=null,MB=null,NB=null,SND_N=0;
@@ -835,5 +835,5 @@ try{parent.postMessage({rlm:'ready'},'*')}catch(e){}
 setTimeout(()=>{if(!CFG){const n=+(/[?&]n=(\d)/.exec(location.search)||[0,1])[1]||1;start(demoCfg(n))}},500);
 window.__rlm={hurt,kill,snd,startReload,fovOf,winkTick,pickLock,foes,ray,cam:()=>cam,KBG:()=>[KB,REV,kbWait],OPT:()=>opt,toggleFM,ejectCase,casStat:()=>[CASF.length,G.cases?G.cases.length:0],SP:()=>SPAWN||MAPD.sp,VAR:()=>VAR,loadMap,MAPS,modeInit,coverAt,dmgCover,navStep,cover:()=>cover,PTS:()=>PTS,SITES:()=>SITES,sdEnd,GGL,attFx,laserOn,devCmd,useStreak,KS,wheelOpen,wheelClose,wheelPick,snd,G:()=>G,has,PERKS,mkSpec,start,demoCfg,startUse,useLethal,useTac,useField,fire,swapTo,startReload,autoTreat,hurt,equip};
 window.RLM_SIM={RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
- get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play};
+ get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play,PERKS,UNL,MEDS,LE,TA,MODEN,get HUDP(){return HUDP},medNeed,get FEED(){return window.RLM_FEED||[]}};
 })();

@@ -22,11 +22,12 @@ if (!loopRe.test(js)) throw new Error('loop not found');
 js = js.replace(loopRe, "let fa=0,fn=0;function step(ms){const dt=Math.min(.05,ms/1000||0);if(G&&play()){fa+=dt;fn++;if(fn>=120){if(fa/fn>1/36&&opt.light){opt.light=0;feed('เครื่องช้า · ปิดแสงแฟลชอัตโนมัติ')}fa=fn=0}update(dt*(WH.on?.3:1))}}");
 // 2b. dirty flags on the baked decal canvases so Phaser re-uploads them only when something was drawn
 js = js.replace("const dctx=dec.getContext('2d');", "const dctx=dec.getContext('2d');const RLMD={dec:1,cdec:1};const _wrap=(c,k)=>{for(const m of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage','fillText']){const f=c[m];c[m]=function(){RLMD[k]=1;return f.apply(this,arguments)}}};_wrap(dctx,'dec');");
+js = js.replace("function feed(t){", "function feed(t){try{(window.RLM_FEED=window.RLM_FEED||[]).push({t,at:performance.now()});if(window.RLM_FEED.length>20)window.RLM_FEED.shift()}catch(e){}");
 js = js.replace("const cctx=cdec.getContext('2d');", "const cctx=cdec.getContext('2d');_wrap(cctx,'cdec');");
 if(!js.includes('_wrap(cctx')||!js.includes('_wrap(dctx'))throw new Error('decal wrap failed');
 // 3. export the state the Phaser renderer needs (read-only views)
 const exp = `window.RLM_SIM={RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
- get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play};`;
+ get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,play,PERKS,UNL,MEDS,LE,TA,MODEN,get HUDP(){return HUDP},medNeed,get FEED(){return window.RLM_FEED||[]}};`;
 const endIdx = js.lastIndexOf('})();');
 js = js.slice(0, endIdx) + exp + '\n' + js.slice(endIdx);
 fs.writeFileSync(new URL('../sim/legacy_sim.js', import.meta.url),
@@ -37,6 +38,6 @@ const s0 = h.indexOf('<script>\n(()=>{');
 h = h.slice(0, s0) + '<script src="vendor/phaser-4.3.0.min.js"></script>\n<script src="sim/legacy_sim.js"></script>\n<script type="module" src="match/boot.js"></script>\n</body></html>\n';
 h = h.replace('<div id="stage">\n<canvas id="cv"></canvas>', '<div id="stage">\n<div id="phaser"></div>\n<canvas id="cv"></canvas>');
 h = h.replace(/src="(perk_insignia|realism_perks_data|opx_data)\.js/g, 'src="../$1.js');
-h = h.replace('</style>', '#phaser{position:absolute;inset:0}#phaser canvas{width:100%;height:100%;display:block}#cv{background:transparent;z-index:1}</style>');
+h = h.replace('</style>', '#phaser{position:absolute;inset:0}#phaser canvas{width:100%;height:100%;display:block}#cv{background:transparent;z-index:1}body.phud #top,body.phud #feed,body.phud #bl,body.phud #br,body.phud #mm{display:none!important}</style>');
 fs.writeFileSync(new URL('../play.html', import.meta.url), h);
 console.log('sim lines', js.split('\n').length, 'dropped', DROP.join(','));

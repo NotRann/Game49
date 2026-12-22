@@ -35,3 +35,13 @@ Phaser version: 4.3.0. Entry for the Phaser build (not production): `/realism/in
 - Still legacy in this build: HUD, minimap, touch/keyboard/mouse input, audio, menus (DOM + WebAudio). Canvas2D is used only to compute the two soft masks and the baked decals; no Canvas game loop runs.
 - Profiling (software-GL headless, not representative): masks 9 -> 2 ms after half-res; decal refresh 32 ms -> only when changed.
 - Not yet: Phaser-native HUD/mobile controls, audio, actor portraits (head marker used), killstreak air-asset visuals beyond sweeps.
+
+## Milestone 2 (this session)
+Implemented:
+- `match/HudScene.js`: Phaser-native HUD (opt-in `?hud=phaser`, desktop). **Implemented, partially tested** (desktop 1100×620 and 760×440 screenshots; all 8 modes render with it; no touch layout, no keyboard-scaling test, `rlm_hud` scale/opacity read but not interactively tested).
+- Sim bridge additions in the generated runtime: exports (`PERKS, UNL, MEDS, LE, TA, MODEN, HUDP, FEED`) and a side-effect-only kill-feed hook in `feed()`. Rebuilt with `node realism/tools/build_runtime.mjs`; parity re-verified after the change.
+- All 8 modes started and ran in the Phaser runtime: dom (zones A/B/C), hp (hill), kc (tags), sd (buy menu, rounds), gg, ls, ffa — 0 page errors (sheet: `docs/realism/phaser_modes_sheet.png`).
+- Seeded parity matrix across modes/maps (see parity matrix).
+- Parent-integration test of the real `brx.js` protocol against the Phaser page (see audit).
+Still legacy: input, audio, menus, crosshair, objective indicators, alerts, pause/end/loadout screens, touch UI, medical wheel, killstreak tray, actor portraits.
+**Production launcher unchanged: `brx.js` still launches `realism.html?v=26`.**

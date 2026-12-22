@@ -24,3 +24,28 @@ UPDATE: a **transitional Phaser match runtime** now exists at `realism/play.html
 | 17 | Save (`rlmPerks`,`rlm_hud`,`rlm_kb`,`g49ops`) | direct localStorage | PART — `SaveAdapter` reads/writes `rlmPerks`, reads hud/kb | existing + corrupt save tested | op/xp keys remain owned by opx.js |
 | 18 | Results/XP | `end` -> `OPS.reward` | NONE in Phaser | — | port ResultsScene |
 | 19 | Multiplayer | none in legacy | N/A | — | — |
+
+## Seeded legacy-vs-Phaser parity — mode × map matrix (this milestone)
+Harness: `realism/tools/parity_test.py <mode> <map> <secs> <seed>`; both pages get the same seeded Math.random, integer-ms 16 ms steps; signature compared once per simulated second: time, scores, objective/search-and-destroy state, and for every actor x/y/hp/kills/deaths/dead flag. 2v2 demo actors, seed 11.
+
+| Mode | Map | Simulated | Result |
+|---|---|---|---|
+| tdm | yard | 20 s | PASS (20/20) |
+| dom | yard | 20 s | PASS (20/20) |
+| dom | yard | 15 s | PASS (15/15) |
+| hp | yard | 15 s | PASS (15/15) |
+| kc | yard | 15 s | PASS (15/15) |
+| sd | yard | 15 s | PASS (15/15) |
+| gg | yard | 15 s | PASS (15/15) |
+| ls | yard | 15 s | PASS (15/15) |
+| ffa | yard | 15 s | PASS (15/15) |
+| tdm | ware | 15 s | PASS (15/15) |
+| tdm | roof | 15 s | PASS (15/15) |
+| dom | ware | 15 s | PASS (15/15) |
+| dom | roof | 15 s | PASS (15/15) |
+| sd | ware | 15 s | PASS (15/15) |
+| sd | roof | 15 s | PASS (15/15) |
+| ffa | ware | 15 s | PASS (15/15) |
+| ffa | roof | 15 s | PASS (15/15) |
+
+Coverage statement: all 8 modes on `yard` (15–20 s each), and tdm/dom/sd/ffa on `ware` and `roof` (15 s). **Not covered:** 15 other mode×map pairs, runs longer than 40 s, other seeds, human-controlled input, weapon/attachment variety (demo kits only), Last Stand/Gun Game progressions beyond 15 s, S&D bomb plant/defuse and round transitions (15 s may not reach them). This is stronger than the earlier single-scenario claim but it is **not** full parity.
