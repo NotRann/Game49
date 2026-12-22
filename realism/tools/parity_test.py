@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import json,sys
 MODE=sys.argv[1] if len(sys.argv)>1 else 'tdm';MAP=sys.argv[2] if len(sys.argv)>2 else 'yard';SECS=int(sys.argv[3]) if len(sys.argv)>3 else 40;SEED=int(sys.argv[4]) if len(sys.argv)>4 else 11
 INIT="""
-(()=>{let s=12345;let s2=999;const r2=()=>{s2=s2+0x6D2B79F5|0;let t=Math.imul(s2^s2>>>15,1|s2);return((t^t>>>14)>>>0)/4294967296};window.__seed=v=>{s=v};window.__rc=0;Math.random=()=>{if(/at (render|mini) /.test(new Error().stack))return r2();window.__rc++;s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+(()=>{let s=12345;let s2=999;const r2=()=>{s2=s2+0x6D2B79F5|0;let t=Math.imul(s2^s2>>>15,1|s2);return((t^t>>>14)>>>0)/4294967296};window.__seed=v=>{s=v};window.__rc=0;Math.random=()=>{if(/at (render|mini|snd|nz|ac) /.test(new Error().stack))return r2();window.__rc++;s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 window.__q=[];window.requestAnimationFrame=cb=>{window.__q.push(cb);return 1};
 const pn=performance.now.bind(performance);let T=0;performance.now=()=>T;window.__setT=v=>{T=v};})();
 """

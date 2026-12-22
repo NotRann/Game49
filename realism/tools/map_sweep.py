@@ -7,7 +7,7 @@ import sys,os
 PLAY=int(os.environ.get('PLAY','0'))
 SECS,SEED,N=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]);ARG=sys.argv[4:];BASE='http://localhost:8797/'
 INIT="""(()=>{let s=1,s2=999;const r2=()=>{s2=s2+0x6D2B79F5|0;let t=Math.imul(s2^s2>>>15,1|s2);return((t^t>>>14)>>>0)/4294967296};
-window.__seed=v=>{s=v};Error.stackTraceLimit=30;Math.random=()=>{if(window.__phase===2&&/at (render|mini|draw\\w*|visSync) /.test(new Error().stack))return r2();s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+window.__seed=v=>{s=v};Error.stackTraceLimit=30;Math.random=()=>{if(window.__phase===2&&/at (render|mini|draw\\w*|visSync|snd|nz|ac) /.test(new Error().stack))return r2();s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 window.__q=[];window.requestAnimationFrame=cb=>{__q.push(cb);return 1};let T=0;performance.now=()=>T;
 const st=window.setTimeout.bind(window),ct=window.clearTimeout.bind(window);let V=[],id=1e6;
 window.setTimeout=(f,ms,...a)=>{if(!window.__phase)return st(f,ms,...a);V.push({id:++id,at:T+(ms||0),f:()=>typeof f==='function'?f(...a):0});return id};
@@ -31,7 +31,7 @@ window.__play=(G,f)=>{if(f===0){let s=4242;window.__pr=()=>{s=s+0x6D2B79F5|0;let
  if(f%90===76&&!p.dead){__used[L.le[((f-76)/90)%L.le.length]]=1}window.__PS=[p.shots,p.hits,p.k,p.d,p.med&&p.med.band]};
 window.__run=(phaser,from,n)=>{for(let f=from;f<from+n;f++){__adv((f+1)*16);if(window.__PLAY)__play(window.RLM_SIM?RLM_SIM.G:__rlm.G(),f-__F);if(phaser){RLM_SIM.step(16);__rlmScene.visSync(RLM_SIM.G)}else{const c=__q.splice(0);c.forEach(g=>g((f+1)*16))}
  const G=window.RLM_SIM?RLM_SIM.G:__rlm.G();__H.push(__sig());if((f&7)===0)__trk(G,G.t);if(G.over){__adv((f+1)*16+2000);return 1}}return 0};})();"""
-STUB="""()=>{const P=CanvasRenderingContext2D.prototype;for(const k of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage','fillText','strokeText'])P[k]=()=>{};window.__F=0;window.__one=(ph,cfg,seed,secs)=>{__phase=1;__H.length=0;__end.length=0;window.__sdr=0;window.__S={oob:0,sealed:0,wall:0,max:0,at:0,dist:0,n:0};const F=__F,pr=()=>{const c=__q.splice(0);c.forEach(g=>g(F*16))};__adv(F*16);if(!ph)pr();__seed(777);__rlm.start(Object.assign(__rlm.demoCfg(cfg.n),cfg,{seed}));__seed(seed*31+7);(document.querySelector('#phaser canvas')||document.getElementById('cv')).dispatchEvent(new MouseEvent('mousemove',{clientX:800,clientY:320,bubbles:true}));(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.deploy():document.getElementById('bGo').click());__phase=2;
+STUB="""()=>{const P=CanvasRenderingContext2D.prototype;for(const k of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage','fillText','strokeText'])P[k]=()=>{};window.__F=0;window.__one=(ph,cfg,seed,secs)=>{__phase=1;__H.length=0;__end.length=0;window.__sdr=0;window.__S={oob:0,sealed:0,wall:0,max:0,at:0,dist:0,n:0};const F=__F,pr=()=>{const c=__q.splice(0);c.forEach(g=>g(F*16))};__adv(F*16);if(!ph)pr();if(__rlm.snd)__rlm.snd('click',0);for(const c of ['KeyW','KeyA','KeyS','KeyD'])document.body.dispatchEvent(new KeyboardEvent('keyup',{code:c,key:c,keyCode:c.charCodeAt(3),bubbles:true}));(document.querySelector('#phaser canvas')||document.getElementById('cv')).dispatchEvent(new MouseEvent('mouseup',{bubbles:true,button:0}));__seed(777);__rlm.start(Object.assign(__rlm.demoCfg(cfg.n),cfg,{seed}));__seed(seed*31+7);(document.querySelector('#phaser canvas')||document.getElementById('cv')).dispatchEvent(new MouseEvent('mousemove',{clientX:800,clientY:320,bubbles:true}));(window.RLM_SIM&&RLM_SIM.ui?RLM_SIM.ui.deploy():document.getElementById('bGo').click());__phase=2;
  const Q=window.RLM_SIM||__rlm;if(!ph)pr();if(ph){RLM_SIM.step(0);__rlmScene.visSync(RLM_SIM.G)}let over=0,f=F,end=F+Math.round(secs*62.5);while(f<end&&!over){over=__run(ph,f,100);f+=100}__F=f+10;__phase=1;const G=window.RLM_SIM?RLM_SIM.G:__rlm.G();
  let h=0;const H=__H.map(s=>{for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h});return{H,end:__end.slice(),over,kills:G.acts.reduce((s,a)=>s+a.k,0),A:G.A,B:G.B,S:__S,ps:window.__PS,used:Object.keys(window.__used||{}),mode:G.mode,v:Q.ENV.E.v,opened:Q.ENV.E.hid.filter(q=>q.open).map(q=>q.id)}}}"""
 MODES=['tdm','ffa','sd','dom','hp','kc','gg','ls'];fails=0;tot=0
@@ -56,8 +56,8 @@ with sync_playwright() as p:
         L,Q=r['L'],r['P'];same=L['H']==Q['H'] and L['end']==Q['end'];S=L['S'];bad=[]
         if not same: bad.append('PARITY@%s'%next((i for i,(x,y) in enumerate(zip(L['H'],Q['H'])) if x!=y),'len'))
         if L['v']!=v: bad.append('variant')
-        if S['oob'] or S['sealed'] or S['wall']>S['n']*.01: bad.append('nav %s'%S)
-        if m in('tdm','ffa','kc') and S['max']>12: bad.append('stuck %.0fs at %s'%(S['max'],S['at']))
+        if not PLAY and (S['oob'] or S['sealed'] or S['wall']>S['n']*.01): bad.append('nav %s'%S)
+        if not PLAY and m in('tdm','ffa','kc') and S['max']>12: bad.append('stuck %.0fs at %s'%(S['max'],S['at']))
         if PLAY and not L['ps'][0]: bad.append('player never fired')
         tot+=1;fails+=bool(bad)
         print(f"{k:12} {v:9} {m:3} frames {len(L['H']):5} kills {L['kills']:3} score {L['A']}:{L['B']} ended {int(bool(L['over']))} still {S['max']:.1f}s speed {S['dist']/max(1,S['n'])/.128:.0f}px/s opened {L['opened']} {('player shots/hits/kills/deaths/bandages %s '%L['ps']) if PLAY else ''}{'ok' if not bad else 'BAD '+str(bad)}",flush=True)

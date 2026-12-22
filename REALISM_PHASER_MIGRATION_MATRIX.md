@@ -2,7 +2,7 @@
 
 First measured at commit ec28d2d (2026-12-22); updated the same day after step 4.
 
-**Status: steps 1 to 4 of 6 done. The Phaser build no longer loads the extracted legacy simulation. The old engine is still the production default.**
+**Status: steps 1 to 5 done. Step 6 is done except real phones, so the old engine is still the default. Current state per area: `REALISM_PHASER_FEATURE_PARITY.md`. The table below is the history of what had to move.**
 
 What step 1 changed: see `REALISM_PHASER_NATIVE_ARCHITECTURE.md`. In the table below, "Legacy" now means *the rules were moved unchanged into the named module of `realism/native/`, and still need the native work in the last column*.
 
@@ -47,8 +47,8 @@ Each step must keep seeded matches identical to the old build, frame by frame, b
 2. **World, Destruction, Objective. DONE.** These modules have no page, canvas or sound access; they announce through `events.js`. Drawing moved to `DecalPainter.js`, the objective display and buy menu to `ObjectiveHud.js`. Checked again: 80 / 80 and 41 / 41 identical.
 3. **Weapon, Projectile, Combat, Equipment, Player. DONE.** No page, canvas or sound access; a match runs in plain Node. Checked again: 80 / 80, 41 / 41, and 10 / 10 with a scripted player.
 4. **AI, Input, Progression. DONE.** Phaser owns keyboard, mouse and touch; all of them call one command layer. Checked again: 80 / 80, 41 / 41, and 10 / 10 with the scripted player's keys and mouse going through Phaser.
-5. **HUD, menus, audio** become default in the Phaser build.
-6. **Validation**, then the default switch. Old engine kept for rollback.
+5. **HUD, menus, audio. DONE.** Phaser scenes and one sound system; `play.html` holds no HUD elements.
+6. **Validation. DONE in emulation; blocked on a real phone.** See `REALISM_PHASER_CUTOVER_REPORT.md`.
 
 ## Tests available now
 | Test | Covers | Last result |

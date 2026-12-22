@@ -5,10 +5,10 @@ const Q = new URLSearchParams(location.search), V = new URL(import.meta.url).sea
 const fail = (why) => {                                                                       // never a black screen: say what happened and offer the way back
   console.error('realism phaser boot', why); const d = document.createElement('div'); d.id = 'rlmFail'; d.style.cssText = 'position:fixed;inset:0;z-index:99;background:#0b0e11;color:#e9edf0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px/1.5 Kanit,system-ui,sans-serif';
   d.innerHTML = '<b>เปิดเอนจิน Phaser ไม่สำเร็จ</b><span>กลับไปใช้เอนจินเดิมได้ แมตช์และเซฟไม่หาย</span><button style="min-height:48px;padding:0 22px;border:0;background:#f2a93b;color:#14100a;font:inherit;font-weight:700">ใช้เอนจินเดิม</button>';
-  d.querySelector('button').onclick = () => { try { localStorage.setItem('rlmRuntime', ''); } catch (e) { } if (parent !== window) parent.postMessage({ rlm: 'exit' }, '*'); else location.href = '../realism.html'; }; document.body.appendChild(d);
+  d.querySelector('button').onclick = () => { try { localStorage.setItem('rlmRuntime', 'legacy'); } catch (e) { } if (parent !== window) parent.postMessage({ rlm: 'exit' }, '*'); else location.href = '../realism.html'; }; document.body.appendChild(d);
 };
 /* sharpness: up to 2 canvas pixels per CSS pixel; 1 when the device is slow or low quality was chosen */
-let slow = 0; try { slow = localStorage.getItem('rlm_fxq') === 'low' ? 1 : 0; } catch (e) { } S.lowFx = !!slow;
+let slow = 0; try { slow = localStorage.getItem('rlm_fxq') === 'low' || localStorage.getItem('perf') === '1' ? 1 : 0; } catch (e) { } S.lowFx = !!slow;
 const density = () => (slow ? 1 : Math.min(2, Math.max(1, devicePixelRatio || 1)));
 (async () => {
   if (window.__rlmPhaser) return;                                                             // never two Phaser instances
