@@ -2,7 +2,7 @@
 Records every state change of what is visible, sampled on every animation frame. 'CHARACTER' = the page underneath the HQ is exposed."""
 from playwright.sync_api import sync_playwright
 REC="""(()=>{const f=()=>{try{const s=PCM.hq.state().visible?'HQ':PCM.launcher.inEngine()?'engine':[...document.documentElement.children].some(e=>e.tagName==='DIV')||document.querySelector('.hq-cur.on')?'cover':'CHARACTER';const T=window.__tr||(window.__tr=[]);if(T[T.length-1]!==s)T.push(s)}catch(e){}requestAnimationFrame(f)};requestAnimationFrame(f)})()"""
-CLICK="""()=>{for(const q of ['#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#oph .o-bk','#arX']){const e=[...document.querySelectorAll(q)].find(e=>e.getClientRects().length);if(e){e.click();return q}}const h=[...document.querySelectorAll('button')].find(b=>/หน้าหลัก/.test(b.textContent)&&b.getClientRects().length);if(h){h.click();return 'home'}return ''}"""
+CLICK="""()=>{for(const q of ['#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#oph .o-bk','#arX']){const e=[...document.querySelectorAll(q)].find(e=>e.getClientRects().length);if(e){e.click();return q}}const h=[...document.querySelectorAll('button')].find(b=>/หน้าหลัก/.test(b.textContent)&&b.getClientRects().length);if(h){h.click();return 'home'}return ''}"""
 S=['play','campaign','operators','arsenal','progress','challenges','settings'];ok=bad=0
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])

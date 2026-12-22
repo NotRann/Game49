@@ -12,12 +12,16 @@ const G=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
 /* the legacy brief gate: home.js clicked #start before handing off to any feature; keep that behaviour */
 const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!document.body.classList.contains('started'))b.click()}catch(e){}};
 
+/* the Arsenal (3D viewer included) is imported on first use only. A placeholder keeps the launcher informed while the module downloads. */
+function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngine='arsenal-load';ph.style.cssText='position:fixed;inset:0;z-index:2147468990;background:#0a0c0f';document.body.appendChild(ph);
+ import(new URL('arsenal/arsenal.js?v=1',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
+ const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
  {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign — เลือกแล้วลุยเลย',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
  {k:'campaign',n:'CAMPAIGN',th:'เนื้อเรื่อง',d:'เล่นต่อจากเซฟเดิม · Kardia · ด้ายสุดท้าย · หมึกสุดท้าย · Q6',ok:()=>!!PCM.engines.get('campaign'),run:()=>openPlay('campaign')},
  {k:'operators',n:'OPERATORS',th:'ตัวละคร',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
- {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ชุดอาวุธ อุปกรณ์ คาโม ของปฏิบัติการ 49',ok:()=>!!(window.OPS&&OPS.open&&window.NH),run:()=>PCM.launcher.launch('realism','arsenal')},
+ {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ดูอาวุธทุกชิ้นแบบ 3D หมุนได้รอบตัว · ค่าพลัง · จัดชุดอาวุธ',ok:()=>!!(window.OPX_DATA&&OPX_DATA.WP),run:()=>PCM.launcher.handoff('arsenal','ARSENAL',()=>openArsenal())},
  {k:'progress',n:'PROGRESSION',th:'ซีซันพาส',d:'เส้นทางรางวัลของซีซัน',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
  {k:'challenges',n:'CHALLENGES',th:'ภารกิจ',d:'ภารกิจรายวัน · รายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.G49BP&&G49BP.open),run:()=>PCM.launcher.handoff('challenges','CHALLENGES',()=>G49BP.open(1))},
  {k:'settings',n:'SETTINGS',th:'ตั้งค่า',d:'เสียง · ประสิทธิภาพ · การควบคุม · เซฟ · แพตช์โน้ต',ok:()=>!!(window.G49S&&G49S.open),run:()=>PCM.launcher.handoff('settings','SETTINGS',()=>G49S.open())}];
@@ -44,7 +48,7 @@ let rewinding=false;
 function rewind(){const n=depth();if(n>0){rewinding=true;try{history.go(-n)}catch(e){}setTimeout(()=>{rewinding=false},700)}}
 const shown=e=>!!e&&e.getClientRects().length>0;
 function inMatch(){if(document.getElementById('rlm-fr'))return true;const b=G('BR'),f=G('FB');return !!(b&&!b.over&&!b.dead&&document.querySelector('#arena:not([hidden]) canvas'))||!!(f&&!f.over&&document.querySelector('#arena:not([hidden]) canvas'))}
-function stepBack(){for(const q of ['#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#oph .o-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
+function stepBack(){for(const q of ['#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#oph .o-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
 window.addEventListener('popstate',()=>{
  if(rewinding){rewinding=false;if(R&&view==='menu'){const L=secs();L[sel]&&setRoute(L[sel].k)}return}
  if(!R){if(PCM.launcher.state==='idle'){show({quick:true});return}      /* character app → main menu */
@@ -67,6 +71,8 @@ function css(){if(document.getElementById('pcmHqCss'))return;const s=document.cr
 #pcmHQ .hq-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#07080cf5 0%,#07080cd0 30%,#07080c55 55%,transparent 75%),linear-gradient(0deg,#07080ccc 0%,transparent 28%),linear-gradient(180deg,#07080c99 0%,transparent 22%)}
 /* the season-XP toast (#bpXP) is above HQ in z-order; it is informational, so it must never swallow taps meant for HQ */
 body:has(#pcmHQ) #bpXP{pointer-events:none!important}
+/* the document underneath is wider than a phone screen; while the HQ covers it, it must not widen the viewport */
+html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw}
 /* top bar */
 .hq-top{z-index:2;position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(18px + env(safe-area-inset-top)) max(24px,4vw) 0;gap:16px;pointer-events:none}.hq-top>*{pointer-events:auto}
 .hq-brand{font-family:"Oswald","Kanit",sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,30px);letter-spacing:.04em;display:flex;align-items:stretch;gap:.14em;line-height:1}.hq-brand em{font-style:normal;background:var(--ac);color:#120d06;padding:0 .12em}
