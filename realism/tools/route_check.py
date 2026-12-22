@@ -19,7 +19,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     for tag,url in (('production','realism.html'),('phaser','realism/play.html')):
         pg=b.new_context(viewport={'width':1100,'height':640}).new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:200]))
-        pg.add_init_script(INIT);pg.goto('http://localhost:8797/'+url+'?n=1');pg.wait_for_function('window.__rlm&&__rlm.ENV'+('&&window.__rlmScene' if tag=='phaser' else ''));pg.wait_for_timeout(2500)
+        pg.add_init_script(INIT);pg.goto('http://localhost:8797/'+url+'?n=1');pg.wait_for_function('window.__rlm&&__rlm.ENV'+('&&window.__rlmScene' if tag=='phaser' else ''),polling=100);pg.wait_for_timeout(2500)
         if tag=='phaser': pg.evaluate('()=>{__rlmPhaser.loop.sleep()}')
         else: pg.evaluate("()=>{__hold=1}");pg.wait_for_timeout(200);pg.evaluate("()=>{__T=performance.now()}")
         for k in pg.evaluate('RLM_MAPLIST'):

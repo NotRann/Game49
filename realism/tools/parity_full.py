@@ -26,7 +26,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     for tag,url in (('legacy','realism.html'),('phaser','realism/play.html')):
         pg=b.new_context(viewport={'width':1100,'height':640}).new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
-        pg.add_init_script(INIT);pg.goto(f'{BASE}{url}?n={N}&mode={MODE}&map={MAP}');pg.wait_for_function('window.__rlm&&__rlm.G!==undefined');pg.wait_for_timeout(1200)
+        pg.add_init_script(INIT);pg.goto(f'{BASE}{url}?n={N}&mode={MODE}&map={MAP}');pg.wait_for_function('window.__rlm&&__rlm.G!==undefined',polling=100);pg.wait_for_timeout(1200)
         ph=tag=='phaser'
         if ph: pg.evaluate('()=>{__rlmPhaser.loop.sleep()}')
         pg.evaluate(STUB)

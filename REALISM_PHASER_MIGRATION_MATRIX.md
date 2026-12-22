@@ -1,0 +1,60 @@
+# Realism: Phaser migration matrix
+
+Measured from the code at commit ec28d2d (2026-12-22), not taken from earlier reports.
+
+**Status: audit done, native simulation not started. The old engine is still the production default.**
+
+## What the Phaser build is today
+Phaser draws the world, the night lighting and the touch controls. Everything that decides the match still runs in `realism/sim/legacy_sim.js`, a generated copy of the old simulation: 203 functions, 128 shared variables (51 reassignable), one closure. `MatchScene` calls `RLM_SIM.step()` once per frame and draws the result. Phaser Arcade physics is configured, but no body or collider is used.
+
+Status words: **Native** = Phaser or a module of its own owns it. **Partial** = a native version exists but is off by default, or covers part. **Legacy** = still in the extracted simulation.
+
+| Area | Today | Where | Main work |
+|---|---|---|---|
+| World drawing, effects | Native | MatchScene, EffectsSystem | pooling and memory check over restarts |
+| Night drawing | Partial | NightScene; `nightPost` (canvas) remains | move the last canvas pass |
+| Night rules (light, NVG, visibility) | Legacy | nightInit, lightAt, nvExposure, slHit | WorldSystem |
+| Touch | Native input layer | TouchScene, writes `RLM_SIM.TOUCH` | InputSystem to own it |
+| Keyboard, mouse, key bindings | Legacy | listeners, `keys`, `KB` | InputSystem |
+| Match lifecycle, rounds, rewards payload | Legacy | newGame, endMatch, sdNext | MatchScene + ObjectiveSystem + ProgressionSystem |
+| Player movement and state | Legacy | inside `update` (9.4 KB, one function) | PlayerSystem |
+| Weapons, reload, swap, recoil | Legacy | fire, startReload, swapTo, bloomOf | WeaponSystem |
+| Bullets, grenades | Legacy | inside `update`, detonate, explode | ProjectileSystem |
+| Damage, bleeding, fractures, medicine | Legacy | hurt, kill, startUse, autoTreat | CombatSystem |
+| Lethal, tactical, field, killstreaks | Legacy | useTac, useField, useStreak | EquipmentSystem |
+| AI and navigation | Legacy | ai, aiWeapon, navBuild, navField | AISystem |
+| 8 modes | Legacy | modeInit, ptsTick, sdTick, zoneTick, buy* | ObjectiveSystem |
+| Destruction, hidden entrances | Legacy rules, shared map data | dmgCover, `realism_maps.js` | DestructionSystem |
+| 10 maps, 41 variants | Shared data, both builds | `realism_maps.js`, `opx_data.js` | already independent of scenes |
+| HUD | Partial, opt-in `?hud=phaser` | HudScene; DOM/canvas by default | full set, then default |
+| Minimap, medical wheel, perk panel, buy menu, key bindings, loadout | Legacy DOM/canvas | mini, wheelBuild, buyUI, kbUI | HUD/Menu scenes |
+| Pause, match end | Partial, opt-in `?menu=phaser` | MenuScene | default after parity |
+| Audio | Partial, opt-in `?audio=v2` | AudioSystem; `snd` by default | one system, no doubles |
+
+Duplicated today: HUD, touch (old DOM buttons behind `?tc=dom`), pause/end menu, audio. In each case only one runs at a time.
+
+## Facts that differ from the request
+- It lists five maps. Ten are live, with 41 variants, so parity has to cover all of them.
+- Movement and bullets use the game's own collision maths. Swapping in Arcade bodies would change speed, wall sliding and hit results, which the same request forbids. The native systems will own that maths; Phaser supplies scenes, input, objects, timing, sound and drawing.
+
+## Order of work
+Each step must keep seeded matches identical to the old build, frame by frame, before the next starts.
+
+1. **State and modules.** One `MatchState` object replaces the 128 closure variables. The generator is retired for the Phaser build.
+2. **World, Destruction, Objective.** Fewest links to the rest.
+3. **Weapon, Projectile, Combat, Equipment.** `update` is split into these and PlayerSystem.
+4. **AI**, then **Input** and **Progression**.
+5. **HUD, menus, audio** become default in the Phaser build.
+6. **Validation**, then the default switch. Old engine kept for rollback.
+
+## Tests available now
+| Test | Covers | Last result |
+|---|---|---|
+| `map_sweep.py 30 11 3 all` | 10 maps x 8 modes, every frame, 30 s | 80 / 80 identical |
+| `map_sweep.py 60 9 3 vars` | 41 variants, 60 s | 41 / 41 identical (earlier commit) |
+| `mobile_input_test.py` | touch and desktop input, emulated | 54 / 54 |
+| `launch_roundtrip.py` | launch, forced end, reward, exit | pass |
+
+Not tested: physical phones, Safari, Firefox, a real GPU, audio by ear, long human matches, low memory.
+
+**Blocked:** acceptance items 11, 16 and 18 (mobile multitouch, performance, real-device proof) need a person with a phone.
