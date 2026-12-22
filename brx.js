@@ -108,7 +108,7 @@ function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
  const mk0=(window.__OPM||{}).k||'tdm';let bIds=ids.slice(n);if((mk0==='ffa'||mk0==='gg')&&typeof RGP!=='undefined'){const used=new Set(ids),pool=RGP.map((p,i)=>i).filter(i=>!used.has(i)&&RGP[i]&&(!O.okP||true));for(let q=pool.length-1;q>0;q--){const r=Math.floor(Math.random()*(q+1));[pool[q],pool[r]]=[pool[r],pool[q]]}bIds=bIds.concat(pool.slice(0,6))}
  const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:bIds.map(i=>O.kit(i,1)),mode:mk0,map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev,nv:(window.__OPM||{}).nv};
  if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='@media(pointer:coarse){html.rlm-on #a49p{display:none!important}}';document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
- let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src=(function(){try{return localStorage.getItem('rlmRuntime')==='phaser'?'realism/play.html?v=1':'realism.html?v=27'}catch(e){return'realism.html?v=27'}})();f.setAttribute('allow','autoplay');
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src=(function(){try{return localStorage.getItem('rlmRuntime')==='phaser'?'realism/play.html?v=2':'realism.html?v=28'}catch(e){return'realism.html?v=28'}})();f.setAttribute('allow','autoplay');
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
  const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
   if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');
@@ -314,15 +314,20 @@ const OPM=[
  {k:'gg',ic:'🔫',n:'ไต่อาวุธ',d:'ทุกคนสู้กัน 8 คน · ฆ่าแล้วเปลี่ยนปืนทีละขั้น 10 ขั้น · ขั้นสุดท้ายคือมีด · ใครถึงก่อนชนะ',sz:[1],map:'yard'},
  {k:'ls',ic:'🗿',n:'ยืนหยัดคนสุดท้าย',d:'1v1 ต่อเนื่อง · ฆ่าแล้วศัตรูใหม่ถือปืนสุ่มและแข็งแกร่งขึ้นเรื่อยๆ ไม่จำกัด · ตายคือจบ',sz:[1],map:'ware'}];
 const LOCKED=[['🏳️','ยึดธง'],['🛏️','คุ้มกัน'],['🎖️','ตัวเป้า'],['🏅','จัดอันดับ']];
-const MAPS=[['auto','🎯','แนะนำ'],['yard','🏭','ลานโรงงาน'],['ware','🏚️','โกดัง'],['roof','🏢','ดาดฟ้า'],['vill','🏘️','หมู่บ้านร้าง'],['night','🌙','ด่านเรดาร์ยามค่ำ · กลางคืน']];
 const MN={yard:'ลานโรงงาน',ware:'โกดัง',roof:'ดาดฟ้า',vill:'หมู่บ้านร้าง',night:'ด่านเรดาร์ยามค่ำ'};
+/* map + variant catalogue comes from the shared realism_maps.js (same data the match uses), so a card can never offer something the engine lacks */
+const MD=(()=>{try{const d=window.RLM_MAPDATA({R(){},seg(){},ring(){},W:2000,H:1240});return window.RLM_MAPLIST.map(k=>{const m=d.maps[k]||d.extra[k];if(m.n)MN[k]=m.n;return{k,n:MN[k],en:m.en,env:m.env,d:m.d||'',vars:Object.keys(m.vars).map(v=>({k:v,n:m.vars[v].n,en:m.vars[v].en,d:m.vars[v].d,night:k==='night'||!!m.vars[v].night}))}})}catch(e){return Object.keys(MN).map(k=>({k,n:MN[k],en:k,env:'',d:'',vars:[]}))}})();
+const mdOf=k=>MD.find(m=>m.k===k)||MD[0];
+/* chosen variant per map: night keeps its old key (rlmNightVar); the others share one new key */
+const VSEL=(()=>{try{return JSON.parse(LSg('rlmMapVar','{}'))||{}}catch(e){return{}}})();
+const varOf=k=>{const m=mdOf(k),v=k==='night'?selNV:VSEL[k];return(m.vars.find(x=>x.k===v)||m.vars[0]||{k:'std',n:'',d:''})};
 const MIS=[
  {id:'m1',n:'ปฏิบัติการ 1 · บุกหมู่บ้าน',d:'ค้นหาและทำลาย 5v5 · หมู่บ้านร้าง',k:'sd',map:'vill',sz:5},
  {id:'m2',n:'ปฏิบัติการ 2 · ยึดลานโรงงาน',d:'ยึดพื้นที่ 3v3 · ลานโรงงาน',k:'dom',map:'yard',sz:3},
  {id:'m3',n:'ปฏิบัติการ 3 · ดาดฟ้า',d:'จุดร้อน 3v3 · ดาดฟ้า',k:'hp',map:'roof',sz:3},
  {id:'m4',n:'ปฏิบัติการ 4 · โกดังสุดท้าย',d:'ยืนหยัดคนสุดท้าย 3v3 · โกดัง',k:'ls',map:'ware',sz:3},
  {id:'m5',n:'ปฏิบัติการ 5 · ไต่อาวุธ',d:'ไต่อาวุธ 1v1 · ลานโรงงาน',k:'gg',map:'yard',sz:1}];
-let root=null,view='hub',selK='sd',selN=3,selM='auto',msg='',kd=null;const NVV=[['std','🌙','ปกติ','คืนปกติ · ไฟตะเกียงทั่วด่าน'],['blackout','⚫','ไฟดับ','ไฟส่วนใหญ่ดับ · เหลือแค่ไฟทางออกสีเขียว'],['emerg','🚨','ฉุกเฉิน','ไฟฉุกเฉินสีแดงกะพริบ'],['search','🔦','ไฟส่อง','ไฟสปอตไลท์หมุนกวาดสนาม · ทำลายหัวไฟได้'],['damaged','🔥','เสียหาย','ไฟชำรุดกะพริบ ควัน เศษซาก ไฟลุก']];let selNV=(()=>{try{const v=LSg('rlmNightVar','std');return NVV.some(x=>x[0]===v)?v:'std'}catch(e){return'std'}})();const OO=(()=>{try{return Object.assign({col:0,ev:0},JSON.parse(LSg('opOpt','{}')))}catch(e){return{col:0,ev:0}}})();
+let root=null,view='hub',selK='sd',selN=3,selM='auto',msg='',kd=null;let selNV=(()=>{try{const v=LSg('rlmNightVar','std');return mdOf('night').vars.some(x=>x.k===v)?v:'std'}catch(e){return'std'}})();const OO=(()=>{try{return Object.assign({col:0,ev:0},JSON.parse(LSg('opOpt','{}')))}catch(e){return{col:0,ev:0}}})();
 const cleared=()=>{try{return JSON.parse(LSg('op49','[]'))||[]}catch(e){return[]}};
 const css=()=>{if(document.getElementById('oph-st'))return;const s=document.createElement('style');s.id='oph-st';s.textContent=`
 #oph{position:fixed;inset:0;z-index:9000;background:radial-gradient(1100px 560px at 15% -10%,#1d2735,#0a0d12 70%);color:#e8edf3;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(12px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));font-family:inherit}
@@ -339,6 +344,13 @@ const css=()=>{if(document.getElementById('oph-st'))return;const s=document.crea
 #oph .o-c.im{min-height:104px;align-items:flex-end;background:linear-gradient(90deg,rgba(8,11,16,.94) 0%,rgba(8,11,16,.72) 60%,rgba(8,11,16,.35) 100%),var(--bg) center/cover no-repeat}#oph .o-c.im.on{box-shadow:0 0 0 1px #f2a93b inset}#oph .o-c.lk{opacity:.4;cursor:default}
 #oph .o-r{display:flex;flex-wrap:wrap;gap:8px}#oph .o-p{border:1px solid #2a3544;background:#101620;color:#cfd8e3;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
 #oph .o-p.on{border-color:#f2a93b;background:#241c0e;color:#fff}
+#oph .o-maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#oph .o-m{position:relative;height:86px;border:1px solid #2a3544;border-radius:8px;overflow:hidden;background:#101620 var(--bg) center/cover;color:#fff;font:inherit;text-align:left;padding:0;cursor:pointer}
+#oph .o-m::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,9,13,.94) 8%,rgba(6,9,13,.35) 62%,rgba(6,9,13,.1))}#oph .o-m span{position:absolute;left:9px;right:9px;bottom:7px;z-index:1}#oph .o-m b{display:block;font-size:13.5px;line-height:1.25}#oph .o-m small{display:block;font-size:10.5px;color:#b9c6d3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#oph .o-m.on{border-color:#f2a93b;box-shadow:0 0 0 2px #f2a93b inset}#oph .o-m.on::before{content:'';position:absolute;z-index:2;right:8px;top:8px;width:9px;height:9px;background:#f2a93b}#oph .o-m:focus-visible,#oph .o-p:focus-visible{outline:2px solid #f2a93b;outline-offset:2px}#oph .o-m.au{background:#161d28}
+#oph .o-md{display:flex;gap:14px;margin-top:10px;border:1px solid #2a3544;background:#0d1219;border-radius:8px;padding:10px;align-items:flex-start}#oph .o-md img{width:min(46%,380px);height:auto;aspect-ratio:500/310;border-radius:5px;display:block;flex:none;background:#161d28}#oph .o-mi{min-width:0;flex:1}
+#oph .o-mi h3{margin:0;font-size:17px}#oph .o-mi em{font-style:normal;font-size:11.5px;color:#8fa3b8}#oph .o-mi p{margin:6px 0 10px;font-size:12.5px;line-height:1.45;color:#c4cfdb}#oph .o-mi .vd{margin:8px 0 0;color:#e9c98d;min-height:2.9em}#oph .o-vr{display:flex;flex-wrap:wrap;gap:6px}#oph .o-vr .o-p{padding:0 13px;min-height:40px}
+@media(max-width:620px){#oph .o-maps{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 6px;-webkit-overflow-scrolling:touch}#oph .o-m{flex:0 0 138px;height:92px;scroll-snap-align:center}#oph .o-md{flex-direction:column;gap:10px}#oph .o-md img{width:100%}}
 #oph .o-go{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;background:#f2a93b;color:#1a1204;font:inherit;font-weight:700;font-size:16px;padding:15px;cursor:pointer;letter-spacing:.05em}
 #oph .o-msg{margin-top:10px;font-size:12.5px;color:#fbbf24;min-height:18px}#oph .o-mis{opacity:1}#oph .o-mis.lk{opacity:.45;cursor:default}
 #oph .o-tag{font-size:11px;border:1px solid #2a3544;border-radius:99px;padding:2px 8px;color:#8fa3b8;margin-left:8px}#oph .o-tag.ok{color:#4ade80;border-color:#14532d}
@@ -355,21 +367,25 @@ function draw(){if(!root)return;const keep=lastV===view?root.scrollTop:0;lastV=v
  else if(view==='qm'){const m=OPM.find(x=>x.k===selK);if(!m.sz.includes(selN))selN=m.sz[m.sz.length-1];
   h+=top('QUICK MATCH','เลือกโหมด · ขนาดทีม · แผนที่')+'<div class="o-h">โหมด</div><div class="o-g">'+OPM.map(x=>`<button class="o-c im${x.k===selK?' on':''}" style="--bg:url('img/menu/op_${x.k}.jpg')" data-v="m:${x.k}"><i>${x.ic}</i><span><b>${E(x.n)}</b><small>${E(x.d)}</small></span></button>`).join('')+LOCKED.map(x=>`<button class="o-c lk" data-v="soon"><i>${x[0]}</i><span><b>${E(x[1])}</b><small>เร็วๆ นี้</small></span></button>`).join('')+'</div>'+
   '<div class="o-h">ขนาดทีม</div><div class="o-r">'+m.sz.map(n=>`<button class="o-p${n===selN?' on':''}" data-v="n:${n}">${n}v${n}</button>`).join('')+'</div>'+
-  '<div class="o-h">แผนที่</div><div class="o-r">'+MAPS.map(x=>`<button class="o-p${x[0]===selM?' on':''}" data-v="mp:${x[0]}">${x[1]} ${x[0]==='auto'?'แนะนำ · '+MN[m.map]:x[2]}</button>`).join('')+'</div>'+
-  (selM==='night'?'<div class="o-h">🌙 ปฏิบัติการกลางคืน · สภาพแสง</div><div class="o-r">'+NVV.map(x=>`<button class="o-p${x[0]===selNV?' on':''}" data-v="nv:${x[0]}">${x[1]} ${x[2]}</button>`).join('')+'</div><img src="img/menu/map_night.png" alt="แผนที่ ด่านเรดาร์ยามค่ำ" style="width:100%;max-width:420px;border-radius:8px;display:block;margin:6px 0"><div class="o-msg" style="text-align:left;margin:6px 0">'+E((NVV.find(x=>x[0]===selNV)||NVV[0])[3])+'<br>🥽 ใส่ NVG (อุปกรณ์ยุทธวิธี) ไว้ในชุดอาวุธเพื่อมองเห็นไกลขึ้นในที่มืด · แสงจ้า แฟลช และการระเบิดทำให้ภาพขาวชั่วคราว · มองทะลุกำแพงหรือควันไม่ได้<br>โหมดที่รองรับ: ทั้ง 8 โหมด (ทดสอบด้วยการจำลองเบื้องต้น ยังไม่ผ่านการเล่นจริง)</div>':'')+
+  mapPick(m)+
   '<div class="o-h">ตัวเลือกก่อนเริ่มแมตช์</div><div class="o-r"><button class="o-p'+(OO.col?' on':'')+'" data-v="o:col">💥 สนามถล่ม (ขอบแผนที่พังทีละช่วง)</button><button class="o-p'+(OO.ev?' on':'')+'" data-v="o:ev">🌪️ เหตุการณ์สุ่ม (ลมแรง · เฮลิคอปเตอร์ส่องไฟ)</button></div>'+`<button class="o-go" data-v="go">เลือกกำลังพล ›</button>`}
  else{const cl=cleared();h+=top('OPERATION 49','ภารกิจต่อเนื่อง · ชนะเพื่อปลดล็อกด่านถัดไป')+MIS.map((x,i)=>{const ok=cl.includes(x.id),lk=i>0&&!cl.includes(MIS[i-1].id);return `<button class="o-big o-mis${lk?' lk':''}" data-v="${lk?'lock':'ms:'+x.id}"><i>${lk?'🔒':ok?'✅':'🎯'}</i><span><b>${E(x.n)}${ok?'<em class="o-tag ok">ผ่านแล้ว</em>':''}</b><small>${E(x.d)}</small></span></button>`}).join('')}
- h+=`<div class="o-msg">${E(msg)}</div></div>`;root.innerHTML=h;root.scrollTop=keep;
+ h+=`<div class="o-msg">${E(msg)}</div></div>`;const mx=root.querySelector('.o-maps'),mxs=mx?mx.scrollLeft:-1;root.innerHTML=h;root.scrollTop=keep;{const q=root.querySelector('.o-maps');if(q&&q.scrollWidth>q.clientWidth){if(mxs>=0)q.scrollLeft=mxs;const o=q.querySelector('.on');if(o&&(o.offsetLeft<q.scrollLeft||o.offsetLeft+o.offsetWidth>q.scrollLeft+q.clientWidth))q.scrollLeft=o.offsetLeft-60}}
  root.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act(b.dataset.v))}
+function mapPick(m){const cur=selM==='auto'?m.map:selM,M=mdOf(cur),V=varOf(cur),im=(k,s)=>`img/menu/maps/${k}${s||''}.jpg`;
+ return `<div class="o-h">แผนที่ · ${MD.length} สนาม</div><div class="o-maps" role="listbox" aria-label="แผนที่"><button class="o-m au${selM==='auto'?' on':''}" role="option" aria-selected="${selM==='auto'}" data-v="mp:auto"><span><b>แนะนำ</b><small>${E(MN[m.map])}</small></span></button>`+
+  MD.map(x=>`<button class="o-m${x.k===selM?' on':''}" role="option" aria-selected="${x.k===selM}" data-v="mp:${x.k}" style="--bg:url('${im(x.k)}')"><span><b>${E(x.n)}</b><small>${E(x.env)}</small></span></button>`).join('')+'</div>'+
+  `<div class="o-md"><img src="${im(cur,'_plan')}" width="500" height="310" loading="lazy" alt="ผังสนาม ${E(M.n)}"><div class="o-mi"><h3>${E(M.n)}</h3><em>${E(M.en)} · ${E(M.env)}</em><p>${E(M.d)}</p>
+  <div class="o-vr" role="listbox" aria-label="สภาพสนาม">${M.vars.map(v=>`<button class="o-p${v.k===V.k?' on':''}" role="option" aria-selected="${v.k===V.k}" data-v="vr:${cur}:${v.k}">${E(v.n)}</button>`).join('')}</div><p class="vd">${E(V.d)}${V.night?' · สวม NVG เพื่อมองไกลขึ้นในที่มืด':''}</p></div></div>`}
 function launch(k,map,n,mission){const m=OPM.find(x=>x.k===k);const mp=map==='auto'?m.map:map;
- window.__OPM={k,sz:m.sz,map:mp,nv:mp==='night'?selNV:undefined,col:mission?0:OO.col,ev:mission?0:OO.ev,nm:m.n,mn:MN[mp],onEnd:res=>{if(mission&&res&&res.win){const c=cleared();if(!c.includes(mission)){c.push(mission);LSs('op49',JSON.stringify(c))}}}};
+ window.__OPM={k,sz:m.sz,map:mp,nv:mission?undefined:varOf(mp).k,col:mission?0:OO.col,ev:mission?0:OO.ev,nm:m.n,mn:MN[mp],onEnd:res=>{if(mission&&res&&res.win){const c=cleared();if(!c.includes(mission)){c.push(mission);LSs('op49',JSON.stringify(c))}}}};
  try{window.BRM&&BRM.setMode('brawl')}catch(e){}BR_N=n;LSs('brN',n);close();
  const ar=document.getElementById('arena');if(ar&&ar.hidden&&typeof openArena==='function')openArena();BR_ACT=0;BR_FOC=null;brPick([])}
 function act(v){msg='';
  if(v==='bk'){if(view==='hub'){close();return}view='hub';return draw()}
  if(v==='qm'||v==='cp'){view=v;return draw()}
  if(v==='breach'){close();if(window.BXU)BXU.open();return}if(v==='soon'){msg='เร็วๆ นี้ · ยังไม่เปิดให้เล่น';return draw()}if(v==='lock'){msg='ต้องผ่านภารกิจก่อนหน้าก่อน';return draw()}
- if(v.startsWith('o:')){const k=v.slice(2);OO[k]=OO[k]?0:1;LSs('opOpt',JSON.stringify(OO));return draw()}if(v.startsWith('m:')){selK=v.slice(2);return draw()}if(v.startsWith('n:')){selN=+v.slice(2);return draw()}if(v.startsWith('mp:')){selM=v.slice(3);return draw()}if(v.startsWith('nv:')){selNV=v.slice(3);LSs('rlmNightVar',selNV);return draw()}
+ if(v.startsWith('o:')){const k=v.slice(2);OO[k]=OO[k]?0:1;LSs('opOpt',JSON.stringify(OO));return draw()}if(v.startsWith('m:')){selK=v.slice(2);return draw()}if(v.startsWith('n:')){selN=+v.slice(2);return draw()}if(v.startsWith('mp:')){selM=v.slice(3);return draw()}if(v.startsWith('vr:')){const[,mk,vk]=v.split(':');if(mk==='night'){selNV=vk;LSs('rlmNightVar',vk)}else{VSEL[mk]=vk;LSs('rlmMapVar',JSON.stringify(VSEL))}return draw()}
  if(v==='go')return launch(selK,selM,selN);
  if(v.startsWith('ms:')){const x=MIS.find(q=>q.id===v.slice(3));if(x)launch(x.k,x.map,x.sz,x.id)}}
 window.OPHUB=function(view0){lastV=null;css();window.__OPM=null;if(root)root.remove();root=document.createElement('div');root.id='oph';document.body.appendChild(root);view=view0==='qm'||view0==='cp'?view0:'hub';msg='';

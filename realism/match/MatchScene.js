@@ -69,6 +69,14 @@ export class MatchScene extends Phaser.Scene {
   }
   /* per-frame visibility flags (legacy computed these inside render(); the AI reads them on the next update) */
   visSync(G) { const p = G.p; for (const a of G.acts) a.vis = a.team === p.team || S.seen(p, a) || (S.DEVON && !!S.DF.rlReveal); }
+  /* shared prop/weather primitives (realism_maps.js) drawn as Phaser Graphics */
+  prims(g, P) {
+    for (const q of P) {
+      if (q[0] === 'r') g.fillStyle(C(q[5]), q[6]).fillRect(q[1], q[2], q[3], q[4]);
+      else if (q[0] === 'c') g.fillStyle(C(q[4]), q[5]).fillCircle(q[1], q[2], q[3]);
+      else g.lineStyle(q[7], C(q[5]), q[6]).lineBetween(q[1], q[2], q[3], q[4]);
+    }
+  }
   drawWorld(G, cam, VW, VH) {
     const g = this.gW; g.clear(); const p = G.p, trk = S.has(p, 'tracker');
     this.imgDec.setVisible(true);
@@ -95,6 +103,7 @@ export class MatchScene extends Phaser.Scene {
       const M = S.MAT[v.mat] || S.MAT.t;
       g.fillStyle(C(M.c), 1).fillRect(v.x, v.y, v.w, v.h); g.fillStyle(C(M.c2), 1).fillRect(v.x + 3, v.y + 3, Math.max(2, v.w - 6), Math.max(2, v.h - 6));
       g.lineStyle(1, 0xffffff, .08).strokeRect(v.x + .5, v.y + .5, v.w - 1, v.h - 1);
+      { const q = S.ART.prims(v); if (q) this.prims(g, q); if (v.he && v.hp < v.mhp * .66) this.prims(g, S.ART.stage(v)); }
       if (v.mat === 'b') g.fillStyle(0xfbbf24, 1).fillRect(v.x + v.w / 2 - 2.5, v.y + 3, 5, v.h - 6);
       if (v.hp != null && v.mat !== 'x' && v.hp < v.mhp * .7) {       // damage stages (visual only, driven by the sim's real hp): 1 damaged · 2 critical · 3 near-destroyed
         const r = v.hp / v.mhp, st = r < .2 ? 3 : r < .4 ? 2 : 1, k = ((v.x * 7 + v.y * 3) | 0) % 5;
@@ -104,6 +113,7 @@ export class MatchScene extends Phaser.Scene {
         if (st >= 3) { g.beginPath(); g.moveTo(v.x + v.w * .05, v.y + v.h * .55); g.lineTo(v.x + v.w * .5, v.y + v.h * .45); g.lineTo(v.x + v.w * .95, v.y + v.h * .6); g.strokePath(); }
       }
     }
+    if (S.ENV.E) for (const h of S.ENV.E.hid) if (h.room && !h.open) this.prims(g, S.ART.roof(h));
     this.visSync(G);
     for (const b of G.bul) { const l = Math.hypot(b.vx, b.vy), k = Math.min(b.sn ? 44 : 26, l * .03); g.lineStyle(b.kn ? 3 : 2, 0xffd78c, .95).lineBetween(b.x, b.y, b.x - b.vx / l * k, b.y - b.vy / l * k); }
     for (const q of G.gren) { g.fillStyle(q.tm === 'nade' ? 0x9aa83b : 0xcfd6dc, 1).fillCircle(q.x, q.y, 5); g.lineStyle(1, 0xffffff, .53).strokeCircle(q.x, q.y, 8 + Math.sin(G.t * 20) * 2); }
@@ -158,7 +168,8 @@ export class MatchScene extends Phaser.Scene {
   }
   drawTop(G, cam, VW, VH) {
     const g = this.gT, ga = this.gTAdd, p = G.p, W = S.W, H = S.H; g.clear(); ga.clear();
-    const Z = G.zone, E = G.ev, M = G.mode;
+    const Z = G.zone, E = G.ev, M = G.mode, N = S.ENV.E;
+    if (N && N.wx && !document.body.classList.contains('perf')) this.prims(g, S.ART.wx(N.wx, G.t, cam, VW, VH, Math.sin(G.t * .55) < 0 ? 1 : 0));
     // map-hazard zone (shrinking red border) + event helicopter light
     if (Z && (Z.m > 0 || Z.warn)) {
       const mx = Z.m, my = Z.m * .5, tm = Z.tgt + (Z.warn ? 75 : 0), q = .5 + .5 * Math.sin(G.t * 8);

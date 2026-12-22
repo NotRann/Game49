@@ -14,7 +14,7 @@ const PF = { hg: 1.3, smg: 1.15, ar: 1, br: .92, mk: .9, lmg: .72, sn: .85, sg: 
 /* kind -> [priority 0..3, bus, min gap ms]. Higher priority = kept when voices run out. */
 const META = {
   hurt: [3, 'u', 0], hb: [3, 'u', 0], kill: [3, 'u', 0], hit: [3, 'u', 30], head: [3, 'u', 30], buy: [3, 'u', 0], click: [3, 'u', 30], ring: [3, 'u', 0], wink: [3, 'u', 0], dark: [3, 'u', 0],
-  boom: [2, 'w', 0], flashb: [2, 'w', 0], shot: [2, 'g', 8], sil: [2, 'g', 8], whiz: [2, 'w', 40], heli: [2, 'w', 0], crash: [2, 'w', 60], smoke: [2, 'w', 0], pin: [2, 'w', 0],
+  boom: [2, 'w', 0], flashb: [2, 'w', 0], shot: [2, 'g', 8], sil: [2, 'g', 8], whiz: [2, 'w', 40], heli: [2, 'w', 0], crash: [2, 'w', 60], hollow: [2, 'w', 120], smoke: [2, 'w', 0], pin: [2, 'w', 0],
   rlout: [1, 'g', 0], rlin: [1, 'g', 0], bolt: [1, 'g', 0], pump: [1, 'g', 0], swap: [1, 'g', 0], rl1: [1, 'g', 0], rl2: [1, 'g', 0], shell: [1, 'g', 25],
   glass: [1, 'w', 30], lamp: [1, 'w', 40], pwr: [2, 'w', 0], alarm: [1, 'w', 0], ric: [0, 'w', 70], imp: [0, 'w', 45], step: [0, 'w', 55],
 };
@@ -50,6 +50,7 @@ export function recipe(k, kind, cls, t, o, lite) {
     case 'click': nz(t, .035, 'bandpass', 2600, 3, .7, o); tn(t, 1100, 600, .03, .12, o, 'square'); return .06;
     case 'rl1': nz(t, .05, 'bandpass', 1800, 3, .8, o); tn(t, 700, 300, .06, .15, o, 'square'); return .1;
     case 'rl2': nz(t, .04, 'bandpass', 2400, 3, .9, o); nz(t, .06, 'lowpass', 900, 1, .5, o, 1, .05); tn(t, 500, 220, .08, .2, o, 'square', .05); return .15;
+    case 'hollow': tn(t, 150, 92, .2, .8, o, 'sine'); tn(t, 236, 150, .13, .4, o, 'triangle', .012); nz(t, .1, 'bandpass', 420, 4, .55, o); return .25;
     case 'crash': nz(t, .35, 'lowpass', 900, .7, .9, o); nz(t, .18, 'bandpass', 2400, .8, .35, o, 1.3, .04); tn(t, 120, 45, .25, .5, o); return .4;
     case 'boom': nz(t, .6, 'lowpass', 500, .7, 1.1, o); nz(t, .25, 'highpass', 1500, .7, .5, o); tn(t, 90, 28, .6, 1, o); if (!lite) nz(t, 1.2, 'bandpass', 250, .5, .25, o, .7, .1); return 1.3;
     case 'step': nz(t, .07, 'lowpass', 420, 1, .5, o, .8 + (k.rng ? k.rng() : .5) * .4); nz(t, .03, 'bandpass', 1600, 2, .12, o); return .1;

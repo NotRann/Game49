@@ -68,16 +68,16 @@ const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.mission
 engines.register({id:'realism',displayName:'REALISM',accent:'#9db39c',art:'img/menu/op_tdm.jpg',
  tagline:'Tactical military combat',description:'ปฏิบัติการสมจริง กระสุนจำกัด ระบบแพทย์ อุปกรณ์ยุทธวิธี ที่กำบังพังได้ และแผนที่กลางคืนพร้อม NVG',
  capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
- featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','NVG + แผนที่กลางคืน 5 สภาพแสง','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
- entryPoint:'realism.html?v=27',
- briefing:[{k:'MODES',v:'8 · TDM FFA S&D DOM HP KC GG LS'},{k:'MAPS',v:'5 สนาม · รวมด่านกลางคืน'},{k:'NIGHT',v:'Standard · Blackout · Emergency · Searchlight · Combat Damaged'},{k:'RUNTIME',v:'Legacy canvas (production) · Phaser = ทดสอบเท่านั้น'}],
+ featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','10 สนาม · ฝน ฝุ่น ไฟไหม้ กลางคืน + NVG','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
+ entryPoint:'realism.html?v=28',
+ briefing:[{k:'MODES',v:'8 · TDM FFA S&D DOM HP KC GG LS'},{k:'MAPS',v:'10 สนาม · 41 สภาพสนาม'},{k:'SECRET',v:'ทางลับพังได้ทุกสนาม · สังเกตรอยต่อบนผนัง'},{k:'RUNTIME',v:'Legacy canvas (production) · Phaser = ทดสอบเท่านั้น'}],
  async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
  summary:()=>{const o=S.safe(()=>OPS.state(),null);return o?{line:'Rank '+OPS.rankOf(o.xp||0).r}:{}},
  actions:[
   {id:'qm',label:'Quick Match',sub:'เลือกโหมด · แผนที่ · แล้วลงสนาม',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
   {id:'cp',label:'Operation 49',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
-  {id:'arsenal',label:'Arsenal',sub:'ชุดอาวุธ · อุปกรณ์ · คาโม',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
+  {id:'arsenal',label:'Loadout',sub:'ชุดอาวุธ · อุปกรณ์ · คาโม',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
   {id:'breach',label:'Realism: Breach',sub:'เคลียร์อาคารหลายชั้น',run:()=>{if(!window.BXU)throw new Error('BXU');BXU.open()}}]});
 
 /* BRAWL — in-page canvas engine, entered through the existing hub (online/lockstep untouched) */
