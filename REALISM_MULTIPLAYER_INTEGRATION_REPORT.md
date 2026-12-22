@@ -1,0 +1,3 @@
+# Realism — Multiplayer / Integration Report
+**Multiplayer: not applicable.** Static search of `realism.html`, `brx.js`, `brx_modes.js`, `opx.js` finds no WebSocket, PeerJS or `g49net` use; Realism is a local simulation with AI opponents. No protocol exists to preserve and no multi-client test was run or claimed.
+**Parent integration:** contract documented in the audit. `ParentBridge` reproduces every message name/payload and adds `source===parent` + same-origin checks. The legacy runtime still handles production traffic; its `brx.js` launcher only had its cache-bust version bumped (`realism.html?v=26`). End-to-end parent <-> Phaser iframe round trip: **not tested**.

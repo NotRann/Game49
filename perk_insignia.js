@@ -127,6 +127,7 @@ function svg(id,size,o){o=o||{};size=size||40;const r=reg[id];
  if(act){s+='<circle cx="40" cy="8" r="4.2" fill="'+INK+'" stroke="'+AMBER+'" stroke-width="1.2"/><circle cx="40" cy="8" r="2" fill="'+AMBER+'"/>'}
  return s+'</svg>'}
 function dataUri(id,size,o){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id,size,o))}
+function dataUriB64(id,size,o){const x=svg(id,size,o);return 'data:image/svg+xml;base64,'+(typeof btoa==='function'?btoa(unescape(encodeURIComponent(x))):Buffer.from(x).toString('base64'))}
 function inject(){if(typeof document==='undefined'||document.getElementById('pin-css'))return;const st=document.createElement('style');st.id='pin-css';
  st.textContent='.pin{display:inline-block;vertical-align:middle;flex:none;overflow:visible;transition:filter .12s}'
  +'.pin:hover,button:hover>.pin,.pk:hover .pin,.xb-po:hover .pin{filter:brightness(1.18) drop-shadow(0 0 1.5px currentColor)}'
@@ -136,7 +137,7 @@ function inject(){if(typeof document==='undefined'||document.getElementById('pin
  +'.pin-sel .pin-fr,.pin-rev{transform-box:fill-box;transform-origin:center}'
  +'@media(prefers-reduced-motion:reduce){.pin-sel .pin-fr,.pin-rev{animation:none}}';
  document.head.appendChild(st)}
-const API={svg:function(id,size,o){inject();return svg(id,size,o)},dataUri,inject,CAT,CATN,FRAME,
+const API={svg:function(id,size,o){inject();return svg(id,size,o)},dataUri,dataUriB64,inject,CAT,CATN,FRAME,
  ids:()=>Object.keys(reg),has:id=>!!reg[id],meta:id=>reg[id]?{set:reg[id].set,key:reg[id].key,cat:reg[id].cat,color:CAT[reg[id].cat]}:null,
  /* validation: every perk in the live data tables must have an icon, and no two perks of a set may share artwork */
  validate:function(rlmPerks,brxPerks){const out={missing:[],dupes:[],badCat:[],count:0};const seen={};

@@ -1,0 +1,30 @@
+# Realism Mode — Phaser Migration Report
+
+## Honest summary
+| Part | Status |
+|---|---|
+| Phase 0 audit | **Completed** — `REALISM_PHASER_MIGRATION_AUDIT.md` |
+| Phase 1 engine selection, architecture | **Completed** — Phaser 4.3.0 pinned/vendored, Arcade physics decision documented |
+| Phase 2–3 gameplay, maps, rendering | **Not implemented** |
+| Phase 4 UI reconstruction | **Partially** — perk configuration screen in Phaser; operator/armory/gunsmith/prep screens not rebuilt |
+| Phase 5 HUD | **Not implemented** (legacy HUD unchanged) |
+| Phase 6 input/mobile controls | **Not implemented** (pointer config only) |
+| Phase 7 networking | **N/A** — no networking exists |
+| Phase 8 save | **Partially** — SaveAdapter for perks/hud/kb; tested with existing + corrupt data |
+| Phase 9 parent integration | **Partially** — ParentBridge written; not round-trip tested |
+| Phase 10 audio | **Not implemented** |
+| Phase 11 performance | **Not measured** |
+| Phase 12 parity tests | **Matrix created; 30-step test list not run** (most items require the match runtime) |
+| Phase 13 retire old engine | **Deliberately not done** — Phaser runtime is not at parity; production keeps the legacy runtime |
+| Perk Insignia overhaul | **Completed** (see its report) |
+
+**Why the match is not migrated:** it is ~1000 dense lines of interleaved simulation, Canvas2D rendering and DOM updates. A faithful port needs (1) extracting the simulation to pure modules, (2) a seeded comparison harness against the legacy sim, (3) a Phaser renderer/HUD/touch layer, then device testing. That is multiple sessions of work and could not be completed and verified here; shipping a partial match as the production entry would break the "preserve gameplay" rule.
+
+## Files added/changed
+Added: `perk_insignia.js`, `realism_perks_data.js`, `realism/` (`index.html, main.js, config.js, vendor/phaser-4.3.0.min.js, integration/{ParentBridge,SaveAdapter}.js, ui/PerkInsignia.js, scenes/{BootScene,PerkScene}.js`), `docs/realism/*.png`, reports. Changed: `realism.html` (insignias, shared perk table), `brx.js` (insignias, launcher version), `index.html` (script tag). Q1–Q5 untouched; legacy gameplay code untouched.
+Phaser version: 4.3.0. Entry for the Phaser build (not production): `/realism/index.html`.
+
+## Recommended next steps
+1. Extract sim from `realism.html` to `realism/systems/*` (pure JS) with a seeded replay test against the legacy file.
+2. MatchScene (render) + MatchHUD + MobileControls, then ResultsScene via `ParentBridge.end`.
+3. Run the 30-step test list, then switch the `rlmLaunch` URL.
