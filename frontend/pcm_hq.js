@@ -130,7 +130,7 @@ function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();
 /* ---- stage: reuse the title.js renderer; dispose it whenever HQ is hidden (frees canvas memory on iOS) ---- */
 function mountStage(){stage=R.querySelector('#hmIntro');
  const photos=S.safe(()=>{const pool=typeof ALLP==='function'?ALLP():(typeof PEOPLE!=='undefined'?PEOPLE:[]);return pool.filter(p=>p&&p.img).map(p=>p.img)},[]);
- let ok=false;try{ok=!!(window.G49TITLE&&G49TITLE.mount(stage,{photos,top:'',fallback:()=>stageFallback()}))}catch(e){}
+ let ok=false;try{ok=!!(window.G49TITLE&&G49TITLE.mount(stage,S.gfx.touch()||reduced()?{photos,top:'',dpr:1.25,fps:30,fallback:()=>stageFallback()}:{photos,top:'',fallback:()=>stageFallback()}))}catch(e){}
  if(!ok)stageFallback()}
 function stageFallback(){if(stage)stage.style.backgroundImage="linear-gradient(#07080c66,#07080c66),url('img/menu/b_ops.jpg')"}
 

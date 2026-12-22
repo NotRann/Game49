@@ -111,7 +111,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  const TONE={};
  /* layout */
  let W=0,H=0,dpr=1,S=1,OX=0,OY=0;
- function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=I.clientWidth||innerWidth;H=I.clientHeight||innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ function size(){dpr=Math.min(o.dpr||2,window.devicePixelRatio||1);W=I.clientWidth||innerWidth;H=I.clientHeight||innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   if(K==='l'){S=Math.max(W/IW,H/IH)*1.04;OX=(W-IW*S)/2;OY=(H-IH*S)*0.55}else{S=Math.min(W/IW*1.07,(H*0.9)/IH);if(W/H>0.9)S=Math.min(H/IH*1.02,W/IW);OX=(W-IW*S)/2;OY=H-IH*S+Math.min(40,H*0.03)}
   const top=K==='l'?6:Math.max(6,(OY+IH*S*0.12)/H*100-26);ui.querySelector('.tt-logo').style.setProperty('--lt',(K==='l'?5:Math.max(7,Math.min(top,14)))+'%');ui.classList.toggle('land',K==='l');const lg=ui.querySelector('.tt-logo').getBoundingClientRect(),gt=K==='l'?lg.bottom+H*0.03:Math.max(lg.bottom+H*0.04,Math.min(OY+IH*S*0.3,lg.bottom+H*0.12));ui.querySelector('.tt-go').style.top=gt+'px'}
  size();const ro=()=>{const k=pickScene();if(k!==K){load(k).then(()=>{K=k;sc_=SCN[K];G=IMG[K];({IW,IH,LAY,SCR,POL}=sc_);cardL=null;buildCards();size()})}else size()};addEventListener('resize',ro);
@@ -137,7 +137,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  const mv=e=>{tx=(e.clientX/W-0.5)*2;ty=(e.clientY/H-0.5)*2};addEventListener('deviceorientation',ori);I.addEventListener('pointermove',mv);
  const t0=performance.now();let raf,last=t0,slow=0;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function frame(now){if(!I.isConnected){stop();return}raf=requestAnimationFrame(frame);const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+ let lastDraw=0;function frame(now){if(!I.isConnected){stop();return}raf=requestAnimationFrame(frame);if(o.fps&&now-lastDraw<1000/o.fps-2)return;lastDraw=now;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
   if(dt>0.04)slow++;else slow=Math.max(0,slow-1);
   if(t-cT>3.6||cT===0&&t>0.6){if(cT)ci++;cT=t;pic(people[(ci+1)%Math.max(1,people.length)]?.img)}
   if(t-pT>7){const nx=photos[(pi+1)%Math.max(1,photos.length)];if(!photos.length||pic(nx)){pi++;pT=t;pic(photos[(pi+1)%Math.max(1,photos.length)])}}
