@@ -105,12 +105,15 @@ brPick=function(sel=[],keep){arRound.textContent='🎯 เลือกกำล�
 /* Tactical switch (Brawl): on → gunsmith step first, off → straight to the perk screen as before */
 let TACON=false;
 const tacOK=()=>!!(window.OPS&&window.OPS.tactical);
+/* did the player get here with a finger? (last real pointer wins; media queries only when nothing was pressed yet) */
+let LASTPT='';try{addEventListener('pointerdown',e=>{if(e.isTrusted&&e.pointerType)LASTPT=e.pointerType},{capture:true,passive:true})}catch(e){}
+function rlmTouch(){if(LASTPT==='touch')return true;if(LASTPT==='mouse'||LASTPT==='pen')return false;try{return matchMedia('(pointer:coarse)').matches||((navigator.maxTouchPoints||0)>0&&!matchMedia('(any-pointer:fine)').matches)}catch(e){return false}}
 function rlmLaunch(ids,n,back){const O=window.OPS;window.OPS_ON=0;
  if(!O||!O.kit||!O.reward){alert('Operation ต้องใช้ opx.js เวอร์ชันล่าสุด (v10) · ลองรีเฟรชหน้าแบบล้างแคช');return brPick(back.slice(),1)}
  const mk0=(window.__OPM||{}).k||'tdm';let bIds=ids.slice(n);if((mk0==='ffa'||mk0==='gg')&&typeof RGP!=='undefined'){const used=new Set(ids),pool=RGP.map((p,i)=>i).filter(i=>!used.has(i)&&RGP[i]&&(!O.okP||true));for(let q=pool.length-1;q>0;q--){const r=Math.floor(Math.random()*(q+1));[pool[q],pool[r]]=[pool[r],pool[q]]}bIds=bIds.concat(pool.slice(0,6))}
  const cfg={n,A:ids.slice(0,n).map((i,k)=>O.kit(i,0)),B:bIds.map(i=>O.kit(i,1)),mode:mk0,map:(window.__OPM||{}).map||'yard',col:!!(window.__OPM||{}).col,ev:!!(window.__OPM||{}).ev,nv:(window.__OPM||{}).nv};
- if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='@media(pointer:coarse){html.rlm-on #a49p{display:none!important}}';document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
- let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src=(function(){try{return localStorage.getItem('rlmRuntime')==='phaser'?'realism/play.html?v=2':'realism.html?v=28'}catch(e){return'realism.html?v=28'}})();f.setAttribute('allow','autoplay');
+ if(!document.getElementById('rlm-st')){const st=document.createElement('style');st.id='rlm-st';st.textContent='html.rlm-on #a49p,html.rlm-on #bpXP,html.rlm-on #g49chatBtn{display:none!important}html.rlm-on,html.rlm-on body{overflow:hidden!important}';   /* nothing from the page may sit over the match and swallow touches */document.head.appendChild(st)}document.documentElement.classList.add('rlm-on');
+ let f=document.getElementById('rlm-fr');if(f)f.remove();f=document.createElement('iframe');f.id='rlm-fr';f.src=(function(){try{const t=rlmTouch()?'&touch=1':'',d=/[?&]rlmdiag=1/.test(location.search)?'&diag=1':'';return localStorage.getItem('rlmRuntime')==='phaser'?'realism/play.html?v=3'+t+d:'realism.html?v=29'+t}catch(e){return'realism.html?v=29'}})();f.setAttribute('allow','autoplay');
  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;background:#080a0d';document.body.appendChild(f);
  const on=e=>{const d=e.data;if(!d||!d.rlm||e.source!==f.contentWindow)return;
   if(d.rlm==='ready')f.contentWindow.postMessage({rlm:'start',cfg},'*');

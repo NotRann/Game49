@@ -28,7 +28,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);P={};E={}
     for tag,url in (('L','realism.html'),('P','realism/play.html')):
         pg=b.new_context(viewport={'width':1100,'height':640}).new_page();E[tag]=[];pg.on('pageerror',lambda e,t=tag:E[t].append(str(e)[:200]))
-        pg.add_init_script(INIT);pg.goto(BASE+url+'?n=2');pg.wait_for_function('window.__rlm&&__rlm.ENV'+('&&window.__rlmScene' if tag=='P' else ''));pg.wait_for_timeout(2500)
+        pg.add_init_script(INIT);pg.goto(BASE+url+'?n=2');pg.wait_for_function('window.__rlm&&__rlm.ENV'+('&&window.__rlmScene' if tag=='P' else ''),polling=100);pg.wait_for_timeout(2500)
         if tag=='P': pg.evaluate('()=>{__rlmPhaser.loop.sleep()}')
         pg.evaluate(STUB);P[tag]=pg
     ml=P['L'].evaluate("RLM_MAPLIST.map(k=>[k,Object.keys(__rlm.ENV.ex(k).vars)])");J=[]

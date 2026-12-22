@@ -7,7 +7,9 @@ const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a),hyp=Math.hypot,PICK=a=>a[Math.floor(Math.random()*a.length)];
 const angd=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 const DEVON=(()=>{try{return localStorage.getItem('dev')==='1'}catch(e){return false}})();let DF={};function readDF(){if(!DEVON)return;try{DF=JSON.parse(localStorage.getItem('devFlags')||'{}')||{}}catch(e){DF={}}}readDF();setInterval(readDF,400);
-let touch=matchMedia('(pointer:coarse)').matches||/[?&]touch=1/.test(location.search);if(touch)document.body.classList.add('touch');
+/* touch capability: primary pointer coarse, or a touchscreen with no mouse at all, or the launcher saw a finger (?touch=1). It is live: a finger switches touch on, a real mouse switches it off again on hybrid devices. */
+const mqOK=q=>{try{return matchMedia(q).matches}catch(e){return false}};
+let touch=/[?&]touch=1/.test(location.search)||(!/[?&]touch=0/.test(location.search)&&(mqOK('(pointer:coarse)')||((navigator.maxTouchPoints||0)>0&&!mqOK('(any-pointer:fine)'))));document.body.classList.toggle('touch',touch);
 let VW=1000,VH=620;const W=2000,H=1240;
 const WBY={};D.WP.forEach(w=>WBY[w[2]+'|'+w[0]]=w);
 const GTX={};D.G.le.concat(D.G.ta,D.G.fu).forEach(g=>GTX[g[0]]=g);
@@ -689,8 +691,8 @@ function nightLamp(c){G.fx.push({x:c.x+6,y:c.y+6,t:.25,k:'spark'});snd('lamp',.8
 function nightHoles(kx,L){const N=G.night;for(const l of N.L){if(!nOn(l))continue;L(l.x,l.y,l.r,l.pulse?.8:.88)}
  for(const s of N.sl){if(!slOn(s))continue;const a=slAng(s),g=kx.createRadialGradient(s.x,s.y,20,s.x,s.y,NT.slLen);g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,.35)');kx.fillStyle=g;kx.beginPath();kx.moveTo(s.x,s.y);kx.arc(s.x,s.y,NT.slLen,a-NT.slHalf,a+NT.slHalf);kx.closePath();kx.fill()}}
 function update(dt){const p=G.p;G.t+=dt;if(G.night)nightStep(dt);devTick(p);updCam(dt);
- let mx=0,my=0;if(!p.dead){if(keys.KeyW||keys.ArrowUp)my--;if(keys.KeyS||keys.ArrowDown)my++;if(keys.KeyA||keys.ArrowLeft)mx--;if(keys.KeyD||keys.ArrowRight)mx++;if(touch&&TOUCH.on){mx+=TOUCH.mx;my+=TOUCH.my}const l=hyp(mx,my);if(l>1){mx/=l;my/=l}
-  const sp=150*mvMul(p);p.vx=mx*sp;p.vy=my*sp;let wf=mouse.down;if(!touch){p.ang=Math.atan2(mouse.y-p.y,mouse.x-p.x);G.lockT=null;if(opt.dlock){const t=pickLock(p);if(t){G.lockT=t;p.ang=Math.atan2(t.y-p.y,t.x-p.x)}}}else wf=aimTouch(p,dt,mx,my);
+ let mx=0,my=0;if(!p.dead){if(keys.KeyW||keys.ArrowUp)my--;if(keys.KeyS||keys.ArrowDown)my++;if(keys.KeyA||keys.ArrowLeft)mx--;if(keys.KeyD||keys.ArrowRight)mx++;if(touch&&TOUCH.on){mx+=TOUCH.mx;my+=TOUCH.my}const l=hyp(mx,my);if(l>1){mx/=l;my/=l}TOUCH.sx=mx;TOUCH.sy=my;TOUCH.sn=(TOUCH.sn||0)+1;   /* what the simulation really consumed (diagnostics/tests) */
+  const sp=150*mvMul(p);p.vx=mx*sp;p.vy=my*sp;let wf=mouse.down;if(!touch){p.ang=Math.atan2(mouse.y-p.y,mouse.x-p.x);G.lockT=null;if(opt.dlock){const t=pickLock(p);if(t){G.lockT=t;p.ang=Math.atan2(t.y-p.y,t.x-p.x)}}}else wf=aimTouch(p,dt,mx,my);TOUCH.sf=wf?1:0;
   if(WH.on||(G.sd&&G.sd.frz>0))wf=0;if(wf&&p.use)cancelUse(p);if(wf){if(gun(p).s.auto||!p.trig){fire(p);p.trig=1}}else p.trig=0;if(keys.KeyE)p.wantPick=1}
  for(const a of G.acts){
   if(G.sd&&G.sd.frz>0){a.vx=a.vy=0;continue}
@@ -842,6 +844,12 @@ addEventListener('keydown',e=>{if(!play())return;keys[kc(e)]=1;if(kc(e)==='KeyL'
  if(kc(e)==='KeyR')startReload(p);if(kc(e)==='KeyB')toggleFM(p);if(kc(e)==='Digit1')swapTo(p,0);if(kc(e)==='Digit2')swapTo(p,1);if(kc(e)==='Digit3')swapTo(p,2);if(kc(e)==='KeyQ')swapTo(p,p.last);
  if(kc(e)==='KeyG')useLethal(p);if(kc(e)==='KeyT')useTac(p);if(kc(e)==='KeyF')useField(p);
  const mk={Digit4:'band',Digit5:'tq',Digit6:'splint',Digit7:'pain',Digit8:'ifak'}[kc(e)];if(mk&&!startUse(p,mk))alertT(medWhy(p,mk));if(kc(e)==='KeyX')useStreak(p);if(kc(e)==='KeyV')useSonar(p);if((kc(e)==='KeyH'||kc(e)==='KeyC')&&!e.repeat&&!WH.on){HOLD=performance.now();wheelOpen(true);WH.key=kc(e)}});
+/* one place that lets go of everything held: fingers, mouse, keys. Used on blur, app switch, rotation and input-mode change. */
+function inputReset(){for(const k in keys)keys[k]=0;mouse.down=0;mouse.rmb=0;TOUCH.mx=TOUCH.my=0;TOUCH.fire=0;TOUCH.drag=0;TOUCH.resets=(TOUCH.resets||0)+1;if(TOUCH.domReset)TOUCH.domReset();dispatchEvent(new Event('rlm-inputreset'))}
+function setTouch(v){v=!!v;if(v===touch)return;inputReset();touch=v;document.body.classList.toggle('touch',v);const h=$('kh');if(h&&v)h.style.display='none';size();dispatchEvent(new Event('rlm-touchmode'))}
+addEventListener('blur',inputReset);addEventListener('pagehide',inputReset);document.addEventListener('visibilitychange',()=>{if(document.hidden)inputReset()});addEventListener('orientationchange',inputReset);
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')setTouch(true)},true);
+addEventListener('pointermove',e=>{if(touch&&e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2&&mqOK('(any-pointer:fine)'))setTouch(false)},true);
 addEventListener('keyup',e=>{keys[kc(e)]=0;if(WH.on&&WH.key===kc(e)){const held=performance.now()-HOLD;if(held<220){wheelClose();autoTreat(G.p)}else if(WH.hov)wheelPick(WH.hov);else wheelClose()}});
 cv.addEventListener('mousemove',e=>{const m=toW(e);mouse.sx=m.x;mouse.sy=m.y});
 cv.addEventListener('mousedown',e=>{const m=toW(e);mouse.sx=m.x;mouse.sy=m.y;if(e.button===2)mouse.rmb=1;else mouse.down=1});
@@ -858,6 +866,7 @@ $('meds').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&
  const fb=$('fb');let fid=null;fb.addEventListener('pointerdown',e=>{fid=e.pointerId;fb.setPointerCapture(fid);TOUCH.fire=1;TOUCH.on=1;fb.classList.add('on');e.preventDefault()});
  fb.addEventListener('pointermove',e=>{if(e.pointerId!==fid)return;const r=fb.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=hyp(dx,dy);if(d>30){TOUCH.drag=1;TOUCH.ax=dx/d;TOUCH.ay=dy/d}else TOUCH.drag=0});
  const fu=e=>{if(e.pointerId!==fid)return;fid=null;TOUCH.fire=0;TOUCH.drag=0;fb.classList.remove('on')};fb.addEventListener('pointerup',fu);fb.addEventListener('pointercancel',fu);
+ TOUCH.domReset=()=>{mid=fid=null;fs.style.display='none';fb.classList.remove('on')};
  const B=(id,fn)=>{$(id).onpointerdown=e=>{e.preventDefault();if(play())fn(G.p)}};
  B('tR',startReload);B('tS',p=>swapTo(p,(p.cur+1)%3));B('tE',p=>{p.wantPick=1});B('tM',()=>WH.on?wheelClose():wheelOpen());B('tK',useStreak);B('tL',useLethal);B('tT',useTac);B('tF',useField);
  $('tZ').onpointerdown=e=>{e.preventDefault();TOUCH.zoom=!TOUCH.zoom;$('tZ').classList.toggle('on',TOUCH.zoom)}})();
@@ -924,6 +933,6 @@ addEventListener('message',e=>{const d=e.data;if(d&&d.rlm==='start'&&d.cfg)start
 try{parent.postMessage({rlm:'ready'},'*')}catch(e){}
 setTimeout(()=>{if(!CFG){const n=+(/[?&]n=(\d)/.exec(location.search)||[0,1])[1]||1;start(demoCfg(n))}},500);
 window.__rlm={ENV,W,H,dec:()=>dec,FLOOR:()=>FLOOR,MAT,freeSpot,navField:(x,y)=>{navBuild();return navField(x,y)},NAVG:()=>NAV,castRay,wet:ENV.wet,hurt,kill,snd,startReload,fovOf,winkTick,pickLock,foes,ray,cam:()=>cam,KBG:()=>[KB,REV,kbWait],OPT:()=>opt,toggleFM,ejectCase,casStat:()=>[CASF.length,G.cases?G.cases.length:0],SP:()=>SPAWN||MAPD.sp,VAR:()=>VAR,loadMap,MAPS,modeInit,coverAt,dmgCover,navStep,cover:()=>cover,PTS:()=>PTS,SITES:()=>SITES,sdEnd,GGL,attFx,laserOn,devCmd,useStreak,KS,wheelOpen,wheelClose,wheelPick,snd,G:()=>G,has,PERKS,mkSpec,start,demoCfg,startUse,useLethal,useTac,useField,fire,swapTo,startReload,autoTreat,hurt,equip};
-window.RLM_SIM={ENV,ART,RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
+window.RLM_SIM={setTouch,inputReset,useSonar,svgi,ENV,ART,RLMD,step,mini,get G(){return G},get cfg(){return CFG},cam,mouse,TOUCH,opt,get touch(){return touch},get cover(){return cover},get FLOOR(){return FLOOR},MAT,get CASF(){return CASF},dec,cdec,fogC,fog,dark,kx,
  get VW(){return VW},get VH(){return VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,img,clamp,hyp,get DEVON(){return DEVON},get DF(){return DF},ray,dmgCover,slBeam,nightHoles,nOn,lightAt,nightInit,nOn,slOn,slHit,slAng,NT,play,PERKS,UNL,MEDS,LE,TA,MODEN,get HUDP(){return HUDP},medNeed,WH,FU,KS,get FEED(){return window.RLM_FEED||[]}};
 })();

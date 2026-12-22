@@ -69,7 +69,7 @@ engines.register({id:'realism',displayName:'REALISM',accent:'#9db39c',art:'img/m
  tagline:'Tactical military combat',description:'ปฏิบัติการสมจริง กระสุนจำกัด ระบบแพทย์ อุปกรณ์ยุทธวิธี ที่กำบังพังได้ และแผนที่กลางคืนพร้อม NVG',
  capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
  featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','10 สนาม · ฝน ฝุ่น ไฟไหม้ กลางคืน + NVG','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
- entryPoint:'realism.html?v=28',
+ entryPoint:'realism.html?v=29',
  briefing:[{k:'MODES',v:'8 · TDM FFA S&D DOM HP KC GG LS'},{k:'MAPS',v:'10 สนาม · 41 สภาพสนาม'},{k:'SECRET',v:'ทางลับพังได้ทุกสนาม · สังเกตรอยต่อบนผนัง'},{k:'RUNTIME',v:'Legacy canvas (production) · Phaser = ทดสอบเท่านั้น'}],
  async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
