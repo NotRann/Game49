@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { el, injectCSS } from '../ui/dom.js';
 // One input object for gameplay scenes. Desktop: WASD/arrows move, mouse aims, click or SPACE attacks, SHIFT sneaks, E interacts,
 // Q switches weapon, ESC/P pauses. Touch: left stick moves, right stick aims and attacks, buttons ACT / WPN / SNEAK.
-export const isTouch = () => ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+export const isTouch = () => { const m = (q) => window.matchMedia && window.matchMedia(q).matches; return m('(pointer: coarse)') || ((('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !m('(any-pointer: fine)')); };
 export class Controls {
   constructor(scene) {
     this.scene = scene; this.move = { x: 0, y: 0 }; this.aimAngle = 0; this.aimFromPointer = false; this.fire = false; this.sneak = false;
@@ -17,34 +17,52 @@ export class Controls {
     scene.events.once('shutdown', () => this.destroy());
   }
   buildTouch() {
-    injectCSS('q6touch', `.q6st{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:#37e6ff14;border:2px solid #37e6ff55;touch-action:none}
-.q6st i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#37e6ff55;border:2px solid #37e6ffaa}
-.q6tb{position:absolute;width:64px;height:64px;border-radius:50%;background:#0a1020cc;border:2px solid #ff2e9a99;color:#f2fbff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;touch-action:none}
-.q6sl{left:calc(18px + env(safe-area-inset-left))}.q6sr{right:calc(18px + env(safe-area-inset-right))}
-.q6b-act{right:172px;bottom:92px;width:72px;height:72px;font-size:14px}.q6b-wpn{right:172px;bottom:22px}.q6b-rld{right:246px;bottom:22px}.q6b-snk{left:172px;bottom:22px}
-@media (orientation:portrait){
-.q6st{width:128px;height:128px;bottom:calc(18px + env(safe-area-inset-bottom))}
-.q6b-act{right:calc(18px + env(safe-area-inset-right));bottom:calc(166px + env(safe-area-inset-bottom));width:84px;height:84px;font-size:16px}
-.q6b-wpn{right:116px;bottom:calc(166px + env(safe-area-inset-bottom))}.q6b-rld{right:116px;bottom:calc(238px + env(safe-area-inset-bottom))}
-.q6b-snk{left:calc(18px + env(safe-area-inset-left));bottom:calc(166px + env(safe-area-inset-bottom));width:84px;height:84px}}`);
-    this.dom = [];
-    const mk = (cls, style, html) => { const e = el('div', cls, html); Object.assign(e.style, style); this.dom.push(e); return e; };
-    const L = mk('q6st q6sl', {}, '<i></i>'), R = mk('q6st q6sr', {}, '<i></i>');
-    const bt = (t, style) => mk('q6tb', style, t);
-    const act = bt('ACT', {}); act.classList.add('q6b-act'); const wpn = bt('WPN', {}); wpn.classList.add('q6b-wpn'); const rld = bt('RLD', {}); rld.classList.add('q6b-rld'); const snk = bt('SNEAK', {}); snk.classList.add('q6b-snk');
+    injectCSS('q6touch', `.q6zl,.q6zr{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:10px;--s:clamp(96px,27vmin,138px);touch-action:none;-webkit-tap-highlight-color:transparent}
+.q6zl{left:calc(14px + env(safe-area-inset-left))}.q6zr{right:calc(14px + env(safe-area-inset-right))}
+.q6clu{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.q6clu .q6r2{display:flex;gap:8px}
+.q6st{position:relative;width:var(--s);height:var(--s);border-radius:50%;background:#070b16b8;border:1px solid #37e6ff66;touch-action:none;flex:none;transition:border-color .1s,background .1s}
+.q6st::before{content:"";position:absolute;inset:24%;border-radius:50%;border:1px dashed #37e6ff3a}
+.q6st::after{content:"";position:absolute;inset:0;background:linear-gradient(#37e6ff2a,#37e6ff2a) 50% 0/1px 9% no-repeat,linear-gradient(#37e6ff2a,#37e6ff2a) 50% 100%/1px 9% no-repeat,linear-gradient(#37e6ff2a,#37e6ff2a) 0 50%/9% 1px no-repeat,linear-gradient(#37e6ff2a,#37e6ff2a) 100% 50%/9% 1px no-repeat;pointer-events:none}
+.q6st i{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19%;border-radius:50%;background:#37e6ff2e;border:1px solid #37e6ffcc;z-index:2;will-change:transform}.q6st i::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#37e6ffcc}
+.q6st.on{background:#0b1a2cd0;border-color:#37e6ffcc}.q6st.on i{background:#37e6ff66}
+.q6sr2{border-color:#ff2e9a66}.q6sr2::before{border-color:#ff2e9a3a}.q6sr2::after{background:linear-gradient(#ff2e9a30,#ff2e9a30) 50% 0/1px 9% no-repeat,linear-gradient(#ff2e9a30,#ff2e9a30) 50% 100%/1px 9% no-repeat,linear-gradient(#ff2e9a30,#ff2e9a30) 0 50%/9% 1px no-repeat,linear-gradient(#ff2e9a30,#ff2e9a30) 100% 50%/9% 1px no-repeat}
+.q6sr2 i{background:#ff2e9a2e;border-color:#ff2e9acc}.q6sr2 i::after{background:#ff2e9acc}.q6sr2.on{background:#1a0b1ed0;border-color:#ff2e9acc}.q6sr2.on i{background:#ff2e9a55}.q6sr2.fire{border-color:#ff5cb8;background:#2a0b22e0}.q6sr2.fire i{background:#ff2e9a;border-color:#fff}
+.q6k{position:relative;min-width:48px;height:44px;padding:0 10px;display:flex;align-items:center;justify-content:center;background:#070b16d0;border:1px solid #ff2e9a88;color:#f2fbff;font:700 12px ui-monospace,monospace;letter-spacing:.1em;border-radius:3px;touch-action:none;-webkit-user-select:none;user-select:none;transition:opacity .12s,border-color .12s,background .08s}
+.q6k.dn{background:#ff2e9a44;border-color:#ff2e9a}.q6k.off{opacity:.38;border-color:#ffffff33}
+.q6k.act{min-width:84px;height:54px;font-size:13px;border-color:#ffffff44}.q6k.act.rdy{border-color:#ffb43a;color:#ffd58a;background:#2a1c06d8;box-shadow:0 0 8px #ffb43a44}.q6k.act.rdy.dn{background:#ffb43a55}
+.q6k.snk{border-color:#37e6ff88;min-width:62px}.q6k.snk.dn{background:#37e6ff33}.q6k.snk.is{background:#37e6ff55;border-color:#37e6ff;color:#fff}.q6k.snk.is::after{content:"ON";position:absolute;top:-7px;right:-4px;font:800 9px ui-monospace,monospace;background:#37e6ff;color:#06121a;padding:1px 3px}
+.q6k b{position:absolute;top:-6px;right:-4px;min-width:14px;height:14px;line-height:14px;border-radius:7px;background:#37e6ff;color:#06121a;font:800 10px ui-monospace,monospace;text-align:center;display:none}.q6k b.sh{display:block}
+.q6rl{position:absolute;left:0;bottom:0;height:3px;width:0;background:#37e6ff}
+@media (orientation:portrait){.q6zl{flex-direction:column;align-items:flex-start}.q6zr{flex-direction:column;align-items:flex-end}.q6clu{flex-direction:row-reverse;align-items:flex-end}}`);
+    this.dom = []; this.gated = false; this.actOk = true; this.rldOk = true; this.cache = {};
+    const mk = (cls, parent, html = '', tag = 'div') => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; (parent || document.getElementById('q6ui')).appendChild(e); return e; };
+    const ZL = mk('q6zl'), ZR = mk('q6zr'); this.dom.push(ZL, ZR); this.zl = ZL; this.zr = ZR;
+    const L = mk('q6st', ZL, '<i></i>'), snk = mk('q6k snk', ZL, 'SNEAK');                       // left zone: movement + sneak
+    const clu = mk('q6clu', ZR), act = mk('q6k act', clu, 'ACT'), r2 = mk('q6r2', clu), rld = mk('q6k rld', r2, 'RLD<span class="q6rl"></span>'), wpn = mk('q6k wpn', r2, 'WPN<b></b>'); // right zone: buttons + aim stick
+    const R = mk('q6st q6sr2', ZR, '<i></i>'); this.btn = { act, rld, wpn, snk }; this.rlBar = rld.querySelector('.q6rl'); this.wpnBadge = wpn.querySelector('b');
     this.sneakToggle = false;
-    const press = (e, f) => { e.addEventListener('pointerdown', (ev) => { ev.preventDefault(); f(); }); };
-    press(act, () => { this.edges.act = true; }); press(wpn, () => { this.edges.wpn = true; }); press(rld, () => { this.edges.rld = true; });
-    press(snk, () => { this.sneakToggle = !this.sneakToggle; snk.style.background = this.sneakToggle ? '#1aa6a0cc' : '#0a1020cc'; });
+    const press = (e, f) => { const up = () => e.classList.remove('dn'); e.addEventListener('pointerdown', (ev) => { ev.preventDefault(); e.classList.add('dn'); f(); }); e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up); e.addEventListener('pointerleave', up); e.addEventListener('contextmenu', (ev) => ev.preventDefault()); };
+    press(act, () => { if (!this.gated || this.actOk) this.edges.act = true; }); press(wpn, () => { if (!this.gated || this.wpnN > 1) this.edges.wpn = true; }); press(rld, () => { if (!this.gated || this.rldOk) this.edges.rld = true; });
+    press(snk, () => { this.sneakToggle = !this.sneakToggle; snk.classList.toggle('is', this.sneakToggle); });
     const bindStick = (zone, st, isAim) => {
-      const knob = zone.querySelector('i'); const c = () => { const b = zone.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: b.width / 2 }; };
-      const upd = (ev) => { const o = c(); let dx = (ev.clientX - o.x) / o.r, dy = (ev.clientY - o.y) / o.r; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } st.x = dx; st.y = dy; knob.style.transform = `translate(${dx * 38}px,${dy * 38}px)`; };
-      zone.addEventListener('pointerdown', (ev) => { ev.preventDefault(); zone.setPointerCapture(ev.pointerId); st.id = ev.pointerId; if (isAim) st.on = true; upd(ev); });
+      const knob = zone.querySelector('i'); let R = 1, K = 0; const measure = () => { const b = zone.getBoundingClientRect(); R = b.width / 2; K = knob.getBoundingClientRect().width / 2; return { x: b.left + R, y: b.top + R }; };
+      const upd = (ev) => { const o = measure(); let dx = (ev.clientX - o.x) / R, dy = (ev.clientY - o.y) / R; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } st.x = dx; st.y = dy; const m = Math.max(0, R - K); knob.style.transform = `translate(${dx * m}px,${dy * m}px)`; if (isAim) zone.classList.toggle('fire', Math.hypot(dx, dy) > .75); };
+      zone.addEventListener('pointerdown', (ev) => { ev.preventDefault(); zone.setPointerCapture(ev.pointerId); st.id = ev.pointerId; if (isAim) st.on = true; zone.classList.add('on'); knob.style.transition = 'none'; upd(ev); });
       zone.addEventListener('pointermove', (ev) => { if (st.id === ev.pointerId) upd(ev); });
-      const end = (ev) => { if (st.id === ev.pointerId) { st.id = null; st.x = st.y = 0; st.on = false; knob.style.transform = ''; } };
+      const end = (ev) => { if (st.id === ev.pointerId) { st.id = null; st.x = st.y = 0; st.on = false; knob.style.transition = 'transform .08s'; knob.style.transform = ''; zone.classList.remove('on', 'fire'); } };
       zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
     };
     bindStick(L, this.stick.l, false); bindStick(R, this.stick.r, true);
+    this.wpnN = 1; this._dock = () => { const t = Math.min(...[ZL, ZR].map(z => z.getBoundingClientRect().top)); document.documentElement.style.setProperty('--q6dock', Math.max(22, Math.round(innerHeight - t + 8)) + 'px'); };
+    this._dock(); window.addEventListener('resize', this._dock); window.addEventListener('orientationchange', this._dock);
+  }
+  // Level calls this every frame with what is currently possible; buttons dim when there is nothing to do (no misleading labels).
+  setHud(o) {
+    if (!this.touch || !this.btn) return; this.gated = true; const c = this.cache, b = this.btn;
+    const av = !!o.act; if (c.av !== av || c.verb !== o.act) { c.av = av; c.verb = o.act; this.actOk = av; b.act.classList.toggle('rdy', av); b.act.classList.toggle('off', !av); b.act.firstChild.textContent = av ? o.act : 'ACT'; }
+    if (c.rld !== !!o.rld) { c.rld = !!o.rld; this.rldOk = !!o.rld; b.rld.classList.toggle('off', !o.rld); }
+    if (c.wpn !== o.wpn) { c.wpn = o.wpn; this.wpnN = o.wpn; b.wpn.classList.toggle('off', o.wpn < 2); this.wpnBadge.textContent = o.wpn; this.wpnBadge.classList.toggle('sh', o.wpn > 1); }
+    if (o.rlp != null) this.rlBar.style.width = Math.round(o.rlp * 100) + '%';
   }
   update(playerX, playerY) {
     const k = this.keys; let x = 0, y = 0;
@@ -60,5 +78,5 @@ export class Controls {
   }
   take(n) { const v = this.edges[n]; this.edges[n] = false; return v; }
   flush() { for (const k in this.edges) this.edges[k] = false; }
-  destroy() { window.removeEventListener('keydown', this._kd); (this.dom || []).forEach(e => e.remove()); this.dom = []; }
+  destroy() { window.removeEventListener('keydown', this._kd); if (this._dock) { window.removeEventListener('resize', this._dock); window.removeEventListener('orientationchange', this._dock); document.documentElement.style.removeProperty('--q6dock'); } (this.dom || []).forEach(e => e.remove()); this.dom = []; }
 }

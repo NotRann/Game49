@@ -22,7 +22,7 @@ export class M01 extends Phaser.Scene {
   // ======================================================================= create
   create() {
     clearUI(); this.cameras.main.setBackgroundColor('#05060a'); this.cameras.main.fadeIn(350);
-    this.snd = new Sound(this); this.hud = new HUD(); this.controls = new Controls(this); this.enemies = []; this.bullets = []; this.interacts = []; this.rings = []; this.texts = [];
+    this.snd = new Sound(this); this.hud = new HUD(); this.hud.mission('Q6 / M01'); this.controls = new Controls(this); this.enemies = []; this.bullets = []; this.interacts = []; this.rings = []; this.texts = [];
     this.paused = false; this.busy = false; this.over = false; this.alarm = false; this.hidden = false; this.stepT = 0; this.docs = {}; this.time0 = this.time.now;
     this.hud.pause.onclick = () => this.togglePause();
     this.gfx = this.add.graphics().setDepth(4); this.fx = this.add.graphics().setDepth(8);

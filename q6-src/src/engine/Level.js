@@ -40,7 +40,7 @@ export class Level extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('#05060a'); this.cameras.main.fadeIn(350);
     this.snd = new Sound(this); this.hud = new HUD(); this.controls = new Controls(this); this.enemies = []; this.npcs = []; this.bullets = []; this.interacts = []; this.items = []; this.zones = []; this.rings = []; this.lights = [];
     this.paused = false; this.busy = false; this.over = false; this.alarm = false; this.hidden = false; this.stepT = 0; this.power = this.run.vars.power !== false; this.cleanups = []; this.mom = 0; this.momIdle = 0; this.dashT = 0; this.dashCd = 0; this.prevSneak = false; this.mark = null;
-    this.hud.pause.onclick = () => this.togglePause(); { const nb = document.createElement('button'); nb.className = 'q6nb'; nb.textContent = 'NOTES'; nb.onclick = () => { if (!this.busy && !this.over && !this.paused) this.panel('notebook', {}); }; this.hud.root.appendChild(nb); } this.hud.root.dataset.stage = this.stageName;
+    this.hud.pause.onclick = () => this.togglePause(); this.hud.notes.style.display = ''; this.hud.notes.onclick = () => { if (!this.busy && !this.over && !this.paused) this.panel('notebook', {}); }; this.hud.mission('Q6 / ' + String(this.mod.id).toUpperCase()); this.hl = this.add.graphics().setDepth(9); this.hud.root.dataset.stage = this.stageName;
     this.gfx = this.add.graphics().setDepth(4); this.fx = this.add.graphics().setDepth(8);
     const P = parseMap(S.map); this.pm = P; this.marks = P.marks; this.build(P);
     const prof = this.prof = PROFILE[M.persp] || PROFILE.recorder; this.run.magBy = this.run.magBy || {}; this.hitStop = 0; this.camOff = { x: 0, y: 0 }; this.kick = { x: 0, y: 0 }; this.bloods = []; this.bloodN = 0;
@@ -136,16 +136,19 @@ export class Level extends Phaser.Scene {
       this.bullets.push({ x: e.x + Math.cos(a) * 12, y: e.y + Math.sin(a) * 12, vx: Math.cos(a) * g.spd, vy: Math.sin(a) * g.spd, from: 'e', dmg: g.dmg, ang: a, life: g.life, who: { kind: e.kind, wpn: e.wpn, dying: !!o.dying }, im: this.add.image(e.x, e.y, 'props', 'bullet').setRotation(a).setDepth(7) }); }
     const fl = this.add.image(e.x + Math.cos(ang) * 14, e.y + Math.sin(ang) * 14, 'props', 'flash').setDepth(7).setRotation(ang).setBlendMode(Phaser.BlendModes.ADD).setScale(g.pellets > 1 ? 1.4 : .8); this.time.delayedCall(50, () => fl.destroy());
   }
-  enemyMelee(e, o = {}) { const m = e.mel; this.snd.at('swing', e.x, e.y, { volume: .5 }); if (Math.hypot(this.player.x - e.x, this.player.y - e.y) < m.reach + 2) { if (e.def.stalker) this.caught(); else this.hurtPlayer(m.dmg * (o.dying ? .8 : 1), { kind: e.kind, wpn: e.wpn, melee: true, dying: !!o.dying }); } }
+  enemyMelee(e, o = {}) { const m = e.mel; this.snd.at('swing', e.x, e.y, { volume: .5 }); if (Math.hypot(this.player.x - e.x, this.player.y - e.y) < m.reach + 2) { if (e.def.stalker) this.caught(); else this.hurtPlayer(m.dmg * (o.dying ? .8 : 1), { kind: e.kind, wpn: e.wpn, melee: true, dying: !!o.dying, from: Math.atan2(e.y - this.player.y, e.x - this.player.x) }); } }
   // Player damage. n = raw damage (player HP is 100). The vest (Inspector) takes the next VEST.hits hits at 60% (bullets) / 75% (melee).
   hurtPlayer(n, info = {}) {
     const P = this.player; if (P.hp <= 0 || this.over || P.inv > 0 || window.__q6?.god) return;
     let vestNote = false; if (P.vest > 0 && n > 5) { n *= info.melee ? VEST.melee : VEST.gun; P.vest--; this.run.vestLeft = P.vest; vestNote = true; this.hud.toast(P.vest > 0 ? 'VEST HIT' : 'VEST GONE', 900); this.refreshWeapon(); }
     P.hp -= n; P.hurtT = .2; P.stagger = this.mod.persp === 'recorder' ? .32 : .18; this.run.hp = P.hp; P.hits.push({ kind: info.kind || '?', wpn: info.wpn || '?', melee: !!info.melee, dying: !!info.dying, vest: vestNote });
-    this.snd.play('hurt', { volume: .7 }); this.hud.hurt(); this.hud.health(P.hp); this.cameras.main.shake(70, .003); this.hitStop = Math.max(this.hitStop, .07);
+    this.snd.play('hurt', { volume: .7 }); { const cv = this.game.canvas.getBoundingClientRect(), cam = this.cameras.main, k = cv.width / cam.width; this.hud.hurt(info.from, cv.left + (P.x - cam.worldView.x) * k, cv.top + (P.y - cam.worldView.y) * k, Math.min(cv.width, cv.height) * .14); } this.hud.health(P.hp); this.cameras.main.shake(70, .003); this.hitStop = Math.max(this.hitStop, .07);
     if (this.mod.persp === 'operator') this.mom = Math.max(0, this.mom - 20); if (P.hp <= 0) this.playerDown();
   }
-  refreshWeapon() { const P = this.player, w = WPN[P.wpn]; const t = isGun(P.wpn) ? `${P.mag}/${Math.max(0, P.ammo - P.mag)}${P.reloadT > 0 ? ' RELOAD' : ''}` : null; this.hud.weapon(w.name + (P.vest > 0 ? ` · VEST ${P.vest}` : ''), t); }
+  refreshWeapon() {
+    const P = this.player, w = WPN[P.wpn], gun = isGun(P.wpn); this.hud.vest(P.vest || 0);
+    this.hud.weaponState({ id: P.wpn, name: w.name, mag: gun ? P.mag : undefined, reserve: gun ? Math.max(0, P.ammo - P.mag) : 0, maxMag: w.mag || 6, reloading: P.reloadT > 0 });
+  }
   setWpn(w) {
     const P = this.player, R = this.run; R.ammoBy = R.ammoBy || {}; R.magBy = R.magBy || {}; R.ammoBy[P.wpn] = P.ammo; R.magBy[P.wpn] = P.mag; P.wpn = w; R.wpn = w; P.ammo = R.ammoBy[w] || 0; R.ammo = P.ammo;
     P.mag = isGun(w) ? Math.min(P.ammo, R.magBy[w] ?? WPN[w].mag) : 0; P.reloadT = 0; P.cd = Math.max(P.cd, this.prof.draw); this.refreshWeapon();
@@ -176,6 +179,18 @@ export class Level extends Phaser.Scene {
     this.darkTex.refresh();
   }
   // =================================================================== interaction
+  actVerb(n) {
+    if (n.kind === 'door') return 'TRY DOOR'; const L = String(n.label || '').toLowerCase();
+    if (n.kind === 'item') { const t = n.it.type; return t === 'weapon' || t === 'ammo' || t === 'key' ? 'TAKE' : t === 'heal' ? 'USE' : 'INSPECT'; }
+    if (/answer|phone|ringing/.test(L)) return 'ANSWER'; if (/^hide|— hide|\bhide\b/.test(L)) return 'HIDE'; if (/speak|talk|question/.test(L)) return 'TALK';
+    if (/^take|^pick/.test(L)) return 'TAKE'; if (/^leave|exit|stairs|hatch|elevator|alley|door|— leave/.test(L)) return /door/.test(L) && !/leave|exit/.test(L) ? 'OPEN' : 'GO';
+    if (/^read|newspaper|register|index|log|case file|photo|note|footage|file/.test(L)) return 'INSPECT'; return 'USE';
+  }
+  drawHL(n, dt) {   // subtle pulsing corner brackets on the thing that ACT / E will use
+    const g = this.hl; g.clear(); if (!n || this.busy || this.over) return; this.hlT = (this.hlT || 0) + dt; const it = n.it, o = n.o;
+    const x = n.kind === 'item' ? it.px : n.kind === 'door' ? o.x * TS + 8 : o.x, y = n.kind === 'item' ? it.py : n.kind === 'door' ? o.y * TS + 8 : o.y, r = 11 + Math.sin(this.hlT * 6) * 1.2, a = .55 + Math.sin(this.hlT * 6) * .2;
+    g.lineStyle(1, 0xffb43a, a); for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { g.beginPath(); g.moveTo(x + sx * r, y + sy * (r - 4)); g.lineTo(x + sx * r, y + sy * r); g.lineTo(x + sx * (r - 4), y + sy * r); g.strokePath(); }
+  }
   nearest() {
     const P = this.player; let best = null, bd = 1e9;
     for (const it of this.items) { const d = Math.hypot(it.px - P.x, it.py - P.y); if (d < 24 && d < bd) { bd = d; best = { kind: 'item', it, label: it.label }; } }
@@ -234,7 +249,7 @@ export class Level extends Phaser.Scene {
       for (let s = 0; s < 3 && !dead; s++) {
         b.x += b.vx * dt / 3; b.y += b.vy * dt / 3; if (this.world.isSolidTile(Math.floor(b.x / TS), Math.floor(b.y / TS))) dead = true;
         else if (b.from === 'p') { for (const e of this.enemies) if (!e.down && Math.hypot(e.x - b.x, e.y - b.y) < 8) { e.hurt(b.dmg, b.ang || 0); if (b.thrown) this.stun(e.x, e.y, 6, 1.6); dead = true; if (e.fatal) this.hitStop = Math.max(this.hitStop, e.dying ? .06 : .05); if (this.mod.persp === 'operator') this.gain(b.thrown ? 8 : 6, b.thrown ? 'THROW' : 'SHOT'); break; } }
-        else if (Math.hypot(this.player.x - b.x, this.player.y - b.y) < 7) { this.hurtPlayer(b.dmg, { kind: b.who?.kind, wpn: b.who?.wpn, dying: b.who?.dying }); dead = true; }
+        else if (Math.hypot(this.player.x - b.x, this.player.y - b.y) < 7) { this.hurtPlayer(b.dmg, { kind: b.who?.kind, wpn: b.who?.wpn, dying: b.who?.dying, from: b.ang + Math.PI }); dead = true; }
       }
       b.im.setPosition(b.x, b.y); if (b.spin) b.im.rotation += b.spin * dt; if (dead) { b.im.destroy(); this.bullets.splice(i, 1); }
     }
@@ -297,12 +312,13 @@ export class Level extends Phaser.Scene {
     if (this.dashT > 0) { P.vx = tvx; P.vy = tvy; } else { const k = 1 - Math.exp(-(tvx || tvy ? this.prof.accel : this.prof.accel * 1.5) * dt); P.vx += (tvx - P.vx) * k; P.vy += (tvy - P.vy) * k; }   // acceleration / deceleration (per perspective)
     const sp = Math.hypot(P.vx, P.vy); P.speedNow = sp; const moving = sp > 6;
     if (moving && !this.hiding) { this.world.move(P, P.vx * dt, P.vy * dt, PR); P.walk += sp * dt; this.openDoorsNear(P); this.stepT -= dt; if (this.stepT <= 0 && !P.sneak && sp > 40) { this.stepT = .42; this.noise(P.x, P.y, this.mech.quiet ? 22 : 34, false); } if (op && this.dashT <= 0 && this.enemies.some(e => !e.down && e.state === 'alert')) this.gain(.35, ''); }
-    P.recoil = Math.max(0, P.recoil - dt * 3.2); if (P.reloadT > 0) { P.reloadT -= dt; if (P.reloadT <= 0) { P.mag = Math.min(WPN[P.wpn].mag || 0, P.ammo); this.run.magBy[P.wpn] = P.mag; this.snd.play('click', { volume: .5, rate: 1.4 }); this.refreshWeapon(); } } if (c.take('rld')) this.startReload();
+    P.recoil = Math.max(0, P.recoil - dt * 3.2); if (P.reloadT > 0) { P.reloadT -= dt; if (P.reloadT <= 0) { P.mag = Math.min(WPN[P.wpn].mag || 0, P.ammo); this.run.magBy[P.wpn] = P.mag; this.snd.play('click', { volume: .5, rate: 1.4 }); this.hud.reloaded(); this.refreshWeapon(); } } if (c.take('rld')) this.startReload();
     P.ang = c.aimAngle; { const ad = isGun(P.wpn) ? 18 : 8, f = c.touch ? .6 : 1, kk = 1 - Math.exp(-5 * rdt); this.kick.x *= Math.exp(-9 * rdt); this.kick.y *= Math.exp(-9 * rdt); this.camOff.x += (Math.cos(P.ang) * ad * f + this.kick.x - this.camOff.x) * kk; this.camOff.y += (Math.sin(P.ang) * ad * f + this.kick.y - this.camOff.y) * kk; this.cameras.main.setFollowOffset(-this.camOff.x, -this.camOff.y); } if (c.take('wpn') && M.persp !== 'aftermath' && this.mech.combat !== 'none') this.cycleWeapon();
     if ((c.take('atk') || c.fire || (WPN[P.wpn].auto && ((!c.touch && this.input.activePointer.isDown) || c.keys.SPACE?.isDown))) && !Dlg.open) this.attack();
     const key = SPR[M.persp], pose = P.atkPose > 0 ? (isGun(P.wpn) ? 'fire' : 'atk') : moving ? ((Math.floor(P.walk / 7) % 2) ? 'w1' : 'w2') : 'idle';
     P.sprite.setPosition(P.x, P.y).setRotation(P.ang).setFrame(`${key}_${WPN[P.wpn].spr}_${pose}`).setAlpha(this.hiding ? .35 : P.hurtT > 0 ? .6 : 1).setScale(P.sneak ? .92 : 1);
-    const near = this.nearest(); this.hud.promptText(this.hiding ? 'E · LEAVE HIDING' : near ? (c.touch ? `ACT · ${near.label}` : `E · ${near.label}`) : null); if (c.take('act') && (near || this.hiding)) this.interact(near || { kind: 'obj', o: { run: () => { }, hide: true } });
+    const near = this.nearest(); { const v = this.hiding ? 'LEAVE' : near ? this.actVerb(near) : null, lb = this.hiding ? 'HIDING' : near ? String(near.label || '') : '', key = c.touch ? 'ACT' : 'E'; this.hud.context(v, lb && lb.toUpperCase().startsWith(v) ? '' : lb, key); this.drawHL(near, rdt);
+      const gunNow = isGun(P.wpn); c.setHud({ act: v, rld: gunNow && P.reloadT <= 0 && P.mag < WPN[P.wpn].mag && P.ammo > P.mag, wpn: this.run.weapons.length, rlp: P.reloadT > 0 ? 1 - P.reloadT / P.reloadMax : 0 }); if (P.reloadT > 0) this.hud.reloadProgress(1 - P.reloadT / P.reloadMax); } if (c.take('act') && (near || this.hiding)) this.interact(near || { kind: 'obj', o: { run: () => { }, hide: true } });
     for (const it of [...this.items]) if ((it.type === 'ammo' || it.type === 'heal') && Math.hypot(it.px - P.x, it.py - P.y) < 12) this.pickup(it);
     let maxSus = 0; for (const e of this.enemies) { e.update(dt); maxSus = Math.max(maxSus, e.state === 'alert' ? 1 : e.sus); }
     for (const n of this.npcs) this.updateNpc(n, dt);
