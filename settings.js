@@ -50,6 +50,7 @@ const CATS=[
   T({en:'PERFORMANCE MODE',th:'โหมดลื่น',d:'ปิดแอนิเมชันและเอฟเฟกต์หนักๆ เหมาะกับมือถือรุ่นเก่า',def:false,get:()=>L('perf')==='1',set:v=>{L('perf',v?'1':'0');document.body.classList.toggle('perf',v)}}),
   T({en:'ANIMATIONS',th:'แอนิเมชัน',d:'แอนิเมชันของหน้าตัวละครและการ์ด',def:true,get:()=>O().anim!==false,set:v=>setO('anim',v)}),
   T({en:'HQ MENU',th:'เมนูหลักแบบใหม่ (HQ)',d:'ปิดเพื่อกลับไปหน้าแรกแบบเดิม · มีผลเมื่อเปิดเกมใหม่',def:true,re:1,get:()=>L('pcmHome')!=='classic',set:v=>L('pcmHome',v?'':'classic')}),
+  T({en:'REALISM PHASER (BETA)',th:'Realism เอนจิน Phaser (ทดลอง)',d:'เปิดเพื่อทดสอบเอนจิน Phaser · ยังไม่เทียบเท่าของเดิมทั้งหมด (HUD/ควบคุม/เสียงยังเป็นของเดิม) · ปิด = ใช้ของเดิมที่เสถียร · มีผลตอนเริ่มแมตช์ใหม่',def:false,get:()=>L('rlmRuntime')==='phaser',set:v=>L('rlmRuntime',v?'phaser':'')}),
   SEL({en:'INTRO',th:'อินโทรตอนเปิดเกม',d:'อัตโนมัติ = เต็มครั้งแรก แล้วแบบสั้น · แตะที่ใดก็ได้เพื่อข้าม',def:'auto',opts:[['auto','อัตโนมัติ'],['always','ทุกครั้ง'],['daily','วันละครั้ง'],['skip','ข้าม']],get:()=>L('g49intro')||'auto',set:v=>L('g49intro',v)}),
   T({en:'SNOW',th:'หิมะ (Season 0)',d:'หิมะตกบนแบนเนอร์ฤดูกาล · มีผลเมื่อเปิดใหม่',def:true,re:1,get:()=>L('g49snow')!=='off',set:v=>L('g49snow',v?'on':'off')}),
   SEL({en:'PHOTO WHEEL',th:'ความเร็ววงล้อรูป',d:'แถบรูปตัวละครที่หมุนเองในหน้าตัวละคร (มือถือและ PC)',def:'normal',opts:[['off','หยุด'],['slow','ช้า'],['normal','ปกติ'],['fast','เร็ว']],get:()=>O().speed||'normal',set:v=>{setO('speed',v);L('g49wheel',{off:0,slow:.22,normal:.45,fast:.9}[v])}})]},
