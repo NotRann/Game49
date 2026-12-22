@@ -28,7 +28,8 @@ const SECS=[
 /* secondary (restrained): features that existed on the old home and the ☰ sheet — kept reachable, not promoted */
 const SEC2=[
  {k:'cards',n:'การ์ด 49',ok:()=>!!(window.TCG&&TCG.open),run:()=>PCM.launcher.handoff('tcg','CARDS',()=>TCG.open('hub'))},
- {k:'mini',n:'มินิเกม',ok:()=>!!(window.NH&&NH.mini),run:()=>PCM.launcher.handoff('mini','MINI',()=>NH.mini())},
+ {k:'mini',n:'มินิเกม',ok:()=>!!(window.NH&&NH.mini),run:()=>PCM.launcher.handoff('mini','MINI',()=>NH.mini(),'mini')},
+ {k:'modes',n:'ทุกโหมด',ok:()=>!!(window.NH&&NH.battle),run:()=>PCM.launcher.handoff('modes','MODES',()=>NH.battle(),'battle')},
  {k:'notes',n:'แพตช์โน้ต',ok:()=>!!(window.NH&&typeof G('mnAll')==='function'),run:()=>PCM.launcher.handoff('notes','NOTES',()=>{NH.battle();G('mnAll')()})}];
 
 /* ---- routes: every main-menu section has an address (?hq=play|campaign|operators|arsenal|progress|challenges|settings — a query param, because the game's own core.js owns location.hash for its #ng/#jo category switch).
@@ -48,7 +49,7 @@ let rewinding=false;
 function rewind(){const n=depth();if(n>0){rewinding=true;try{history.go(-n)}catch(e){}setTimeout(()=>{rewinding=false},700)}}
 const shown=e=>!!e&&e.getClientRects().length>0;
 function inMatch(){if(document.getElementById('rlm-fr'))return true;const b=G('BR'),f=G('FB');return !!(b&&!b.over&&!b.dead&&document.querySelector('#arena:not([hidden]) canvas'))||!!(f&&!f.over&&document.querySelector('#arena:not([hidden]) canvas'))}
-function stepBack(){for(const q of ['#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#oph .o-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
+function stepBack(){for(const q of ['#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#smRoot .sm-hd [data-act=back]','#smRoot .sm-hd .sm-x','#tbRoot .bk','#bxR:not(:has(#bxT)) .bk','#oph .o-bk','.csel .xb-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
 window.addEventListener('popstate',()=>{
  if(rewinding){rewinding=false;if(R&&view==='menu'){const L=secs();L[sel]&&setRoute(L[sel].k)}return}
  if(!R){if(PCM.launcher.state==='idle'){show({quick:true});return}      /* character app → main menu */

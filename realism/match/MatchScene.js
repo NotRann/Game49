@@ -1,5 +1,5 @@
 /* MatchScene — Phaser renderer + loop driver for the Realism match.
- * The simulation (realism/sim/legacy_sim.js, generated verbatim from the legacy file) is stepped from Phaser's update(); this scene draws the whole world
+ * The simulation (realism/native/) is stepped from Phaser's update(); this scene draws the whole world
  * with Phaser game objects: Graphics (cover, actors, bullets, fx, zones, lasers), pooled Text, a Phaser camera (zoom/scroll/shake) and two mask layers
  * (field-of-view fog + lighting) held in CanvasTextures because they are per-pixel alpha masks. Baked decals (blood/casings) are CanvasTextures too.
  * HUD + minimap + input are still the legacy DOM layer in this transitional build (see REALISM_PHASER_MIGRATION_REPORT.md). */

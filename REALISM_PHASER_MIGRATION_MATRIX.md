@@ -1,10 +1,12 @@
 # Realism: Phaser migration matrix
 
-Measured from the code at commit ec28d2d (2026-12-22), not taken from earlier reports.
+First measured at commit ec28d2d (2026-12-22); updated the same day after step 1.
 
-**Status: audit done, native simulation not started. The old engine is still the production default.**
+**Status: step 1 of 6 done. The Phaser build no longer loads the extracted legacy simulation. The old engine is still the production default.**
 
-## What the Phaser build is today
+What step 1 changed: see `REALISM_PHASER_NATIVE_ARCHITECTURE.md`. In the table below, "Legacy" now means *the rules were moved unchanged into the named module of `realism/native/`, and still need the native work in the last column*.
+
+## What the Phaser build was before step 1
 Phaser draws the world, the night lighting and the touch controls. Everything that decides the match still runs in `realism/sim/legacy_sim.js`, a generated copy of the old simulation: 203 functions, 128 shared variables (51 reassignable), one closure. `MatchScene` calls `RLM_SIM.step()` once per frame and draws the result. Phaser Arcade physics is configured, but no body or collider is used.
 
 Status words: **Native** = Phaser or a module of its own owns it. **Partial** = a native version exists but is off by default, or covers part. **Legacy** = still in the extracted simulation.
@@ -40,9 +42,9 @@ Duplicated today: HUD, touch (old DOM buttons behind `?tc=dom`), pause/end menu,
 ## Order of work
 Each step must keep seeded matches identical to the old build, frame by frame, before the next starts.
 
-1. **State and modules.** One `MatchState` object replaces the 128 closure variables. The generator is retired for the Phaser build.
+1. **State and modules. DONE.** One `MatchState` object holds the 44 changing values; constants are exported from their modules. The simulation generator is retired.
 2. **World, Destruction, Objective.** Fewest links to the rest.
-3. **Weapon, Projectile, Combat, Equipment.** `update` is split into these and PlayerSystem.
+3. **Weapon, Projectile, Combat, Equipment.** `update` is already split into 19 ordered steps.
 4. **AI**, then **Input** and **Progression**.
 5. **HUD, menus, audio** become default in the Phaser build.
 6. **Validation**, then the default switch. Old engine kept for rollback.
@@ -51,7 +53,7 @@ Each step must keep seeded matches identical to the old build, frame by frame, b
 | Test | Covers | Last result |
 |---|---|---|
 | `map_sweep.py 30 11 3 all` | 10 maps x 8 modes, every frame, 30 s | 80 / 80 identical |
-| `map_sweep.py 60 9 3 vars` | 41 variants, 60 s | 41 / 41 identical (earlier commit) |
+| `map_sweep.py 60 9 3 vars` | 41 variants (30 s after step 1, 60 s before it) | 41 / 41 identical |
 | `mobile_input_test.py` | touch and desktop input, emulated | 54 / 54 |
 | `launch_roundtrip.py` | launch, forced end, reward, exit | pass |
 

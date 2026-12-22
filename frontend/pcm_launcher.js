@@ -18,11 +18,15 @@ const engines=PCM.engines={
 const L={state:'idle',cur:null,t0:0,seen:false,miss:0,timer:0,hooks:{out:()=>Promise.resolve(),back:()=>{},error:()=>{},cover:()=>{}},mo:null,gt:0};
 const vis=el=>!!el&&el.isConnected&&!el.hidden&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
 /* is any engine UI (or an existing overlay we hand off to) on screen? */
-const inEngine=()=>vis(document.getElementById('arena'))||!!document.getElementById('oph')||!!document.getElementById('rlm-fr')||document.body.classList.contains('tcg-open')||
- !!document.getElementById('g49bp')||!!document.getElementById('g49set')||!!document.querySelector('[data-pcm-engine]');
+/* a hub that only served as the base under an overlay (Realism, Smash…) must not become a destination when that overlay closes */
+const stray=()=>{try{if(!window.NH||NH.from!=='none'||!NH.curHub())return false;const a=document.getElementById('arena');if(!vis(a))return false;const t=document.elementsFromPoint(innerWidth/2,innerHeight/2).find(e=>!e.closest('.hq-cur'));return !!(t&&t.closest('#arBody .nh'))}catch(e){return false}};
+const inEngine=()=>!stray()&&anyUI();
+const anyUI=()=>vis(document.getElementById('arena'))||!!document.getElementById('oph')||!!document.getElementById('rlm-fr')||document.body.classList.contains('tcg-open')||
+ !!document.querySelector('#smRoot,#tbRoot,#bxR,#bxPov')||!!document.getElementById('g49bp')||!!document.getElementById('g49set')||!!document.querySelector('[data-pcm-engine]');
 
 function stopWatch(){clearInterval(L.timer);L.timer=0;if(L.mo){L.mo.disconnect();L.mo=null}clearTimeout(L.gt);L.gt=0}
 function restore(kind,info){stopWatch();const was=L.cur;L.state='idle';L.cur=null;L.seen=false;L.miss=0;
+ try{if(window.NH)NH.from='';const a=document.getElementById('arena');if(a&&!a.hidden)G('closeArena')()}catch(e){}
  try{kind==='error'?L.hooks.error(info,was):L.hooks.back(info,was)}catch(e){console.warn('pcm restore',e)}}
 function watch(){stopWatch();L.t0=Date.now();L.seen=false;L.miss=0;
  /* instant path: the observer runs before the next paint, so the page underneath never shows between an engine closing and the HQ returning.
@@ -43,7 +47,7 @@ const launcher=PCM.launcher={
  inEngine,
  launch(id,actionId,cfg){const e=engines.get(id);return e?launcher._go(e,actionId,cfg):Promise.resolve({ok:false,reason:'unknown-engine'})},
  /* hand-off to an existing overlay that is not an engine (season pass, settings, collection…): same lifecycle, never registered */
- handoff(key,label,run){return launcher._go({id:'ui:'+key,displayName:label,available:()=>({ok:true}),actions:[{id:'open',run}]},'open')},
+ handoff(key,label,run,root){return launcher._go({id:'ui:'+key,displayName:label,available:()=>({ok:true}),actions:[{id:'open',run,root}]},'open')},
  async _go(e,actionId,cfg){const id=e.id;
   if(L.state!=='idle')return{ok:false,reason:'busy'};                                      /* duplicate-launch prevention */
   L.state='launching';L.cur={id,action:actionId||e.actions[0].id};
@@ -52,7 +56,7 @@ const launcher=PCM.launcher={
   const a=e.actions.find(x=>x.id===L.cur.action)||e.actions[0];
   try{S.SS('pcmLast',id)}catch(x){}
   try{await L.hooks.out(e,a)}catch(x){}
-  try{const r=a.run(cfg||{})||{};L.state='active';S.nav.go('engine:'+id);if(!r.navigates)watch();return{ok:true,navigates:!!r.navigates}}
+  try{try{if(window.NH)NH.from=''}catch(x){}const r=a.run(cfg||{})||{};L.state='active';try{if(window.NH)NH.from=a.root||'none'}catch(x){}S.nav.go('engine:'+id);if(!r.navigates)watch();return{ok:true,navigates:!!r.navigates}}
   catch(x){console.warn('pcm launch failed',id,x);const was=L.cur;L.state='idle';L.cur=null;L.hooks.error({reason:'exception',msg:'เปิดไม่สำเร็จ: '+(x&&x.message||x)},was);return{ok:false,reason:'exception'}}},
  /* explicit return (used by 🏠 and tests); the watcher does the same thing when the engine closes itself */
  returnToHQ(){if(L.state==='idle')return false;restore('back',{reason:'manual'});return true},
@@ -60,7 +64,6 @@ const launcher=PCM.launcher={
 
 /* ---------- adapters ---------- */
 const G=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
-const openArenaOnce=()=>{const a=document.getElementById('arena');if(a&&a.hidden&&typeof G('openArena')==='function')G('openArena')()};
 const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++){const k='m'+(i<10?'0':'')+i;if(m[k]&&m[k].done)n++}return n};
 
 /* REALISM — launches through Operations (OPHUB), which owns loadout, rewards and the realism.html iframe contract.
@@ -89,9 +92,10 @@ engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/
  briefing:[{k:'MODES',v:'Skirmish · Team · Survival · Daily · Tournament · Boss Rush'},{k:'ARENA',v:'ซากกำแพง · พังได้ทุกชิ้น'},{k:'WARD',v:'6 สภาพสนาม · Standard Ruined Structural Industrial Night Disaster'},{k:'ONLINE',v:'ผ่านฮับ Brawl'}],
  available:()=>window.NH&&NH.brawl?{ok:true}:{ok:false,reason:'เมนู Brawl ยังโหลดไม่เสร็จ'},
  actions:[
-  {id:'hub',label:'Brawl',sub:'ทุกโหมดในที่เดียว',run:()=>{NH.brawl()}},
-  {id:'smash',label:'Smash 49',sub:'ตีให้กระเด็นตกขอบ',run:()=>{if(!window.SM)throw new Error('SM');openArenaOnce();SM.open()}},
-  {id:'tact',label:'Tactical Brawl',sub:'สั่งแผน PUSH / HOLD / FLANK',run:()=>{if(!window.TB)throw new Error('TB');openArenaOnce();TB.open()}}]});
+  {id:'hub',root:'brawl',label:'Brawl',sub:'ทุกโหมดในที่เดียว',run:()=>{NH.brawl()}},
+  {id:'smash',label:'Smash 49',sub:'ตีให้กระเด็นตกขอบ',run:()=>{if(!window.SM)throw new Error('SM');S.safe(()=>NH.brawl());SM.open()}},
+  {id:'tact',label:'Tactical Brawl',sub:'สั่งแผน PUSH / HOLD / FLANK',run:()=>{if(!window.TB)throw new Error('TB');S.safe(()=>NH.brawl());TB.open()}},
+  {id:'all',root:'battle',label:'ทุกโหมด',sub:'การ์ด · Tower · Roguelite · ออนไลน์',run:()=>{NH.battle()}}]});
 
 /* CAMPAIGN — Story hub (in-page) and Q6 (separate page, full navigation; progress stays in its own save) */
 engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',
@@ -103,7 +107,7 @@ engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img
  available:()=>window.NH&&NH.story?{ok:true}:{ok:false,reason:'เมนูเนื้อเรื่องยังโหลดไม่เสร็จ'},
  summary:()=>{const n=q6Progress();return{line:n?'Q6 · '+n+'/15 ภารกิจ':''}},
  actions:[
-  {id:'story',label:'Story',sub:'ทุกเรื่อง · เล่นต่อ',run:()=>{NH.story()}},
+  {id:'story',root:'story',label:'Story',sub:'ทุกเรื่อง · เล่นต่อ',run:()=>{NH.story()}},
   {id:'q6',navigates:true,label:'Q6',sub:'BETA · เซฟแยก',live:()=>{const n=q6Progress();return n?n+'/15 ภารกิจ · เล่นต่อ':'BETA · เริ่มใหม่'},
    run:()=>{location.href='q6/index.html';return{navigates:true}}}]});
 })();
