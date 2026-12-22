@@ -1,10 +1,10 @@
-/* Realism native simulation. WorldSystem. */
+/* Realism native simulation. WorldSystem: map, collision queries, light and events. No page, canvas or sound access: it announces through events.js. */
 import { MS } from './state.js';
 import { hurt } from './CombatSystem.js';
-import { alertT, feed } from './HudSystem.js';
-import { snd } from './SoundSystem.js';
-import { gun } from './WeaponSystem.js';
-import { ENV, FLOORS, H, MAPS, NT, NVARS, QNV, VAR, W, ZMAX, dctx, hyp, opt } from './data.js';
+import { vis } from './PlayerSystem.js';
+import { fire, gun } from './WeaponSystem.js';
+import { ENV, FLOORS, H, MAPS, NT, NVARS, QNV, VAR, W, ZMAX, cv, hyp, kx } from './data.js';
+import { emit } from './events.js';
 import { R, angd, clamp, rnd } from './util.js';
 
 export function cgBuild(){MS.CG=new Map();for(const c of MS.cover){const x0=Math.floor((c.x-24)/100),x1=Math.floor((c.x+c.w+24)/100),y0=Math.floor((c.y-24)/100),y1=Math.floor((c.y+c.h+24)/100);for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){const k=gx*100+gy;let l=MS.CG.get(k);if(!l){l=[];MS.CG.set(k,l)}l.push(c)}}MS.CGn=MS.cover.length;MS.CGv=MS.CV}
@@ -30,14 +30,6 @@ export function varyMap(k,M){const T=[];const mir=(c,fx,fy)=>{if(fx)c.x=W-c.x-c.
  const fl=FLOORS[k]||FLOORS.yard;MS.FLOOR=fl[Math.floor(sr()*fl.length)];
  MS.DECOR={k,seed:Math.floor(sr()*1e9)};
  T.push('+'+add+' ที่กำบัง'+(rm?' · -'+rm:''));VAR.txt=T.join(' · ')}
-export function decorMap(){if(!MS.DECOR)return;const sv=MS.SEED;MS.SEED=MS.DECOR.seed;const k=MS.DECOR.k,d=dctx;d.save();
- const blob=(x,y,r,col)=>{d.fillStyle=col;d.beginPath();d.ellipse(x,y,r,r*sri(.5,1),sr()*3,0,7);d.fill()};
- const N=k==='roof'?60:80;for(let i=0;i<N;i++){const x=sri(30,W-30),y=sri(30,H-30);
-  if(k==='yard'){const t=sr();if(t<.35)blob(x,y,sri(14,40),'rgba(0,0,0,.22)');else if(t<.6){d.strokeStyle='rgba(230,230,230,.07)';d.lineWidth=3;d.beginPath();d.moveTo(x,y);d.lineTo(x+sri(-90,90),y+sri(-30,30));d.stroke()}else for(let j=0;j<6;j++)blob(x+sri(-14,14),y+sri(-14,14),sri(2,5),'rgba(70,120,60,.22)')}
-  else if(k==='ware'){const t=sr();if(t<.4){d.strokeStyle='rgba(250,204,21,.10)';d.lineWidth=5;d.beginPath();d.moveTo(x,y);d.lineTo(x+sri(-110,110),y+(sr()<.5?0:sri(-110,110)));d.stroke()}else if(t<.75)blob(x,y,sri(12,34),'rgba(0,0,0,.2)');else{d.fillStyle='rgba(120,90,60,.12)';d.fillRect(x,y,sri(24,60),sri(24,60))}}
-  else if(k==='roof'){const t=sr();if(t<.5)for(let j=0;j<10;j++){d.fillStyle='rgba(200,200,200,.10)';d.fillRect(x+sri(-30,30),y+sri(-30,30),2,2)}else if(t<.8)blob(x,y,sri(20,50),'rgba(0,0,0,.16)');else{d.strokeStyle='rgba(120,160,200,.10)';d.lineWidth=2;d.strokeRect(x,y,sri(30,70),sri(20,40))}}
-  else{const t=sr();if(t<.4)blob(x,y,sri(20,50),'rgba(110,80,40,.16)');else if(t<.7)for(let j=0;j<7;j++)blob(x+sri(-18,18),y+sri(-18,18),sri(2,6),'rgba(80,130,60,.24)');else blob(x,y,sri(10,26),'rgba(70,110,150,.12)')}}
- d.restore();MS.SEED=sv}
 export function loadMap(k){if(!MAPS[k])k='yard';const M=MAPS[k];MS.SEED=(MS.CFG&&MS.CFG.seed!=null)?((+MS.CFG.seed)+(window.__sdr=(window.__sdr||0)+1)*7919)|0:(Math.random()*4294967296)|0;
  MS.cover=[];M.build(MS.cover);ENV.load(k,(MS.CFG&&MS.CFG.nv)||QNV,MS.cover);MS.CV++;MS.MAPD=M;MS.PTS=M.pts.map(p=>freeSpot(p[0],p[1]));MS.SITES=M.sites.map(p=>freeSpot(p[0],p[1]));MS.SPAWN=null;if(!(MS.CFG&&MS.CFG.novar)&&!M.fixed)varyMap(k,M);else{MS.FLOOR=M.floor||(FLOORS[k]||['#1e2730'])[0];MS.DECOR=null;VAR.txt=''}MS.NAV=null}
 /* start-of-map environment: night lighting, persistent fire/smoke. Called for a new match and again for every Search & Destroy round. */
@@ -49,14 +41,14 @@ export const bar=f=>'▓'.repeat(Math.round(clamp(f,0,1)*8))+'░'.repeat(8-Math
 export const outZone=(x,y,p=0)=>{const Z=MS.G.zone;if(!Z||Z.m<=0&&!p)return false;const mx=Z.m+p,my=Z.m*.5+p;return x<mx||x>W-mx||y<my||y>H-my};
 export function zoneReset(){const Z=MS.G.zone;MS.G.winks=[];if(Z){Z.m=0;Z.tgt=0;Z.t=0;Z.next=60;Z.warn=0}if(MS.G.ev){MS.G.ev.next=rnd(35,55);MS.G.ev.k=null;MS.G.ev.t=0}}
 export function zoneTick(dt){const Z=MS.G.zone;if(!Z)return;Z.t+=dt;if(Z.m<Z.tgt)Z.m=Math.min(Z.tgt,Z.m+dt*16);
- if(Z.t>=Z.next&&Z.tgt<ZMAX){if(!Z.warn){Z.warn=1;alertT('สนามกำลังถล่ม · เข้าสู่ศูนย์กลาง!');snd('boom',.5)}if(Z.t>=Z.next+5){Z.tgt=Math.min(ZMAX,Z.tgt+75);Z.next=Z.t+35;Z.warn=0}}
+ if(Z.t>=Z.next&&Z.tgt<ZMAX){if(!Z.warn){Z.warn=1;emit('alert','สนามกำลังถล่ม · เข้าสู่ศูนย์กลาง!');emit('sound','boom',.5)}if(Z.t>=Z.next+5){Z.tgt=Math.min(ZMAX,Z.tgt+75);Z.next=Z.t+35;Z.warn=0}}
  if(Z.m>0)for(const a of MS.G.acts)if(!a.dead&&outZone(a.x,a.y))hurt(a,a,14*dt,'body',0,'fire')}
 export function evTick(dt){const E=MS.G.ev;if(!E)return;
  if(E.k){E.t-=dt;if(E.k==='wind'){for(const a of MS.G.acts){if(a.dead)continue;const nx=a.x+E.vx*dt,ny=a.y+E.vy*dt;if(!inCover(nx,a.y,10))a.x=clamp(nx,12,W-12);if(!inCover(a.x,ny,10))a.y=clamp(ny,12,H-12)}}
   else if(E.k==='heli'){E.hx+=E.vx*dt;E.hy+=E.vy*dt;for(const a of MS.G.acts){if(a.dead||hyp(a.x-E.hx,a.y-E.hy)>130)continue;a.lit=Math.max(a.lit||0,.4);a.litR=900;a.mapT=Math.max(a.mapT||0,.4);a.mapHeli=1;a.mapR=2200}}
   if(E.t<=0){if(E.k==='dark')for(const a of MS.G.acts)a.sonar=0;E.k=null;E.next=E.emp?1e9:rnd(45,75)}return}
- E.next-=dt;if(E.next<=0){const rv=Math.random();if(rv<.3){darkStart(24)}else if(rv<.65){const an=rnd(0,6.28);E.k='wind';E.t=4;E.vx=Math.cos(an)*70;E.vy=Math.sin(an)*70;alertT('ลมแรง · ทุกคนถูกพัด 4 วิ')}else{const l=Math.random()<.5;E.k='heli';E.t=9;E.hx=l?60:W-60;E.hy=rnd(250,H-250);E.vx=(l?1:-1)*(W-120)/9;E.vy=rnd(-60,60);alertT('เฮลิคอปเตอร์ส่องไฟ · ใครอยู่ในแสงจะถูกเปิดเผย');snd('heli',.8)}}}
-export function darkStart(t,why){if(!MS.G.ev)MS.G.ev={next:1e9,k:null,t:0,emp:1};const E=MS.G.ev;const was=E.k==='dark'?E.t:0;E.k='dark';E.t=Math.max(was,t);for(const a of MS.G.acts)if(!a.dead){a.sonar=1;a.snT=rnd(2,7)}snd('dark',1);alertT(why||'ไฟดับ! มองเห็นแคบลง · กด Sonar Pulse เพื่อสแกนหาศัตรู');feed('ไฟดับ '+t+' วิ · ทุกคนได้ Sonar Pulse 1 ครั้ง')}
+ E.next-=dt;if(E.next<=0){const rv=Math.random();if(rv<.3){darkStart(24)}else if(rv<.65){const an=rnd(0,6.28);E.k='wind';E.t=4;E.vx=Math.cos(an)*70;E.vy=Math.sin(an)*70;emit('alert','ลมแรง · ทุกคนถูกพัด 4 วิ')}else{const l=Math.random()<.5;E.k='heli';E.t=9;E.hx=l?60:W-60;E.hy=rnd(250,H-250);E.vx=(l?1:-1)*(W-120)/9;E.vy=rnd(-60,60);emit('alert','เฮลิคอปเตอร์ส่องไฟ · ใครอยู่ในแสงจะถูกเปิดเผย');emit('sound','heli',.8)}}}
+export function darkStart(t,why){if(!MS.G.ev)MS.G.ev={next:1e9,k:null,t:0,emp:1};const E=MS.G.ev;const was=E.k==='dark'?E.t:0;E.k='dark';E.t=Math.max(was,t);for(const a of MS.G.acts)if(!a.dead){a.sonar=1;a.snT=rnd(2,7)}emit('sound','dark',1);emit('alert',why||'ไฟดับ! มองเห็นแคบลง · กด Sonar Pulse เพื่อสแกนหาศัตรู');emit('feed','ไฟดับ '+t+' วิ · ทุกคนได้ Sonar Pulse 1 ครั้ง')}
 /* damage falloff: full damage up close, fades past effective range, bullets keep flying (weak) instead of vanishing */
 export function fallF(trav,b){const r=trav/Math.max(1,b.rng);let f;if(b.sg){f=r<=.5?1:r<=1?1-.5*((r-.5)/.5):Math.max(.12,.5-.38*((r-1)/.7))}else{f=r<=.55?1:r<=1?1-.35*((r-.55)/.45):Math.max(.2,.65-.45*((r-1)/1.6))}if(b.sn)f=Math.max(f,.55);return f}
 export function castRay(x,y,an,range,th){const c=Math.cos(an),s=Math.sin(an);let d=0;for(;d<range;d+=12){const px=x+c*d,py=y+s*d;if(inCover(px,py)||(!th&&smokeAt(px,py))){d=Math.max(0,d-6);break}}return Math.min(d,range)}
@@ -95,9 +87,9 @@ export function nvExposure(a){let e=a.flash>0?1:0;const N=MS.G.night;
  for(const f of MS.G.fire){const d=hyp(a.x-f.x,a.y-f.y);if(d<150)e=Math.max(e,.5*(1-d/150))}
  if(N){for(const s of N.sl)if(slOn(s)&&slHit(s,a.x,a.y))e=Math.max(e,.9);for(const l of N.L){if(!nOn(l)||l.tag==='exit')continue;const d=hyp(a.x-l.x,a.y-l.y);if(d<90)e=Math.max(e,.2*(1-d/90))}}
  return Math.min(1,e)}
-export function nightStep(dt){const N=MS.G.night;if(N.alarm){N.al=(N.al==null?0:N.al)-dt;if(N.al<=0){N.al=2.4;snd('alarm',.45,1000,620)}}N.t-=dt;const tick=N.t<=0;if(tick){N.t=NT.tick;for(const a of MS.G.acts)a.lv=a.dead?0:lightAt(a.x,a.y)}
+export function nightStep(dt){const N=MS.G.night;if(N.alarm){N.al=(N.al==null?0:N.al)-dt;if(N.al<=0){N.al=2.4;emit('sound','alarm',.45,1000,620)}}N.t-=dt;const tick=N.t<=0;if(tick){N.t=NT.tick;for(const a of MS.G.acts)a.lv=a.dead?0:lightAt(a.x,a.y)}
  for(const a of MS.G.acts){if(a.nvg>0&&!a.dead){const e=nvExposure(a);a.nvW=Math.max(Math.max(0,(a.nvW||0)-dt*NT.rec),e)}else if(a.nvW)a.nvW=Math.max(0,a.nvW-dt*NT.rec)}}
-export function nightLamp(c){MS.G.fx.push({x:c.x+6,y:c.y+6,t:.25,k:'spark'});snd('lamp',.8,c.x+6,c.y+6)}
+export function nightLamp(c){MS.G.fx.push({x:c.x+6,y:c.y+6,t:.25,k:'spark'});emit('sound','lamp',.8,c.x+6,c.y+6)}
 export function nightHoles(kx,L){const N=MS.G.night;for(const l of N.L){if(!nOn(l))continue;L(l.x,l.y,l.r,l.pulse?.8:.88)}
  for(const s of N.sl){if(!slOn(s))continue;const a=slAng(s),g=kx.createRadialGradient(s.x,s.y,20,s.x,s.y,NT.slLen);g.addColorStop(0,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,.35)');kx.fillStyle=g;kx.beginPath();kx.moveTo(s.x,s.y);kx.arc(s.x,s.y,NT.slLen,a-NT.slHalf,a+NT.slHalf);kx.closePath();kx.fill()}}
 export function traceTick(dt){
@@ -105,7 +97,7 @@ export function traceTick(dt){
  for(let i=MS.G.prints.length-1;i>=0;i--){MS.G.prints[i].t-=dt;if(MS.G.prints[i].t<=0)MS.G.prints.splice(i,1)}}
 /* visual leftovers and dropped guns */
 export function effectTick(dt){
- for(let i=MS.G.blood.length-1;i>=0;i--){const b=MS.G.blood[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.9;b.vy*=.9;b.l-=dt;if(b.l<=0){if(opt.blood){dctx.fillStyle='rgba(110,8,10,.5)';dctx.beginPath();dctx.arc(b.x,b.y,b.r,0,7);dctx.fill()}MS.G.blood.splice(i,1)}}
+ for(let i=MS.G.blood.length-1;i>=0;i--){const b=MS.G.blood[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.9;b.vy*=.9;b.l-=dt;if(b.l<=0){emit('blood:landed',b);MS.G.blood.splice(i,1)}}
  for(let i=MS.G.fx.length-1;i>=0;i--){MS.G.fx[i].t-=dt;if(MS.G.fx[i].t<=0)MS.G.fx.splice(i,1)}
  for(let i=MS.G.flashes.length-1;i>=0;i--){MS.G.flashes[i].t-=dt;if(MS.G.flashes[i].t<=0)MS.G.flashes.splice(i,1)}
  for(let i=MS.G.drops.length-1;i>=0;i--){MS.G.drops[i].life-=dt;if(MS.G.drops[i].life<=0)MS.G.drops.splice(i,1)}}

@@ -2,7 +2,7 @@
 
 First measured at commit ec28d2d (2026-12-22); updated the same day after step 1.
 
-**Status: step 1 of 6 done. The Phaser build no longer loads the extracted legacy simulation. The old engine is still the production default.**
+**Status: steps 1 and 2 of 6 done. The Phaser build no longer loads the extracted legacy simulation. The old engine is still the production default.**
 
 What step 1 changed: see `REALISM_PHASER_NATIVE_ARCHITECTURE.md`. In the table below, "Legacy" now means *the rules were moved unchanged into the named module of `realism/native/`, and still need the native work in the last column*.
 
@@ -43,7 +43,7 @@ Duplicated today: HUD, touch (old DOM buttons behind `?tc=dom`), pause/end menu,
 Each step must keep seeded matches identical to the old build, frame by frame, before the next starts.
 
 1. **State and modules. DONE.** One `MatchState` object holds the 44 changing values; constants are exported from their modules. The simulation generator is retired.
-2. **World, Destruction, Objective.** Fewest links to the rest.
+2. **World, Destruction, Objective. DONE.** These modules have no page, canvas or sound access; they announce through `events.js`. Drawing moved to `DecalPainter.js`, the objective display and buy menu to `ObjectiveHud.js`. Checked again: 80 / 80 and 41 / 41 identical.
 3. **Weapon, Projectile, Combat, Equipment.** `update` is already split into 19 ordered steps.
 4. **AI**, then **Input** and **Progression**.
 5. **HUD, menus, audio** become default in the Phaser build.

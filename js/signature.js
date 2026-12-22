@@ -1,7 +1,7 @@
 
 /* ---------- ✨ signature mechanics: one per Brawl character ---------- */
 (function(){
-const R=Math.random,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),T=()=>BR.time;
+const R=()=>Math.random(),D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),T=()=>BR.time;
 const live=f=>f&&f.hp>0&&!f.bench&&!f.off;
 const foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e)),pals=f=>BR.f.filter(e=>e.s===f.s&&live(e));
 const near=(f,L,r)=>L.filter(e=>D(e,f)<r);

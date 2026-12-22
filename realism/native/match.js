@@ -1,4 +1,6 @@
 /* Realism native simulation. Match lifecycle and the frame loop. */
+import { decorMap } from './DecalPainter.js';
+import { modeHud } from './ObjectiveHud.js';
 import { MS } from './state.js';
 import { roleAssign } from './AISystem.js';
 import { hurt } from './CombatSystem.js';
@@ -6,13 +8,13 @@ import { tempCoverTick } from './DestructionSystem.js';
 import { crateTick, decoyTick, dropCrate, foes, intelTick, pickKS, scheduleTick, turretTick, useStreak } from './EquipmentSystem.js';
 import { feed, hud, showPerks } from './HudSystem.js';
 import { controlTick } from './InputSystem.js';
-import { buyStart, modeHud, modeInit, objTick } from './ObjectiveSystem.js';
+import { buyStart, modeInit, objTick } from './ObjectiveSystem.js';
 import { actorTick, equip, mkActor, spawnPos, updCam } from './PlayerSystem.js';
 import { endMatch } from './ProgressionSystem.js';
 import { bulletTick, grenadeTick, hazardTick, mineTick } from './ProjectileSystem.js';
 import { snd } from './SoundSystem.js';
 import { casClear, casTick, gun } from './WeaponSystem.js';
-import { decorMap, effectTick, envStart, loadMap, nightStep, traceTick } from './WorldSystem.js';
+import { effectTick, envStart, loadMap, nightStep, traceTick } from './WorldSystem.js';
 import { DEVON, ENV, H, KS, VAR, W, WH, cam, cv, dark, dctx, fogC, opt } from './data.js';
 import { $, K, PICK, clamp, firstWp, rnd } from './util.js';
 

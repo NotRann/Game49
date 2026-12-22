@@ -1,6 +1,6 @@
 # Realism: native simulation architecture
 
-Step 1 of 6 (2026-12-22). **Implemented, tested in emulated Chromium. Not production default.**
+Steps 1 and 2 of 6 (2026-12-22). **Implemented, tested in emulated Chromium. Not production default.**
 
 `realism/play.html` loads `realism/native/index.js`. `realism/sim/legacy_sim.js` is deleted, and nothing generates gameplay code any more: the files in `realism/native/` are the source and are edited directly.
 
@@ -8,6 +8,8 @@ Step 1 of 6 (2026-12-22). **Implemented, tested in emulated Chromium. Not produc
 |---|---|
 | `state.js` | `MS`, the one shared object with all changing match state (`MS.G` is the running match) |
 | `data.js` | static tables, canvases, starting values |
+| `events.js` | announcements from rule systems to sound, HUD and painters, delivered at once and in order |
+| `DecalPainter`, `ObjectiveHud` | what World, Destruction and Objective used to draw themselves |
 | `match.js` | new match, start, the frame loop |
 | `PlayerSystem` | actors, equipment, spawning, movement, vision |
 | `WeaponSystem` | guns, firing, recoil, reload, casings |
@@ -33,7 +35,7 @@ The old 9 KB `update()` is now 19 named steps called in a fixed order from `matc
 ## Checks
 | Check | Result |
 |---|---|
-| `check_native.mjs`: every name and import resolves | 18 modules, 0 problems |
+| `check_native.mjs`: every name and import resolves | 21 modules, 0 problems |
 | `map_sweep.py 30 11 3 all`: 10 maps x 8 modes, every frame against the old engine | 80 / 80 identical |
 | `map_sweep.py 30 9 3 vars`: all variants | 41 / 41 identical |
 | `mobile_input_test.py` | 54 / 54 |

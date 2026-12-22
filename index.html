@@ -1049,9 +1049,9 @@ body.hd-red::before{content:'';position:fixed;inset:0;pointer-events:none;z-inde
 
 </div>
 
-<script src="js/core.js?v=8b966d41"></script>
+<script src="js/core.js?v=dff3894a"></script>
 <script src="js/football.js?v=b3160e10"></script>
-<script src="js/agent.js?v=a874d7a2"></script>
+<script src="js/agent.js?v=22dec"></script>
 <script>
 const PLN_SKIP=['อมลิน พิชญังกูร','ศศิกานต์ แหวนสัมฤทธิ์'];let AML_Q=1.25,SSK_D=150;
 try{const AM=RGP.find(p=>p.name===PLN_SKIP[0]),SS=RGP.find(p=>p.name===PLN_SKIP[1]);
@@ -1339,7 +1339,7 @@ function secValue(){try{const pool=SECRET.concat([typeof FARM!=='undefined'?FARM
     const t=(p.cxS?5.8:5.6)+(p.ov-lo)/span*.4,d=t-p.ov;p.s=p.s.map(v=>Math.round(Math.min(6.5,v+d)*10)/10);p.ov=Math.round(p.s.reduce((a,b)=>a+b,0)/5*100)/100;p._sv=1})}catch(e){console.warn('secValue',e)}}
 secValue();addEventListener('load',()=>{secValue();try{render()}catch(e){}});
 </script>
-<script src="js/signature.js?v=b9cdd9ee"></script>
+<script src="js/signature.js?v=22dec"></script>
 <style>
 .sig-fw{position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:inherit}
 .sig-night{background:rgba(3,3,12,.82);animation:sigF 5s ease forwards}
@@ -1394,10 +1394,10 @@ window.auraDraw=function(B,x){if(B.sim)return;const t=B.time,lite=document.body.
 .thumb.aura-t .tn{box-shadow:inset 0 -2px 0 var(--aura)}
 body.perf .card.aura{box-shadow:0 0 0 3px var(--aura)}
 </style>
-<script src="js/var11b.js?v=b82b381e"></script>
+<script src="js/var11b.js?v=22dec"></script>
 <script>
 /* 📉 stock guy (8 Dec) */
-try{(function(){const R=Math.random,T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off,foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e));
+try{(function(){const R=()=>Math.random(),T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off,foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e));
 const n='นักเทรด ทศธรรมรังสี',real='ทศธรรมรังสี รัตนเสถียร';
 const P={i:RGP.length,name:n,s:[4.6,3.4,3.6,4.2,4.6],rar:3,secret:true,cat:'ลับ',real,img:'img/x39.jpg?v=1',notes:{pros:['อ่านกราฟได้ทุกแท่งเทียน','ตัดสินใจไวเวลาตลาดแตก'],cons:['ขายหมูทุกครั้ง','เสื้อเปื้อนกาแฟตอนตลาดร่วง']}};P.ov=Math.round(P.s.reduce((a,b)=>a+b,0)/5*100)/100;
 RGP.push(P);SECRET.push(P);
@@ -1420,7 +1420,7 @@ const _d=brDmg;brDmg=function(src,tgt,amt,kind,o){try{if(src&&tgt&&src.s!==tgt.s
 </script>
 <script>
 /* 🩺 surgeon (8 Dec) */
-try{(function(){const R=Math.random,T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off,foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e)),pals=f=>BR.f.filter(e=>e.s===f.s&&live(e));
+try{(function(){const R=()=>Math.random(),T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off,foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e)),pals=f=>BR.f.filter(e=>e.s===f.s&&live(e));
 const n='ศัลยแพทย์ พีรภาพ',real='พีรภาพ เข็มทอง';
 const P={i:RGP.length,name:n,s:[4.8,3.8,3.8,4.0,4.6],rar:3,secret:true,cat:'ลับ',real,img:'img/x40.jpg?v=1',notes:{pros:['มือนิ่งที่สุดในห้องผ่าตัด','เย็บแผลสวยเป็นระเบียบ'],cons:['ยืนผ่าตัดจนลืมกินข้าว','แว่นฝ้าเพราะหน้ากาก']}};P.ov=Math.round(P.s.reduce((a,b)=>a+b,0)/5*100)/100;
 RGP.push(P);SECRET.push(P);
@@ -1682,8 +1682,9 @@ setTimeout(argBrawl,4000);document.addEventListener('visibilitychange',()=>{if(!
  const el=document.getElementById('liveV');const draw=()=>{let L=[];try{L=r.peers()||[]}catch(e){}const n=Math.max(1,L.filter(p=>!p.kind||p.kind!=='agent').length);el.textContent='🟢 '+n+' คนกำลังดูอยู่';el.hidden=false};
  try{r.presence&&r.presence({w:1})}catch(e){}r.onPeers(draw,()=>{el.hidden=true});draw()}catch(e){}})();
 </script>
-<script src="v27.js?v=25"></script>
-<script src="js/var12.js?v=1"></script>
+<script src="v27.js?v=26"></script>
+<script src="js/var12.js?v=2"></script>
+<script src="js/brsig_tune.js?v=1"></script><script src="js/brsig.js?v=1"></script>
 <script src="tcg.js?v=13"></script>
 <script src="pass.js?v=5"></script><script src="cos.js?v=2"></script><script src="title.js?v=19"></script><script src="home.js?v=22"></script>
 <script src="nh.js?v=22"></script>
@@ -1691,7 +1692,7 @@ setTimeout(argBrawl,4000);document.addEventListener('visibilitychange',()=>{if(!
 <script src="npk.js?v=4"></script>
 <script src="dz_lines.js?v=1"></script><script src="dz_bio.js?v=2"></script><script src="dz_bio2.js?v=1"></script><script src="dz_long.js?v=1"></script><script src="dz_kit.js?v=1"></script>
 <script src="beta.js?v=5"></script><script src="dz_lead.js?v=1"></script><script src="squad.js?v=7"></script><script src="dossier.js?v=36"></script><script src="dz_addendum.js?v=1"></script><script src="dz_folder2.js?v=6"></script><script src="dz_extra.js?v=2"></script>
-<script src="audio.js?v=14"></script><script src="settings.js?v=6"></script><script src="manual.js?v=1"></script><script src="perk_insignia.js?v=1"></script><script src="brx_data.js?v=13"></script><script src="realism_maps.js?v=1"></script><script src="js/charselect.js?v=6"></script><script src="brx.js?v=47"></script><script src="brx_modes.js?v=9"></script><script src="opx_data.js?v=11"></script><script src="opx.js?v=17"></script><link rel="stylesheet" href="ui.css?v=1"><script>(function(){var b=document.getElementById("g49boot");if(!b)return;var go=function(){b.style.opacity="0";setTimeout(function(){b.remove()},400)};if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){setTimeout(go,60)});else setTimeout(go,60)})()</script>
+<script src="audio.js?v=14"></script><script src="settings.js?v=6"></script><script src="manual.js?v=1"></script><script src="perk_insignia.js?v=1"></script><script src="brx_data.js?v=13"></script><script src="realism_maps.js?v=1"></script><script src="js/charselect.js?v=6"></script><script src="brx.js?v=48"></script><script src="brx_modes.js?v=9"></script><script src="opx_data.js?v=11"></script><script src="opx.js?v=17"></script><link rel="stylesheet" href="ui.css?v=1"><script>(function(){var b=document.getElementById("g49boot");if(!b)return;var go=function(){b.style.opacity="0";setTimeout(function(){b.remove()},400)};if(document.readyState==="loading")addEventListener("DOMContentLoaded",function(){setTimeout(go,60)});else setTimeout(go,60)})()</script>
 <script src="js/brtac.js?v=2"></script>
 <script src="js/hudkit.js?v=3"></script>
 <script src="js/brlink.js?v=1"></script>

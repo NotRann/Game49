@@ -1,7 +1,7 @@
 /* Realism native simulation. HudSystem. */
+import { objHud } from './ObjectiveHud.js';
 import { MS } from './state.js';
 import { autoTreat, startUse } from './CombatSystem.js';
-import { objHud } from './ObjectiveSystem.js';
 import { has } from './PlayerSystem.js';
 import { bloomOf, gun } from './WeaponSystem.js';
 import { ENV, FU, HB, HUDP, IC, KS, LE, MEDN, MEDORD, MEDS, PERKS, TA, TOUCH, UNL, W, WH, cam, ctx, cv, hyp, keys, mouse, opt, xh } from './data.js';

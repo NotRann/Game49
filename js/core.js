@@ -1434,7 +1434,7 @@ function brSynApply(B){if(!(B.n>1))return;B.syn=[[],[]];for(const s of [0,1]){co
     if(y.k==='ctrl')B.f.filter(f=>f.s!==s).forEach(f=>f.synVul=(f.synVul||0)+(a?.15:.08));if(y.k==='trap')B.f.filter(f=>f.s!==s).forEach(f=>f.sp=(f.sp||1)*(a?.85:.92));if(y.k==='team'&&y.T.vul)B.f.filter(f=>f.s!==s).forEach(f=>f.synVul=(f.synVul||0)+y.T.vul)}}}
 function brSynChips(ps){const L=brSynList(ps);return L.length?`<div class="syn-row">${L.map(y=>`<span class="syn-chip"><b>${y.ic} ${esc(y.n)}</b> ${esc(y.d)}</span>`).join('')}</div>`:'<div class="syn-row"><span class="syn-chip off">ยังไม่มีซินเนอร์จี · มีคลาสเดียวกัน 2 คนขึ้นไปเพื่อรับโบนัส</span></div>'}
 function brTeamIntro(ids){const n=ids.length/2,P=ids.map(i=>RGP[i]);arRound.textContent='🗳️ VS';
-  const card=(p,s)=>{const k=brKit(p);return `<div class="btc s${s}"><img src="${p.img}" alt=""><div><b>${esc(pkN(p))}</b><small class="t">${k.t} · ❤️ ${brHP(p)}</small><small>🗡️ ${k.wp.ic} ${esc(k.wp.n)} · <em>${BR_WK[k.wp.k]}</em></small><small>✨ ${k.ab.ic} ${esc(k.ab.n)} · 💥 ${k.ul.ic} ${esc(k.ul.n)}</small></div></div>`};
+  const card=(p,s)=>{const k=brKit(p);return `<div class="btc s${s}"><img src="${p.img}" alt=""><div><b>${esc(pkN(p))}</b><small class="t">${k.t} · ❤️ ${brHP(p)}</small><small>🗡️ ${k.wp.ic} ${esc(k.wp.n)} · <em>${window.brWkN?brWkN(k.wp):BR_WK[k.wp.k]}</em></small><small>✨ ${k.ab.ic} ${esc(k.ab.n)} · 💥 ${k.ul.ic} ${esc(k.ul.n)}</small></div></div>`};
   const tot=s=>P.slice(s*n,s*n+n).reduce((a,p)=>a+brHP(p),0),riv=!!brRivPairOf(ids.slice(0,n).map(i=>RGP[i].name),ids.slice(n).map(i=>RGP[i].name));
   simScr(`<p class="ar-h">${n}v${n} ปะทะทีม</p>
    <div class="btm"><div class="btm-h s0">🟡 ทีมเหลือง <small>❤️ ${tot(0)}</small></div>${brSynChips(P.slice(0,n))}${P.slice(0,n).map(p=>card(p,0)).join('')}
@@ -1451,7 +1451,7 @@ function brIntro(ids){if(ids.length>2)return brTeamIntro(ids);const P=ids.map(i=
    <div class="ac-btns" style="margin:6px 0 0"><button data-v="spT" class="${SUP_ON?'on':''}">🤝 ซัพพอร์ต: ${SUP_ON?'เปิด':'ปิด'}</button>${window.MAN?MAN.introBtns():''}</div>${window.MAN?MAN.introNote():''}${SUP_ON?`<div class="ar-row" style="gap:6px;margin:6px 0">${supBtn(0,ids)}${supBtn(1,ids)}</div>`:''}
    <div class="bv-tab">
     ${row('❤️ HP',(k,i)=>`<b>${brHP(P[i])}</b>${k.sp&&k.sp!==1?` · 💨×${k.sp}`:''}`)}
-    ${row('🗡️ อาวุธ',k=>`<b>${k.wp.ic} ${esc(k.wp.n)}</b><em>${BR_WK[k.wp.k]}</em><small>${brWpD(k.wp)}</small>`)}
+    ${row('🗡️ อาวุธ',k=>`<b>${k.wp.ic} ${esc(k.wp.n)}</b><em>${window.brWkN?brWkN(k.wp):BR_WK[k.wp.k]}</em><small>${brWpD(k.wp)}</small>`)}
     ${row('✨ สกิล',k=>`<b>${k.ab.ic} ${esc(k.ab.n)}</b><em>ทุก ${k.ab.cd}s</em><small>${(k.ab.d||brED(k.ab.e))}</small>`)}
     ${(()=>{const r=brRivPairOf([P[0].name],[P[1].name]);if(!r)return '';const ab=i=>{const d=P[i].name===r[0]?r[2]:r[3];return d?`<b>${d.ic} ${esc(d.n)}</b><em>ทุก 7s</em><small>${brED(d.e)}</small>`:'<small>สกิลเร็วขึ้น 30% · แรงขึ้น 1.5 เท่า</small>'};return `<div class="bvr"><div class="bvl" style="background:#7f1d1d;color:#facc15">⚠️ คู่ปรับ! ดาเมจทั้งคู่ ×1.5 · ท่าคู่ปรับ</div><div class="bvc s0">${ab(0)}</div><div class="bvc s1">${ab(1)}</div></div>`})()}
     ${(()=>{const r=brFriendPairOf([P[0].name],[P[1].name]);if(!r)return '';const d=i=>{const x=P[i].name===r[0]?r[2]:r[3];return `<b>${x.ic} ${esc(x.n)}</b><small>${esc(x.d)}</small>`};return row('🤝 เพื่อนซี้',(k,i)=>d(i))})()}

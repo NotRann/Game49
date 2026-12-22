@@ -310,7 +310,7 @@ function baHitBlock(X,b,nb){const dd=X.fire>0?9:Math.max(1,Math.round((X.dmg-.2)
 function baBoss(X){const B={x:BA_W/2,y:62,r:36};return B}
 function baBossHit(X,dmg){if(X.mode==='end')return;if(X.bvul>0)dmg*=1.5;if(X.pow>0)dmg*=1.6;if(X.ctrN>0){X.ctrN--;dmg*=2}if(X.kenpo>0){X.balls.forEach(b=>{b.vx*=1.25;b.vy*=1.25});X.fx.push({x:BA_W/2,y:90,t:'🥋 สวน!',l:.8})}X.bhp-=dmg;X.ult=Math.min(100,X.ult+6);X.fx.push({x:BA_W/2+(Math.random()-.5)*40,y:70,t:'-'+dmg.toFixed(1),l:.7});if(X.sleep>0){X.sleep=0;X.fx.push({x:BA_W/2,y:40,t:'😳 ตื่น!',l:1})}snd('boom');
   const ph=X.bhp<X.bmx*.33?3:X.bhp<X.bmx*.66?2:1;if(ph>X.phase){X.phase=ph;baRows(X,2+ph,ph);X.fx.push({x:BA_W/2,y:BA_H/2,t:`👹 เฟส ${ph}`,l:1.4,big:1})}if(X.bhp<=0){X.st='win';baEnd(X,true)}}
-function baBossAct(X){const k=X.D.k,P=X.phase,rnd=Math.random;X.fx.push({x:BA_W/2,y:28,t:X.D.ic,l:.8});
+function baBossAct(X){const k=X.D.k,P=X.phase,rnd=()=>Math.random();X.fx.push({x:BA_W/2,y:28,t:X.D.ic,l:.8});
   if(k==='paper'){if(X.blocks.reduce((m,b)=>Math.max(m,b.r),-1)<4+P)baRows(X,1,P)}
   else if(k==='sleep')X.sleep=5;
   else if(k==='bomb')for(let i=0;i<1+P;i++)X.hazards.push({x:30+rnd()*(BA_W-60),y:100,vy:110+P*25,k:'bomb'});

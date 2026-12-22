@@ -1,7 +1,7 @@
 
 /* 🎬 eleven more secret variants (7 Dec) — each with a kit nobody else has */
 try{(function(){
-const R=Math.random,T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off;
+const R=()=>Math.random(),T=()=>BR.time,D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),live=f=>f&&f.hp>0&&!f.bench&&!f.off;
 const foes=f=>BR.f.filter(e=>e.s!==f.s&&live(e)),pals=f=>BR.f.filter(e=>e.s===f.s&&live(e)),near=(o,L,r)=>L.filter(e=>D(e,o)<r);
 const pop=(f,t,c='#fde68a',z=15)=>brPop(f.x,f.y-f.r-30,t,c,z),cl=v=>Math.max(30,Math.min(BR_W-30,v));
 const V=[
