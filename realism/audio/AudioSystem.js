@@ -16,7 +16,7 @@ const META = {
   hurt: [3, 'u', 0], hb: [3, 'u', 0], kill: [3, 'u', 0], hit: [3, 'u', 30], head: [3, 'u', 30], buy: [3, 'u', 0], click: [3, 'u', 30], ring: [3, 'u', 0], wink: [3, 'u', 0], dark: [3, 'u', 0],
   boom: [2, 'w', 0], flashb: [2, 'w', 0], shot: [2, 'g', 8], sil: [2, 'g', 8], whiz: [2, 'w', 40], heli: [2, 'w', 0], crash: [2, 'w', 60], smoke: [2, 'w', 0], pin: [2, 'w', 0],
   rlout: [1, 'g', 0], rlin: [1, 'g', 0], bolt: [1, 'g', 0], pump: [1, 'g', 0], swap: [1, 'g', 0], rl1: [1, 'g', 0], rl2: [1, 'g', 0], shell: [1, 'g', 25],
-  ric: [0, 'w', 70], imp: [0, 'w', 45], step: [0, 'w', 55],
+  glass: [1, 'w', 30], lamp: [1, 'w', 40], pwr: [2, 'w', 0], alarm: [1, 'w', 0], ric: [0, 'w', 70], imp: [0, 'w', 45], step: [0, 'w', 55],
 };
 export function mkRng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 function noiseBuf(c, rng) { const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = rng() * 2 - 1; return b; }
@@ -58,6 +58,10 @@ export function recipe(k, kind, cls, t, o, lite) {
     case 'whiz': nz(t, .22, 'bandpass', 2600, 4, .6, o, 1); return .25;
     case 'hb': tn(t, 70, 45, .12, .9, o); tn(t, 65, 40, .14, .7, o, 'sine', .2); return .4;
     case 'ring': tn(t, 3400, 3300, 1.8, .2, o, 'sine'); return 1.9;
+    case 'glass': nz(t, .05, 'highpass', 5200, 1, .8, o); tn(t, 4200, 2600, .12, .18, o, 'sine', .01); tn(t, 5600, 3300, .1, .14, o, 'sine', .04); nz(t, .18, 'highpass', 3800, .8, .35, o, 1.3, .03); return .3;
+    case 'lamp': nz(t, .03, 'highpass', 4000, 1, .8, o); tn(t, 2200, 500, .08, .3, o, 'square'); nz(t, .12, 'bandpass', 3000, 2, .3, o, 1, .03); return .2;
+    case 'pwr': tn(t, 260, 28, 1.1, .7, o, 'sawtooth'); nz(t, .9, 'lowpass', 400, .8, .6, o, .6); nz(t, .04, 'highpass', 3000, 1, .9, o); return 1.2;
+    case 'alarm': tn(t, 880, 880, .22, .3, o, 'square'); tn(t, 660, 660, .22, .3, o, 'square', .26); return .5;
     case 'head': nz(t, .04, 'highpass', 2400, 1, .8, o); tn(t, 900, 500, .12, .3, o, 'triangle'); return .15;
     /* surface impacts: cls = cover material */
     case 'imp': switch (cls) {
