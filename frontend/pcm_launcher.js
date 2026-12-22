@@ -15,16 +15,22 @@ const engines=PCM.engines={
  list:()=>REG.slice(),get:id=>REG.find(e=>e.id===id)};
 
 /* ---------- lifecycle ---------- */
-const L={state:'idle',cur:null,t0:0,seen:false,miss:0,timer:0,hooks:{out:()=>Promise.resolve(),back:()=>{},error:()=>{}}};
+const L={state:'idle',cur:null,t0:0,seen:false,miss:0,timer:0,hooks:{out:()=>Promise.resolve(),back:()=>{},error:()=>{},cover:()=>{}},mo:null,gt:0};
 const vis=el=>!!el&&el.isConnected&&!el.hidden&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden';
 /* is any engine UI (or an existing overlay we hand off to) on screen? */
 const inEngine=()=>vis(document.getElementById('arena'))||!!document.getElementById('oph')||!!document.getElementById('rlm-fr')||document.body.classList.contains('tcg-open')||
  !!document.getElementById('g49bp')||!!document.getElementById('g49set')||!!document.querySelector('[data-pcm-engine]');
 
-function stopWatch(){clearInterval(L.timer);L.timer=0}
+function stopWatch(){clearInterval(L.timer);L.timer=0;if(L.mo){L.mo.disconnect();L.mo=null}clearTimeout(L.gt);L.gt=0}
 function restore(kind,info){stopWatch();const was=L.cur;L.state='idle';L.cur=null;L.seen=false;L.miss=0;
  try{kind==='error'?L.hooks.error(info,was):L.hooks.back(info,was)}catch(e){console.warn('pcm restore',e)}}
 function watch(){stopWatch();L.t0=Date.now();L.seen=false;L.miss=0;
+ /* instant path: the observer runs before the next paint, so the page underneath never shows between an engine closing and the HQ returning.
+    `gone` covers the screen at once; 90 ms later the HQ is restored if the engine UI is really gone (not just swapping overlays). */
+ const gone=()=>{if(L.state!=='active')return;if(inEngine()){L.seen=true;L.miss=0;return}if(!L.seen||L.gt)return;try{L.hooks.cover(true)}catch(e){}
+  L.gt=setTimeout(()=>{L.gt=0;if(L.state!=='active')return;if(inEngine())try{L.hooks.cover(false)}catch(e){}else restore('back',{reason:'closed'})},90)};
+ try{L.mo=new MutationObserver(gone);L.mo.observe(document.body,{childList:true,attributes:true,attributeFilter:['class']});const a=document.getElementById('arena');a&&L.mo.observe(a,{attributes:true,attributeFilter:['hidden','class','style']})}catch(e){}
+ gone();
  L.timer=setInterval(()=>{if(L.state!=='active'){stopWatch();return}
   if(inEngine()){L.seen=true;L.miss=0;return}
   L.miss++;
@@ -64,7 +70,7 @@ engines.register({id:'realism',displayName:'REALISM',accent:'#9db39c',art:'img/m
  capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
  featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','NVG + แผนที่กลางคืน 5 สภาพแสง','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
  entryPoint:'realism.html?v=27',
- briefing:[{k:'MODES',v:'8 · TDM FFA S&D DOM HP KC GG LS'},{k:'MAPS',v:'6 · รวมด่านกลางคืน'},{k:'NIGHT',v:'Standard · Blackout · Emergency · Searchlight · Combat Damaged'},{k:'RUNTIME',v:'Legacy canvas (production) · Phaser = ทดสอบเท่านั้น'}],
+ briefing:[{k:'MODES',v:'8 · TDM FFA S&D DOM HP KC GG LS'},{k:'MAPS',v:'5 สนาม · รวมด่านกลางคืน'},{k:'NIGHT',v:'Standard · Blackout · Emergency · Searchlight · Combat Damaged'},{k:'RUNTIME',v:'Legacy canvas (production) · Phaser = ทดสอบเท่านั้น'}],
  async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
  summary:()=>{const o=S.safe(()=>OPS.state(),null);return o?{line:'Rank '+OPS.rankOf(o.xp||0).r}:{}},
@@ -98,6 +104,6 @@ engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img
  summary:()=>{const n=q6Progress();return{line:n?'Q6 · '+n+'/15 ภารกิจ':''}},
  actions:[
   {id:'story',label:'Story',sub:'ทุกเรื่อง · เล่นต่อ',run:()=>{NH.story()}},
-  {id:'q6',label:'Q6',sub:'BETA · เซฟแยก',live:()=>{const n=q6Progress();return n?n+'/15 ภารกิจ · เล่นต่อ':'BETA · เริ่มใหม่'},
+  {id:'q6',navigates:true,label:'Q6',sub:'BETA · เซฟแยก',live:()=>{const n=q6Progress();return n?n+'/15 ภารกิจ · เล่นต่อ':'BETA · เริ่มใหม่'},
    run:()=>{location.href='q6/index.html';return{navigates:true}}}]});
 })();

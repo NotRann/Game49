@@ -16,7 +16,7 @@ const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!doc
 const SECS=[
  {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign — เลือกแล้วลุยเลย',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
  {k:'campaign',n:'CAMPAIGN',th:'เนื้อเรื่อง',d:'เล่นต่อจากเซฟเดิม · Kardia · ด้ายสุดท้าย · หมึกสุดท้าย · Q6',ok:()=>!!PCM.engines.get('campaign'),run:()=>openPlay('campaign')},
- {k:'operators',n:'OPERATORS',th:'ตัวละคร',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',ok:()=>true,run:()=>{ensureStarted();hide(true)}},
+ {k:'operators',n:'OPERATORS',th:'ตัวละคร',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
  {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ชุดอาวุธ อุปกรณ์ คาโม ของปฏิบัติการ 49',ok:()=>!!(window.OPS&&OPS.open&&window.NH),run:()=>PCM.launcher.launch('realism','arsenal')},
  {k:'progress',n:'PROGRESSION',th:'ซีซันพาส',d:'เส้นทางรางวัลของซีซัน',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
  {k:'challenges',n:'CHALLENGES',th:'ภารกิจ',d:'ภารกิจรายวัน · รายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.G49BP&&G49BP.open),run:()=>PCM.launcher.handoff('challenges','CHALLENGES',()=>G49BP.open(1))},
@@ -31,11 +31,29 @@ const SEC2=[
    Menu highlight and the PLAY view are addressable and Back closes PLAY; overlays owned by other modules (settings, season pass…) are not
    re-opened from a bare URL — only the section is selected, so a shared link never launches an engine by itself. ---- */
 const routeOf=()=>{const k=new URLSearchParams(location.search).get('hq')||'';return /^[a-z]+$/.test(k)?k:''};
-function setRoute(k,push){try{const u=new URL(location.href);if(u.searchParams.get('hq')===k&&!push)return;u.searchParams.set('hq',k);history[push?'pushState':'replaceState']({pcm:1,play:push?1:0},'',u.pathname+u.search+u.hash)}catch(e){}}
+const depth=()=>(history.state&&history.state.pcm&&history.state.d)||0;
+function setRoute(k,push){try{const u=new URL(location.href);if(u.searchParams.get('hq')===k&&!push)return;u.searchParams.set('hq',k);history[push?'pushState':'replaceState']({pcm:1,play:push?1:0,d:push?depth()+1:depth()},'',u.pathname+u.search+u.hash)}catch(e){}}
 function applyRoute(){const k=routeOf();if(!R||!k)return false;const L=secs(),i=L.findIndex(x=>x.k===k);if(i<0)return false;
  if(k==='play'||k==='campaign'){if(view!=='play')openPlay(k==='campaign'?'campaign':undefined,true);else if(k==='campaign'){const c=R.querySelector('.pc[data-e="campaign"]');c&&c.dispatchEvent(new Event('focusin'))}}
  else{if(view==='play')closePlay(true);pick(i,true)}return true}
-window.addEventListener('popstate',()=>{if(!R||R.querySelector('.hq-int:not(.out)'))return;const wantPlay=!!(history.state&&history.state.play);if(view==='play'&&!wantPlay){closePlay(true);const k=routeOf(),L=secs(),i=L.findIndex(x=>x.k===k);if(i>=0)pick(i,true);return}applyRoute()||(view==='play'&&closePlay(true))});
+/* ---- browser / phone back ----
+   Opening anything from HQ adds one history step ("away"). Back then closes one level of whatever is open, exactly like its own ‹ / ✕ button,
+   and lands on the main menu — never outside the site and never on the page underneath. A running match is not killed by a stray back swipe. */
+function pushAway(){try{history.pushState({pcm:1,away:1,d:depth()+1},'')}catch(e){}}
+let rewinding=false;
+function rewind(){const n=depth();if(n>0){rewinding=true;try{history.go(-n)}catch(e){}setTimeout(()=>{rewinding=false},700)}}
+const shown=e=>!!e&&e.getClientRects().length>0;
+function inMatch(){if(document.getElementById('rlm-fr'))return true;const b=G('BR'),f=G('FB');return !!(b&&!b.over&&!b.dead&&document.querySelector('#arena:not([hidden]) canvas'))||!!(f&&!f.over&&document.querySelector('#arena:not([hidden]) canvas'))}
+function stepBack(){for(const q of ['#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#oph .o-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
+window.addEventListener('popstate',()=>{
+ if(rewinding){rewinding=false;if(R&&view==='menu'){const L=secs();L[sel]&&setRoute(L[sel].k)}return}
+ if(!R){if(PCM.launcher.state==='idle'){show({quick:true});return}      /* character app → main menu */
+  if(!inMatch())stepBack();if(PCM.launcher.inEngine())pushAway();return}
+ if(R.querySelector('.hq-int:not(.out)'))return;const wantPlay=!!(history.state&&history.state.play);
+ if(wantPlay){applyRoute();return}
+ if(view==='play')closePlay(true);const k=routeOf(),L=secs(),i=L.findIndex(x=>x.k===k);if(i>=0)pick(i,true)});
+/* page restored from the back/forward cache (e.g. back from Q6): scripts resume with HQ hidden, so bring it back */
+window.addEventListener('pageshow',e=>{if(e.persisted){PCM.launcher.returnToHQ();if(!R)show({quick:true})}});
 /* ---- DOM ---- */
 let R=null,stage=null,sel=0,view='menu',playFocus=null,introT=[],kd=null,busy=false,curtain=null;
 const reduced=()=>S.gfx.reduced();
@@ -153,9 +171,10 @@ function stageFallback(){if(stage)stage.style.backgroundImage="linear-gradient(#
 function introMode(){const pref=S.LS('g49intro'),seen=S.LS('pcmHqSeen');
  if(pref==='skip')return'none';if(!seen)return'full';if(pref==='always')return'full';if(pref==='daily')return seen!==today()?'full':'quick';return'quick'}
 function clearIntro(){introT.forEach(clearTimeout);introT=[]}
+let returning=false;   /* coming back from a section: always the main menu, never a re-opened sub-view */
 function finishIntro(){clearIntro();const I=R&&R.querySelector('.hq-int');S.SS('pcmHqSeen',today());S.audio.ambience(false);
  R.classList.add('on','ui');if(I){I.classList.add('out');setTimeout(()=>I.remove(),reduced()?10:1200)}
- view='menu';S.nav.go('hq');if(!applyRoute()){const L=secs();L[sel]&&setRoute(L[sel].k)}}
+ view='menu';S.nav.go('hq');if(returning){returning=false;const k=routeOf(),L=secs(),i=L.findIndex(x=>x.k===k);if(i>=0)pick(i,true)}else if(!applyRoute()){const L=secs();L[sel]&&setRoute(L[sel].k)}}
 function runIntro(mode){
  if(mode==='none'||mode==='quick'||reduced()){R.classList.add(mode==='quick'?'quick':'q');requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.add('on');introT.push(setTimeout(finishIntro,reduced()?60:(mode==='none'?30:380)))}));return}
  const I=document.createElement('div');I.className='hq-int';I.innerHTML=`<div class="hq-lk" id="il"><span>PCM</span><em>GAME</em></div><div class="hq-rule" id="ir"></div><div class="hq-sub" id="is">FOR PCM · BY PCM</div><button class="hq-skip" id="isk" aria-label="ข้ามอินโทร">ข้าม · SKIP</button><div class="hq-hint" id="ih">${S.audio.unlocked()?'':'แตะเพื่อเปิดเสียง · '}แตะที่ใดก็ได้เพื่อข้าม</div>`;R.appendChild(I);
@@ -195,9 +214,12 @@ async function go(eid,aid,card){if(busy||PCM.launcher.state!=='idle')return;busy
 function toast(msg,retry){if(!R)return;R.querySelectorAll('.hq-err').forEach(x=>x.remove());const t=document.createElement('div');t.className='hq-err';t.setAttribute('role','alert');t.innerHTML=`<span>${esc(msg)}</span><button>ปิด</button>`;
  t.querySelector('button').onclick=()=>t.remove();R.appendChild(t);setTimeout(()=>t.remove(),9000)}
 
-PCM.launcher.hooks.out=(e,a)=>new Promise(res=>{ensureStarted();S.audio.sfx('whoosh');curtainOn(e.displayName);setTimeout(()=>{hide();res();setTimeout(curtainOff,reduced()?60:380)},reduced()?40:300)});
-PCM.launcher.hooks.back=()=>{show({quick:true})};
-PCM.launcher.hooks.error=(info)=>{curtainOff();if(!R||!document.body.contains(R))show({quick:true});setTimeout(()=>toast((info&&info.msg)||'เปิดไม่สำเร็จ'),120)};
+PCM.launcher.hooks.out=(e,a)=>new Promise(res=>{ensureStarted();S.audio.sfx('whoosh');curtainOn(e.displayName);setTimeout(async()=>{for(let i=0;i<20&&rewinding;i++)await new Promise(r=>setTimeout(r,40));   /* let a pending history rewind settle: it would cancel a page navigation */
+ if(!a.navigates)pushAway();hide();res();setTimeout(curtainOff,reduced()?60:380)},reduced()?40:300)});
+PCM.launcher.hooks.back=()=>{show({quick:true});setTimeout(()=>cover(false),60)};
+let cov=null;function cover(on){if(on){if(!cov){cov=document.createElement('div');cov.style.cssText='position:fixed;inset:0;z-index:2147469999;background:#07080c';document.documentElement.appendChild(cov)}}else if(cov){cov.remove();cov=null}}
+PCM.launcher.hooks.cover=cover;
+PCM.launcher.hooks.error=(info)=>{curtainOff();cover(false);if(!R||!document.body.contains(R))show({quick:true});setTimeout(()=>toast((info&&info.msg)||'เปิดไม่สำเร็จ'),120)};
 
 /* ---- show / hide ---- */
 function onKey(e){if(!R||!document.body.contains(R)||R.style.display==='none'||busy)return;
@@ -209,7 +231,7 @@ function focusSel(){try{R.querySelectorAll('.hq-n')[sel].focus({preventScroll:tr
 
 function show(o){o=o||{};if(R&&document.body.contains(R)){R.style.display='';return}
  build();document.addEventListener('keydown',onKey);
- const mode=o.quick?'quick':introMode();runIntro(mode);S.nav.go('hq')}
+ returning=!!o.quick;const mode=o.quick?'quick':introMode();runIntro(mode);S.nav.go('hq');if(o.quick&&depth()>0)rewind()}
 function hide(keepPage){if(!R)return;clearIntro();S.audio.ambience(false);document.removeEventListener('keydown',onKey);
  /* dispose the stage (stops its animation loop and frees its canvases) */
  S.safe(()=>PCM.intel&&PCM.intel.unmount());R.remove();R=null;stage=null;view='menu';if(keepPage)S.nav.go('app')}
