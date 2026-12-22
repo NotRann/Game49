@@ -54,7 +54,7 @@ Each step must keep seeded matches identical to the old build, frame by frame, b
 |---|---|---|
 | `map_sweep.py 30 11 3 all` | 10 maps x 8 modes, every frame, 30 s | 80 / 80 identical |
 | `PLAY=1 map_sweep.py 60 11 3 ...` | scripted player, every gear item, one match per map | 10 / 10 identical |
-| `sim_test.mjs` | rules in plain Node | 76 checks, 0 failed, 2 known faults |
+| `sim_test.mjs` | rules in plain Node | 79 checks, 0 failed |
 | `map_sweep.py 30 9 3 vars` | 41 variants, 30 s | 41 / 41 identical |
 | `mobile_input_test.py` | touch and desktop input, emulated | 54 / 54 |
 | `launch_roundtrip.py` | launch, forced end, reward, exit | pass |

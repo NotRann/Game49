@@ -34,17 +34,8 @@ The old 9 KB `update()` is now 19 named steps called in a fixed order from `matc
 ## Rules without a browser (step 3)
 Weapon, Projectile, Combat, Equipment, Player, AI, Objective, World, Destruction, Control, Progression and `match.js` have no page, canvas or sound access. They only change state and call `emit`. `node realism/tools/sim_test.mjs` therefore plays whole matches in plain Node: all 80 map and mode pairs for 60 s each, about 18 s in total.
 
-## Known fault, kept on purpose
-Burn, gas and zone damage is rounded every frame in **both** builds. At 60 frames per second:
-
-| Source | Written | Really dealt per second |
-|---|---|---|
-| Gas | 8 | 0 |
-| Last Stand closing zone | 14 | 0 |
-| Molotov | 26 | 0 |
-| Thermite | 32 | 60 |
-
-The amounts also change with the frame rate. Fixing it changes balance, so it waits for approval. The test prints it as KNOWN.
+## Balance fix: damage over time (approved 2026-12-22, both builds)
+Burn, gas and zone damage was rounded every frame, so at 60 frames per second gas (8), the Last Stand zone (14) and the molotov (26) did 0 and thermite (32) did 60. The fractions are now kept in `actor.dot` until they make a whole point. Written and real damage agree, at 20 to 120 frames per second.
 
 ## Honest limits
 - The rules were moved with a scope-aware tool, not rewritten. That is why the two builds stay identical. It is a base for native work, not the finished native engine.
@@ -55,7 +46,7 @@ The amounts also change with the frame rate. Fixing it changes balance, so it wa
 | Check | Result |
 |---|---|
 | `check_native.mjs`: every name and import resolves | 26 modules, 0 problems |
-| `sim_test.mjs`: rules in plain Node (weapons, damage, medicine, every gear item and killstreak, 80 matches, results of 8 modes, restarts) | 76 checks, 0 failed, 2 known faults |
+| `sim_test.mjs`: rules in plain Node (weapons, damage, medicine, every gear item and killstreak, 80 matches, results of 8 modes, restarts) | 79 checks, 0 failed |
 | `PLAY=1 map_sweep.py 60 11 3 ...`: a scripted player with real key and mouse events uses every gear item, one match per map | 10 / 10 identical |
 | `map_sweep.py 30 11 3 all`: 10 maps x 8 modes, every frame against the old engine | 80 / 80 identical |
 | `map_sweep.py 30 9 3 vars`: all variants | 41 / 41 identical |

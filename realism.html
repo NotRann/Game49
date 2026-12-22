@@ -638,7 +638,8 @@ function bleedChance(o,d,zone){if(zone==='limb'){if(d>=18&&Math.random()<(has(o,
  if(d>=12&&Math.random()<.3&&!o.st.lb&&!o.st.hb)o.st.lb=1;if(d>=38&&Math.random()<.38)o.st.hb=1;o.st.lb=o.st.hb?0:o.st.lb;if(d>=10&&o.st.pnI<=0)o.st.pn=Math.max(o.st.pn,18)}
 function hurt(o,a,dmg,zone,ang,src){if(o.dead||o.inv>0)return;if(DEVON&&DF.rlOne&&a&&a.isP&&!o.isP)dmg=Math.max(dmg,9999);const sp=src==='ex'||src==='fire'||src==='ks';
  let m=zone==='head'?(a&&has(a,'marks')?3:2.2):zone==='limb'?(has(o,'tough')?.8:.65):1;if(sp&&has(o,'flak'))m*=.6;if(src==='ex'&&has(o,'bomb'))m*=.9;
- let d=Math.round(dmg*m);if(o.ov>0){const ab=Math.min(o.ov,d);o.ov-=ab;d-=ab}o.hp-=d;if(zone==='limb'&&!has(o,'tough'))o.slow=1.3;o.lastHit=G.t;if(a&&!o.isP)o.alert=1.8;
+ let d=Math.round(dmg*m);if(src==='fire'){o.dot=(o.dot||0)+dmg*m;d=Math.floor(o.dot+1e-9);o.dot-=d;if(d<1){o.lastHit=G.t;if(a&&!o.isP)o.alert=1.8;return}}   /* damage over time arrives in fractions: keep them until they make a whole point */
+ if(o.ov>0){const ab=Math.min(o.ov,d);o.ov-=ab;d-=ab}o.hp-=d;if(zone==='limb'&&!has(o,'tough'))o.slow=1.3;o.lastHit=G.t;if(a&&!o.isP)o.alert=1.8;
  if(!sp)bleedChance(o,d,zone);if(a){a.dmg+=d;if(!sp&&src!=='me'){a.hits++;if(zone==='head')a.heads++}}
  blood(o.x,o.y,ang,zone==='head'?16:9);
  if(a&&a.isP&&!sp)snd(zone==='head'?'head':'hit',1);if(o.isP)snd('hurt',1);if(a&&a.isP){const h=$('hit');h.textContent=zone==='head'?'HEADSHOT -'+d:'-'+d;h.style.color=zone==='head'?'#f2a93b':'#fff';h.style.opacity=1;h.style.transition='none';requestAnimationFrame(()=>{h.style.transition='opacity .7s .15s';h.style.opacity=0})}
