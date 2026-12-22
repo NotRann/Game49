@@ -9,6 +9,12 @@ export class Sound {
     const sc = this.scene; if (!sc.cache.audio.exists(name)) return null;
     return sc.sound.play(name, { volume: this.vol('sfx') * (cfg.volume ?? 1), rate: cfg.rate ?? 1, detune: cfg.detune ?? 0 });
   }
+  // positional one-shot: quieter with distance from the player and panned left/right (distance + direction cues)
+  at(name, x, y, cfg = {}) {
+    const sc = this.scene, P = sc.player; if (!P) return this.play(name, cfg); if (!sc.cache.audio.exists(name)) return null;
+    const dx = x - P.x, dy = y - P.y, d = Math.hypot(dx, dy), fall = Math.max(.18, 1 - d / 340);
+    return sc.sound.play(name, { volume: this.vol('sfx') * (cfg.volume ?? 1) * fall, rate: cfg.rate ?? 1, detune: cfg.detune ?? 0, pan: Math.max(-.85, Math.min(.85, dx / 190)) });
+  }
   music(name, cfg = {}) {
     const sc = this.scene; if (this.curName === name) return;
     if (this.cur) { const old = this.cur; sc.tweens.add({ targets: old, volume: 0, duration: cfg.fade ?? 600, onComplete: () => { old.stop(); old.destroy(); } }); }

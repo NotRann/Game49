@@ -6,9 +6,9 @@ export const isTouch = () => ('ontouchstart' in window) || navigator.maxTouchPoi
 export class Controls {
   constructor(scene) {
     this.scene = scene; this.move = { x: 0, y: 0 }; this.aimAngle = 0; this.aimFromPointer = false; this.fire = false; this.sneak = false;
-    this.edges = { act: false, wpn: false, pause: false, atk: false }; this.touch = isTouch(); this.moved = false; this.disabled = false;
+    this.edges = { act: false, wpn: false, pause: false, atk: false, rld: false }; this.touch = isTouch(); this.moved = false; this.disabled = false;
     const kb = scene.input.keyboard; this.keys = kb ? kb.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,Q,P,SPACE,SHIFT,ESC,F,ENTER') : {};
-    this._kd = (e) => { if (e.repeat) return; if (e.code === 'KeyE') this.edges.act = true; if (e.code === 'KeyQ') this.edges.wpn = true; if (e.code === 'Escape' || e.code === 'KeyP') this.edges.pause = true; if (e.code === 'Space' || e.code === 'KeyF') this.edges.atk = true; };
+    this._kd = (e) => { if (e.repeat) return; if (e.code === 'KeyE') this.edges.act = true; if (e.code === 'KeyQ') this.edges.wpn = true; if (e.code === 'KeyR') this.edges.rld = true; if (e.code === 'Escape' || e.code === 'KeyP') this.edges.pause = true; if (e.code === 'Space' || e.code === 'KeyF') this.edges.atk = true; };
     window.addEventListener('keydown', this._kd);
     scene.input.on('pointermove', (p) => { if (!p.wasTouch) this.aimFromPointer = true; });
     scene.input.on('pointerdown', (p) => { if (!p.wasTouch && p.button === 0) this.edges.atk = true; });
@@ -21,20 +21,20 @@ export class Controls {
 .q6st i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#37e6ff55;border:2px solid #37e6ffaa}
 .q6tb{position:absolute;width:64px;height:64px;border-radius:50%;background:#0a1020cc;border:2px solid #ff2e9a99;color:#f2fbff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;touch-action:none}
 .q6sl{left:calc(18px + env(safe-area-inset-left))}.q6sr{right:calc(18px + env(safe-area-inset-right))}
-.q6b-act{right:172px;bottom:92px;width:72px;height:72px;font-size:14px}.q6b-wpn{right:172px;bottom:22px}.q6b-snk{left:172px;bottom:22px}
+.q6b-act{right:172px;bottom:92px;width:72px;height:72px;font-size:14px}.q6b-wpn{right:172px;bottom:22px}.q6b-rld{right:246px;bottom:22px}.q6b-snk{left:172px;bottom:22px}
 @media (orientation:portrait){
 .q6st{width:128px;height:128px;bottom:calc(18px + env(safe-area-inset-bottom))}
 .q6b-act{right:calc(18px + env(safe-area-inset-right));bottom:calc(166px + env(safe-area-inset-bottom));width:84px;height:84px;font-size:16px}
-.q6b-wpn{right:116px;bottom:calc(166px + env(safe-area-inset-bottom))}
+.q6b-wpn{right:116px;bottom:calc(166px + env(safe-area-inset-bottom))}.q6b-rld{right:116px;bottom:calc(238px + env(safe-area-inset-bottom))}
 .q6b-snk{left:calc(18px + env(safe-area-inset-left));bottom:calc(166px + env(safe-area-inset-bottom));width:84px;height:84px}}`);
     this.dom = [];
     const mk = (cls, style, html) => { const e = el('div', cls, html); Object.assign(e.style, style); this.dom.push(e); return e; };
     const L = mk('q6st q6sl', {}, '<i></i>'), R = mk('q6st q6sr', {}, '<i></i>');
     const bt = (t, style) => mk('q6tb', style, t);
-    const act = bt('ACT', {}); act.classList.add('q6b-act'); const wpn = bt('WPN', {}); wpn.classList.add('q6b-wpn'); const snk = bt('SNEAK', {}); snk.classList.add('q6b-snk');
+    const act = bt('ACT', {}); act.classList.add('q6b-act'); const wpn = bt('WPN', {}); wpn.classList.add('q6b-wpn'); const rld = bt('RLD', {}); rld.classList.add('q6b-rld'); const snk = bt('SNEAK', {}); snk.classList.add('q6b-snk');
     this.sneakToggle = false;
     const press = (e, f) => { e.addEventListener('pointerdown', (ev) => { ev.preventDefault(); f(); }); };
-    press(act, () => { this.edges.act = true; }); press(wpn, () => { this.edges.wpn = true; });
+    press(act, () => { this.edges.act = true; }); press(wpn, () => { this.edges.wpn = true; }); press(rld, () => { this.edges.rld = true; });
     press(snk, () => { this.sneakToggle = !this.sneakToggle; snk.style.background = this.sneakToggle ? '#1aa6a0cc' : '#0a1020cc'; });
     const bindStick = (zone, st, isAim) => {
       const knob = zone.querySelector('i'); const c = () => { const b = zone.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, r: b.width / 2 }; };
