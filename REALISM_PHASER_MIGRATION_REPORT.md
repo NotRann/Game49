@@ -5,7 +5,7 @@
 |---|---|
 | Phase 0 audit | **Completed** — `REALISM_PHASER_MIGRATION_AUDIT.md` |
 | Phase 1 engine selection, architecture | **Completed** — Phaser 4.3.0 pinned/vendored, Arcade physics decision documented |
-| Phase 2–3 gameplay, maps, rendering | **Not implemented** |
+| Phase 2–3 gameplay, maps, rendering | **Partially** — transitional runtime `realism/play.html`: verbatim sim + Phaser loop/camera/world renderer (cover, actors, bullets, fx, zones, lasers, turrets, marks, fog+lighting masks, decals). Only a TDM demo match was run. |
 | Phase 4 UI reconstruction | **Partially** — perk configuration screen in Phaser; operator/armory/gunsmith/prep screens not rebuilt |
 | Phase 5 HUD | **Not implemented** (legacy HUD unchanged) |
 | Phase 6 input/mobile controls | **Not implemented** (pointer config only) |
@@ -14,7 +14,7 @@
 | Phase 9 parent integration | **Partially** — ParentBridge written; not round-trip tested |
 | Phase 10 audio | **Not implemented** |
 | Phase 11 performance | **Not measured** |
-| Phase 12 parity tests | **Matrix created; 30-step test list not run** (most items require the match runtime) |
+| Phase 12 parity tests | **Matrix updated; seeded sim comparison harness (`realism/tools/parity_test.py`): 4 actors' positions/HP/kills identical for 622 frames (~10 s), then diverge after the first elimination (cause not yet found). 30-step list not run.** |
 | Phase 13 retire old engine | **Deliberately not done** — Phaser runtime is not at parity; production keeps the legacy runtime |
 | Perk Insignia overhaul | **Completed** (see its report) |
 
@@ -28,3 +28,10 @@ Phaser version: 4.3.0. Entry for the Phaser build (not production): `/realism/in
 1. Extract sim from `realism.html` to `realism/systems/*` (pure JS) with a seeded replay test against the legacy file.
 2. MatchScene (render) + MatchHUD + MobileControls, then ResultsScene via `ParentBridge.end`.
 3. Run the 30-step test list, then switch the `rlmLaunch` URL.
+
+## Transitional runtime (new)
+- `realism/tools/build_runtime.mjs` reads `realism.html` and generates `realism/sim/legacy_sim.js` (gameplay verbatim; Canvas2D world draw functions and the RAF loop removed; decal canvases get dirty flags) and `realism/play.html`.
+- `realism/match/MatchScene.js`: Phaser Scene — steps the sim with real elapsed time, camera zoom/scroll/shake, Graphics for world+actors, pooled Text, field-of-view fog and lighting as half-resolution CanvasTexture masks, baked blood/casing decals as CanvasTextures refreshed only when drawn into.
+- Still legacy in this build: HUD, minimap, touch/keyboard/mouse input, audio, menus (DOM + WebAudio). Canvas2D is used only to compute the two soft masks and the baked decals; no Canvas game loop runs.
+- Profiling (software-GL headless, not representative): masks 9 -> 2 ms after half-res; decal refresh 32 ms -> only when changed.
+- Not yet: Phaser-native HUD/mobile controls, audio, actor portraits (head marker used), killstreak air-asset visuals beyond sweeps.
