@@ -56,8 +56,8 @@ const builds = {
   apply(p, id, b) { const r = builds.read(id, b); if (!r) return null; const lv = O.wlv(p.name), att = {}; for (const s in r.att) { const a = D.A[s][r.att[s]]; if (a[4] > lv) r.skip.push([s, a[0], 'ปลดที่เลเวลอาวุธ ' + a[4]]); else att[s] = r.att[s]; } put(p, id, att); return { att, skip: r.skip }; },
   match(id, att) { const k = (o) => Object.keys(o).sort().map((s) => s + o[s]).join('|'), me = k(out(att)); return Object.keys(att || {}).length ? list(id).find((b) => k(b.att) === me) || null : null; }
 };
-const status = (id) => { const w = G.w[id]; return w ? { k: ['own', 'same', 'temp'][w[0]], ref: w[2] || null, note: w[3] || '' } : { k: 'none' }; };
+const status = (id) => { const w = G.w[id]; return w ? { k: ['own', 'same', 'temp', 'insp', 'orig'][w[0]], ref: w[2] || null, note: w[3] || '', conf: w[4] || '' } : { k: 'none' }; };
 window.GSM = { why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, fire, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
   /* open the 3D workshop on a weapon for a fighter (roster index); done() runs after it closes */
-  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=6', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
+  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=7', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
 })();

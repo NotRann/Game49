@@ -24,7 +24,7 @@
 ## Pipeline for a new or better weapon
 
 1. Identify the weapon and its game id in `opx_data.js`.
-2. Add or change its entry in `catalog.js`: status `o` (own layout), `s` (same real gun as another entry) or `t` (placeholder).
+2. Add or change its entry in `catalog.js`: status `o` (own layout), `s` (same real gun as another entry) ; weapons with a fictional name go to `inspired.js` as `i` (after a real design) or `x` (original design).
 3. Scale, orientation and pivot are fixed by the shared coordinate frame; materials come from the shared set; mounts are fields of the entry.
 4. `sh arsenal/tools/build.sh --docs`, then the mounting audit, then look at the weapon.
 
@@ -40,11 +40,12 @@ The displayed values start from the catalogue number of the weapon and apply exa
 
 ## Limits
 
-* 118 fictional weapons are placeholders. They have their own configuration but no reference.
+* Since patch 3.9 no weapon uses a stand-in. The 118 former placeholders are in `arsenal/src/inspired.js`: 91 follow a real design named in the owner's reference sheet (each with its confidence), 26 are original designs, and Type 73 is the real gun of that name. The low-confidence matches are design references, not identifications. `GUNSMITH_WEAPON_MODEL_COVERAGE.md` lists every one.
+* PM-40 Anvil and Astaroth .57 are pistols in this game, although the sheet points to a grenade launcher and a rifle. They keep their class and borrow only details.
 * The models are clean game models: no engravings, logos, wear or small internals. Proportions are from general knowledge, not measured.
 * The Realism match is seen from above and does not show the 3D gun; it uses its numbers and effects.
 * Opponents controlled by the computer ignore the fitting rules, to keep match balance unchanged.
-* Naming: no name was changed. Fictional names such as Carrack .300 or FJX Imperium resemble real rifles, but nothing in the repository proves the match, so they stay as they are.
+* Naming: no name was changed. The Arsenal tells the player which real design a fictional weapon follows.
 
 ## Next milestone
 

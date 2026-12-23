@@ -4,10 +4,10 @@ Headless Chromium, **software** renderer, 2 CPU cores. No real phone or graphics
 
 | Measure | Result |
 |---|---|
-| Animation work per frame while inspecting (no drawing) | 0.14 ms |
-| Animation work per frame while standing still | 0.05 ms |
-| Drawing one frame, 1280×720, low / medium | 331 / 322 ms |
-| Download | 239 KB gzip for the whole viewer (220 KB before) |
+| Animation work per frame while inspecting (no drawing) | – ms |
+| Animation work per frame while standing still | – ms |
+| Drawing one frame, 1280×720, low / medium | – / – ms |
+| Download | – KB gzip for the whole viewer (220 KB before) |
 
 The two drawing times are the same within measuring noise. Close-up first-person views are the slowest thing a software renderer can draw, so they do not predict a real device.
 

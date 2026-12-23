@@ -32,7 +32,7 @@ The order of steps was written by hand for each entry. Small differences in angl
 | Peacekeeper Mk1 | right side, fire selector, magazine out, optic and top, press-check, charging handle | 8.1 | every round, in the open side of the magazine | passed |
 | EGRT-17 | left side, fore-end or grip accessory, magazine out, press-check, charging handle | 7.5 | every round, in the open side of the magazine | passed |
 | Maddox RFB | along the barrel, left side, magazine out, press-check, charging handle | 7.2 | every round, in the open side of the magazine | passed |
-| X9 Maverick | right side, magazine out, optic turret or rear sight, bolt catch, press-check, charging handle | 7.8 | every round, in the open side of the magazine | passed |
+| X9 Maverick | right side, left side, top magazine off, optic turret or rear sight, press-check, bolt | 7.9 | every round, in the open side of the magazine | passed |
 | MK35 ISR | left side, optic turret or rear sight, magazine out, press-check, charging handle, along the barrel | 9.0 | every round, in the open side of the magazine | passed |
 | TKB-022PM | right side, left side, magazine rocked out, press-check, bolt | 7.4 | every round, in the open side of the magazine | passed |
 | AN-94 (MWIII) | left side, fire selector, magazine rocked out, press-check, bolt, along the barrel | 8.6 | every round, in the open side of the magazine | passed |
@@ -106,7 +106,7 @@ The order of steps was written by hand for each entry. Small differences in angl
 | ISO Nightshade | right side, along the barrel, magazine out, press-check, charging handle | 6.5 | every round, in the open side of the magazine | passed |
 | MPC-25 | left side, stock, magazine out, press-check, charging handle | 6.3 | every round, in the open side of the magazine | passed |
 | Razor 9mm | right side, magazine out, press-check, charging handle, bolt catch, stock | 7.2 | every round, in the open side of the magazine | passed |
-| RK-9 | left side, magazine rocked out, press-check, bolt, along the barrel | 6.8 | every round, in the open side of the magazine | passed |
+| RK-9 | left side, magazine out, press-check, charging handle, along the barrel | 6.7 | every round, in the open side of the magazine | passed |
 | HK MP5 (BO6) | right side, magazine out, press-check, charging handle, left side | 6.8 | every round, in the open side of the magazine | passed |
 | IWI Uzi Pro | right side, left side, magazine out, press-check, charging handle | 6.0 | every round, in the open side of the magazine | passed |
 | CMMG MkG | left side, bolt catch, magazine out, press-check, charging handle, fore-end or grip accessory | 7.8 | every round, in the open side of the magazine | passed |
@@ -126,7 +126,7 @@ The order of steps was written by hand for each entry. Small differences in angl
 | CZ EVO 3 (MW19) | left side, magazine out, press-check, charging handle, fire selector | 6.3 | every round, in the open side of the magazine | passed |
 | B&T APC9 | right side, optic turret or rear sight, magazine out, press-check, charging handle | 6.5 | every round, in the open side of the magazine | passed |
 | X-58 Nyx | along the barrel, optic and top, magazine out, press-check, charging handle | 5.8 | every round, in the open side of the magazine | passed |
-| Carbon 57 | left side, optic turret or rear sight, magazine out, press-check, charging handle | 6.5 | every round, in the open side of the magazine | passed |
+| Carbon 57 | left side, optic turret or rear sight, top magazine off, press-check, charging handle, optic and top | 7.4 | every round, in the open side of the magazine | passed |
 | CZ EVO 3 | optic and top, right side, magazine out, press-check, charging handle | 6.3 | every round, in the open side of the magazine | passed |
 | B&T MP9-N | right side, fore-end or grip accessory, magazine out, press-check, charging handle | 6.0 | every round, in the open side of the magazine | passed |
 | PP-19 Vityaz | left side, magazine rocked out, press-check, bolt, fire selector | 6.7 | every round, in the open side of the magazine | passed |
@@ -162,10 +162,10 @@ The order of steps was written by hand for each entry. Small differences in angl
 | Mauser Kar98k | right side, press-check, bolt, left side, along the barrel | 7.2 | chamber | passed |
 | Remington 700 | optic and top, optic turret or rear sight, press-check, bolt | 5.9 | chamber | passed |
 | MAR-9 | left side, magazine out, press-check, charging handle, optic turret or rear sight, optic and top | 8.6 | every round, in the open side of the magazine | passed |
-| Warden 308 | right side, optic turret or rear sight, magazine out, press-check, charging handle, bolt catch | 9.4 | every round, in the open side of the magazine | passed |
-| KRS-7.62 | left side, magazine rocked out, optic turret or rear sight, press-check, bolt | 8.6 | every round, in the open side of the magazine | passed |
+| Warden 308 | right side, optic turret or rear sight, magazine out, left side | 7.7 | every round, in the open side of the magazine | passed |
+| KRS-7.62 | left side, magazine rocked out, optic turret or rear sight, press-check, charging handle | 8.7 | every round, in the open side of the magazine | passed |
 | Swordfish A1 | optic and top, magazine out, right side, press-check, charging handle | 7.7 | every round, in the open side of the magazine | passed |
-| SWAT 5.56 | left side, magazine out, bolt catch, optic turret or rear sight, press-check, charging handle | 8.7 | every round, in the open side of the magazine | passed |
+| SWAT 5.56 | left side, magazine rocked out, optic turret or rear sight, press-check, bolt, bipod | 9.2 | every round, in the open side of the magazine | passed |
 | KAC SR-25 (BO6) | right side, magazine out, press-check, charging handle, optic turret or rear sight, along the barrel | 9.6 | every round, in the open side of the magazine | passed |
 | ACR DMR | optic and top, optic turret or rear sight, magazine out, press-check, charging handle | 7.9 | every round, in the open side of the magazine | passed |
 | DM56 | left side, magazine rocked out, press-check, charging handle, optic turret or rear sight | 8.8 | every round, in the open side of the magazine | passed |
@@ -192,7 +192,7 @@ The order of steps was written by hand for each entry. Small differences in angl
 
 | Weapon | Steps | Seconds | Ammunition shown | Check |
 |---|---|---|---|---|
-| Signal .50 | left side, magazine out, optic turret or rear sight, press-check, bolt, bipod | 12.4 | every round, in the open side of the magazine | passed |
+| Signal .50 | left side, magazine out, optic turret or rear sight, press-check, bolt, bipod | 12.2 | every round, in the open side of the magazine | passed |
 | XR-3 Ion | optic and top, optic turret or rear sight, magazine out, press-check, bolt | 9.2 | every round, in the open side of the magazine | passed |
 | CheyTac M200 | right side, bipod, optic turret or rear sight, magazine out, press-check, bolt | 12.3 | every round, in the open side of the magazine | passed |
 | GM6 Lynx | along the barrel, left side, magazine out, press-check, charging handle | 10.3 | every round, in the open side of the magazine | passed |
@@ -202,10 +202,10 @@ The order of steps was written by hand for each entry. Small differences in angl
 | Barrett XM109 | left side, magazine out, press-check, bolt, along the barrel, bipod | 12.7 | every round, in the open side of the magazine | passed |
 | KG-7 Vulcan | right side, optic turret or rear sight, magazine out, press-check, bolt, left side | 11.7 | every round, in the open side of the magazine | passed |
 | VS Recon | left side, magazine out, press-check, bolt, optic turret or rear sight | 9.4 | every round, in the open side of the magazine | passed |
-| Hawker HX | optic and top, press-check, bolt, optic turret or rear sight, stock | 7.3 | chamber | passed |
+| Hawker HX | optic and top, press-check, bolt, optic turret or rear sight, stock | 7.3 | every round, in the open side of the magazine | passed |
 | Strider 300 | right side, press-check, bolt, magazine out, optic turret or rear sight | 9.7 | every round, in the open side of the magazine | passed |
 | LW3A1 Frostline | left side, optic turret or rear sight, press-check, bolt, magazine out | 9.6 | every round, in the open side of the magazine | passed |
-| Longbow | along the barrel, optic turret or rear sight, magazine out, press-check, bolt | 9.6 | every round, in the open side of the magazine | passed |
+| Longbow | along the barrel, optic turret or rear sight, magazine rocked out, press-check, bolt | 9.6 | every round, in the open side of the magazine | passed |
 | AI AX50 (MWIII) | left side, magazine out, press-check, bolt, stock, bipod | 12.5 | every round, in the open side of the magazine | passed |
 | MORS | left side, press-check, bolt, along the barrel, optic turret or rear sight | 8.4 | every round, in the open side of the magazine | passed |
 | Barrett MRAD | right side, stock, magazine out, optic turret or rear sight, press-check, bolt | 11.4 | every round, in the open side of the magazine | passed |
@@ -213,10 +213,10 @@ The order of steps was written by hand for each entry. Small differences in angl
 | FJX Imperium | left side, bipod, magazine out, press-check, bolt, optic turret or rear sight | 12.4 | every round, in the open side of the magazine | passed |
 | Carrack .300 | optic and top, magazine out, press-check, charging handle, optic turret or rear sight | 9.3 | every round, in the open side of the magazine | passed |
 | Remington 700 | right side, optic turret or rear sight, press-check, bolt | 6.4 | chamber | passed |
-| LW3 - Tundra | right side, press-check, bolt, optic turret or rear sight, along the barrel | 7.9 | chamber | passed |
+| LW3 - Tundra | right side, press-check, bolt, optic turret or rear sight, along the barrel | 7.9 | every round, in the open side of the magazine | passed |
 | Karabiner 31 | left side, press-check, bolt, loading gate | 6.2 | chamber | passed |
 | AI AX50 (MW19) | optic and top, bipod, magazine out, press-check, bolt | 10.7 | every round, in the open side of the magazine | passed |
-| Shadow SK | right side, along the barrel, magazine out, press-check, bolt | 9.3 | every round, in the open side of the magazine | passed |
+| Shadow SK | right side, along the barrel, magazine out, press-check, charging handle | 9.4 | every round, in the open side of the magazine | passed |
 | LR 7.62 | left side, optic turret or rear sight, stock, magazine out, press-check, bolt | 10.9 | every round, in the open side of the magazine | passed |
 | Dragunov (BO6) | optic and top, magazine rocked out, press-check, bolt, along the barrel | 9.0 | every round, in the open side of the magazine | passed |
 | Zastava M93 | right side, bipod, magazine out, press-check, bolt, along the barrel | 12.7 | every round, in the open side of the magazine | passed |
@@ -231,11 +231,11 @@ The order of steps was written by hand for each entry. Small differences in angl
 | APOC-338 | left side, belt, press-check, charging handle, bipod | 9.0 | every round in the box, plus the live belt | passed |
 | MK.78 | right side, belt, press-check, charging handle, optic turret or rear sight | 8.6 | every round in the box, plus the live belt | passed |
 | Type 73 | left side, press-check, charging handle, belt, along the barrel | 8.5 | every round in the box, plus the live belt | passed |
-| XM325 | optic and top, belt, press-check, charging handle, fore-end or grip accessory | 8.2 | every round in the box, plus the live belt | passed |
+| XM325 | optic and top, belt, press-check, charging handle, bipod | 8.3 | every round in the box, plus the live belt | passed |
 | Mammoth | right side, left side, belt, press-check, charging handle | 9.4 | every round in the box, plus the live belt | passed |
-| PU-21 | left side, heft the drum, magazine rocked out, press-check, bolt | 9.9 | every round, in the open side of the magazine | passed |
+| PU-21 | left side, belt, press-check, bolt, bipod | 8.0 | every round in the box, plus the live belt | passed |
 | GPMG-7 | left side, belt, fore-end or grip accessory, press-check, charging handle | 8.8 | every round in the box, plus the live belt | passed |
-| Feng 82 | optic and top, heft the drum, magazine out, press-check, charging handle | 9.7 | every round, in the open side of the magazine | passed |
+| Feng 82 | optic and top, heft the drum, belt, press-check, charging handle | 8.1 | every round in the box, plus the live belt | passed |
 | PKP Pecheneg | along the barrel, belt, press-check, charging handle, left side | 8.7 | every round in the box, plus the live belt | passed |
 | TAQ Eradicator | left side, optic turret or rear sight, belt, press-check, charging handle | 8.4 | every round in the box, plus the live belt | passed |
 | TAQ Evolvere | right side, belt, stock, press-check, charging handle | 8.1 | every round in the box, plus the live belt | passed |
@@ -257,7 +257,7 @@ The order of steps was written by hand for each entry. Small differences in angl
 | Steyr AUG HBAR | optic and top, magazine out, press-check, charging handle, bipod | 8.4 | every round, in the open side of the magazine | passed |
 | FightLite MCR | left side, magazine out, bolt catch, press-check, charging handle, bipod | 9.7 | every round, in the open side of the magazine | passed |
 | RPK | right side, magazine rocked out, press-check, bolt, bipod | 9.1 | every round, in the open side of the magazine | passed |
-| RAPP H | right side, magazine rocked out, press-check, charging handle, bipod | 9.6 | every round, in the open side of the magazine | passed |
+| RAPP H | right side, belt, press-check, charging handle, bipod | 8.4 | every round in the box, plus the live belt | passed |
 | Stoner 63 | left side, belt, bipod, press-check, charging handle | 8.2 | every round in the box, plus the live belt | passed |
 | L86A2 | right side, optic and top, magazine out, press-check, charging handle, bipod | 10.0 | every round, in the open side of the magazine | passed |
 | HK MG36 (MW19) | left side, heft the drum, magazine rocked out, press-check, charging handle, bipod | 11.6 | every round, in the open side of the magazine | passed |
@@ -266,7 +266,7 @@ The order of steps was written by hand for each entry. Small differences in angl
 
 | Weapon | Steps | Seconds | Ammunition shown | Check |
 |---|---|---|---|---|
-| Warlord | right side, magazine out, press-check, charging handle, fore-end or grip accessory | 8.1 | every round, in the open side of the magazine | passed |
+| Warlord | right side, magazine out, along the barrel, fore-end or grip accessory | 7.4 | every round, in the open side of the magazine | passed |
 | Akita | left side, break open, along the barrel | 5.8 | each barrel, fresh or fired | passed |
 | Rezi 12 | right side, loading gate, press-check, bolt | 5.3 | shell at the loading gate, chamber | passed |
 | M10 Breacher | left side, loading gate, press-check, bolt, stock | 6.5 | shell at the loading gate, chamber | passed |
@@ -274,17 +274,17 @@ The order of steps was written by hand for each entry. Small differences in angl
 | Riveter | right side, magazine out, bolt catch, press-check, charging handle | 7.4 | every round, in the open side of the magazine | passed |
 | Expedite 12 | along the barrel, loading gate, press-check, bolt | 5.4 | shell at the loading gate, chamber | passed |
 | Mossberg 590M | left side, magazine out, press-check, pump, fore-end or grip accessory | 8.0 | every round, in the open side of the magazine | passed |
-| MX Guardian | right side, loading gate, stock, press-check, bolt | 6.6 | shell at the loading gate, chamber | passed |
+| MX Guardian | right side, magazine out, press-check, bolt, stock | 7.6 | every round, in the open side of the magazine | passed |
 | SPAS-12 (BOCW) | left side, loading gate, press-check, pump, stock | 7.2 | shell at the loading gate, chamber | passed |
 | Striker-12 | left side, right side, loading gate | 5.4 | shell at the loading gate, chamber | passed |
 | DP-12 | optic and top, along the barrel, press-check, pump, loading gate | 7.0 | shell at the loading gate, chamber | passed |
 | Fostech Origin-12 | right side, heft the drum, magazine out, press-check, charging handle, optic turret or rear sight | 10.4 | every round, in the open side of the magazine | passed |
 | AA-12 | left side, heft the drum, magazine out, press-check, bolt | 9.8 | every round, in the open side of the magazine | passed |
-| Echo 12 | right side, break open, left side | 5.8 | each barrel, fresh or fired | passed |
+| Echo 12 | right side, along the barrel, magazine out, left side | 7.3 | every round, in the open side of the magazine | passed |
 | Citori 725 (MWII) | left side, along the barrel, break open | 6.1 | each barrel, fresh or fired | passed |
 | .410 Ironhide | left side, press-check, lever, loading gate, right side | 6.7 | shell at the loading gate, chamber | passed |
 | Citori 725 (MW19) | right side, break open, along the barrel | 6.1 | each barrel, fresh or fired | passed |
-| SG-12 | optic and top, loading gate, press-check, pump | 5.2 | shell at the loading gate, chamber | passed |
+| SG-12 | optic and top, heft the drum, magazine out, press-check, bolt | 8.4 | every round, in the open side of the magazine | passed |
 | Mossberg 500 | right side, loading gate, press-check, pump, left side | 6.7 | shell at the loading gate, chamber | passed |
 | Remington 870 | left side, press-check, pump, loading gate | 5.4 | shell at the loading gate, chamber | passed |
 | Saiga-12 | right side, magazine rocked out, press-check, bolt, optic turret or rear sight | 8.3 | every round, in the open side of the magazine | passed |
@@ -309,7 +309,7 @@ The order of steps was written by hand for each entry. Small differences in angl
 | Makarov PM (MW19) | right side, press-check, slide, magazine out | 4.5 | every round, in the open side of the magazine | passed |
 | Astaroth .57 | left side, cylinder, along the barrel | 5.1 | each chamber, fresh or fired | passed |
 | Mojave .357 | right side, cylinder, left side | 4.8 | each chamber, fresh or fired | passed |
-| Jäger 45 | optic and top, cylinder | 4.1 | each chamber, fresh or fired | passed |
+| Jäger 45 | optic and top, left side, magazine out, press-check, slide | 6.4 | every round, in the open side of the magazine | passed |
 | S&W Model 500 | left side, along the barrel, cylinder, right side | 6.6 | each chamber, fresh or fired | passed |
 | Deagle (MWII) | right side, left side, magazine out, press-check, slide | 6.6 | every round, in the open side of the magazine | passed |
 | Python (BOCW) | left side, cylinder, right side | 4.8 | each chamber, fresh or fired | passed |
