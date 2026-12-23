@@ -183,7 +183,7 @@ brDraw=function(){
  const r=_draw.apply(this,arguments);
  try{
   const B=BR;
-  if(B&&B.man&&B.cx&&B.mSel&&B.mSel.hp>0){
+  if(B&&B.man&&!B.tb2&&B.cx&&B.mSel&&B.mSel.hp>0){
    const f=B.mSel,x=B.cx,c=B.cv,S=c.width/BR_W,S0=c.width/360;
    x.save();
    if(B.cam){const P=B.camF||B.f[0],cx=Math.max(180,Math.min(BR_W-180,P.x)),cy=Math.max(180,Math.min(BR_W-180,P.y));x.setTransform(S0,0,0,S0,(180-cx)*S0,(180-cy)*S0)}else x.setTransform(S,0,0,S,0,0);

@@ -119,8 +119,8 @@ function contact(B,dt){const L=B.obs.filter(o=>o.dst&&o.w);if(!L.length)return;c
 /* cover blocks the laser */
 if(OLD&&typeof brLaserStep==='function'){const _ls=brLaserStep;brLaserStep=function(B,dt,L){if(!B.ar||!B.ar.old)return _ls(B,dt,L);const c={x:BR_W/2,y:BR_W/2},Q=B.obs.filter(o=>o.dst&&o.w);return _ls(B,dt,L.filter(f=>{const n=Math.ceil(Math.hypot(f.x-c.x,f.y-c.y)/10);for(let i=2;i<n;i++){const x=c.x+(f.x-c.x)*i/n,y=c.y+(f.y-c.y)*i/n;if(Q.some(o=>Math.abs(x-o.x)<o.w/2&&Math.abs(y-o.y)<o.h/2))return false}return true}))}}
 /* ================= camera: follows the living fighters, never wider than keeps them readable ================= */
-const camOn=B=>B.ar&&!B.big&&!B.surv&&!window.OPS_ON;
-function look(B){const L=B.f.filter(live);if(!L.length)return B.arView;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of L){x0=Math.min(x0,f.x);x1=Math.max(x1,f.x);y0=Math.min(y0,f.y);y1=Math.max(y1,f.y)}
+const camOn=B=>B.ar&&(!B.big||B.tb2)&&!B.surv&&!window.OPS_ON;
+function look(B){if(B.tb2&&window.TB2)return TB2.look(B);const L=B.f.filter(live);if(!L.length)return B.arView;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const f of L){x0=Math.min(x0,f.x);x1=Math.max(x1,f.x);y0=Math.min(y0,f.y);y1=Math.max(y1,f.y)}
  const w=Math.max(T.view0,Math.min(T.view1,BR_W,Math.max(x1-x0,y1-y0)+T.pad)),t={x:Math.max(0,Math.min(BR_W-w,(x0+x1)/2-w/2)),y:Math.max(0,Math.min(BR_W-w,(y0+y1)/2-w/2)),w},v=B.arView,n=performance.now(),dt=Math.min(.1,(n-(B.arVT||n))/1000);B.arVT=n;if(!v)return B.arView=t;
  const kz=1-Math.exp(-dt*2.2),kp=1-Math.exp(-dt*4.5);const cw=v.w+(t.w-v.w)*kz;let cx=v.x+v.w/2,cy=v.y+v.w/2;cx+=((t.x+t.w/2)-cx)*kp;cy+=((t.y+t.w/2)-cy)*kp;v.w=cw;v.x=Math.max(0,Math.min(BR_W-cw,cx-cw/2));v.y=Math.max(0,Math.min(BR_W-cw,cy-cw/2));return v}
 const viewNow=B=>{if(B.arView)return B.arView;if(B.cam){const p=B.camF||B.f[0];return{x:Math.max(0,Math.min(BR_W-360,p.x-180)),y:Math.max(0,Math.min(BR_W-360,p.y-180)),w:360}}return{x:0,y:0,w:BR_W}};
@@ -219,4 +219,6 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const _mr=brMapRow;brMapRow=function(){const h=_mr.apply(this,arguments);return NEW[BR_MAP]?h+btn(BR_MAP):h};
 window.BAREN={wardFloor,T,DATA,ids,has,sel,setSel,build,preview,open,btn,toWorld,solid,grid,field,free,live,collapse,maps:()=>Object.keys(NEW),old:()=>OLD?Object.keys(OLD.DATA).filter(k=>BR_MAPS[k]):[],OLD,anyVariant:k=>k==='ward'?BVAR.sel():NEW[k]?sel(k):null,known:(k,v)=>k==='ward'?BVAR.has(v):has(k,v)};
 try{const D=window.BRX_DATA||null;if(D&&OLD)Object.entries(OLD.DATA).forEach(([k,a])=>D.CV[k]=a.cv);if(D)Object.entries(NEW).forEach(([k,a])=>{D.LORE[k]=a.lore;D.HZ[k]=a.hz;D.CV[k]=a.cv;if(a.hz<=2&&!D.FAIR.includes(k))D.FAIR.push(k)})}catch(e){}
+/* maps with a random start (laser angle, tile colours) must draw it from the fight's own seed, or a replay and the other player's device see a different arena */
+const _mi2=brMapInit;brMapInit=function(B,k){return B&&B.rng&&!B.sim?brWith(B.rng,()=>_mi2(B,k)):_mi2(B,k)};
 })();

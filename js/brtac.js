@@ -114,7 +114,7 @@ function doRally(B,x,y){B.rally=B.rally||{};B.rally[0]={x,y,t:DUR.rally};B.tacCd
 const _fight=window.brFight;
 window.brFight=function(){const r=_fight.apply(this,arguments);try{setup()}catch(e){console.warn('brtac',e)}return r};
 
-function fit(B){const body=document.getElementById('arBody'),wrap=body&&body.querySelector('.ar-wrap.br'),cv=B&&B.cv,stage=cv&&cv.parentElement;if(!wrap||!cv||!stage)return;
+function fit(B){if(B&&B.tb2)return;const body=document.getElementById('arBody'),wrap=body&&body.querySelector('.ar-wrap.br'),cv=B&&B.cv,stage=cv&&cv.parentElement;if(!wrap||!cv||!stage)return;
  const used=wrap.scrollHeight-stage.offsetHeight,avail=body.clientHeight-used-14,W=Math.round(Math.max(220,Math.min(body.clientWidth-24,620,Math.max(220,avail)))),dpr=window.devicePixelRatio||1;
  if(Math.abs(cv.clientWidth-W)>2){cv.style.width=W+'px';cv.style.height=W+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr)}}
 
