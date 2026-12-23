@@ -1,3 +1,8 @@
 #!/bin/sh
-# Rebuild arsenal/viewer.min.js (needs: npm i esbuild three@0.188.0 in $NM, default /tmp/esb). Models: gltfpack -cc -km -kv
-NM=${NM:-/tmp/esb}; cd "$(dirname "$0")/.." && NODE_PATH=$NM/node_modules $NM/node_modules/.bin/esbuild src/viewer.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=viewer.min.js
+# Rebuild the Arsenal/Gunsmith bundles (needs: npm i esbuild three@0.188.0 in $NM, default /tmp/esb).
+#   viewer.min.js     3D viewer + weapon builder      ../gunsmith_data.js   compatibility table + model status
+# add --docs to regenerate the tables inside the GUNSMITH_*.md documents
+NM=${NM:-/tmp/esb}; cd "$(dirname "$0")/.." || exit 1; ES="$NM/node_modules/.bin/esbuild"; export NODE_PATH=$NM/node_modules
+$ES src/viewer.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=viewer.min.js
+$ES tools/build_gunsmith.mjs --bundle --format=esm --platform=node --target=node18 --external:fs --outfile=/tmp/gsbuild.mjs --log-level=error && node /tmp/gsbuild.mjs "$(cd .. && pwd)" "$@"
+case " $* " in *" --audit "*) $ES tools/audit_mounts.mjs --bundle --format=esm --platform=node --target=node18 --external:fs --outfile=/tmp/gsaudit.mjs --log-level=error && node /tmp/gsaudit.mjs "$(cd .. && pwd)" ;; esac

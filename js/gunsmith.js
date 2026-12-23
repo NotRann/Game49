@@ -1,0 +1,61 @@
+/* gunsmith.js — Gunsmith rules, stat sheets and saved builds. One source for the 3D workshop (arsenal/gunsmith.js), the Operations loadout screen and Realism.
+   Weapons, parts and their effects come from OPX_DATA; the equipped configuration lives where it always did (g49ops → ld[fighter].att / .satt).
+   New here: ld[fighter].wa = parts remembered per weapon, and localStorage g49gs = named builds. Nothing existing is renamed or removed. */
+(function () {
+'use strict';
+const D = window.OPX_DATA, O = window.OPS, X = O && O._gs, G = window.GSM_DATA; if (!D || !X || !G) return;
+const KEY = 'g49gs', { ld, prof, mods, wOf, save, isRanged, roster, fmOf } = X, NO = ['me', 'ln'];
+const pick = (id) => G.p[(G.w[id] || [0, -1])[1]] || {};
+/* '' = fits; otherwise the reason in Thai. A part can be sold for a slot and still not fit this gun. */
+function why(id, slot, i) { const w = wOf(id); if (!w || NO.includes(w[2])) return G.why.none; if ((w[2] === 'hg') !== D.PSLOTS.includes(slot)) return G.why.none; if (slot === 'trg') return /^BURST×[3-9]/.test(fmOf(w)) ? '' : 'ใช้ได้กับปืนยิงชุดเท่านั้น'; const n = pick(id)[slot]; if (!n) return ''; if (typeof n === 'string') return G.why[n]; for (const k in n) if (n[k].includes(+i)) return G.why[k]; return ''; }
+const slots = (id) => { const w = wOf(id); return !w || NO.includes(w[2]) ? [] : w[2] === 'hg' ? D.PSLOTS.slice() : Object.keys(D.SLOTN).filter((s) => s !== 'trg' || /^BURST×[3-9]/.test(fmOf(w))); };
+const slotN = (s) => D.SLOTN[s] || (D.PSLOTN || {})[s] || s, max = (id) => ((wOf(id) || [])[2] === 'hg' ? D.PMAX : D.MAXATT);
+const pid = (s, i) => (D.A[s] && D.A[s][i] ? D.A[s][i][0] : null), pix = (s, n) => (D.A[s] || []).findIndex((a) => a[0] === n);
+/* attachment set by stable names ↔ by index */
+const out = (att) => { const o = {}; for (const s in att || {}) { const n = pid(s, att[s]); if (n) o[s] = n; } return o; };
+function into(id, names) { const att = {}, skip = []; for (const s in names || {}) { const i = pix(s, names[s]); if (i < 0) skip.push([s, names[s], 'ไม่มีชิ้นส่วนนี้แล้ว']); else { const y = why(id, s, i); if (y) skip.push([s, names[s], y]); else if (Object.keys(att).length >= max(id)) skip.push([s, names[s], 'เกินจำนวนที่ใส่ได้']); else att[s] = i; } } return { att, skip }; }
+/* where a weapon sits in this fighter's loadout: p, s, m or '' when that fighter cannot carry it */
+const place = (p, id) => { const w = wOf(id); if (!w || !p) return ''; const c = w[2]; if (c === 'me') return isRanged(p) ? 'm' : 'p'; if (c === 'hg') return 's'; if (c === 'ln') return isRanged(p) ? 's' : ''; return isRanged(p) ? 'p' : ''; };
+const eq = (p, id) => { const k = place(p, id); return !!k && ld(p)[k] === id; };
+function cfg(p, id) { if (!p) return {}; const L = ld(p), k = place(p, id); if (k && L[k] === id && !NO.includes(wOf(id)[2])) return k === 's' ? L.satt : L.att; return (L.wa || {})[id] || {}; }
+function put(p, id, att) { const L = ld(p), k = place(p, id), a = Object.assign({}, att); if (k && L[k] === id) { if (k === 's') L.satt = a; else L.att = a; } else { L.wa = L.wa || {}; if (Object.keys(a).length) L.wa[id] = a; else delete L.wa[id]; } save(); }
+/* returns '' or the reason it was refused; never stores a part that does not fit */
+function set(p, id, slot, i) { const c = Object.assign({}, cfg(p, id)); if (i == null || +i < 0) { delete c[slot]; put(p, id, c); return ''; } const y = why(id, slot, i); if (y) return y; const a = D.A[slot][i]; if (O.wlv(p.name) < a[4]) return 'ปลดที่เลเวลอาวุธ ' + a[4]; if (c[slot] == null && Object.keys(c).length >= max(id)) return `ใส่ได้สูงสุด ${max(id)} ชิ้น ถอดบางชิ้นก่อน`; c[slot] = +i; put(p, id, c); return ''; }
+/* weapon change keeps each gun's own parts instead of wiping them */
+function swap(p, id, k) { const L = ld(p), f = k === 's' ? 'satt' : 'att', old = L[k], o = wOf(old); if (old === id) return; L.wa = L.wa || {}; if (o && !NO.includes(o[2])) { if (Object.keys(L[f] || {}).length) L.wa[old] = L[f]; else delete L.wa[old]; } L[f] = (L.wa[id] && Object.assign({}, L.wa[id])) || {}; delete L.wa[id]; L[k] = id; }
+function equip(p, id) { const w = wOf(id), k = place(p, id); if (!k) return w && w[2] !== 'me' ? 'ตัวละครนี้เป็นสายประชิด ใช้ปืนหลักไม่ได้' : 'ตัวละครนี้ใช้อาวุธนี้ไม่ได้'; const lv = O.wlv(p.name); if (w[9] > lv) return `ปลดที่เลเวลอาวุธ ${w[9]} (ตอนนี้ ${lv})`; if (k === 'm' || (k === 'p' && w[2] === 'me')) ld(p)[k] = id; else swap(p, id, k); save(); return ''; }
+/* parts already fitted that this gun does not physically take (from before the rules): they keep working until removed */
+const odd = (id, att) => Object.keys(att || {}).filter((s) => why(id, s, att[s]));
+/* ---------- numbers: the same prof() Operations fights with, scaled back to the weapon's own units; Realism's mkSpec uses the same percentages ---------- */
+const REC = { ar: 12, br: 30, smg: 9, lmg: 13, mk: 40, sn: 70, sg: 80, hg: 20 }, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+function sheet(id, att) {
+  const w = wOf(id); if (!w || w[2] === 'me') return null; const hg = { sp: .05, mv: 1.02 }, C = Object.assign({}, D.CL2[w[2]].sp == null ? hg : {}, D.CL2[w[2]]), X0 = ((D.SUBS[w[2]] || {})[w[3]] || [])[2] || {}, A = {}; for (const s in att || {}) if (D.A[s] && D.A[s][att[s]]) A[s] = att[s]; const m = mods(null, { att: A }), b = prof(w, {}), n = prof(w, m), k = Object.keys(A).length;
+  const spr = (a) => C.sp * cl(1 - ((X0.acc || 0) + (a || 0)) / 40, .25, 1.8), acc = (a) => Math.round(100 * cl(1 - spr(a) / (w[2] === 'sg' ? .4 : .2), 0, 1)), mv = (a) => C.mv * (1 + ((X0.sp || 0) + (a || 0)) / 100), dm = 1 + (X0.dmg || 0) / 100, r1 = (v) => Math.round(v * 10) / 10;
+  const row = (key, n2, v0, v1, hi, u, inv) => ({ k: key, n: n2, a: v0, b: v1, max: hi, u: u || '', inv: !!inv });
+  return { flags: Object.keys(m).filter((f) => ['sil', 'th', 'pen', 'fl', 'nade', 'auto', 'loud'].includes(f)), rows: [
+    row('dmg', 'ดาเมจ', w[4], r1(w[4] * (dm + (m.dmg || 0) / 100) / dm), 150), row('rpm', 'อัตรายิง', w[5], Math.round(w[5] * b.cd / n.cd), 1100, 'นัด/นาที'), row('acc', 'ความแม่นยำ', acc(0), acc(m.acc), 100),
+    row('rng', 'ระยะ', w[7], r1(w[7] * n.rng / b.rng), 110, 'ม.'), row('rec', 'แรงถีบ', REC[w[2]] || 20, REC[w[2]] || 20, 80, '', 1), row('mv', 'ความคล่องตัว', Math.round(mv(0) * 100), r1(mv(m.sp) * 100), 115, '%'),
+    row('hnd', 'การควบคุม', 100, r1(100 * Math.max(.85, 1 - .012 * k - ((m.mag || 0) > 30 ? .02 : 0))), 100, '%'), row('mag', 'แม็กกาซีน', w[6], Math.max(w[2] === 'sg' ? 4 : 3, Math.round(w[6] * n.magT / b.magT)), 150, 'นัด'), row('rl', 'รีโหลด', w[8], Math.round(w[8] * n.rl / b.rl * 100) / 100, 8, 'วิ', 1)] };
+}
+/* ---------- named builds ---------- */
+let B = null; const load = () => { if (B) return B; try { B = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { try { localStorage.setItem(KEY + '_bad', localStorage.getItem(KEY)); } catch (_) {} } if (!B || typeof B !== 'object' || !B.w || typeof B.w !== 'object') B = { v: 1, w: {} }; return B; };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(B)); return true; } catch (e) { return false; } };
+const list = (id) => { const l = load().w[id]; return Array.isArray(l) ? l.filter((b) => b && b.id && b.att) : []; }, LIM = 10;
+const clean = (n, d) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 28) || d, get = (id, b) => list(id).find((x) => x.id === b);
+const builds = {
+  list, get, limit: LIM,
+  save(id, name, att) { const l = list(id); if (l.length >= LIM) return null; const { att: ok } = into(id, out(att)), t = Date.now(), b = { id: 'b' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36), w: id, name: clean(name, 'แบบที่ ' + (l.length + 1)), att: out(ok), tune: {}, at: t, mt: t }; load().w[id] = l.concat(b); return keep() ? b : null; },
+  update(id, b, att) { const x = get(id, b); if (!x) return false; x.att = out(into(id, out(att)).att); x.mt = Date.now(); return keep(); },
+  rename(id, b, name) { const x = get(id, b); if (!x) return false; x.name = clean(name, x.name); x.mt = Date.now(); return keep(); },
+  dup(id, b) { const x = get(id, b); return x ? builds.save(id, x.name.slice(0, 21) + ' (สำเนา)', into(id, x.att).att) : null; },
+  del(id, b) { load().w[id] = list(id).filter((x) => x.id !== b); if (!B.w[id].length) delete B.w[id]; return keep(); },
+  read: (id, b) => { const x = get(id, b); return x ? into(id, x.att) : null; },
+  /* apply to a fighter: parts above this fighter's weapon level are left out and reported */
+  apply(p, id, b) { const r = builds.read(id, b); if (!r) return null; const lv = O.wlv(p.name), att = {}; for (const s in r.att) { const a = D.A[s][r.att[s]]; if (a[4] > lv) r.skip.push([s, a[0], 'ปลดที่เลเวลอาวุธ ' + a[4]]); else att[s] = r.att[s]; } put(p, id, att); return { att, skip: r.skip }; },
+  match(id, att) { const k = (o) => Object.keys(o).sort().map((s) => s + o[s]).join('|'), me = k(out(att)); return Object.keys(att || {}).length ? list(id).find((b) => k(b.att) === me) || null : null; }
+};
+const status = (id) => { const w = G.w[id]; return w ? { k: ['own', 'same', 'temp'][w[0]], ref: w[2] || null, note: w[3] || '' } : { k: 'none' }; };
+window.GSM = { why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
+  /* open the 3D workshop on a weapon for a fighter (roster index); done() runs after it closes */
+  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=2', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
+})();

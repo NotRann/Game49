@@ -1,4 +1,6 @@
 # 3D Arsenal
+
+> **Superseded.** The GLB models described here were replaced by built weapons. See GUNSMITH_3D_AUDIT.md and GUNSMITH_WEAPON_MODEL_COVERAGE.md.
 **Audit:** the home screen is `frontend/pcm_hq.js`; weapons live in `opx_data.js` (`OPX_DATA.WP`, 338 rows with real and original names); loadouts are edited by `OPS.open()` in `opx.js`. No weapon 3D models or Three.js existed.
 **Files:** `arsenal/arsenal.js` (UI), `arsenal/src/viewer.js` → `viewer.min.js` (Three.js r188), `arsenal/manifest.json`, `arsenal/models/*.glb`, `arsenal/tools/`. Changed: `pcm_hq.js` (ARSENAL opens this page), `pcm_launcher.js` (Realism card button renamed Loadout). `opx.js` and `opx_data.js` are unchanged.
 

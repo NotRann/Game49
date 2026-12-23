@@ -109,7 +109,7 @@ function armory(me,L,lv,nx){const SL=slotsOf(me);if(!SL.find(s=>s[0]===AS))AS='p
  if(sel){const sb=SUBof(sel),lk=sel[9]>lv,isEq=K(sel)===eqk;
   h+=`<div class="opx-hero"><small>${E(D.CL2[sel[2]].n)} · ${E(sb[0])} · ${E(D.GAME[sel[1]]||sel[1])}</small><b>${E(sel[0])}</b>${sel[10]&&sel[10]!==sel[0]?`<small>ในเกม CoD: ${E(sel[10])}</small>`:''}<p>${E(sb[1])}</p>${stat5(sel,eqw)}
    <div class="opx-ha">${isEq?'<span class="am">● ติดตั้งอยู่</span>':lk?`<span>🔒 ปลดที่เลเวลอาวุธ ${sel[9]} (ตอนนี้ ${lv})</span>`:`<span>เทียบกับ ${eqw?E(eqw[0]):'ไม่ใช้'}</span>`}
-   ${((AS==='p'&&isEq&&!['me'].includes(sel[2]))||(AS==='s'&&isEq&&sel[2]==='hg'&&D.PSLOTS))?`<button data-v="gs" class="${GS?'on':''}">🔧 Gunsmith</button>`:''}${!isEq&&!lk?`<button class="pri" data-v="eq">ติดตั้ง</button>`:''}</div></div>`}
+   ${((AS==='p'&&isEq&&!['me'].includes(sel[2]))||(AS==='s'&&isEq&&sel[2]==='hg'&&D.PSLOTS))?`<button data-v="gs" class="${GS?'on':''}">🔧 Gunsmith</button>${window.GSM?'<button data-v="g3">แต่งแบบ 3D</button>':''}`:''}${!isEq&&!lk?`<button class="pri" data-v="eq">ติดตั้ง</button>`:''}</div></div>`}
  if(GS&&((AS==='p'&&sel&&K(sel)===eqk&&sel[2]!=='me')||(AS==='s'&&sel&&K(sel)===eqk&&sel[2]==='hg')))h+=gunsmith(me,L,lv);
  else{h+=`<div class="opx-tl"><input id="opxQ" placeholder="ค้นหาอาวุธ…" value="${E(AQ)}"><select id="opxSo">${[['g','ตามเกม'],['u','ปลดล็อกก่อน'],['n','ชื่อ A–Z']].concat(AC==='me'?[]:[['d','ดาเมจ'],['f','ยิงเร็ว'],['r','ระยะ']]).map(([k,t])=>`<option value="${k}"${ASO===k?' selected':''}>${t}</option>`).join('')}</select></div><div class="opx-ls">`;
   let lg='';R.forEach(w=>{if(ASO==='g'&&w[1]!==lg){lg=w[1];h+=`<div class="opx-gh2"><span>${E(D.GAME[w[1]]||w[1])}</span><span>${R.filter(x=>x[1]===lg).length}</span></div>`}
@@ -129,7 +129,7 @@ function gunsmith(me,L0,lv){const PS=AS==='s',L=PS?{p:L0.s,att:L0.satt||{}}:L0,M
  let h=`${statRow('ระยะ',b.rng/9,ws.rng/9)}${statRow('ความคล่อง',b.mv*50,ws.mv*50)}${statRow('อัตรายิง',100/b.cd/2,100/ws.cd/2)}${statRow('ความนิ่ง',60-b.spr*300,60-ws.spr*300)}${statRow('กระสุน',b.mag,ws.mag,40)}${statRow('รีโหลด',100-b.rl*15,100-ws.rl*15)}
   <div class="opx-fx">${fxSum(L).map(x=>`<i>${E(x)}</i>`).join('')}</div><p class="opx-note" style="margin-top:6px">ติดตั้ง ${used}/${MX} ชิ้น${L.att.trg!=null&&/^BURST×[3-9]/.test(fmOf(wOf(L.p)))?' · 🔫 AUTO (ดัดแปลงแล้ว)':''}${ws.sil?' · 🔇 เงียบ':''}${ws.th?' · 🌡️ Thermal':''}${ws.pen?' · 🔩 เจาะที่กำบัง':''}</p>
   <div class="opx-slots">${SK.map(s=>{const i=L.att[s],a=i!=null?D.A[s][i]:null;return `<button class="opx-slt${OPEN===s?' on':''}${a?' eq':''}" data-v="sl:${s}"><small>${E(SN(s))}</small><b>${a?E(a[0].split(' / ')[0]):'—'}</b></button>`}).join('')}</div>`;
- if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=lv<a[4],full=L.att[OPEN]==null&&used>=MX;return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full?' lk':''}" data-v="${lk||full?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}</b><span class="opx-chips">${chips(a[3])}</span><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small><small class="fx">${E(PS?'':fxTxt(OPEN,a))}</small></span><em>${lk?'🔒 Lv '+a[4]:full?'เต็ม '+MX+'/'+MX:''}</em></button>`}).join('')}</div>`;
+ if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=lv<a[4],full=L.att[OPEN]==null&&used>=MX,no=window.GSM?GSM.why(L.p,OPEN,i):'';return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full||no?' lk':''}" data-v="${lk||full||no?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}</b><span class="opx-chips">${chips(a[3])}</span><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small><small class="fx">${E(PS?'':fxTxt(OPEN,a))}</small>${no?`<small class="dn">${E(no)}</small>`:''}</span><em>${no?'ใส่ไม่ได้':lk?'🔒 Lv '+a[4]:full?'เต็ม '+MX+'/'+MX:''}</em></button>`}).join('')}</div>`;
  return h}
 function open(){css();S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
  S.team=(S.team||[]).filter(i=>RGP[i]&&okP(RGP[i])).slice(0,S.n);if(SEL>=S.n)SEL=0;draw()}
@@ -170,11 +170,12 @@ function act(v){const [a,b,c]=v.split(':');const me=RGP[(TACT?TACT.ids:S.team)[S
   else if(a==='ac'){AC=b;ASB='';ASEL=null;GS=0}
   else if(a==='sb'){ASB=b;ASEL=null}
   else if(a==='pw'){ASEL=v.slice(3);GS=0}
-  else if(a==='eq'){const w=wOf(ASEL)||wlist(AC,ASB||null)[0];if(w&&w[9]<=wlv(me.name)){if(AS==='p'&&K(w)!==L.p)L.att={};if(AS==='s'&&K(w)!==L.s)L.satt={};L[AS]=K(w)}}
+  else if(a==='eq'){const w=wOf(ASEL)||wlist(AC,ASB||null)[0];if(w&&w[9]<=wlv(me.name)){const ch=(AS==='p'&&K(w)!==L.p)||(AS==='s'&&K(w)!==L.s);if(ch&&window.GSM)GSM.swap(me,K(w),AS);else if(ch)L[AS==='s'?'satt':'att']={};L[AS]=K(w)}}
   else if(a==='sx'){L.s='';L.satt={}}
   else if(a==='gs'){GS=!GS;OPEN=null}
   else if(a==='sl'){OPEN=OPEN===b?null:b}
-  else if(a==='at'){const T=AS==='s'?(L.satt=L.satt||{}):L.att;if(+c<0)delete T[b];else T[b]=+c}
+  else if(a==='at'){const T=AS==='s'?(L.satt=L.satt||{}):L.att;if(+c<0)delete T[b];else if(!window.GSM||!GSM.why(L[AS],b,+c))T[b]=+c}
+  else if(a==='g3'){save();if(window.GSM)GSM.open(L[AS],(TACT?TACT.ids:S.team)[SEL],()=>draw()).catch(e=>console.warn('gunsmith 3d',e));return}
   else if(a==='gr'){L[b]=c}
   else if(a==='cm'){L.camo=+b}}
  if(a==='go'){save();return TACT?goTact():launch()}
@@ -436,7 +437,7 @@ function simOps(ia,ib,La,Lb,map){const s=[ia,ib];BR_W=Math.round((BR_MAPS[map].t
  const F=B.f,w=B.over?B.over.w:(F[0].hp/F[0].mx>=F[1].hp/F[1].mx?0:1);BR=null;return {w,t:n/60,to:!B.over}}
 function kit(i,ai){const p=RGP[i];if(!p)return null;const rk=rankOf(S.xp).r,L=ai?aiLoad(p,rk):ld(p);return{name:String(p.name).split(' ')[0],img:p.img,kit:{p:L.p,s:L.s,m:L.m,mods:mods(p,L),smods:mods(p,{att:L.satt||{}}),att:Object.assign({},L.att),le:L.le,ta:L.ta,fu:L.fu,camo:L.camo,nv:nvOf(p)}}}
 function reward(res){if(!res)return;const xp=40+(res.win?80:res.draw?30:0)+res.k*10+(res.heads||0)*5;S.xp+=xp;if(res.wep){S.wxp[res.wep]=(S.wxp[res.wep]||0)+res.k*20+(res.win?30:10)}save();return xp}
-window.OPS={open,tactical,kit,reward,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
+window.OPS={_gs:{ld,prof,mods,wOf,save,isRanged,fmOf,chips,fxTxt,roster:()=>roster()},open,tactical,kit,reward,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
 })();
 
 /* combat text: merge hit numbers per target, hide MISS, rate-limit small emoji pops, cap clutter (all Brawl modes) */

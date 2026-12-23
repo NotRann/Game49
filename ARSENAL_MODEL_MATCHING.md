@@ -1,5 +1,7 @@
 # Arsenal — weapon-to-model matching
 
+> **Superseded.** The GLB models described here were replaced by built weapons. See GUNSMITH_3D_AUDIT.md and GUNSMITH_WEAPON_MODEL_COVERAGE.md.
+
 Generated from `opx_data.js` by `arsenal/tools/build_manifest.mjs`. The database is not modified.
 
 - Weapons: **338** · family match: **63** · same-type stand-in: **162** · no model: **113** · distinct GLB files: **52**
