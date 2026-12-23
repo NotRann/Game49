@@ -4,7 +4,7 @@ All tests are automated and ran in emulated Chromium with a software renderer. *
 
 | Test | Result |
 |---|---|
-| `arsenal/tools/audit_mounts.mjs`: every weapon with every part that fits, one at a time | 23,817 configurations, 0 problems |
+| `arsenal/tools/audit_mounts.mjs`: every weapon with every part that fits, one at a time | 23,796 configurations, 0 problems |
 | `frontend/tests/gunsmith_test.py` | 66 of 66 |
 | `frontend/tests/arsenal_test.py` (updated for built weapons) | 39 of 39 |
 | `charselect_test`, `hq_back`, `hq_onestep`, `hq_integration`, `hq_mobile` | 51, 24, 46, 43 and 28 checks, 0 failed |
