@@ -205,7 +205,7 @@ export class MatchScene extends Phaser.Scene {
       const b = Sd.bomb; if (b) { const q = .5 + .5 * Math.sin(G.t * (b.t < 10 ? 16 : 6)); g.fillStyle(0xef4444, .4 + .5 * q).fillCircle(b.x, b.y, 9); g.lineStyle(2, 0xef4444, 1).strokeCircle(b.x, b.y, 50); }
     }
     // weapon lights: a faint warm cone on the ground, cut off by walls
-    for (const a of G.acts) { if (!S.lightOn(a) || !(a.team === p.team || a.vis)) continue; const P = S.wlCone(a); g.fillStyle(0xfff1c8, G.night ? .1 : .07).beginPath(); P.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath().fillPath(); g.fillStyle(0xffffff, .9).fillCircle(a.x + Math.cos(a.ang) * 17, a.y + Math.sin(a.ang) * 17, 2.4); }
+    for (const a of G.acts) { if (!S.lightOn(a) || !(a.team === p.team || a.vis)) continue; const P = S.wlCone(a); for (const k of [.4, .7, 1]) { g.fillStyle(0xfff1c8, .045).beginPath(); P.forEach((q, i) => { const m = i ? Math.min(1, k * S.WL.len / Math.max(1, Math.hypot(q[0] - a.x, q[1] - a.y))) : 0, x = a.x + (q[0] - a.x) * m, y = a.y + (q[1] - a.y) * m; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath().fillPath(); } g.fillStyle(0xffffff, .9).fillCircle(a.x + Math.cos(a.ang) * 17, a.y + Math.sin(a.ang) * 17, 2.4); }
     // laser sights
     for (const a of G.acts) {
       if (!S.laserOn(a)) continue;

@@ -14,7 +14,7 @@ import { nightHoles, wlDraw } from './NightMask.js';
 import { modeInit, sdEnd } from './ObjectiveSystem.js';
 import { attFx, equip, fovOf, has, pickLock, seen, seen2 } from './PlayerSystem.js';
 import { ejectCase, fire, gun, laserOn, lightOn, mkSpec, startReload, swapTo, toggleFM } from './WeaponSystem.js';
-import { castRay, coverAt, freeSpot, lightAt, loadMap, nOn, nightInit, ray, slAng, slBeam, slHit, slOn, visPath, wlCone } from './WorldSystem.js';
+import { castRay, coverAt, freeSpot, lightAt, loadMap, nOn, nightInit, ray, slAng, slBeam, slHit, slOn, visPath, WL, wlCone } from './WorldSystem.js';
 import { ART, DEVON, ENV, FU, GCN, GGL, GP, H, HUDP, IC, KS, LE, MAPS, MAT, MEDN, MEDORD, MEDS, MODEN, NEAR, NT, PERKS, TA, TOUCH, UNL, VAR, W, WH, cam, hyp, mouse, opt } from './data.js';
 import { on } from './events.js';
 import { play, size, start, step } from './loop.js';
@@ -39,4 +39,4 @@ size(innerWidth, innerHeight); listen();
 setTimeout(() => { if (!MS.CFG) { const n = +(/[?&]n=(\d)/.exec(location.search) || [0, 1])[1] || 1; start(demoCfg(n)); } }, 500);
 window.__rlm={ENV,W,H,dec:()=>dec,FLOOR:()=>MS.FLOOR,MAT,freeSpot,navField:(x,y)=>{navBuild();return navField(x,y)},NAVG:()=>MS.NAV,castRay,wet:ENV.wet,hurt,kill,startReload,fovOf,winkTick,pickLock,foes,ray,cam:()=>cam,KBG:()=>[MS.KB,MS.REV,MS.kbWait],OPT:()=>opt,toggleFM,ejectCase,casStat:()=>[MS.CASF.length,MS.G.cases?MS.G.cases.length:0],SP:()=>MS.SPAWN||MS.MAPD.sp,VAR:()=>VAR,loadMap,MAPS,modeInit,coverAt,dmgCover,navStep,cover:()=>MS.cover,PTS:()=>MS.PTS,SITES:()=>MS.SITES,sdEnd,GGL,attFx,laserOn,devCmd,useStreak,KS,wheelOpen,wheelClose,wheelPick,G:()=>MS.G,has,PERKS,mkSpec,start,demoCfg,startUse,useLethal,useTac,useField,fire,swapTo,startReload,autoTreat,hurt,equip};
 window.RLM_SIM={ui,on,command,keyDown,keyUp,mouseMove,mouseButton,mouseWheel,setTouch,inputReset,wheelOpen,wheelClose,wheelPick,useSonar,ENV,ART,IC,RLMD,step,size,get G(){return MS.G},get cfg(){return MS.CFG},get PICKS(){return MS.PICKS},cam,mouse,TOUCH,opt,get touch(){return MS.touch},get cover(){return MS.cover},get FLOOR(){return MS.FLOOR},MAT,get CASF(){return MS.CASF},dec,cdec,
- get VW(){return MS.VW},get VH(){return MS.VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,lightOn,wlDraw,wlCone,clamp,hyp,get DEVON(){return DEVON},get DF(){return MS.DF},ray,dmgCover,slBeam,nightHoles,nOn,lightAt,nightInit,slOn,slHit,slAng,NT,play,PERKS,UNL,MEDS,MEDN,MEDORD,LE,TA,GP,GCN,MODEN,HUDP,medNeed,WH,FU,KS};
+ get VW(){return MS.VW},get VH(){return MS.VH},W,H,NEAR,has,gun,seen,seen2,coverAt,fovOf,castRay,visPath,laserOn,lightOn,wlDraw,wlCone,WL,clamp,hyp,get DEVON(){return DEVON},get DF(){return MS.DF},ray,dmgCover,slBeam,nightHoles,nOn,lightAt,nightInit,slOn,slHit,slAng,NT,play,PERKS,UNL,MEDS,MEDN,MEDORD,LE,TA,GP,GCN,MODEN,HUDP,medNeed,WH,FU,KS};
