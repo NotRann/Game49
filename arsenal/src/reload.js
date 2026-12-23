@@ -24,13 +24,15 @@ export function profile(w) {
 const put = (A, c) => { A.px += c[0]; A.py += c[1]; A.pz += c[2]; A.rx += c[3]; A.ry += c[4]; A.rz += c[5]; };
 const memo = new WeakMap(), get = (w, k, f) => { let o = memo.get(w); if (!o) memo.set(w, o = {}); return o[k] || (o[k] = f()); };
 /* ---------- detachable magazines, long guns ---------- */
+/* sniper rifles, magazine not empty and kept: the rifle is stood up on its stock, magazine well turned to the shooter */
+const UPR = [-.02, 0, -.1, .95, .25, -1.1]; export const upright = (w, E, fr) => !E && fr === 'keep' && w.cls === 'sn' && !w.top && !w.side;
 function rifle(w, E, fr) { /* fr: 'keep' = the old magazine is carried away by hand, 'drop' = it is let go */
   return get(w, 'rf' + E + (fr || ''), () => {
-    const p = profile(w), R = p.roll, Q = p.pitch, Y = p.yaw, dn = .02 + .03 * (1 - p.m), end = E ? (p.bolt === 'charge' ? .82 : .85) : 1, T = (x) => x * end, free = fr === 'keep' ? false : fr === 'drop' ? p.drop : E && p.drop, toss = fr === 'drop' && !free;
+    const p = profile(w), R = p.roll, Q = p.pitch, Y = p.yaw, dn = .02 + .03 * (1 - p.m), end = E ? (p.bolt === 'charge' ? .82 : .85) : 1, T = (x) => x * end, free = fr === 'keep' ? false : fr === 'drop' ? p.drop : E && p.drop, toss = fr === 'drop' && !free, up9 = upright(w, E, fr);
     /* times of the magazine work, as shares of the clip */
     const t = free ? { g: .02, rel: T(.13), out: T(.2), sw: T(.27), al: T(.55), seat: T(.68), off: T(.74), back: T(.92) } : { g: T(.03), rel: T(.17), out: T(.27), sw: T(.42), al: T(.62), seat: T(.725), off: T(.78), back: T(.94) };
     if (p.slap && E) Object.assign(t, free ? { rel: .205, out: .25, sw: .315, al: .5, seat: .605, off: .64 } : { rel: .215, out: .28, sw: .4, al: .54, seat: .625, off: .655 });
-    const bp = w.D.mb ? cl((w.tr[0] - w.D.mb.x - 1) * .012, 0, .16) : 0, L = [-.032 - bp * .25, .083 + bp * .55, -.055 - bp, (.2 + bp * .8) * Q, .13 + Y, -.5 * R], k = (x, a) => [x, L.map((q, i) => q + (a[i] || 0))], z = [0, 0, 0, 0, 0, 0];
+    const bp = w.D.mb ? cl((w.tr[0] - w.D.mb.x - 1) * .012, 0, .16) : 0, L = [-.032 - bp * .25, .083 + bp * .55, -.055 - bp, (.2 + bp * .8) * Q, .13 + Y, -.5 * R], k = (x, a) => [x, L.map((q, i) => q + (a[i] || 0))], z = [0, 0, 0, 0, 0, 0]; if (up9) UPR.forEach((v, i) => { L[i] = v; });
     const work = [[0, z], [T(.035), [0, -.006, .004, -.025, 0, .03]], k(t.rel - T(.02), [0, -.004, 0, .03, 0, 0]), k(t.rel + T(.03), free ? [.012, .02, 0, .1, -.08, -.3 * R] : [0, -.014, 0, -.03, .03, -.03]), k((t.rel + t.sw) / 2, free ? [.004, .006, .005, .05, -.03, -.12] : [.002, -.006, 0, -.01, .035, -.05]), k(t.sw, [-.004, .004, .008, .06, -.01, .03]), k(t.al, [0, 0, 0, 0, .02, -.03]), k(t.seat - T(.02), [0, -.006, 0, -.03, .02, -.03]), k(t.seat + T(.012), [0, .016, .002, .055, 0, .03]), k(t.seat + T(.06), [0, .002, 0, .01, 0, .01])];
     let ex = []; if (!E) ex = [[T(.9), [-.006, .008, -.012, .035, .025, -.09 * R]], [T(.955), [0, -.005, .002, -.014, 0, .016]], [1, z]];
     else if (p.bolt === 'catch') ex = [[.71, [-.022, .07, -.032, .16, .2, -.38 * R]], [.755, [-.016, .056, -.02, .1, .17, -.26]], [.79, [-.016, .058, -.03, .13, .16, -.27]], [.91, [0, .004, -.004, .01, .01, -.02]], [.97, [0, -.004, 0, -.012, 0, .01]], [1, z]];
@@ -50,7 +52,7 @@ function rifle(w, E, fr) { /* fr: 'keep' = the old magazine is carried away by h
       if (E) {
         if (p.slap) { /* hand to the handle, back, up into the notch · … · palm comes down, the handle is knocked out of the notch and flies forward alone */
           A.cup = seg(u, .118, .135) * (1 - seg(u, .729, .737)); A.charge = u < .5 ? seg(u, .075, .115) : u < .735 ? 1 : drive(u, 0, .001, .735, .018); A.bolt = A.charge;
-          if (u < .14) { const v = seg(u, .004, .068); A.lh = ['charge', v]; A.lp = 'rake'; A.lq = 'rakeL'; A.arc = .3 * Math.sin(Math.PI * v); } else if (u < .24) { A.lh = free ? ['bag2', seg(u, .14, .24)] : ['magg', seg(u, .14, .2)]; A.lfrom = 'charge'; A.arc = 0; } else if (free && u < t.sw) { A.lh = ['bag2', 1]; A.arc = 0; }
+          if (u < .126) { const v = seg(u, .004, .068); A.lh = ['charge', v]; A.lp = 'rake'; A.lq = 'rakeL'; A.arc = .3 * Math.sin(Math.PI * v); } else if (u < .24) { A.lh = free ? ['bag2', seg(u, .125, .23)] : ['magg', seg(u, .14, .2)]; A.lfrom = 'charge'; A.arc = .45 * Math.sin(Math.PI * seg(u, .14, .2)); } else if (free && u < t.sw) { A.lh = ['bag2', 1]; A.arc = 0; }
         }
         if (u > t.off && p.bolt === 'catch') { const q = pul(u, t.off + .002, .715, .765, .88); A.lh = ['catch', q]; if (u < .73) A.lfrom = 'magg'; A.lp = 'press'; A.lq = 'side'; A.bc = pul(u, .728, .738, .752, .775); A.lo = [0, 0, -2 * (1 - A.bc)]; A.arc = .35 * Math.sin(Math.PI * q); }
         if (u > t.off && p.bolt === 'slap') { const q = pul(u, t.off + .002, .7, .756, .85), x = Math.min(1, Math.max(0, (u - .71) / .024)); A.lh = ['charge', q]; if (u < .705) A.lfrom = 'magg'; A.lp = 'slap'; A.lq = 'slap'; A.hold = 1; A.arc = .25 * Math.sin(Math.PI * q); A.lup = 3.7 * seg(u, t.off, .7) * (1 - x * x) - 5 * pul(u, .734, .752, .758, .8); A.lo = [1.2 * (1 - x), 0, -2.2 * (1 - x) - 1.6 * pul(u, .734, .752, .758, .8)]; }
@@ -153,4 +155,45 @@ function ak(w) {
     return f;
   });
 }
-export const CLIPS = { rifle, pistol, shells, twinTop, belt, ak };
+/* ---------- fast change: the old magazine is thrown away and the hand is already on its way to the next one. Written in seconds, not a faster copy of the ordinary change ----------
+   drop  = button release: thumb or finger presses, the gun is flicked, the magazine leaves by itself
+   knock = lever or paddle: the fresh magazine comes up in the hand, hits the catch and drives the old one out
+   strip = drums, helical and very heavy magazines, heel catches: the hand tears the old one out and throws it */
+const LEVER = /MP5|UMP|Lachmann|RAPP|UMP45|CETME|Dragunov|KRS|Type 63|Bizon/, BUTTON = /MRAD|Carrack|Longbow|Shadow|XR-3|FJX|HK433|SG 55|SIG|M1 /, HEEL = /Makarov|P220|PM-40|Uzi Pro|vz\. 61/, HEAVY = /ZRG|MORS/;
+export function fastStyle(w) { const id = w.id, p = profile(w), b = w.D.mb || {}, big = p.big || w.s.helix; if (w.s.pistol) return HEEL.test(id) ? 'strip' : 'drop'; const lever = !BUTTON.test(id) && (akFam(w) || p.rock || p.slap || LEVER.test(id) || w.cls === 'sn' && w.s.man === 'bolt' || /Barrett M82|XM109|GM6|Signal/.test(id)); if (HEAVY.test(id) || big && lever || w.s.helix) return 'strip'; void b; return lever ? 'knock' : 'drop'; }
+function fast(w, E) {
+  return get(w, 'fs' + E, () => {
+    const p = profile(w), P = !!w.s.pistol, st = fastStyle(w), base = E ? (P ? pistol : rifle)(w, 1, 'drop') : null, slap = E && p.slap, R = p.roll, Q = p.pitch, Y = p.yaw, sn = w.cls === 'sn', z = [0, 0, 0, 0, 0, 0];
+    const S = cl((w.rl || 2) * .68 / (P ? 1.12 : 1.3), P ? .8 : .86, sn ? 1.45 : 1.3) * (p.big ? 1.12 : 1), t0 = slap ? .34 * S : 0;
+    const K = P ? { drop: { rel: .07, sw: .14, al: .42, seat: .57, off: .62, back: .92, end: 1.08 }, strip: { on: .13, rel: .17, out: .26, sw: .42, al: .66, seat: .82, off: .87, back: 1.15, end: 1.3 } }[st] : { drop: { rel: .1, sw: .17, al: .5, seat: .67, off: .73, back: 1.06, end: 1.28 }, knock: { sw: .13, hit: .37, al: .57, hook: .65, seat: .78, off: .83, back: 1.16, end: 1.38 }, strip: { on: .14, rel: .19, out: .3, sw: .47, al: .74, seat: .92, off: .98, back: 1.28, end: 1.5 } }[st];
+    const o0 = base ? base.t.off + .004 : 0, tail = base ? (1 - o0) * (w.rl || 2) * 1.18 * .8 : 0, off = t0 + K.off * S, D = E ? off + tail : K.end * S, t = {}; for (const k in K) t[k] = (t0 + K[k] * S) / D; t.g = 0; if (E) t.back = 1;
+    const to = off / D, pre = t0 / D, B = (u) => (E && u >= to ? o0 + (u - to) / (1 - to) * (1 - o0) : u / pre * .16), s = (x) => x * S / D; /* s: seconds → share */
+    const bp = w.D.mb ? cl((w.tr[0] - w.D.mb.x - 1) * .012, 0, .16) : 0, L = P ? [-.05, .092, -.014, .34 * Q, .26 + Y, -.42 * R] : sn ? [-.035, .085, -.055, .19 * Q, .14 + Y, -.52 * R] : [-.036 - bp * .25, .078 + bp * .55, -.05 - bp, (.17 + bp * .8) * Q, .15 + Y, -.56 * R], k = (x, a) => [x, L.map((q, i) => q + ((a || [])[i] || 0))], hv = .6 + .6 * p.m;
+    let q0 = z, q1 = z; if (E) { const a = A0(); base(o0, a); q1 = six(a); if (slap) { const b = A0(); base(.16, b); q0 = six(b); } }
+    const flick = st === 'drop' ? [k(t.rel, [0, .004, 0, .05, .02, .1]), k(t.rel + s(.05), [.01 * hv, .024 * hv, 0, .15 * hv, -.1, -.34 * R]), k(t.sw + s(.12), [0, -.006, .003, -.02, 0, .05])] : st === 'knock' ? [k(t.sw + s(.06), [0, 0, 0, .03, 0, 0]), k(t.hit - s(.03), [0, .004, 0, .05, -.03, .04]), k(t.hit + s(.025), [.016, .014, -.014, .11 * hv, -.1, -.12]), k(t.hit + s(.11), [0, -.004, 0, -.02, .02, .03])] : [k(t.rel - s(.02), [0, -.004, 0, .02, 0, .02]), k(t.rel + s(.05), [.002, -.022 * hv, 0, -.09 * hv, .05, -.12]), k(t.out + s(.05), [.004, .01, 0, .07, -.05, .06])];
+    const pose = curve([[0, z]].concat(slap ? [[pre, q0]] : [], flick, [k(t.al, [0, 0, 0, .01, .02, -.03]), k(t.seat - s(.03), [0, -.012 * hv, 0, -.05 * hv, .03, -.05]), k(t.seat + s(.02), [.002, .028 * hv, .004, .1 * hv, 0, .06])], E ? [[to, q1], [1, z]] : [k(t.seat + s(.09), [0, .002, 0, .015, 0, .01]), [t.back - s(.05), [-.004, .006, -.006, .02, .02, -.05 * R]], [t.back + s(.07), [0, -.004, .002, -.012, 0, .012]], [1, z]]));
+    const n = p.big ? 13 : (w.D.mb && w.D.mb.n) || 16, hx = !!w.s.helix, rk = p.rock || !!akFam(w), H = .5, up = P ? (w.D.mb && w.D.mb.up) || 9 : 1.5 + Math.min(7, n * .3), far = P ? [24, -9, -12] : hx ? [33, -13, -14] : [n * .5 + 25, -13, -13];
+    const inn = hx ? [[t.al, [4.6, -3.4, -.6, 0, .03, .3]], [t.al + s(.06), [.5, -.2, 0, 0, 0, .24]], [t.seat, z], [1, z]] : rk ? [[t.al, [5.2, 3.2, -1.2, .05, -.05, H + .08]], [st === 'knock' ? t.hook : t.al + s(.07), [.8, .4, 0, 0, 0, H]], [t.seat - s(.035), [.35, .1, 0, 0, 0, H * .6]], [t.seat, z], [1, z]] : [[t.al, [up + 2.2, -.6, -.8, .06, -.05, .04]], [t.al + s(.045), [up - .6, 0, 0, 0, 0, 0]], [t.seat, z], [1, z]];
+    const mag = curve(st === 'drop' ? [[0, z], [t.sw - .001, z], [t.sw, [...far, .5, -.4, -.5]], [t.sw + s(.14), [18, -5, -8, .33, -.3, -.2]], ...inn] : st === 'knock' ? [[0, z], [t.sw - .001, z], [t.sw, [...far, .5, -.5, -.6]], [t.hit - s(.08), [13, -8, -7, .3, -.2, -.35]], [t.hit, rk ? [6.2, -6.6, -1, .05, 0, -.1] : [5.4, -(w.D.mb.d || 6) - 1.2, -.8, .04, 0, -.16]], [t.hit + s(.05), [6.6, .5, -1.4, .02, -.05, .12]], ...inn] : [[0, z], [t.rel, z], ...(hx ? [[t.rel + s(.04), [.6, -.8, 0, 0, 0, .28]], [t.out, [6.5, -4.8, -3, .1, .1, .3]]] : rk ? [[t.rel + s(.03), [.6, .2, 0, 0, 0, .36]], [t.out, [7.5, 4, -3, .1, -.1, .5]]] : [[t.rel + s(.03), [1.6, 0, 0, 0, 0, .02]], [t.out, [up + 6, -1.6, -3, .12, -.1, -.12]]]), [t.out + s(.05), [18, -4, -10, .4, -.3, 0]], [t.sw - .001, [...far, .5, -.4, -.4]], [t.sw, [...far, .5, -.5, -.5]], [t.sw + s(.13), [19, -4, -8, .32, -.32, .02]], ...inn]);
+    const grip = P ? 'magp' : 'magg';
+    const f = (u, A) => {
+      if (slap && u < pre) return base(B(u), A);
+      if (E && u >= to) { const a = A0(), e = 1 - seg(u, to, to + .05); base(B(u), A); void a; void e; A.mv = z; return; }
+      put(A, pose(u)); A.mv = mag(u); A.rock2 = rk; A.catch = 0; if (slap) { A.charge = 1; A.bolt = 1; }
+      if (st === 'strip') { A.mhide = u > t.out + .01 && u < t.sw; const h = seg(u, pre, t.on); A.lh = [grip, E ? h : Math.min(h, 1 - seg(u, t.off, t.back))]; if (slap) A.lfrom = 'charge'; }
+      else { A.mhide = u < t.sw && (st === 'knock' || u > t.rel); if (st === 'knock') { A.knock = seg(u, t.hit - .004, t.hit + s(.03)); A.catch = pul(u, t.hit - .01, t.hit, t.hit + .03, t.hit + .05); } else A.rth = pul(u, pre, t.rel - .004, t.rel + s(.04), t.rel + s(.14));
+        if (u < t.sw) { A.lh = ['bag2', seg(u, pre, t.sw - s(.015))]; if (slap) A.lfrom = 'charge'; } else A.lh = [grip, E ? 1 : 1 - seg(u, t.off, t.back), P ? seg(u, t.al + s(.03), t.seat - s(.05)) : p.big || hx ? 0 : seg(u, t.seat - s(.07), t.seat - s(.01)) * (1 - seg(u, t.seat + s(.03), t.off))]; }
+      A.arc = (u < t.sw ? .5 : .8) * Math.sin(Math.PI * cl(A.lh[1], 0, 1));
+    };
+    f.far = Array.from(mag(t.sw)); f.t = t; f.p = p; f.free = st === 'drop'; f.T = D; f.st = st; f.S = S;
+    f.ev = (x) => (slap ? BOLT.pull(x).map(([a, q]) => [a / .16 * pre, q]) : []).concat(st === 'drop' ? [[t.rel, () => { x.snd.play('mode'); x.snd.play('out'); x.letgo(P ? { v: [-.1, -1.5, -.25], w: [2.4, .8, -2.6] } : { v: [-.18, -1.35, -.4], w: [2.6, 1.2, -2.8] }); }], [t.sw, () => { x.snd.play('cloth'); x.nm(); }]] : st === 'knock' ? [[pre + .004, () => x.stay()], [t.sw - .02, () => x.snd.play('cloth')], [t.sw, () => x.nm()], [t.hit, () => { x.snd.play('mode'); x.snd.play('out'); x.kick(.07, .16); }], [t.hit + s(.03), () => x.letgo({ v: [-.35, -.7, -.95], w: [-7, 1.2, -1.5] })]] : [[t.rel, () => { x.snd.play('mode'); x.snd.play('out'); x.kick(.05, .1); }], [t.out + .01, () => { x.letgo({ v: [-1.25, -.45, -.4], w: [2.2, 3, 4] }); x.snd.play('cloth'); }], [t.sw, () => x.nm()]], [[rk && t.hook || t.al + s(.045), () => x.snd.play('shell')], [t.seat, () => { x.snd.play('in'); x.kick(.17, .3); x.fill(); }]], E ? BOLT[p.bolt === 'rack' ? 'rack' : p.bolt](x).filter(([a]) => a > o0).map(([a, q]) => [to + (a - o0) / (1 - o0) * (1 - to), q]) : [], [[E ? .97 : t.back, () => x.snd.play('cloth')]]);
+    return f;
+  });
+}
+/* sounds and pushes of the bolt work at the end of an empty change, in shares of the ordinary empty clip */
+export const BOLT = {
+  catch: (x) => [[.738, () => { x.snd.play('fwd'); x.shut(); x.kick(-.14); }]], man: (x) => [[.715, () => x.snd.play('mode')], [.77, () => { x.snd.play('back'); x.kick(.1); }], [.828, () => { x.snd.play('fwd'); x.shut(); x.kick(-.14); }], [.858, () => x.snd.play('mode')]],
+  pull: (x) => [[.112, () => { x.snd.play('back'); x.kick(.1); }], [.132, () => x.snd.play('mode')]], slap: (x) => [[.748, () => { x.snd.play('fwd'); x.shut(); x.kick(-.2, -.3); }]], thumb: (x) => [[.775, () => { x.snd.play('fwd'); x.shut(); x.kick(-.16, -.25); }]],
+  rack: (x) => [[.783, () => { x.snd.play('back'); x.kick(.06); }], [.81, () => { x.snd.play('fwd'); x.shut(); x.kick(-.16); }]], charge: (x) => [[.766, () => { x.snd.play('back'); x.kick(.12, .1); }], [.802, () => { x.snd.play('fwd'); x.shut(); x.kick(-.2); }]] };
+const A0 = () => ({ px: 0, py: 0, pz: 0, rx: 0, ry: 0, rz: 0, rth: 0 }), six = (A) => [A.px, A.py, A.pz, A.rx, A.ry, A.rz];
+export const CLIPS = { rifle, pistol, shells, twinTop, belt, ak, fast };

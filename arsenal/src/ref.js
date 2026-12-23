@@ -392,7 +392,7 @@ export function warlord() {
     },
     tr: [-5, -6.4], tg: 0, bl: { n: 30.5, r: 1.2, y: 1.5, ex: (g, n) => { g.cx(-8, n, 1.15, 'gry', { y: -3.2 }); } }, mz: 'none',
     hg: { f: (g) => { g.to('pump').ex([8, -2.2, 8, -4, 9.4, -5.6, 17.6, -5.8, 19, -6, 28.4, -6, 29.2, -5.2, 29.4, -2.6, 28.8, -1.9, 9, -1.7], 5.5, 'pol', { b: .8 }); g.sd(10, 28, -3.1, -2.8, 5.5, 'blk', .06); g.sd(12.4, 14.8, -4.4, -3.2, 5.5, 'gun', .05); bolt(g, 20.4, -5, .35, 5.5); bolt(g, 27, -5, .35, 5.5); g.push(0, -6.05, 0, 0, 1, 0, Math.PI); g.rail(17.6, 28, .05, 'blk'); g.pop(); g.to('handguard'); }, n: 22, min: 20 },
-    gp: { x: -9.6, y: -6, k: 'wrl' }, op: { x: -1, y: 7.06 }, si: SI.flip(-10.4, 1.6, 6.4), un: null, la: { x: 22, y: -3.6, z: 2.8 }, am: [-13, 1.4], rw: 5 };
+    gp: { x: -9.6, y: -6, k: 'wrl' }, op: { x: -1, y: 7.06 }, si: flip(-10.4, 1.6, 6.4), un: null, la: { x: 22, y: -3.6, z: 2.8 }, am: [-13, 1.4], rw: 5 };
 }
 /* HDR: long eight-sided fore-end with key slots over a black lower, box magazine, tube stock with a cheek bar and a framed butt */
 export function hdr(w) {
