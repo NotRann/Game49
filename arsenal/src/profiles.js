@@ -1,6 +1,6 @@
 /* profiles.js — one hand-written inspection per catalogue entry. Each string is the order in which the operator examines THAT weapon, "/" gives its tempo.
    Guns:  L left side · R right side · T optic and top · M along the barrel to the muzzle · m magazine straight out · k magazine rocked out (hooked front lug) · w tug and tap the magazine
-          c press-check with the charging handle · b bolt handle half open · u pump half back · v lever half open · n loading gate from below · y cylinder out, spin, close · o break open · e belt and feed · d drum heft
+          c press-check with the charging handle · b bolt handle half open · u pump half back · v lever half open · n loading gate from below · y cylinder out, spin, close · o break open · e belt and feed (cover up, box stays) · l lid over the shell tubes · d drum heft
           a optic turret or rear sight · g fore-end or grip accessory · f fire selector · h bolt-catch slap · j bipod · s stock · r warhead · q sight unit · z string and rail
    Melee: F flat of the blade · E along the edge · T thumb on the edge · H heft in both hands · S slow turn of the head · G regrip · P power switch · D both weapons crossed · B back side · K knock · O spin round the hand
    t top or in-line magazine lifted off · p slide press-check
@@ -196,7 +196,7 @@ lmg|HK MG36 (MW19)=L d k c j/1.22
 lmg|RPK=R k b j/1.2
 lmg|Kastov LSW=L d k b f/1.22
 lmg|Steyr AUG HBAR=T m c j/1.16
-lmg|FightLite MCR=L m h c j/1.16
+lmg|FightLite MCR=L e h c j/1.16
 lmg|RAPP H=R e j c/1.26
 lmg|Stoner 63=L e j c/1.24
 lmg|L86A2=R T m c j/1.18
@@ -231,7 +231,7 @@ sn|LR 7.62=L a s m b/1.24
 sn|Zastava M93=R j m b M/1.46
 sn|LA-B 330=T s m b/1.27
 sn|Victus XMR=L M m a b/1.4
-sg|Warlord=R m M g/1.1
+sg|Warlord=L l u M/1.1
 sg|Akita=L o M/1.12
 sg|Rezi 12=R n b/1.04
 sg|M10 Breacher=L n b s/1.04
