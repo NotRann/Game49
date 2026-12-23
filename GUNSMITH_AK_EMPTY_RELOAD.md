@@ -6,7 +6,7 @@
 | AK-74 | knocked out by the front edge of the new one | left hand over the top |
 | Modern | knocked out | left hand under the receiver |
 | Compact | knocked out, faster | left hand under the receiver |
-| RPK | rocked out and kept, slower | right hand |
+| RPK | rocked out and kept, slower | over the top, left hand |
 | AK shotguns | thrown | left hand over the top |
 
 All of them hook the front lug first, then swing the back up into the catch. Partial reloads use a different motion and never touch the handle.

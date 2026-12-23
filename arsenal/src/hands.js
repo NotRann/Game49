@@ -10,12 +10,16 @@ export const HP = {
   trig: P(2.5, 0, [[.5, .62, .5], [.78, 1.35, .9], [.78, 1.38, .92], [.74, 1.4, .95]], [[-.05, .35, .93], [.75, .2, .62], [1, -.05, -.05]]),
   sel: P(2.5, 0, [[.2, .25, .15], [.78, 1.35, .9], [.78, 1.38, .92], [.74, 1.4, .95]], [[.1, .8, .58], [.75, .5, .35], [.95, -.25, .1]]),
   cup: P(1.9, .7, [[1.2, .42, .2], [1.3, .42, .22], [1.34, .45, .25], [1.3, .52, .3]], [[-.4, .4, .82], [-.05, .5, .86], [.1, .55, .82]]),
+  cupf: P(1.9, .7, [[1.2, .42, .2], [1.3, .42, .22], [1.34, .45, .25], [1.3, .52, .3]], [[-.25, .8, .55], [.02, .97, .26], [.08, .99, .06]]),
   fist: P(1.7, 0, A([1.1, 1.6, 1.1]), [[.3, .1, .95], [.9, -.3, .3], [.6, -.75, 0]]),
   pinch: P(3, 0, [[.75, .95, .45], [.95, 1.15, .7], [1.15, 1.45, 1], [1.2, 1.5, 1.05]], [[.45, .1, .88], [.85, -.1, .5], [.98, -.18, .1]]),
   open: P(1.6, .3, [[.16, .22, .12], [.12, .2, .12], [.16, .24, .15], [.24, .3, .18]], [[.3, .92, .2], [.62, .76, .16], [.8, .58, .1]]),
   reach: P(2.2, .2, [[.34, .5, .3], [.38, .58, .34], [.44, .64, .38], [.5, .7, .42]], [[.2, .7, .68], [.6, .58, .5], [.86, .34, .3]]),
   over: P(2.1, .5, [[.85, .7, .38], [.92, .75, .4], [.96, .78, .42], [1, .82, .46]], [[-.3, .35, .88], [.1, .3, .95], [.3, .2, .93]]),
   hook: P(2.4, .2, [[.5, 1.4, 1], [.55, 1.5, 1.1], [.62, 1.52, 1.1], [.7, 1.5, 1.1]], [[.1, .5, .86], [.6, .4, .68], [.9, .2, .3]]),
+  draw: P(2.2, .2, [[.42, 1.45, .95], [.46, 1.5, 1], [.62, 1.35, .9], [.78, 1.2, .8]], [[.35, .6, .7], [.8, .5, .34], [.96, .26, .05]]),
+  rake: P(2.2, .1, [[.95, .75, .5], [1, .8, .5], [1.05, .85, .55], [1.1, .9, .6]], [[.12, .72, .68], [.22, .84, .5], [.3, .88, .36]]),
+  slap: P(1.5, .1, [[.1, .14, .1], [.08, .12, .08], [.1, .14, .1], [.16, .18, .12]], [[.5, .66, .55], [.82, .5, .25], [.93, .34, .1]]),
   press: P(2, .2, [[.5, .7, .4], [.6, .85, .5], [.7, .95, .55], [.8, 1, .6]], [[.35, .5, .78], [.8, .35, .48], [.97, .2, .1]]),
   push: P(2.6, .1, [[.62, .9, .5], [.85, 1.1, .7], [1.05, 1.3, .9], [1.15, 1.4, .95]], [[.5, .35, .78], [.92, .1, .36], [.99, -.02, .1]]),
   palm: P(1.4, .2, [[.12, .26, .16], [.1, .24, .16], [.14, .28, .18], [.22, .34, .2]], [[.3, .8, .5], [.66, .7, .25], [.84, .52, .12]]),
@@ -24,7 +28,7 @@ export const HP = {
 /* how the hand is turned in weapon space for each way of holding (columns: where +x, +y, +z of the left hand go) */
 const Qb = (x, y, z) => new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(new Vector3(...x), new Vector3(...y), new Vector3(...z)));
 const ortho = (x, z) => { const X1 = new Vector3(...x).normalize(), Z1 = new Vector3(...z); Z1.addScaledVector(X1, -Z1.dot(X1)).normalize(); const Y1 = new Vector3().crossVectors(Z1, X1); return new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(X1, Y1, Z1)); };
-export const HQ = { side: new Quaternion(), under: Qb([0, 0, 1], [1, 0, 0], [0, 1, 0]), over: Qb([0, 0, 1], [-1, 0, 0], [0, -1, 0]), back: Qb([0, 1, 0], [0, 0, 1], [1, 0, 0]), rover: Qb([0, 0, -1], [-1, 0, 0], [0, 1, 0]), load: ortho([.72, .62, .3], [-.42, .74, .52]), uhook: ortho([.1, .45, .88], [-.15, .86, -.42]), runder: Qb([0, 0, -1], [1, 0, 0], [0, -1, 0]) };
+export const HQ = { side: new Quaternion(), under: Qb([0, 0, 1], [1, 0, 0], [0, 1, 0]), over: Qb([0, 0, 1], [-1, 0, 0], [0, -1, 0]), back: Qb([0, 1, 0], [0, 0, 1], [1, 0, 0]), rover: Qb([0, 0, -1], [-1, 0, 0], [0, 1, 0]), load: ortho([.72, .62, .3], [-.42, .74, .52]), rakeL: ortho([-.06, .86, .5], [.02, -.45, .88]), rakeT: ortho([-.08, .42, .9], [.03, -.88, .42]), rakeR: ortho([-.06, .86, -.5], [.02, .45, .88]), slap: ortho([.34, -.12, .93], [.1, -.98, -.12]), uhook: ortho([.1, .45, .88], [-.15, .86, -.42]), runder: Qb([0, 0, -1], [1, 0, 0], [0, -1, 0]) };
 /* ---------- skeleton (straight, slightly spread: the shape the skin is grown in) ---------- */
 const LEN = [[3.5, 2.35, 2.05], [3.8, 2.6, 2.15], [3.5, 2.4, 2.05], [2.75, 1.85, 1.75]], RX = [2.05, 2.35, 1.95, 1.2], RY = [2.78, .93, -.98, -2.72], SPL = [.2, .06, -.09, -.27], REST = [.03, 0, -.03, -.07];
 const RAD = [[1, .87, .79, .64], [1.02, .9, .81, .66], [.97, .85, .77, .62], [.86, .74, .67, .54]], TB = new Vector3(-4.7, 1.9, .55), TL = [4.1, 3, 2.55], TR = [1.35, 1.12, .98, .74], TD = new Vector3(.6, .74, .3).normalize(), T0 = new Vector3(-3.1, 2.5, 1.1), WX = -7.1;
@@ -113,6 +117,7 @@ vec3 hand(out float H, out float R){ float id = floor(vF.x + .5), t = vF.y, pd =
   m.customProgramCacheKey = () => 'forgehand2'; return (HM = m);
 }
 /* ---------- the hand ---------- */
+const B0 = (m) => m.elements;
 const X = v(), Y = v(), Z = v(), T = v(), D = v(), q0 = new Quaternion(), q1 = new Quaternion(), M = new Matrix4(), ONE = new Vector3(1, 1, 1), BX = new Vector3(1, 0, 0);
 export class Hand {
   constructor(side, hi) {
@@ -135,6 +140,8 @@ export class Hand {
     /* wrist: the forearm end follows the arm */
     T.set(WX, 0, -o); q0.setFromUnitVectors(X.set(-1, 0, 0), D.copy(this.fore).normalize()); q1.identity().slerp(q0, .5); B[31].compose(T, q1, ONE); B[32].compose(T, q0, ONE);
   }
+  /* highest point of the four fingertips for a pose, once the hand is turned by q and put at p */
+  tipY(c, q, p) { this.bones(this.vec(c)); let y = -1e9; for (let f = 0; f < 4; f++) for (const h of [0, 1]) { const e = B0(this.B[2 + 2 * (f * 3 + 1 + h)]); X.set(e[12] + e[0] * LEN[f][1 + h], e[13] + e[1] * LEN[f][1 + h], (e[14] + e[2] * LEN[f][1 + h]) * this.side).applyQuaternion(q); y = Math.max(y, X.y + p.y + .75); } this.dirty = 1; return y; }
   /* bend the skin. fore = direction of the forearm in this hand's own space */
   build(wig = 0) {
     if (!this.S) return; this.bones(this.cur, wig); const S = this.S, m = this.side, B = this.B, I = this.I, e = this.E || (this.E = new Float32Array(33 * 12)); for (let i = 0; i < 33; i++) { M.multiplyMatrices(B[i], I[i]); const q = M.elements, k = i * 12; e[k] = q[0]; e[k + 1] = q[1]; e[k + 2] = q[2]; e[k + 3] = q[4]; e[k + 4] = q[5]; e[k + 5] = q[6]; e[k + 6] = q[8]; e[k + 7] = q[9]; e[k + 8] = q[10]; e[k + 9] = q[12]; e[k + 10] = q[13]; e[k + 11] = q[14]; }

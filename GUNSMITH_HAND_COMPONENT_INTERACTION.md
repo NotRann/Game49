@@ -11,4 +11,4 @@
 | Shotgun shell | Held between thumb and fingers, pushed in with the thumb. |
 | Feed cover, box and belt | Left hand moves from one to the next without returning to the fore-end. |
 
-Older motion with the new hands: clips, cylinders, break actions, launchers, crossbows, and magazines on top or on the left side.
+Older motion with the new hands: cylinders, break actions, launchers, crossbows, and magazines on top or on the left side.

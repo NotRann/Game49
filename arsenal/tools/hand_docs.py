@@ -8,7 +8,7 @@ AK=[(r'RPK|Kastov LSW|Sokol 545|PU-21','RPK group'),(r'Saiga|Vepr','AK shotguns'
 ak=lambda i:next((n for p,n in AK if re.search(p,i)),None)
 def style(r):
     p=r.get('p');i=r['id']
-    if r['kind']!='mag' or not p: return {'belt':'cover, box, belt, cover, handle','shells':'shells pushed in by the thumb; pumps close on the first shell when empty'}.get(r['kind'],'older clip, new hands only')
+    if r['kind']!='mag' or not p: return {'belt':'cover, box, belt, cover, handle','shells':'shells pushed in by the thumb; pumps close on the first shell when empty','clip':'stripper clip with iron or small sights; one round at a time under a scope'}.get(r['kind'],'older clip, new hands only')
     if i.startswith('hg|'): return 'slide pulled over the top' if p['bolt']=='rack' else 'slide stop pressed with the thumb'
     return {'slap':'HK slap','catch':'bolt catch pressed','charge':'handle pulled'}.get(p['bolt'],p['bolt'])
 T='| Weapon | Loaded by | Empty reload ends with | AK profile | Wrist, partial | Wrist, empty | Largest hand step (cm per frame) | Problems |\n|---|---|---|---|---|---|---|---|\n'+'\n'.join(f"| {r['id'].split('|')[1]} | {K[r['kind']]} | {style(r)} | {(ak(r['id']) if r['kind']=='mag' and (r.get('p') or {}).get('big') is False else None) or '—'} | {r.get('T',{}).get('wrist','—')}° | {r.get('E',{}).get('wrist','—')}° | {max(r.get(k,{}).get('hand',0) for k in 'TE')} | {', '.join(r['e']) or 'none'} |" for r in R)
@@ -58,7 +58,7 @@ W('HAND_COMPONENT_INTERACTION','''# What the hands work
 | Shotgun shell | Held between thumb and fingers, pushed in with the thumb. |
 | Feed cover, box and belt | Left hand moves from one to the next without returning to the fore-end. |
 
-Older motion with the new hands: clips, cylinders, break actions, launchers, crossbows, and magazines on top or on the left side.''')
+Older motion with the new hands: cylinders, break actions, launchers, crossbows, and magazines on top or on the left side.''')
 W('FIRST_PERSON_ARM_ANIMATION_REPORT','''# Arm and weapon motion
 
 Every path is a smooth curve without a stop at each key. The weapon follows the hands through a spring: heavy guns answer slowly and swing further, pistols answer quickly. The spring only runs during a reload and starts from where the weapon already is.
@@ -85,7 +85,7 @@ W('AK_EMPTY_RELOAD',f'''# AK empty reload
 | AK-74 | knocked out by the front edge of the new one | left hand over the top |
 | Modern | knocked out | left hand under the receiver |
 | Compact | knocked out, faster | left hand under the receiver |
-| RPK | rocked out and kept, slower | right hand |
+| RPK | rocked out and kept, slower | over the top, left hand |
 | AK shotguns | thrown | left hand over the top |
 
 All of them hook the front lug first, then swing the back up into the catch. Partial reloads use a different motion and never touch the handle.
