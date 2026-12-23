@@ -1,0 +1,303 @@
+# Grip coverage
+
+The fingers of both hands are closed on the triangles of the weapon in use, with its attachments, until they touch. So the grip differs with each grip, fore-end and magazine. This is worked out per weapon by one method; it is not 295 hand-made poses. The trigger finger uses a set pose.
+
+Melee weapons (43) use the new hand with the older set poses.
+
+| Weapon | Loaded by | Empty reload ends with | AK profile | Wrist, partial | Wrist, empty | Largest hand step (cm per frame) | Problems |
+|---|---|---|---|---|---|---|---|
+| FN F2000 Tactical | magazine | handle pulled | — | 43° | 43° | 5.9 | none |
+| FAMAS Valorisé | magazine | handle pulled | — | 42° | 41° | 6.1 | none |
+| TR-76 Geist | magazine | bolt catch pressed | — | 42° | 42° | 5.7 | none |
+| SIG SG 550 | magazine | bolt catch pressed | — | 42° | 43° | 4.8 | none |
+| OTs-14 Groza | magazine | handle pulled | — | 40° | 42° | 5 | none |
+| QBZ-95 | magazine | bolt catch pressed | — | 42° | 43° | 5.9 | none |
+| FAMAS F1 | magazine | handle pulled | — | 42° | 42° | 6.8 | none |
+| ShAK-12 | magazine | handle pulled | modern | 43° | 43° | 9.7 | none |
+| IWI Tavor CTAR-21 | magazine | bolt catch pressed | — | 42° | 42° | 5.9 | none |
+| Hyeon Burst | magazine | bolt catch pressed | — | 42° | 43° | 5.1 | none |
+| DS20 Mirage | magazine | bolt catch pressed | — | 44° | 45° | 5.8 | none |
+| ArmaLite AR-18 | magazine | bolt catch pressed | — | 45° | 44° | 5.6 | none |
+| M16A3 | magazine | bolt catch pressed | — | 42° | 44° | 4.8 | none |
+| FAMAS G2 FELIN | magazine | handle pulled | — | 43° | 43° | 6.4 | none |
+| AN-94 (MW19) | magazine | handle pulled | AK-74 group | 45° | 44° | 7.4 | none |
+| Axion | magazine | bolt catch pressed | — | 42° | 43° | 5.2 | none |
+| Cronen Osprey | magazine | bolt catch pressed | — | 44° | 44° | 5.8 | none |
+| SIG MCX (BO7) | magazine | bolt catch pressed | — | 42° | 43° | 5.2 | none |
+| MXR-17 | magazine | bolt catch pressed | — | 44° | 45° | 5.8 | none |
+| Peacekeeper Mk1 | magazine | bolt catch pressed | — | 42° | 43° | 6 | none |
+| EGRT-17 | magazine | bolt catch pressed | — | 42° | 43° | 4.7 | none |
+| Maddox RFB | magazine | handle pulled | — | 41° | 42° | 6.5 | none |
+| X9 Maverick | magazine | handle pulled | — | 40° | 40° | 2.2 | none |
+| MK35 ISR | magazine | bolt catch pressed | — | 42° | 43° | 5.1 | none |
+| TKB-022PM | magazine | handle pulled | — | 42° | 40° | 3.8 | none |
+| AN-94 (MWIII) | magazine | handle pulled | modern | 42° | 42° | 8.5 | none |
+| HK G36 | magazine | handle pulled | — | 42° | 42° | 3.5 | none |
+| QBZ-97 | magazine | bolt catch pressed | — | 42° | 43° | 5.8 | none |
+| Remington ACR | magazine | bolt catch pressed | — | 43° | 43° | 4.9 | none |
+| BAL-27 | magazine | bolt catch pressed | — | 42° | 42° | 5.5 | none |
+| M4A1 Block III | magazine | bolt catch pressed | — | 42° | 43° | 5.1 | none |
+| FN SCAR-L | magazine | bolt catch pressed | — | 42° | 43° | 4.7 | none |
+| HK HK93A2 / HK33 | magazine | HK slap | — | 44° | 44° | 5.9 | none |
+| Steyr AUG A3 | magazine | bolt catch pressed | — | 43° | 43° | 6 | none |
+| AAC Honey Badger | magazine | bolt catch pressed | — | 42° | 43° | 5.1 | none |
+| B&T APC556 | magazine | bolt catch pressed | — | 44° | 45° | 5.8 | none |
+| SIG MCX (MWII) | magazine | bolt catch pressed | — | 42° | 43° | 5 | none |
+| Colt Model 723 | magazine | bolt catch pressed | — | 42° | 44° | 4.8 | none |
+| HK HK433 | magazine | bolt catch pressed | — | 42° | 44° | 4.8 | none |
+| Colt M4A1 | magazine | bolt catch pressed | — | 42° | 43° | 5.2 | none |
+| SIG MCX (MW19) | magazine | bolt catch pressed | — | 42° | 43° | 5.2 | none |
+| IWI Galil ACE | magazine | handle pulled | — | 44° | 45° | 6.8 | none |
+| SIG SG 551 | magazine | bolt catch pressed | — | 44° | 44° | 6.2 | none |
+| VX Compact | magazine | bolt catch pressed | — | 38° | 29° | 4.1 | none |
+| AK-105 | magazine | handle pulled | modern | 44° | 44° | 8 | none |
+| AKS-74U | magazine | handle pulled | compact | 42° | 44° | 8 | none |
+| HS Produkt VHS-K2 | magazine | handle pulled | — | 42° | 42° | 5.6 | none |
+| M13C | magazine | bolt catch pressed | — | 45° | 45° | 5.9 | none |
+| CETME Model L | magazine | HK slap | — | 42° | 42° | 5.7 | none |
+| AS Val | magazine | handle pulled | — | 42° | 41° | 2.5 | none |
+| Han 86 | magazine | handle pulled | — | 42° | 42° | 5.3 | none |
+| Warlord | magazine | handle pulled | — | 41° | 42° | 4 | none |
+| AK-12K | magazine | handle pulled | modern | 42° | 41° | 7.4 | none |
+| AK-74N | magazine | handle pulled | AK-74 group | 42° | 44° | 7.6 | none |
+| FG 42 | magazine | handle pulled | — | 44° | 44° | 3.6 | none |
+| CZ 805 BREN A2 | magazine | bolt catch pressed | — | 42° | 43° | 5.2 | none |
+| STG44 | magazine | handle pulled | — | 44° | 43° | 6.5 | none |
+| AK-103 | magazine | handle pulled | AKM group | 45° | 42° | 3.2 | none |
+| Galil ACE | magazine | handle pulled | — | 45° | 45° | 6.4 | none |
+| FN FAL | magazine | handle pulled | — | 44° | 43° | 5.8 | none |
+| FN SCAR-H | magazine | bolt catch pressed | — | 44° | 45° | 5.6 | none |
+| AK-47 | magazine | handle pulled | AKM group | 45° | 44° | 3.2 | none |
+| SIG MCX-SPEAR | magazine | bolt catch pressed | — | 42° | 43° | 3.9 | none |
+| Patriot XMR | magazine | bolt catch pressed | — | 44° | 45° | 5.6 | none |
+| ACR .450 | magazine | bolt catch pressed | — | 44° | 44° | 5.6 | none |
+| CZ BREN 2 BR | magazine | bolt catch pressed | — | 43° | 43° | 4.5 | none |
+| Beretta ARX200 | magazine | bolt catch pressed | — | 42° | 43° | 4 | none |
+| HCAR | magazine | bolt catch pressed | — | 45° | 45° | 5.6 | none |
+| HK HK91A2 | magazine | HK slap | — | 42° | 43° | 4.3 | none |
+| M14 | magazine | bolt catch pressed | — | 42° | 43° | 2.9 | none |
+| FN SCAR-H | magazine | bolt catch pressed | — | 42° | 43° | 3.9 | none |
+| FTAC Recon | magazine | bolt catch pressed | — | 44° | 45° | 5.6 | none |
+| Cronen Squall | magazine | bolt catch pressed | — | 43° | 44° | 5.6 | none |
+| PPSh-41 | magazine | handle pulled | — | 42° | 42° | 2.4 | none |
+| Wz. 55 Striga | magazine | handle pulled | — | 33° | 40° | 5.2 | none |
+| CMMG Four Six | magazine | bolt catch pressed | — | 45° | 45° | 6.3 | none |
+| Bizon (MWII) | magazine | handle pulled | — | 42° | 41° | 2.3 | none |
+| Bizon (BOCW) | magazine | handle pulled | — | 43° | 44° | 8.6 | none |
+| Bizon (MW19) | magazine | handle pulled | — | 42° | 42° | 2 | none |
+| Dravec 45 | magazine | bolt catch pressed | — | 45° | 45° | 6.4 | none |
+| Ryden 45K | magazine | handle pulled | — | 45° | 44° | 6.5 | none |
+| REV-46 | magazine | handle pulled | — | 42° | 42° | 6.9 | none |
+| Sturmwolf 45 | magazine | handle pulled | — | 45° | 45° | 6.3 | none |
+| HK UMP45 | magazine | bolt catch pressed | — | 45° | 45° | 6.1 | none |
+| Beretta PMX | magazine | bolt catch pressed | — | 42° | 43° | 6 | none |
+| B&T APC45 | magazine | bolt catch pressed | — | 42° | 43° | 6.5 | none |
+| Lachmann Shroud | magazine | HK slap | — | 42° | 42° | 5.9 | none |
+| Milano 821 | magazine | handle pulled | — | 41° | 42° | 6.6 | none |
+| KSP 45 | magazine | bolt catch pressed | — | 45° | 44° | 5.8 | none |
+| LWRC SMG-45 | magazine | bolt catch pressed | — | 42° | 43° | 6.6 | none |
+| Gremlin | magazine | bolt catch pressed | — | 44° | 43° | 5.8 | none |
+| Kogot-7 | magazine | handle pulled | — | 37° | 41° | 5.9 | none |
+| Kel-Tec P50 | magazine | handle pulled | — | 39° | 39° | 3 | none |
+| Vector (MWII) | magazine | handle pulled | — | 42° | 43° | 5.1 | none |
+| Ingram MAC-10 | magazine | handle pulled | — | 44° | 44° | 6.1 | none |
+| OTs-9 | magazine | bolt catch pressed | — | 41° | 43° | 6.4 | none |
+| LAPA SM Modelo 3 | magazine | bolt catch pressed | — | 42° | 43° | 6.3 | none |
+| Intratec TEC-9 | magazine | handle pulled | — | 44° | 44° | 6.8 | none |
+| IMI Uzi (MW19) | magazine | handle pulled | — | 42° | 42° | 6.5 | none |
+| Vector (MW19) | magazine | handle pulled | — | 41° | 41° | 5.4 | none |
+| ISO Nightshade | magazine | bolt catch pressed | — | 42° | 44° | 6 | none |
+| MPC-25 | magazine | handle pulled | — | 42° | 42° | 5.8 | none |
+| Razor 9mm | magazine | bolt catch pressed | — | 42° | 43° | 7.4 | none |
+| RK-9 | magazine | handle pulled | modern | 45° | 42° | 9.4 | none |
+| HK MP5 (BO6) | magazine | HK slap | — | 45° | 45° | 6.2 | none |
+| IWI Uzi Pro | magazine | handle pulled | — | 40° | 43° | 5.4 | none |
+| CMMG MkG | magazine | bolt catch pressed | — | 42° | 43° | 6.1 | none |
+| IMI Uzi (MWIII) | magazine | handle pulled | — | 42° | 43° | 5.9 | none |
+| CZ EVO 3 (MWIII) | magazine | bolt catch pressed | — | 42° | 44° | 6.4 | none |
+| HK UMP9 | magazine | bolt catch pressed | — | 45° | 42° | 6.6 | none |
+| Tavor 9mm | magazine | bolt catch pressed | — | 42° | 42° | 7.3 | none |
+| MX9 | magazine | bolt catch pressed | — | 32° | 26° | 7.2 | none |
+| HK MP7 (MWII) | magazine | handle pulled | — | 40° | 43° | 5.2 | none |
+| HK MP5 (MWII) | magazine | HK slap | — | 44° | 44° | 6 | none |
+| AR-57 | magazine | bolt catch pressed | — | 40° | 40° | 5.3 | none |
+| SIG Sauer MPX | magazine | bolt catch pressed | — | 42° | 43° | 6.7 | none |
+| ISO 9mm | magazine | handle pulled | — | 45° | 45° | 6.2 | none |
+| AKS-74U | magazine | handle pulled | compact | 42° | 42° | 8.8 | none |
+| LC10 | magazine | handle pulled | — | 45° | 43° | 6.2 | none |
+| HK MP5A3 | magazine | HK slap | — | 42° | 42° | 5.9 | none |
+| CZ EVO 3 (MW19) | magazine | handle pulled | — | 42° | 43° | 6.3 | none |
+| B&T APC9 | magazine | bolt catch pressed | — | 42° | 42° | 7 | none |
+| X-58 Nyx | magazine | bolt catch pressed | — | 44° | 43° | 5.8 | none |
+| Carbon 57 | magazine | handle pulled | — | 34° | 35° | 2.6 | none |
+| CZ EVO 3 | magazine | bolt catch pressed | — | 45° | 43° | 6.4 | none |
+| B&T MP9-N | magazine | bolt catch pressed | — | 40° | 42° | 5.2 | none |
+| PP-19 Vityaz | magazine | handle pulled | compact | 42° | 43° | 9.2 | none |
+| FN P90 (MWII) | magazine | handle pulled | — | 34° | 35° | 2.5 | none |
+| Steyr AUG A3 | magazine | bolt catch pressed | — | 33° | 28° | 7.1 | none |
+| FN P90 (MW19) | magazine | handle pulled | — | 34° | 36° | 2.6 | none |
+| HK MP7 (MW19) | magazine | handle pulled | — | 44° | 44° | 5.8 | none |
+| APOC-338 | belt | cover, box, belt, cover, handle | — | 44° | 45° | 4.5 | none |
+| MK.78 | belt | cover, box, belt, cover, handle | — | 44° | 44° | 4.4 | none |
+| Type 73 | belt | cover, box, belt, cover, handle | — | 45° | 44° | 4.5 | none |
+| XM325 | belt | cover, box, belt, cover, handle | — | 47° | 46° | 4.4 | none |
+| Mammoth | belt | cover, box, belt, cover, handle | — | 44° | 44° | 4.9 | none |
+| PU-21 | belt | cover, box, belt, cover, handle | — | 45° | 45° | 4.1 | none |
+| GPMG-7 | belt | cover, box, belt, cover, handle | — | 44° | 44° | 4.5 | none |
+| Feng 82 | belt | cover, box, belt, cover, handle | — | 46° | 46° | 4.4 | none |
+| PKP Pecheneg | belt | cover, box, belt, cover, handle | — | 45° | 44° | 4.4 | none |
+| TAQ Eradicator | belt | cover, box, belt, cover, handle | — | 46° | 46° | 4.2 | none |
+| TAQ Evolvere | belt | cover, box, belt, cover, handle | — | 46° | 46° | 4.1 | none |
+| IWI Negev NG7 | belt | cover, box, belt, cover, handle | — | 44° | 44° | 4.3 | none |
+| RPD | belt | cover, box, belt, cover, handle | — | 44° | 45° | 4.2 | none |
+| M60 | belt | cover, box, belt, cover, handle | — | 45° | 45° | 4.4 | none |
+| CETME Ameli | belt | cover, box, belt, cover, handle | — | 44° | 44° | 4.2 | none |
+| PKM | belt | cover, box, belt, cover, handle | — | 45° | 45° | 4.3 | none |
+| Rheinmetall MG5 | belt | cover, box, belt, cover, handle | — | 46° | 46° | 4.5 | none |
+| MG 34 | belt | cover, box, belt, cover, handle | — | 44° | 44° | 4.5 | none |
+| FN Minimi / M249 | belt | cover, box, belt, cover, handle | — | 46° | 46° | 4.3 | none |
+| FiNN LMG | belt | cover, box, belt, cover, handle | — | 44° | 44° | 4.1 | none |
+| RAAL MG | belt | cover, box, belt, cover, handle | — | 45° | 45° | 4.3 | none |
+| Sokol 545 | magazine | handle pulled | RPK group | 42° | 40° | 1.7 | none |
+| XMG | belt | cover, box, belt, cover, handle | — | 40° | 40° | 4.1 | none |
+| QBZ-97 LSW | magazine | handle pulled | — | 42° | 42° | 2.7 | none |
+| HK MG36 (MWIII) | magazine | handle pulled | — | 43° | 44° | 1.7 | none |
+| Kastov LSW | magazine | handle pulled | — | 42° | 42° | 1.1 | none |
+| Steyr AUG HBAR | magazine | handle pulled | — | 42° | 42° | 2.9 | none |
+| FightLite MCR | belt | cover, box, belt, cover, handle | — | 46° | 46° | 4 | none |
+| RPK | magazine | handle pulled | RPK group | 42° | 40° | 1.9 | none |
+| RAPP H | belt | cover, box, belt, cover, handle | — | 46° | 46° | 2.7 | none |
+| Stoner 63 | belt | cover, box, belt, cover, handle | — | 45° | 45° | 4.4 | none |
+| L86A2 | magazine | handle pulled | — | 43° | 43° | 3 | none |
+| HK MG36 (MW19) | magazine | handle pulled | — | 42° | 43° | 1.7 | none |
+| Mosin–Nagant | clip | older clip, new hands only | — | 30° | 30° | 5.5 | none |
+| Oris 8.6 | magazine | handle pulled | — | 42° | 42° | 4.7 | none |
+| Dragunov | magazine | handle pulled | — | 43° | 43° | 5.8 | none |
+| Marlin Model 336 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 42° | 42° | 16.7 | none |
+| Mauser Kar98k | clip | older clip, new hands only | — | 30° | 30° | 4.3 | none |
+| Remington 700 | clip | older clip, new hands only | — | 30° | 30° | 4.7 | none |
+| MAR-9 | magazine | bolt catch pressed | — | 44° | 44° | 5.6 | none |
+| Warden 308 | magazine | handle pulled | — | 43° | 43° | 3.5 | none |
+| KRS-7.62 | magazine | handle pulled | modern | 44° | 41° | 7.2 | none |
+| Swordfish A1 | magazine | handle pulled | — | 43° | 43° | 5.9 | none |
+| SWAT 5.56 | magazine | bolt catch pressed | — | 42° | 43° | 4.2 | none |
+| KAC SR-25 (BO6) | magazine | bolt catch pressed | — | 42° | 43° | 4.7 | none |
+| ACR DMR | magazine | bolt catch pressed | — | 42° | 43° | 4.3 | none |
+| DM56 | magazine | bolt catch pressed | — | 44° | 45° | 6.4 | none |
+| CZ BREN 2 DMR | magazine | bolt catch pressed | — | 42° | 43° | 4.6 | none |
+| Torque 35 | crossbow | older clip, new hands only | — | 43° | 43° | 4.4 | none |
+| SIG Sauer 716 | magazine | bolt catch pressed | — | 43° | 44° | 4.4 | none |
+| SA-B 50 | clip | older clip, new hands only | — | 30° | 30° | 4.5 | none |
+| TAQ-M | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| KAC SR-25 (MWII) | magazine | bolt catch pressed | — | 42° | 43° | 4.2 | none |
+| Mk 14 EBR | magazine | handle pulled | — | 42° | 43° | 4.6 | none |
+| MK2 Carbine | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 37° | 38° | 15.5 | none |
+| SKS | clip | older clip, new hands only | — | 28° | 28° | 4.7 | none |
+| M34 Novaline | magazine | handle pulled | — | 42° | 43° | 4.1 | none |
+| M8A1 | magazine | bolt catch pressed | — | 42° | 43° | 4.3 | none |
+| AEK-971 | magazine | handle pulled | AK-74 group | 43° | 44° | 7.4 | none |
+| Type 63 | magazine | handle pulled | — | 43° | 43° | 5.1 | none |
+| M16A1 | magazine | bolt catch pressed | — | 43° | 42° | 4.1 | none |
+| Steyr AUG A1 | magazine | bolt catch pressed | — | 33° | 26° | 5.2 | none |
+| M14 | magazine | handle pulled | — | 43° | 44° | 5.6 | none |
+| HK G11 | magazine | handle pulled | — | 40° | 40° | 1.8 | none |
+| Crossbow | crossbow | older clip, new hands only | — | 43° | 43° | 4.6 | none |
+| Signal .50 | magazine | handle pulled | — | 42° | 42° | 3.8 | none |
+| XR-3 Ion | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| CheyTac M200 | magazine | handle pulled | — | 42° | 42° | 3.5 | none |
+| GM6 Lynx | magazine | bolt catch pressed | — | 43° | 43° | 4.1 | none |
+| Barrett M82 | magazine | handle pulled | — | 42° | 40° | 3.2 | none |
+| ZRG 20mm | magazine | handle pulled | — | 42° | 42° | 3.2 | none |
+| HDR | magazine | handle pulled | — | 43° | 42° | 2.9 | none |
+| Barrett XM109 | magazine | bolt catch pressed | — | 44° | 44° | 5.6 | none |
+| KG-7 Vulcan | magazine | handle pulled | — | 42° | 42° | 3.5 | none |
+| VS Recon | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| Hawker HX | magazine | handle pulled | — | 43° | 42° | 3 | none |
+| Strider 300 | magazine | handle pulled | — | 43° | 42° | 3.5 | none |
+| LW3A1 Frostline | magazine | handle pulled | — | 42° | 42° | 3.2 | none |
+| Longbow | magazine | handle pulled | — | 43° | 42° | 3.1 | none |
+| AI AX50 (MWIII) | magazine | handle pulled | — | 42° | 42° | 3.8 | none |
+| MORS | magazine | handle pulled | — | 43° | 42° | 2.9 | none |
+| Barrett MRAD | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| AI AX50 (MWII) | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| FJX Imperium | magazine | handle pulled | — | 43° | 42° | 3.4 | none |
+| Carrack .300 | magazine | bolt catch pressed | — | 42° | 43° | 5.6 | none |
+| Remington 700 | clip | older clip, new hands only | — | 30° | 30° | 3.5 | none |
+| LW3 - Tundra | magazine | handle pulled | — | 42° | 43° | 3.2 | none |
+| Karabiner 31 | clip | older clip, new hands only | — | 30° | 31° | 4.4 | none |
+| AI AX50 (MW19) | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| Shadow SK | magazine | bolt catch pressed | — | 45° | 45° | 5.6 | none |
+| LR 7.62 | magazine | handle pulled | — | 42° | 42° | 3 | none |
+| Dragunov (BO6) | magazine | handle pulled | — | 43° | 41° | 1.6 | none |
+| Zastava M93 | magazine | handle pulled | — | 43° | 42° | 3 | none |
+| LA-B 330 | magazine | handle pulled | — | 44° | 43° | 5.6 | none |
+| Victus XMR | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| Dragunov (MW19) | magazine | handle pulled | — | 44° | 43° | 5.8 | none |
+| Akita | break action | older clip, new hands only | — | 31° | 31° | 3.5 | none |
+| Rezi 12 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 42° | 41° | 12.5 | none |
+| M10 Breacher | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 42° | 41° | 11 | none |
+| USAS-12 | magazine | handle pulled | — | 42° | 43° | 3 | none |
+| Riveter | magazine | handle pulled | — | 44° | 44° | 5.7 | none |
+| Expedite 12 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 41° | 40° | 11.2 | none |
+| Mossberg 590M | magazine | handle pulled | — | 44° | 44° | 5.6 | none |
+| MX Guardian | magazine | handle pulled | — | 42° | 42° | 3.3 | none |
+| SPAS-12 (BOCW) | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 41° | 45° | 11.4 | none |
+| Striker-12 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 24° | 24° | 12.9 | none |
+| DP-12 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 23° | 25° | 11.6 | none |
+| Fostech Origin-12 | magazine | handle pulled | — | 42° | 42° | 2.9 | none |
+| AA-12 | magazine | handle pulled | — | 42° | 42° | 2.1 | none |
+| Echo 12 | magazine | handle pulled | — | 42° | 40° | 4.7 | none |
+| Citori 725 (MWII) | break action | older clip, new hands only | — | 31° | 31° | 4.5 | none |
+| .410 Ironhide | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 41° | 40° | 11 | none |
+| Citori 725 (MW19) | break action | older clip, new hands only | — | 31° | 31° | 4.4 | none |
+| SG-12 | magazine | handle pulled | — | 42° | 41° | 2.1 | none |
+| Mossberg 500 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 42° | 44° | 10.5 | none |
+| Remington 870 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 41° | 48° | 7.1 | none |
+| Saiga-12 | magazine | handle pulled | AK shotguns | 42° | 43° | 2.9 | none |
+| SPAS-12 (MWIII) | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 41° | 44° | 12 | none |
+| Mossberg 590 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 42° | 44° | 12 | none |
+| Vepr-12 | magazine | handle pulled | AK shotguns | 42° | 43° | 2.9 | none |
+| Ithaca 37 | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 42° | 44° | 12 | none |
+| Remington 870 MCS | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 42° | 44° | 9.3 | none |
+| VLK Rogue | one shell at a time | shells pushed in by the thumb; pumps close on the first shell when empty | — | 41° | 44° | 12 | none |
+| Sang 9mm | magazine | slide stop pressed with the thumb | — | 42° | 43° | 3.4 | none |
+| Velox 5.7 | magazine | slide stop pressed with the thumb | — | 43° | 43° | 3.4 | none |
+| IWI Uzi Pro | magazine | slide stop pressed with the thumb | — | 43° | 43° | 3.1 | none |
+| Glock 18 | magazine | slide pulled over the top | — | 43° | 40° | 3.8 | none |
+| Beretta 93R (BOCW) | magazine | slide stop pressed with the thumb | — | 43° | 43° | 3.2 | none |
+| Škorpion vz. 61 | magazine | slide pulled over the top | — | 42° | 39° | 4.1 | none |
+| Beretta 93R (MW19) | magazine | slide stop pressed with the thumb | — | 43° | 43° | 3.2 | none |
+| Makarov PM (MW19) | magazine | slide pulled over the top | — | 42° | 41° | 4.1 | none |
+| Astaroth .57 | cylinder | older clip, new hands only | — | 39° | 40° | 6.5 | none |
+| Mojave .357 | cylinder | older clip, new hands only | — | 39° | 39° | 5.7 | none |
+| Jäger 45 | magazine | slide stop pressed with the thumb | — | 42° | 43° | 3.5 | none |
+| S&W Model 500 | cylinder | older clip, new hands only | — | 40° | 39° | 6.2 | none |
+| Deagle (MWII) | magazine | slide stop pressed with the thumb | — | 42° | 42° | 3.5 | none |
+| Python (BOCW) | cylinder | older clip, new hands only | — | 39° | 39° | 6.5 | none |
+| Python (MW19) | cylinder | older clip, new hands only | — | 40° | 40° | 6.2 | none |
+| Deagle (MW19) | magazine | slide pulled over the top | — | 43° | 42° | 4.1 | none |
+| Krait P68 | magazine | slide stop pressed with the thumb | — | 43° | 42° | 3.2 | none |
+| PM-40 Anvil | magazine | slide pulled over the top | — | 43° | 39° | 3.8 | none |
+| CODA 9 | magazine | slide stop pressed with the thumb | — | 42° | 42° | 3.2 | none |
+| Makarov PM (BO6) | magazine | slide stop pressed with the thumb | — | 43° | 43° | 3.4 | none |
+| GS45 | magazine | slide stop pressed with the thumb | — | 42° | 42° | 3.2 | none |
+| Glock 21 (MWIII) | magazine | slide stop pressed with the thumb | — | 42° | 42° | 3.4 | none |
+| RSh-12 | cylinder | older clip, new hands only | — | 39° | 40° | 6.5 | none |
+| SIG Sauer P220 | magazine | slide stop pressed with the thumb | — | 43° | 43° | 3.2 | none |
+| Glock 17 | magazine | slide pulled over the top | — | 43° | 41° | 4.1 | none |
+| FTAC Siege | magazine | slide pulled over the top | — | 42° | 39° | 3.8 | none |
+| TP-82 | break action | older clip, new hands only | — | 32° | 32° | 6.8 | none |
+| Glock 21 (MW19) | magazine | slide stop pressed with the thumb | — | 42° | 43° | 3 | none |
+| Colt M1911A1 | magazine | slide stop pressed with the thumb | — | 43° | 43° | 3.2 | none |
+| SIG Sauer P320 | magazine | slide pulled over the top | — | 42° | 39° | 4.1 | none |
+| RPG-7 family | rocket | older clip, new hands only | — | 37° | 36° | 3.8 | none |
+| CIGMA 2B | launcher | older clip, new hands only | — | 33° | 33° | 0 | none |
+| Cigma 2 | launcher | older clip, new hands only | — | 33° | 33° | 0 | none |
+| RPG-7 | rocket | older clip, new hands only | — | 37° | 36° | 4.1 | none |
+| A.R.C. M1 | launcher | older clip, new hands only | — | 40° | 40° | 0 | none |
+| Milkor MGL | grenade cylinder | older clip, new hands only | — | 26° | 26° | 2.5 | none |
+| AAROW 109 | launcher | older clip, new hands only | — | 39° | 39° | 0 | none |
+| Stormender | launcher | older clip, new hands only | — | 41° | 41° | 0 | none |
+| PILA | launcher | older clip, new hands only | — | 33° | 33° | 0 | none |
+| Strela-P | launcher | older clip, new hands only | — | 33° | 33° | 0 | none |
+| FGM-148 Javelin | launcher | older clip, new hands only | — | 43° | 43° | 0 | none |
