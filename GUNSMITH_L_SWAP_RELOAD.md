@@ -10,7 +10,7 @@ Code: `arsenal/src/duo.js`, kind `ell`. Firing range only.
 
 Difference from the married method: other grip, other contact (base to side instead of side to side), a rotation of 90 degrees instead of a sideways move, other clearance path.
 
-Available on 143 weapons. Not offered where the lying magazine has no room: bullpups, strongly curved, longer than 22 cm or deeper than 8 cm.
+Available on 142 weapons. Not offered where the lying magazine has no room: bullpups, strongly curved, longer than 22 cm or deeper than 8 cm.
 
 ## Not checked
 

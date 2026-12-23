@@ -86,19 +86,25 @@ function shells(w, c, empty) {
   };
   f.a = a; f.step = step; f.p = p; return f;
 }
-/* ---------- belts: cover up · old box off · new box on · belt across the tray · cover down · handle ---------- */
+/* ---------- belts, in the order of the manual: (empty: handle back and forward) · cover up · old box off · new box on · first round drawn over and laid in the tray · cover slapped shut ----------
+   the gun is brought up once, canted so that the tray faces the eye, and stays there: only the hits move it */
 function belt(w, E) {
   return get(w, 'bl' + E, () => {
-    const p = profile(w), a = E ? .84 : .96, T = (x) => x * a, H = w.s.hatch, sd = H && H.side, z = [0, 0, 0, 0, 0, 0], bk = sd ? 0 : Math.max(0, -2.6 - H.x) * .012, y = p.yaw * .6;
-    const top = sd ? [-.04, .07, -.03, .16, .16 + y, -.5] : [-.05, -.035, -.19 - bk, -.2, .15 + y, -.14], box = sd ? [-.05, .09, -.06, .24, .14 + y, -.62] : [-.07, .055, -.2 - bk * .5, .16 * p.pitch, .1 + y, -.62 * p.roll], k = (x, b, d) => [x, b.map((q, i) => q + ((d || [])[i] || 0))];
-    const pose = curve([[0, z], [T(.03), [0, -.007, .004, -.02, 0, .02]], k(T(.105), top), k(T(.135), top, [0, -.008, 0, .03, 0, -.02]), k(T(.2), top, [0, .006, 0, -.03, 0, .01]), k(T(.29), box), k(T(.33), box, [0, -.012, 0, -.05, .02, -.02]), k(T(.42), box, [.004, .008, .004, .04, -.01, .04]), k(T(.55), box, [0, -.002, 0, 0, .02, 0]), k(T(.585), box, [0, .016, 0, .05, 0, .02]), k(T(.65), box, [0, 0, 0, 0, 0, .06]), k(T(.71), top), k(T(.78), top, [0, -.004, 0, .02, .02, .02]), k(T(.86), top, [0, .003, 0, -.02, 0, 0]), k(T(.905), top, [0, -.014, 0, .07, 0, 0]), k(T(.93), top, [0, .002, 0, 0, 0, 0])].concat(E ? [[.875, [-.03, .02, -.09, .06, .1, w.P.charge ? -.1 : .2]], [.915, [-.032, .018, -.06, .1, .1, w.P.charge ? -.08 : .24]], [.94, [-.028, .02, -.095, .04, .08, w.P.charge ? -.1 : .2]], [1, z]] : [[1, z]]));
-    const mag = curve([[0, z], [T(.315), z], [T(.335), [.8, 0, 0, 0, 0, 0]], [T(.38), [9, -2, -4, .12, 0, -.1]], [T(.445), [36, -8, -14, .5, -.3, -.3]], [T(.51), [20, -3, -9, .3, -.2, -.12]], [T(.555), [6, -.6, -1.4, .05, 0, -.03]], [T(.58), z], [1, z]]);
+    const p = profile(w), H = w.s.hatch, sd = H && H.side, z = [0, 0, 0, 0, 0, 0], y = p.yaw * .5, a0 = E ? .17 : 0, m = (v) => a0 + (1 - a0) * v, bk = sd ? 0 : Math.max(0, -2.6 - H.x) * .021, right = w.chK === 'right';
+    const W = sd ? [-.05, .08, -.05, .2, .15 + y, -.56] : [-.085, .03, -.075 - bk, .27, .26 + y, -.5], k = (v, d, s = 1) => [m(v), W.map((q, i) => q * s + ((d || [])[i] || 0))];
+    const pose = curve([[0, z]].concat(E ? [[.045, [-.03, .012, -.05, .07, .06, right ? .1 : -.16]], [.085, [-.045, .008, -.085, .05, .07, right ? .12 : -.18]], [.112, [-.03, .014, -.04, .09, .06, right ? .1 : -.16]], [a0, [-.045, .012, -.07, .1, .12, -.14]]] : [[.03, [0, -.006, .002, -.02, 0, .02]]], [
+      k(.1, [0, -.004, 0, -.02, 0, .02]), k(.15, [0, .004, .006, .035, 0, .01]), k(.2), k(.27, [0, .002, 0, 0, 0, -.02]), k(.305, [.004, -.01, 0, -.035, .015, .03]), k(.38, [0, .004, 0, .01, 0, 0]), k(.5, [0, 0, 0, 0, 0, -.015]), k(.545, [0, .014, 0, .045, -.01, -.02]), k(.59), k(.68, [0, -.002, 0, .01, .01, .015]), k(.735, [0, -.007, 0, -.02, 0, .01]), k(.79), k(.845, [0, .004, 0, .02, 0, 0]), k(.872, [0, -.02, .004, -.075, 0, .02]), k(.91, [0, .003, 0, .01, 0, 0], .92), [1, z]]));
+    const mag = curve([[0, z], [m(.285), z], [m(.305), [1.2, -.6, -.4, -.03, 0, .03]], [m(.345), [6, -9, -7, .14, 0, -.12]], [m(.4), [16, -34, -20, .5, -.2, -.3]], [m(.425), [16, -34, -20, .4, -.2, -.3]], [m(.49), [5, -8, -6.4, .14, -.04, -.1]], [m(.525), [.8, -1.9, -.9, .03, 0, -.02]], [m(.545), z], [1, z]]);
+    const lid = curve([[0, 0], [m(.105), 0], [m(.125), .22], [m(.165), .99], [m(.18), 1.035], [m(.205), .985], [m(.23), 1], [m(.815), 1], [m(.838), .86], [m(.868), 0], [1, 0]]);
     const f = (u, A) => {
-      const v = u / a; put(A, pose(u)); A.hatch = pul(v, .115, .195, .85, .905); A.mv = mag(u); A.drape = v > .46 ? 1 - seg(v, .69, .8) : 0;
-A.lh = v < .21 ? ['hatch', seg(v, .015, .1)] : v < .61 ? ['magg', seg(v, .21, .3)] : v < .8 ? ['belt', seg(v, .61, .69)] : v < 1 ? ['hatch', pul(v, .8, .86, .925, 1)] : null; if (v >= .21 && v < .3) A.lfrom = 'hatch'; if (v >= .61 && v < .69) A.lfrom = 'magg'; if (v >= .8 && v < .86) A.lfrom = 'belt'; A.lp = v < .21 || v >= .8 ? (v > .84 ? 'palm' : 'hook') : v >= .61 ? 'pinch' : null; A.arc = A.lh ? .4 * Math.sin(Math.PI * A.lh[1]) : 0;
-      if (E && u > a) { const c = pul(u, .89, .925, .93, .95), q = pul(u, .845, .885, .955, .995), k = w.P.charge && w.chK !== 'right' ? 'lh' : 'rh'; A[k] = ['charge', q]; if (k === 'rh') A.lh = ['magg', pul(u, .845, .885, .955, .995)]; if (k === 'lh') { A.lp = 'rake'; A.lq = w.rk; } else { A.rp = w.P.charge ? 'rake' : 'hook'; A.rq = w.P.charge ? 'rakeR' : 'side'; } A.charge = c; A.bolt = Math.max(A.bolt, c); A.arc = 0; if (u > .945) A.shutB = 1; }
+      const v = (u - a0) / (1 - a0); put(A, pose(u)); A.hatch = Math.max(0, lid(u)); A.mv = mag(u);
+      /* 0 in the tray, 1 in the hand, 2 over the side of the box: the old belt is pulled out with its box, the new one is laid by hand */
+      A.drape = v < .42 ? 2 * seg(v, .265, .33) : v < .6 ? 2 : v < .675 ? 2 - seg(v, .6, .675) : 1 - seg(v, .675, .735);
+      if (E && v < 0) { const c = drive(u, .062, .088, .1, .02), q = pul(u, .012, .058, .13, a0 + .01), h = right ? 'rh' : 'lh'; A[h] = ['charge', q]; if (right) { A.rp = 'rake'; A.rq = 'rakeR'; } else if (w.P.charge) { A.lp = 'rake'; A.lq = w.rk; } A.charge = c; A.bolt = Math.max(A.bolt, c); return; }
+      if (v < .165) { A.lh = ['hatch', seg(v, .01, .1)]; A.lp = 'hook'; } else if (v < .57) { A.lh = ['magg', seg(v, .165, .262)]; if (v < .262) A.lfrom = 'hatch'; } else if (v < .79) { A.lh = ['belt', seg(v, .57, .615)]; if (v < .615) A.lfrom = 'magg'; A.lp = v > .738 ? 'palm' : 'pinch'; A.lup = v > .738 ? 1.1 - .7 * pul(v, .75, .764, .768, .785) : 0; } else { A.lh = ['hatch', pul(v, .79, .83, .885, .985)]; if (v < .83) A.lfrom = 'belt'; A.lp = 'palm'; }
+      A.arc = A.lh ? .3 * Math.sin(Math.PI * A.lh[1]) : 0;
     };
-    f.a = a; f.p = p; return f;
+    f.m = m; f.a0 = a0; f.p = p; return f;
   });
 }
 /* ---------- Kalashnikov family, magazine empty ---------- */

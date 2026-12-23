@@ -2,14 +2,14 @@
 
 ## Measured in every frame
 
-Each technique on every weapon that has it, with 2 rounds, half and one round short of full (984 reloads):
+Each technique on every weapon that has it, with 2 rounds, half and one round short of full (981 reloads):
 
 | Check | Result |
 |---|---|
 | Weapons with a finding | 0  |
 | Rounds in weapon + pouch constant, no id twice | yes |
 | Both magazines present while joined | yes |
-| Largest step of a magazine between two frames at 60 per second | 5.5 cm (limit 9) |
+| Largest step of a magazine between two frames at 60 per second | 5.0 cm (limit 9) |
 | Largest wrist angle | 42 degrees (limit 75) |
 
 Also: both techniques broken off at seven moments on four weapons with a weapon switch, magazine A with 13 rounds coming back as the same magazine with 13, aiming restored after the reload.

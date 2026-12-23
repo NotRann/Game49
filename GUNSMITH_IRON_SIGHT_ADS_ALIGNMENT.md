@@ -6,8 +6,8 @@ The aiming camera is placed on the line through the rear and front sight of the 
 
 `arsenal/tools/iron_check.mjs` measures every weapon with rays on the built model; it fails if the line is blocked, if the front post is not under the line, or if the sight line is more than 2° off the bore.
 
-Weapons measured: 233. Aftermarket sets measured: 545. Problems: 0.
+Weapons measured: 233. Aftermarket sets measured: 550. Problems: 0.
 
-Largest tilt: VLK Rogue 1.8°, TKB-022PM 1.5°, Mossberg 590M 1.4°, Remington 870 MCS 1.0°, Han 86 -1.0°, FN FAL -0.9°, Striker-12 0.9°, XMG 0.8°.
+Largest tilt: VLK Rogue 1.8°, OTs-14 Groza 1.6°, TKB-022PM 1.5°, Mossberg 590M 1.4°, Remington 870 MCS 1.0°, Han 86 -1.0°, QBZ-95 1.0°, QBZ-97 1.0°.
 
 Handguns are held at arm’s length, so their sights look small. That is the real picture, not a scaling error.

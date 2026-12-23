@@ -1,6 +1,6 @@
 # Technique coverage
 
-249 weapons have a detachable magazine or belt box. Married: 185. L: 143. A technique that does not fit falls back to the pouch, and the range says so.
+249 weapons have a detachable magazine or belt box. Married: 185. L: 142. A technique that does not fit falls back to the pouch, and the range says so.
 
 Reasons for "no": *shape* = drum, belt box, helix, top or side magazine, taped double magazine. *size* = too long, wide, deep or curved for one hand. *bullpup* = no room for a lying magazine next to the shoulder.
 
@@ -32,7 +32,7 @@ Reasons for "no": *shape* = drum, belt box, helix, top or side magazine, taped d
 | MK35 ISR (ar) | yes | yes | L |  |
 | TKB-022PM (ar) | yes | no | pouch | bullpup |
 | AN-94 (MWIII) (ar) | yes | yes | married |  |
-| HK G36 (ar) | yes | no | married | size |
+| HK G36 (ar) | yes | yes | married |  |
 | QBZ-97 (ar) | yes | no | pouch | bullpup |
 | Remington ACR (ar) | yes | yes | L |  |
 | BAL-27 (ar) | yes | no | pouch | bullpup |
@@ -100,7 +100,7 @@ Reasons for "no": *shape* = drum, belt box, helix, top or side magazine, taped d
 | Kogot-7 (smg) | yes | yes | L |  |
 | Kel-Tec P50 (smg) | no | no | pouch | shape |
 | Vector (MWII) (smg) | yes | yes | L |  |
-| Ingram MAC-10 (smg) | yes | yes | L |  |
+| Ingram MAC-10 (smg) | yes | no | pouch | bullpup |
 | OTs-9 (smg) | yes | yes | L |  |
 | LAPA SM Modelo 3 (smg) | yes | no | pouch | bullpup |
 | Intratec TEC-9 (smg) | yes | yes | L |  |
@@ -131,7 +131,7 @@ Reasons for "no": *shape* = drum, belt box, helix, top or side magazine, taped d
 | X-58 Nyx (smg) | yes | yes | L |  |
 | Carbon 57 (smg) | no | no | pouch | shape |
 | CZ EVO 3 (smg) | yes | yes | L |  |
-| B&T MP9-N (smg) | yes | yes | L |  |
+| B&T MP9-N (smg) | yes | no | pouch | bullpup |
 | PP-19 Vityaz (smg) | yes | yes | married |  |
 | FN P90 (MWII) (smg) | no | no | pouch | shape |
 | Steyr AUG A3 (smg) | yes | no | pouch | bullpup |
