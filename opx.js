@@ -8,9 +8,11 @@ const save=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 const hyp=Math.hypot,R=(a,b)=>a+Math.random()*(b-a),PICK=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- progression ---------- */
 const rankOf=xp=>{let r=1,need=300;while(xp>=need&&r<55){xp-=need;r++;need=300+r*60}return {r,cur:xp,need}};
-const wlv=nm=>Math.min(30,1+Math.floor(Math.sqrt((S.wxp[nm]||0)/60)));
+/* dev console switch "unlock all": opens every gate while it is on. Real XP, ranks and K.O. counts are never written. */
+const devAll=()=>!!(window.DEV&&DEV.on&&DEV.flags&&DEV.flags.rlAll);
+const wlv=nm=>devAll()?30:Math.min(30,1+Math.floor(Math.sqrt((S.wxp[nm]||0)/60)));
 const wNext=nm=>{const l=wlv(nm);return l>=30?null:60*l*l};
-const camoOK=(nm,i)=>{const k=S.ko[nm]||0,C=D.CAMO;if(i<4)return k>=C[i][4];if(i===4)return k>=C[3][4];const g=Object.keys(S.ko).filter(n=>(S.ko[n]||0)>=C[3][4]).length;return g>=10};
+const camoOK=(nm,i)=>{if(devAll())return true;const k=S.ko[nm]||0,C=D.CAMO;if(i<4)return k>=C[i][4];if(i===4)return k>=C[3][4];const g=Object.keys(S.ko).filter(n=>(S.ko[n]||0)>=C[3][4]).length;return g>=10};
 /* ---------- fighters ---------- */
 const isBeta=p=>!!p&&(p.betaS||['β','50m','50f'].includes(p.cat));
 const okP=p=>p&&p.s&&p.img&&!p.npc&&!isBeta(p);
@@ -45,7 +47,7 @@ function prof(w,m){m=m||{};const c=w[2],C=D.CL2[c],X=SUBof(w)[2];
   sil:!!(X.sil||m.sil),th:!!m.th,pen:!!(X.pen||m.pen),amr:!!X.amr,burst:X.burst||0,spin:!!X.spin,kb:!!X.kb,stag:X.stag||0,crit:X.crit||0,cov:X.cov||1}}
 function wstats(p,L){const w=wOf(L.p);return w&&!['me','hg','ln'].includes(w[2])?prof(w,mods(p,L)):null}
 const wName=p=>{const w=wOf(ld(p).p);return w?w[0]:'—'};
-const gearOK=(g,k)=>{const it=D.G[g].find(x=>x[0]===k);return it&&rankOf(S.xp).r>=it[4]};
+const gearOK=(g,k)=>{const it=D.G[g].find(x=>x[0]===k);return it&&(devAll()||rankOf(S.xp).r>=it[4])};
 
 /* ---------- UI ---------- */
 let SEL=0,TAB='w',OPEN=null,TACT=null; /* TACT = loadout step launched from Brawl's Tactical switch */
