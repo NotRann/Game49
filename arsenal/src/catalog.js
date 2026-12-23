@@ -1,7 +1,7 @@
 /* catalog.js — which layout each of the 338 game weapons uses. Key = the game's own weapon id (cls|name), never renamed here.
    o = weapon-specific layout of a real firearm · s = the same real firearm listed twice, sharing one documented configuration (4th field)
    t = fictional weapon with no real counterpart: an original stand-in, reported as a temporary placeholder */
-import { famas, f2000, tavor, qbz, aug, vector, g11, aa12, spas12, fg42, ump as umpb, mp7 as mp7b, mp9, mac10, tec9, evo3, g36 as g36b, acrb, fal, groza } from './ref.js';
+import { famas, f2000, tavor, qbz, aug, vector, g11, aa12, spas12, fg42, ump as umpb, mp7 as mp7b, mp9, mac10, tec9, evo3, g36 as g36b, acrb, fal, groza, GLOCK, M1911, DEAGLE, B93R, SKORP, MAKAROV } from './ref.js';
 import { tray, lid, K, SE, SB, HG, SI, bipod, beltbox, SCP, BIG } from './weapons.js';
 import { inspired } from './inspired.js';
 import { STK, GRP, PSO, UND, POPM, scope } from './forge.js';
@@ -183,11 +183,11 @@ o('sg|Mossberg 590', () => K.pump({ m: 'pol', bl: 51, tn: 47, hl: 18, heat: 1, g
 o('sg|Ithaca 37', () => K.pump({ m: 'wd', bl: 51, tn: 38, hl: 15, hx: 8 }));
 o('sg|Remington 870 MCS', () => K.pump({ m: 'pol', bl: 36, tn: 34, hl: 16, pg: 1, rail: 1, mz: 'comp', gr: 1, sk: { k: 'ctr' } }));
 /* ================= handguns ================= */
-const P = K.pistol, RV = K.revolver, glock = (x = {}) => P({ L: 18.6, sb: .3, fm: 'pol', sm: 'blk', ...x }), be93 = () => P({ L: 21, open: 1, sm: 'gun', fm: 'gun', gm: 'pol', ham: 1, vg: 1, be: 3.4, gl: 11 }), mak = () => P({ L: 16, sh: 2.5, sm: 'blu', fm: 'blu', gm: 'bak', ham: 1, gl: 9, rl: 0, an: .18, be: .1, w: 2.4 }), deag = (x = {}) => P({ L: 27, sh: 3.6, w: 3.4, sm: 'chr', fm: 'chr', gm: 'rub', ham: 1, gl: 11.4, br: 1.1, sp: [-27, -1.5, -.4, -1.5, 0, -.6, 0, 1, -1, 2.1, -26.6, 2.1, -27, 1.4], ...x }), py = () => RV({ n: 15.2, vent: 1 });
+const P = K.pistol, RV = K.revolver, glock = (x = {}) => P({ ...GLOCK(x.L, x), fm: 'pol', sm: 'blk', ...x }), be93 = () => P({ ...B93R }), mak = () => P({ ...MAKAROV }), deag = (x = {}) => P({ ...DEAGLE, ...x }), py = () => RV({ n: 15.2, vent: 1 });
 o('hg|IWI Uzi Pro', () => P({ L: 24, sh: 4, w: 4, sm: 'blk', fm: 'pol', gl: 12, an: .06, gx: -13, tx: -8, be: 1.6, fx: (g, ft) => g.ex([-5, ft - 1, .4, ft - 1, .4, ft - 2.8, -1, ft - 4.6, -5, ft - 2.8], 3.6, 'pol', { b: .5 }) }));
-o('hg|Glock 18', () => glock({ fs: 1, fx: (g, ft) => g.cz(-15.6, ft + 2, .5, 3.1, 'gun') }));
+o('hg|Glock 18', () => glock({ fs: 1, sel: 1 }));
 o('hg|Beretta 93R (BOCW)', be93); s('hg|Beretta 93R (MW19)', 'hg|Beretta 93R (BOCW)');
-o('hg|Škorpion vz. 61', () => P({ L: 21, sh: 3.6, w: 3.4, sm: 'blu', fm: 'blu', gm: 'wd', gl: 9, an: .2, gx: -16, tx: -11.6, be: 5, rl: 0, fx: (g, ft) => { g.ex([-9.6, ft, -5, ft, -4.4, ft - 9.5, -8.4, ft - 10.6], 2.2, 'blu', { b: .25 }); g.wire([-20, 1.7, 1.8, -6, 2.1, 1.9, 1, 2.3, 1.7, 1, 2.3, -1.7, -6, 2.1, -1.9, -20, 1.7, -1.8], .3, 'gun'); } }));
+o('hg|Škorpion vz. 61', () => P({ ...SKORP }));
 o('hg|Makarov PM (MW19)', mak); s('hg|Makarov PM (BO6)', 'hg|Makarov PM (MW19)');
 o('hg|S&W Model 500', () => RV({ n: 21, r: 2.5, br: 1.15, m: 'stl', gm: 'rub' }));
 o('hg|Deagle (MWII)', () => deag()); s('hg|Deagle (MW19)', 'hg|Deagle (MWII)');
@@ -198,7 +198,7 @@ o('hg|RSh-12', () => RV({ n: 17, r: 2.9, low: 1, br: 1.15, m: 'blk', gm: 'pol' }
 o('hg|SIG Sauer P220', () => P({ L: 19.4, sm: 'blk', fm: 'gun', ham: 1, gl: 10.8, br: .85, gm: 'pol' }));
 o('hg|Glock 17', () => glock());
 o('hg|TP-82', () => ({ ...RV({}), dbl: 1, norail: 0, rev: 0, brk: 1, tr: [-9, -2.6], pf(g, a, S, has) { const n = 30 + (has('bar') ? [-10, 3, 8, 0, 0][a.bar] : 0); g.to('barrel').cx(-3, n, 1, 'gun', { y: .8, z: 1.05 }).cx(-3, n, 1, 'gun', { y: .8, z: -1.05 }).cx(-3, n - .6, .55, 'gun', { y: -.9 }); for (const z of [1.05, -1.05]) g.cx(n - .05, n + .06, .75, 'hole', { y: .8, z }); g.bx(-2, n - 1, 1.4, 1.9, .8, 'gun'); g.bx(8, 11, -1.8, 1.6, 4.4, 'gun', { b: .3 }); g.to('frame').ex([-13, 2.2, 0, 2.2, 0, -2.2, -11, -2.8, -13.6, -1], 4, 'gun', { b: .5 }); g.ex([-9.6, -2.4, -14, -1, -17, -11, -13, -12.4], 3, 'pol', { b: .7 }); g.ex([-13, 1, -15.4, 2.6, -15.2, 1.6, -13.4, -.4], .9, 'gun'); S.bar = [14, .8, 0]; S.muz = [n, .8, 0]; S.end = [n, .8, 0]; S.mag = [-2, 0, 2]; S.ammo = [-1, .8, 2]; if (has('muz')) g.to('muzzle').bx(n, n + 3.4, -.8, 2.2, 4.8, 'gun', { b: .3 }).sd(n + .8, n + 1.6, 0, 1.5, 4.8, 'hole').sd(n + 2, n + 2.7, 0, 1.5, 4.8, 'hole'); if (has('ammo')) for (const z of [1.05, -1.05]) g.to('ammo').cx(-3.3, -2.9, .95, ['red', 'wht', 'blue', 'blk', 'org', 'brs'][a.ammo], { y: .8, z }); if (has('las')) { g.to('laser').push(16, -1.4); K._pl(a.las, g); g.pop(); } S.las = [16, -2.4, 0]; if (has('opt')) { g.to('optic').push(-6, 2.2); K._po(a.opt, g); g.pop(); } S.opt = [-6, 3.4, 0]; g.to('sights').ex([n - 2, 1.8, n - .6, 1.8, n - .8, 2.7, n - 1.4, 2.7], .4, 'gun'); if (!has('opt')) for (const z of [.5, -.5]) g.bx(-3.4, -2.4, 2, 2.75, .55, 'gun', { z }); S.eye = has('opt') && POPM[a.opt] ? { x: -6 + POPM[a.opt][1], y: 2.2 + POPM[a.opt][0], r: POPM[a.opt][2], mag: 1, ret: POPM[a.opt][4], fx: '', k: 'window' } : { k: 'iron', a: [has('opt') ? -6.4 : -2.9, has('opt') ? 3.25 : 2.7], b: [n - 1.1, 2.68] }; S.trg = [-9, -4, 0]; } }));
-o('hg|Colt M1911A1', () => P({ L: 21.6, sh: 2.8, w: 2.4, sm: 'blu', fm: 'blu', gm: 'wd', ham: 1, gl: 10.6, an: .28, rl: 0, br: .8, sb: .6 }));
+o('hg|Colt M1911A1', () => P({ ...M1911, sm: 'blk', fm: 'blk', rl: 0 }));
 o('hg|SIG Sauer P320', () => P({ L: 20.3, sm: 'tan', fm: 'tan', gm: 'chk', fs: 1, gl: 11 }));
 /* ================= launchers ================= */
 const rpg = () => ({ launcher: 1, rc(g) { g.cx(-50, 32, 2, 'od').cx(-60, -50, 4.4, 'od', { r2: 2 }).cx(-24, 8, 2.7, 'wd').cx(-26, -24, 2.9, 'gun').cx(8, 10, 2.9, 'gun').cx(30, 32.4, 2.3, 'gun'); for (const x of [2, -16]) { g.push(x, -2.4); GRP.ak(g, 'bak'); g.pop(); } g.to('rocket').lathe([32, 1.8, 36, 1.9, 40, 2.4, 48, 4.4, 53, 4.5, 63, 2.4, 71, .9, 73, .8, 73, 0], 'od').cx(52.6, 53.6, 4.56, 'gun').to('receiver'); g.bx(18, 19, 1.8, 6, .6, 'gun').bx(-3, -2, 1.8, 6, .6, 'gun'); g.push(-6, 3); PSO(g); g.pop(); }, xt(g, S) { S.muz = S.end = [32, 0, 0]; S.eye = { x: -16.1, y: 6, r: 1.6, mag: 2.7, ret: 'svd', fx: '', k: 'scope' }; }, rocket: 1, rh: [1.4, -7.4], lh: [-16.6, -7.4, 0, 1], tr: [5.4, -2.6] });
