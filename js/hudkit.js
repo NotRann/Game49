@@ -13,9 +13,13 @@ html body #dvFab{width:22px!important;min-width:0!important;height:40px!importan
 #bpXP.out{transform:translateY(10px)!important}
 /* ---- Brawl: active fighter = full card, bench = small avatar chips; no title/vs/relay lines; team shape markers (not colour alone) ---- */
 .ar-wrap.br>.br-title{display:none!important}
+.bh-row{align-items:start!important}.bh-row>.brs-vs{align-self:start;padding-top:20px}.bh-row>.bh-col{grid-template-columns:minmax(0,1fr)}
+.bh-row.team .bh:not(.wait):not(.dead){order:-1}
+.bh-cd{gap:6px!important;font-size:17px!important;min-height:28px!important;line-height:1.1}.bh-cd .bcd{width:28px!important;height:28px!important;font-size:16px!important}.bh-ps{font-size:17px!important;padding:2px 5px!important}.bh-hp em{font-size:11px!important}
+.ar-wrap.br>.br-feed{width:100%;box-sizing:border-box;padding-left:10px;line-height:1.55!important;font-size:12.5px!important;white-space:nowrap;overflow:hidden}
 .bh-row.team .brs-vs{display:none!important}
 .bh-row.team{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;margin:2px 0 4px!important}
-.bh-row.team>.bh-col{grid-template-columns:1fr 1fr;gap:4px!important;align-content:start}
+.bh-row.team>.bh-col{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px!important;align-content:start}
 .bh-row.team .xb-hl{display:none!important}
 .bh-row.team .bh:not(.wait):not(.dead){grid-column:1/-1}
 .bh.wait,.bh.dead{padding:2px 5px!important;gap:5px;min-width:0}
@@ -31,6 +35,18 @@ html body #dvFab{width:22px!important;min-width:0!important;height:40px!importan
 .br-bar{grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:minmax(0,1fr)!important}.br-bar>#brInfo{min-height:46px;border-radius:12px;background:#2a2230;border:1px solid rgba(255,255,255,.14);color:#f3eef0;font-size:18px}.br-bar #brClk{font-size:12px}
 .br .br-stat{display:none!important}
 .ar-wrap.br.br-info .br-stat{display:grid!important;position:fixed;left:8px;right:8px;bottom:calc(8px + var(--hk-b));z-index:9500;padding:10px;border-radius:14px;background:rgba(10,8,14,.96);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 40px #000a}
+/* a phone has no free corner during a fight, so the chat button waits outside (Team Brawl already does this) */
+@media (max-width:699px),(max-height:480px){body:has(#arena:not([hidden]) .ar-wrap.br) #g49chatBtn{display:none!important}}
+@media (max-width:480px){.bh{padding:6px 5px!important;gap:5px!important}.bh img{width:36px!important;height:36px!important}.bh-cd{gap:3px!important;font-size:15px!important}.bh-cd .bcd{width:25px!important;height:25px!important;font-size:14px!important}.bh-ps{font-size:15px!important;padding:2px 3px!important}.bh-cd .st{font-size:13px;white-space:nowrap;overflow:hidden;min-width:0}}
+/* ---- tablets and computers: helpers left, arena in the middle, log right; the bar leaves the corner to the chat button ---- */
+@media (min-width:700px) and (min-height:481px){.ar-wrap.br:not(.tb2)>.br-bar{max-width:min(760px,calc(100% - 150px));margin-left:auto!important;margin-right:auto!important}}
+@media (min-width:900px) and (min-height:481px){
+ .ar-wrap.br:not(.tb2){display:grid!important;grid-template-columns:minmax(150px,1fr) auto minmax(200px,1fr);max-width:1280px!important;margin:0 auto;align-items:start;gap:6px 14px!important}
+ .ar-wrap.br:not(.tb2)>*{grid-column:1/-1}
+ .ar-wrap.br:not(.tb2)>.br-stage{grid-column:2;grid-row:2}.ar-wrap.br:not(.tb2)>#brHud{grid-row:1}
+ .ar-wrap.br:not(.tb2)>#qDock{grid-column:1;grid-row:2;flex-wrap:wrap;align-self:end;justify-content:flex-end}
+ .ar-wrap.br:not(.tb2)>.br-feed{grid-column:3;grid-row:2;white-space:normal}
+}
 /* ---- landscape phones ---- */
 @media (orientation:landscape) and (max-height:480px){
  .nm-top{display:none!important}
@@ -49,10 +65,16 @@ html body #dvFab{width:22px!important;min-width:0!important;height:40px!importan
  .ar-wrap.br>.br-bar{grid-column:2;grid-row:2;margin:0!important;padding:4px!important}
  .ar-wrap.br>.br-bar>button{min-height:36px!important;font-size:14px!important}
  .ar-wrap.br>.br-feed{display:none!important}
+ .ar-wrap.br:not(.tb2)>#qDock{grid-column:1;grid-row:1/3;align-self:end;flex-wrap:wrap;justify-content:flex-start;gap:6px;min-height:0}#qDock .qb{width:44px;height:44px}#qDock .qb img{width:34px;height:34px}
  .ar-wrap.br.br-info>.br-stat{left:calc(180px + var(--hk-l));right:calc(180px + var(--hk-r))}
 }
 `;document.head.appendChild(css);
-window.HUDKIT={v:2};
+window.HUDKIT={v:3};
+/* skill symbols that phones older than about 2022 show as an empty box: use an older symbol there. The test compares the glyph with one that no font has. */
+const SYM={'🫡':'🎖️','🫧':'💧','🫨':'😵','🫦':'💋','🛞':'⚙️','🫳':'✋','🪪':'📇','🪖':'⛑️','🪙':'💰','🪂':'☂️','🪡':'📌'};
+function lacks(){const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true}),d=s=>{x.clearRect(0,0,24,24);x.font='18px sans-serif';x.textBaseline='top';x.fillStyle='#000';x.fillText(s,1,2);return x.getImageData(0,0,24,24).data.join()};const no=d('\u{1FFFD}');return Object.keys(SYM).filter(s=>d(s)===no)}
+function symFix(L){L=L||lacks();if(!L.length||typeof BR_K==='undefined')return 0;let n=0;const f=s=>{let o=s;L.forEach(k=>{o=o.split(k).join(SYM[k])});if(o!==s)n++;return o};Object.values(BR_K).forEach(k=>['ab','ul','ps','wp'].forEach(q=>{if(k&&k[q]&&typeof k[q].ic==='string')k[q].ic=f(k[q].ic)}));return n}
+HUDKIT.symFix=symFix;addEventListener('load',()=>{try{HUDKIT.sym=symFix()}catch(e){}});
 function addInfo(){const w=document.querySelector('.ar-wrap.br'),bar=w&&w.querySelector('.br-bar');if(!bar||bar.querySelector('#brInfo'))return;
  const b=document.createElement('button');b.id='brInfo';b.type='button';b.textContent='ⓘ';b.setAttribute('aria-label','ดูสถานะนักสู้');b.setAttribute('aria-expanded','false');
  b.onclick=e=>{e.stopPropagation();const on=w.classList.toggle('br-info');b.setAttribute('aria-expanded',on)};

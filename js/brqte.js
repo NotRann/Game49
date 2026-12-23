@@ -97,7 +97,7 @@ function cine(B,f){
   el.innerHTML=`<i class="qc-f"></i><img src="${f.p.img}" alt=""><b>${f.k.ul.ic||'⚡'} ${f.k.ul.n}</b><span>${typeof secDN==='function'?secDN(f.p):f.p.name}</span>`;
   const done=()=>{if(el.parentNode)el.remove();B.cineUntil=0;const cv=st.querySelector('canvas');cv&&(cv.style.transform='')};
   el.onclick=done;st.appendChild(el);
-  B.cineUntil=performance.now()+400;B.shake=Math.max(B.shake||0,7);
+  B.cineUntil=performance.now()+400;B.shake=Math.max(B.shake||0,.35);
   const cv=st.querySelector('canvas');if(cv){cv.style.transition='transform .35s';cv.style.transform='scale(1.06)'}
   setTimeout(()=>{const c2=st.querySelector('canvas');c2&&(c2.style.transform='')},500);
   setTimeout(done,900)}
@@ -107,7 +107,7 @@ let uiT=0;
 function dock(B){
   const st=document.querySelector('.br-stage');if(!st||B.net||!cands(B,0).length)return;
   let d=document.getElementById('qDock');
-  if(!d){d=document.createElement('div');d.id='qDock';st.appendChild(d)}
+  if(!d){d=document.createElement('div');d.id='qDock';if(B.tb2)st.appendChild(d);else{st.after(d);setTimeout(()=>dispatchEvent(new Event('resize')))}}
   const mine=cands(B,0).filter(f=>f.hp>0);
   const key=mine.map(f=>f.p.name+(f.bench?'b':'a')).join('|');
   if(d.dataset.k!==key){d.dataset.k=key;
@@ -149,7 +149,9 @@ window.brStep=function(dt){
 
 const css=document.createElement('style');css.textContent=`
 .br-stage{position:relative}
-#qDock{position:absolute;left:6px;bottom:6px;display:flex;gap:6px;align-items:center;z-index:30;pointer-events:none}
+#qDock{display:flex;justify-content:center;width:100%;min-height:52px}
+.br-stage>#qDock{position:absolute;left:6px;bottom:6px;width:auto;justify-content:flex-start}
+#qDock{gap:8px;align-items:center;z-index:30;pointer-events:none}
 #qDock>*{pointer-events:auto}
 #qDock .qb{position:relative;width:52px;height:52px;border-radius:50%;border:2px solid #475569;padding:0;background:conic-gradient(#38bdf8 var(--p,100%),#1e293b 0);overflow:visible;transition:transform .15s}
 #qDock .qb img{width:42px;height:42px;border-radius:50%;object-fit:cover;position:absolute;inset:3px;opacity:.55}

@@ -115,7 +115,10 @@ const _fight=window.brFight;
 window.brFight=function(){const r=_fight.apply(this,arguments);try{setup()}catch(e){console.warn('brtac',e)}return r};
 
 function fit(B){if(B&&B.tb2)return;const body=document.getElementById('arBody'),wrap=body&&body.querySelector('.ar-wrap.br'),cv=B&&B.cv,stage=cv&&cv.parentElement;if(!wrap||!cv||!stage)return;
- const used=wrap.scrollHeight-stage.offsetHeight,avail=body.clientHeight-used-14,W=Math.round(Math.max(220,Math.min(body.clientWidth-24,620,Math.max(220,avail)))),dpr=window.devicePixelRatio||1;
+ /* the match log takes what is left after the arena, in whole lines, and never pushes the arena smaller */
+ const feed=wrap.querySelector('.br-feed'),wide=innerWidth>=900&&innerHeight>480,rv=wide||innerHeight<700?0:44;if(feed)feed.style.maxHeight='0px';
+ const used=wrap.scrollHeight-stage.offsetHeight+rv,avail=body.clientHeight-used-14,W=Math.round(Math.max(220,Math.min(body.clientWidth-24,wide?760:620,Math.max(220,avail)))),dpr=window.devicePixelRatio||1;
+ if(feed){const lh=parseFloat(getComputedStyle(feed).lineHeight)||18,room=wide?W:body.clientHeight-(used-rv)-W-16;feed.style.maxHeight=Math.max(rv?2:0,Math.min(wide?14:9,Math.floor(room/lh)))*lh+'px'}
  if(Math.abs(cv.clientWidth-W)>2){cv.style.width=W+'px';cv.style.height=W+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(W*dpr)}}
 
 function setup(){const B=BR;if(!B||!B.cv||B.__tac)return;B.__tac=1;
