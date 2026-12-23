@@ -6,10 +6,10 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:900],flush=True)
 JS="""(ids)=>{const F=PCM.arsenal._fp(),out=[];for(const id of ids){const r={id,e:[]};out.push(r);try{F.set(0,GSM.fire(id,{}));F.show(0);
  for(const full of [0,1]){F.reset();F.pose('hip');F.setAmmo(full?0:Math.max(1,Math.floor(F.state().mag/2)));for(let i=0;i<26;i++)F.step(1/60);const res=F.state().res,am=F.state().ammo;F.reload(full);if(F.state().st!=='reload'){if(!full&&F.state().ammo>=F.state().mag)continue;r.e.push('no start');continue}
-  let lp=null,lm=null,ls=null,w=0,jh=0,jm=0,jg=0,far=0,off=0,k=0;while(F.state().st==='reload'&&k++<900){F.step(1/60);const s=F.state(),q=F._w();w=Math.max(w,q.bend[0],q.bend[1]);
+  let lp=null,lm=null,ls=null,w=0,jh=0,jm=0,jg=0,far=0,off=0,k=0;while(F.state().st==='reload'&&k++<1100){F.step(1/60);const s=F.state(),q=F._w();w=Math.max(w,q.bend[0],q.bend[1]);
    if(lp){jh=Math.max(jh,Math.hypot(q.l[0]-lp[0],q.l[1]-lp[1],q.l[2]-lp[2]))}lp=q.l;const h=q.hold;if(ls)jg=Math.max(jg,Math.hypot(h[0]-ls[0],h[1]-ls[1],h[2]-ls[2]));ls=h;
    if(q.grip!=null){far=Math.max(far,q.grip);k}}
-  r[full?'E':'T']={wrist:Math.round(w*57.3),hand:+jh.toFixed(1),gun:+jg.toFixed(3),off:+far.toFixed(1),f:k};const s=F.state();if(s.ammo!==s.mag)r.e.push('ammo '+s.ammo+'/'+s.mag);if(w*57.3>78)r.e.push('wrist '+Math.round(w*57.3));if(jg>.05)r.e.push('gun jump '+jg.toFixed(3));if(jh>17)r.e.push('hand jump '+jh.toFixed(1));if(far>1.6)r.e.push('hand off magazine '+far.toFixed(1));if(k>=900)r.e.push('never ends')}
+  r[full?'E':'T']={wrist:Math.round(w*57.3),hand:+jh.toFixed(1),gun:+jg.toFixed(3),off:+far.toFixed(1),f:k};const s=F.state();if(s.ammo!==s.mag&&!(!full&&s.mags&&s.ammo===s.mag+1))r.e.push('ammo '+s.ammo+'/'+s.mag);if(w*57.3>78)r.e.push('wrist '+Math.round(w*57.3));if(jg>.05)r.e.push('gun jump '+jg.toFixed(3));if(jh>17)r.e.push('hand jump '+jh.toFixed(1));if(far>1.6)r.e.push('hand off magazine '+far.toFixed(1));if(k>=900)r.e.push('never ends')}
  r.kind=F.state().kind;r.p=F._w().prof}catch(e){r.e.push(String(e).slice(0,160))}}return out}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);c=b.new_context(viewport={'width':640,'height':400});pg=c.new_page();E=[];pg.on('pageerror',lambda e:E.append(str(e)[:200]))

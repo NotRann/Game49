@@ -24,9 +24,9 @@ export function profile(w) {
 const put = (A, c) => { A.px += c[0]; A.py += c[1]; A.pz += c[2]; A.rx += c[3]; A.ry += c[4]; A.rz += c[5]; };
 const memo = new WeakMap(), get = (w, k, f) => { let o = memo.get(w); if (!o) memo.set(w, o = {}); return o[k] || (o[k] = f()); };
 /* ---------- detachable magazines, long guns ---------- */
-function rifle(w, E) {
-  return get(w, 'rf' + E, () => {
-    const p = profile(w), R = p.roll, Q = p.pitch, Y = p.yaw, dn = .02 + .03 * (1 - p.m), end = E ? (p.bolt === 'charge' ? .82 : .85) : 1, T = (x) => x * end, free = E && p.drop;
+function rifle(w, E, fr) { /* fr: 'keep' = the old magazine is carried away by hand, 'drop' = it is let go */
+  return get(w, 'rf' + E + (fr || ''), () => {
+    const p = profile(w), R = p.roll, Q = p.pitch, Y = p.yaw, dn = .02 + .03 * (1 - p.m), end = E ? (p.bolt === 'charge' ? .82 : .85) : 1, T = (x) => x * end, free = fr === 'keep' ? false : fr === 'drop' ? p.drop : E && p.drop, toss = fr === 'drop' && !free;
     /* times of the magazine work, as shares of the clip */
     const t = free ? { g: .02, rel: T(.13), out: T(.2), sw: T(.27), al: T(.55), seat: T(.68), off: T(.74), back: T(.92) } : { g: T(.03), rel: T(.17), out: T(.27), sw: T(.42), al: T(.62), seat: T(.725), off: T(.78), back: T(.94) };
     if (p.slap && E) Object.assign(t, free ? { rel: .205, out: .25, sw: .315, al: .5, seat: .605, off: .64 } : { rel: .215, out: .28, sw: .4, al: .54, seat: .625, off: .655 });
@@ -45,7 +45,7 @@ function rifle(w, E) {
       .concat(hx ? [[t.sw + T(.1), [19, -8, -9, .1, .3, .16]], [t.al, [4.6, -3.4, -.6, 0, .03, .3]], [t.al + T(.045), [.5, -.2, 0, 0, 0, .24]], [t.seat - T(.022), [.15, 0, 0, 0, 0, .13]], [t.seat, z], [1, z]] : p.rock ? [[t.sw + T(.09), [20, -3, -8, .32, -.3, .2]], [t.al, [5.6, 3.2, -1.2, .05, -.05, .56]], [t.al + T(.045), [1.1, .5, 0, 0, 0, .5]], [t.seat - T(.025), [.45, .1, 0, 0, 0, .3]], [t.seat, z], [1, z]] : [[t.sw + T(.1), [19, -4.5, -8, .34, -.35, -.2]], [t.al, [up + 2.4, -.7, -1, .07, -.06, .05]], [t.al + T(.04), [up - .4, 0, 0, 0, 0, 0]], [t.seat - T(.022), [1.5, 0, 0, 0, 0, 0]], [t.seat, z], [1, z]]));
     const G = free ? [[t.g, 0], [T(.16), 1], [t.off, 1], [t.back, 0]] : [[t.g, 0], [T(.135), 1], [t.off, 1], [t.back, 0]], hand = curve([[-.1, 0], ...G, [1.1, 0]]);
     const f = (u, A) => {
-      put(A, pose(u)); A.mv = mag(u); A.rock2 = p.rock; A.mhide = free && u > t.rel && u < t.sw; const h = cl(hand(u), 0, 1); if (h > .001) A.lh = free && u < t.sw ? ['bag2', h] : ['magg', h, u > t.seat - T(.03) && p.tap ? seg(u, t.seat - T(.03), t.seat) : 0]; A.arc = Math.sin(Math.PI * h);
+      put(A, pose(u)); A.mv = mag(u); A.rock2 = p.rock; A.mhide = free && u > t.rel && u < t.sw || toss && u > t.out + .02 && u < t.sw; const h = cl(hand(u), 0, 1); if (h > .001) A.lh = free && u < t.sw ? ['bag2', h] : ['magg', h, u > t.seat - T(.03) && p.tap ? seg(u, t.seat - T(.03), t.seat) : 0]; A.arc = Math.sin(Math.PI * h);
       if (free) A.rth = pul(u, t.rel - .05, t.rel - .01, t.rel + .03, t.rel + .1);
       if (E) {
         if (p.slap) { /* hand to the handle, back, up into the notch · … · palm comes down, the handle is knocked out of the notch and flies forward alone */
@@ -59,13 +59,13 @@ function rifle(w, E) {
         if (p.bolt === 'catch' && u > .738) { A.shutB = 1; A.bolt = drive(u, 0, .001, .738, .016); }
       }
     };
-    f.far = Array.from(mag(t.sw)); f.t = t; f.p = p; f.free = free; return f;
+    f.far = Array.from(mag(t.sw)); f.t = t; f.p = p; f.free = free; f.toss = toss; return f;
   });
 }
 /* ---------- pistols ---------- */
-function pistol(w, E) {
-  return get(w, 'ps' + E, () => {
-    const p = profile(w), end = E ? (p.bolt === 'thumb' ? .92 : .87) : 1, T = (x) => x * end, free = E || p.tap, z = [0, 0, 0, 0, 0, 0], t = free ? { g: 0, rel: T(.1), sw: T(.3), al: T(.56), seat: T(.7), off: T(.76), back: T(.94) } : { g: T(.02), rel: T(.15), sw: T(.42), al: T(.62), seat: T(.74), off: T(.8), back: T(.95) };
+function pistol(w, E, fr) {
+  return get(w, 'ps' + E + (fr || ''), () => {
+    const p = profile(w), end = E ? (p.bolt === 'thumb' ? .92 : .87) : 1, T = (x) => x * end, free = fr === 'keep' ? false : fr === 'drop' ? true : !!E, z = [0, 0, 0, 0, 0, 0], t = free ? { g: 0, rel: T(.1), sw: T(.3), al: T(.56), seat: T(.7), off: T(.76), back: T(.94) } : { g: T(.02), rel: T(.15), out: T(.24), sw: T(.42), al: T(.62), seat: T(.74), off: T(.8), back: T(.95) };
     const L = [-.045, .1, -.012, .4 * p.pitch, .22 + p.yaw, -.34 * p.roll], k = (x, a) => [x, L.map((q, i) => q + (a[i] || 0))];
     const pose = curve([[0, z], [T(.03), [0, -.004, 0, -.03, 0, .02]], k(t.rel, [0, 0, 0, .04, 0, 0]), k(t.rel + T(.05), free ? [.004, .014, 0, .16, -.1, -.16] : [0, -.008, 0, -.04, .02, 0]), k(t.sw, [-.004, .002, 0, .06, 0, .02]), k(t.al, [0, -.002, 0, .02, .03, -.02]), k(t.seat - T(.02), [0, -.008, 0, -.03, .02, 0]), k(t.seat + T(.015), [0, .016, 0, .07, 0, .02]), k(t.seat + T(.07), [0, 0, 0, 0, 0, 0])].concat(!E ? [[T(.93), [0, .003, 0, .02, .01, -.02]], [T(.97), [0, -.003, 0, -.015, 0, .008]], [1, z]] : p.bolt === 'thumb' ? [[.765, [-.03, .066, .01, .18, .16, -.18]], [.795, [-.026, .036, -.006, .08, .13, -.13]], [.92, [0, .002, 0, .01, .01, 0]], [1, z]] : [[.72, [-.04, .062, -.03, .1, .3, -.34]], [.785, [-.036, .06, .006, .16, .32, -.38]], [.815, [-.038, .062, -.04, .05, .28, -.3]], [.94, [0, .003, 0, .01, .01, 0]], [1, z]]));
     const far = [24, -9, -12], up = (w.D.mb && w.D.mb.up) || 9, mag = curve((free ? [[0, z], [t.sw - .001, z], [t.sw, [...far, .5, -.4, -.5]]] : [[0, z], [t.rel, z], [t.rel + T(.05), [2.6, 0, 0, 0, 0, 0]], [t.rel + T(.11), [up + 1.4, 0, 0, 0, 0, 0]], [t.rel + T(.17), [17, -4, -5, .25, -.2, -.3]], [t.sw, [...far, .5, -.4, -.5]]]).concat([[t.sw + T(.1), [18, -5, -7, .35, -.3, -.3]], [t.al, [up + 2.6, -.8, -.6, .06, 0, -.06]], [t.al + T(.04), [up - .5, 0, 0, 0, 0, 0]], [t.seat - T(.03), [2.2, 0, 0, 0, 0, 0]], [t.seat, z], [1, z]])), hand = curve([[-.1, 0], [t.g, 0], [free ? T(.17) : T(.12), 1], [t.off, 1], [t.back, 0], [1.1, 0]]);
