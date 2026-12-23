@@ -118,11 +118,13 @@ export const STK = {
 };
 /* attachments that replace a stock */
 const STA = [['none'], ['tube'], ['ctr'], ['ace'], ['pdw'], ['prec'], ['a2'], ['wire'], ['tri'], ['m4', 'tan'], ['skel'], ['skel', 'stl'], ['scar', 'pol']];
+/* drum: cartridges lie parallel to the barrel, so the round faces look forward and back. x = middle, y = centre height, r = radius, t = thickness along the barrel */
+export function drum(g, x, y, r, t, m, z = 0, key = 1) { const a = x - t / 2, b = x + t / 2, q = { y, z, s: 36 }; g.cx(a, b, r * .97, m, q).cx(a + t * .16, a + t * .3, r, m, q).cx(b - t * .3, b - t * .16, r, m, q); for (const [c, s] of [[b, 1], [a, -1]]) { g.cx(c, c + s * .22, r * .8, 'gun', q).cx(c + s * .2, c + s * .36, r * .5, m, q).cx(c + s * .3, c + s * .6, r * .2, 'stl', q); for (let i = 0; i < 6; i++) { g.push(c + s * .16, y, z, 0, 1, 0, i * 1.047 + .5); g.cx(-.12, .12, r * .07, 'stl', { y: r * .66 }); g.pop(); } } if (key) g.bx(b + .5, b + .8, y - r * .16, y + r * .16, .5, 'gun', { z, b: .06 }); return g; }
 /* magazine as a swept box. w = z width, d = front-to-back, n = length, c = curve forward, l = lean */
 export function magazine(g, o) {
   const { w = 2.4, d = 6, n = 17, c = 0, l = 0, m = 'pol', k = 'box', rib = 1 } = o, N = 10, F = [], R = [];
-  if (k === 'drum') { const r = (o.r || 6.4) * Math.min(1.35, o.sc || 1); g.ex([-d / 2, 1.4, d / 2, 1.4, d / 2 + .1, -4, -d / 2 - .1, -4], w, m); g.cz(.4, -r - 2.4, r, w * 2.2 + 1.2, m); for (const s of [1, -1]) { g.cz(.4, -r - 2.4, r * .82, .3, 'gun', { z: s * (w * 1.1 + .62) }); g.cz(.4, -r - 2.4, r * .22, .5, 'stl', { z: s * (w * 1.1 + .7) }); } return -r * 2 - 2.4; }
-  if (k === 'twin') { const q = Math.min(1.3, o.sc || 1); for (const s of [1, -1]) { g.cz(s * (d * .62) * q, -7.6, 5.4 * q, w * 1.5, m); g.cz(s * (d * .62) * q, -7.6, 1.2, w * 1.5 + .4, 'gun'); } g.bx(-d / 2, d / 2, -8, 1.4, w, m); return -13; }
+  if (k === 'drum') { const r = (o.r || 6.4) * Math.min(1.35, o.sc || 1); g.ex([-d / 2, 1.4, d / 2, 1.4, d / 2 + .1, -4, -d / 2 - .1, -4], w, m); drum(g, 0, -r - 2.4, r, d + .5, m); return -r * 2 - 2.4; }
+  if (k === 'twin') { const q = Math.min(1.3, o.sc || 1); for (const s of [1, -1]) drum(g, 0, -7.6, 5.2 * q, d + .3, m, s * (5.2 * q + w * .3), 0); g.bx(-d / 2, d / 2, -8, 1.4, w, m); return -13; }
   const P = (t) => [l * t + c * t * t, -n * t]; for (let i = 0; i <= N; i++) { const t = i / N, [x, y] = P(t), a = Math.atan2(l + 2 * c * t, n), dx = Math.cos(a) * d / 2, dy = Math.sin(a) * d / 2; F.push(x + dx, y + dy); R.unshift(x - dx, y - dy); }
   const Rr = []; for (let i = 0; i < R.length; i += 2) Rr.push(R[i], R[i + 1]); g.ex([d / 2, 1.6, ...F, ...Rr, -d / 2, 1.6], w, m, { b: .22 });
   if (rib) for (let i = 2; i < N; i += rib) { const t = i / N, [x, y] = P(t), a = Math.atan2(l + 2 * c * t, n); g.push(x, y, 0, a); g.sd(-d * .4, d * .4, -.16, .16, w, m, .1); g.pop(); }

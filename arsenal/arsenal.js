@@ -1,6 +1,6 @@
 /* PCM ARSENAL — weapon browser + 3D inspection + entry to the Gunsmith workshop (gunsmith.js). Loaded on demand (import()) by the HQ, so it costs nothing at game start.
    Weapons and stats come from OPX_DATA.WP, rank from OPS, model status from gunsmith_data.js. Loadouts are still edited in the existing Operations screen (OPS.open). */
-const V = '4', BASE = new URL('.', import.meta.url).href, D = window.OPX_DATA;
+const V = '5', BASE = new URL('.', import.meta.url).href, D = window.OPX_DATA;
 const E = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const touch = matchMedia('(pointer:coarse)').matches, calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches || document.body.classList.contains('perf');
 const MS = window.GSM, { createGunsmith, CSS: GCSS, HTML: GHTML } = MS ? await import('./gunsmith.js?v=' + V) : { CSS: '', HTML: '' }, { createRangeUI, CSS: FCSS, HTML: FHTML } = MS ? await import('./range_ui.js?v=' + V) : { CSS: '', HTML: '' };
