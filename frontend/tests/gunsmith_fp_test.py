@@ -40,7 +40,15 @@ with sync_playwright() as p:
     # panel, real clock
     pg=go(b,1280,720,False);op(pg);bb=pg.locator('.ars-gl canvas').bounding_box();cx,cy=bb['x']+640,bb['y']+300
     ck('opens on the weapon and parts of the Arsenal',pg.evaluate(S)['id']==pg.evaluate("PCM.arsenal._state().cur"));pg.mouse.move(cx,cy);pg.mouse.down();pg.wait_for_function('PCM.arsenal._fp().state().shots>=3',timeout=15000);pg.mouse.up();s=pg.evaluate(S);ck('holding the left button fires continuously',s['shots']>=3 and s['ammo']==s['mag']-s['shots'],(s['shots'],s['ammo']));pg.wait_for_timeout(300);k=pg.evaluate(S)['shots'];pg.wait_for_timeout(400);ck('releasing stops the fire',pg.evaluate(S)['shots']==k);ck('ammunition read-out follows',pg.inner_text('.fp-am b')==str(pg.evaluate(S)['ammo']))
-    pg.mouse.down(button='right');pg.wait_for_timeout(700);a=pg.evaluate(S)['ads'];pg.mouse.up(button='right');pg.wait_for_timeout(700);ck('right button aims while held',a>.9 and pg.evaluate(S)['ads']<.1,a)
+    pg.mouse.down(button='right')
+    for _ in range(25): # slow software frames: wait for the state, not for a fixed time
+        pg.wait_for_timeout(200);a=pg.evaluate(S)['ads']
+        if a>.9: break
+    pg.mouse.up(button='right')
+    for _ in range(25):
+        pg.wait_for_timeout(200);z=pg.evaluate(S)['ads']
+        if z<.1: break
+    ck('right button aims while held',a>.9 and z<.1,(a,z))
     pg.keyboard.press('r');pg.wait_for_timeout(200);ck('R reloads',pg.evaluate(S)['st']=='reload');pg.wait_for_function("PCM.arsenal._fp().state().st==='idle'",timeout=25000);ck('…to a full magazine',pg.evaluate(S)['ammo']==pg.evaluate(S)['mag']);pg.keyboard.press('q');pg.wait_for_timeout(2500);ck('Q switches weapon',pg.evaluate(S)['cur']==1 and pg.inner_text('.fp-n')!='AK-47',pg.inner_text('.fp-n'));pg.keyboard.press('q');pg.wait_for_timeout(2500)
     pg.keyboard.press('b');pg.wait_for_timeout(100);ck('B changes the fire mode','ทีละนัด' in pg.inner_text('[data-f=mode]'));pg.click('[data-f=look]');pg.wait_for_timeout(300);ck('inspect',pg.evaluate(S)['st']=='inspect');pg.click('[data-f=reset]');pg.wait_for_timeout(200);s=pg.evaluate(S);ck('reset returns to the start',s['st']=='idle' and s['shots']==0 and s['mode']=='auto' and s['ammo']==s['mag']);pg.click('[data-f=again]');pg.wait_for_timeout(200);ck('replay repeats the last animation',pg.evaluate(S)['st']=='inspect')
     y=pg.evaluate("PCM.arsenal._fp().where()");pg.keyboard.press('Escape');pg.wait_for_timeout(700);ck('Esc leaves the range, back in the Arsenal with the model',pg.evaluate("PCM.arsenal._state().mode==='list'&&!PCM.arsenal._state().gl.fp&&PCM.arsenal._state().gl.tris>400"))
