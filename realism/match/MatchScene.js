@@ -151,7 +151,7 @@ export class MatchScene extends Phaser.Scene {
       for (const f of G.flashes) if (f.own || V(f.x, f.y)) L(f.x, f.y, f.r, clamp(f.t / .09, 0, 1) * .98);
       for (const b of G.bul) if (b.o.team === p.team || V(b.x, b.y)) L(b.x, b.y, 22, .5);
       for (const f of G.fire) if (V(f.x, f.y)) L(f.x, f.y, f.r * 1.8, .7);
-      if (G.night) S.nightHoles(kx, L);
+      if (G.night) S.nightHoles(kx, L); S.wlDraw(kx);
       kx.globalCompositeOperation = 'source-over'; this.texDark.refresh(); this.imgDark.setVisible(true);
       if (G.night) this.nightGlow(G);
       for (const f of G.flashes) { const k = clamp(f.t / .09, 0, 1); this.gAdd.fillStyle(0xffbe64, .32 * k * .5).fillCircle(f.x, f.y, f.r); this.gAdd.fillStyle(0xffbe64, .32 * k * .5).fillCircle(f.x, f.y, f.r * .5); }
@@ -204,6 +204,8 @@ export class MatchScene extends Phaser.Scene {
       Sd.sites.forEach((s, i) => { g.fillStyle(0xfbbf24, .08).fillCircle(s.x, s.y, 60); g.lineStyle(2, 0xfbbf24, .8).strokeCircle(s.x, s.y, 60); this.txt('site' + i, s.x, s.y, s.n, 22, '#fbbf24', true); });
       const b = Sd.bomb; if (b) { const q = .5 + .5 * Math.sin(G.t * (b.t < 10 ? 16 : 6)); g.fillStyle(0xef4444, .4 + .5 * q).fillCircle(b.x, b.y, 9); g.lineStyle(2, 0xef4444, 1).strokeCircle(b.x, b.y, 50); }
     }
+    // weapon lights: a faint warm cone on the ground, cut off by walls
+    for (const a of G.acts) { if (!S.lightOn(a) || !(a.team === p.team || a.vis)) continue; const P = S.wlCone(a); g.fillStyle(0xfff1c8, G.night ? .1 : .07).beginPath(); P.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath().fillPath(); g.fillStyle(0xffffff, .9).fillCircle(a.x + Math.cos(a.ang) * 17, a.y + Math.sin(a.ang) * 17, 2.4); }
     // laser sights
     for (const a of G.acts) {
       if (!S.laserOn(a)) continue;

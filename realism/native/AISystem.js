@@ -5,7 +5,7 @@ import { foes, useField, useLethal, useSonar, useStreak, useTac } from './Equipm
 import { buyDo, buyGun, objGoal, ownGun } from './ObjectiveSystem.js';
 import { fovOf, has, inCone, mvMul } from './PlayerSystem.js';
 import { navStep } from './NavSystem.js';
-import { fire, gun, laserOn, startReload, swapTo, total } from './WeaponSystem.js';
+import { fire, gun, laserOn, lightOn, startReload, swapTo, total } from './WeaponSystem.js';
 import { freeSpot, outZone, ray, slBeam } from './WorldSystem.js';
 import { D, DEVON, ENV, GP, H, KS, LE, NT, SHOP, W, hyp } from './data.js';
 import { K, angd, clamp, rnd } from './util.js';
@@ -48,11 +48,11 @@ function aiUpkeep(a,dt){const A=a.ai;
 /* 2. the nearest enemy it can really see: distance, cover, smoke, view cone, light, perks */
 export function aiSee(a,dt,enemies){let tgt=null,bd=1e9;
  a.alert=Math.max(0,(a.alert||0)-dt);const fv=fovOf(a),fvL=MS.G.night?fovOf(a,true):fv;
- for(const o of enemies){const d=hyp(o.x-a.x,o.y-a.y);const fq=(MS.G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)?1.25:1);
+ for(const o of enemies){const d=hyp(o.x-a.x,o.y-a.y);const fq=(MS.G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)?1.25:1)*(lightOn(o)?1.35:1);
   if(d>det*(MS.G.jam[a.team]>MS.G.t?.6:1))continue;if(!ray(a.x,a.y,o.x,o.y,true))continue;if(a.blind>0)continue;if(!(a.alert>0)&&!inCone(a,o,fq.fov,Math.min(det,fq.range)))continue;if(d<bd){bd=d;tgt=o}}
  return[tgt,bd]}
 /* 3. low on ammunition and not pressed: walk to a crate or a dropped gun */
-function aiScavenge(a,tgt,bd){const A=a.ai,pr=a.slots[0],sc=a.slots[1];const needAmmo=aiNeed(a)||(!pr.melee&&total(pr)+(sc?total(sc):0)<(pr.s.mag*1.2));A.state='fight';
+function aiScavenge(a,tgt,bd){const A=a.ai,pr=a.slots[0],sc=a.slots[1];const needAmmo=aiNeed(a)||(!pr.melee&&total(pr)+(sc?total(sc):0)<(pr.s.pk*1.2));A.state='fight';
  if(needAmmo&&!(tgt&&bd<260)){let best=null,b2=1e9;for(const c of MS.G.crates){const d=hyp(c.x-a.x,c.y-a.y);if(d<b2){b2=d;best=c}}for(const d0 of MS.G.drops){const d=hyp(d0.x-a.x,d0.y-a.y)+60;if(d<b2){b2=d;best=d0}}if(best&&b2<900){GO.x=best.x;GO.y=best.y;A.state='scav'}}}
 /* 4a. enemy in sight: turn, keep the range of the weapon, shoot after the reaction time, now and then a gadget */
 function aiFight(a,tgt,d,g,dt){const A=a.ai,pr=a.slots[0],ang=Math.atan2(tgt.y-a.y,tgt.x-a.x);A.seen=(A.seen||0)+dt;A.lastT=tgt;a.ang+=clamp(angd(ang,a.ang),-1,1)*Math.min(1,dt*(g.melee?9:6));

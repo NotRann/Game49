@@ -1,7 +1,7 @@
 /* Realism native simulation. WorldSystem: map, collision queries, light and events. No page, canvas or sound access: it announces through events.js. */
 import { MS } from './state.js';
 import { hurt } from './CombatSystem.js';
-import { gun } from './WeaponSystem.js';
+import { gun, lightOn } from './WeaponSystem.js';
 import { ENV, FLOORS, H, MAPS, NT, NVARS, QNV, VAR, W, ZMAX, hyp } from './data.js';
 import { emit } from './events.js';
 import { R, angd, clamp, rnd } from './util.js';
@@ -73,7 +73,12 @@ export function slOn(s){return MS.G.night.power&&s.head.hp>0}
 export function slBeam(x,y){for(const s of MS.G.night.sl)if(slOn(s)&&slHit(s,x,y))return true;return false}
 export function slHit(s,x,y){const d=hyp(x-s.x,y-s.y);if(d>NT.slLen||d<20)return false;if(Math.abs(angd(Math.atan2(y-s.y,x-s.x),slAng(s)))>NT.slHalf)return false;return ray(s.x,s.y,x,y,false)}
 /* 0..1 ambient light at a point (static lights + beams + live fire/explosions). Cheap enough to call per actor a few times a second. */
+/* weapon lights: a cone from the muzzle, stopped by walls */
+export const WL={len:430,half:.3};
+export function wlHit(a,x,y){const d=hyp(x-a.x,y-a.y);if(d>WL.len||d<12)return 0;if(Math.abs(angd(Math.atan2(y-a.y,x-a.x),a.ang))>WL.half)return 0;return ray(a.x,a.y,x,y,false)?1-.55*d/WL.len:0}
+export function wlCone(a){const n=10,P=[[a.x,a.y]];for(let i=0;i<=n;i++){const an=a.ang-WL.half+2*WL.half*i/n,l=castRay(a.x,a.y,an,WL.len,1);P.push([a.x+Math.cos(an)*l,a.y+Math.sin(an)*l])}return P}
 export function lightAt(x,y){const N=MS.G.night;if(!N)return 1;let v=0;
+ for(const a of MS.G.acts)if(lightOn(a)&&(a.x!==x||a.y!==y))v=Math.max(v,wlHit(a,x,y));
  for(const l of N.L){if(!nOn(l))continue;const d=hyp(x-l.x,y-l.y);if(d>=l.r)continue;const k=1-d/l.r;if(k<=v)continue;if(d>32&&!ray(l.x,l.y,x,y,false))continue;v=k}
  for(const s of N.sl)if(slOn(s)&&slHit(s,x,y))return 1;
  for(const f of MS.G.fx)if((f.k==='boom'||f.k==='flash')&&f.t>0){const d=hyp(x-f.x,y-f.y),r=(f.r||120)*1.4;if(d<r)v=Math.max(v,1-d/r)}
@@ -86,7 +91,7 @@ export function nvExposure(a){let e=a.flash>0?1:0;const N=MS.G.night;
  for(const f of MS.G.fire){const d=hyp(a.x-f.x,a.y-f.y);if(d<150)e=Math.max(e,.5*(1-d/150))}
  if(N){for(const s of N.sl)if(slOn(s)&&slHit(s,a.x,a.y))e=Math.max(e,.9);for(const l of N.L){if(!nOn(l)||l.tag==='exit')continue;const d=hyp(a.x-l.x,a.y-l.y);if(d<90)e=Math.max(e,.2*(1-d/90))}}
  return Math.min(1,e)}
-export function nightStep(dt){const N=MS.G.night;if(N.alarm){N.al=(N.al==null?0:N.al)-dt;if(N.al<=0){N.al=2.4;emit('sound','alarm',.45,1000,620)}}N.t-=dt;const tick=N.t<=0;if(tick){N.t=NT.tick;for(const a of MS.G.acts)a.lv=a.dead?0:lightAt(a.x,a.y)}
+export function nightStep(dt){const N=MS.G.night;if(N.alarm){N.al=(N.al==null?0:N.al)-dt;if(N.al<=0){N.al=2.4;emit('sound','alarm',.45,1000,620)}}N.t-=dt;const tick=N.t<=0;if(tick){N.t=NT.tick;for(const a of MS.G.acts)a.lv=a.dead?0:Math.max(lightAt(a.x,a.y),lightOn(a)?NT.lit+.06:0)}
  for(const a of MS.G.acts){if(a.nvg>0&&!a.dead){const e=nvExposure(a);a.nvW=Math.max(Math.max(0,(a.nvW||0)-dt*NT.rec),e)}else if(a.nvW)a.nvW=Math.max(0,a.nvW-dt*NT.rec)}}
 export function nightLamp(c){MS.G.fx.push({x:c.x+6,y:c.y+6,t:.25,k:'spark'});emit('sound','lamp',.8,c.x+6,c.y+6)}
 export function traceTick(dt){

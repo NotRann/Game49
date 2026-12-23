@@ -50,7 +50,7 @@ export function ownGun(a){const w=wOfK(a.kit.p);return w&&GP[w[2]]?{p:a.kit.p,mo
 export function buyGun(a,g){if(!g||(a.cash||0)<g.price)return false;const o=a.buy.gun;if(o&&o.p===g.p)return false;a.cash-=g.price;if(o)a.cash+=Math.floor(o.price*.5);a.buy.gun=g;giveSlots(a);return true}
 export function buyDo(a,k){if(k[0]==='w'&&k[1]===':'){const q=k.slice(2),g=q==='own'?ownGun(a):(()=>{const w=D.WP[+q];return w&&GP[w[2]]?{p:K(w),mods:{},cls:w[2],n:w[0],price:GP[w[2]]}:null})();return buyGun(a,g)}
  const it=SHOP.find(x=>x.k===k);if(!it||(a.cash||0)<it.p||!it.ok(a))return false;a.cash-=it.p;
- if(k==='arm'){a.buy.arm=1;a.mhp+=25;a.hp+=25}else if(k==='le')a.gr.le.n++;else if(k==='ta')a.gr.ta.n++;else if(k==='ammo'){const g=a.slots[0];g.res+=g.s.mag;g.max=Math.max(g.max||0,g.res)}else if(a.med[k]!=null)a.med[k]++;return true}
+ if(k==='arm'){a.buy.arm=1;a.mhp+=25;a.hp+=25}else if(k==='le')a.gr.le.n++;else if(k==='ta')a.gr.ta.n++;else if(k==='ammo'){const g=a.slots[0];g.res+=g.s.pk;g.max=Math.max(g.max||0,g.res)}else if(a.med[k]!=null)a.med[k]++;return true}
 export function buyStart(first){const S=MS.G.sd;if(!S||MS.G.mode!=='sd')return;MS.G.acts.forEach(a=>{a.buy=a.buy||{};if(first)a.cash=CASH0});
  for(const a of MS.G.acts)if(!a.isP)aiBuy(a);
  emit('buy:changed');S.frz=BUYT;S.buy=1;emit('buy:changed');emit('alert','ช่วงซื้อของ · '+BUYT+' วินาที')}

@@ -78,14 +78,30 @@ function pistol(w, E, fr) {
 }
 /* ---------- shells into a tube, one at a time ---------- */
 function shells(w, c, empty) {
+  const rear = w.GT.x < -18, RZ = [-.05, .16, -.44, .74, .5, -1.5]; /* loading port behind the grip: the gun goes forward and rolls until the port faces the shooter */
   const p = profile(w), a = empty ? .17 : .075, b = empty ? .93 : .9, step = (b - a) / c, R = p.roll, off = curve([[0, [-10, -20, -9]], [.3, [-9, -9, -4.5]], [.5, [-6.6, -1.7, -.8]], [.6, [-5, -.2, 0]], [.8, [2.6, .9, 0]], [.86, [2.2, -.3, -.2]], [1, [-10, -20, -9]]]);
   const f = (u, A) => {
-    const t = pul(u, 0, a * .9, b, .985), L = [-.04, .1, -.12, .24 * p.pitch, .03 + p.yaw, -.72 * R]; for (let i = 0; i < 6; i++) L[i] *= t; const q = (u - a) / step, i = Math.floor(q), x = q - i, on = u >= a && u < b; if (on) { const hit = pul(x, .58, .78, .8, .98); L[2] -= .007 * hit; L[3] += .035 * hit; L[5] -= .03 * hit; L[1] += .004 * Math.sin(x * 6.28); }
-    if (empty) { /* the first shell goes straight in through the open port, then the action closes on it */ const g = pul(u, .0, .06, .13, .17), v = seg(u, .02, .085), h = pul(u, .0, .045, .1, .13); L[0] = -.05 * g + L[0] * (1 - g); L[1] = .05 * g + L[1] * (1 - g); L[3] = .16 * g + L[3] * (1 - g); L[4] = -.1 * g + L[4] * (1 - g); L[5] = .5 * g + L[5] * (1 - g); if (u < .15) { A.lh = ['ejp', h]; A.lo = [-3 * (1 - v), 10 * (1 - v), -9 * (1 - v)]; A.lp = 'pinch'; A.lq = 'over'; A.shell = u > .03 && u < .1; A.shellAt = 'ejp'; A.arc = 0; } A.pump = 1 - seg(u, .125, .155); A.bolt = A.pump; if (u > .15) A.shutB = 1; }
+    const t = pul(u, 0, a * .9, b, .985), L = rear ? RZ.slice() : [-.04, .1, -.12, .24 * p.pitch, .03 + p.yaw, -.72 * R]; for (let i = 0; i < 6; i++) L[i] *= t; const q = (u - a) / step, i = Math.floor(q), x = q - i, on = u >= a && u < b; if (on) { const hit = pul(x, .58, .78, .8, .98); L[2] -= .007 * hit; L[3] += .035 * hit; L[5] -= .03 * hit; L[1] += .004 * Math.sin(x * 6.28); }
+    if (empty) { /* the first shell goes straight in through the open port, then the action closes on it */ const g = pul(u, .0, .06, .13, .17), v = seg(u, .02, .085), h = pul(u, .0, .045, .1, .13); L[0] = -.05 * g + L[0] * (1 - g); L[1] = .05 * g + L[1] * (1 - g); L[3] = .16 * g + L[3] * (1 - g); L[4] = -.1 * g + L[4] * (1 - g); L[5] = .5 * g + L[5] * (1 - g); if (u < .15) { A.lh = ['ejp', h]; A.lo = [-3 * (1 - v), 10 * (1 - v), -9 * (1 - v)]; A.lp = 'pinch'; A.lq = 'over'; A.shell = u > .03 && u < .1; A.shellAt = 'ejp'; A.arc = 0; } A.pump = seg(u, .004, .03) - seg(u, .125, .155); A.bolt = A.pump; if (u > .15) A.shutB = 1; }
     put(A, L); const go = empty ? .15 : .003, last = b - step * .16; if (u >= go && u < b + .06) { const o = off(on ? x : 1); A.lh = ['gatep', Math.min(seg(u, go, go + .075), 1 - seg(u, last, b + .05))]; if (u > last) { o[0] = 2 - 6 * seg(u, last, b); o[1] = -4 * seg(u, last, b); o[2] = -2 * seg(u, last, b); } A.lo = [o[0], o[1], o[2]]; A.lp = 'push'; A.lq = 'load'; A.shell = on ? x < .8 : u > a * .6 && u < a; A.sin = on ? Math.max(0, (x - .6) / .2) : 0; }
+    if (f.rack) { const q = pul(u, .925, .95, .957, .985); A.pump = Math.max(A.pump, q); A.lever = Math.max(A.lever, w.s.man === 'lever' ? q : 0); A.bolt = Math.max(A.bolt, q); }
   };
   f.a = a; f.step = step; f.p = p; return f;
 }
+/* ---------- two tubes loaded from behind, under a lid: lid up · one shell left, one right, pushed forward past the stop · lid down · (empty: two hulls out and two shells in with one stroke) ---------- */
+function twinTop(w, c, empty) {
+  const p = profile(w), a = Math.min(.24, .75 / (1.9 + c * .4)), b = 1 - (empty ? .24 : .15), step = (b - a) / c, off = curve([[0, [-19, -16, -4]], [.3, [-14, -1, -1]], [.48, [-9, 2.4, 0]], [.62, [-4.4, .8, 0]], [.8, [1.6, 0, 0]], [.88, [.6, .9, 0]], [1, [-19, -16, -4]]]);
+  const f = (u, A) => {
+    const t = pul(u, 0, a * .7, b + (1 - b) * .35, .99), L = [-.05, .015, -.2, -.2 + .06 * p.pitch, .2 + p.yaw, .12]; for (let i = 0; i < 6; i++) L[i] *= t; const q = (u - a) / step, i = Math.floor(q), x = q - i, on = u >= a && u < b; if (on) { const h = pul(x, .6, .78, .8, .98); L[2] -= .008 * h; L[3] -= .02 * h; L[0] += (i % 2 ? .006 : -.006) * Math.sin(x * 3.14); }
+    const c0 = b + (1 - b) * (empty ? .28 : .5), hit = pul(u, c0, c0 + .012, c0 + .016, c0 + .05); L[1] -= .012 * hit; L[3] -= .05 * hit; put(A, L);
+    A.hatch = .62 * (seg(u, a * .42, a * .85) - seg(u, c0 - .05, c0)); w.pside = i % 2 ? -1 : 1;
+    if (u < a) { A.lh = ['hatch', pul(u, a * .08, a * .4, a * .8, a)]; A.lp = 'hook'; }
+    else if (on) { const o = off(x); A.lh = ['ptop', i === 0 && x < .2 ? seg(x, 0, .2) : i === c - 1 && x > .86 ? 1 - .6 * seg(x, .86, 1) : 1]; A.lo = o; A.lp = 'pinch'; A.lq = 'over'; A.shell = x < .8; A.sin = 0; }
+    else { A.lh = ['hatch', pul(u, b, c0 - .055, c0 + .02, c0 + (1 - c0) * .4)]; A.lfrom = u < c0 - .055 ? 'ptop' : null; A.lp = 'palm'; if (empty) { const k = pul(u, 1 - (1 - c0) * .5, 1 - (1 - c0) * .34, 1 - (1 - c0) * .28, 1 - (1 - c0) * .08); A.pump = k; A.bolt = k; } }
+  };
+  f.a = a; f.step = step; f.p = p; f.c0 = c0of(b, empty); f.k0 = 1 - (1 - f.c0) * .42; f.k1 = 1 - (1 - f.c0) * .12; f.lid0 = a * .5; return f;
+}
+const c0of = (b, e) => b + (1 - b) * (e ? .28 : .5);
 /* ---------- belts, in the order of the manual: (empty: handle back and forward) · cover up · old box off · new box on · first round drawn over and laid in the tray · cover slapped shut ----------
    the gun is brought up once, canted so that the tray faces the eye, and stays there: only the hits move it */
 function belt(w, E) {
@@ -137,4 +153,4 @@ function ak(w) {
     return f;
   });
 }
-export const CLIPS = { rifle, pistol, shells, belt, ak };
+export const CLIPS = { rifle, pistol, shells, twinTop, belt, ak };

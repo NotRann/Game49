@@ -64,7 +64,7 @@ export function objective(){const G=MS.G,M=G.mode,S=G.sd,p=G.p;
 /* bomb being planted or defused: 0..1, with a label */
 export function objectiveBar(){const S=MS.G.sd;if(!S||MS.G.mode!=='sd'||S.frz>0)return null;if(S.bomb&&S.df>0)return['ถอดระเบิด',S.df/6];if(!S.bomb&&S.pl>0)return['วางระเบิด',S.pl/4];return null}
 export function conditions(p){const o=[];if(p.st.hb)o.push(['bleed','เลือดไหลหนัก','r']);else if(p.st.lb)o.push(['bleed','เลือดไหล','r']);if(p.st.fx)o.push(['fracture','กระดูกหัก','y']);if(p.st.pn>0)o.push(['painc','ปวด','g']);if(p.stim>0)o.push(['stim','สติม','g']);if(p.blind>0)o.push(['blind','ตาบอด','y']);if(p.stun>0)o.push(['stun','มึน','y']);if(p.ov>0)o.push(['shield','โล่ '+Math.ceil(p.ov),'g']);if(p.jug>0)o.push(['jugg','Juggernaut','y']);if(p.rdr>0)o.push(['radar','เรดาร์','g']);return o}
-export function weaponLine(w){return String(w.t).toUpperCase()+(w.melee?'':' · '+(w.burst?(w.hyper?'HYPERBURST×':'BURST×')+w.burst:w.auto?'AUTO':'SEMI'))}
+export function weaponLine(w){return String(w.t).toUpperCase()+(w.melee?'':' · '+(w.act==='sxs'?(w.burst?'ลั่นคู่':'ทีละลำกล้อง'):w.burst?(w.hyper?'HYPERBURST×':'BURST×')+w.burst:w.auto?'AUTO':{pump:'PUMP',lever:'LEVER',twin:'PUMP ×2',ou:'ทีละลำกล้อง'}[w.act]||(w.pm?'PUMP':'SEMI')))}
 /* what the hands are doing: [text, progress 0..1] */
 export function status(p){const g=gun(p),w=g.s;if(p.use)return[MEDS[p.use.k].n+' '+p.use.t.toFixed(1)+' วิ',1-p.use.t/p.use.tot];if(p.sw>0)return['สลับ '+p.sw.toFixed(1)+' วิ',1-p.sw/p.swMax];if(p.rl>0)return[w.shell?'ใส่กระสุน':'รีโหลด '+p.rl.toFixed(1)+' วิ',1-p.rl/p.rlMax];
  if(!g.melee&&g.mag<=0)return[g.res<=0?'กระสุนหมด · สลับอาวุธ':'แมกว่าง',0];if(p.st.fx)return['กระดูกหัก · ช้า เล็งแย่',0];return['',0]}

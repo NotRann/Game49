@@ -144,7 +144,7 @@ export const SHOP=[
  {k:'arm',t:'eq',n:'เกราะ',ic:'🛡️',p:650,d:'HP สูงสุด +25 · คงอยู่ถ้ารอดรอบนี้',ok:a=>!a.buy.arm},
  {k:'le',t:'eq',n:'ระเบิดสังหาร',ic:'💣',p:300,d:'+1 ลูก (สูงสุด 3)',ok:a=>a.gr.le.n<3},
  {k:'ta',t:'eq',n:'อุปกรณ์ยุทธวิธี',ic:'💨',p:200,d:'+1 ชิ้น (สูงสุด 3)',ok:a=>a.gr.ta.n<3},
- {k:'ammo',t:'eq',n:'แม็กสำรอง',ic:'🔫',p:150,d:'+1 แม็กอาวุธหลัก',ok:a=>{const g=a.slots&&a.slots[0];return !!(g&&!g.melee&&g.res<g.s.mag*6)}},
+ {k:'ammo',t:'eq',n:'แม็กสำรอง',ic:'🔫',p:150,d:'+1 แม็กอาวุธหลัก',ok:a=>{const g=a.slots&&a.slots[0];return !!(g&&!g.melee&&g.res<g.s.pk*6)}},
  ...MEDI.map(m=>({k:m[0],t:'med',n:m[1],ic:m[2],p:m[3],d:'+1 (สูงสุด '+m[4]+')',ok:a=>a.med[m[0]]<m[4]}))];
 /* ===== optional: collapsing arena + random events ===== */
 export const ZMAX=300;

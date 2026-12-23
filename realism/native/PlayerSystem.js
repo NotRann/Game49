@@ -24,7 +24,7 @@ export function buildSlots(kit,a){const m=kit.mods||{};let p=mkSpec(kit.p,m),s=k
  if(p.melee){g1={s:p,melee:1};g3={s:p,melee:1}}else{g1=mkGun(p,1);g3={s:me,melee:1}}
  g2=mkGun(s,2);
  if(has(a,'overkill')&&!p.melee){const alt=firstWp(['ar','smg','lmg','br'].find(c=>c!==p.c)||'smg');const sp=mkSpec(K(alt),{});if(sp)g2=mkGun(sp,1)}
- if(has(a,'bandolier')){[g1,g2].forEach(g=>{if(g&&!g.melee&&!g.s.shell)g.max+=g.s.mag});if(g1&&g1.s.shell)g1.max+=6}
+ if(has(a,'bandolier')){[g1,g2].forEach(g=>{if(g&&!g.melee)g.max+=g.s.pk})}
  return[g1,g2,g3]}
 export function mkActor(def,team,idx,isP){const kit=def.kit;const a={team,idx,isP,fx:attFx(kit),name:def.name||'—',img:def.img,kit,x:0,y:0,hp:100,mhp:100,ang:team?Math.PI:0,cur:0,last:0,cd:0,sw:0,swMax:.3,rl:0,rlMax:1,rlS:0,rec:0,slow:0,flash:0,dead:0,vx:0,vy:0,mel:0,pk:[],trig:0,bq:0,blind:0,stun:0,stim:0,nvg:0,rage:0,sil:0,trophy:0,inv:0,lastHit:0,ls:0,
   k:0,d:0,dmg:0,shots:0,hits:0,heads:0,st:{lb:0,hb:0,fx:0,pn:0,pnI:0},use:null,med:{band:2,tq:1,splint:1,pain:1,ifak:1},ai:{k:rnd(0,9),state:'fight'},trail:0,fs:0};
@@ -44,7 +44,7 @@ export function seen(p,a){for(const o of MS.G.acts){if(o.team!==p.team||o.dead)c
 export function seen2(p,x,y){const f=fovOf(p);return inCone(p,{x,y},f.fov,f.range)}
 export function mvMul(a){let m=WEIGHT(a)*(a.slow>0?.55:1)*(a.sw>0?.9:1)*(a.st.fx?.7:1)*(a.stim>0?1.3:1)*(a.stun>0?.55:1)*(has(a,'doubletime')?1.1:1)*(a.rage>0?1.15:1)*(a.use?.55:1)*(a.jug>0?.85:1)*(a.isP&&DEVON&&MS.DF.rlFast?1.6:1)*(a.use&&has(a,'tough')?1:1)*(ENV.wet(a.x,a.y)?ENV.WET:1);if(has(a,'rage')&&a.hp<a.mhp*.35)m*=1.1;if(gun(a).melee)m*=1.15;if(a.st.hb||a.st.lb)m*=.97;return m}
 export function move(a,dt){const nx=a.x+a.vx*dt,ny=a.y+a.vy*dt;if(!inCover(nx,a.y,10))a.x=clamp(nx,12,W-12);if(!inCover(a.x,ny,10))a.y=clamp(ny,12,H-12)}
-export function pickup(a){for(let i=MS.G.crates.length-1;i>=0;i--){const c=MS.G.crates[i];if(hyp(c.x-a.x,c.y-a.y)<24){const pr=a.slots[0],sc=a.slots[1];const got=[];if(pr&&!pr.melee&&total(pr)<pr.max){pr.res=Math.min(pr.max-pr.mag,pr.res+pr.s.mag);got.push('กระสุนหลัก')}if(sc&&!sc.melee&&total(sc)<sc.max){sc.res=Math.min(sc.max-sc.mag,sc.res+sc.s.mag);got.push('กระสุนรอง')}a.med.band++;got.push('ผ้าพันแผล');if(c.ks){const k=pickKS();if(a.ksq.length<2){a.ksq.push(k);got.push('สตรีค '+KS[k].n)}else got.push('สตรีคเต็ม')}if(Math.random()<.5){const k=PICK(['tq','splint','pain','ifak']);a.med[k]++;got.push(MEDS[k].n)}a.hp=Math.min(a.mhp,a.hp+15);MS.G.crates.splice(i,1);a.nCrate=(a.nCrate||0)+1;emit('feed',(a.isP?'คุณ':a.name)+' เก็บกล่องซัพพลาย · '+got.join(' · '));emit('sound','rl2',.9,a.x,a.y)}}
+export function pickup(a){for(let i=MS.G.crates.length-1;i>=0;i--){const c=MS.G.crates[i];if(hyp(c.x-a.x,c.y-a.y)<24){const pr=a.slots[0],sc=a.slots[1];const got=[];if(pr&&!pr.melee&&total(pr)<pr.max){pr.res=Math.min(pr.max-pr.mag,pr.res+pr.s.pk);got.push('กระสุนหลัก')}if(sc&&!sc.melee&&total(sc)<sc.max){sc.res=Math.min(sc.max-sc.mag,sc.res+sc.s.pk);got.push('กระสุนรอง')}a.med.band++;got.push('ผ้าพันแผล');if(c.ks){const k=pickKS();if(a.ksq.length<2){a.ksq.push(k);got.push('สตรีค '+KS[k].n)}else got.push('สตรีคเต็ม')}if(Math.random()<.5){const k=PICK(['tq','splint','pain','ifak']);a.med[k]++;got.push(MEDS[k].n)}a.hp=Math.min(a.mhp,a.hp+15);MS.G.crates.splice(i,1);a.nCrate=(a.nCrate||0)+1;emit('feed',(a.isP?'คุณ':a.name)+' เก็บกล่องซัพพลาย · '+got.join(' · '));emit('sound','rl2',.9,a.x,a.y)}}
  for(let i=MS.G.drops.length-1;i>=0;i--){const d=MS.G.drops[i];if(hyp(d.x-a.x,d.y-a.y)<26&&(a.isP?a.wantPick:(aiNeed(a)))){const old=a.slots[0];MS.G.drops.splice(i,1);if(old&&!old.melee&&total(old)>0)MS.G.drops.push({x:a.x,y:a.y,g:{s:old.s,mag:old.mag,res:old.res,max:old.max},life:45});a.slots[0]={s:d.g.s,mag:d.g.mag,res:d.g.res,max:d.g.max};a.sw=.4;a.swMax=.4;a.rl=0;emit('feed',(a.isP?'คุณ':a.name)+' หยิบ '+d.g.s.n)}}a.wantPick=0}
 export function pickLock(p){const w=gun(p).s,rng=w.melee?70:Math.min(1600,w.spd*w.life*.95);let tg=null,bd=1e9;
  for(const o of foes(p)){const d=hyp(o.x-p.x,o.y-p.y);if(d>rng||!ray(p.x,p.y,o.x,o.y,true))continue;
@@ -63,7 +63,7 @@ export function respawnTick(a,dt){
   return false}
 /* fire-rate, burst and effect timers of one actor */
 export function timerTick(a,dt){
-  a.cd=Math.max(0,a.cd-dt);if(a.cd<=0&&a.bq>0){a.bq--;a.cd=0;a.bqB=1;if(!fire(a))a.bq=0;a.cd=a.bq>0?(gun(a).s.hyper?.033:.07):(gun(a).s.hyper?.14:.3);if(a.bq<=0)a.bqB=0}else if(a.bq<=0)a.bqB=0;
+  a.cd=Math.max(0,a.cd-dt);if(a.cd<=0&&a.bq>0){a.bq--;a.cd=0;a.bqB=1;if(!fire(a))a.bq=0;a.cd=a.bq>0?(gun(a).s.act==='sxs'?.01:gun(a).s.hyper?.033:.07):(gun(a).s.hyper?.14:.3);if(a.bq<=0)a.bqB=0}else if(a.bq<=0)a.bqB=0;
   a.sw=Math.max(0,a.sw-dt);a.slow=Math.max(0,a.slow-dt);a.flash=Math.max(0,a.flash-dt);a.lit=Math.max(0,(a.lit||0)-dt);a.mapT=Math.max(0,(a.mapT||0)-dt);a.mel=Math.max(0,a.mel-dt);a.blind=Math.max(0,a.blind-dt);a.stun=Math.max(0,a.stun-dt);a.stim=Math.max(0,a.stim-dt);a.nvg=Math.max(0,a.nvg-dt);a.rage=Math.max(0,a.rage-dt);a.sil=Math.max(0,a.sil-dt);a.trophy=Math.max(0,a.trophy-dt);a.inv=Math.max(0,a.inv-dt);
   a.rec=Math.max(0,a.rec-dt*(hyp(a.vx,a.vy)>20?.05:.14));a.jug=Math.max(0,a.jug-dt);a.rdr=Math.max(0,a.rdr-dt);if(a.ovT>0){a.ovT-=dt;if(a.ovT<=0)a.ov=0}}
 export function actorTick(a,dt){if(respawnTick(a,dt))return;

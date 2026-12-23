@@ -26,7 +26,7 @@ export function useTac(a){const g=a.gr.ta,d=TA[g.k];if(d&&d.t==='nvg'&&MS.G.nigh
  else if(d.t==='nvg'){a.nvg=MS.G.night?NT.bat:18;a.nvgB=0;if(MS.G.night&&a.isP)emit('alert','NVG เปิด · แบตเตอรี่ '+NT.bat+' วินาที')}}
 export function useField(a){const f=a.gr.fu;if(a.dead||f.ch<=0||f.cd>0||a.use)return;const d=FU[f.k];f.ch--;f.cd=d.cd*cdMul(a);if(a.isP)emit('feed',d.n);
  if(f.k==='medkit'){a.med.ifak++;a.med.band++;f.cd=999}
- else if(f.k==='ammo'){a.slots.forEach(g=>{if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+g.s.mag*1.5|0)})}
+ else if(f.k==='ammo'){a.slots.forEach(g=>{if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+g.s.pk*1.5|0)})}
  else if(f.k==='cover'){const px=a.x+Math.cos(a.ang)*46,py=a.y+Math.sin(a.ang)*46,v=Math.abs(Math.cos(a.ang))>.7;const c=v?{x:px-6,y:py-35,w:12,h:70,tmp:25}:{x:px-35,y:py-6,w:70,h:12,tmp:25};if(!inCover(px,py,2))MS.cover.push(c)}
  else if(f.k==='trophy')a.trophy=22;else if(f.k==='silence')a.sil=12;
  else if(f.k==='drone'){MS.G.rev[a.team]=Math.max(MS.G.rev[a.team],MS.G.t+6);MS.G.revMode=MS.G.revMode||[0,0];MS.G.revMode[a.team]=5000}

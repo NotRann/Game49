@@ -23,7 +23,7 @@ export function hurt(o,a,dmg,zone,ang,src){if(o.dead||o.inv>0)return;if(DEVON&&M
  if(o.use&&o.use.k!=='x'&&d>=25&&Math.random()<.5)o.use.t+=.6;
  if(o.hp<=0){if(has(o,'last')&&!o.ls){o.ls=1;o.hp=1;o.inv=2;if(o.isP)emit('alert','ลุกสู้!');return}kill(o,a,zone)}}
 export function kill(o,a,zone){if(a&&a.isP&&a!==o)emit('sound','kill',1);o.dead=1;o.rt=o.isP?5:5.5;o.d++;o.use=null;
- if(a&&a!==o){a.k++;if(!MS.G.noScore)a.team?MS.G.B++:MS.G.A++;if(has(a,'scav')){const g=a.slots[0];if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+Math.ceil(g.s.mag/2))}if(has(a,'medic'))a.hp=Math.min(a.mhp,a.hp+20);if(a.isP)emit('vibrate',[20,40,20])}
+ if(a&&a!==o){a.k++;if(!MS.G.noScore)a.team?MS.G.B++:MS.G.A++;if(has(a,'scav')){const g=a.slots[0];if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+Math.ceil(g.s.pk/2))}if(has(a,'medic'))a.hp=Math.min(a.mhp,a.hp+20);if(a.isP)emit('vibrate',[20,40,20])}
  emit('feed',(a?(a.isP?'คุณ':a.name):'—')+' ▸ '+(o.isP?'คุณ':o.name)+(zone==='head'?' · ยิงหัว':''));
  const g=o.slots[0];if(g&&!g.melee&&total(g)>0)MS.G.drops.push({x:o.x,y:o.y,g:{s:g.s,mag:g.mag,res:g.res,max:g.max},life:45});
  emit('blood:pool',o);

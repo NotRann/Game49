@@ -6,7 +6,7 @@ import { Matrix4, Vector3, Quaternion } from 'three';
 import { seg } from './reload.js';
 export const TECH = ['auto', 'tac', 'pouch', 'mar', 'ell'];
 /* what the hand can really do with this magazine */
-export function fits(w) {
+export function fits(w) { if (w.mag < 2) return { mar: 0, ell: 0, why: 'shape' }; /* a single round has nothing to pair */
   const b = w.D.mb; if (w.kind !== 'mag' || !b || w.top || w.side || b.belt || b.rot || b.taped || w.s.helix || ['drum', 'twin'].includes(b.k)) return { mar: 0, ell: 0, why: 'shape' };
   const bull = !w.s.pistol && b.x < w.tr[0] - 6, W = b.w || 2.4, D = b.d || 6, N = b.n || 14; return { mar: W <= 3.6 && D <= 9 && N <= 26 ? 1 : 0, ell: !bull && D <= 8 && N <= 22 && (b.c || 0) < 5 ? 1 : 0, why: bull ? 'bullpup' : 'size' };
 }

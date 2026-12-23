@@ -8,7 +8,7 @@ export const KEEP = ['auto', 'keep', 'drop'];
 export const detach = (w) => w.kind === 'mag' || w.kind === 'belt';
 /* belt guns fire from an open bolt: nothing waits in the chamber */
 export const chambered = (w) => (w.kind !== 'belt' && w.cased !== false && w.ammo > 0 && !w.open ? 1 : 0);
-export function stock(w) { if (!detach(w)) return; const b = w.D.mb || {}, big = ['drum', 'twin'].includes(b.k) || w.kind === 'belt'; w.slots = w.s.pistol ? 3 : big ? 2 : 4; w.mags = Array.from({ length: w.slots }, () => ({ id: ID++, n: w.mag })); w.magId = ID++; w.noMag = 0; w.next = null; }
+export function stock(w) { if (!detach(w)) return; const b = w.D.mb || {}, big = ['drum', 'twin'].includes(b.k) || w.kind === 'belt'; w.slots = w.spare && !w.hand ? w.spare : w.s.pistol ? 3 : big ? 2 : 4; w.mags = Array.from({ length: w.slots }, () => ({ id: ID++, n: w.mag })); w.magId = ID++; w.noMag = 0; w.next = null; }
 export const total = (w) => (w.mags || []).reduce((a, m) => a + m.n, 0);
 /* the fullest magazine in the pouch */
 export const best = (w) => (w.mags || []).reduce((a, m) => (m.n > 0 && (!a || m.n > a.n) ? m : a), null);
