@@ -1,7 +1,7 @@
 /* catalog.js — which layout each of the 338 game weapons uses. Key = the game's own weapon id (cls|name), never renamed here.
    o = weapon-specific layout of a real firearm · s = the same real firearm listed twice, sharing one documented configuration (4th field)
    t = fictional weapon with no real counterpart: an original stand-in, reported as a temporary placeholder */
-import { famas, f2000, tavor, qbz, aug, vector, g11, aa12, spas12, fg42 } from './ref.js';
+import { famas, f2000, tavor, qbz, aug, vector, g11, aa12, spas12, fg42, ump as umpb, mp7 as mp7b, mp9, mac10, tec9, evo3, g36 as g36b, acrb, fal, groza } from './ref.js';
 import { tray, lid, K, SE, SB, HG, SI, bipod, beltbox, SCP, BIG } from './weapons.js';
 import { inspired } from './inspired.js';
 import { STK, GRP, PSO, UND, POPM, scope } from './forge.js';
@@ -13,7 +13,7 @@ o('ar|FN F2000 Tactical', () => f2000(K.bp({ L: 42, mx: -27, gx: -9, F: 17, h: 3
 o('ar|FAMAS Valorisé', () => famas(K.bp({ L: 46, mx: -31, gx: -11, F: 15, h: 1.8, top: 'carry', crail: 1, ca: -35, cb: 9, bl: 32, m: 'pol', v: 2, mg: { n: 13, c: 2.6 } }), { rail: 1 }));
 const sig550 = (x = {}) => ({ minBl: (x.hl || 27) + 5, rc(g) { g.ex([-28, -2, 0, -2, 0, 1.6, -3, 2.6, -27, 2.6, -28, 1.4], 3.4, 'gry', { b: .5 }); g.ex([-26, -1.8, -10.6, -1.8, -11, -5, -25, -5.2], 3, 'gry', { b: .4 }); g.bx(-9.4, -1.6, -5.4, -1.6, 3, 'gry', { b: .3 }); g.sd(-11.6, -4.4, 0, 1.5, 3.4, 'hole').bx(-11.4, -4.6, .1, 1.4, 3.36, 'stl'); g.pin(-24, -3, .5, 3).pin(-3, -2.6, .5, 3).cz(-18.6, -3.4, .8, 3.7, 'gun'); if (x.rail) g.rail(-24, -2, 2.8); }, tr: [-14.4, -4.8], bl: { n: x.bl || 54, r: .85, gas: (x.hl || 27) + 3, ex: x.bex }, mz: 'a2', hg: { f: HG.smooth, n: x.hl || 27, m: 'pol', h: 3, h2: 2.6, t: 2.3, v: 7, min: 12 }, mg: { x: -5.4, y: -4.8, w: 2.5, d: 6.4, n: 15, c: 4, l: .8, m: 'gry' }, gp: { x: -18.4, y: -4.8, k: 'ar' }, sk: { x: -28, y: 0, f: (g, k) => { g.bx(k.x - 1.6, k.x + .4, -2.4, 2, 3.2, 'gry', { b: .3 }); g.ex([k.x - 1.4, 1.6, k.x - 1.4, -1.8, k.x - 22, -8.4, k.x - 25, -8.4, k.x - 25.4, 1.8], 3, 'pol', { b: .6, h: [[k.x - 4, -.4, k.x - 20, -5.6, k.x - 20, -.4]] }); g.bx(k.x - 26, k.x - 25, -8.4, 1.8, 3.1, 'rub'); } }, op: { x: -12, y: x.rail ? 3.8 : 3.7, base: x.rail ? null : (g) => g.rail(-18, -5, 2.8) }, fix: 1, si: SI.hk(-25, (x.hl || 27) + 3, 3.2), un: { x: 13, y: -3 }, la: { x: 16, y: 0, z: 2.1 }, am: [-8, .8], rw: 3.4 });
 o('ar|SIG SG 550', () => sig550({ bex: (g) => bipod(g, 24, -2, 15) }));
-o('ar|OTs-14 Groza', () => K.bp({ L: 33, mx: -21, gx: -2, F: 8, h: 2.4, w: 3.8, m: 'blk', bl: 20, br: 1, mz: 'cone', top: 'carry', ca: -20, cb: 4, v: 0, gp: { k: 'ak' }, noun: 1, lh: [7.6, -5.2, 0, 1], mg: { m: 'gun', n: 15, c: 5, l: 1.4 }, bex: (g) => { g.push(8, -1.2); g.ex([1.4, 0, -1.4, 0, -1.8, -7.6, .8, -7.8], 2.4, 'pol', { b: .4 }); g.pop(); } }));
+o('ar|OTs-14 Groza', () => groza(K.bp({ L: 33, mx: -21, gx: -2, F: 8, h: 2.4, w: 3.8, m: 'blk', bl: 20, br: 1, mz: 'cone', top: 'carry', ca: -20, cb: 4, v: 0, gp: { k: 'ak' }, noun: 1, lh: [7.6, -5.2, 0, 1], mg: { m: 'gun', n: 15, c: 5, l: 1.4 }, bex: (g) => { g.push(8, -1.2); g.ex([1.4, 0, -1.4, 0, -1.8, -7.6, .8, -7.8], 2.4, 'pol', { b: .4 }); g.pop(); } })));
 o('ar|QBZ-95', () => qbz(K.bp({ L: 43, mx: -27, gx: -9, F: 17, h: 2, top: 'carry', ca: -26, cb: 10, bl: 30, m: 'pol', mg: { n: 15, c: 4.4, l: .8 } })));
 o('ar|FAMAS F1', () => famas(K.bp({ L: 46, mx: -31, gx: -11, F: 13, h: 1.6, top: 'carry', ca: -37, cb: 11, bl: 33, m: 'pol', v: 1, guard: 0, mg: { n: 12, c: 0, l: 0, m: 'gun' }, bex: (g) => { for (const z of [1, -1]) g.cx(-14, 12, .4, 'gun', { y: 1.6, z: z * 2.5 }); } }), { f1: 1 }));
 o('ar|ShAK-12', () => K.bp({ L: 46, mx: -30, gx: -10, F: 19, h: 3, w: 4.6, m: 'blk', u: 'gun', bl: 25, br: 1.3, mz: 'big', hg: 'ml', mg: { w: 3, d: 7.6, n: 14, c: .6, l: .3 }, top: 'carry', ca: -18, cb: 8, crail: 1 }));
@@ -26,10 +26,10 @@ o('ar|AN-94 (MW19)', an94); s('ar|AN-94 (MWIII)', 'ar|AN-94 (MW19)');
 const mcx = (x = {}) => K.ar({ hl: 28, bl: 32, hm: x.m, m: x.m || 'blk', p: x.p, ps: 1, mz: x.mz || 'prong', sk: { k: 'skel', tube: 0, m: 'blk' }, mg: { m: 'pol' }, xt: (g) => g.bx(-21.6, -20, -2.6, 2.4, 3, x.m || 'blk'), ...x });
 o('ar|SIG MCX (BO7)', () => mcx()); s('ar|SIG MCX (MWII)', 'ar|SIG MCX (BO7)'); s('ar|SIG MCX (MW19)', 'ar|SIG MCX (BO7)');
 o('ar|TKB-022PM', () => ({ rh: [-13, -7], minBl: 16, fixedStock: 1, gripFixed: 1, rc(g) { g.ex([-38, -7.6, -35.5, -8, -30, -5.4, -21, -5, -18, -3, -9, -3, -5, -2.4, 14, -2.2, 15, -1, 15, 2, 0, 3, -30, 3, -37.4, 1], 4.4, 'bak', { b: 1.3 }); g.bx(-39, -37.8, -7.6, 1, 4.2, 'rub'); g.sd(-6, 10, .4, 1.2, 4.4, 'hole'); g.ex([-20, 2.8, 6, 2.8, 4, 4.8, -4, 5.4, -14, 5.4, -20, 4], 2, 'bak', { b: .5, h: [[-15, 3.2, 0, 3.2, -4, 4.6, -13, 4.6]] }); g.push(-12, -2.6); GRP.ak(g, 'bak'); g.pop(); }, tr: [-8, -2.8], bl: { n: 22, r: .85 }, mz: 'crown', hg: null, mg: { x: -27, y: -4.8, w: 2.5, d: 6.2, n: 17, c: 6, l: 1.6, m: 'bak' }, op: { x: -8, y: 6, base: (g) => g.rail(-13, -4, 5.3) }, fix: 1, si: SI.open(-14, 13, 5.4, 2.4), un: { x: 6, y: -2.2 }, la: { x: 6, y: 0, z: 2.2 }, am: [-26, .4], rw: 4.4 }));
-o('ar|HK G36', () => K.g36());
+o('ar|HK G36', () => g36b(K.g36()));
 o('ar|QBZ-97', () => qbz(K.bp({ L: 43, mx: -27, gx: -9, F: 17, h: 2, top: 'carry', ca: -26, cb: 10, bl: 30, m: 'pol', mg: { n: 13.5, c: 2.4, m: 'gun' }, rx: (g) => g.bx(-32, -22, -6.4, -4.8, 3.2, 'blk') }), { nato: 1 }), 'QBZ-95 with a STANAG magazine well');
 const acr = (x = {}) => K.mod({ u: x.c || 'tan', l: x.c || 'tan', f: 20, bl: 41, h: 3, sk: { k: 'scar', m: x.c || 'tan' }, ch: 5, ...x });
-o('ar|Remington ACR', () => acr());
+o('ar|Remington ACR', () => acrb(acr()));
 o('ar|M4A1 Block III', () => K.ar({ hl: 33, bl: 37, sk: { k: 'ctr' }, ps: 1, hm: 'tan', mz: 'prong' }));
 o('ar|FN SCAR-L', () => K.scar({ c: 'pol', f: 20, bl: 32, mg: { m: 'pol', w: 2.5, d: 6.6, n: 14, c: 1.8, l: .8, rib: 3 } }));
 o('ar|HK HK93A2 / HK33', () => K.hk({ bl: 41, hl: 21, mg: { n: 13, c: 2.4, l: .5, m: 'gun' } }));
@@ -56,13 +56,13 @@ const bren = (x = {}) => K.mod({ u: 'gun', l: 'pol', f: 20, bl: 38, h: 2.8, sk: 
 o('ar|CZ 805 BREN A2', () => bren());
 o('ar|STG44', () => K.hk({ L: 30, bl: 42, hl: 17, hg: 'smooth', hm: 'gun', hh: 2.6, ht: 1.8, mz: 'none', gm: 'gun', ub: -2.6, gp: { k: 'curve', m: 'wd' }, sk: { x: -30, y: -.4, f: (g, k) => { g.ex([k.x + .4, 2, k.x + .4, -2.8, k.x - 6, -3.4, k.x - 21, -9.6, k.x - 23, -9.6, k.x - 23.6, .8, k.x - 8, 1.4], 3.6, 'wd', { b: .9 }); g.bx(k.x - 24.4, k.x - 23.2, -9.6, .8, 3.6, 'gun'); } }, mg: { n: 21, c: 5.4, l: 1.2, m: 'gun', d: 6.6 } }));
 o('ar|AK-103', () => K.ak({ ...pk, mz: 'ak74', mg: { m: 'pol' } }));
-o('ar|FN FAL', () => K.fal());
+o('ar|FN FAL', () => fal(K.fal()));
 const scarH = () => K.scar({ c: 'tan', f: 22, bl: 40, big: 1, mz: 'a2', mg: { ...S762, m: 'tan', w: 2.8, d: 8.2, n: 10.5, c: 0, l: 0, rib: 3 } });
 o('ar|FN SCAR-H', () => scarH()); s('br|FN SCAR-H', 'ar|FN SCAR-H');
 o('ar|AK-47', () => K.ak());
 /* ================= battle rifles ================= */
 o('br|SIG MCX-SPEAR', () => mcx({ big: 1, hl: 31, bl: 33, m: 'tan', p: 'blk', mz: 'sup', mzo: { L: 18, R: 2.1, m: 'tan', k: 'mono' }, mg: { ...S762, m: 'pol' } }));
-o('br|ACR .450', () => acr({ c: 'gry', brr: 1.35, bl: 40, mz: 'big', mg: { w: 2.7, d: 6.4, n: 12, c: .4, l: .1, m: 'gun' } }), 'ACR in .450 Bushmaster');
+o('br|ACR .450', () => acrb(acr({ c: 'gry', brr: 1.35, bl: 40, mz: 'big', mg: { w: 2.7, d: 6.4, n: 12, c: .4, l: .1, m: 'gun' } }), { m: 'gry' }), 'ACR in .450 Bushmaster');
 o('br|CZ BREN 2 BR', () => bren({ u: 'tan', l: 'tan', f: 23, bl: 41, brr: 1.05, sk: { k: 'scar', m: 'tan' }, mg: S762, mz: 'brake' }));
 o('br|Beretta ARX200', () => K.mod({ u: 'blk', l: 'blk', f: 23, bl: 41, h: 3.4, w: 4, ub: 1, sr: 1, sk: { k: 'ctr', y: .2, m: 'blk' }, mz: 'prong', mg: S762 }));
 o('br|HCAR', () => K.ar({ big: 1.2, hl: 31, bl: 41, br: 1.2, hg: 'quad', sk: { k: 'ctr' }, mz: 'brake', mg: { w: 2.8, d: 8.6, n: 17, c: .4, l: .1, m: 'gun' }, xt: (g) => g.cx(29, 34, 1.1, 'blk', { y: -2.4 }) }));
@@ -75,7 +75,7 @@ o('smg|CMMG Four Six', () => K.ar({ hl: 22, bl: 25, sk: { k: 'pdw' }, mg: { w: 2
 const bizon = () => ({ ...spm([], K.ak({ noun: 1, nola: 1, hm: 'pol', hm2: 'pol', hl: 8, bl: 19, rod: 0, gb: 0, mz: 'cone', hg: 'none', gp: { m: 'pol' }, sk: { k: 'tri' }, mg: { x: -6, y: -4.4, f: (g, M) => { g.cx(-3, 21, 3.1, 'pol', { y: -1.4, s: 20 }); for (let i = 0; i < 7; i++) g.cx(-1 + i * 3, i * 3, 3.2, 'pol', { y: -1.4, s: 20 }); g.cx(20.9, 21.6, 2.4, 'gun', { y: -1.4 }).bx(-2.6, 2.6, -1.4, .8, 2.6, 'gun'); return -4.6; }, n: 6, w: 6, d: 6 }, xt: none })), helix: 1, piv: [15, -4.2], mq: 'under', lh: [9, -9, 0] });
 o('smg|Bizon (MWII)', bizon); s('smg|Bizon (BOCW)', 'smg|Bizon (MWII)'); s('smg|Bizon (MW19)', 'smg|Bizon (MWII)');
 const ump = (x = {}) => K.sub({ L: 28, h: 3, w: 4, m: 'pol', l: 'pol', hl: 13, bl: 15, br: 1.05, hw: 3.8, hh: 3, hg: 'smooth', v: 3, up: [-28, -1.8, 0, -1.8, 0, 2.2, -1, 3, -27, 3, -28, 1.6], lp: [-26, -1.6, -27.4, -4.6, -16, -5.4, -12, -5, -8.6, -5, -8.4, -8.8, -1.4, -8.8, -.4, -1.6], sk: { k: 'hk' }, mg: { w: 2.7, d: 4.8, n: 17, c: 0, l: 0, m: 'pol', y: -8, rib: 3 }, gp: { x: -16.4 }, ...x });
-o('smg|HK UMP45', () => ump()); o('smg|HK UMP9', () => ump({ mg: { w: 2.2, d: 4, n: 18, c: 1.6, l: .4, m: 'pol', y: -8, rib: 3 }, br: .9 }), 'same frame, curved 9 mm magazine');
+o('smg|HK UMP45', () => umpb(ump())); o('smg|HK UMP9', () => umpb(ump({ mg: { w: 2.2, d: 4, n: 18, c: 1.6, l: .4, m: 'pol', y: -8, rib: 3 }, br: .9 }), { nine: 1 }), 'same frame, curved 9 mm magazine');
 o('smg|Beretta PMX', () => K.sub({ L: 25, m: 'pol', l: 'pol', hl: 14, bl: 18, hw: 3.8, sk: { k: 'skel', m: 'pol' }, mg: { ...S9, m: 'pol' }, hg: 'smooth', hr: 0, v: 4 }));
 const apc = (x) => K.sub({ L: 23, m: 'blk', l: 'pol', hl: 12, bl: 17, h: 2.6, sk: { k: 'skel', m: 'blk' }, mz: 'prong', mg: { ...S9, m: 'gry' }, ...x });
 o('smg|B&T APC45', () => apc({ br: 1.1, mg: { w: 2.7, d: 4.6, n: 18, c: 0, l: 0, m: 'pol', rib: 3 } })); o('smg|B&T APC9', () => apc());
@@ -83,10 +83,10 @@ o('smg|LWRC SMG-45', () => K.ar({ hl: 17, bl: 21, br: 1.15, hg: 'ml', sk: { k: '
 o('smg|Kel-Tec P50', () => spm([], K.p50()));
 const vec = () => ({ minBl: 14, rc(g) { g.ex([-19, -1.6, 2, -1.6, 2, 3.4, -18, 3.4, -19, 2.4], 4, 'pol', { b: .5 }); g.rail(-18, 13, 3.6); g.ex([2, 1.6, 13, 1.6, 13, 3.4, 2, 3.4], 3.4, 'pol', { b: .4 }); g.ex([-5, -1.4, 4, 1.8, 11, 1.4, 11, -3.4, 2, -9.4, -5, -9.4], 3.8, 'pol', { b: .5 }); g.ex([-19, -1.4, -19.6, -3, -7, -4.6, -5, -3, -5, -1.4], 3.4, 'pol', { b: .4 }); g.sd(-7, -1, 0, 1.6, 4, 'hole').bx(-6.8, -1.2, .1, 1.5, 3.96, 'stl'); g.sd(6, 10, -2.4, .4, 3.8, 'blk').pin(-3, -4, .4, 3.8).pin(8, -3.6, .4, 3.8).pin(-17, -1.6, .4, 3.6); g.to('charge').bx(-4, -2.4, 2, 2.8, 1.6, 'gun', { z: -2.6 }).to('receiver'); }, tr: [-7.6, -4.2], bl: { n: 26, r: .95, y: -.6 }, mz: 'crown', hg: { f: none, n: 11, min: 8 }, mg: { x: -1.6, y: -8.8, w: 2.5, d: 4, n: 14, m: 'pol', rib: 3 }, gp: { x: -11.6, y: -4, k: 'ar', a: .12 }, sk: { x: -19, y: .6, k: 'skel', m: 'pol' }, op: { x: -7, y: 4.26 }, si: (g, S) => { const q = { ...S, hgN: 12 }; SI.flip(-15, 4.26)(g, q); S.eye = q.eye || S.eye; S.iron = q.iron; }, un: { x: 8, y: -4.4 }, la: { x: 8.6, y: 2.4, z: 1.8 }, am: [-4, .8], rw: 4 });
 o('smg|Vector (MWII)', () => vector(vec())); s('smg|Vector (MW19)', 'smg|Vector (MWII)');
-o('smg|Ingram MAC-10', () => K.mp({ L: 22, F: 4.6, h: 2.8, b: .2, gx: -9, gm: 'blk', bl: 11, br: 1.05, rail: 0, sk: { k: 'wire' }, mg: { w: 2.6, d: 4.4, n: 13 } }));
+o('smg|Ingram MAC-10', () => mac10(K.mp({ L: 22, F: 4.6, h: 2.8, b: .2, gx: -9, gm: 'blk', bl: 11, br: 1.05, rail: 0, sk: { k: 'wire' }, mg: { w: 2.6, d: 4.4, n: 13 } })));
 o('smg|OTs-9', () => K.kip());
 o('smg|LAPA SM Modelo 3', () => K.bp({ L: 30, mx: -21, gx: -6, F: 8, h: 2.4, w: 4.4, m: 'pol', b: .8, top: 'carry', ca: -18, cb: 5, bl: 14, mz: 'crown', mg: { ...S9, c: 0, d: 4, n: 17 } }));
-o('smg|Intratec TEC-9', () => K.mp({ L: 23, F: 1, gx: -16, h: 2, w: 3.6, m: 'blk', gm: 'pol', rail: 0, noun: 1, bl: 13, br: .8, sk: { k: 'none' }, bex: (g, n) => HG.shroud(g, Math.min(n - 1, 11), { r: 1.6 }), mg: { x: -5, y: -4, w: 2.2, d: 4, n: 17, m: 'gun', a: 0 }, rx: (g) => g.bx(-7.6, -2.4, -6, -1.6, 2.9, 'pol', { b: .3 }) }));
+o('smg|Intratec TEC-9', () => tec9(K.mp({ L: 23, F: 1, gx: -16, h: 2, w: 3.6, m: 'blk', gm: 'pol', rail: 0, noun: 1, bl: 13, br: .8, sk: { k: 'none' }, bex: (g, n) => HG.shroud(g, Math.min(n - 1, 11), { r: 1.6 }), mg: { x: -5, y: -4, w: 2.2, d: 4, n: 17, m: 'gun', a: 0 }, rx: (g) => g.bx(-7.6, -2.4, -6, -1.6, 2.9, 'pol', { b: .3 }) })));
 const uzi = () => K.uzi();
 o('smg|IMI Uzi (MW19)', uzi); s('smg|IMI Uzi (MWIII)', 'smg|IMI Uzi (MW19)');
 const mp5 = (x = {}) => K.mp5(x);
@@ -95,10 +95,10 @@ const uzipro = (x = {}) => K.mp({ L: 23, F: 8, gx: -9, h: 2.6, w: 4.4, m: 'pol',
 o('smg|IWI Uzi Pro', () => uzipro());
 o('smg|CMMG MkG', () => K.ar({ hl: 24, bl: 32, sk: { k: 'm4' }, mg: { w: 2.5, d: 4.2, n: 14, c: 0, l: .8, m: 'pol', rib: 3 }, m: 'gun', mz: 'a2' }));
 const evo = () => K.sub({ L: 26, m: 'pol', l: 'pol', hl: 17, bl: 20, h: 2.8, hw: 3.8, sk: { k: 'skel', m: 'pol' }, mg: { ...S9, m: 'gls', c: 1.6, l: .4 }, mz: 'crown', rx: (g) => g.sd(-22, -12, .4, 1.2, 3.6, 'hole') });
-o('smg|CZ EVO 3 (MWIII)', evo); s('smg|CZ EVO 3 (MW19)', 'smg|CZ EVO 3 (MWIII)'); s('smg|CZ EVO 3', 'smg|CZ EVO 3 (MWIII)');
+o('smg|CZ EVO 3 (MWIII)', () => evo3(evo())); s('smg|CZ EVO 3 (MW19)', 'smg|CZ EVO 3 (MWIII)'); s('smg|CZ EVO 3', 'smg|CZ EVO 3 (MWIII)');
 o('smg|Tavor 9mm', () => tavor(K.bp({ L: 43, mx: -28, gx: -11, F: 15, h: 2.8, w: 5, b: 1.2, guard: 1, bl: 18, m: 'pol', r0: -20, mg: { ...S9, c: 1 } }), { nine: 1, m: 'pol' }));
 const mp7 = () => K.mp({ L: 24, F: 13, gx: -11, h: 2.6, w: 4.2, m: 'pol', gm: 'pol', bl: 18, br: .75, mz: 'prong', sk: { k: 'pdw' }, noun: 1, lh: [7.2, -6, 0, 1], mg: { n: 11, d: 3.8 }, rx: (g) => { g.ex([5, -2.4, 9, -2.4, 8, -9, 5.4, -9], 2.8, 'pol', { b: .4 }); } });
-o('smg|HK MP7 (MWII)', mp7); s('smg|HK MP7 (MW19)', 'smg|HK MP7 (MWII)');
+o('smg|HK MP7 (MWII)', () => mp7b(mp7())); s('smg|HK MP7 (MW19)', 'smg|HK MP7 (MWII)');
 const p90 = (x = {}) => ({ spm: [], rh: [-14.2, -7.4], lh: [-5.6, -6.8, 0, 1], fixedStock: 1, minBl: 8, gripFixed: 1, rc(g) { /* one rounded shell with the thumb hole and the finger hole; the magazine lies on a flat upper */
   g.ex([-36.2, -1.4, -35.4, -.3, -4, -.1, 3.4, -.1, 6.4, -.9, 7.1, -2.4, 6.3, -4.8, 4.6, -6.8, 3.7, -9.2, 1.9, -10.6, -1.4, -11, -4.4, -10.7, -6.2, -9.6, -7.6, -9, -9.2, -9.7, -11.2, -10.6, -13.9, -10.8, -16.3, -9.9, -18.3, -8.7, -20.6, -8.7, -23, -9.4, -26, -9.7, -35.2, -9.6, -36.2, -8.6], 5.2, 'pol', { b: 1.45, h: [[-18.2, -4.9, -17.3, -6.7, -15.4, -8.2, -13.2, -8.7, -11.9, -7.6, -11.4, -5.8, -11.8, -4.5, -13.3, -4, -16.8, -4.1], [-8.3, -4.8, -8.3, -6.7, -7.4, -8.2, -5.6, -8.9, -3.2, -8.7, -1.2, -7.3, -.2, -5.5, -.7, -4.3, -2.5, -3.8, -7, -3.9]] }); g.bx(-37.4, -35.9, -9.2, -.9, 4.9, 'rub', { b: .5 });
   g.sd(-34.6, 4.6, -2.35, -2.25, 5.2, 'hole', .012).sd(-26.4, -26.3, -9.2, -2.3, 5.2, 'hole', .012); for (const [x, y] of [[-34, -1.3], [-20.6, -3.2], [4.4, -3.4], [-24.4, -7.8]]) g.cz(x, y, .45, 5.26, 'blk'); g.sd(-25.2, -22.4, -4.7, -3.3, 5.2, 'hole', .03);
@@ -106,7 +106,7 @@ const p90 = (x = {}) => ({ spm: [], rh: [-14.2, -7.4], lh: [-5.6, -6.8, 0, 1], f
 o('smg|FN P90 (MWII)', () => p90()); s('smg|FN P90 (MW19)', 'smg|FN P90 (MWII)');
 o('smg|AR-57', () => { const w = K.ar({ oy: 5.16, hl: 27, bl: 33, br: .75, ps: 1, mz: 'a2', mg: { x: 11.3, y: 1.7, f: (g) => { g.bx(-10.6, 10.9, 0, 2.5, 3.2, 'gry', { b: .5 }).bx(-11.1, -7.4, -.05, 2.75, 3.3, 'blk', { b: .4 }).bx(10, 11.1, -.05, 2.6, 3.3, 'blk', { b: .3 }); for (let x = -6; x < 9.5; x += 3.2) g.sd(x, x + .25, .3, 2.1, 3.2, 'blk', .03); return 2; }, n: 5 }, xt: (g) => { /* receiver bridge with its own rail, sloped nose ahead of the magazine */ g.ex([-19.6, 2.2, -.1, 2.2, -.1, 4.2, -.6, 4.6, -18.6, 4.6, -19.6, 3.6], 2.7, 'blk', { b: .3 }).sd(-17, -2, 3.1, 3.7, 2.7, 'blk', .12); g.rail(-19, -.6, 4.5); g.sd(-6.2, -1.6, -7, -3.4, 3, 'blk', .14); } }); w.hg = { ...w.hg, m: 'blk', f: (g, n) => { g.ex([.1, -2.9, n - .6, -2.9, n, -2.2, n, .9, n - 3, 4.3, n - 4.5, 4.6, n - 4.6, 1.6, .1, 1.6], 3.9, 'blk', { b: .35 }); for (const s of [1, -1]) g.bx(.6, n - 4.8, 1.5, 2.1, .3, 'blk', { z: s * 1.85, b: .06 }); g.rail(.8, n - 1, -2.9, 'blk', 1).rail(1, n - 3, -.7, 'blk', 2, 1.9); g.sd(n - 3.4, n - 1.2, 1.9, 3, 3.9, 'hole', .02); } }; w.sk = { x: -20, y: 0, tube: 1, f: (g, k) => { const x = k.x; g.cx(x - 4, x + .4, 1.4, 'blk', { y: .1 }).ex([x - 2.6, 1.9, x - 14.4, 1.5, x - 14.4, -1.2, x - 2.6, -1.7], 2.9, 'pol', { b: .5 }).sd(x - 12.6, x - 4.4, -.5, .7, 2.9, 'blk', .12).cz(x - 13.4, .1, .5, 3.1, 'gun'); g.ex([x - 14, 1.9, x - 17.4, 2.7, x - 19.4, 2.7, x - 19.6, -8.4, x - 18, -8.6, x - 16.8, -4.8, x - 14, -1.7], 3.1, 'pol', { b: .6 }).bx(x - 20.4, x - 19.3, -8.8, 2.9, 3.3, 'rub', { b: .3 }).cz(x - 17.8, -1.2, .8, 3.2, 'blk'); } }; w.op.x = -11; w.mg.a = 0; return spm([], w); });
 o('smg|SIG Sauer MPX', () => K.ar({ hl: 17, bl: 20, ps: 1, sk: { k: 'skel', tube: 0 }, mg: { ...S9, m: 'pol', c: 1.4 }, ux: 9, xt: (g) => g.bx(-21.4, -20, -2.4, 2.4, 3, 'blk') }));
-o('smg|B&T MP9-N', () => K.mp({ L: 22, F: 7, gx: -9, h: 2.4, w: 3.8, m: 'pol', gm: 'pol', bl: 11, mz: 'prong', sk: { k: 'skel', m: 'pol' }, noun: 1, lh: [3.4, -5.4, 0, 1], mg: { n: 11, m: 'gls' }, rx: (g) => g.ex([2, -2.2, 5, -2.2, 4.2, -7.6, 2.4, -7.6], 2.6, 'pol', { b: .4 }) }));
+o('smg|B&T MP9-N', () => mp9(K.mp({ L: 22, F: 7, gx: -9, h: 2.4, w: 3.8, m: 'pol', gm: 'pol', bl: 11, mz: 'prong', sk: { k: 'skel', m: 'pol' }, noun: 1, lh: [3.4, -5.4, 0, 1], mg: { n: 11, m: 'gls' }, rx: (g) => g.ex([2, -2.2, 5, -2.2, 4.2, -7.6, 2.4, -7.6], 2.6, 'pol', { b: .4 }) })));
 o('smg|PP-19 Vityaz', () => K.ak({ hm: 'pol', hm2: 'pol', hl: 15, bl: 24, gb: 0, rod: 0, mz: 'cone', gp: { m: 'pol' }, sk: { k: 'tri' }, mg: { ...S9, m: 'pol', n: 19, c: 1.8, l: .3 }, xt: (g) => g.bx(-9.4, -3, -5.4, -3.6, 2.9, 'blk') }));
 o('smg|Steyr AUG A3', () => aug(K.aug({ m: 'pol', bl: 26, mg: { ...S9, m: 'gun', c: 0, n: 17 } }), { m: 'pol', nine: 1 }), '9 mm conversion of the AUG A3');
 /* ================= machine guns ================= */
@@ -122,7 +122,7 @@ o('lmg|MG 34', () => K.belt({ L: 34, bl: 60, br: .9, hl: 50, hf: (g, n) => HG.sh
 o('lmg|FN Minimi / M249', () => K.belt({ L: 33, bl: 46, br: 1, hl: 20, hg: 'smooth', m: 'blk', ch: 1, gt: -2.3, mz: 'a2', mg: { m: 'od', n: 11, w: 6, d: 13 }, sk: { k: 'a2' } }));
 o('lmg|QBZ-97 LSW', () => qbz(K.bp({ L: 43, mx: -27, gx: -9, F: 17, h: 2, top: 'carry', ca: -26, cb: 10, bl: 47, br: 1, m: 'pol', mg: { k: 'drum', r: 6.6, d: 6.2 }, bex: (g) => bipod(g, 30, -1, 19) })));
 const mg36 = () => K.g36({ hl: 27, bl: 48, br: 1.1, mg: { k: 'twin', d: 6.4, w: 2.6, m: 'gry' }, xt: (g) => bipod(g, 26, -2, 19) });
-o('lmg|HK MG36 (MWIII)', mg36); s('lmg|HK MG36 (MW19)', 'lmg|HK MG36 (MWIII)');
+o('lmg|HK MG36 (MWIII)', () => g36b(mg36())); s('lmg|HK MG36 (MW19)', 'lmg|HK MG36 (MWIII)');
 const rpk = (x = {}) => K.ak({ hl: 17, bl: 59, br: 1, rod: 0, mz: 'crown', hm: 'wd', sk: { f: (g, k) => STK.club(g, { x: k.x + 1, y: 1, m: k.m }), m: 'wd' }, mg: { m: 'gun', n: 25, c: 10, l: 2.2 }, gp: { m: 'bak' }, ...x, xt: (g, S, bl) => bipod(g, Math.min(48, bl - 6), -.8, 21) });
 o('lmg|RPK', () => rpk());
 o('lmg|Steyr AUG HBAR', () => aug(K.aug({ m: 'od', a1: 1, bl: 48, br: 1.1, bi: 1, mg: { n: 18, c: 4.4, m: 'gry' } }), { a1: 1 }));
@@ -141,7 +141,7 @@ o('mk|Mauser Kar98k', () => K.bolt({ bl: 60, hl: 47, bands: [.55, .93], mb: -3.8
 o('mk|Remington 700', () => K.bolt({ bl: 58, hl: 26, top: 0, bands: [], m: 'pol', mb: -3.4, scope: 1 }), 'synthetic stock'); o('sn|Remington 700', () => K.bolt({ bl: 62, hl: 26, top: 0, bands: [], m: 'wd', mb: -3.4, scope: 1 }), 'wooden stock');
 const sr25 = () => K.ar({ big: 1, hg: 'quad', hl: 32, bl: 51, br: 1.05, sk: { k: 'a2' }, mg: { ...S762, m: 'gun' }, sc1: SCP.d, mz: 'a2' });
 o('mk|KAC SR-25 (BO6)', sr25); s('mk|KAC SR-25 (MWII)', 'mk|KAC SR-25 (BO6)');
-o('mk|ACR DMR', () => acr({ c: 'blk', bl: 51, f: 26, sc1: SCP.d, sk: { k: 'prec', m: 'blk' }, mz: 'brake' }));
+o('mk|ACR DMR', () => acrb(acr({ c: 'blk', bl: 51, f: 26, sc1: SCP.d, sk: { k: 'prec', m: 'blk' }, mz: 'brake' }), { m: 'blk' }));
 o('mk|CZ BREN 2 DMR', () => bren({ u: 'tan', l: 'tan', f: 26, bl: 51, brr: 1.05, sk: { k: 'prec', m: 'tan' }, sc1: SCP.d, mg: S762, mz: 'brake' }));
 o('mk|SIG Sauer 716', () => K.ar({ big: 1, hl: 32, bl: 41, br: 1.05, sk: { k: 'ctr' }, mg: S762, mz: 'prong', gp: { m: 'pol' } }));
 o('mk|Mk 14 EBR', () => ({ rc(g) { g.ex([-23, -1.6, 0, -1.6, 0, 2, -22, 2.2, -23, 1], 2.8, 'gun', { b: .4 }); g.ex([-24, -3.4, 0, -3.4, 0, -.4, -24, -.2], 4, 'blk', { b: .4 }); g.sd(-13, -5, .2, 1.6, 2.8, 'hole').cx(-14, -5, .8, 'stl', { y: .8 }); g.ex([-22, -3.2, -9.6, -3.2, -9.6, -4.8, -22, -5], 3, 'blk', { b: .3 }); g.rail(-20, -1, 2.3); g.bx(-5.4, -4.4, .6, 1.4, 5, 'stl', { z: .9 }); }, tr: [-15, -4.6], bl: { n: 51, r: .9, ex: (g, n) => g.cx(0, 32, .85, 'gun', { y: -1.9 }) }, mz: 'prong', hg: { f: HG.quad, n: 24, y: -.6, min: 14 }, mg: { x: -5.6, y: -4, ...S762, m: 'gun' }, gp: { x: -18.6, y: -4.6, k: 'ar' }, sk: { x: -24, y: -1, k: 'ctr', tube: 1 }, op: { x: -9, y: 3.06, d: SCP.d, e: SE }, si: null, un: { x: 13, y: -3.6 }, la: { x: 15, y: -.6, z: 2.6 }, am: [-9, .9], rw: 2.8 }));
