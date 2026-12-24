@@ -19,7 +19,7 @@ export function kinds(w) {
   if (w.kind === 'melee' || ['em', 'air', 'str'].includes(m.op)) return (w.JK = o); if (['rocket', 'tube'].includes(m.op)) return (w.JK = { trig: 1 }); if (m.op === 'rev' || m.op === 'brk' || m.op === 'turn') return (w.JK = caseless ? o : { dud: 1 });
   if (w.kind === 'belt') { o.belt = w.s.hatch ? 3 : 0; if (w.P.charge || w.P.bolt) o.dud = 1; if (!o.belt) delete o.belt; return (w.JK = o); }
   o.dud = 1; if (auto && (w.P.charge || w.P.bolt || w.P.slide)) { if (!caseless && !w.s.noport) o.stove = 2; if (mag) { o.feed = m.bolt === 'open' ? 2.4 : 1.6; if (m.bolt === 'closed') o.seat = .8; } if (m.bolt === 'closed') o.batt = m.op === 'di' || m.op === 'blow' ? 1.2 : .7; }
-  if ((m.op === 'pump' || m.op === 'lever') && w.kind === 'shells' && w.feed !== 'cyl') o.lift = 1.6; if (m.op === 'bolt' || m.op === 'pump' || m.op === 'lever') { delete o.stove; }
+  if ((m.op === 'pump' || m.op === 'lever') && w.kind === 'shells' && w.feed !== 'cyl' && w.feed !== 'twin') o.lift = 1.6; if (m.op === 'bolt' || m.op === 'pump' || m.op === 'lever') { delete o.stove; }
   return (w.JK = o);
 }
 /* some designs are known to shrug things off, others are touchy; magazines, heat and special rounds add to it. 1 = ordinary */

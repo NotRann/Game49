@@ -93,6 +93,7 @@ mk|Obrez=T b L/.96
 sn|AI AWS=M b m a/1.15
 sn|SFG 50=M L b/1.1
 lmg|MCR STANAG=R m g h/1.1
+lmg|M249 STANAG=L m e g/1.18
 ar|Stoner 63A=L c R m/1.06
 sn|R700 Chassis=b m a L/1.12
 mk|Mosin AA9130=b m T/1.08

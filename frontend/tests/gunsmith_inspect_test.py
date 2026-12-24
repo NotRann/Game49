@@ -1,4 +1,4 @@
-"""Weapon inspection: all 436 entries played frame by frame in the real range (hands, moving parts, visible rounds, return to ready), interruptions, attachments, studio on desktop and phones. Emulated Chromium, software renderer."""
+"""Weapon inspection: all 443 entries played frame by frame in the real range (hands, moving parts, visible rounds, return to ready), interruptions, attachments, studio on desktop and phones. Emulated Chromium, software renderer."""
 import json,sys
 from playwright.sync_api import sync_playwright
 n=bad=0
@@ -25,7 +25,7 @@ with sync_playwright() as p:
     pg.evaluate("PCM.arsenal._view().setAuto(false)")
     for i in range(0,len(ids),12): R.update(pg.evaluate(ALL,ids[i:i+12]))
     json.dump(R,open('frontend/tests/out_inspect.json','w'))
-    E={k:v['e'] for k,v in R.items() if v['e']};ck(f'{len(R)} weapons: inspection starts, moves the right parts, ends in ready, ammo unchanged, rounds match the counter',len(R)==436 and not E,(len(E),list(E.items())[:16]))
+    E={k:v['e'] for k,v in R.items() if v['e']};ck(f'{len(R)} weapons: inspection starts, moves the right parts, ends in ready, ammo unchanged, rounds match the counter',len(R)==443 and not E,(len(E),list(E.items())[:16]))
     F={};[F.setdefault(v['fp'],[]).append(k) for k,v in R.items()];D=[x for x in F.values() if len(x)>1];ck('every weapon has its own movement',not D,(len(F),D[:6]));Q={};[Q.setdefault(k.split('|')[0]+v['seq'],[]).append(k) for k,v in R.items()];ck('no two weapons of a class share an order of steps',max(map(len,Q.values()))==1,[x for x in Q.values() if len(x)>1])
     ck('lengths are deliberate, not instant and not endless',all(2.2<v['D']<14 for v in R.values()),(min(v['D'] for v in R.values()),max(v['D'] for v in R.values())))
     # attachments change what is shown; a long build still ends cleanly

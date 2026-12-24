@@ -20,6 +20,8 @@ A conversion is a complete weapon row: statistics, ammunition, model, iron sight
 | IMI Uzi (MW19) | Mini Uzi | โครงปืนสั้น, ลำกล้องสั้น, ลูกเลื่อนเบา ยิงเร็วขึ้น | 9x19 | 24 / 950 / 32 / 15 m / 1.8 s |
 | FN SCAR-H | FN Mk 20 SSR | ลำกล้อง 20 นิ้ว, โครงบนยาว, พานท้ายปรับแก้ม, กล้องและขาทราย, ยิงทีละนัด | 7.62x51 | 55 / 360 / 20 / 48 m / 2.7 s |
 
+Conversions that change how the weapon is fed (belt, tube or fixed magazine to detachable magazine), with every magazine size: `GUNSMITH_FEED_CONVERSIONS.md`.
+
 Statistics are game balance derived from the base weapon, not measured values. Conversions unlock together with their base.
 
 ## Platform map
@@ -47,5 +49,5 @@ A: the same platform, already in the game as its own weapon (kept, so no save ch
 - Existing separate weapons of one platform are shown in the slot as information, they are not merged.
 - Weapon experience belongs to the character, as before, not to a platform.
 - Classification comes from general knowledge of these firearms, no manufacturer documents were consulted.
-- Ruger 10/22, SIG P320, AEK and Remington 700 have no conversions yet. AEK-973S and 10/22 wait for the new-weapon batches.
+- Ruger 10/22, SIG P320 and AEK have no conversions yet. AEK-973S and 10/22 wait for the new-weapon batches.
 - Realism and Operations are seen from above or the side: they use the statistics, ammunition and fire modes of a conversion, there is no separate third-person model.
