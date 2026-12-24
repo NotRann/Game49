@@ -150,7 +150,7 @@ function ak(w) {
       if (u < t.off) { const h = cl(hand(u), 0, 1); A.lh = knock && u < t.sw ? ['bag2', h] : ['magg', h, k.kick > 1.1 && u > t.seat - .012 && u < t.seat + .03 ? .001 : 0]; A.arc = Math.sin(Math.PI * h); }
       else { const v = pul(u, t.off + .002, t.on, t.go + .03, t.home), ch = drive(u, t.on + .006, t.back, t.go, .017); if (k.ch === 'right') { A.rh = ['charge', v]; A.lh = ['magg', pul(u, 0, .01, t.go + .03, t.home + .03)]; } else { A.lh = ['charge', v]; if (u < t.on) A.lfrom = 'magg'; A.lp = 'hook'; A.lq = k.ch === 'under' ? 'uhook' : 'over'; } A.bolt = ch; A.charge = ch; if (u >= t.go) { A.hold = 1.05 + .12 * seg(u, t.go, t.go + .03); A.relax = 1; } A[k.ch === 'right' ? 'arcr' : 'arc'] = (k.ch === 'under' ? .9 : .3) * Math.sin(Math.PI * v); }
     };
-    f.far = Array.from(mag(t.sw)); f.t = t; f.p = p; f.fam = fam; f.k = k;
+    f.far = Array.from(mag(t.sw)); f.t = t; f.p = p; f.fam = fam; f.k = k; f.q0 = knock ? t.hit + .05 : t.sw;
     f.ev = (x) => (knock ? [[.004, () => x.stay()], [t.sw - .03, () => x.snd.play('cloth')], [t.sw, () => x.nm()], [t.hit, () => { x.snd.play('mode'); x.snd.play('out'); x.kick(.06, .14); }], [t.hit + .016, () => x.letgo({ v: [-.35, -.35, -.85], w: [-7, 1.2, -1.5] })]] : [[t.rel - .012, () => x.snd.play('mode')], [t.rel + .02, () => x.snd.play('out')], ...(k.out === 'toss' ? [[t.out + .012, () => { x.letgo({ v: [-1.15, -.1, -.25], w: [2.2, 3, 5] }); x.snd.play('cloth'); }]] : [[t.out + .05, () => x.snd.play('cloth')]]), [t.sw, () => x.nm()]]).concat([[t.hook, () => x.snd.play('shell')], [t.seat, () => { x.snd.play('in'); x.kick(.12, .2); x.fill(); }], [t.on + .02, () => x.snd.play('back')], [t.go + .015, () => { x.snd.play('fwd'); x.shut(); x.kick(-.26, -.25); }], [t.home - .02, () => x.snd.play('cloth')]]);
     return f;
   });
@@ -196,4 +196,12 @@ export const BOLT = {
   pull: (x) => [[.112, () => { x.snd.play('back'); x.kick(.1); }], [.132, () => x.snd.play('mode')]], slap: (x) => [[.748, () => { x.snd.play('fwd'); x.shut(); x.kick(-.2, -.3); }]], thumb: (x) => [[.775, () => { x.snd.play('fwd'); x.shut(); x.kick(-.16, -.25); }]],
   rack: (x) => [[.783, () => { x.snd.play('back'); x.kick(.06); }], [.81, () => { x.snd.play('fwd'); x.shut(); x.kick(-.16); }]], charge: (x) => [[.766, () => { x.snd.play('back'); x.kick(.12, .1); }], [.802, () => { x.snd.play('fwd'); x.shut(); x.kick(-.2); }]] };
 const A0 = () => ({ px: 0, py: 0, pz: 0, rx: 0, ry: 0, rz: 0, rth: 0 }), six = (A) => [A.px, A.py, A.pz, A.rx, A.ry, A.rz];
+/* empty weapon: the fresh magazine goes in quickly, in one move (from a = it comes into view, to b = it is home, in 55% of the time), and what is saved is spent on the bolt, handle or slide that follows.
+   The clip keeps its length and every key keeps its order. Returns the retimed clip and the function that moves an event with it */
+export function brisk(f, a, b, d) {
+  /* never longer than .7 s, however slow the weapon is; on the slow ones part of the saved time goes to taking the old magazine out */
+  const r = Math.min(.55, .7 / ((b - a) * d)), saved = (b - a) * (1 - r), a1 = a + (d > 3.4 ? .45 * saved : 0), c = a1 + (b - a) * r, K = [[0, 0], [a, a1], [b, c], [1, 1]];
+  const go = (x, i, o) => { let k = 0; while (k < 2 && x > K[k + 1][i]) k++; const p = K[k], q = K[k + 1]; return p[o] + (x - p[i]) * (q[o] - p[o]) / (q[i] - p[i]); }, to = (x) => go(x, 1, 0), at = (u) => go(u, 0, 1), g = Object.assign((u, A) => f(to(u), A), f);
+  if (f.t) { g.t = {}; for (const k in f.t) g.t[k] = at(f.t[k]); } g.brisk = [a1, c]; return { f: g, at };
+}
 export const CLIPS = { rifle, pistol, shells, twinTop, belt, ak, fast };

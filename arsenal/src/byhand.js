@@ -60,9 +60,10 @@ export function launcher6(w, o) {
 }
 /* ---------- rocket: brought up from the bag, tail into the tube, turned until its pin drops into the notch ---------- */
 export function rocket(w) {
-  const S = cl(w.rl / 3.6, .85, 1.2), D = 3.5 * S, s = (x) => x * S / D, L = [-.02, .02, .2, .2, .42, -.1], path = curve([[0, [0, 0, 0, 0, 0, 0]], [s(.5), L], [s(1.75), L.map((q, i) => q + [0, .006, 0, .02, .01, 0][i])], [s(2.36), L], [s(2.44), L.map((q, i) => q + [0, -.004, .016, -.03, 0, 0][i])], [s(2.75), L], [1, [0, 0, 0, 0, 0, 0]]]);
-  const mv = curve([[0, [2, -52, -34, 0, .5, .9]], [s(.75), [2, -52, -34, 0, .5, .9]], [s(1.35), [28, -9, -7, 0, .14, .16]], [s(1.62), [26.4, 0, 0, 0, 0, 0]], [s(1.75), [25, 0, 0, 0, 0, 0]], [s(2.4), [.8, 0, 0, 0, 0, 0]], [s(2.66), [.8, 0, 0, 0, 0, 0]], [s(2.72), [0, 0, 0, 0, 0, 0]], [1, [0, 0, 0, 0, 0, 0]]]);
-  const f = (u, A) => { pose(A, path(u)); A.rk = mv(u); A.rspin = -.7 * (1 - seg(u, s(2.44), s(2.66))); A.lh = ['rk', u < s(.7) ? seg(u, s(.08), s(.55)) : 1 - seg(u, s(2.8), s(3.3))]; A.lp = 'cup'; A.lq = 'under'; A.wig = 0; };
+  const S = cl(w.rl / 3.6, .85, 1.2), D = 3.5 * S, s = (x) => x * S / D, L = [.05, -.01, .42, .3, .72, -.12], path = curve([[0, [0, 0, 0, 0, 0, 0]], [s(.5), L], [s(1.75), L.map((q, i) => q + [0, .006, 0, .02, .01, 0][i])], [s(2.36), L], [s(2.44), L.map((q, i) => q + [0, -.004, .016, -.03, 0, 0][i])], [s(2.75), L], [1, [0, 0, 0, 0, 0, 0]]]);
+  /* the whole round is 97 cm long and 56 of it go into the tube. It is brought up tail first, held at the motor; as it slides in, the hand runs forward to the warhead and gives the last push, turn and click there */
+  const O = [66, -46, -30, 0, .3, .5], mv = curve([[0, O], [s(.75), O], [s(1.3), [64, -9, -6, 0, .06, .1]], [s(1.55), [60, 0, 0, 0, 0, 0]], [s(1.66), [58, 0, 0, 0, 0, 0]], [s(2.34), [.8, 0, 0, 0, 0, 0]], [s(2.66), [.8, 0, 0, 0, 0, 0]], [s(2.72), [0, 0, 0, 0, 0, 0]], [1, [0, 0, 0, 0, 0, 0]]]);
+  const f = (u, A) => { pose(A, path(u)); A.rk = mv(u); A.rspin = -.7 * (1 - seg(u, s(2.44), s(2.66))); A.rkx = 14 + 25 * seg(u, s(1.72), s(2.3)); A.lh = ['rk', u < s(.7) ? seg(u, s(.08), s(.55)) : 1 - seg(u, s(2.8), s(3.3))]; A.lp = 'cup'; A.lq = 'under'; A.wig = 0; };
   f.T = D; f.keys = [[s(.6), 'cloth'], [s(.74), 'show'], [s(1.64), 'latch'], [s(2.36), 'in'], [s(2.7), 'load'], [s(2.72), 'latch']]; return f;
 }
 /* ---------- crossbow: string drawn to the catch, bolt laid in the groove and slid back against it ---------- */
