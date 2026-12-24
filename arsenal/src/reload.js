@@ -14,11 +14,21 @@ const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h =
 /* weight class: how quickly the weapon answers the hands (1 = light pistol) and how far it dips */
 export const MASS = { hg: 1, smg: .84, ar: .72, br: .64, mk: .62, sg: .66, lmg: .44, sn: .5, ln: .45, me: 1 };
 const ROCK = /AK|AEK|RPK|Dragunov|Vityaz|Bizon|Saiga|Vepr|Galil|M14|MK14|Kastov|KRS|Groza|AN-94|Val|Vikhr|FN FAL|STG|TKB|Sokol|PU-21|CETME|HK91|HK93|G3|FG 42|M1 |Valmet|SVD|ShAK|RK-9|Type 88|SVU|VSS|FALO|SA58|\|M21$|QBU/, SLAP = /HK91|HK93|MP5|G3\b|Lachmann|RAPP|CETME|MP-5/, CATCH = /M4|M16|AR-|MCX|HK433|HK416|ACR|SCAR|Colt|Honey|CMMG|MPX|LWRC|Peacekeeper|MK35|716|SR-25|M13|FTAC Recon|XMR|HCAR|Osprey|BREN|ARX|TR-76|EGRT|Axion|BAL|Hyeon|VX|Squall|MXR|M8A1|SWAT|SG 55|AUG|AK-12K|C8A3|\|C25$|M231|LSV M|M27 IAR|M38A7|M110A1|GDMR|Daewoo|HAMR|EF88|SA58|SCX/;
+/* what lets the magazine go, and which finger works it:
+   lever   catch between magazine and trigger guard, rocked (Kalashnikov pattern, part `magcatch`): left thumb
+   paddle  flat lever behind the magazine, pushed toward it (HK, FAL, M14, most magazine-fed bolt rifles): left thumb
+   rear    bullpup: catch at the magazine behind the grip, reached only by the hand that takes the magazine
+   button  on the right of the receiver above the trigger: right index finger
+   thumb   pistol button behind the trigger: right thumb        heel   catch at the bottom of the grip: left thumb
+   Guns whose control is not known to us follow their magazine well and are listed as such in GUNSMITH_MAGAZINE_RELEASE.md */
+const PADDLE = /MP5|HK9|HK33|G3\b|CETME M|Lachmann|RAPP|UMP|PDC-45|G36|PL8|MG36|FN FAL|FALO|SA58|\|M14$|\|M21$|Mk 14|Dragunov|SVU|Vityaz|Type 63|QBU|Bizon|Barrett|XM109|GM6|PPSh|M3A1|RAMA|WA2000|BAR$|Uzi Pro x/, SURE = /M4|M16|MK18|MK12|C7A2|C8A3|HK4|MCX|SR-25|M110|M28|716|SCAR|ACR|K2$|K1A|MPX|MP7|LWRC|CMMG|HAMR|M27|LSV|Colt|M231|AR-|EVO|APC|Vector|SG 55/;
+export function release(w) { if (w.RT) return w.RT; const s = w.s, m = w.D.mb || {}; return (w.RT = s.pistol ? (HEEL.test(w.id) ? 'heel' : 'thumb') : w.P.magcatch || s.mc ? 'lever' : m.x != null && m.x < w.tr[0] - 5.5 ? 'rear' : PADDLE.test(w.id) || s.man === 'bolt' ? 'paddle' : 'button'); }
+export const known = (w) => { const k = release(w); return k !== 'button' || SURE.test(w.id); };
 export function profile(w) {
   if (w.RP) return w.RP; const id = w.id, s = w.s, h = hash(id), r = (k) => ((h >>> (k * 5)) & 31) / 31 - .5, mb = w.D.mb || {}, big = ['drum', 'twin'].includes(mb.k), m = MASS[w.cls] || .7;
   const rock = !s.pistol && !w.top && !w.side && !big && ROCK.test(id), slap = !s.pistol && SLAP.test(id) && !!w.P.charge, hold = !!w.hold0, nohandle = !s.pistol && !s.mc && !w.P.charge && (!w.P.bolt || (s.am || [-8])[0] < -20), bolt = s.man === 'bolt' ? 'man' : nohandle ? 'catch' : s.pistol ? (r(1) > .12 || !hold ? 'rack' : 'thumb') : slap ? 'slap' : hold && CATCH.test(id) ? 'catch' : hold && r(2) > .1 ? 'catch' : 'charge';
   /* a heavy or large magazine is always carried out by hand; a light empty one is let fall */
-  const drop = !big && !rock && !w.top && !w.side && (mb.n || 14) < 26, long = Math.min(1, (w.len || 70) / 110);
+  const drop = !big && !rock && !w.top && !w.side && (mb.n || 14) < 26 && (s.pistol ? release(w) !== 'heel' : release(w) === 'button'), long = Math.min(1, (w.len || 70) / 110);
   return (w.RP = { rock, slap, bolt, drop, big, m, roll: 1 + r(0) * .28, pitch: 1 + r(3) * .4, yaw: r(4) * .1, t: r(5) * .03, tap: !big && r(1) < -.12, long, key: h.toString(36).slice(0, 5) });
 }
 const put = (A, c) => { A.px += c[0]; A.py += c[1]; A.pz += c[2]; A.rx += c[3]; A.ry += c[4]; A.rz += c[5]; };
@@ -28,7 +38,7 @@ const memo = new WeakMap(), get = (w, k, f) => { let o = memo.get(w); if (!o) me
 const UPR = [-.02, 0, -.1, .95, .25, -1.1]; export const upright = (w, E, fr) => !E && fr === 'keep' && w.cls === 'sn' && !w.top && !w.side;
 function rifle(w, E, fr) { /* fr: 'keep' = the old magazine is carried away by hand, 'drop' = it is let go */
   return get(w, 'rf' + E + (fr || ''), () => {
-    const p = profile(w), R = p.roll, Q = p.pitch, Y = p.yaw, dn = .02 + .03 * (1 - p.m), end = E ? (p.bolt === 'charge' ? .82 : .85) : 1, T = (x) => x * end, free = fr === 'keep' ? false : fr === 'drop' ? p.drop : E && p.drop, toss = fr === 'drop' && !free, up9 = upright(w, E, fr);
+    const RK = release(w), p = profile(w), R = p.roll, Q = p.pitch, Y = p.yaw, dn = .02 + .03 * (1 - p.m), end = E ? (p.bolt === 'charge' ? .82 : .85) : 1, T = (x) => x * end, free = fr === 'keep' ? false : fr === 'drop' ? p.drop : E && p.drop, toss = fr === 'drop' && !free, up9 = upright(w, E, fr);
     /* times of the magazine work, as shares of the clip */
     const t = free ? { g: .02, rel: T(.13), out: T(.2), sw: T(.27), al: T(.55), seat: T(.68), off: T(.74), back: T(.92) } : { g: T(.03), rel: T(.17), out: T(.27), sw: T(.42), al: T(.62), seat: T(.725), off: T(.78), back: T(.94) };
     if (p.slap && E) Object.assign(t, free ? { rel: .205, out: .25, sw: .315, al: .5, seat: .605, off: .64 } : { rel: .215, out: .28, sw: .4, al: .54, seat: .625, off: .655 });
@@ -48,7 +58,7 @@ function rifle(w, E, fr) { /* fr: 'keep' = the old magazine is carried away by h
     const G = free ? [[t.g, 0], [T(.16), 1], [t.off, 1], [t.back, 0]] : [[t.g, 0], [T(.135), 1], [t.off, 1], [t.back, 0]], hand = curve([[-.1, 0], ...G, [1.1, 0]]);
     const f = (u, A) => {
       put(A, pose(u)); A.mv = mag(u); A.rock2 = p.rock; A.mhide = free && u > t.rel && u < t.sw || toss && u > t.out + .02 && u < t.sw; const h = cl(hand(u), 0, 1); if (h > .001) A.lh = free && u < t.sw ? ['bag2', h] : ['magg', h, u > t.seat - T(.03) && p.tap ? seg(u, t.seat - T(.03), t.seat) : 0]; A.arc = Math.sin(Math.PI * h);
-      if (free) A.rth = pul(u, t.rel - .05, t.rel - .01, t.rel + .03, t.rel + .1);
+      A.rel = pul(u, t.rel - .05, t.rel - .008, t.rel + .03, t.rel + .09); if (p.rock || w.s.mc) A.catch = A.rel; if (RK === 'button') A.rix = pul(u, t.rel - .1, t.rel - .02, t.rel + .03, t.rel + .1); else A.lth = pul(u, t.rel - .09, t.rel - .015, t.rel + .02, t.rel + .07);
       if (E) {
         if (p.slap) { /* hand to the handle, back, up into the notch · … · palm comes down, the handle is knocked out of the notch and flies forward alone */
           A.cup = seg(u, .118, .135) * (1 - seg(u, .729, .737)); A.charge = u < .5 ? seg(u, .075, .115) : u < .735 ? 1 : drive(u, 0, .001, .735, .018); A.bolt = A.charge;
@@ -72,7 +82,7 @@ function pistol(w, E, fr) {
     const pose = curve([[0, z], [T(.03), [0, -.004, 0, -.03, 0, .02]], k(t.rel, [0, 0, 0, .04, 0, 0]), k(t.rel + T(.05), free ? [.004, .014, 0, .16, -.1, -.16] : [0, -.008, 0, -.04, .02, 0]), k(t.sw, [-.004, .002, 0, .06, 0, .02]), k(t.al, [0, -.002, 0, .02, .03, -.02]), k(t.seat - T(.02), [0, -.008, 0, -.03, .02, 0]), k(t.seat + T(.015), [0, .016, 0, .07, 0, .02]), k(t.seat + T(.07), [0, 0, 0, 0, 0, 0])].concat(!E ? [[T(.93), [0, .003, 0, .02, .01, -.02]], [T(.97), [0, -.003, 0, -.015, 0, .008]], [1, z]] : p.bolt === 'thumb' ? [[.765, [-.03, .066, .01, .18, .16, -.18]], [.795, [-.026, .036, -.006, .08, .13, -.13]], [.92, [0, .002, 0, .01, .01, 0]], [1, z]] : [[.72, [-.04, .062, -.03, .1, .3, -.34]], [.785, [-.036, .06, .006, .16, .32, -.38]], [.815, [-.038, .062, -.04, .05, .28, -.3]], [.94, [0, .003, 0, .01, .01, 0]], [1, z]]));
     const far = [24, -9, -12], up = (w.D.mb && w.D.mb.up) || 9, mag = curve((free ? [[0, z], [t.sw - .001, z], [t.sw, [...far, .5, -.4, -.5]]] : [[0, z], [t.rel, z], [t.rel + T(.05), [2.6, 0, 0, 0, 0, 0]], [t.rel + T(.11), [up + 1.4, 0, 0, 0, 0, 0]], [t.rel + T(.17), [17, -4, -5, .25, -.2, -.3]], [t.sw, [...far, .5, -.4, -.5]]]).concat([[t.sw + T(.1), [18, -5, -7, .35, -.3, -.3]], [t.al, [up + 2.6, -.8, -.6, .06, 0, -.06]], [t.al + T(.04), [up - .5, 0, 0, 0, 0, 0]], [t.seat - T(.03), [2.2, 0, 0, 0, 0, 0]], [t.seat, z], [1, z]])), hand = curve([[-.1, 0], [t.g, 0], [free ? T(.17) : T(.12), 1], [t.off, 1], [t.back, 0], [1.1, 0]]);
     const f = (u, A) => {
-      put(A, pose(u)); A.mv = mag(u); A.mhide = free && u > t.rel && u < t.sw; const h = cl(hand(u), 0, 1), sq = u > t.al ? seg(u, t.al + T(.02), t.seat - T(.03)) : u < t.rel + T(.06) && !free ? 1 : 0; if (h > .001) A.lh = free && u < t.sw ? ['bag2', h] : ['magp', h, sq]; A.arc = .5 * Math.sin(Math.PI * h); A.rth = pul(u, t.rel - .06, t.rel - .01, t.rel + .02, t.rel + .1);
+      put(A, pose(u)); A.mv = mag(u); A.mhide = free && u > t.rel && u < t.sw; const h = cl(hand(u), 0, 1), sq = u > t.al ? seg(u, t.al + T(.02), t.seat - T(.03)) : u < t.rel + T(.06) && !free ? 1 : 0; if (h > .001) A.lh = free && u < t.sw ? ['bag2', h] : ['magp', h, sq]; A.arc = .5 * Math.sin(Math.PI * h); A.rel = pul(u, t.rel - .05, t.rel - .008, t.rel + .02, t.rel + .08); if (release(w) === 'heel') A.lth = A.rel; else A.rth = pul(u, t.rel - .06, t.rel - .01, t.rel + .02, t.rel + .1);
       if (E && p.bolt === 'thumb') { A.rth = Math.max(A.rth, pul(u, .72, .765, .79, .88)); if (u > .775) { A.shutB = 1; A.bolt = drive(u, 0, .001, .775, .014); } } else if (E && u > t.off) { const q = pul(u, t.off, .72, .83, .96); A.lh = ['slide', q]; if (u < .74) A.lfrom = 'magp'; A.lp = 'over'; { const c = drive(u, .738, .784, .797, .014); if (u < .797) { A.slideX = 1 + .16 * c; A.hold = A.slideX; } else { A.shutB = 1; A.bolt = c; A.hold = 1.16 + .25 * seg(u, .797, .83); A.relax = u < .84; } } A.arc = .5 * Math.sin(Math.PI * q); }
     };
     f.far = Array.from(mag(t.sw)); f.t = t; f.p = p; f.free = free; return f;
@@ -146,7 +156,7 @@ function ak(w) {
     const hand = curve([[-.1, 0], [t.g, 0], [knock ? t.sw - .015 : t.on1, 1], [t.off, 1], [t.off + .001, 1], [1.1, 1]]), hq = { over: 'over', under: 'runder2', right: 'side' }[k.ch];
     const f = (u, A) => {
       put(A, pose(u)); A.mv = mag(u); A.rock2 = 1; A.mhide = knock ? u < t.sw : k.out === 'toss' && u > t.out + .012 && u < t.sw; if (knock) { A.mhide = u < t.sw; A.knock = seg(u, t.hit - .004, t.hit + .014); }
-      A.catch = knock ? pul(u, t.hit - .01, t.hit, t.hit + .03, t.hit + .05) : pul(u, t.rel - .03, t.rel - .005, t.rel + .035, t.rel + .06); A.catch = Math.max(A.catch, .8 * pul(u, t.seat - .02, t.seat - .009, t.seat - .004, t.seat + .003)); if (!knock) A.lth = pul(u, t.on1, t.rel - .01, t.rel + .02, t.out);
+      A.catch = knock ? pul(u, t.hit - .01, t.hit, t.hit + .03, t.hit + .05) : pul(u, t.rel - .03, t.rel - .005, t.rel + .035, t.rel + .06); A.rel = A.catch; A.catch = Math.max(A.catch, .8 * pul(u, t.seat - .02, t.seat - .009, t.seat - .004, t.seat + .003)); if (!knock) A.lth = pul(u, t.on1, t.rel - .01, t.rel + .02, t.out);
       if (u < t.off) { const h = cl(hand(u), 0, 1); A.lh = knock && u < t.sw ? ['bag2', h] : ['magg', h, k.kick > 1.1 && u > t.seat - .012 && u < t.seat + .03 ? .001 : 0]; A.arc = Math.sin(Math.PI * h); }
       else { const v = pul(u, t.off + .002, t.on, t.go + .03, t.home), ch = drive(u, t.on + .006, t.back, t.go, .017); if (k.ch === 'right') { A.rh = ['charge', v]; A.lh = ['magg', pul(u, 0, .01, t.go + .03, t.home + .03)]; } else { A.lh = ['charge', v]; if (u < t.on) A.lfrom = 'magg'; A.lp = 'hook'; A.lq = k.ch === 'under' ? 'uhook' : 'over'; } A.bolt = ch; A.charge = ch; if (u >= t.go) { A.hold = 1.05 + .12 * seg(u, t.go, t.go + .03); A.relax = 1; } A[k.ch === 'right' ? 'arcr' : 'arc'] = (k.ch === 'under' ? .9 : .3) * Math.sin(Math.PI * v); }
     };
@@ -160,7 +170,7 @@ function ak(w) {
    knock = lever or paddle: the fresh magazine comes up in the hand, hits the catch and drives the old one out
    strip = drums, helical and very heavy magazines, heel catches: the hand tears the old one out and throws it */
 const LEVER = /MP5|UMP|Lachmann|RAPP|UMP45|CETME|Dragunov|KRS|Type 63|Bizon|PDC-45|\|PL8|QBU|SVU/, BUTTON = /MRAD|Carrack|Longbow|Shadow|XR-3|FJX|HK433|SG 55|SIG|M1 /, HEEL = /Makarov|P220|PM-40|Uzi Pro|vz\. 61/, HEAVY = /ZRG|MORS/;
-export function fastStyle(w) { const id = w.id, p = profile(w), b = w.D.mb || {}, big = p.big || w.s.helix; if (w.s.pistol) return HEEL.test(id) ? 'strip' : 'drop'; const lever = !BUTTON.test(id) && (akFam(w) || p.rock || p.slap || LEVER.test(id) || w.cls === 'sn' && w.s.man === 'bolt' || /Barrett M82|XM109|GM6|Signal/.test(id)); if (HEAVY.test(id) || big && lever || w.s.helix) return 'strip'; void b; return lever ? 'knock' : 'drop'; }
+export function fastStyle(w) { const id = w.id, p = profile(w), b = w.D.mb || {}, big = p.big || w.s.helix; if (w.s.pistol) return HEEL.test(id) ? 'strip' : 'drop'; const RK = release(w); if (RK === 'rear') return 'strip'; const lever = (!BUTTON.test(id) || RK === 'paddle') && (RK === 'paddle' || akFam(w) || p.rock || p.slap || LEVER.test(id) || w.cls === 'sn' && w.s.man === 'bolt' || /Barrett M82|XM109|GM6|Signal/.test(id)); if (HEAVY.test(id) || big && lever || w.s.helix) return 'strip'; void b; return lever ? 'knock' : 'drop'; }
 function fast(w, E) {
   return get(w, 'fs' + E, () => {
     const p = profile(w), P = !!w.s.pistol, st = fastStyle(w), base = E ? (P ? pistol : rifle)(w, 1, 'drop') : null, slap = E && p.slap, R = p.roll, Q = p.pitch, Y = p.yaw, sn = w.cls === 'sn', z = [0, 0, 0, 0, 0, 0];
@@ -180,8 +190,8 @@ function fast(w, E) {
       if (slap && u < pre) return base(B(u), A);
       if (E && u >= to) { const a = A0(), e = 1 - seg(u, to, to + .05); base(B(u), A); void a; void e; A.mv = z; return; }
       put(A, pose(u)); A.mv = mag(u); A.rock2 = rk; A.catch = 0; if (slap) { A.charge = 1; A.bolt = 1; }
-      if (st === 'strip') { A.mhide = u > t.out + .01 && u < t.sw; const h = seg(u, pre, t.on); A.lh = [grip, E ? h : Math.min(h, 1 - seg(u, t.off, t.back))]; if (slap) A.lfrom = 'charge'; }
-      else { A.mhide = u < t.sw && (st === 'knock' || u > t.rel); if (st === 'knock') { A.knock = seg(u, t.hit - .004, t.hit + s(.03)); A.catch = pul(u, t.hit - .01, t.hit, t.hit + .03, t.hit + .05); } else A.rth = pul(u, pre, t.rel - .004, t.rel + s(.04), t.rel + s(.14));
+      if (st === 'strip') { A.rel = pul(u, t.rel - s(.06), t.rel - .004, t.rel + s(.04), t.rel + s(.1)); A.lth = A.rel; A.mhide = u > t.out + .01 && u < t.sw; const h = seg(u, pre, t.on); A.lh = [grip, E ? h : Math.min(h, 1 - seg(u, t.off, t.back))]; if (slap) A.lfrom = 'charge'; }
+      else { A.mhide = u < t.sw && (st === 'knock' || u > t.rel); if (st === 'knock') { A.knock = seg(u, t.hit - .004, t.hit + s(.03)); A.rel = A.catch = pul(u, t.hit - .01, t.hit, t.hit + .03, t.hit + .05); } else { const q = pul(u, pre, t.rel - .004, t.rel + s(.04), t.rel + s(.14)); A.rel = pul(u, t.rel - s(.05), t.rel - .004, t.rel + s(.05), t.rel + s(.12)); if (P) A.rth = q; else A.rix = q; }
         if (u < t.sw) { A.lh = ['bag2', seg(u, pre, t.sw - s(.015))]; if (slap) A.lfrom = 'charge'; } else A.lh = [grip, E ? 1 : 1 - seg(u, t.off, t.back), P ? seg(u, t.al + s(.03), t.seat - s(.05)) : p.big || hx ? 0 : seg(u, t.seat - s(.07), t.seat - s(.01)) * (1 - seg(u, t.seat + s(.03), t.off))]; }
       A.arc = (u < t.sw ? .5 : .8) * Math.sin(Math.PI * cl(A.lh[1], 0, 1));
     };
