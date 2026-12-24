@@ -222,5 +222,12 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
  c('mk|Mosin–Nagant','mk','Obrez','bo',55,350,5,24,2.5,['เลื่อยลำกล้องและพานท้าย','ไม่มีกล้อง'],'7.62x54R');
  c('sn|AI AWM','sn','AI AWS','bo',94,52,5,72,2.9,['กระสุน 7.62x51','ลำกล้องเก็บเสียงในตัว'],'7.62x51');
  c('sn|Serbu BFG-50','sn','SFG 50','am',115,42,1,60,2.4,['ลำกล้องสั้น','ไม่มีพานท้าย','ไม่มีขาทราย'],'.50 BMG');
+ /* another way of feeding */
+ c('lmg|FightLite MCR','lmg','MCR STANAG','lt',30,660,30,43,2.3,['ใช้แม็ก M4 แทนสายกระสุน','ไม่มีฝาป้อนสาย','เบาขึ้น'],'5.56x45');
+ c('lmg|Stoner 63','ar','Stoner 63A','cb',32,700,30,38,2.3,['ชุดไรเฟิล ใช้แม็ก 30 นัด','การ์ดมือไรเฟิล','ไม่มีขาทราย'],'5.56x45');
+ c('sn|Remington 700','sn','R700 Chassis','bo',112,52,10,92,2.9,['โครงอะลูมิเนียม','แม็กถอดได้ 10 นัด','พานท้ายปรับได้'],'7.62x51');
+ c('mk|Mosin–Nagant','mk','Mosin AA9130','bo',58,350,10,48,2.4,['พานท้ายพอลิเมอร์พร้อมด้ามปืนพก','แม็กถอดได้ 10 นัด'],'7.62x54R');
+ c('sg|Remington 870','sg','Remington 870 DM','pu',170,72,6,10,2.7,['แม็กถอดได้ 6 นัด','พานท้ายสีดำ','ไม่ต้องยัดทีละนัด'],'12 ga');
+ c('mk|SKS','mk','SKS-M','se',49,345,30,52,2.4,['ใช้แม็ก AK','ไม่ใช้คลิปกระสุน'],'7.62x39');
  D.PLAT.push(['HK416 / HK417','ar|HK HK416',{A:['ar|MK35 ISR'],B:['mk|M110A1 CSASS','ar|HK HK433'],C:['ar|Colt M4A1']}],['MG 42 / MG3','lmg|MG3 KWS',{A:[],B:[],C:['lmg|MG 34']}],['L85 / L86','lmg|L86A2',{A:[],B:[],C:['ar|Steyr AUG A3']}],['AK-12','ar|AK-12K',{A:[],B:['lmg|RPK-16','lmg|RPK-12'],C:['ar|AK-103','ar|AK-74N']}],['RPK','lmg|RPK',{A:[],B:['ar|AK-47','lmg|RPK-16'],C:['lmg|RPD']}],['FN FAL','ar|FN FAL',{A:[],B:[],C:['br|HK HK91A2','br|M14']}],['AS / VSS','ar|AS Val',{A:[],B:[],C:['ar|OTs-14 Groza']}],['M14','br|M14',{A:['mk|M14'],B:['mk|Mk 14 EBR'],C:[]}],['Steyr AUG','ar|Steyr AUG A3',{A:['smg|Steyr AUG A3'],B:['mk|Steyr AUG A1','lmg|Steyr AUG HBAR'],C:[]}],['Accuracy International','sn|AI AWM',{A:[],B:['sn|AI AX50 (MW19)'],C:[]}]);
 })();
