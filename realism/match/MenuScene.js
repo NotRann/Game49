@@ -2,7 +2,7 @@
  * Mouse, touch (drag scrolls), and keyboard (arrows or Tab, Enter, Escape) all work. */
 import { Kit, COL, RES, take, uiCam } from './UIKit.js';
 const S = window.RLM_SIM, U = S.ui, UI = U.UI, clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-const TOG = [['snd', 'เสียง'], ['blood', 'เลือด'], ['light', 'แสงแฟลช'], ['assist', 'เล็งช่วย'], ['auto', 'ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)'], ['dlock', 'ล็อกเป้าบนคอม (กด L สลับ)'], ['camLead', 'กล้องเลื่อนตามทิศเล็ง (มือถือ)'], ['left', 'มือซ้าย'], ['hap', 'สั่น']], VOL = [['vg', 'เสียงปืน'], ['vw', 'เสียงฉาก'], ['vu', 'เสียงระบบ']];
+const TOG = [['snd', 'เสียง'], ['blood', 'เลือด'], ['light', 'แสงแฟลช'], ['assist', 'เล็งช่วย'], ['auto', 'ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)'], ['dlock', 'ล็อกเป้าบนคอม (กด L สลับ)'], ['camLead', 'กล้องเลื่อนตามทิศเล็ง (มือถือ)'], ['left', 'มือซ้าย'], ['hap', 'สั่น'], ['wp', 'NVG ภาพขาว (ปิด = เขียว)']], VOL = [['vg', 'เสียงปืน'], ['vw', 'เสียงฉาก'], ['vu', 'เสียงระบบ']];
 const HELP = ['WASD เดิน · เมาส์ เล็งและยิง · เมาส์ขวา ซูม (ซุ่มยิง)', 'R รีโหลด · 1 2 3 หรือล้อเมาส์ เปลี่ยนอาวุธ · Q สลับล่าสุด · E เก็บของ', 'G ระเบิด · T ยุทธวิธี · F สนาม · X สตรีค (เล็งด้วยเมาส์)', 'ล้อรักษา: ค้าง H แล้วเลื่อนเมาส์เลือก ปล่อยเพื่อใช้ · แตะเร็ว = อัตโนมัติ · ทางลัด 4–8'];
 export class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }

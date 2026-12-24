@@ -29,6 +29,6 @@ with sync_playwright() as p:
     ck('phone: goggles button is reachable',pg.evaluate("!!document.querySelector('[data-f=nv]')"));pg.context.close()
     # both Realism engines share the rules
     for u,g in (('realism.html','G'),('realism/play.html','')):
-        c=b.new_context(viewport={'width':1000,'height':600});q=c.new_page();er=[];q.on('pageerror',lambda e:er.append(str(e)[:200]));q.goto(B+u);q.wait_for_timeout(3500);ck(u+' loads without errors',not er,er);r=q.evaluate("window.AMMO&&[AMMO.nvM('sn|AI AWM',{}),AMMO.nvM('sn|AI AWM',{nw:1}),AMMO.nvM('ar|AK-47',{}),AMMO.nvM('ar|AK-47',{nw:2}),AMMO.capM('smg|PPSh-41',{mk:5}),AMMO.capM('ar|Colt M4A1',{mk:6})]");ck(u+' reads the same tables',r==[True,False,False,True,35,20],r);c.close()
+        c=b.new_context(viewport={'width':1000,'height':600});q=c.new_page();er=[];q.add_init_script("localStorage.setItem('pcmNv','{\"p\":\"white\"}')");q.on('pageerror',lambda e:er.append(str(e)[:200]));q.goto(B+u);q.wait_for_timeout(3500);ck(u+' loads without errors',not er,er);r=q.evaluate("window.AMMO&&[AMMO.nvM('sn|AI AWM',{}),AMMO.nvM('sn|AI AWM',{nw:1}),AMMO.nvM('ar|AK-47',{}),AMMO.nvM('ar|AK-47',{nw:2}),AMMO.capM('smg|PPSh-41',{mk:5}),AMMO.capM('ar|Colt M4A1',{mk:6})]");ck(u+' reads the same tables',r==[True,False,False,True,35,20],r);ck(u+' white phosphor setting is shared',q.evaluate('__rlm.OPT().wp')==1);c.close()
     b.close()
 print(f'{n-bad}/{n} passed');sys.exit(bad>0)

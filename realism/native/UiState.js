@@ -14,7 +14,7 @@ import { K, PICK, clamp } from './util.js';
 
 /* screen: null (match running) | 'perks' | 'pause' | 'keys' | 'end' */
 export const UI={screen:null,back:null,feed:[],alert:null,hit:null,hurtAt:-1e9,flash:0,result:null,keyWait:null,buyTab:'gun',buyCls:null,alone:false,
- o:{snd:1,blood:1,light:1,assist:1,auto:1,vg:1,vw:1,vu:1,camLead:0,dlock:0,left:0,hap:1}};
+ o:{snd:1,blood:1,light:1,assist:1,auto:1,vg:1,vw:1,vu:1,camLead:0,dlock:0,left:0,hap:1,/* goggles: 1 white phosphor, 0 green */wp:opt.wp}};
 export const running=()=>!!MS.G&&!MS.G.over&&!UI.screen;
 
 /* ---- what happened ---- */
@@ -31,7 +31,7 @@ on('mode:ready',()=>emit('feed',MODEN[MS.G.mode]+' · แผนที่ '+((MS.
 export function openPerks(){UI.screen='perks';inputReset()}
 export function pick(slot,k){MS.PICKS[slot]=k;emit('perks:changed')}
 export function randomPerks(){MS.PICKS=PERKS.map(L=>PICK(L)[0]);emit('perks:changed')}
-export function deploy(){Object.assign(opt,UI.o);UI.screen=null;newGame();emit('deploy')}
+export function deploy(){Object.assign(opt,UI.o);try{const q=JSON.parse(localStorage.getItem('pcmNv')||'{}')||{};q.p=opt.wp?'white':'green';localStorage.setItem('pcmNv',JSON.stringify(q))}catch(e){}UI.screen=null;newGame();emit('deploy')}
 export function pause(){if(!running())return;if(WH.on)wheelClose();inputReset();UI.screen='pause'}
 export function resume(){if(UI.screen==='pause')UI.screen=null}
 export function openKeys(){UI.back=UI.screen;UI.keyWait=null;UI.screen='keys'}

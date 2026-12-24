@@ -155,7 +155,7 @@ export const keys={};
 export const cam={x:0,y:0};
 export const mouse={x:500,y:300,sx:500,sy:300,down:0,rmb:0};
 export const TOUCH={mx:0,my:0,ax:0,ay:0,fire:0,on:0,drag:0,zoom:0};
-export const opt={camLead:0,snd:1,blood:1,light:1,assist:1,auto:1,hap:1,left:0,qauto:1};
+export const opt={camLead:0,snd:1,blood:1,light:1,assist:1,auto:1,hap:1,left:0,qauto:1,wp:(()=>{try{return JSON.parse(localStorage.getItem('pcmNv')||'{}').p==='white'?1:0}catch(e){return 0}})()};
 export const IMG={};
 MS.PICKS=(()=>{try{return JSON.parse(localStorage.getItem('rlmPerks'))}catch(e){return null}})();
 if(!Array.isArray(MS.PICKS)||MS.PICKS.length!==3)MS.PICKS=PERKS.map(L=>PICK(L)[0]);
