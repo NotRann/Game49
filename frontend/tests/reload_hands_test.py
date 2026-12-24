@@ -3,7 +3,7 @@ import json,sys
 from playwright.sync_api import sync_playwright
 n=bad=0
 def ck(t,ok,x=''):
-    global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:900],flush=True)
+    global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:4000],flush=True)
 JS="""(ids)=>{const F=PCM.arsenal._fp(),out=[];for(const id of ids){const r={id,e:[]};out.push(r);try{F.set(0,GSM.fire(id,{}));F.show(0);
  for(const [full,fast,key] of [[0,0,'T'],[1,0,'E'],[0,1,'FT'],[1,1,'FE']]){if(fast&&!F.state().mags&&!['cyl','shells'].includes(F._w(1).kind))continue;F.reset();F.pose('hip');F.setAmmo(full?0:Math.max(1,Math.floor(F.state().mag/2)));for(let i=0;i<26;i++)F.step(1/60);const res=F.state().res,am=F.state().ammo;F.reload(full,fast);if(F.state().st!=='reload'){if(!full&&F.state().ammo>=F.state().mag)continue;r.e.push('no start');continue}
   let lp=null,lm=null,ls=null,w=0,jh=0,jm=0,jg=0,far=0,off=0,k=0;while(F.state().st==='reload'&&k++<1100){F.step(1/60);const s=F.state(),q=F._w();w=Math.max(w,q.bend[0],q.bend[1]);
