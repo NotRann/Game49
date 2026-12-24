@@ -208,10 +208,10 @@ export class MatchScene extends Phaser.Scene {
     for (const a of G.acts) { if (!S.lightOn(a) || !(a.team === p.team || a.vis)) continue; const P = S.wlCone(a); for (const k of [.4, .7, 1]) { g.fillStyle(0xfff1c8, .045).beginPath(); P.forEach((q, i) => { const m = i ? Math.min(1, k * S.WL.len / Math.max(1, Math.hypot(q[0] - a.x, q[1] - a.y))) : 0, x = a.x + (q[0] - a.x) * m, y = a.y + (q[1] - a.y) * m; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath().fillPath(); } g.fillStyle(0xffffff, .9).fillCircle(a.x + Math.cos(a.ang) * 17, a.y + Math.sin(a.ang) * 17, 2.4); }
     // laser sights
     for (const a of G.acts) {
-      if (!S.laserOn(a)) continue;
+      if (!S.laserOn(a) || S.irOn(a) && a !== p && !S.nvUse(p)) continue;
       const own = a.team === p.team, L = S.castRay(a.x, a.y, a.ang, 700, 1), ex = a.x + Math.cos(a.ang) * L, ey = a.y + Math.sin(a.ang) * L;
       if (!(own || a.vis || S.seen2(p, ex, ey) || S.seen2(p, (a.x + ex) / 2, (a.y + ey) / 2))) continue;
-      const col = own ? 0x78ffa0 : 0xff3c3c; g.lineStyle(1.4, col, own ? .55 : .75).lineBetween(a.x + Math.cos(a.ang) * 16, a.y + Math.sin(a.ang) * 16, ex, ey); g.fillStyle(col, .8).fillCircle(ex, ey, 2.6);
+      const col = S.irOn(a) ? 0xd6ffe2 : own ? 0x78ffa0 : 0xff3c3c; g.lineStyle(1.4, col, own ? .55 : .75).lineBetween(a.x + Math.cos(a.ang) * 16, a.y + Math.sin(a.ang) * 16, ex, ey); g.fillStyle(col, .8).fillCircle(ex, ey, 2.6);
     }
     for (const a of G.acts) { if (a.dead || a === p || !a.vis) continue; this.actor(g, a, G); }
     if (!p.dead) this.actor(g, p, G);

@@ -188,7 +188,7 @@ function mkSpec(key,m){m=m||{};const w=WBY[key];if(!w)return null;const c=w[2];
  const burst0=X.burst||0,toAuto=burst0>=2&&c!=='sg'&&m.auto,burst=toAuto?0:burst0;
  const auto=T?T.act==='auto':toAuto||c==='br'||((['ar','smg','lmg'].includes(c)||(c==='hg'&&w[3]==='au'))&&!burst);
  const SG=sig(w[0]);return{sg:SG,k:key,n:w[0],t:(D.CL2[c]||{}).s||c,c,sub:w[3],dmg:w[4]*(1+((X.dmg||0)+(m.dmg||0))/100)/(sg?8:1)*(sg?1.15:1),pel:sg?8:1,rpm,mag,rl:w[8]*(1+((X.rl||0)-(m.rl||0))/100),shell:sg,one,hand:R.hand,brk:R.feed==='break',keep:['break','cyl','single','cell'].includes(R.feed),ch:R.chamber,act:T?T.act:'',spare:AMMO.resM(key,m),pk:R.hand?Math.max(mag,Math.round(R.spare/4)):mag,spd,life:rngPx/spd,rng:rngPx,
-  spr:(sg?C.sp*.9:C.sp*.5)*clamp(1-acc/40,.25,1.8)*SG.spr,rec:C.rec*SG.rec,auto:auto?1:0,burst,b0:T&&T.act==='sxs'?2:burst0,hyper:X.hyper?1:0,modes:T?(T.modes.length>1?T.modes.slice():[]):MODES(auto||c==='br'?1:0,burst,X.hyper),mi:0,sel:0,sw:C.sw,mv:C.mv*(1+((X.sp||0)+(m.sp||0))/100),sil:!!(X.sil||m.sil),th:!!m.th,pen:!!(X.pen||m.pen),fl:m.fl?1:0,em:m.em|0}}
+  spr:(sg?C.sp*.9:C.sp*.5)*clamp(1-acc/40,.25,1.8)*SG.spr,rec:C.rec*SG.rec,auto:auto?1:0,burst,b0:T&&T.act==='sxs'?2:burst0,hyper:X.hyper?1:0,modes:T?(T.modes.length>1?T.modes.slice():[]):MODES(auto||c==='br'?1:0,burst,X.hyper),mi:0,sel:0,sw:C.sw,mv:C.mv*(1+((X.sp||0)+(m.sp||0))/100),sil:!!(X.sil||m.sil),th:!!m.th,pen:!!(X.pen||m.pen),fl:m.fl?1:0,em:m.em|0,nc:AMMO.nvM(key,m)?1:0}}
 function mkGun(spec,kind){if(!spec)return null;if(spec.melee)return{s:spec,melee:1};
  return{s:spec,mag:spec.mag,res:spec.spare,max:spec.mag+Math.ceil(spec.spare*1.5),br:0}}
 const full=g=>g.s.mag+Math.min(g.mag,g.s.ch);
@@ -339,6 +339,8 @@ function attFx(kit){const m=(kit&&kit.mods)||{},att=(kit&&kit.att)||{},f={zoom:1
  for(const s in att){const A=D.A&&D.A[s]&&D.A[s][att[s]];if(!A)continue;f.n++;if(s==='opt'){const mm=/(\d+(?:\.\d+)?)\s*x/i.exec(A[0]+' '+(A[1]||''));f.zoom=Math.max(f.zoom,mm?Math.min(8,parseFloat(mm[1])):1)}if(s==='las'&&A[3]&&A[3].loud)f.laser=1}
  f.wt=Math.max(.85,1-.012*f.n-((m.mag||0)>30?.02:0));return f}
 const emOf=a=>{const g=a&&!a.dead&&!(a.sw>0)&&a.slots&&a.slots[a.cur];return g&&!g.melee?g.s.em|0:0};
+/* night vision: with the goggles down a fitted laser works in infrared, so only other goggles see it. A magnified scope cannot be used behind the tubes: the gun is held tilted and aimed with that laser (nc comes from the 3D sight pictures, see AMMO.nvM) */
+const nvUse=a=>!!(a&&a.nvg>0&&!a.dead&&G&&G.night),nvCant=a=>{const g=nvUse(a)&&a.slots&&a.slots[a.cur];return !!(g&&!g.melee&&g.s.nc)},irOn=a=>laserOn(a)&&nvUse(a),nvSay=a=>nvCant(a)?(laserOn(a)?' · กล้องขยายใช้คู่กันไม่ได้ ถือปืนเอียงเล็งด้วยเลเซอร์ IR':' · กล้องขยายใช้คู่กันไม่ได้ และไม่มีเลเซอร์ กระสุนกระจายขึ้น'):laserOn(a)?' · เลเซอร์เป็นแบบ IR':'';
 const laserOn=a=>!!(emOf(a)&3),lightOn=a=>!!(emOf(a)&4);
 
 const smokeAt=(x,y)=>G&&G.smoke.some(s=>hyp(s.x-x,s.y-y)<s.r);
@@ -500,8 +502,8 @@ function objDraw(){const M=G.mode;zoneDraw();ctx.save();ctx.lineWidth=2;ctx.text
   const b=S.bomb;if(b){const q=.5+.5*Math.sin(G.t*(b.t<10?16:6));ctx.fillStyle='rgba(239,68,68,'+(.4+.5*q)+')';ctx.beginPath();ctx.arc(b.x,b.y,9,0,7);ctx.fill();ctx.strokeStyle='#ef4444';ctx.beginPath();ctx.arc(b.x,b.y,50,0,7);ctx.stroke()}}
  ctx.restore()}
 function laserDraw(){const p=G.p;for(const a of G.acts){if(!lightOn(a)||!(a.team===p.team||a.vis))continue;const P=wlCone(a);const gr=ctx.createRadialGradient(a.x,a.y,8,a.x,a.y,WL.len);gr.addColorStop(0,'rgba(255,241,200,.26)');gr.addColorStop(.6,'rgba(255,241,200,.08)');gr.addColorStop(1,'rgba(255,241,200,0)');ctx.fillStyle=gr;ctx.beginPath();P.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fill();ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(a.x+Math.cos(a.ang)*17,a.y+Math.sin(a.ang)*17,2.4,0,7);ctx.fill()}
- for(const a of G.acts){if(!laserOn(a))continue;const own=a.team===p.team,L=castRay(a.x,a.y,a.ang,700,1),ex=a.x+Math.cos(a.ang)*L,ey=a.y+Math.sin(a.ang)*L;
- if(!(own||a.vis||seen2(p,ex,ey)||seen2(p,(a.x+ex)/2,(a.y+ey)/2)))continue;ctx.strokeStyle=own?'rgba(120,255,160,.55)':'rgba(255,60,60,.75)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(a.x+Math.cos(a.ang)*16,a.y+Math.sin(a.ang)*16);ctx.lineTo(ex,ey);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(ex,ey,2.6,0,7);ctx.fill()}}
+ for(const a of G.acts){if(!laserOn(a)||irOn(a)&&a!==p&&!nvUse(p))continue;const own=a.team===p.team,L=castRay(a.x,a.y,a.ang,700,1),ex=a.x+Math.cos(a.ang)*L,ey=a.y+Math.sin(a.ang)*L;
+ if(!(own||a.vis||seen2(p,ex,ey)||seen2(p,(a.x+ex)/2,(a.y+ey)/2)))continue;ctx.strokeStyle=irOn(a)?'rgba(214,255,226,.8)':own?'rgba(120,255,160,.55)':'rgba(255,60,60,.75)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(a.x+Math.cos(a.ang)*16,a.y+Math.sin(a.ang)*16);ctx.lineTo(ex,ey);ctx.stroke();ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.arc(ex,ey,2.6,0,7);ctx.fill()}}
 
 let G=null,CFG=null,last=0,keys={},cam={x:0,y:0},mouse={x:500,y:300,sx:500,sy:300,down:0,rmb:0},TOUCH={mx:0,my:0,ax:0,ay:0,fire:0,on:0,drag:0,zoom:0};
 const opt={camLead:0,snd:1,blood:1,light:1,assist:1,auto:1,hap:1,left:0,qauto:1};
@@ -633,7 +635,7 @@ function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)return 0;
  g.mag--;a.shots++;
  const mv=hyp(a.vx,a.vy)>20&&!has(a,'gungho'),stillB=has(a,'marks')&&!mv?.8:1;
  {const gap=G.t-(a.lsT||0);if(gap>.22)a.sus=Math.max(0,(a.sus||0)-(gap-.22)*18);a.sus=(a.sus||0)+1;a.lsT=G.t}
- let spr=(w.spr*(mv?1.7:1)*stillB+a.rec+bloomOf(a))*(has(a,'steady')?.75:1)*(a.st.fx?1.4:1)*(a.st.pn>0?1.2:1)*(a.blind>0?3:1)*(a.stun>0?2:1);
+ let spr=(w.spr*(mv?1.7:1)*stillB+a.rec+bloomOf(a))*(has(a,'steady')?.75:1)*(nvCant(a)&&!laserOn(a)?1.35:1)*(a.st.fx?1.4:1)*(a.st.pn>0?1.2:1)*(a.blind>0?3:1)*(a.stun>0?2:1);
  if(!a.isP&&a.aimK)spr*=a.aimK;
  const gx=a.x+Math.cos(a.ang)*16,gy=a.y+Math.sin(a.ang)*16;
  for(let i=0;i<w.pel;i++){const an=a.ang+(Math.random()+Math.random()-1)*spr+(w.sg&&!w.shell?w.sg.pat*Math.min(a.sus||0,14)*.0045*(w.c==='sn'?0:1):0);G.bul.push({x:gx,y:gy,sx:gx,sy:gy,vx:Math.cos(an)*w.spd,vy:Math.sin(an)*w.spd,l:w.life*(w.shell?1.7:2.6),dmg:w.dmg,o:a,k:w.k,rng:w.rng,pen:w.pen,pp:0,fl:w.fl,sn:w.c==='sn',sg:w.shell?1:0})}
@@ -687,13 +689,13 @@ function useLethal(a){const g=a.gr.le,d=LE[g.k];if(!d||g.n<=0||a.dead||a.use)ret
  if(d.t==='mine'){G.mines.push({x:a.x,y:a.y,o:a,d,k:g.k,ang:a.ang,t:1});return}
  if(d.t==='knife'){G.bul.push({x:a.x,y:a.y,sx:a.x,sy:a.y,vx:Math.cos(a.ang)*900,vy:Math.sin(a.ang)*900,l:.45,dmg:70,o:a,k:'knife',rng:400,kn:1});return}
  throwG(a,{t:d.t,k:g.k,fuse:d.fuse,r:d.r,dmg:d.dmg,dur:d.dur,dps:d.dps,stick:d.stick})}
-function useTac(a){const g=a.gr.ta,d=TA[g.k];if(d&&d.t==='nvg'&&G.night&&!a.dead&&(a.nvg>0||a.nvgB>0)){if(a.nvg>0){a.nvgB=a.nvg;a.nvg=0;if(a.isP)alertT('NVG ปิด')}else{a.nvg=a.nvgB;a.nvgB=0;if(a.isP)alertT('NVG เปิด')}return}
+function useTac(a){const g=a.gr.ta,d=TA[g.k];if(d&&d.t==='nvg'&&G.night&&!a.dead&&(a.nvg>0||a.nvgB>0)){if(a.nvg>0){a.nvgB=a.nvg;a.nvg=0;if(a.isP)alertT('NVG ปิด')}else{a.nvg=a.nvgB;a.nvgB=0;if(a.isP)alertT('NVG เปิด'+nvSay(a))}return}
  if(!d||g.n<=0||a.dead||a.use)return;g.n--;
  if(['flash','stun','smoke','gas','decoy'].includes(d.t)){throwG(a,{t:d.t,k:g.k,fuse:d.t==='smoke'?.6:1,r:d.t==='smoke'?120:d.t==='gas'?105:380})}
  else if(d.t==='snap'){G.rev[a.team]=Math.max(G.rev[a.team],G.t+6);G.revMode=G.revMode||[0,0];G.revMode[a.team]=700;if(a.isP)alertT('สแนปช็อต · เห็นศัตรูใกล้เคียง')}
  else if(d.t==='hb'){G.rev[a.team]=Math.max(G.rev[a.team],G.t+8);G.revMode=G.revMode||[0,0];G.revMode[a.team]=520;if(a.isP)alertT('ฮาร์ทบีต · ตรวจจับการเต้นของหัวใจ')}
  else if(d.t==='stim'){a.stim=6;a.st.pnI=Math.max(a.st.pnI,10);a.st.pn=0}
- else if(d.t==='nvg'){a.nvg=G.night?NT.bat:18;a.nvgB=0;if(G.night&&a.isP)alertT('NVG เปิด · แบตเตอรี่ '+NT.bat+' วินาที')}}
+ else if(d.t==='nvg'){a.nvg=G.night?NT.bat:18;a.nvgB=0;if(G.night&&a.isP)alertT('NVG เปิด · แบตเตอรี่ '+NT.bat+' วินาที'+nvSay(a))}}
 function useField(a){const f=a.gr.fu;if(a.dead||f.ch<=0||f.cd>0||a.use)return;const d=FU[f.k];f.ch--;f.cd=d.cd*cdMul(a);if(a.isP)feed(d.n);
  if(f.k==='medkit'){a.med.ifak++;a.med.band++;f.cd=999}
  else if(f.k==='ammo'){a.slots.forEach(g=>{if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+g.s.pk*1.5|0)})}
@@ -713,7 +715,7 @@ function detonate(g){const o=g.o,t=g.tm;
  else if(t==='decoy'){G.fx.push({x:g.x,y:g.y,t:6,k:'decoy'});G.decoys=(G.decoys||[]).concat({x:g.x,y:g.y,t:6,team:o.team,n:0})}}
 /* ================= vision (field of view) ================= */
 const NEAR=95;
-function fovOf(o,lit){const s=gun(o).s,sn=['sn','mk'].includes(s.c),zoom=o.isP&&(mouse.rmb||TOUCH.zoom)&&sn,eg=has(o,'eagle')?1.2:1,z=(o.fx&&o.cur===0&&!s.melee)?(o.fx.zoom||1):1;let fov=1.95-.2*(z-1),rg=(sn?1100:820)*(1+.12*(z-1));if(zoom){fov*=.54;rg*=1.55}if(G&&((G.ev&&G.ev.k==='dark')||G.night)&&!lit){const nv=o.nvg>0,w=nv?(o.nvW||0):0;fov*=nv?NT.nvFov*(1-w)+NT.noFov*w:NT.noFov;rg*=nv?NT.nvRange*(1-w)+NT.noNv*w:NT.noNv}return{fov:Math.max(.7,fov),range:rg*eg*ENV.visMul(G?G.t:0)}}
+function fovOf(o,lit){const s=gun(o).s,sn=['sn','mk'].includes(s.c),ct=nvCant(o),zoom=o.isP&&(mouse.rmb||TOUCH.zoom)&&sn&&!ct,eg=has(o,'eagle')?1.2:1,z=(o.fx&&o.cur===0&&!s.melee&&!ct)?(o.fx.zoom||1):1;let fov=1.95-.2*(z-1),rg=(sn?1100:820)*(1+.12*(z-1));if(zoom){fov*=.54;rg*=1.55}if(G&&((G.ev&&G.ev.k==='dark')||G.night)&&!lit){const nv=o.nvg>0,w=nv?(o.nvW||0):0;fov*=nv?NT.nvFov*(1-w)+NT.noFov*w:NT.noFov;rg*=nv?NT.nvRange*(1-w)+NT.noNv*w:NT.noNv}return{fov:Math.max(.7,fov),range:rg*eg*ENV.visMul(G?G.t:0)}}
 function inCone(o,a,fov,range){const d=hyp(a.x-o.x,a.y-o.y);if(d>range)return false;if(d<NEAR)return ray(o.x,o.y,a.x,a.y,true);return Math.abs(angd(Math.atan2(a.y-o.y,a.x-o.x),o.ang))<fov/2&&ray(o.x,o.y,a.x,a.y,!gun(o).s.th)}
 function seen(p,a){for(const o of G.acts){if(o.team!==p.team||o.dead)continue;const f=fovOf(o,G.night&&a.lv>NT.lit);if(inCone(o,a,f.fov,f.range))return true}
  if(a.wk>G.t&&a.wkT===p.team)return true;
@@ -784,7 +786,7 @@ function ai(a,dt){if(a.dead)return;const A=a.ai;A.k+=dt;let g=gun(a);const pr=a.
  if(!a.use&&G.t-a.lastHit>1.6){if((a.st.hb||a.hp<a.mhp*.5||a.st.fx&&Math.random()<.02||a.st.lb&&Math.random()<.03))autoTreat(a)}
  if(a.ksq&&a.ksq.length){A.ks=(A.ks===undefined?rnd(3,7):A.ks)-dt;if(A.ks<=0){A.ks=rnd(3,6);const t0=A.lastT;if(!KS[a.ksq[0]].t||(t0&&!t0.dead))useStreak(a)}}
  const enemies=foes(a);let tgt=null,bd=1e9;
- a.alert=Math.max(0,(a.alert||0)-dt);const fv=fovOf(a),fvL=G.night?fovOf(a,true):fv;for(const o of enemies){let d=hyp(o.x-a.x,o.y-a.y);const fq=(G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)?1.25:1)*(lightOn(o)?1.35:1);if(d>det*(G.jam[a.team]>G.t?.6:1))continue;if(!ray(a.x,a.y,o.x,o.y,true))continue;if(a.blind>0)continue;if(!(a.alert>0)&&!inCone(a,o,fq.fov,Math.min(det,fq.range)))continue;if(d<bd){bd=d;tgt=o}}
+ a.alert=Math.max(0,(a.alert||0)-dt);const fv=fovOf(a),fvL=G.night?fovOf(a,true):fv;for(const o of enemies){let d=hyp(o.x-a.x,o.y-a.y);const fq=(G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)&&(!irOn(o)||a.nvg>0)?1.25:1)*(lightOn(o)?1.35:1);if(d>det*(G.jam[a.team]>G.t?.6:1))continue;if(!ray(a.x,a.y,o.x,o.y,true))continue;if(a.blind>0)continue;if(!(a.alert>0)&&!inCone(a,o,fq.fov,Math.min(det,fq.range)))continue;if(d<bd){bd=d;tgt=o}}
  aiWeapon(a,tgt,bd,dt);g=gun(a);
  // scavenging
  let tx=a.x,ty=a.y,want=0;const needAmmo=aiNeed(a)||(!pr.melee&&total(pr)+(sc?total(sc):0)<(pr.s.pk*1.2));A.state='fight';
@@ -1055,7 +1057,7 @@ $('sa').textContent=G.A;$('sb').textContent=G.B;const t=Math.floor(G.t);$('tm').
  const ph=PERKS.map((L,i)=>{const pk=L.find(q=>q[0]===p.pk[i]);const on=G.t>=UNL[i];return '<i class="'+(on?'on':'')+'">'+(pk?pico(pk[0],20,on?'active':'locked',{unlocked:on&&G.t-UNL[i]<1.5&&UNL[i]>0}):'')+(pk?pk[1]:'—')+(on?'':' · '+Math.ceil(UNL[i]-G.t)+'s')+'</i>'}).join('');if(_p!==ph){$('perks').innerHTML=ph;_p=ph}
  const mv=hyp(p.vx,p.vy)>20&&!has(p,'gungho');const kr=cv.getBoundingClientRect(),sc2=kr.width/VW;
  let tx,ty,lk=false;if(touch||(opt.dlock&&G.lockT&&!G.lockT.dead)){const L=G.lockT&&!G.lockT.dead&&G.lockT.vis?G.lockT:null;lk=!!L;tx=L?L.x:p.x+Math.cos(p.ang)*170;ty=L?L.y:p.y+Math.sin(p.ang)*170}else{tx=mouse.x;ty=mouse.y}
- const dist=hyp(tx-p.x,ty-p.y),spr=g.melee?0:((w.spr||.05)*(mv?1.7:1)*(has(p,'steady')?.75:1)*(p.st.fx?1.4:1)*(p.st.pn>0?1.2:1)+p.rec+bloomOf(p)),gT=g.melee?9:clamp(spr*dist*sc2+7,8,48);XG+=(gT-XG)*.35;
+ const dist=hyp(tx-p.x,ty-p.y),spr=g.melee?0:((w.spr||.05)*(mv?1.7:1)*(has(p,'steady')?.75:1)*(nvCant(p)&&!laserOn(p)?1.35:1)*(p.st.fx?1.4:1)*(p.st.pn>0?1.2:1)+p.rec+bloomOf(p)),gT=g.melee?9:clamp(spr*dist*sc2+7,8,48);XG+=(gT-XG)*.35;
  xh.style.transform='translate('+((tx-cam.x)*sc2)+'px,'+((ty-cam.y)*sc2)+'px)';const is=xh.children;
  is[0].style.transform='translateY('+(-XG-4)+'px)';is[1].style.transform='translateY('+(XG+4)+'px)';is[2].style.transform='rotate(90deg) translateY('+(-XG-4)+'px)';is[3].style.transform='rotate(90deg) translateY('+(XG+4)+'px)';
  xh.classList.toggle('rl',p.rl>0||p.sw>0||!!p.use);xh.classList.toggle('lk',lk);xh.style.opacity=(touch&&!lk&&!TOUCH.drag)?.4:1;

@@ -5,7 +5,7 @@ import { medNeed } from './CombatSystem.js';
 import { gate, inputReset, rebind, resetBindings, wheelClose } from './InputSystem.js';
 import { ownGun, buyDo } from './ObjectiveSystem.js';
 import { placeOf, resultOf } from './ProgressionSystem.js';
-import { bloomOf, gun } from './WeaponSystem.js';
+import { bloomOf, gun, laserOn, nvCant } from './WeaponSystem.js';
 import { has } from './PlayerSystem.js';
 import { newGame } from './match.js';
 import { WH, D, GCN, GGL, GP, HUDP, KACT, MEDN, MEDS, MODEN, PERKS, SHOP, UNL, hyp, opt } from './data.js';
@@ -71,7 +71,7 @@ export function status(p){const g=gun(p),w=g.s;if(p.use)return[MEDS[p.use.k].n+'
 export function fieldText(p){const f=p.gr.fu;return f.cd>=900?'—':f.cd>0?Math.ceil(f.cd)+' วิ':f.ch>0?'พร้อม':'—'}
 export function perkRow(p){return PERKS.map((L,i)=>{const q=L.find(x=>x[0]===p.pk[i]),lit=MS.G.t>=UNL[i];return{k:p.pk[i],n:q?q[1]:'—',on:lit,left:lit?0:Math.ceil(UNL[i]-MS.G.t),fresh:lit&&UNL[i]>0&&MS.G.t-UNL[i]<1.5}})}
 /* bullet spread in screen units, for the crosshair */
-export function spread(p,dist,scale){const g=gun(p),w=g.s,mv=hyp(p.vx,p.vy)>20&&!has(p,'gungho');if(g.melee)return 9;const s=(w.spr||.05)*(mv?1.7:1)*(has(p,'steady')?.75:1)*(p.st.fx?1.4:1)*(p.st.pn>0?1.2:1)+p.rec+bloomOf(p);return clamp(s*dist*scale+7,8,48)}
+export function spread(p,dist,scale){const g=gun(p),w=g.s,mv=hyp(p.vx,p.vy)>20&&!has(p,'gungho');if(g.melee)return 9;const s=(w.spr||.05)*(mv?1.7:1)*(has(p,'steady')?.75:1)*(nvCant(p)&&!laserOn(p)?1.35:1)*(p.st.fx?1.4:1)*(p.st.pn>0?1.2:1)+p.rec+bloomOf(p);return clamp(s*dist*scale+7,8,48)}
 export function wheelText(){const p=MS.G.p,k=WH.hov;if(k&&k!=='auto'){const M=MEDS[k];return[MEDN[k][0]+' ×'+p.med[k],MEDN[k][1]+' · ใช้ '+(M.t*(has(p,'medic')?.65:1)).toFixed(1)+' วิ'+(medNeed(p,k)?' · จำเป็นตอนนี้':'')]}
  if(k==='auto')return['รักษาอัตโนมัติ','เลือกไอเท็มให้เองตามอาการที่หนักที่สุด'];const c=conditions(p).filter(q=>['bleed','fracture','painc'].includes(q[0])).map(q=>q[1]);
  return[c.length?'อาการ: '+c.join(' · '):'ร่างกายปกติ · HP '+Math.ceil(p.hp),MS.touch?'แตะไอเท็มเพื่อใช้ · ตรงกลาง = อัตโนมัติ · นอกวง = ปิด':'เลื่อนเมาส์เลือก แล้วปล่อยปุ่ม · แตะเร็ว = อัตโนมัติ']}

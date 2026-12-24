@@ -20,7 +20,7 @@ export function mkSpec(key,m){m=m||{};const w=WBY[key];if(!w)return null;const c
  const burst0=X.burst||0,toAuto=burst0>=2&&c!=='sg'&&m.auto,burst=toAuto?0:burst0;
  const auto=T?T.act==='auto':toAuto||c==='br'||((['ar','smg','lmg'].includes(c)||(c==='hg'&&w[3]==='au'))&&!burst);
  const SG=sig(w[0]);return{sg:SG,k:key,n:w[0],t:(D.CL2[c]||{}).s||c,c,sub:w[3],dmg:w[4]*(1+((X.dmg||0)+(m.dmg||0))/100)/(sg?8:1)*(sg?1.15:1),pel:sg?8:1,rpm,mag,rl:w[8]*(1+((X.rl||0)-(m.rl||0))/100),shell:sg,one,hand,brk:R.feed==='break',keep:['break','cyl','single','cell'].includes(R.feed),ch:R.chamber,act:T?T.act:'',spare:AM().resM(key,m),pk:hand?Math.max(mag,Math.round(R.spare/4)):mag,spd,life:rngPx/spd,rng:rngPx,
-  spr:(sg?C.sp*.9:C.sp*.5)*clamp(1-acc/40,.25,1.8)*SG.spr,rec:C.rec*SG.rec,auto:auto?1:0,burst,b0:T&&T.act==='sxs'?2:burst0,hyper:X.hyper?1:0,modes:T?(T.modes.length>1?T.modes.slice():[]):MODES(auto||c==='br'?1:0,burst,X.hyper),mi:0,sel:0,sw:C.sw,mv:C.mv*(1+((X.sp||0)+(m.sp||0))/100),sil:!!(X.sil||m.sil),th:!!m.th,pen:!!(X.pen||m.pen),fl:m.fl?1:0,em:m.em|0}}
+  spr:(sg?C.sp*.9:C.sp*.5)*clamp(1-acc/40,.25,1.8)*SG.spr,rec:C.rec*SG.rec,auto:auto?1:0,burst,b0:T&&T.act==='sxs'?2:burst0,hyper:X.hyper?1:0,modes:T?(T.modes.length>1?T.modes.slice():[]):MODES(auto||c==='br'?1:0,burst,X.hyper),mi:0,sel:0,sw:C.sw,mv:C.mv*(1+((X.sp||0)+(m.sp||0))/100),sil:!!(X.sil||m.sil),th:!!m.th,pen:!!(X.pen||m.pen),fl:m.fl?1:0,em:m.em|0,nc:AM().nvM(key,m)?1:0}}
 export function mkGun(spec,kind){if(!spec)return null;if(spec.melee)return{s:spec,melee:1};
  return{s:spec,mag:spec.mag,res:spec.spare,max:spec.mag+Math.ceil(spec.spare*1.5),br:0}}
 /* how many rounds the gun takes: a round left in the chamber stays there and comes on top */
@@ -30,6 +30,11 @@ export const gname=k=>(GTX[k]||[k,'',k])[2];
 /* the unit fitted to the gun in hand: laser beam and / or weapon light. Both go out while the gun is being changed */
 const emOf=a=>{const g=a&&!a.dead&&!(a.sw>0)&&a.slots&&a.slots[a.cur];return g&&!g.melee?g.s.em|0:0};
 export const laserOn=a=>!!(emOf(a)&3);
+/* night vision: with the goggles down a fitted laser works in infrared, so only other goggles see it. A magnified scope cannot be used behind the tubes: the gun is held tilted and aimed with that laser (nc comes from the 3D sight pictures, see AMMO.nvM) */
+export const nvUse=a=>!!(a&&a.nvg>0&&!a.dead&&MS.G&&MS.G.night);
+export const nvCant=a=>{const g=nvUse(a)&&a.slots&&a.slots[a.cur];return !!(g&&!g.melee&&g.s.nc)};
+export const irOn=a=>laserOn(a)&&nvUse(a);
+export const nvSay=a=>nvCant(a)?(laserOn(a)?' · กล้องขยายใช้คู่กันไม่ได้ ถือปืนเอียงเล็งด้วยเลเซอร์ IR':' · กล้องขยายใช้คู่กันไม่ได้ และไม่มีเลเซอร์ กระสุนกระจายขึ้น'):laserOn(a)?' · เลเซอร์เป็นแบบ IR':'';
 export const lightOn=a=>!!(emOf(a)&4);
 export const gun=a=>a.slots[a.cur];
 /* ================= actions ================= */
@@ -64,7 +69,7 @@ export function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)re
  g.mag--;a.shots++;
  const mv=hyp(a.vx,a.vy)>20&&!has(a,'gungho'),stillB=has(a,'marks')&&!mv?.8:1;
  {const gap=MS.G.t-(a.lsT||0);if(gap>.22)a.sus=Math.max(0,(a.sus||0)-(gap-.22)*18);a.sus=(a.sus||0)+1;a.lsT=MS.G.t}
- let spr=(w.spr*(mv?1.7:1)*stillB+a.rec+bloomOf(a))*(has(a,'steady')?.75:1)*(a.st.fx?1.4:1)*(a.st.pn>0?1.2:1)*(a.blind>0?3:1)*(a.stun>0?2:1);
+ let spr=(w.spr*(mv?1.7:1)*stillB+a.rec+bloomOf(a))*(has(a,'steady')?.75:1)*(nvCant(a)&&!laserOn(a)?1.35:1)*(a.st.fx?1.4:1)*(a.st.pn>0?1.2:1)*(a.blind>0?3:1)*(a.stun>0?2:1);
  if(!a.isP&&a.aimK)spr*=a.aimK;
  const gx=a.x+Math.cos(a.ang)*16,gy=a.y+Math.sin(a.ang)*16;
  for(let i=0;i<w.pel;i++){const an=a.ang+(Math.random()+Math.random()-1)*spr+(w.sg&&!w.shell?w.sg.pat*Math.min(a.sus||0,14)*.0045*(w.c==='sn'?0:1):0);MS.G.bul.push({x:gx,y:gy,sx:gx,sy:gy,vx:Math.cos(an)*w.spd,vy:Math.sin(an)*w.spd,l:w.life*(w.shell?1.7:2.6),dmg:w.dmg,o:a,k:w.k,rng:w.rng,pen:w.pen,pp:0,fl:w.fl,sn:w.c==='sn',sg:w.shell?1:0})}

@@ -5,7 +5,7 @@ import { foes, useField, useLethal, useSonar, useStreak, useTac } from './Equipm
 import { buyDo, buyGun, objGoal, ownGun } from './ObjectiveSystem.js';
 import { fovOf, has, inCone, mvMul } from './PlayerSystem.js';
 import { navStep } from './NavSystem.js';
-import { fire, gun, laserOn, lightOn, startReload, swapTo, total } from './WeaponSystem.js';
+import { fire, gun, irOn, laserOn, lightOn, startReload, swapTo, total } from './WeaponSystem.js';
 import { freeSpot, outZone, ray, slBeam } from './WorldSystem.js';
 import { D, DEVON, ENV, GP, H, KS, LE, NT, SHOP, W, hyp } from './data.js';
 import { K, angd, clamp, rnd } from './util.js';
@@ -48,7 +48,7 @@ function aiUpkeep(a,dt){const A=a.ai;
 /* 2. the nearest enemy it can really see: distance, cover, smoke, view cone, light, perks */
 export function aiSee(a,dt,enemies){let tgt=null,bd=1e9;
  a.alert=Math.max(0,(a.alert||0)-dt);const fv=fovOf(a),fvL=MS.G.night?fovOf(a,true):fv;
- for(const o of enemies){const d=hyp(o.x-a.x,o.y-a.y);const fq=(MS.G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)?1.25:1)*(lightOn(o)?1.35:1);
+ for(const o of enemies){const d=hyp(o.x-a.x,o.y-a.y);const fq=(MS.G.night&&o.lv>NT.lit)?fvL:fv;const sil=o.sil>0,cold=has(o,'cold');const det=(sil?220:cold?520:900)*(has(o,'ghost')?.85:1)*(laserOn(o)&&(!irOn(o)||a.nvg>0)?1.25:1)*(lightOn(o)?1.35:1);
   if(d>det*(MS.G.jam[a.team]>MS.G.t?.6:1))continue;if(!ray(a.x,a.y,o.x,o.y,true))continue;if(a.blind>0)continue;if(!(a.alert>0)&&!inCone(a,o,fq.fov,Math.min(det,fq.range)))continue;if(d<bd){bd=d;tgt=o}}
  return[tgt,bd]}
 /* 3. low on ammunition and not pressed: walk to a crate or a dropped gun */

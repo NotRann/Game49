@@ -4,6 +4,7 @@ import { sonarAI } from './AISystem.js';
 import { has, seen2 } from './PlayerSystem.js';
 import { explode, throwG } from './ProjectileSystem.js';
 import { darkStart, inCover, ray } from './WorldSystem.js';
+import { nvSay } from './WeaponSystem.js';
 import { ENV, FU, H, KS, KSK, LE, NT, TA, W, hyp, mouse, opt } from './data.js';
 import { emit } from './events.js';
 import { angd, clamp, rnd } from './util.js';
@@ -17,13 +18,13 @@ export function useLethal(a){const g=a.gr.le,d=LE[g.k];if(!d||g.n<=0||a.dead||a.
  if(d.t==='mine'){MS.G.mines.push({x:a.x,y:a.y,o:a,d,k:g.k,ang:a.ang,t:1});return}
  if(d.t==='knife'){MS.G.bul.push({x:a.x,y:a.y,sx:a.x,sy:a.y,vx:Math.cos(a.ang)*900,vy:Math.sin(a.ang)*900,l:.45,dmg:70,o:a,k:'knife',rng:400,kn:1});return}
  throwG(a,{t:d.t,k:g.k,fuse:d.fuse,r:d.r,dmg:d.dmg,dur:d.dur,dps:d.dps,stick:d.stick})}
-export function useTac(a){const g=a.gr.ta,d=TA[g.k];if(d&&d.t==='nvg'&&MS.G.night&&!a.dead&&(a.nvg>0||a.nvgB>0)){if(a.nvg>0){a.nvgB=a.nvg;a.nvg=0;if(a.isP)emit('alert','NVG ปิด')}else{a.nvg=a.nvgB;a.nvgB=0;if(a.isP)emit('alert','NVG เปิด')}return}
+export function useTac(a){const g=a.gr.ta,d=TA[g.k];if(d&&d.t==='nvg'&&MS.G.night&&!a.dead&&(a.nvg>0||a.nvgB>0)){if(a.nvg>0){a.nvgB=a.nvg;a.nvg=0;if(a.isP)emit('alert','NVG ปิด')}else{a.nvg=a.nvgB;a.nvgB=0;if(a.isP)emit('alert','NVG เปิด'+nvSay(a))}return}
  if(!d||g.n<=0||a.dead||a.use)return;g.n--;
  if(['flash','stun','smoke','gas','decoy'].includes(d.t)){throwG(a,{t:d.t,k:g.k,fuse:d.t==='smoke'?.6:1,r:d.t==='smoke'?120:d.t==='gas'?105:380})}
  else if(d.t==='snap'){MS.G.rev[a.team]=Math.max(MS.G.rev[a.team],MS.G.t+6);MS.G.revMode=MS.G.revMode||[0,0];MS.G.revMode[a.team]=700;if(a.isP)emit('alert','สแนปช็อต · เห็นศัตรูใกล้เคียง')}
  else if(d.t==='hb'){MS.G.rev[a.team]=Math.max(MS.G.rev[a.team],MS.G.t+8);MS.G.revMode=MS.G.revMode||[0,0];MS.G.revMode[a.team]=520;if(a.isP)emit('alert','ฮาร์ทบีต · ตรวจจับการเต้นของหัวใจ')}
  else if(d.t==='stim'){a.stim=6;a.st.pnI=Math.max(a.st.pnI,10);a.st.pn=0}
- else if(d.t==='nvg'){a.nvg=MS.G.night?NT.bat:18;a.nvgB=0;if(MS.G.night&&a.isP)emit('alert','NVG เปิด · แบตเตอรี่ '+NT.bat+' วินาที')}}
+ else if(d.t==='nvg'){a.nvg=MS.G.night?NT.bat:18;a.nvgB=0;if(MS.G.night&&a.isP)emit('alert','NVG เปิด · แบตเตอรี่ '+NT.bat+' วินาที'+nvSay(a))}}
 export function useField(a){const f=a.gr.fu;if(a.dead||f.ch<=0||f.cd>0||a.use)return;const d=FU[f.k];f.ch--;f.cd=d.cd*cdMul(a);if(a.isP)emit('feed',d.n);
  if(f.k==='medkit'){a.med.ifak++;a.med.band++;f.cd=999}
  else if(f.k==='ammo'){a.slots.forEach(g=>{if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+g.s.pk*1.5|0)})}

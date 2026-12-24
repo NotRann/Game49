@@ -4,7 +4,7 @@ import { WEIGHT, ai, aiNeed } from './AISystem.js';
 import { conditionTick } from './CombatSystem.js';
 import { foes, pickKS } from './EquipmentSystem.js';
 import { giveSlots } from './ObjectiveSystem.js';
-import { fire, gun, mkGun, mkSpec, reloadTick, total } from './WeaponSystem.js';
+import { fire, gun, mkGun, mkSpec, nvCant, reloadTick, total } from './WeaponSystem.js';
 import { freeSpot, inCover, ray } from './WorldSystem.js';
 import { D, DEVON, ENV, FU, H, KS, LE, MAPS, MEDS, NEAR, NT, PERKS, TA, TOUCH, UNL, W, cam, hyp, mouse, opt } from './data.js';
 import { emit } from './events.js';
@@ -35,7 +35,7 @@ export function equip(a){a.sus=0;a.mhp=100+(a.lsHp||0)+(has(a,'iron')?25:0)+(a.b
  a.gr={le:{k:a.kit.le in LE?a.kit.le:'frag',n:le.n+P+De},ta:{k:a.kit.ta in TA?a.kit.ta:'flash',n:ta.n+P},fu:{k:a.kit.fu in FU?a.kit.fu:'medkit',cd:10,ch:1+P}};a.gr.le.n+=Math.max(0,Math.round((a.kit.mods&&a.kit.mods.nade)||0))}
 export function spawnPos(a){const M=MS.MAPD||MAPS.yard,Q=(MS.SPAWN||M.sp)[MS.G&&MS.G.ffa?(Math.random()<.5?1:0):(a.team?1:0)];const Z=MS.G&&MS.G.zone;if(Z&&Math.max(Z.m,Z.tgt)>0){const zm=Math.max(Z.m,Z.tgt)+50,zy=Math.max(Z.m,Z.tgt)*.5+50,x0=zm,x1=W-zm,y0=zy,y1=H-zy;if(x1-x0>160&&y1-y0>120){const w=(x1-x0)*.38;for(let i=0;i<80;i++){a.x=a.team?x1-rnd(0,w):x0+rnd(0,w);a.y=rnd(y0,y1);if(!inCover(a.x,a.y,18)&&!ENV.reserved(a.x,a.y))return}const f=freeSpot((x0+x1)/2,(y0+y1)/2);a.x=f[0];a.y=f[1];return}}
  for(let i=0;i<60;i++){a.x=Q[0]+rnd(0,Q[2]);a.y=Q[1]+rnd(0,Q[3]);if(!inCover(a.x,a.y,18)&&!ENV.reserved(a.x,a.y))return}const f=freeSpot(Q[0]+Q[2]/2,Q[1]+Q[3]/2);a.x=f[0];a.y=f[1]}
-export function fovOf(o,lit){const s=gun(o).s,sn=['sn','mk'].includes(s.c),zoom=o.isP&&(mouse.rmb||TOUCH.zoom)&&sn,eg=has(o,'eagle')?1.2:1,z=(o.fx&&o.cur===0&&!s.melee)?(o.fx.zoom||1):1;let fov=1.95-.2*(z-1),rg=(sn?1100:820)*(1+.12*(z-1));if(zoom){fov*=.54;rg*=1.55}if(MS.G&&((MS.G.ev&&MS.G.ev.k==='dark')||MS.G.night)&&!lit){const nv=o.nvg>0,w=nv?(o.nvW||0):0;fov*=nv?NT.nvFov*(1-w)+NT.noFov*w:NT.noFov;rg*=nv?NT.nvRange*(1-w)+NT.noNv*w:NT.noNv}return{fov:Math.max(.7,fov),range:rg*eg*ENV.visMul(MS.G?MS.G.t:0)}}
+export function fovOf(o,lit){const s=gun(o).s,sn=['sn','mk'].includes(s.c),ct=nvCant(o),zoom=o.isP&&(mouse.rmb||TOUCH.zoom)&&sn&&!ct,eg=has(o,'eagle')?1.2:1,z=(o.fx&&o.cur===0&&!s.melee&&!ct)?(o.fx.zoom||1):1;let fov=1.95-.2*(z-1),rg=(sn?1100:820)*(1+.12*(z-1));if(zoom){fov*=.54;rg*=1.55}if(MS.G&&((MS.G.ev&&MS.G.ev.k==='dark')||MS.G.night)&&!lit){const nv=o.nvg>0,w=nv?(o.nvW||0):0;fov*=nv?NT.nvFov*(1-w)+NT.noFov*w:NT.noFov;rg*=nv?NT.nvRange*(1-w)+NT.noNv*w:NT.noNv}return{fov:Math.max(.7,fov),range:rg*eg*ENV.visMul(MS.G?MS.G.t:0)}}
 export function inCone(o,a,fov,range){const d=hyp(a.x-o.x,a.y-o.y);if(d>range)return false;if(d<NEAR)return ray(o.x,o.y,a.x,a.y,true);return Math.abs(angd(Math.atan2(a.y-o.y,a.x-o.x),o.ang))<fov/2&&ray(o.x,o.y,a.x,a.y,!gun(o).s.th)}
 export function seen(p,a){for(const o of MS.G.acts){if(o.team!==p.team||o.dead)continue;const f=fovOf(o,MS.G.night&&a.lv>NT.lit);if(inCone(o,a,f.fov,f.range))return true}
  if(a.wk>MS.G.t&&a.wkT===p.team)return true;
