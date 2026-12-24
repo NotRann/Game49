@@ -13,7 +13,7 @@ export const drive = (u, a, b, c, d = .016) => { if (u <= a) return 0; if (u < b
 const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 /* weight class: how quickly the weapon answers the hands (1 = light pistol) and how far it dips */
 export const MASS = { hg: 1, smg: .84, ar: .72, br: .64, mk: .62, sg: .66, lmg: .44, sn: .5, ln: .45, me: 1 };
-const ROCK = /AK|AEK|RPK|Dragunov|Vityaz|Bizon|Saiga|Vepr|Galil|M14|MK14|Kastov|KRS|Groza|AN-94|Val|Vikhr|FN FAL|STG|TKB|Sokol|PU-21|CETME|HK91|HK93|G3|FG 42|M1 |Valmet|SVD|ShAK|RK-9/, SLAP = /HK91|HK93|MP5|G3\b|Lachmann|RAPP|CETME|MP-5/, CATCH = /M4|M16|AR-|MCX|HK433|HK416|ACR|SCAR|Colt|Honey|CMMG|MPX|LWRC|Peacekeeper|MK35|716|SR-25|M13|FTAC Recon|XMR|HCAR|Osprey|BREN|ARX|TR-76|EGRT|Axion|BAL|Hyeon|VX|Squall|MXR|M8A1|SWAT|SG 55|AUG|AK-12K/;
+const ROCK = /AK|AEK|RPK|Dragunov|Vityaz|Bizon|Saiga|Vepr|Galil|M14|MK14|Kastov|KRS|Groza|AN-94|Val|Vikhr|FN FAL|STG|TKB|Sokol|PU-21|CETME|HK91|HK93|G3|FG 42|M1 |Valmet|SVD|ShAK|RK-9|Type 88|SVU|VSS|FALO|SA58|\|M21$|QBU/, SLAP = /HK91|HK93|MP5|G3\b|Lachmann|RAPP|CETME|MP-5/, CATCH = /M4|M16|AR-|MCX|HK433|HK416|ACR|SCAR|Colt|Honey|CMMG|MPX|LWRC|Peacekeeper|MK35|716|SR-25|M13|FTAC Recon|XMR|HCAR|Osprey|BREN|ARX|TR-76|EGRT|Axion|BAL|Hyeon|VX|Squall|MXR|M8A1|SWAT|SG 55|AUG|AK-12K|C8A3|\|C25$|M231|LSV M|M27 IAR|M38A7|M110A1|GDMR|Daewoo|HAMR|EF88|SA58|SCX/;
 export function profile(w) {
   if (w.RP) return w.RP; const id = w.id, s = w.s, h = hash(id), r = (k) => ((h >>> (k * 5)) & 31) / 31 - .5, mb = w.D.mb || {}, big = ['drum', 'twin'].includes(mb.k), m = MASS[w.cls] || .7;
   const rock = !s.pistol && !w.top && !w.side && !big && ROCK.test(id), slap = !s.pistol && SLAP.test(id) && !!w.P.charge, hold = !!w.hold0, nohandle = !s.pistol && !s.mc && !w.P.charge && (!w.P.bolt || (s.am || [-8])[0] < -20), bolt = s.man === 'bolt' ? 'man' : nohandle ? 'catch' : s.pistol ? (r(1) > .12 || !hold ? 'rack' : 'thumb') : slap ? 'slap' : hold && CATCH.test(id) ? 'catch' : hold && r(2) > .1 ? 'catch' : 'charge';
@@ -126,7 +126,7 @@ function belt(w, E) {
   });
 }
 /* ---------- Kalashnikov family, magazine empty ---------- */
-const AK = [[/RPK|Kastov LSW|Sokol 545|PU-21/, 'rpk'], [/Saiga|Vepr/, 'sg'], [/AKS-74U|Vityaz/, 'krink'], [/AK-12|AN-94 \(MWIII\)|KRS|RK-9|AK-105/, 'mod'], [/AK-74|AEK|AN-94/, '74'], [/AK-47|AK-103/, 'akm']];
+const AK = [[/RPK|Kastov LSW|Sokol 545|PU-21/, 'rpk'], [/Saiga|Vepr/, 'sg'], [/AKS-74U|Vityaz/, 'krink'], [/AK-12|AN-94 \(MWIII\)|KRS|RK-9|AK-105|AK-15|AK-19/, 'mod'], [/AK-74|AEK|AN-94|Type 88/, '74'], [/AK-47|AK-103/, 'akm']];
 export function akFam(w) { if (w.s.pistol || w.top || w.side || !w.s.mc) return null; const b = w.D.mb; if (!b || ['drum', 'twin'].includes(b.k)) return null; const f = AK.find((q) => q[0].test(w.id)); return f ? f[1] : null; }
 /* toss = the empty is unlatched with the thumb, rocked out and thrown away · knock = the fresh magazine's front edge hits the catch and sweeps the empty out · keep = lowered and kept
    hand on the handle: over = left hand over the top cover · under = left hand under the receiver · right = the firing hand, for the heavy guns that lie on the left arm */
@@ -159,7 +159,7 @@ function ak(w) {
    drop  = button release: thumb or finger presses, the gun is flicked, the magazine leaves by itself
    knock = lever or paddle: the fresh magazine comes up in the hand, hits the catch and drives the old one out
    strip = drums, helical and very heavy magazines, heel catches: the hand tears the old one out and throws it */
-const LEVER = /MP5|UMP|Lachmann|RAPP|UMP45|CETME|Dragunov|KRS|Type 63|Bizon/, BUTTON = /MRAD|Carrack|Longbow|Shadow|XR-3|FJX|HK433|SG 55|SIG|M1 /, HEEL = /Makarov|P220|PM-40|Uzi Pro|vz\. 61/, HEAVY = /ZRG|MORS/;
+const LEVER = /MP5|UMP|Lachmann|RAPP|UMP45|CETME|Dragunov|KRS|Type 63|Bizon|PDC-45|\|PL8|QBU|SVU/, BUTTON = /MRAD|Carrack|Longbow|Shadow|XR-3|FJX|HK433|SG 55|SIG|M1 /, HEEL = /Makarov|P220|PM-40|Uzi Pro|vz\. 61/, HEAVY = /ZRG|MORS/;
 export function fastStyle(w) { const id = w.id, p = profile(w), b = w.D.mb || {}, big = p.big || w.s.helix; if (w.s.pistol) return HEEL.test(id) ? 'strip' : 'drop'; const lever = !BUTTON.test(id) && (akFam(w) || p.rock || p.slap || LEVER.test(id) || w.cls === 'sn' && w.s.man === 'bolt' || /Barrett M82|XM109|GM6|Signal/.test(id)); if (HEAVY.test(id) || big && lever || w.s.helix) return 'strip'; void b; return lever ? 'knock' : 'drop'; }
 function fast(w, E) {
   return get(w, 'fs' + E, () => {

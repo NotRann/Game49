@@ -1,7 +1,7 @@
 // every weapon's iron sights, measured on the built 3D model (no GPU): separate parts, seated, line of sight clear, folded under an optic.
 // With --docs it also writes the GUNSMITH_IRON_SIGHT_*.md documents. Run by build.sh --audit.
 globalThis.window={};const ctx=new Proxy({},{get:(t,k)=>k==='createImageData'?(w,h)=>({data:new Uint8ClampedArray(w*h*4)}):()=>({addColorStop(){}}),set:()=>true});globalThis.document={createElement:()=>({getContext:()=>ctx,width:0,height:0})};
-const {readFileSync,writeFileSync,existsSync}=await import('fs');const ROOT=process.argv[2];(0,eval)(readFileSync(ROOT+'/opx_data.js','utf8'));const D=window.OPX_DATA;
+const {readFileSync,writeFileSync,existsSync}=await import('fs');const ROOT=process.argv[2];(0,eval)(readFileSync(ROOT+'/opx_data.js','utf8'));(0,eval)(readFileSync(ROOT+'/ammo_data.js','utf8'));const D=window.OPX_DATA;
 const {assemble}=await import('../src/forge.js');const {CAT}=await import('../src/catalog.js');const {why}=await import('../src/rules.js');const {REAR,FRONT,PIST,IRON,SETS,user}=await import('../src/sights.js');
 const tris=(G,want)=>{const o=[];G.traverse(m=>{if(!m.isMesh||(want&&m.userData.part!==want))return;const p=m.geometry.attributes.position.array;for(let i=0;i<p.length;i+=9)o.push([p.subarray(i,i+9),m.userData.part])});return o};
 const box=T=>T.reduce((a,[p])=>{for(let i=0;i<9;i+=3)for(let k=0;k<3;k++){a[k]=Math.min(a[k],p[i+k]);a[k+3]=Math.max(a[k+3],p[i+k])}return a},[1e9,1e9,1e9,-1e9,-1e9,-1e9]);

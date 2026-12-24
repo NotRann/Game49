@@ -2,7 +2,7 @@
    Run through arsenal/tools/build.sh. With --docs it also rewrites the generated tables in the GUNSMITH_*.md documents. */
 import { readFileSync, writeFileSync } from 'fs';
 globalThis.window = {}; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-const root = process.argv[2]; (0, eval)(readFileSync(root + '/opx_data.js', 'utf8')); const D = window.OPX_DATA;
+const root = process.argv[2]; (0, eval)(readFileSync(root + '/opx_data.js', 'utf8')); (0, eval)(readFileSync(root + '/ammo_data.js', 'utf8')); const D = window.OPX_DATA;
 const { CAT } = await import('../src/catalog.js'), { why, WHY } = await import('../src/rules.js'), { assemble } = await import('../src/forge.js');
 const pats = [], idx = {}, w = {}, st = {}, ref = {}, rows = [];
 for (const r of D.WP) {

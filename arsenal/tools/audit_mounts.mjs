@@ -1,7 +1,7 @@
 // every weapon × every fitting attachment, checked without a GPU: finite, not floating (touches the weapon), mounted at its socket
 // run: esbuild this file (--bundle --platform=node --format=esm --external:fs) and call it with the repository path; build.sh --audit does both
 globalThis.window={};const ctx=new Proxy({},{get:(t,k)=>k==='createImageData'?(w,h)=>({data:new Uint8ClampedArray(w*h*4)}):()=>({addColorStop(){}}),set:()=>true});globalThis.document={createElement:()=>({getContext:()=>ctx,width:0,height:0})};
-const {readFileSync}=await import('fs');(0,eval)(readFileSync(process.argv[2]+'/opx_data.js','utf8'));const D=window.OPX_DATA;
+const {readFileSync}=await import('fs');(0,eval)(readFileSync(process.argv[2]+'/opx_data.js','utf8'));(0,eval)(readFileSync(process.argv[2]+'/ammo_data.js','utf8'));const D=window.OPX_DATA;
 const {assemble}=await import('../src/forge.js');const {CAT}=await import('../src/catalog.js');const {why}=await import('../src/rules.js');
 import {Box3} from 'three';
 const PART={opt:'optic',muz:'muzzle',bar:'barrel',ub:'underbarrel',mag:'magazine',grip:'grip',stk:'stock',las:'laser',ammo:'ammo',pmuz:'muzzle',pbar:'barrel',plas:'laser',popt:'optic',pmag:'magazine',pamm:'ammo'};
