@@ -64,7 +64,7 @@ export function cycle(a,g,w){const iv=60/w.rpm,k=w.act;g.br=(g.br||0)+1;
  if(k==='pump'||k==='lever'||(k==='hybrid'&&w.pm)){a.pmT=.14;return k==='hybrid'?iv*1.5:iv}
  return iv}
 export function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)return 0;
- if(g.melee){a.cd=w.cd;a.mel=.16;emit('sound','click',.9,a.x,a.y);for(const o of MS.G.acts)if(o.team!==a.team&&!o.dead&&hyp(o.x-a.x,o.y-a.y)<w.rng+12){const an=Math.atan2(o.y-a.y,o.x-a.x);if(Math.abs(angd(an,a.ang))<1){a.shots++;hurt(o,a,w.dmg*dm(a),'body',an,'me')}}return 1}
+ if(g.melee){a.cd=w.cd;a.mel=.16;emit('sound','click',.9,a.x,a.y);for(const o of MS.G.acts)if(o.team!==a.team&&!o.dead&&hyp(o.x-a.x,o.y-a.y)<w.rng+12){const an=Math.atan2(o.y-a.y,o.x-a.x);if(Math.abs(angd(an,a.ang))<1){a.shots++;o.hk=w.k;hurt(o,a,w.dmg*dm(a),'body',an,'me')}}return 1}
  if(a.rl>0&&!(a.rlS&&g.mag>0))return 0;
  if(JM().stop(a))return 0;
  if(g.mag<=0){startReload(a);return 0}

@@ -29,7 +29,7 @@ export function bulletTick(p,dt){
      if(cc.mat==='g'){b.in=cc}else if(b.pen&&thin&&(b.pc||0)<2&&cc.mat!=='x'){b.pc=(b.pc||0)+1;b.dmg*=.6;b.in=cc}else{alive=0;MS.G.fx.push({x:b.x,y:b.y,t:.25,k:'spark'});break}}}else b.in=null}
    for(const t of MS.G.turrets){if(t.team!==b.o.team&&(b.x-t.x)*(b.x-t.x)+(b.y-t.y)*(b.y-t.y)<150){t.hp-=b.dmg;alive=0;MS.G.fx.push({x:b.x,y:b.y,t:.2,k:'spark'});break}}
    if(!alive)break;
-   for(const o of MS.G.acts){if(o===b.o||o.dead||o.team===b.o.team)continue;const R=has(o,'lowp')?11:13,dx=b.x-o.x,dy=b.y-o.y;if(dx*dx+dy*dy<R*R){const side=Math.abs(dx*(-b.vy)+dy*b.vx)/hyp(b.vx,b.vy);const zone=b.kn?'body':side<4?'head':side<9?'body':'limb';const trav=hyp(b.x-b.sx,b.y-b.sy),fall=fallF(trav,b);hurt(o,b.o,b.dmg*fall*dm(b.o)*(b.o.isP?1:.7),zone,Math.atan2(b.vy,b.vx));if(b.fl&&!o.dead){o.slow=Math.max(o.slow,.3);o.rec=Math.min(1.2,o.rec+.3);if(!o.isP)o.ang+=rnd(-.3,.3)}alive=0;break}}}
+   for(const o of MS.G.acts){if(o===b.o||o.dead||o.team===b.o.team)continue;const R=has(o,'lowp')?11:13,dx=b.x-o.x,dy=b.y-o.y;if(dx*dx+dy*dy<R*R){const side=Math.abs(dx*(-b.vy)+dy*b.vx)/hyp(b.vx,b.vy);const zone=b.kn?'body':side<4?'head':side<9?'body':'limb';const trav=hyp(b.x-b.sx,b.y-b.sy),fall=fallF(trav,b);o.hk=b.k;hurt(o,b.o,b.dmg*fall*dm(b.o)*(b.o.isP?1:.7),zone,Math.atan2(b.vy,b.vx));if(b.fl&&!o.dead){o.slow=Math.max(o.slow,.3);o.rec=Math.min(1.2,o.rec+.3);if(!o.isP)o.ang+=rnd(-.3,.3)}alive=0;break}}}
   if(alive&&!b.w&&b.o!==p&&!p.dead&&hyp(b.x-p.x,b.y-p.y)<55){b.w=1;emit('sound','whiz',1,b.x,b.y)}
   b.l-=dt;if(b.l<=0)alive=0;if(!alive)MS.G.bul.splice(i,1)}}
 export function grenadeTick(dt){

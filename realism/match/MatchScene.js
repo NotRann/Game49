@@ -244,7 +244,7 @@ export class MatchScene extends Phaser.Scene {
     if (a.dead) return;
     const col = a.team ? 0xef4444 : 0xfacc15, gn = S.gun(a);
     if (gn.melee) { const sw = a.mel > 0 ? Math.sin((1 - a.mel / .16) * Math.PI) * 1.6 - .8 : 0; this.rot(g, a.x, a.y, a.ang + sw, 8, -2, 22, 3, 0xcfd6dc); this.rot(g, a.x, a.y, a.ang + sw, 4, -2.5, 6, 5, 0x1b2128); }
-    else { const L = ({ ar: 26, br: 28, smg: 20, lmg: 32, mk: 32, sn: 38, sg: 28, hg: 14 })[gn.s.c] || 22; this.rot(g, a.x, a.y, a.ang, 6, -2, L, 4, 0x10151a); this.rot(g, a.x, a.y, a.ang, 6, -1, L - 4, 2, 0x2b343c); }
+    else { const L = ({ ar: 26, br: 28, smg: 20, lmg: 32, mk: 32, sn: 38, sg: 28, hg: 14 })[gn.s.c] || 22; this.rot(g, a.x, a.y, a.ang, 6, -2, L, 4, 0x10151a); this.rot(g, a.x, a.y, a.ang, 6, -1, L - 4, 2, a.kit && a.kit.cam && a.kit.cam[gn.s.k] ? parseInt(a.kit.cam[gn.s.k].slice(1), 16) : 0x2b343c); }
     g.fillStyle(0x1b2128, 1).fillCircle(a.x, a.y, 12);
     g.fillStyle(0xe9edf0, 1).fillCircle(a.x + 2 * Math.cos(a.ang) , a.y + 2 * Math.sin(a.ang), 5);   // head marker (legacy fallback when no portrait)
     g.lineStyle(2.5, col, 1).strokeCircle(a.x, a.y, 12);

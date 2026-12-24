@@ -12,7 +12,7 @@ import { rnd } from './util.js';
 export function noise(a,r,kind){if(!MS.G||a.sil>0||has(a,'ghost')&&kind==='step')return;MS.G.pings.push({x:a.x,y:a.y,r,t:2.2,team:a.team,m:2.2})}
 export function bleedChance(o,d,zone){if(zone==='limb'){if(d>=18&&Math.random()<(has(o,'tough')?.18:.34))o.st.fx=1}
  if(d>=12&&Math.random()<.3&&!o.st.lb&&!o.st.hb)o.st.lb=1;if(d>=38&&Math.random()<.38)o.st.hb=1;o.st.lb=o.st.hb?0:o.st.lb;if(d>=10&&o.st.pnI<=0)o.st.pn=Math.max(o.st.pn,18)}
-export function hurt(o,a,dmg,zone,ang,src){if(o.dead||o.inv>0)return;if(DEVON&&MS.DF.rlOne&&a&&a.isP&&!o.isP)dmg=Math.max(dmg,9999);const sp=src==='ex'||src==='fire'||src==='ks';
+export function hurt(o,a,dmg,zone,ang,src){if(o.dead||o.inv>0)return;if(DEVON&&MS.DF.rlOne&&a&&a.isP&&!o.isP)dmg=Math.max(dmg,9999);const sp=src==='ex'||src==='fire'||src==='ks';if(sp)o.hk='';
  let m=zone==='head'?(a&&has(a,'marks')?3:2.2):zone==='limb'?(has(o,'tough')?.8:.65):1;if(sp&&has(o,'flak'))m*=.6;if(src==='ex'&&has(o,'bomb'))m*=.9;
  let d=Math.round(dmg*m);if(src==='fire'){o.dot=(o.dot||0)+dmg*m;d=Math.floor(o.dot+1e-9);o.dot-=d;if(d<1){o.lastHit=MS.G.t;if(a&&!o.isP)o.alert=1.8;return}}   /* damage over time arrives in fractions: keep them until they make a whole point */
  if(o.ov>0){const ab=Math.min(o.ov,d);o.ov-=ab;d-=ab}o.hp-=d;if(zone==='limb'&&!has(o,'tough'))o.slow=1.3;o.lastHit=MS.G.t;if(a&&!o.isP)o.alert=1.8;
@@ -23,7 +23,7 @@ export function hurt(o,a,dmg,zone,ang,src){if(o.dead||o.inv>0)return;if(DEVON&&M
  if(o.use&&o.use.k!=='x'&&d>=25&&Math.random()<.5)o.use.t+=.6;
  if(o.hp<=0){if(has(o,'last')&&!o.ls){o.ls=1;o.hp=1;o.inv=2;if(o.isP)emit('alert','ลุกสู้!');return}kill(o,a,zone)}}
 export function kill(o,a,zone){if(a&&a.isP&&a!==o)emit('sound','kill',1);o.dead=1;o.rt=o.isP?5:5.5;o.d++;o.use=null;
- if(a&&a!==o){a.k++;if(!MS.G.noScore)a.team?MS.G.B++:MS.G.A++;if(has(a,'scav')){const g=a.slots[0];if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+Math.ceil(g.s.pk/2))}if(has(a,'medic'))a.hp=Math.min(a.mhp,a.hp+20);if(a.isP)emit('vibrate',[20,40,20])}
+ if(a&&a!==o){a.k++;if(a.isP&&o.hk){const W9=a.wk||(a.wk={}),q9=W9[o.hk]||(W9[o.hk]={k:0,h:0});q9.k++;if(zone==='head')q9.h++}if(!MS.G.noScore)a.team?MS.G.B++:MS.G.A++;if(has(a,'scav')){const g=a.slots[0];if(g&&!g.melee)g.res=Math.min(g.max-g.mag,g.res+Math.ceil(g.s.pk/2))}if(has(a,'medic'))a.hp=Math.min(a.mhp,a.hp+20);if(a.isP)emit('vibrate',[20,40,20])}
  emit('feed',(a?(a.isP?'คุณ':a.name):'—')+' ▸ '+(o.isP?'คุณ':o.name)+(zone==='head'?' · ยิงหัว':''));
  const g=o.slots[0];if(g&&!g.melee&&total(g)>0)MS.G.drops.push({x:o.x,y:o.y,g:{s:g.s,mag:g.mag,res:g.res,max:g.max},life:45});
  emit('blood:pool',o);

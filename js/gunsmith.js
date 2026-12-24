@@ -28,7 +28,7 @@ function equip(p, id) { const w = wOf(id), k = place(p, id); if (!k) return w &&
 const CV = D.CV || {}, baseOf = (id) => (CV[id] ? CV[id].base : id), convs = (id) => { const b = baseOf(id), L = Object.keys(CV).filter((k) => CV[k].base === b); return L.length ? [b].concat(L) : []; };
 function platform(id) { const b = baseOf(id), P0 = (D.PLAT || []).find((x) => x[1] === b || x[2].A.includes(b)), L = convs(id); return { base: b, name: P0 ? P0[0] : '', list: L, kin: P0 ? [P0[1], ...P0[2].A].filter((k) => k !== b && wOf(k)) : [], related: P0 ? P0[2].B.filter((k) => wOf(k)) : [], apart: P0 ? P0[2].C.filter((k) => wOf(k)) : [] }; }
 /* returns {to, skip}: parts that do not fit the other configuration stay stored with the one they were fitted to */
-function convert(p, from, to) { if (from === to || !convs(from).includes(to)) return { to: from, skip: [] }; const L = ld(p), a = Object.assign({}, cfg(p, from)), was = eq(p, from), k = place(p, to), had = (L.wa || {})[to]; let skip = []; L.wa = L.wa || {}; if (!had) { const r = into(to, out(a)); skip = r.skip; if (Object.keys(r.att).length) L.wa[to] = r.att; } if (was && k) swap(p, to, k); save(); return { to, skip }; }
+function convert(p, from, to) { if (from === to || !convs(from).includes(to)) return { to: from, skip: [] }; const L = ld(p), a = Object.assign({}, cfg(p, from)), was = eq(p, from), k = place(p, to), had = (L.wa || {})[to]; let skip = []; L.wa = L.wa || {}; if (!had) { const r = into(to, out(a)); skip = r.skip; if (Object.keys(r.att).length) L.wa[to] = r.att; } if (L.wc && L.wc[from] && !L.wc[to] && !setCamo(p, to, L.wc[from])) void 0; if (was && k) swap(p, to, k); save(); return { to, skip }; }
 /* parts already fitted that this gun does not physically take (from before the rules): they keep working until removed */
 const odd = (id, att) => Object.keys(att || {}).filter((s) => why(id, s, att[s]));
 /* ---------- numbers: the same prof() Operations fights with, scaled back to the weapon's own units; Realism's mkSpec uses the same percentages ---------- */
@@ -44,6 +44,20 @@ function sheet(id, att) {
 }
 /* how this exact configuration fires, for the first-person range (same fire modes as Realism) */
 function fire(id, att) { const w = wOf(id); if (w && w[2] === 'me') return { id, name: w[0], cls: 'me', att: {}, mag: 0, modes: ['semi'] }; const z = sheet(id, att), q = {}; z.rows.forEach((r) => { q[r.k] = r.b; }); const m = mods(null, { att: att || {} }), X = ((D.SUBS[w[2]] || {})[w[3]] || [])[2] || {}, b = X.burst || 0, au = w[2] === 'br' || ['ar', 'smg', 'lmg'].includes(w[2]) || (w[2] === 'hg' && w[3] === 'au'); const R = AMMO.row(id), T = AMMO.act(id); return { id, name: w[0], cls: w[2], att: Object.assign({}, att), rpm: q.rpm, mag: q.mag, spare: R.spare, hand: R.hand, chamber: R.chamber, feed: R.feed, keep: ['break', 'cyl', 'single', 'cell'].includes(R.feed), act: T ? T.act : '', ej: !!(T && T.ej), rl: q.rl, spr: (100 - q.acc) / 100 * (w[2] === 'sg' ? .4 : .2), burst: b, hyper: !!X.hyper, modes: T ? T.modes.slice() : X.hyper ? ['hb', 'auto', 'semi'] : b && m.auto ? ['auto', 'semi'] : b ? ['burst', 'semi'] : au ? ['auto', 'semi'] : ['semi'], sil: !!(X.sil || m.sil || (pick(id).muz === 'sup')) }; }
+/* ---------- camouflage: ld[fighter].wc = { weapon: { b: whole weapon, m: magazine ('-' = factory), a: 1 = attachments too } }. Looks only, no slot and no numbers ---------- */
+const CM = G.camo || { l: [], g: {}, k: {} }, CI = Object.fromEntries(CM.l.map((c) => [c.id, c])), st0 = () => (O.state().ws || {}), kin = (id) => { const c = (wOf(id) || [])[2]; return D.WP.filter((w) => w[2] === c && !NO.includes(c)).map((w) => w[2] + '|' + w[0]); };
+/* [done, now, needed, what] · the counts come from REALISM matches: kills by that very weapon, head hits that killed, matches and wins with it as the main weapon */
+function camoAt(c, id) {
+  const u = c && c.un; if (!u) return [true, 1, 1, '']; const q = st0()[id] || {}, own = { k: 'K.O. ด้วยปืนนี้', h: 'ยิงหัว K.O. ด้วยปืนนี้', m: 'จบแมตช์ด้วยปืนนี้', w: 'ชนะด้วยปืนนี้เป็นปืนหลัก' };
+  if (own[u[0]]) return [(q[u[0]] || 0) >= u[1], Math.min(u[1], q[u[0]] || 0), u[1], `${own[u[0]]} ${u[1]} ครั้ง`];
+  if (u[0] === 'mas') { const n = u.slice(1).filter((k) => camoAt(CI[k], id)[0]).length; return [n >= u.length - 1, n, u.length - 1, 'ปลด ' + u.slice(1).map((k) => '“' + CI[k].n + '”').join(' และ ') + ' บนปืนนี้']; }
+  const L = u[0] === 'cls' ? kin(id) : Object.keys(st0()).filter((k) => wOf(k)), n = L.filter((k) => st0()[k] && camoAt(CI[u[1]], k)[0]).length; return [n >= u[2], Math.min(n, u[2]), u[2], `ปลด “${CI[u[1]].n}” ${u[2]} กระบอก${u[0] === 'cls' ? 'ในประเภทเดียวกัน' : ''}`];
+}
+const camoOk = (id, c) => X.devAll() || camoAt(CI[c], id)[0], tidy = (u) => { const o = {}; if (u && CI[u.b]) o.b = u.b; if (u && (u.m === '-' || CI[u.m])) o.m = u.m; if (u && u.a) o.a = 1; return o.b || o.m && o.m !== '-' ? o : null; };
+const camos = (p) => { const L = (p && ld(p).wc) || {}, o = {}; for (const k in L) { const u = tidy(L[k]); if (u) o[k] = u; } return o; }, camo = (p, id) => (p && tidy((ld(p).wc || {})[id])) || null;
+function setCamo(p, id, u) { const L = ld(p), t = tidy(u); for (const k of t ? [t.b, t.m] : []) if (k && k !== '-' && !camoOk(id, k)) return camoAt(CI[k], id)[3]; L.wc = L.wc || {}; if (t) L.wc[id] = t; else delete L.wc[id]; save(); return ''; }
+const camoTint = (p, ids) => { const o = {}; for (const id of ids) { const u = id && camo(p, id); if (u && CI[u.b]) o[id] = CI[u.b].t; } return Object.keys(o).length ? o : undefined; };
+const FAV = 'pcmGsCamoFav', favs = () => { try { const a = JSON.parse(localStorage.getItem(FAV) || '[]'); return Array.isArray(a) ? a.filter((k) => CI[k]) : []; } catch (e) { return []; } }, fav = (k) => { const a = favs(), i = a.indexOf(k); if (i < 0) a.push(k); else a.splice(i, 1); try { localStorage.setItem(FAV, JSON.stringify(a)); } catch (e) {} return i < 0; };
 /* ---------- named builds ---------- */
 let B = null; const load = () => { if (B) return B; try { B = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { try { localStorage.setItem(KEY + '_bad', localStorage.getItem(KEY)); } catch (_) {} } if (!B || typeof B !== 'object' || !B.w || typeof B.w !== 'object') B = { v: 1, w: {} }; return B; };
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(B)); return true; } catch (e) { return false; } };
@@ -51,18 +65,18 @@ const list = (id) => { const l = load().w[id]; return Array.isArray(l) ? l.filte
 const clean = (n, d) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 28) || d, get = (id, b) => list(id).find((x) => x.id === b);
 const builds = {
   list, get, limit: LIM,
-  save(id, name, att) { const l = list(id); if (l.length >= LIM) return null; const { att: ok } = into(id, out(att)), t = Date.now(), b = { id: 'b' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36), w: id, name: clean(name, 'แบบที่ ' + (l.length + 1)), att: out(ok), tune: {}, at: t, mt: t }; load().w[id] = l.concat(b); return keep() ? b : null; },
-  update(id, b, att) { const x = get(id, b); if (!x) return false; x.att = out(into(id, out(att)).att); x.mt = Date.now(); return keep(); },
+  save(id, name, att, cam) { const l = list(id); if (l.length >= LIM) return null; const { att: ok } = into(id, out(att)), t = Date.now(), b = { id: 'b' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36), w: id, name: clean(name, 'แบบที่ ' + (l.length + 1)), att: out(ok), tune: {}, at: t, mt: t }, cm = tidy(cam); if (cm) b.cam = cm; load().w[id] = l.concat(b); return keep() ? b : null; },
+  update(id, b, att, cam) { const x = get(id, b); if (!x) return false; const cm = tidy(cam); if (cm) x.cam = cm; else delete x.cam; x.att = out(into(id, out(att)).att); x.mt = Date.now(); return keep(); },
   rename(id, b, name) { const x = get(id, b); if (!x) return false; x.name = clean(name, x.name); x.mt = Date.now(); return keep(); },
-  dup(id, b) { const x = get(id, b); return x ? builds.save(id, x.name.slice(0, 21) + ' (สำเนา)', into(id, x.att).att) : null; },
+  dup(id, b) { const x = get(id, b); return x ? builds.save(id, x.name.slice(0, 21) + ' (สำเนา)', into(id, x.att).att, x.cam) : null; },
   del(id, b) { load().w[id] = list(id).filter((x) => x.id !== b); if (!B.w[id].length) delete B.w[id]; return keep(); },
   read: (id, b) => { const x = get(id, b); return x ? into(id, x.att) : null; },
   /* apply to a fighter: parts above this fighter's weapon level are left out and reported */
-  apply(p, id, b) { const r = builds.read(id, b); if (!r) return null; const lv = O.wlv(p.name), att = {}; for (const s in r.att) { const a = D.A[s][r.att[s]]; if (a[4] > lv) r.skip.push([s, a[0], 'ปลดที่เลเวลอาวุธ ' + a[4]]); else att[s] = r.att[s]; } put(p, id, att); return { att, skip: r.skip }; },
+  apply(p, id, b) { const r = builds.read(id, b); if (!r) return null; const lv = O.wlv(p.name), att = {}; for (const s in r.att) { const a = D.A[s][r.att[s]]; if (a[4] > lv) r.skip.push([s, a[0], 'ปลดที่เลเวลอาวุธ ' + a[4]]); else att[s] = r.att[s]; } put(p, id, att); { const x = get(id, b); if (x.cam) { const y = setCamo(p, id, x.cam); if (y) r.skip.push(['cam', 'ลาย ' + (CI[x.cam.b] || CI[x.cam.m]).n, y]); } } return { att, skip: r.skip }; },
   match(id, att) { const k = (o) => Object.keys(o).sort().map((s) => s + o[s]).join('|'), me = k(out(att)); return Object.keys(att || {}).length ? list(id).find((b) => k(b.att) === me) || null : null; }
 };
 const status = (id) => { const w = G.w[id]; return w ? { k: ['own', 'same', 'temp', 'insp', 'orig'][w[0]], ref: w[2] || null, note: w[3] || '', conf: w[4] || '' } : { k: 'none' }; };
-window.GSM = { platform, convert, baseOf, why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, fire, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
+window.GSM = { camo, camos, setCamo, camoAt: (c, id) => camoAt(CI[c], id), camoOk, camoTint, camoList: CM, favs, fav, platform, convert, baseOf, why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, fire, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
   /* open the 3D workshop on a weapon for a fighter (roster index); done() runs after it closes */
-  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=21', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
+  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=22', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
 })();
