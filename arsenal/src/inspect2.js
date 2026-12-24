@@ -27,7 +27,7 @@ function action(w, x, q, slow = 1) {
 const reach = (w) => (w.open ? 0 : w.ammo > 0 ? .42 : 1);
 /* the magazine goes out and down, the underside turns to the eye, the magazine goes back */
 const rocks = (w) => (INS[w.id] ? INS[w.id].seq.includes('k') : false), behind = (w) => w.D.mb && w.D.mb.x < w.tr[0] - 3, big = (w) => w.D.mb && ['drum', 'twin'].includes(w.D.mb.k);
-const round = (w, v, A, a, b) => { if (!behind(w)) return; const g = Math.max(pul(v, a, a + .045, a + .05, a + .11), pul(v, b, b + .04, b + .05, b + .1)); A.lo = [0, -11 * g, -7 * g]; };
+const round = (w, v, A, a, b) => { if (!behind(w)) return; const g = Math.max(pul(v, a - .02, a + .06, a + .065, a + .14), pul(v, b - .02, b + .05, b + .055, b + .12)); A.lo = [0, -8 * g, -6 * g]; };
 function well(w, x) {
   if (w.noMag) return S(x, 'f', w.s.pistol ? P2.wellP : P2.well, 1.5, (v, A) => { A.rz -= .1 * Math.sin(v * 3.1); A.rx += .06 * Math.sin(v * 5); });
   /* two steps that belong together: out and look, then the gun is level again before the hand comes back with the magazine */
