@@ -41,7 +41,7 @@ with sync_playwright() as p:
     pg.keyboard.press('ArrowDown'); pg.keyboard.press('ArrowDown'); check('ArrowDown moves selection', pg.evaluate("PCM.hq.state().sel") == 2)
     pg.keyboard.press('ArrowUp'); check('ArrowUp moves selection', pg.evaluate("PCM.hq.state().sel") == 1)
     pg.keyboard.press('ArrowUp'); pg.keyboard.press('Enter'); pg.wait_for_timeout(500); check('Enter opens PLAY', pg.evaluate("PCM.hq.state().view") == 'play')
-    check('PLAY lists registry engines', pg.evaluate("[...document.querySelectorAll('.pc')].map(c=>c.dataset.e)") == ['realism','brawl','campaign','more'])
+    check('PLAY lists registry engines', pg.evaluate("[...document.querySelectorAll('.pc')].map(c=>c.dataset.e)") == ['realism','brawl','arenafps','campaign','more'])
     pg.keyboard.press('Escape'); check('Esc closes PLAY', pg.evaluate("PCM.hq.state().view") == 'menu')
     before = snap(pg)
     # ---------- C. launches + return ----------

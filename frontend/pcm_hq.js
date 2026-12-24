@@ -18,7 +18,7 @@ function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngi
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
- {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
+ {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Arena FPS · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
  {k:'operators',n:'OPERATORS',th:'ตัวละคร',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
  {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ดูอาวุธทุกชิ้นแบบ 3D หมุนได้รอบตัว · ค่าพลัง · จัดชุดอาวุธ',ok:()=>!!(window.OPX_DATA&&OPX_DATA.WP),run:()=>PCM.launcher.handoff('arsenal','ARSENAL',()=>openArsenal())},
  {k:'progress',n:'PROGRESSION',th:'พาส · ภารกิจ',d:'เส้นทางรางวัลของซีซัน · ภารกิจรายวันและรายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
@@ -137,7 +137,7 @@ html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw
  .hq-ctx{display:none}.hq-sec2{margin:8px 0 0 6px;gap:14px}
  .hp-c{flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}.pc{flex:none;min-height:250px}.pc.on{flex-grow:0;min-height:370px}.pc:not(.on) .pc-acts .a.pri{display:flex}
 }
-@media (max-height:460px) and (min-aspect-ratio:11/10){.hq-nav{top:70px;transform:none;gap:0}.hq-n{min-height:34px;padding:2px 14px}.hq-n b{font-size:clamp(17px,4.6vh,24px)}.hq-sec2{margin-top:2px}.hq-sec2 button{min-height:32px}.hq-top{padding-top:calc(10px + env(safe-area-inset-top))}.pc ul,.pc .brief{display:none!important}.pc .pc-acts .a span{display:none}.pc .pc-acts .a{min-height:36px;padding:4px 10px}.pc .why{margin-top:2px}.hq-ctx{padding:12px 14px;width:min(340px,36vw)}.hq-ctx h3{font-size:19px;margin:2px 0 4px}.hq-ctx p{font-size:12px}.hq-prof .bar{display:none}.hq-ft{display:none}.pc>.in{padding:10px 12px}.pc p{display:none}.pc.on p{display:block}}
+@media (max-height:460px) and (min-aspect-ratio:11/10){.hq-nav{top:70px;transform:none;gap:0}.hq-n{min-height:34px;padding:2px 14px}.hq-n b{font-size:clamp(17px,4.6vh,24px)}.hq-sec2{margin-top:2px}.hq-sec2 button{min-height:32px}.hq-top{padding-top:calc(10px + env(safe-area-inset-top))}.pc ul,.pc .brief{display:none!important}.pc .pc-acts .a span{display:none}.pc .pc-acts .a{min-height:36px;padding:4px 10px}.pc .why{margin-top:2px}.hq-ctx{padding:12px 14px;width:min(340px,36vw)}.hq-ctx h3{font-size:19px;margin:2px 0 4px}.hq-ctx p{font-size:12px}.hq-prof .bar{display:none}.hq-ft{display:none}.pc>.in{padding:10px 12px}.pc p,.pc.on p{display:none}.hp-c{overflow-x:auto}.pc{flex:1 0 168px}.pc.on{flex:1.3 0 236px}.pc h3{font-size:clamp(17px,12cqw,26px)}}
 @media (prefers-reduced-motion:reduce){#pcmHQ .brief dd::after{display:none}#pcmHQ *{animation:none!important;transition:none!important}}body.perf #pcmHQ .brief dd::after{display:none}body.perf #pcmHQ *{animation:none!important;transition-duration:.01s!important}
 `;document.head.appendChild(s)}
 
