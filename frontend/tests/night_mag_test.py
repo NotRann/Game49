@@ -7,7 +7,7 @@ def ck(t,ok,x=''):
 B='http://localhost:8797/'
 def go(b,w,h,t=False):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,device_scale_factor=1);pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]))
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto(B+'index.html?v=nm');pg.wait_for_selector('#pcmHQ.ui',timeout=60000);pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=90000);pg.evaluate("PCM.arsenal._view().quality('low')");pg.click('.fp-go');pg.wait_for_timeout(900);return pg
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');localStorage.setItem('pcmGsJam',localStorage.getItem('pcmGsJam')||'off')");pg.goto(B+'index.html?v=nm');pg.wait_for_selector('#pcmHQ.ui',timeout=60000);pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=90000);pg.evaluate("PCM.arsenal._view().quality('low')");pg.click('.fp-go');pg.wait_for_timeout(900);return pg
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=go(b,1000,600)
     pg.keyboard.press('v');pg.wait_for_timeout(2500);ck('V puts the goggles on',pg.evaluate("PCM.arsenal._fp().nvs()")['on'] and pg.inner_text('[data-f=nv]')=='' or pg.evaluate("PCM.arsenal._fp().nvs().on"));pg.keyboard.press('v');pg.wait_for_timeout(2500);ck('V takes them off',not pg.evaluate("PCM.arsenal._fp().nvs().on"))

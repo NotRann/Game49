@@ -7,7 +7,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:700],flush=True)
 def go(b,w,h,t):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,device_scale_factor=2 if t else 1);pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]))
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(400);return pg
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');localStorage.setItem('pcmGsJam',localStorage.getItem('pcmGsJam')||'off')");pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(400);return pg
 def op(pg,k=None):
     pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=30000);pg.wait_for_timeout(300);pg.click('.fp-go');pg.wait_for_function("PCM.arsenal._state().mode==='fp'&&PCM.arsenal._fp()");pg.wait_for_timeout(300)
 S="PCM.arsenal._fp().state()"

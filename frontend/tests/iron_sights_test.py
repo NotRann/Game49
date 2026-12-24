@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     for nm,w,h,t in(('desktop',1280,800,False),('phone',390,844,True)):
         c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t);pg=c.new_page();E=[];pg.on('pageerror',lambda e:E.append(str(e)[:200]))
-        pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto('http://localhost:8797/index.html?v=is')
+        pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');localStorage.setItem('pcmGsJam',localStorage.getItem('pcmGsJam')||'off')");pg.goto('http://localhost:8797/index.html?v=is')
         def op():
             pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(600);pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click();0");pg.wait_for_function("window.PCM&&PCM.arsenal&&PCM.arsenal._state().open&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=60000)
         def go(i): pg.evaluate("i=>document.querySelector('.ars-i[data-w=\"'+i+'\"]').click()",i);pg.wait_for_function("i=>PCM.arsenal._state().cur===i",arg=i);pg.wait_for_timeout(900)

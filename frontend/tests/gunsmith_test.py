@@ -7,7 +7,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,x,flush=True)
 def go(b,w,h,t,init=''):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,device_scale_factor=2 if t else 1);pg=c.new_page();pg.er=[];pg.rq=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]));pg.on('request',lambda r:pg.rq.append(r.url))
-    pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');"+init+"}");pg.add_init_script("window.RLD=async()=>{for(const u of ['realism_perks_data.js','realism_maps.js'])await new Promise(r=>{const e=document.createElement('script');e.src=u;e.onload=e.onerror=r;document.head.appendChild(e)})}");pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(500);return pg
+    pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');localStorage.setItem('pcmGsJam',localStorage.getItem('pcmGsJam')||'off');"+init+"}");pg.add_init_script("window.RLD=async()=>{for(const u of ['realism_perks_data.js','realism_maps.js'])await new Promise(r=>{const e=document.createElement('script');e.src=u;e.onload=e.onerror=r;document.head.appendChild(e)})}");pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(500);return pg
 ST="PCM.arsenal._state()"
 WHO="const R=OPS._gs.roster(),[P,FI]=R.find(([p])=>GSM.place(p,'ar|AK-47'));"
 def lvl(pg): pg.evaluate("()=>{"+WHO+"OPS.state().wxp[P.name]=1e6;OPS._gs.save()}")
