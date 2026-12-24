@@ -185,7 +185,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | sg · Fostech Origin-12 | 9.6 | m | 0 % | 56° |
 | ar · M16A3 | 9.7 | m | 0 % | 53° |
 | ar · Cronen Osprey | 9.7 | m | 0 % | 53° |
-| ar · AS Val | 9.7 | k | 0 % | 56° |
+| ar · AS Val | 9.7 | k | 0 % | 45° |
 | br · CZ BREN 2 BR | 9.7 | m | 0 % | 54° |
 | br · Beretta ARX200 | 9.7 | m | 0 % | 57° |
 | br · FN SCAR-H | 9.7 | m | 0 % | 59° |
@@ -221,7 +221,6 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | mk · KAC SR-25 (MWII) | 9.9 | m | 0 % | 53° |
 | mk · Mk 14 EBR | 9.9 | k | 0 % | 56° |
 | mk · Type 63 | 9.9 | b | 0 % | 43° |
-| sn · ZRG 20mm | 9.9 | m | 0 % | 58° |
 | sg · SG-12 | 9.9 | b | 0 % | 55° |
 | ar · SIG SG 550 | 10 | k | 0 % | 51° |
 | mk · Warden 308 | 10 | m | 0 % | 58° |
@@ -327,6 +326,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | sg · Mossberg 590 | 18.3 | u | 0 % | 54° |
 | me · Executioner's Duet | 18.6 | E | 0 % | 47° |
 | me · Sai | 19.2 | E | 0 % | 75° |
+| sn · ZRG 20mm | 19.4 | R | 0 % | 58° |
 | sg · Mossberg 500 | 19.5 | u | 0 % | 51° |
 | me · Prizefighters | 19.9 | B | 0 % | 28° |
 | sg · Citori 725 (MWII) | 22.2 | M | 0 % | 32° |

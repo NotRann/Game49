@@ -17,7 +17,7 @@ export function why(s, w, slot, i) {
   if (['pmuz', 'pbar', 'plas', 'popt', 'pmag', 'pamm'].includes(slot)) return 'none'; const man = s.tube || s.brk || s.bolt || (s.bl && s.bl.m === 'blu' && s.fixedMag && !s.shot);
   if (s.xbow) return ['opt', 'ub', 'las', 'grip', 'stk'].includes(slot) ? (slot === 'ub' && i >= 11 ? 'gl' : 0) : 'bow';
   switch (slot) {
-    case 'muz': return s.mz === 'sup' ? 'sup' : s.brk || s.dbl ? 'two' : 0;
+    case 'muz': return s.mz === 'sup' || s.mz === 'valcap' ? 'sup' : s.brk || s.dbl ? 'two' : 0;
     case 'bar': return s.bl.n * BRL[i] < Math.max(s.minBl || 0, s.hg && !s.minBl ? (s.hg.min || 4) + (s.hg.gap == null ? 1.6 : s.hg.gap) : 0) ? 'shrt' : 0;
     case 'ub': if (!s.un) return 'und'; return i >= 11 && (!['ar', 'br'].includes(c) || s.bl.n < 30 || (s.hg && Math.min(s.hg.n || 0, s.bl.n) < 14)) ? 'gl' : 0;
     case 'las': return s.la ? 0 : 'las';
