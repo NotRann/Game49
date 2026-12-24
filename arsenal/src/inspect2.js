@@ -73,7 +73,7 @@ export function mechSteps(w) {
 /* what the magazine looks like now decides what the hands do */
 export function magState(w) { const s = state(w); if (w.kind === 'mag' || w.kind === 'belt' || w.kind === 'clip') { const n = s.mag ? s.mag.n : Math.max(0, w.ammo); if (s.mag && !s.mag.in) return 'removed'; if (n >= w.mag || w.ammo >= w.mag) return 'full'; if (n > 0) return 'part'; return s.chamber === 'live' ? 'last' : 'empty'; } return w.ammo >= w.mag ? 'full' : w.ammo > 0 ? 'part' : 'empty'; }
 export function magSteps(w) {
-  const z = magState(w), N = anchors(w), k = w.kind, chk = () => action(w, z === 'last' ? 'ck' : w.open ? 'op' : 'ex', reach(w)); let L;
+  const z = magState(w), N = anchors(w), k = w.kind, chk = () => action(w, w.ammo > 0 ? 'ck' : w.open ? 'op' : 'ex', reach(w)); let L;
   if (k === 'belt' && w.s.hatch && z !== 'removed') { const e = gunStep('e', w, N); e.a = 'e'; e.n = z === 'empty' ? 'ฝาเปิด รางว่าง' : null; L = [e]; if (z === 'empty') { const f0 = e.f; e.f = (v, A) => { f0(v, A); if (A.rh && A.rh[0] === 'belt') A.rh = null; A.wig2 = 0; }; e.ev = e.ev.filter((q) => q[1] !== 'case'); L.push(chk()); } }
   else if (z === 'removed') L = [well(w, 'nw'), chk()];
   else if (['mag', 'belt'].includes(k) && w.D.mb) {
