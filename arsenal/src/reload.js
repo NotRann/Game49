@@ -90,7 +90,7 @@ function pistol(w, E, fr) {
 }
 /* ---------- shells into a tube, one at a time ---------- */
 function shells(w, c, empty) {
-  const rear = w.GT.x < -18, RZ = [-.05, .16, -.44, .74, .5, -1.5]; /* loading port behind the grip: the gun goes forward and rolls until the port faces the shooter */
+  const rear = w.GT.x < -18, RZ = [-.05, .16, -.38, .74, .5, -1.5]; /* loading port behind the grip: the gun goes forward and rolls until the port faces the shooter */
   const p = profile(w), a = empty ? .17 : .075, b = empty ? .93 : .9, step = (b - a) / c, R = p.roll, off = curve([[0, [-10, -20, -9]], [.3, [-9, -9, -4.5]], [.5, [-6.6, -1.7, -.8]], [.6, [-5, -.2, 0]], [.8, [2.6, .9, 0]], [.86, [2.2, -.3, -.2]], [1, [-10, -20, -9]]]);
   const f = (u, A) => {
     const t = pul(u, 0, a * .9, b, .985), L = rear ? RZ.slice() : [-.04, .1, -.12, .24 * p.pitch, .03 + p.yaw, -.72 * R]; for (let i = 0; i < 6; i++) L[i] *= t; const q = (u - a) / step, i = Math.floor(q), x = q - i, on = u >= a && u < b; if (on) { const hit = pul(x, .58, .78, .8, .98); L[2] -= .007 * hit; L[3] += .035 * hit; L[5] -= .03 * hit; L[1] += .004 * Math.sin(x * 6.28); }
@@ -190,7 +190,7 @@ function fast(w, E) {
       if (slap && u < pre) return base(B(u), A);
       if (E && u >= to) { const a = A0(), e = 1 - seg(u, to, to + .05); base(B(u), A); void a; void e; A.mv = z; return; }
       put(A, pose(u)); A.mv = mag(u); A.rock2 = rk; A.catch = 0; if (slap) { A.charge = 1; A.bolt = 1; }
-      if (st === 'strip') { A.rel = pul(u, t.rel - s(.06), t.rel - .004, t.rel + s(.04), t.rel + s(.1)); A.lth = A.rel; A.mhide = u > t.out + .01 && u < t.sw; const h = seg(u, pre, t.on); A.lh = [grip, E ? h : Math.min(h, 1 - seg(u, t.off, t.back))]; if (slap) A.lfrom = 'charge'; }
+      if (st === 'strip') { A.rel = pul(u, t.rel - s(.06), t.rel - .004, t.rel + s(.04), t.rel + s(.1)); A.lth = A.catch = A.rel; A.mhide = u > t.out + .01 && u < t.sw; const h = seg(u, pre, t.on); A.lh = [grip, E ? h : Math.min(h, 1 - seg(u, t.off, t.back))]; if (slap) A.lfrom = 'charge'; }
       else { A.mhide = u < t.sw && (st === 'knock' || u > t.rel); if (st === 'knock') { A.knock = seg(u, t.hit - .004, t.hit + s(.03)); A.rel = A.catch = pul(u, t.hit - .01, t.hit, t.hit + .03, t.hit + .05); } else { const q = pul(u, pre, t.rel - .004, t.rel + s(.04), t.rel + s(.14)); A.rel = pul(u, t.rel - s(.05), t.rel - .004, t.rel + s(.05), t.rel + s(.12)); if (P) A.rth = q; else A.rix = q; }
         if (u < t.sw) { A.lh = ['bag2', seg(u, pre, t.sw - s(.015))]; if (slap) A.lfrom = 'charge'; } else A.lh = [grip, E ? 1 : 1 - seg(u, t.off, t.back), P ? seg(u, t.al + s(.03), t.seat - s(.05)) : p.big || hx ? 0 : seg(u, t.seat - s(.07), t.seat - s(.01)) * (1 - seg(u, t.seat + s(.03), t.off))]; }
       A.arc = (u < t.sw ? .5 : .8) * Math.sin(Math.PI * cl(A.lh[1], 0, 1));
