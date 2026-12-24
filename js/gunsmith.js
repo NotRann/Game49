@@ -24,6 +24,11 @@ function set(p, id, slot, i) { const c = Object.assign({}, cfg(p, id)); if (i ==
 /* weapon change keeps each gun's own parts instead of wiping them */
 function swap(p, id, k) { const L = ld(p), f = k === 's' ? 'satt' : 'att', old = L[k], o = wOf(old); if (old === id) return; L.wa = L.wa || {}; if (o && !NO.includes(o[2])) { if (Object.keys(L[f] || {}).length) L.wa[old] = L[f]; else delete L.wa[old]; } L[f] = (L.wa[id] && Object.assign({}, L.wa[id])) || {}; delete L.wa[id]; L[k] = id; }
 function equip(p, id) { const w = wOf(id), k = place(p, id); if (!k) return w && w[2] !== 'me' ? 'ตัวละครนี้เป็นสายประชิด ใช้ปืนหลักไม่ได้' : 'ตัวละครนี้ใช้อาวุธนี้ไม่ได้'; const lv = O.wlv(p.name); if (w[9] > lv) return `ปลดที่เลเวลอาวุธ ${w[9]} (ตอนนี้ ${lv})`; if (k === 'm' || (k === 'p' && w[2] === 'me')) ld(p)[k] = id; else swap(p, id, k); save(); return ''; }
+/* ---------- platform: other configurations of the same base weapon. No attachment slot is used. Each configuration keeps its own parts, so going back restores exactly what was there ---------- */
+const CV = D.CV || {}, baseOf = (id) => (CV[id] ? CV[id].base : id), convs = (id) => { const b = baseOf(id), L = Object.keys(CV).filter((k) => CV[k].base === b); return L.length ? [b].concat(L) : []; };
+function platform(id) { const b = baseOf(id), P0 = (D.PLAT || []).find((x) => x[1] === b || x[2].A.includes(b)), L = convs(id); return { base: b, name: P0 ? P0[0] : '', list: L, kin: P0 ? [P0[1], ...P0[2].A].filter((k) => k !== b && wOf(k)) : [], related: P0 ? P0[2].B.filter((k) => wOf(k)) : [], apart: P0 ? P0[2].C.filter((k) => wOf(k)) : [] }; }
+/* returns {to, skip}: parts that do not fit the other configuration stay stored with the one they were fitted to */
+function convert(p, from, to) { if (from === to || !convs(from).includes(to)) return { to: from, skip: [] }; const L = ld(p), a = Object.assign({}, cfg(p, from)), was = eq(p, from), k = place(p, to), had = (L.wa || {})[to]; let skip = []; L.wa = L.wa || {}; if (!had) { const r = into(to, out(a)); skip = r.skip; if (Object.keys(r.att).length) L.wa[to] = r.att; } if (was && k) swap(p, to, k); save(); return { to, skip }; }
 /* parts already fitted that this gun does not physically take (from before the rules): they keep working until removed */
 const odd = (id, att) => Object.keys(att || {}).filter((s) => why(id, s, att[s]));
 /* ---------- numbers: the same prof() Operations fights with, scaled back to the weapon's own units; Realism's mkSpec uses the same percentages ---------- */
@@ -57,7 +62,7 @@ const builds = {
   match(id, att) { const k = (o) => Object.keys(o).sort().map((s) => s + o[s]).join('|'), me = k(out(att)); return Object.keys(att || {}).length ? list(id).find((b) => k(b.att) === me) || null : null; }
 };
 const status = (id) => { const w = G.w[id]; return w ? { k: ['own', 'same', 'temp', 'insp', 'orig'][w[0]], ref: w[2] || null, note: w[3] || '', conf: w[4] || '' } : { k: 'none' }; };
-window.GSM = { why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, fire, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
+window.GSM = { platform, convert, baseOf, why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, fire, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
   /* open the 3D workshop on a weapon for a fighter (roster index); done() runs after it closes */
-  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=15', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
+  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=16', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
 })();

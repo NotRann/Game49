@@ -81,7 +81,7 @@ export const buying=()=>!!(MS.G&&MS.G.sd&&MS.G.sd.buy&&MS.G.sd.frz>0&&running())
 export function buyItems(){const p=MS.G.p,cash=p.cash||0,cur=p.buy.gun,own=ownGun(p);if(!UI.buyCls)UI.buyCls=own?own.cls:'smg';
  if(UI.buyTab!=='gun')return SHOP.filter(it=>it.t===UI.buyTab).map(it=>({k:it.k,n:it.n,d:it.d,p:it.p,off:cash<it.p||!it.ok(p),ic:it.k}));
  const o=[];if(own)o.push({k:'w:own',n:'ชุดของคุณ: '+own.n,d:'พร้อมตัวเสริม',p:own.price,off:cash<own.price||!!(cur&&cur.p===own.p),has:!!(cur&&cur.p===own.p)});
- D.WP.forEach((w,i)=>{if(w[2]!==UI.buyCls)return;const has=!!(cur&&cur.p===K(w));o.push({k:'w:'+i,n:w[0],d:'ดาเมจ '+w[4]+' · '+w[5]+' rpm · แม็ก '+w[6],p:GP[w[2]],off:cash<GP[w[2]]||has,has})});return o}
+ D.WP.forEach((w,i)=>{if(w[2]!==UI.buyCls||D.CV&&D.CV[K(w)])return;const has=!!(cur&&cur.p===K(w));o.push({k:'w:'+i,n:w[0],d:'ดาเมจ '+w[4]+' · '+w[5]+' rpm · แม็ก '+w[6],p:GP[w[2]],off:cash<GP[w[2]]||has,has})});return o}
 export const buyNow=()=>{const c=MS.G.p.buy.gun;return c?c.n+' ('+GCN[c.cls]+')':'ปืนพกเท่านั้น'};
 export function buy(k){const r=buyDo(MS.G.p,k);if(r)emit('sound','buy',1);return r}
 export function buyReady(){const S=MS.G.sd;S.frz=Math.min(S.frz,.5)}

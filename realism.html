@@ -153,8 +153,8 @@ window.__errs=[];window.addEventListener('error',function(e){var t=(e.message||'
 </script>
 <script src="perk_insignia.js?v=1"></script>
 <script src="realism_perks_data.js?v=1"></script>
-<script src="opx_data.js?v=11"></script>
-<script src="ammo_data.js?v=1"></script>
+<script src="opx_data.js?v=12"></script>
+<script src="ammo_data.js?v=2"></script>
 <script src="realism_maps.js?v=1"></script>
 <script>
 if(!window.OPX_DATA){window.__errs.push('ไม่พบ opx_data.js ข้างไฟล์นี้');var b=document.getElementById('errbox');b.style.display='block';b.textContent='REALISM: ไม่พบ opx_data.js (ต้องวางไว้โฟลเดอร์เดียวกับ realism.html)'}
@@ -411,7 +411,7 @@ function buyUI(){const e=$('buy'),S=G&&G.sd,p=G&&G.p;if(!e)return;if(!S||!S.buy|
   body+='<div class="bn">อาวุธตอนนี้: '+(cur?cur.n+' ('+GCN[cur.cls]+')':'ปืนพกเท่านั้น')+(cur?' · ขายคืนครึ่งราคาถ้าเปลี่ยน':'')+'</div>';
   if(og)body+='<div class="bi">'+btn('w:own','⭐','ปืนหลักในชุดของคุณ',og.n+' + ตัวเสริม',og.price,(p.cash||0)<og.price||(cur&&cur.p===og.p),cur&&cur.p===og.p)+'</div>';
   body+='<div class="bt2">'+Object.keys(GP).map(c=>'<button data-c="'+c+'" class="'+(c===buyCls?'on':'')+'">'+GCN[c]+' $'+GP[c]+'</button>').join('')+'</div><div class="bw">'+
-   D.WP.map((w,i)=>w[2]===buyCls?btn('w:'+i,'🔫',w[0],'ดาเมจ '+w[4]+' · '+w[5]+' rpm · แม็ก '+w[6],GP[buyCls],(p.cash||0)<GP[buyCls]||(cur&&cur.p===K(w)),cur&&cur.p===K(w)):'').join('')+'</div>'}
+   D.WP.map((w,i)=>w[2]===buyCls&&!(D.CV&&D.CV[K(w)])?btn('w:'+i,'🔫',w[0],'ดาเมจ '+w[4]+' · '+w[5]+' rpm · แม็ก '+w[6],GP[buyCls],(p.cash||0)<GP[buyCls]||(cur&&cur.p===K(w)),cur&&cur.p===K(w)):'').join('')+'</div>'}
  else body='<div class="bi">'+SHOP.filter(it=>it.t===buyTab).map(it=>btn(it.k,it.ic,it.n,it.d,it.p,(p.cash||0)<it.p||!it.ok(p),0)).join('')+'</div>';
  e.innerHTML='<div class="bh"><b>ช่วงซื้อของ · <span id="buyT">'+Math.ceil(S.frz)+'</span> วิ</b><span class="bc">$'+(p.cash||0)+'</span></div><div class="bt2 tabs">'+[['gun','🔫 อาวุธ'],['eq','🛡️ อุปกรณ์'],['med','🩹 การแพทย์']].map(t=>'<button data-t="'+t[0]+'" class="'+(t[0]===buyTab?'on':'')+'">'+t[1]+'</button>').join('')+'</div>'+body+'<button class="bg" id="buyGo">พร้อมแล้ว ▶</button>';
  const sc=e.querySelector('.bw');if(sc&&buyUI.sc)sc.scrollTop=buyUI.sc;

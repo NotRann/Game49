@@ -25,7 +25,7 @@ const nvOf=p=>D.NV.some(t=>String(p.name).includes(t));
 /* ---------- armory ---------- */
 const WP=D.WP,WBY={};WP.forEach(w=>WBY[w[2]+'|'+w[0]]=w);
 const K=w=>w?w[2]+'|'+w[0]:'',wOf=k=>k?WBY[k]||null:null,SUBof=w=>D.SUBS[w[2]][w[3]];
-const wlist=(c,sub)=>WP.filter(w=>w[2]===c&&(!sub||w[3]===sub));
+const wlist=(c,sub,own)=>WP.filter(w=>w[2]===c&&(!sub||w[3]===sub)&&(!(D.CV||{})[K(w)]||K(w)===own));
 const firstFree=(c,sub)=>{const L=wlist(c,sub);return L.find(w=>w[9]<=1)||L[0]};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const isRanged=p=>!!wclass(p);
@@ -101,7 +101,7 @@ function stat5(w,b){const me=w[2]==='me',f=me?[['ดาเมจ',0],['ควา
  return `<div class="opx-n${me?' m':''}">${f.map(([l,k,inv])=>{const v=val(w,k),bv=b&&b[2]===w[2]||b&&(b[2]==='me')===me?val(b,k):v,d=+(v-bv).toFixed(1),g=inv?d<0:d>0;return `<div><b>${v}</b><small>${l}</small><i class="${d?(g?'up':'dn'):''}">${d?(d>0?'+':'')+d:'—'}</i></div>`}).join('')}${fmOf(w)?`<div><b>${fmOf(w)}</b><small>โหมดยิง</small><i></i></div>`:''}</div>`}
 function armory(me,L,lv,nx){const SL=slotsOf(me);if(!SL.find(s=>s[0]===AS))AS='p';const cur=SL.find(s=>s[0]===AS),eqk=L[AS],eqw=wOf(eqk);
  if(!AC||!cur[2].includes(AC)){AC=eqw?eqw[2]:cur[2][0];if(!cur[2].includes(AC))AC=cur[2][0];ASB=eqw&&eqw[2]===AC?(AC==='me'?eqw[3]:''):'';ASEL=eqk}
- const subs=Object.keys(D.SUBS[AC]),L0=wlist(AC,ASB||null),sel=wOf(ASEL)&&L0.includes(wOf(ASEL))?wOf(ASEL):(eqw&&L0.includes(eqw)?eqw:L0[0]);
+ const subs=Object.keys(D.SUBS[AC]),L0=wlist(AC,ASB||null,eqw?K(eqw):''),sel=wOf(ASEL)&&L0.includes(wOf(ASEL))?wOf(ASEL):(eqw&&L0.includes(eqw)?eqw:L0[0]);
  const GOi=g=>{const i=D.GO.indexOf(g);return i<0?9:i};
  const SO={g:(a,b)=>GOi(a[1])-GOi(b[1])||a[9]-b[9],u:(a,b)=>a[9]-b[9]||a[0].localeCompare(b[0]),n:(a,b)=>a[0].localeCompare(b[0]),d:(a,b)=>b[4]-a[4],f:(a,b)=>b[5]-a[5],r:(a,b)=>b[7]-a[7]};
  const q=AQ.trim().toLowerCase(),R=L0.filter(w=>!q||w[0].toLowerCase().includes(q)||(w[10]||'').toLowerCase().includes(q)).sort(SO[AC==='me'&&'dfr'.includes(ASO)?'g':ASO]);

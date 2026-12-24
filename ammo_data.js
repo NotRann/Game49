@@ -21,6 +21,8 @@ const NOBELT=/Sokol|QBZ|MG36|Kastov|HBAR|RPK|L86/,OPEN=/MP9|Uzi|MAC-10|TEC-9|PPS
 /* sizes that real makers sell nearest to 1.25×, 1.5× and 2× the standard magazine */
 const LAD=[1,2,3,4,5,6,7,8,9,10,12,15,18,20,25,30,35,40,45,50,60,75,100,125,150,200,250],up=(n,k)=>LAD.find(x=>x>n&&x>=n*k-1.5)||n,step=(n,c)=>{if(c==='ar'&&n===30||c==='smg'&&n>=30&&n<=33)return[40,50,60,c==='ar'?100:75];if(c==='br'||c==='mk'&&n===20||c==='ar'&&n===20)return[25,30,40,50];if(c==='ar'||c==='smg'&&n===25)return[30,40,50,60];const a=up(n,1.25),b=up(a,1.2),d=up(b,1.2);return[a,b,d,up(d,1.5)]};
 const A={},bad=[];
+/* platform conversions */
+for(const [c,q] of [['ar','MK18 CQBR=30 r|M16A4=30 r|C7A2=30 r|SIG MCX Rattler=30 r|HK G36K=30 r|HK G36C=30 r|AK-104=30/40/45/50/75 r'],['mk','MK12 SPR=30/40/50/60/100 r|FN Mk 20 SSR=20/25/30/40/50 r'],['smg','HK MP5K=30/40/50/60/100 r|Mini Uzi=32/40/50/60 r']])T[c]+='|'+q;
 for(const c in T)for(const q of T[c].split('|')){const m=/^(.+)=([\d/?]+)(?: (\d+))? ([rgou])$/.exec(q);if(!m){bad.push(q);continue}const n=m[2].split('/').filter(x=>!/\?/.test(x)).map(Number),id=c+'|'+m[1],est=n.length<4,s=step(n[0],c),big=['sg','lmg','ln'].includes(c);const f=FEED[id]||(c==='lmg'&&!NOBELT.test(m[1])?'belt':c==='ln'?'single':'mag'),hand=['tube','twin','cyl','break','internal','single','cell'].includes(f);
  A[id]={cap:n[0],ext:n.length>1?[n[1],n[2]||n[1],n[3]||n[2]||n[1]]:s.slice(0,3),drum:n[4]||(n[3]?Math.max(n[3],up(n[3],1.4)):s[3]),est:est&&!hand,feed:f,spare:m[3]?+m[3]:hand?24:c==='hg'?3:c==='sn'?3:4,hand,chamber:['cyl','break','single','cell','belt'].includes(f)||c==='ln'||OPEN.test(m[1])&&c!=='hg'?0:f==='twin'?2:1,src:m[4]}}
 const row=id=>A[id]||null,K=w=>w[2]+'|'+w[0],MAGI={0:'e0',1:'e1',2:'e2',9:'dr',10:'e2'},PMAGI={0:'e0',1:'e1',3:'dr'};

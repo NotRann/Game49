@@ -99,3 +99,35 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
  D.A.pmag=[mk('Extended Mag I',{mag:25,rl:-4,sp:-1},2),mk('Extended Mag II',{mag:50,rl:-9,sp:-2},7),mk('Fast Mag',{mag:-10,rl:12},4),mk('Pistol Drum',{mag:100,rl:-15,sp:-4,rof:-2},15),mk('Quick Draw Grip',{rl:6,mag:5},10)];
  D.A.pamm=[mk('Hollow Point',{dmg:8,r:-6},3),mk('FMJ Pistol Rounds',{r:6,dmg:-3},2),mk('High Velocity',{vel:15,r:5,dmg:-2},8),mk('Subsonic Rounds',{acc:4,vel:-10,r:-4},11),mk('+P Rounds',{dmg:12,acc:-5,rof:-2},14),mk('Match Grade',{acc:6},17)];
 })();
+
+/* ===== platform conversions: one base weapon, other factory configurations. A conversion is a full weapon row of its own (stats, ammunition, model, handling), reached through the
+   PLATFORM slot of its base and not listed separately. It takes no attachment slot. D.CV: id → base, label, what is swapped. D.PLAT: weapons already in the game that belong to the same platform.
+   fit: A = shares the base weapon, B = related, only some parts are common, C = looks alike but is another weapon ===== */
+(function(){const D=window.OPX_DATA;if(!D||!D.WP||D.CV)return;D.PMAX=5;D.GAME=D.GAME||{};D.GAME.CONV='ชุดแปลงแพลตฟอร์ม';D.CV={};
+ const c=(base,w,ch,cal)=>{const b=D.WP.find(x=>x[2]+'|'+x[0]===base);if(!b)return;const r=[w[0],'CONV',w[1],w[2],w[3],w[4],w[5],w[6],w[7],b[9],w[0]];D.WP.push(r);D.CV[r[2]+'|'+r[0]]={base,ch,cal}};
+ c('ar|Colt M4A1',['MK18 CQBR','ar','cb',27,800,30,23,2],['ลำกล้องสั้น 10.3 นิ้ว','การ์ดมือ RIS II','พานท้าย SOPMOD'],'5.56x45');
+ c('ar|Colt M4A1',['MK12 SPR','mk','se',48,380,30,46,2.4],['ลำกล้อง 18 นิ้ว','การ์ดมือลอยตัว','พานท้ายตายตัว','กล้องและขาทราย','ยิงทีละนัด'],'5.56x45');
+ c('ar|M16A3',['M16A4','ar','bu',32,650,30,36,2.3],['ชุดลำเลื่อนบนแบบราง','การ์ดมือ M5 RAS','ยิงชุด 3 นัด'],'5.56x45');
+ c('ar|M16A3',['C7A2','ar','cb',30,700,30,34,2.2],['ชุดลำเลื่อนบนแบบราง','การ์ดมือและด้ามสีเขียว','พานท้ายยืดหด','กล้อง 3.4 เท่า','ยิงอัตโนมัติ'],'5.56x45');
+ c('ar|SIG MCX (MW19)',['SIG MCX Rattler','ar','cb',31,750,30,19,2],['ลำกล้อง 5.5 นิ้ว','การ์ดมือสั้น','พานท้ายพับ','กระสุน .300 BLK'],'.300 BLK');
+ c('ar|HK G36',['HK G36K','ar','cb',30,735,30,28,2.2],['ลำกล้อง 318 มม.','การ์ดมือสั้น'],'5.56x45');
+ c('ar|HK G36',['HK G36C','ar','cb',29,735,30,24,2.1],['ลำกล้อง 228 มม.','การ์ดมือสั้นมาก','ศูนย์เหล็กบนรางแทนกล้อง'],'5.56x45');
+ c('ar|AK-103',['AK-104','ar','hv',34,600,30,28,2.4],['ลำกล้อง 314 มม.','ปลอกปากลำกล้องแบบกรวย'],'7.62x39');
+ c('smg|HK MP5A3',['HK MP5K','smg','n9',30,900,30,12,1.8],['ลำกล้องสั้น','ด้ามจับหน้าแนวตั้ง','ไม่มีพานท้าย'],'9x19');
+ c('smg|IMI Uzi (MW19)',['Mini Uzi','smg','mp',24,950,32,15,1.8],['โครงปืนสั้น','ลำกล้องสั้น','ลูกเลื่อนเบา ยิงเร็วขึ้น'],'9x19');
+ c('br|FN SCAR-H',['FN Mk 20 SSR','mk','se',55,360,20,48,2.7],['ลำกล้อง 20 นิ้ว','โครงบนยาว','พานท้ายปรับแก้ม','กล้องและขาทราย','ยิงทีละนัด'],'7.62x51');
+ D.PLAT=[
+  ['AR-15 / M4','ar|Colt M4A1',{A:['ar|M4A1 Block III','ar|Colt Model 723'],B:['ar|M16A3','mk|M16A1','smg|LC10','ar|SIG MCX (MW19)'],C:['ar|HK HK433','ar|ArmaLite AR-18','br|SIG MCX-SPEAR']}],
+  ['M16','ar|M16A3',{A:['mk|M16A1'],B:['ar|Colt M4A1','ar|Colt Model 723'],C:[]}],
+  ['SIG MCX','ar|SIG MCX (MW19)',{A:['ar|SIG MCX (MWII)','ar|SIG MCX (BO7)','ar|M13C'],B:['br|SIG MCX-SPEAR'],C:['smg|SIG Sauer MPX']}],
+  ['HK G36','ar|HK G36',{A:['lmg|HK MG36 (MW19)','lmg|HK MG36 (MWIII)'],B:[],C:['ar|HK HK433']}],
+  ['AK-100','ar|AK-103',{A:[],B:['ar|AK-105','ar|AK-74N','ar|AKS-74U','lmg|RPK'],C:['ar|AK-47','ar|AK-12K','ar|AN-94 (MW19)','ar|AS Val']}],
+  ['HK MP5','smg|HK MP5A3',{A:['smg|HK MP5 (BO6)','smg|HK MP5 (MWII)','smg|Lachmann Shroud'],B:[],C:['ar|HK HK93A2 / HK33','br|HK HK91A2','smg|HK UMP9']}],
+  ['Uzi','smg|IMI Uzi (MW19)',{A:['smg|IMI Uzi (MWIII)'],B:[],C:['smg|IWI Uzi Pro']}],
+  ['FN SCAR','br|FN SCAR-H',{A:['ar|FN SCAR-H'],B:['ar|FN SCAR-L'],C:[]}],
+  ['B&T APC','smg|B&T APC9',{A:[],B:['smg|B&T APC45','ar|B&T APC556'],C:['smg|B&T MP9-N']}],
+  ['Beretta 92/93R','hg|Beretta 93R (MW19)',{A:['hg|Beretta 93R (BOCW)'],B:[],C:[]}],
+  ['FAMAS','ar|FAMAS F1',{A:[],B:['ar|FAMAS G2 FELIN','ar|FAMAS Valorisé'],C:[]}],
+  ['CZ BREN','ar|CZ 805 BREN A2',{A:[],B:['br|CZ BREN 2 BR','mk|CZ BREN 2 DMR'],C:[]}],
+  ['Remington 700','sn|Remington 700',{A:['mk|Remington 700'],B:[],C:[]}]];
+})();
