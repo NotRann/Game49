@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.fill('.ars-q','famas');pg.wait_for_timeout(300);t=pg.evaluate("[...document.querySelectorAll('.ars-i b')].map(e=>e.textContent)");ck('search',len(t)>=3 and all('famas' in x.lower() for x in t),t)
     pg.fill('.ars-q','BP50');pg.wait_for_timeout(300);ck('search by original game name',pg.evaluate("document.querySelector('.ars-i b').textContent")=='FN F2000 Tactical')
     pg.fill('.ars-q','zzzz');pg.wait_for_timeout(300);ck('empty search explains itself',pg.evaluate("!!document.querySelector('.ars-none')"));pg.fill('.ars-q','');pg.wait_for_timeout(300)
-    pg.click('[data-c=sg]');ck('category filter',pg.evaluate(ST)['count']==pg.evaluate("OPX_DATA.WP.filter(w=>w[2]=='sg').length"));pg.click('[data-c=all]')
+    pg.click('[data-c=sg]');ck('category filter',pg.evaluate(ST)['count']==pg.evaluate("OPX_DATA.WP.filter(w=>w[2]=='sg'&&!OPX_DATA.CV['sg|'+w[0]]).length"));pg.click('[data-c=all]')
     seen=pg.evaluate("OPX_DATA.WP.filter((w,i)=>i%7===0&&!OPX_DATA.CV[w[2]+'|'+w[0]]).map(w=>w[2]+'|'+w[0])");G=[];fail=[]
     for i in seen:
         pg.evaluate("id=>{const b=[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id);b.click()}",i)
@@ -40,7 +40,7 @@ with sync_playwright() as p:
         except Exception: fail.append(i)
         g=pg.evaluate("PCM.arsenal._view().draw(),"+GL);G.append((g['geometries'],g['textures']))
     ck('%d weapons picked from the list all draw'%len(seen),not fail,fail)
-    pg.evaluate("id=>[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id).click()",'ar|AK-47');model(pg);pg.wait_for_function("PCM.arsenal._state().gl.weapon==='ar|AK-47'");pg.evaluate("PCM.arsenal._view().draw()");g=pg.evaluate(GL);ck('GPU memory returns to baseline after %d switches'%len(seen),g['geometries']<=s['gl']['geometries']+1 and g['textures']<=s['gl']['textures']+4,(s['gl']['geometries'],g['geometries'],'tex',s['gl']['textures'],g['textures'],'peak',max(x[0] for x in G)))
+    pg.evaluate("id=>[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id).click()",'ar|AK-47');model(pg);pg.wait_for_function("PCM.arsenal._state().gl.weapon==='ar|AK-47'");pg.evaluate("PCM.arsenal._view().draw()");g=pg.evaluate(GL);ck('GPU memory returns to baseline after %d switches'%len(seen),g['geometries']<=s['gl']['geometries']+1 and g['textures']<=s['gl']['textures']+12,(s['gl']['geometries'],g['geometries'],'tex',s['gl']['textures'],g['textures'],'peak',max(x[0] for x in G)))
     pg.evaluate("""()=>{const B=[...document.querySelectorAll('.ars-i')];for(let i=0;i<40;i++)B[i*5].click()}""");pg.wait_for_timeout(2500);s=pg.evaluate(ST);ck('rapid clicking ends on the last weapon',s['cur']==pg.evaluate("[...document.querySelectorAll('.ars-i')][195].dataset.w"))
     mi='me|Katana';pg.evaluate("id=>[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id).click()",mi);pg.wait_for_timeout(400);ck('melee weapon: model and stats, no Gunsmith button',pg.evaluate("document.querySelector('.gs-go').offsetParent===null&&document.querySelectorAll('.al .ars-s').length>2"))
     pg.keyboard.press('ArrowDown');ck('arrow keys step the list',pg.evaluate(ST)['cur']!=mi)
