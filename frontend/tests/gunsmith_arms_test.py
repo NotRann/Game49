@@ -14,7 +14,7 @@ JS="""([ids,what])=>{const F=PCM.arsenal._fp();return ids.map(id=>{F.set(0,GSM.f
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);pg=go(b,640,400,False);ids=pg.evaluate("OPX_DATA.WP.map(w=>w[2]+'|'+w[0])");R=[]
     for i in range(0,len(ids),12):R+=pg.evaluate(JS,[ids[i:i+12],0])
-    R=[r for r in R if r[1] is not None];ck('338 inspections measured',len(R)==338,len(R))
+    R=[r for r in R if r[1] is not None];ck('349 inspections measured',len(R)==349,len(R))
     small=lambda i:i.split('|')[0] in('hg','me');bad_=[r[:6] for r in R if r[1]<(3 if small(r[0]) else 6) and not r[0].startswith('ln|')];ck('no arm passes through the other (axes never closer than 6 cm; 3 cm where both hands hold one small object)',not bad_,bad_[:12])
     ck('wrists stay under 80 degrees',max(r[4] for r in R)<80,[r[:5] for r in R if r[4]>=80][:8]);ck('inspection never changes the ammunition',all(r[11] for r in R))
     q=[(r[0],r[9]) for r in R if r[9] is not None and r[10]=='right' and r[9]<.1];ck('handles on the right: the right side faces the eye while the action is open',not q,q[:10])

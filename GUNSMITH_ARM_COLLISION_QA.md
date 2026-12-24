@@ -2,7 +2,7 @@
 
 Shortest distance between the axes of the two arms (hand, forearm, upper arm) over every frame. Two sleeves touch at about 8.5 cm. Hands holding the same small object are closer than that and that is correct.
 
-338 sequences. Below 6 cm (3 cm for pistols and melee): 0. Launchers are listed separately.
+349 sequences. Below 6 cm (3 cm for pistols and melee): 0. Launchers are listed separately.
 
 | Weapon | Shortest, cm | In step | Share of frames under 7 cm | Largest wrist bend |
 |---|---|---|---|---|
@@ -87,7 +87,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | smg · X-58 Nyx | 8.6 | m | 0 % | 44° |
 | sg · Echo 12 | 8.6 | m | 0 % | 53° |
 | ln · FGM-148 Javelin | 8.6 | L | 0 % | 41° |
-| ar · TR-76 Geist | 8.7 | m | 0 % | 52° |
+| ar · TR-76 Geist | 8.7 | m | 0 % | 51° |
 | smg · REV-46 | 8.7 | m | 0 % | 54° |
 | smg · LWRC SMG-45 | 8.7 | m | 0 % | 55° |
 | smg · RK-9 | 8.7 | m | 0 % | 53° |
@@ -113,6 +113,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | smg · FN P90 (MW19) | 9.1 | a | 0 % | 47° |
 | lmg · M60 | 9.1 | M | 0 % | 52° |
 | sn · Shadow SK | 9.1 | M | 0 % | 55° |
+| ar · SIG MCX Rattler | 9.1 | m | 0 % | 51° |
 | ar · B&T APC556 | 9.2 | m | 0 % | 54° |
 | ar · SIG MCX (MW19) | 9.2 | m | 0 % | 54° |
 | ar · HS Produkt VHS-K2 | 9.2 | m | 0 % | 52° |
@@ -125,7 +126,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | sn · Barrett MRAD | 9.2 | m | 0 % | 57° |
 | sn · LA-B 330 | 9.2 | m | 0 % | 58° |
 | ar · Axion | 9.3 | m | 0 % | 53° |
-| ar · MXR-17 | 9.3 | m | 0 % | 54° |
+| ar · MXR-17 | 9.3 | m | 0 % | 52° |
 | ar · VX Compact | 9.3 | m | 0 % | 44° |
 | br · ACR .450 | 9.3 | m | 0 % | 55° |
 | br · M14 | 9.3 | k | 0 % | 40° |
@@ -158,6 +159,9 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | lmg · HK MG36 (MW19) | 9.4 | k | 0 % | 55° |
 | sn · FJX Imperium | 9.4 | j | 0 % | 55° |
 | sn · LR 7.62 | 9.4 | m | 0 % | 57° |
+| ar · MK18 CQBR | 9.4 | m | 0 % | 54° |
+| ar · HK G36C | 9.4 | k | 0 % | 54° |
+| ar · AK-104 | 9.4 | k | 0 % | 55° |
 | ar · HK HK433 | 9.5 | m | 0 % | 56° |
 | ar · Colt M4A1 | 9.5 | m | 0 % | 57° |
 | smg · Vector (MWII) | 9.5 | a | 0 % | 54° |
@@ -169,6 +173,8 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | sn · AI AX50 (MW19) | 9.5 | m | 0 % | 53° |
 | sn · Zastava M93 | 9.5 | m | 0 % | 60° |
 | sg · MX Guardian | 9.5 | m | 0 % | 55° |
+| mk · MK12 SPR | 9.5 | m | 0 % | 54° |
+| ar · C7A2 | 9.5 | m | 0 % | 55° |
 | ar · X9 Maverick | 9.6 | a | 0 % | 52° |
 | ar · M4A1 Block III | 9.6 | m | 0 % | 54° |
 | ar · CETME Model L | 9.6 | m | 0 % | 52° |
@@ -183,6 +189,9 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | mk · HK G11 | 9.6 | b | 0 % | 47° |
 | sn · VS Recon | 9.6 | m | 0 % | 55° |
 | sg · Fostech Origin-12 | 9.6 | m | 0 % | 56° |
+| ar · M16A4 | 9.6 | m | 0 % | 52° |
+| smg · HK MP5K | 9.6 | m | 0 % | 42° |
+| mk · FN Mk 20 SSR | 9.6 | m | 0 % | 58° |
 | ar · M16A3 | 9.7 | m | 0 % | 53° |
 | ar · Cronen Osprey | 9.7 | m | 0 % | 53° |
 | ar · AS Val | 9.7 | k | 0 % | 45° |
@@ -222,6 +231,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | mk · Mk 14 EBR | 9.9 | k | 0 % | 56° |
 | mk · Type 63 | 9.9 | b | 0 % | 43° |
 | sg · SG-12 | 9.9 | b | 0 % | 55° |
+| ar · HK G36K | 9.9 | k | 0 % | 54° |
 | ar · SIG SG 550 | 10 | k | 0 % | 51° |
 | mk · Warden 308 | 10 | m | 0 % | 58° |
 | mk · CZ BREN 2 DMR | 10 | m | 0 % | 56° |
@@ -286,6 +296,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | sn · MORS | 10.6 | a | 0 % | 53° |
 | sn · LW3 - Tundra | 10.6 | a | 0 % | 49° |
 | me · Pickaxe | 10.6 | S | 0 % | 49° |
+| smg · Mini Uzi | 10.6 | m | 0 % | 55° |
 | sg · Citori 725 (MW19) | 10.7 | o | 0 % | 36° |
 | me · Sledgehammer | 10.7 | S | 0 % | 48° |
 | me · Skål Crusher | 10.7 | S | 0 % | 54° |
@@ -328,7 +339,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | me · Sai | 19.2 | E | 0 % | 75° |
 | sn · ZRG 20mm | 19.4 | R | 0 % | 58° |
 | sg · Mossberg 500 | 19.5 | u | 0 % | 51° |
-| me · Prizefighters | 19.9 | B | 0 % | 28° |
+| me · Prizefighters | 20 | B | 0 % | 28° |
 | sg · Citori 725 (MWII) | 22.2 | M | 0 % | 32° |
 | me · Tonfa | 22.2 | F | 0 % | 71° |
 | sg · Akita | 22.6 | M | 0 % | 35° |

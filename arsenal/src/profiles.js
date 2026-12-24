@@ -5,7 +5,18 @@
    Melee: F flat of the blade · E along the edge · T thumb on the edge · H heft in both hands · S slow turn of the head · G regrip · P power switch · D both weapons crossed · B back side · K knock · O spin round the hand
    t top or in-line magazine lifted off · p slide press-check
    Magazine letters follow the real lock-up: AK, FAL, G36, HK33/91, SIG 550, Galil, AS Val, Dragunov, Saiga and similar rock in at the front; STANAG and PDW magazines go straight. */
-const T = `ar|FN F2000 Tactical=L a T m c/1
+const T = `ar|MK18 CQBR=R m c h L/.94
+mk|MK12 SPR=R a m h c/1.12
+ar|M16A4=L h m c s/1.02
+ar|C7A2=R a m h c/1.01
+ar|SIG MCX Rattler=T f m c R/.9
+ar|HK G36K=T k c L/.98
+ar|HK G36C=R T k c/.95
+ar|AK-104=R g k f b/.99
+smg|HK MP5K=T c m f/.88
+smg|Mini Uzi=T m c R/.88
+mk|FN Mk 20 SSR=R s a m c/1.14
+ar|FN F2000 Tactical=L a T m c/1
 ar|FAMAS Valorisé=R T m c g/.96
 ar|TR-76 Geist=L m f c/1.02
 ar|SIG SG 550=R k f b a/1.04

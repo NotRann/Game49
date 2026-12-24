@@ -18,7 +18,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']);pg=go(b,390,844,True);pg.evaluate(PRE)
     ids=pg.evaluate("AMMO.ids");bad_={};quick='quick' in sys.argv
     for i in range(0,0 if quick else len(ids),10):bad_.update(pg.evaluate(EV,ids[i:i+10]))
-    ck(f'{len(ids)} firearms: start full, one round a shot, dry at zero, reload from the spare rounds, nothing appears or disappears, switching keeps the count',len(ids)==295 and not bad_,dict(list(bad_.items())[:14]) if bad_ else '')
+    ck(f'{len(ids)} firearms: start full, one round a shot, dry at zero, reload from the spare rounds, nothing appears or disappears, switching keeps the count',len(ids)==306 and not bad_,dict(list(bad_.items())[:14]) if bad_ else '')
     r=pg.evaluate("""()=>{const e=[];let c=0;for(const id of AMMO.ids)for(const s of ['mag','pmag'])(OPX_DATA.A[s]||[]).forEach((a,i)=>{const f=GSM.fire(id,{[s]:i}),w=GSM.sheet(id,{[s]:i}).rows.find(r=>r.k==='mag').b;c++;if(f.mag!==w||w!==AMMO.cap(id,{[s]:i}))e.push([id,s,i,f.mag,w])});return[c,e]}""");ck(f'{r[0]} magazine parts: the number on the sheet is the number in the gun',not r[1],r[1][:6])
     A=pg.evaluate("""()=>{const o={},F=AT.F;for(const id of AMMO.acts){const s=AT.put(id),L=[],a={act:s.act,modes:s.modes,cap:s.mag,feed:AMMO.row(id).feed};
       for(let i=0;i<4&&F.state().ammo>0;i++){const n=F.state().ammo,c=F.state().cur;AT.pull();const q=F.state();L.push([n-q.ammo,q.st]);let pump=0,lev=0;while(F.state().st==='cycle'){F.step(1/60);pump=Math.min(pump,F.state().parts.pump);lev=Math.min(lev,F.state().parts.lever)}L[i].push(+pump.toFixed(1),+lev.toFixed(1));AT.st(24)}a.L=L;
