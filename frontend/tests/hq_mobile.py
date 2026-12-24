@@ -13,7 +13,7 @@ with sync_playwright() as p:
         pg.evaluate("document.getElementById('bpXP')&&document.getElementById('bpXP').remove()")  # existing season-XP toast (not part of HQ) would cover buttons
         m = pg.evaluate("""()=>{const rs=[...document.querySelectorAll('.hq-n')].map(e=>{const r=e.getBoundingClientRect();return {t:Math.round(r.top),b:Math.round(r.bottom),h:Math.round(r.height),l:Math.round(r.left),r:Math.round(r.right)}});
           return {ovf:document.documentElement.scrollWidth>innerWidth, n:rs.length, minH:Math.min(...rs.map(x=>x.h)), outside:rs.filter(x=>x.b>innerHeight||x.t<0||x.r>innerWidth).length}}""")
-        check(f'[{name}] 7 nav rows, none off-screen (scroll allowed in portrait), no horizontal overflow', not m['ovf'] and m['n'] == 7 and (m['outside'] == 0 or W < H), m)
+        check(f'[{name}] 5 nav rows, none off-screen (scroll allowed in portrait), no horizontal overflow', not m['ovf'] and m['n'] == 5 and (m['outside'] == 0 or W < H), m)
         check(f'[{name}] nav touch targets ≥ 34px', m['minH'] >= 34, m['minH'])
         pg.tap('.hq-n >> nth=0'); pg.wait_for_timeout(800)
         c = pg.evaluate("""()=>{const bs=[...document.querySelectorAll('.pc.on .a')].map(e=>{const r=e.getBoundingClientRect();return {h:Math.round(r.height),w:Math.round(r.width),vis:r.bottom<=innerHeight+1&&r.top>=0}});return {view:PCM.hq.state().view,bs,ovf:document.documentElement.scrollWidth>innerWidth}}""")
