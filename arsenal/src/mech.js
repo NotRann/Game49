@@ -26,7 +26,7 @@ export function state(w, st) {
 /* may it fire now, and if not, why not */
 export function can(w) { if (w.fault) return { ok: false, why: 'jam' }; if (w.opened) return { ok: false, why: 'open' }; if (w.ammo <= 0) return { ok: false, why: 'empty' }; if (w.unch) return { ok: false, why: 'chamber' }; return { ok: true, why: '' }; }
 /* things that can never be true; empty list = sound */
-export function check(w) {
+export function check(w, st) {
   const e = [], m = mech(w); if (w.ammo < 0) e.push('fewer than no rounds'); if (w.ammo > w.mag + (w.chamber || 0)) e.push('more rounds than fit'); if (w.noMag && w.ammo > Math.max(0, w.chamber || 0)) e.push('rounds without a magazine');
-  if (m.bolt === 'open' && chambered(w)) e.push('open bolt with a round in the chamber'); if (w.open && w.ammo > 0 && !w.noMag && !w.unch) e.push('locked back on a loaded gun'); if (w.ch && w.ch.filter((x) => x === 'live').length !== w.ammo) e.push('barrels and count differ'); if (w.mags && w.mags.some((q) => q.n < 0 || q.n > w.mag)) e.push('impossible magazine'); return e;
+  if (m.bolt === 'open' && chambered(w)) e.push('open bolt with a round in the chamber'); /* during a reload the fresh magazine is in before the bolt is let go */ if (st !== 'reload' && w.open && w.ammo > 0 && !w.noMag && !w.unch) e.push('locked back on a loaded gun'); if (w.ch && w.ch.filter((x) => x === 'live').length !== w.ammo) e.push('barrels and count differ'); if (w.mags && w.mags.some((q) => q.n < 0 || q.n > w.mag)) e.push('impossible magazine'); return e;
 }
