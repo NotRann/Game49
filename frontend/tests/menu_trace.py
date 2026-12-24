@@ -1,9 +1,9 @@
-"""Clicks every button of the main menu and of each hub it opens, in a fresh page each time, and records the screen it really lands on. Usage: menu_trace.py out.json"""
+"""Clicks every button of the main menu and of each hub it opens, in a fresh page each time, and records the screen it really lands on. Usage: menu_trace.py out.json [http://localhost:8798]"""
 import json,sys
 from playwright.sync_api import sync_playwright
-SIG="""()=>{const v=e=>e&&e.getClientRects().length>0,o=[];const t=(q)=>{const e=[...document.querySelectorAll(q)].find(v);return e?e.textContent.trim().replace(/\\s+/g,' ').slice(0,40):''};
+SIG="""()=>{const v=e=>e&&!e.hidden&&e.getClientRects().length>0,o=[];const t=(q)=>{const e=[...document.querySelectorAll(q)].find(v);return e?e.textContent.trim().replace(/\\s+/g,' ').slice(0,40):''};
  if(!/index\\.html/.test(location.pathname))return 'page:'+location.pathname.split('/').slice(-2).join('/');
- for(const [q,n,h] of [['#mdr','overlay:mdr','.mh h2'],['#pf','overlay:profile',''],['#v27qb','overlay:quests',''],['#v27adv','overlay:advent',''],['#g49set','overlay:settings',''],['#g49bp','overlay:season','.bp-tabs .on'],['#pcmArs','overlay:arsenal3d',''],['#oph','overlay:operations','#oph h1'],['#bxR','overlay:breach',''],['#smRoot','overlay:smash',''],['#tbRoot','overlay:tactical','']])if(v(document.querySelector(q)))return n+(h?' > '+t(h):'');
+ for(const [q,n,h] of [['#kd','overlay:kardia',''],['.nh-sheet:not([hidden])','sheet:he.exe',''],['#mdr','overlay:study',''],['#pf','overlay:profile',''],['#v27qb','overlay:quests',''],['#v27adv','overlay:advent',''],['#g49set','overlay:settings',''],['#g49bp','overlay:season','.bp-tabs .on'],['#pcmArs','overlay:arsenal3d',''],['#oph','overlay:operations','#oph h1'],['#bxR','overlay:breach',''],['#smRoot','overlay:smash',''],['#tbRoot','overlay:tactical','']])if(v(document.querySelector(q)))return n+(h?' > '+t(h):'');
  if(document.body.classList.contains('tcg-open'))return 'overlay:cards';
  if(window.PCM&&PCM.hq&&PCM.hq.state().visible)return 'hq:'+PCM.hq.state().view+(PCM.hq.state().view==='play'?' > '+((document.querySelector('.pc.on')||{dataset:{}}).dataset.e||''):'');
  const a=document.getElementById('arena');if(a&&!a.hidden){if(NH.curHub())return 'hub:'+NH.curHub();return 'arena: '+(t('#arRound')+' | '+(t('#arBody h2')||t('#arBody .ar-h')||t('#arBody b')||t('#arBody'))).slice(0,80)}
@@ -43,4 +43,4 @@ def main(out,W=390,H=844,url='http://localhost:8797/index.html?v=tr'):
                         if e.startswith('hub:') and e not in seen: seen.add(e);run(e,pre+[(q,it['i']),(T,x['i'])],T)
         b.close()
     json.dump(R,open(out,'w'),ensure_ascii=False,indent=1);return R
-if __name__=='__main__': main(sys.argv[1])
+if __name__=='__main__': main(*sys.argv[1:2],**({'url':sys.argv[2]+'/index.html?v=tr'} if len(sys.argv)>2 else {}))

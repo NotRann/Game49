@@ -36,8 +36,8 @@ function p2Launch(a){try{localStorage.setItem('p2Play','1')}catch(e){}try{const 
  if(a===5){setTimeout(()=>{try{G('p2Go3d')(5)}catch(e){}},800)}}
 try{const f0=G('p2Fast');if(typeof f0==='function'){const nf=function(){try{if(localStorage.getItem('p2Play')==='1')return true}catch(e){}return f0.apply(this,arguments)};window.p2Fast=nf;(0,eval)('p2Fast=window.p2Fast')}}catch(e){}
 /* opened from the HQ: only what has no entry of its own there. 'play' = modes, 'mine' = own characters, quests, collections; '' = everything (classic home) */
-const OWN={prof:'profBtn',ach:'achBtn',med:'medBtn'};let PART='';const viaHQ=()=>!!(window.PCM&&PCM.launcher&&PCM.launcher.state!=='idle');
-function battleHub(){if(upFrom())return;const part=viaHQ()?PART:'';HUB='battle';ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent=part==='mine'?'📚 ของฉัน':part?'🎲 โหมดอื่น ๆ':'⚔️ แบทเทิล';
+const OWN={prof:'profBtn',ach:'achBtn',med:'medBtn'};let PART='',Q1=0;const viaHQ=()=>!!(window.PCM&&PCM.launcher&&PCM.launcher.state!=='idle');
+function battleHub(){/* Q1 is the game itself: opened from the story page it lists every mode, and back leads to the story page */const q1=Q1;Q1=0;if(!q1&&upFrom())return;const part=viaHQ()&&!q1?PART:'';HUB='battle';ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent=part==='mine'?'📚 ของฉัน':part?'🎲 โหมดอื่น ๆ':'⚔️ แบทเทิล';
  const sv=G('svList')?G('svList')():[],MG=G('MENU_GROUPS')||{},MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0);
  const idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
@@ -107,7 +107,7 @@ function brawlHub(){if(FROM==='none')return leave();HUB='brawl';ROOT='battle';SE
    ${tile('tourn','Tournament','TOURNAMENT',sub(()=>G('trMenuSub')(),'สาย 8 / 16 คน ชิงแชมป์'))}
    ${tile('rush','Boss Rush','BOSS RUSH',sub(()=>G('rushMenuSub')(),'สู้บอส 5 ตัวติดกัน'),'','w2')}
    ${viaHQ()?'':tile('opx','ปฏิบัติการ 49','OPERATIONS','Gunsmith · อุปกรณ์ · คาโม · เล่นคนเดียว 1v1–3v3','<em></em>','w2')}
-   ${tile('local','Local Play','LOCAL PLAY','2 คนเครื่องเดียว · เล่นกับเพื่อนบนเครื่องเดียวกัน','','w2')}
+   ${viaHQ()?'':tile('local','Local Play','LOCAL PLAY','2 คนเครื่องเดียว · เล่นกับเพื่อนบนเครื่องเดียวกัน','','w2')}
   </div>`,bg('bgbattle'));
  w.querySelector('[data-act=back]').onclick=()=>battleHub();
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,'bh');return}
@@ -193,7 +193,7 @@ function storyHub(){if(FROM==='none')FROM='story';HUB='story';ROOT='story';RAW=1
  const sh=document.createElement('div');sh.className='nh-sheet';sh.hidden=true;sh.innerHTML='<div class="nh-shb"><div class="nh-shh"><b>👁️ he.exe</b><button class="nh-shx" aria-label="ปิด">✕</button></div></div>';sh.querySelector('.nh-shb').appendChild(hxS);w.appendChild(sh);
  sh.onclick=e=>{if(e.target===sh||e.target.closest('.nh-shx'))sh.hidden=true};
  const map={q:'mQ1',hexe:'mHx',kardia:'mRPG',lt:'mBetaLT',li:'mLastInk'};
- w.querySelectorAll('.nh-t[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='q'){battleHub();return}if(k==='q6'){location.href='q6/index.html';return}if(k==='hexe'&&hxS.querySelectorAll('button').length>1){sh.hidden=false;return}const e=document.getElementById(map[k]);if(e)e.click()})}
+ w.querySelectorAll('.nh-t[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='q'){if(viaHQ()){Q1=1;battleHub();return}battleHub();return}if(k==='q6'){location.href='q6/index.html';return}if(k==='hexe'&&hxS.querySelectorAll('button').length>1){sh.hidden=false;return}const e=document.getElementById(map[k]);if(e)e.click()})}
 /* ---------- inside menus (Battle / Adventure / Minigames lists): search · section chips · recents · compact rows ---------- */
 const RC='nhRecent',recGet=()=>{try{return JSON.parse(localStorage.getItem(RC)||'[]')}catch(e){return[]}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#arBody .mv-c[id]');if(!b)return;
@@ -235,6 +235,7 @@ try{menu=window.menu}catch(e){}
 const X=document.getElementById('arX');if(X){X.textContent='‹ กลับ';X.setAttribute('aria-label','กลับ')}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#arX');if(!x)return;const B=body();if(!B)return;
  if(B.querySelector('.nh-mini')){e.stopImmediatePropagation();e.preventDefault();battleHub();return}
+ if(FROM==='story'&&HUB==='battle'&&B.querySelector('.nh')){e.stopImmediatePropagation();e.preventDefault();storyHub();return}
  if(B.querySelector('.nh')){window.dispatchEvent(new CustomEvent('nhclose',{detail:ROOT}));return}
  e.stopImmediatePropagation();e.preventDefault();try{SET('G',null)}catch(_){}
  if(B.querySelector('#mBack')){ROOT==='story'?storyHub():battleHub();return}

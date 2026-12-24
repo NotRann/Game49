@@ -46,7 +46,7 @@ let rewinding=false;
 function rewind(){const n=depth();if(n>0){rewinding=true;try{history.go(-n)}catch(e){}setTimeout(()=>{rewinding=false},700)}}
 const shown=e=>!!e&&e.getClientRects().length>0;
 function inMatch(){if(document.getElementById('rlm-fr'))return true;const b=G('BR'),f=G('FB');return !!(b&&!b.over&&!b.dead&&document.querySelector('#arena:not([hidden]) canvas'))||!!(f&&!f.over&&document.querySelector('#arena:not([hidden]) canvas'))}
-function stepBack(){for(const q of ['.v27m header [data-x]','#pfX','#mdX','#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#smRoot .sm-hd [data-act=back]','#smRoot .sm-hd .sm-x','#tbRoot .bk','#bxR:not(:has(#bxT)) .bk','#oph .o-bk','.csel .xb-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
+function stepBack(){for(const q of ['.nh-sheet:not([hidden]) .nh-shx','.v27m header [data-x]','#pfX','#mdX','#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#smRoot .sm-hd [data-act=back]','#smRoot .sm-hd .sm-x','#tbRoot .bk','#bxR:not(:has(#bxT)) .bk','#oph .o-bk','.csel .xb-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e&&q==='#arX'&&shown(document.getElementById('kd')))return false; /* Kardia lies over the hub and has its own way out */if(e){e.click();return true}}return false}
 window.addEventListener('popstate',()=>{
  if(rewinding){rewinding=false;if(R&&view==='menu'){const L=secs();L[sel]&&setRoute(L[sel].k)}return}
  if(!R){if(PCM.launcher.state==='idle'){show({quick:true});return}      /* character app → main menu */
