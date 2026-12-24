@@ -21,7 +21,7 @@ export function rounds(w, hi, own) {
     else if (mb.belt || mb.x === -6.6 && mb.y === 0) out.kind = mb.belt ? 'belt' : 'side';
     else {
       const pist = mb.pist, d = mb.d; out.kind = s.helix ? 'helix' : ['drum', 'twin'].includes(mb.k) ? 'drum' : 'box'; if (pist) { const g = new BoxGeometry(d * .94, mb.up, mb.w); g.translate(0, mb.up / 2, 0); G.add(up(new Mesh(g, mat('gun')))); out.body = G; }
-      T = new Group(); for (let i = 0; i < 2; i++) { const g = new Group(); for (const [geo, m] of cart()) g.add(up(new Mesh(geo, m))); g.scale.set(Math.min(d * .84, 6.2), sg ? 1.7 : pist ? .9 : .95, sg ? 1.7 : pist ? .9 : .95); g.position.set(0, (pist ? mb.up : s.helix ? .7 : mb.up || 1.5) + .25 - i * .55, i ? -.35 : .25); T.add(g); } G.add(T); out.lips = T;
+      T = new Group(); for (let i = 0; i < 2; i++) { const g = new Group(); for (const [geo, m] of cart()) g.add(up(new Mesh(geo, m))); g.scale.set(Math.min(d * .84, 6.2), sg ? 1.7 : pist ? .9 : .95, sg ? 1.7 : pist ? .9 : .95); g.position.set(0, (pist ? mb.up : s.helix ? .7 : mb.up || 1.5) + .25 - i * .55, i ? -.35 : .25); T.add(g); } G.add(T); out.lips = T; if (mb.taped) { /* the open end of the partner points down */ const H = new Group(), T2 = T.clone(true); H.position.set(0, 2 * mb.yc, 2 * mb.zc); H.rotation.x = Math.PI; H.add(T2); G.add(H); out.mate = (k) => { T2.children[0].visible = k > 0; T2.children[1].visible = k > 1; }; }
     }
     let was = -1; out.sync = (k) => { if (k !== was) { was = k; if (T) { T.children[0].visible = k > 0; T.children[1].visible = k > 1; } out.shown = k; } }; }
   if (mb && mb.belt && mg) { /* the belt is as long as the rounds that are left, and every round keeps its place in it */

@@ -8,14 +8,19 @@ export const KEEP = ['auto', 'keep', 'drop'];
 export const detach = (w) => w.kind === 'mag' || w.kind === 'belt';
 /* belt guns fire from an open bolt: nothing waits in the chamber */
 export const chambered = (w) => (w.kind !== 'belt' && w.cased !== false && w.ammo > 0 && !w.open ? 1 : 0);
-export function stock(w) { if (!detach(w)) return; const b = w.D.mb || {}, big = ['drum', 'twin'].includes(b.k) || w.kind === 'belt'; w.slots = w.spare && !w.hand ? w.spare : w.s.pistol ? 3 : big ? 2 : 4; w.mags = Array.from({ length: w.slots }, () => ({ id: ID++, n: w.mag })); w.magId = ID++; w.noMag = 0; w.next = null; }
+export function stock(w) { if (!detach(w)) return; const b = w.D.mb || {}, big = ['drum', 'twin'].includes(b.k) || w.kind === 'belt'; w.slots = w.spare && !w.hand ? w.spare : w.s.pistol ? 3 : big ? 2 : 4; w.mags = Array.from({ length: w.slots }, () => ({ id: ID++, n: w.mag })); w.magId = ID++; w.noMag = 0; w.next = null; w.used = w.flip = 0; join(w); }
+/* two magazines taped together. The partner is still one of the spare magazines (m.on), it only travels with the weapon.
+   A fresh pair: the first change turns the pair over. After that both halves are used and the next change is an ordinary one, which brings the next pair. */
+export const mate = (w) => (w.mags && w.D.mb && w.D.mb.taped ? w.mags.find((m) => m.on) || null : null);
+function join(w) { if (!w.mags) return; w.mags.forEach((m) => { m.on = 0; }); if (w.D.mb && w.D.mb.taped) { const m = best(w); if (m) m.on = 1; } }
+export const canFlip = (w) => { const m = mate(w); return !!m && !w.noMag && m.n > w.ammo - chambered(w) && (!w.used || best(w) === m); };
 export const total = (w) => (w.mags || []).reduce((a, m) => a + m.n, 0);
 /* the fullest magazine in the pouch */
 export const best = (w) => (w.mags || []).reduce((a, m) => (m.n > 0 && (!a || m.n > a.n) ? m : a), null);
 /* the magazine leaves the weapon. lost = it falls to the ground */
-export function unload(w, lost) { if (w.noMag || !w.mags) return; const c = chambered(w); w.oldN = Math.max(0, w.ammo - c); if (!lost) w.mags.push({ id: w.magId, n: w.oldN }); w.ammo = c; w.magId = null; w.noMag = 1; }
+export function unload(w, lost) { if (w.noMag || !w.mags) return; const c = chambered(w); w.oldN = Math.max(0, w.ammo - c); if (w.flip) w.mags.push({ id: w.magId, n: w.oldN, on: 1 }); else { if (lost && w.D.mb && w.D.mb.taped) w.mags = w.mags.filter((m) => !m.on || m === w.next); w.mags.forEach((m) => { m.on = 0; }); if (!lost) w.mags.push({ id: w.magId, n: w.oldN }); } w.ammo = c; w.magId = null; w.noMag = 1; }
 /* the chosen one is in and latched */
-export function seat(w) { const m = w.next && w.mags.includes(w.next) ? w.next : best(w); if (!m) return; w.mags.splice(w.mags.indexOf(m), 1); w.ammo += m.n; w.magId = m.id; w.noMag = 0; w.next = null; }
+export function seat(w) { const m = w.next && w.mags.includes(w.next) ? w.next : best(w); if (!m) return; w.mags.splice(w.mags.indexOf(m), 1); w.ammo += m.n; w.magId = m.id; w.noMag = 0; w.next = null; if (w.flip) { w.flip = 0; w.used = 1; } else { w.used = 0; join(w); } }
 /* ---------- the pouch: rises into view, takes the used magazine, gives the fresh one ---------- */
 export const HOLD_T = 1.12;
 const Q0 = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(new Vector3(0, 0, 1), new Vector3(0, -1, 0), new Vector3(1, 0, 0))), tiltQ = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), .5), a = new Vector3(), b = new Vector3(), q = new Quaternion(), qi = new Quaternion(), O = new Vector3();
