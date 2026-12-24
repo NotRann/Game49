@@ -14,7 +14,7 @@ import { K, PICK, clamp } from './util.js';
 
 /* screen: null (match running) | 'perks' | 'pause' | 'keys' | 'end' */
 export const UI={screen:null,back:null,feed:[],alert:null,hit:null,hurtAt:-1e9,flash:0,result:null,keyWait:null,buyTab:'gun',buyCls:null,alone:false,
- o:{snd:1,blood:1,light:1,assist:1,auto:1,vg:1,vw:1,vu:1,camLead:0,dlock:0,left:0,hap:1,/* goggles: 1 white phosphor, 0 green */wp:opt.wp}};
+ o:{snd:1,blood:1,light:1,assist:1,auto:1,vg:1,vw:1,vu:1,camLead:0,dlock:0,left:0,hap:1,/* goggles: 1 white phosphor, 0 green */wp:opt.wp,/* weapon malfunctions */jam:0}};
 export const running=()=>!!MS.G&&!MS.G.over&&!UI.screen;
 
 /* ---- what happened ---- */

@@ -139,7 +139,7 @@ body.jamd::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:4
 <div class="scr" id="sPk"><div class="box"><small class="k">REALISM · เพิร์ก</small><h1>เลือกเพิร์ก 3 ช่อง</h1>
 <p>ช่อง 1 ใช้ได้ทันที ช่อง 2 ปลดล็อกที่ <b id="u2">0:45</b> ช่อง 3 ปลดล็อกที่ <b id="u3">1:40</b> ของแมตช์ เลือกช่องละ 1 ตัว</p>
 <div class="pcols" id="pcols"></div>
-<div class="opt"><label><input type="checkbox" id="oSnd" checked>เสียง</label><label><input type="checkbox" id="oBlood" checked>เลือด</label><label><input type="checkbox" id="oLight" checked>แสงแฟลช</label><label><input type="checkbox" id="oAssist" checked>เล็งช่วย</label><label><input type="checkbox" id="oWp">NVG ภาพขาว (ปิด = เขียว)</label><label><input type="checkbox" id="oAuto" checked>ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)</label><label style="display:flex;gap:6px;align-items:center">เสียงปืน<input type="range" id="oVg" min="0" max="1.5" step=".1" value="1" style="width:70px"></label><label style="display:flex;gap:6px;align-items:center">เสียงฉาก<input type="range" id="oVw" min="0" max="1.5" step=".1" value="1" style="width:70px"></label><label style="display:flex;gap:6px;align-items:center">เสียงระบบ<input type="range" id="oVu" min="0" max="1.5" step=".1" value="1" style="width:70px"></label><label><input type="checkbox" id="oCam">กล้องเลื่อนตามทิศเล็ง (มือถือ)</label><label><input type="checkbox" id="oDl">ล็อกเป้าบนคอม (กด L สลับ)</label><button class="btn" id="oKb" style="min-height:32px;padding:0 12px">⌨ ตั้งค่าปุ่มลัด</button><label><input type="checkbox" id="oLeft">มือซ้าย</label><label><input type="checkbox" id="oHap" checked>สั่น</label></div>
+<div class="opt"><label><input type="checkbox" id="oSnd" checked>เสียง</label><label><input type="checkbox" id="oBlood" checked>เลือด</label><label><input type="checkbox" id="oLight" checked>แสงแฟลช</label><label><input type="checkbox" id="oAssist" checked>เล็งช่วย</label><label><input type="checkbox" id="oWp">NVG ภาพขาว (ปิด = เขียว)</label><label><input type="checkbox" id="oJam">ปืนขัดข้องได้ (นาน ๆ ครั้ง)</label><label><input type="checkbox" id="oAuto" checked>ล็อกเป้าอัตโนมัติ (ไม่ยิงเอง)</label><label style="display:flex;gap:6px;align-items:center">เสียงปืน<input type="range" id="oVg" min="0" max="1.5" step=".1" value="1" style="width:70px"></label><label style="display:flex;gap:6px;align-items:center">เสียงฉาก<input type="range" id="oVw" min="0" max="1.5" step=".1" value="1" style="width:70px"></label><label style="display:flex;gap:6px;align-items:center">เสียงระบบ<input type="range" id="oVu" min="0" max="1.5" step=".1" value="1" style="width:70px"></label><label><input type="checkbox" id="oCam">กล้องเลื่อนตามทิศเล็ง (มือถือ)</label><label><input type="checkbox" id="oDl">ล็อกเป้าบนคอม (กด L สลับ)</label><button class="btn" id="oKb" style="min-height:32px;padding:0 12px">⌨ ตั้งค่าปุ่มลัด</button><label><input type="checkbox" id="oLeft">มือซ้าย</label><label><input type="checkbox" id="oHap" checked>สั่น</label></div>
 <div class="row2"><button class="btn" id="bRnd">🎲 สุ่ม</button><button class="btn" id="bBk">‹ กลับ</button><button class="btn pri" id="bGo">ลงสนาม</button></div>
 <div class="keys" id="kh"><kbd>WASD</kbd> เดิน · เมาส์ เล็ง/ยิง · เมาส์ขวา ซูม (ซุ่มยิง) · <kbd>R</kbd> รีโหลด · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> หลัก/รอง/มีด · <kbd>Q</kbd> สลับล่าสุด · <kbd>E</kbd> เก็บ · <kbd>G</kbd> ระเบิด · <kbd>T</kbd> ยุทธวิธี · <kbd>F</kbd> สนาม · <kbd>X</kbd> สตรีค (เล็งด้วยเมาส์)<br>ล้อรักษา: <b>ค้าง</b> <kbd>H</kbd>/<kbd>C</kbd> แล้วเลื่อนเมาส์เลือก ปล่อยเพื่อใช้ · แตะเร็ว = รักษาอัตโนมัติ · ทางลัด <kbd>4</kbd> ผ้าพันแผล <kbd>5</kbd> ห้ามเลือดหนัก <kbd>6</kbd> เฝือก <kbd>7</kbd> ยาแก้ปวด <kbd>8</kbd> IFAK</div></div></div>
 <div id="buy"></div>
@@ -154,7 +154,7 @@ window.__errs=[];window.addEventListener('error',function(e){var t=(e.message||'
 <script src="perk_insignia.js?v=1"></script>
 <script src="realism_perks_data.js?v=1"></script>
 <script src="opx_data.js?v=13"></script>
-<script src="ammo_data.js?v=4"></script>
+<script src="ammo_data.js?v=4"></script><script src="jam_data.js?v=1"></script>
 <script src="realism_maps.js?v=1"></script>
 <script>
 if(!window.OPX_DATA){window.__errs.push('ไม่พบ opx_data.js ข้างไฟล์นี้');var b=document.getElementById('errbox');b.style.display='block';b.textContent='REALISM: ไม่พบ opx_data.js (ต้องวางไว้โฟลเดอร์เดียวกับ realism.html)'}
@@ -600,7 +600,9 @@ function snd(kind,vol=1,x,y,cls){if(!opt.snd)return;try{const c=ac();if(c.state=
 const swapMul=a=>(has(a,'fasthands')?.7:1)*(has(a,'amped')?.6:1)*(a.st.fx?1.5:1);
 const rlMul=a=>(has(a,'fasthands')?.8:1)*(a.st.fx?1.5:1);
 function swapTo(a,i){if(i===a.cur||a.sw>0||a.dead||!a.slots[i])return;a.sus=0;if(a.use)cancelUse(a);a.last=a.cur;a.cur=i;a.rl=0;a.rlS=0;a.bq=0;const w=gun(a).s;a.sw=w.sw*swapMul(a);a.swMax=a.sw;snd('swap',.7,a.x,a.y)}
-function startReload(a){const g=gun(a);if(g.melee||a.rl>0||a.sw>0||g.mag>=full(g)||g.res<=0||a.use)return;a.rl=(g.s.one?g.s.rl/g.s.mag:g.s.brk&&g.mag>0?g.s.rl*.75:g.s.rl)*rlMul(a);a.rlMax=a.rl;a.rlS=g.s.one?1:0;a.pmT=0;a.rlF=full(g);a.rlE=g.mag<=0?1:0;a.rlIn=0;snd(g.s.one||g.s.brk?'swap':'rlout',.8,a.x,a.y,g.s.c)}
+/* weapon malfunctions (match option, off by default): rules and table in jam_data.js */
+const JM=window.JAM.engine({gun,rlMul:a=>rlMul(a),level:()=>opt.jam|0,snd:(n,v,a)=>snd(n,v,a.x,a.y,gun(a).s.c),say:t=>alertT(t)});
+function startReload(a){if(JM.start(a))return;const g=gun(a);if(g.melee||a.rl>0||a.sw>0||g.mag>=full(g)||g.res<=0||a.use)return;a.rl=(g.s.one?g.s.rl/g.s.mag:g.s.brk&&g.mag>0?g.s.rl*.75:g.s.rl)*rlMul(a);a.rlMax=a.rl;a.rlS=g.s.one?1:0;a.pmT=0;a.rlF=full(g);a.rlE=g.mag<=0?1:0;a.rlIn=0;snd(g.s.one||g.s.brk?'swap':'rlout',.8,a.x,a.y,g.s.c)}
 function noise(a,r,kind){if(!G||a.sil>0||has(a,'ghost')&&kind==='step')return;G.pings.push({x:a.x,y:a.y,r,t:2.2,team:a.team,m:2.2})}
 /* damage falloff: full damage up close, fades past effective range, bullets keep flying (weak) instead of vanishing */
 function fallF(trav,b){const r=trav/Math.max(1,b.rng);let f;if(b.sg){f=r<=.5?1:r<=1?1-.5*((r-.5)/.5):Math.max(.12,.5-.38*((r-1)/.7))}else{f=r<=.55?1:r<=1?1-.35*((r-.55)/.45):Math.max(.2,.65-.45*((r-1)/1.6))}if(b.sn)f=Math.max(f,.55);return f}
@@ -630,6 +632,7 @@ function cycle(a,g,w){const iv=60/w.rpm,k=w.act;g.br=(g.br||0)+1;
 function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)return 0;
  if(g.melee){a.cd=w.cd;a.mel=.16;snd('click',.9,a.x,a.y);for(const o of G.acts)if(o.team!==a.team&&!o.dead&&hyp(o.x-a.x,o.y-a.y)<w.rng+12){const an=Math.atan2(o.y-a.y,o.x-a.x);if(Math.abs(angd(an,a.ang))<1){a.shots++;hurt(o,a,w.dmg*dm(a),'body',an,'me')}}return 1}
  if(a.rl>0&&!(a.rlS&&g.mag>0))return 0;
+ if(JM.stop(a))return 0;
  if(g.mag<=0){startReload(a);return 0}
  if(a.rlS){a.rl=0;a.rlS=0}
  g.mag--;a.shots++;
@@ -644,7 +647,7 @@ function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)return 0;
  if(opt.light)G.flashes.push({own:a.team===(G.p&&G.p.team),x:gx,y:gy,t:.09,r:(w.sil?110:w.c==='sg'?300:w.c==='hg'?190:w.c==='sn'?340:250)*(w.sg?w.sg.fl:1)});
  if(w.sil)snd('sil',a.isP?1:.8,a.x,a.y);else snd('shot',a.isP?1.1:.9,a.x,a.y,w.c);noise(a,(w.sil?220:640)*(has(a,'silent')?.6:1),'shot');
  if(a.isP)G.shake=Math.max(G.shake,w.rec*45);
- if(g.mag<=0&&g.res>0&&!w.one)startReload(a);return 1}
+ JM.shot(a);if(g.mag<=0&&g.res>0&&!w.one)startReload(a);return 1}
 const dm=a=>(a.rage>0?1.3:1)*(has(a,'rage')&&a.hp<a.mhp*.35?1.25:1);
 function bleedChance(o,d,zone){if(zone==='limb'){if(d>=18&&Math.random()<(has(o,'tough')?.18:.34))o.st.fx=1}
  if(d>=12&&Math.random()<.3&&!o.st.lb&&!o.st.hb)o.st.lb=1;if(d>=38&&Math.random()<.38)o.st.hb=1;o.st.lb=o.st.hb?0:o.st.lb;if(d>=10&&o.st.pnI<=0)o.st.pn=Math.max(o.st.pn,18)}
@@ -900,6 +903,7 @@ function update(dt){const p=G.p;G.t+=dt;if(G.night)nightStep(dt);devTick(p);updC
   if(S.hb)a.hp-=4.5*dt;else if(S.lb)a.hp-=1.2*dt;if((S.hb||S.lb)&&(a.trail-=dt)<=0){a.trail=S.hb?.25:.6;if(opt.blood){dctx.fillStyle='rgba(120,10,12,.5)';dctx.beginPath();dctx.arc(a.x,a.y,rnd(1.5,3),0,7);dctx.fill()}G.prints.push({x:a.x,y:a.y,t:7,team:a.team,b:1})}
   if(a.hp<=0&&!a.dead){if(has(a,'last')&&!a.ls){a.ls=1;a.hp=1;a.inv=2}else kill(a,null,'')}
   if(!a.dead&&hyp(a.vx,a.vy)>40&&(a.fs-=dt)<=0){a.fs=.28;G.prints.push({x:a.x,y:a.y,t:5,team:a.team});if(!has(a,'silent')&&a.sil<=0&&!has(a,'ghost'))noise(a,170*(ENV.E?ENV.E.step:1),'step');if(!has(a,'silent')&&a.sil<=0&&(a.isP||hyp(a.x-G.p.x,a.y-G.p.y)<420))snd('step',a.isP?.5:.8,a.isP?null:a.x,a.isP?null:a.y)}
+  JM.tick(a,dt);
   // reload/use ticks
   if(a.pmT>0&&(a.pmT-=dt)<=0&&!a.rl&&a.sw<=0)snd('pump',a.isP?.8:.5,a.x,a.y);
   if(a.use){a.use.t-=dt;if(a.use.t<=0)finishUse(a)}
@@ -1156,7 +1160,7 @@ $('bBk').onclick=()=>{try{parent.postMessage({rlm:'exit'},'*')}catch(e){}if(pare
 $('eEx').onclick=()=>{try{parent.postMessage({rlm:'exit'},'*')}catch(e){}if(parent===window)location.reload()};
 $('eAg').onclick=()=>{$('sEnd').classList.remove('on');showPerks()};
 $('oWp').checked=!!opt.wp;
-$('bGo').onclick=()=>{opt.wp=$('oWp').checked?1:0;try{const q=JSON.parse(localStorage.getItem('pcmNv')||'{}')||{};q.p=opt.wp?'white':'green';localStorage.setItem('pcmNv',JSON.stringify(q))}catch(e){}opt.snd=$('oSnd').checked?1:0;opt.blood=$('oBlood').checked?1:0;opt.light=$('oLight').checked?1:0;opt.assist=$('oAssist').checked?1:0;opt.auto=$('oAuto').checked?1:0;opt.vg=+$('oVg').value;opt.vw=+$('oVw').value;opt.vu=+$('oVu').value;opt.camLead=$('oCam')&&$('oCam').checked?1:0;opt.dlock=$('oDl')&&$('oDl').checked?1:0;opt.hap=$('oHap').checked?1:0;opt.left=$('oLeft').checked?1:0;document.body.classList.toggle('lh',!!opt.left);
+$('bGo').onclick=()=>{opt.jam=$('oJam').checked?1:0;opt.wp=$('oWp').checked?1:0;try{const q=JSON.parse(localStorage.getItem('pcmNv')||'{}')||{};q.p=opt.wp?'white':'green';localStorage.setItem('pcmNv',JSON.stringify(q))}catch(e){}opt.snd=$('oSnd').checked?1:0;opt.blood=$('oBlood').checked?1:0;opt.light=$('oLight').checked?1:0;opt.assist=$('oAssist').checked?1:0;opt.auto=$('oAuto').checked?1:0;opt.vg=+$('oVg').value;opt.vw=+$('oVw').value;opt.vu=+$('oVu').value;opt.camLead=$('oCam')&&$('oCam').checked?1:0;opt.dlock=$('oDl')&&$('oDl').checked?1:0;opt.hap=$('oHap').checked?1:0;opt.left=$('oLeft').checked?1:0;document.body.classList.toggle('lh',!!opt.left);
  $('sPk').classList.remove('on');newGame();try{ac();if(AC.state==='suspended')AC.resume()}catch(e){}};
 function size(){const r=$('stage').getBoundingClientRect(),w=r.width||innerWidth,h=r.height||innerHeight,A=620000,d=Math.min(2,devicePixelRatio||1);VW=clamp(Math.round(Math.sqrt(A*w/h)),420,W);VH=clamp(Math.round(Math.sqrt(A*h/w)),420,H);cv.width=Math.round(w*d);cv.height=Math.round(h*d);dark.width=VW;dark.height=VH;fogC.width=VW;fogC.height=VH;document.body.classList.toggle('portrait',h>w)}
 addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,200));size();

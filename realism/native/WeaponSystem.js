@@ -41,7 +41,9 @@ export const gun=a=>a.slots[a.cur];
 export const swapMul=a=>(has(a,'fasthands')?.7:1)*(has(a,'amped')?.6:1)*(a.st.fx?1.5:1);
 export const rlMul=a=>(has(a,'fasthands')?.8:1)*(a.st.fx?1.5:1);
 export function swapTo(a,i){if(i===a.cur||a.sw>0||a.dead||!a.slots[i])return;a.sus=0;if(a.use)cancelUse(a);a.last=a.cur;a.cur=i;a.rl=0;a.rlS=0;a.bq=0;const w=gun(a).s;a.sw=w.sw*swapMul(a);a.swMax=a.sw;emit('sound','swap',.7,a.x,a.y)}
-export function startReload(a){const g=gun(a);if(g.melee||a.rl>0||a.sw>0||g.mag>=full(g)||g.res<=0||a.use)return;a.rl=(g.s.one?g.s.rl/g.s.mag:g.s.brk&&g.mag>0?g.s.rl*.75:g.s.rl)*rlMul(a);a.rlMax=a.rl;a.rlS=g.s.one?1:0;a.pmT=0;a.rlE=g.mag<=0?1:0;a.rlIn=0;a.rlF=full(g);emit('sound',g.s.one||g.s.brk?'swap':'rlout',.8,a.x,a.y,g.s.c)}
+/* weapon malfunctions (match option, off by default): rules and table in jam_data.js, the same for both engines */
+let _jm=null;const JM=()=>_jm||(_jm=globalThis.JAM?globalThis.JAM.engine({gun,rlMul,level:()=>opt.jam|0,snd:(n,v,a)=>emit('sound',n,v,a.x,a.y,gun(a).s.c),say:t=>emit('alert',t)}):{start:()=>false,stop:()=>false,shot(){},tick(){}});
+export function startReload(a){if(JM().start(a))return;const g=gun(a);if(g.melee||a.rl>0||a.sw>0||g.mag>=full(g)||g.res<=0||a.use)return;a.rl=(g.s.one?g.s.rl/g.s.mag:g.s.brk&&g.mag>0?g.s.rl*.75:g.s.rl)*rlMul(a);a.rlMax=a.rl;a.rlS=g.s.one?1:0;a.pmT=0;a.rlE=g.mag<=0?1:0;a.rlIn=0;a.rlF=full(g);emit('sound',g.s.one||g.s.brk?'swap':'rlout',.8,a.x,a.y,g.s.c)}
 export const MODES=(auto,burst,hyper)=>hyper?['hb','auto','semi']:burst?['burst','semi']:auto?['auto','semi']:[];
 /* sustained fire: the longer you hold the trigger, the wider the spread, recovering when you pause */
 export function bloomOf(a){const g=gun(a),w=g&&g.s;if(!w||w.melee||w.c==='sg'||!a.sus)return 0;const gap=MS.G.t-(a.lsT||0),n=Math.max(0,a.sus-Math.max(0,gap-.22)*18);return Math.min(.2,Math.max(0,n-2)*(w.auto?.0065:.0035))}
@@ -64,6 +66,7 @@ export function cycle(a,g,w){const iv=60/w.rpm,k=w.act;g.br=(g.br||0)+1;
 export function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)return 0;
  if(g.melee){a.cd=w.cd;a.mel=.16;emit('sound','click',.9,a.x,a.y);for(const o of MS.G.acts)if(o.team!==a.team&&!o.dead&&hyp(o.x-a.x,o.y-a.y)<w.rng+12){const an=Math.atan2(o.y-a.y,o.x-a.x);if(Math.abs(angd(an,a.ang))<1){a.shots++;hurt(o,a,w.dmg*dm(a),'body',an,'me')}}return 1}
  if(a.rl>0&&!(a.rlS&&g.mag>0))return 0;
+ if(JM().stop(a))return 0;
  if(g.mag<=0){startReload(a);return 0}
  if(a.rlS){a.rl=0;a.rlS=0}
  g.mag--;a.shots++;
@@ -78,10 +81,11 @@ export function fire(a){const g=gun(a),w=g.s;if(a.dead||a.sw>0||a.cd>0||a.use)re
  if(opt.light)MS.G.flashes.push({own:a.team===(MS.G.p&&MS.G.p.team),x:gx,y:gy,t:.09,r:(w.sil?110:w.c==='sg'?300:w.c==='hg'?190:w.c==='sn'?340:250)*(w.sg?w.sg.fl:1)});
  if(w.sil)emit('sound','sil',a.isP?1:.8,a.x,a.y);else emit('sound','shot',a.isP?1.1:.9,a.x,a.y,w.c);noise(a,(w.sil?220:640)*(has(a,'silent')?.6:1),'shot');
  if(a.isP)MS.G.shake=Math.max(MS.G.shake,w.rec*45);
- if(g.mag<=0&&g.res>0&&!w.one)startReload(a);return 1}
+ JM().shot(a);if(g.mag<=0&&g.res>0&&!w.one)startReload(a);return 1}
 export const dm=a=>(a.rage>0?1.3:1)*(has(a,'rage')&&a.hp<a.mhp*.35?1.25:1);
 /* medicine in use, or reload in progress */
 export function reloadTick(a,dt){
+  JM().tick(a,dt);
   // reload/use ticks
   if(a.pmT>0&&(a.pmT-=dt)<=0&&!a.rl&&a.sw<=0)emit('sound','pump',a.isP?.8:.5,a.x,a.y);
   if(a.use){a.use.t-=dt;if(a.use.t<=0)finishUse(a)}
