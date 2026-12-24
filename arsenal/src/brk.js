@@ -4,7 +4,7 @@
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (x) => (x = cl(x, 0, 1), x * x * (3 - 2 * x)), seg = (u, a, b) => sm((u - a) / (b - a));
 export const ANGLE = .62, HINGE = [-1, -2.8], LIFT = 1.5;
 /* centre of each bore in weapon space, in the order the barrels fire. ou: the lower barrel first · sxs: right first · tri: right, left, then the rifled one */
-export function bores(w) { const s = w.s; return s.pistol ? [[.8, 1.05, .8], [.8, -1.05, .8], [-.9, 0, .5]] : w.act === 'sxs' ? [[0, 2.3, .95], [0, 0, .95]] : [[-2.3, 0, .95], [0, 0, .95]]; }
+export function bores(w) { const s = w.s; if (w.act === 'one') return [[s.pistol ? .5 : 0, 0, s.pistol ? (s.bore1 || .62) : s.gl ? 2.05 : .95]]; return s.pistol ? [[.8, 1.05, .8], [.8, -1.05, .8], [-.9, 0, .5]] : w.act === 'sxs' ? [[0, 2.3, .95], [0, 0, .95]] : [[-2.3, 0, .95], [0, 0, .95]]; }
 export const headX = (w) => (w.s.pistol ? -3.15 : -1.15);
 export const live = (w) => w.ch.filter((c) => c === 'live').length;
 export function fillAll(w) { w.ch = bores(w).map(() => 'live'); w.ammo = w.ch.length; }

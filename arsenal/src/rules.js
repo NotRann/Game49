@@ -12,7 +12,7 @@ export function why(s, w, slot, i) {
   const c = w[2], S = slot[0] === 'p' && slot !== 'p' ? slot.slice(1) : slot; if (['me', 'ln'].includes(c)) return 'none';
   if (s.pistol) {
     if (slot[0] !== 'p') return 'none'; if (S === 'muz') return s.dbl && (i === 1 || i === 2) ? 'two' : s.rev && i === 1 ? 'gap' : 0; if (S === 'las') return s.norail ? 'las' : 0;
-    if (S === 'mag') return s.dbl ? 'cyl' : s.rev ? (i === 2 ? 0 : 'cyl') : 0; return 0;
+    if (S === 'mag') return s.dbl || s.brk ? 'cyl' : s.rev ? (i === 2 ? 0 : 'cyl') : 0; return 0;
   }
   if (['pmuz', 'pbar', 'plas', 'popt', 'pmag', 'pamm'].includes(slot)) return 'none'; const man = s.tube || s.brk || s.bolt || (s.bl && s.bl.m === 'blu' && s.fixedMag && !s.shot);
   if (s.xbow) return ['opt', 'ub', 'las', 'grip', 'stk'].includes(slot) ? (slot === 'ub' && i >= 11 ? 'gl' : 0) : 'bow';
