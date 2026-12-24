@@ -18,27 +18,24 @@ function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngi
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
- {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign — เลือกแล้วลุยเลย',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
- {k:'campaign',n:'CAMPAIGN',th:'เนื้อเรื่อง',d:'เล่นต่อจากเซฟเดิม · Kardia · ด้ายสุดท้าย · หมึกสุดท้าย · Q6',ok:()=>!!PCM.engines.get('campaign'),run:()=>openPlay('campaign')},
+ {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
  {k:'operators',n:'OPERATORS',th:'ตัวละคร',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
  {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ดูอาวุธทุกชิ้นแบบ 3D หมุนได้รอบตัว · ค่าพลัง · จัดชุดอาวุธ',ok:()=>!!(window.OPX_DATA&&OPX_DATA.WP),run:()=>PCM.launcher.handoff('arsenal','ARSENAL',()=>openArsenal())},
- {k:'progress',n:'PROGRESSION',th:'ซีซันพาส',d:'เส้นทางรางวัลของซีซัน',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
- {k:'challenges',n:'CHALLENGES',th:'ภารกิจ',d:'ภารกิจรายวัน · รายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.G49BP&&G49BP.open),run:()=>PCM.launcher.handoff('challenges','CHALLENGES',()=>G49BP.open(1))},
+ {k:'progress',n:'PROGRESSION',th:'พาส · ภารกิจ',d:'เส้นทางรางวัลของซีซัน · ภารกิจรายวันและรายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
  {k:'settings',n:'SETTINGS',th:'ตั้งค่า',d:'เสียง · ประสิทธิภาพ · การควบคุม · เซฟ · แพตช์โน้ต',ok:()=>!!(window.G49S&&G49S.open),run:()=>PCM.launcher.handoff('settings','SETTINGS',()=>G49S.open())}];
 /* secondary (restrained): features that existed on the old home and the ☰ sheet — kept reachable, not promoted */
 const SEC2=[
- {k:'cards',n:'การ์ด 49',ok:()=>!!(window.TCG&&TCG.open),run:()=>PCM.launcher.handoff('tcg','CARDS',()=>TCG.open('hub'))},
- {k:'mini',n:'มินิเกม',ok:()=>!!(window.NH&&NH.mini),run:()=>PCM.launcher.handoff('mini','MINI',()=>NH.mini(),'mini')},
- {k:'modes',n:'ทุกโหมด',ok:()=>!!(window.NH&&NH.battle),run:()=>PCM.launcher.handoff('modes','MODES',()=>NH.battle(),'battle')},
- {k:'notes',n:'แพตช์โน้ต',ok:()=>!!(window.NH&&typeof G('mnAll')==='function'),run:()=>PCM.launcher.handoff('notes','NOTES',()=>{NH.battle();G('mnAll')()})}];
+ {k:'cards',n:'การ์ดสะสม 49',ok:()=>!!(window.TCG&&TCG.open),run:()=>PCM.launcher.handoff('tcg','CARDS',()=>TCG.open('hub'))},
+ {k:'mine',n:'ของฉัน · เควสต์',ok:()=>!!(window.NH&&NH.battle),run:()=>PCM.launcher.handoff('mine','MINE',()=>NH.battle('mine'),'battle')},
+ {k:'notes',n:'แพตช์โน้ต',ok:()=>!!(window.NH&&typeof G('mnAll')==='function'),run:()=>PCM.launcher.handoff('notes','NOTES',()=>{NH.battle('mine');G('mnAll')()})}];
 
-/* ---- routes: every main-menu section has an address (?hq=play|campaign|operators|arsenal|progress|challenges|settings — a query param, because the game's own core.js owns location.hash for its #ng/#jo category switch).
+/* ---- routes: every main-menu section has an address (?hq=play|operators|arsenal|progress|settings; the older campaign and challenges still work and lead to PLAY on the Campaign card and to PROGRESSION — a query param, because the game's own core.js owns location.hash for its #ng/#jo category switch).
    Menu highlight and the PLAY view are addressable and Back closes PLAY; overlays owned by other modules (settings, season pass…) are not
    re-opened from a bare URL — only the section is selected, so a shared link never launches an engine by itself. ---- */
-const routeOf=()=>{const k=new URLSearchParams(location.search).get('hq')||'';return /^[a-z]+$/.test(k)?k:''};
+const routeOf=()=>{let k=new URLSearchParams(location.search).get('hq')||'';if(k==='challenges')k='progress';return /^[a-z]+$/.test(k)?k:''};
 const depth=()=>(history.state&&history.state.pcm&&history.state.d)||0;
 function setRoute(k,push){try{const u=new URL(location.href);if(u.searchParams.get('hq')===k&&!push)return;u.searchParams.set('hq',k);history[push?'pushState':'replaceState']({pcm:1,play:push?1:0,d:push?depth()+1:depth()},'',u.pathname+u.search+u.hash)}catch(e){}}
-function applyRoute(){const k=routeOf();if(!R||!k)return false;const L=secs(),i=L.findIndex(x=>x.k===k);if(i<0)return false;
+function applyRoute(){const k=routeOf();if(!R||!k)return false;const L=secs(),i=L.findIndex(x=>x.k===(k==='campaign'?'play':k));if(i<0)return false;
  if(k==='play'||k==='campaign'){if(view!=='play')openPlay(k==='campaign'?'campaign':undefined,true);else if(k==='campaign'){const c=R.querySelector('.pc[data-e="campaign"]');c&&c.dispatchEvent(new Event('focusin'))}}
  else{if(view==='play')closePlay(true);pick(i,true)}return true}
 /* ---- browser / phone back ----
@@ -49,7 +46,7 @@ let rewinding=false;
 function rewind(){const n=depth();if(n>0){rewinding=true;try{history.go(-n)}catch(e){}setTimeout(()=>{rewinding=false},700)}}
 const shown=e=>!!e&&e.getClientRects().length>0;
 function inMatch(){if(document.getElementById('rlm-fr'))return true;const b=G('BR'),f=G('FB');return !!(b&&!b.over&&!b.dead&&document.querySelector('#arena:not([hidden]) canvas'))||!!(f&&!f.over&&document.querySelector('#arena:not([hidden]) canvas'))}
-function stepBack(){for(const q of ['#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#smRoot .sm-hd [data-act=back]','#smRoot .sm-hd .sm-x','#tbRoot .bk','#bxR:not(:has(#bxT)) .bk','#oph .o-bk','.csel .xb-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
+function stepBack(){for(const q of ['.v27m header [data-x]','#pfX','#mdX','#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#smRoot .sm-hd [data-act=back]','#smRoot .sm-hd .sm-x','#tbRoot .bk','#bxR:not(:has(#bxT)) .bk','#oph .o-bk','.csel .xb-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e){e.click();return true}}return false}
 window.addEventListener('popstate',()=>{
  if(rewinding){rewinding=false;if(R&&view==='menu'){const L=secs();L[sel]&&setRoute(L[sel].k)}return}
  if(!R){if(PCM.launcher.state==='idle'){show({quick:true});return}      /* character app → main menu */
@@ -73,6 +70,8 @@ function css(){if(document.getElementById('pcmHqCss'))return;const s=document.cr
 /* the season-XP toast (#bpXP) is above HQ in z-order; it is informational, so it must never swallow taps meant for HQ */
 body:has(#pcmHQ) #bpXP{pointer-events:none!important}
 /* the document underneath is wider than a phone screen; while the HQ covers it, it must not widen the viewport */
+/* the ☰ sheet of the character page: cards and battle have their entry in the main menu (the buttons stay, other modules press them) */
+#tcgBtn,#battleBtn{display:none!important}
 html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw}
 /* top bar */
 .hq-top{z-index:2;position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(18px + env(safe-area-inset-top)) max(24px,4vw) 0;gap:16px;pointer-events:none}.hq-top>*{pointer-events:auto}
@@ -155,7 +154,7 @@ function build(){css();R=document.createElement('div');R.id='pcmHQ';R.setAttribu
 
 function drawProf(){const e=R&&R.querySelector('#hqProf');if(e)e.innerHTML=profHTML()}
 function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length)sel=0;const n=S.notify();
- nav.innerHTML=L.map((s,i)=>`<button class="hq-n${i===sel?' on':''}" data-i="${i}" role="menuitem"><i>${String(i+1).padStart(2,'0')}</i><b>${s.n}</b><span>${esc(s.th)}</span></button>`).join('')+
+ nav.innerHTML=L.map((s,i)=>`<button class="hq-n${i===sel?' on':''}" data-i="${i}" data-k="${s.k}" role="menuitem"><i>${String(i+1).padStart(2,'0')}</i><b>${s.n}</b><span>${esc(s.th)}</span></button>`).join('')+
  `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
  nav.querySelectorAll('.hq-n').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{pick(i);S.audio.sfx('tap');L[i].run()};if(!S.gfx.touch())b.onmouseenter=()=>{if(view==='menu')pick(i,true)};b.onfocus=()=>pick(i,true)});
  nav.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.audio.sfx('tap');SEC2.find(x=>x.k===b.dataset.x).run()});drawCtx()}
@@ -163,7 +162,6 @@ function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;if(view==='menu'
 function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();let meta='';
  if(s.k==='progress'&&p.tierMax)meta=`${esc(p.season)} · Lv ${p.tier}/${p.tierMax}`;
  else if(s.k==='arsenal'&&p.ops)meta=`OPS RANK ${p.ops.rank} · ${p.ops.pct}%`;
- else if(s.k==='campaign'){const e=PCM.engines.get('campaign');meta=(e&&e.summary().line)||''}
  else if(s.k==='play'){const l=S.LS('pcmLast'),e=l&&PCM.engines.get(l);meta=e?'ล่าสุด: '+e.displayName:''}
  const c=R.querySelector('#hqCtx');c.style.animation='none';void c.offsetWidth;c.style.animation='';c.innerHTML=`<small>${String(sel+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</small><h3>${s.n}</h3><p>${esc(s.d)}</p>${meta?`<div class="meta">${meta}</div>`:''}`}
 

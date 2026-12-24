@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 import json
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page();pg.set_default_timeout(900000)
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto('http://localhost:8798/index.html?v=jd');pg.wait_for_selector('#pcmHQ.ui',timeout=60000);pg.evaluate("document.querySelectorAll('.hq-n')[3].click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=90000);pg.click('.fp-go');pg.wait_for_timeout(900)
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto('http://localhost:8798/index.html?v=jd');pg.wait_for_selector('#pcmHQ.ui',timeout=60000);pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=90000);pg.click('.fp-go');pg.wait_for_timeout(900)
     R=pg.evaluate("""()=>{const F=PCM.arsenal._fp(),o={};for(const w of OPX_DATA.WP){if(w[2]==='me')continue;const id=w[2]+'|'+w[0];F.set(0,GSM.fire(id,{}));F.show(0);const k=F.jam.kinds();if(Object.keys(k).length)o[id]=Object.entries(k).map(([a,b])=>a+'='+b).join(' ')+' '+(+F.jam.odds(0).toFixed(2))}return o}""");b.close()
 G={}
 for k,v in R.items():G.setdefault(v,[]).append(k)

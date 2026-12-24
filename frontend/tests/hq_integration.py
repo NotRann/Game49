@@ -37,11 +37,11 @@ with sync_playwright() as p:
     pgR.wait_for_function("!PCM.hq.state().intro", timeout=3000); check('reduced-motion: no long intro (<3s)', True); ctxR.close()
     # ---------- B. sections + keyboard ----------
     pg, errs = boot(ctx); pg.evaluate("PCM.hq.skip()"); pg.wait_for_timeout(1200)
-    secs = pg.evaluate("PCM.hq.sections()"); check('7 sections, all with destinations', secs == ['play','campaign','operators','arsenal','progress','challenges','settings'], secs)
+    secs = pg.evaluate("PCM.hq.sections()"); check('5 sections, all with destinations', secs == ['play','operators','arsenal','progress','settings'], secs)
     pg.keyboard.press('ArrowDown'); pg.keyboard.press('ArrowDown'); check('ArrowDown moves selection', pg.evaluate("PCM.hq.state().sel") == 2)
     pg.keyboard.press('ArrowUp'); check('ArrowUp moves selection', pg.evaluate("PCM.hq.state().sel") == 1)
     pg.keyboard.press('ArrowUp'); pg.keyboard.press('Enter'); pg.wait_for_timeout(500); check('Enter opens PLAY', pg.evaluate("PCM.hq.state().view") == 'play')
-    check('PLAY lists registry engines', pg.evaluate("[...document.querySelectorAll('.pc')].map(c=>c.dataset.e)") == ['realism','brawl','campaign'])
+    check('PLAY lists registry engines', pg.evaluate("[...document.querySelectorAll('.pc')].map(c=>c.dataset.e)") == ['realism','brawl','campaign','more'])
     pg.keyboard.press('Escape'); check('Esc closes PLAY', pg.evaluate("PCM.hq.state().view") == 'menu')
     before = snap(pg)
     # ---------- C. launches + return ----------
@@ -102,7 +102,7 @@ with sync_playwright() as p:
         print('DEBUG', pg.evaluate("({st:PCM.launcher.state,inE:PCM.launcher.inEngine(),arena:!document.getElementById('arena').hidden,oph:!!document.getElementById('oph'),bp:!!document.getElementById('g49bp'),set:!!document.getElementById('g49set'),tcg:document.body.classList.contains('tcg-open'),seen:PCM.launcher._l.seen,miss:PCM.launcher._l.miss})")); raise
     pg.wait_for_timeout(400); check('engine that never opens → timeout recovery (<8s) + toast', time.time() - t0 < 8 and pg.evaluate("!!document.querySelector('.hq-err')"), round(time.time() - t0, 1))
     # ---------- E. operators / classic hand-back ----------
-    pg.evaluate("document.querySelectorAll('.hq-n')[2].click()"); pg.wait_for_timeout(500)
+    pg.evaluate("document.querySelector('.hq-n[data-k=operators]').click()"); pg.wait_for_timeout(500)
     check('operators: HQ gives way to character app', pg.evaluate("!PCM.hq.state().visible && !!document.getElementById('app')"))
     pg.evaluate("G49HOME.show()"); wait_hq(pg, True, 3000); check('🏠 (G49HOME.show) returns to HQ', True)
     after = snap(pg)

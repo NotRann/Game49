@@ -9,7 +9,7 @@ with sync_playwright() as p:
         c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t);pg=c.new_page();E=[];pg.on('pageerror',lambda e:E.append(str(e)[:200]))
         pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto('http://localhost:8797/index.html?v=is')
         def op():
-            pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(600);pg.evaluate("document.querySelectorAll('.hq-n')[3].click();0");pg.wait_for_function("window.PCM&&PCM.arsenal&&PCM.arsenal._state().open&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=60000)
+            pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(600);pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click();0");pg.wait_for_function("window.PCM&&PCM.arsenal&&PCM.arsenal._state().open&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=60000)
         def go(i): pg.evaluate("i=>document.querySelector('.ars-i[data-w=\"'+i+'\"]').click()",i);pg.wait_for_function("i=>PCM.arsenal._state().cur===i",arg=i);pg.wait_for_timeout(900)
         op();go('ar|Colt M4A1');st=pg.evaluate("JSON.stringify(OPX_DATA.WP.find(w=>w[0]==='Colt M4A1'))");pg.click('[data-k=iron]');pg.wait_for_timeout(300)
         ck(f'{nm}: panel names the factory sights','หอทรง A' in pg.inner_text('.ars-ir'));ck(f'{nm}: factory + five sets',pg.locator('.irs').count()==6)

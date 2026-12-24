@@ -9,7 +9,7 @@ def go(b,w,h,t):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,device_scale_factor=2 if t else 1);pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]))
     pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(400);return pg
 def op(pg,k=None):
-    pg.evaluate("document.querySelectorAll('.hq-n')[3].click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=30000);pg.wait_for_timeout(300);pg.click('.fp-go');pg.wait_for_function("PCM.arsenal._state().mode==='fp'&&PCM.arsenal._fp()");pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=30000);pg.wait_for_timeout(300);pg.click('.fp-go');pg.wait_for_function("PCM.arsenal._state().mode==='fp'&&PCM.arsenal._fp()");pg.wait_for_timeout(300)
 S="PCM.arsenal._fp().state()"
 RUN="""(ids)=>{const F=PCM.arsenal._fp(),O={},st=(t,f)=>{const n=Math.round(t*120);for(let i=0;i<n;i++){F.step(1/120);f&&f(F.state(),i)}},idle=(max=14)=>{let t=0;while(F.state().st!=='idle'&&t<max){st(.05);t+=.05}return t};
 for(const id of ids){const c=id.split('|')[0],e=[],r={e};O[id]=r;try{const d=GSM.fire(id,{});F.set(0,d);F.show(0);F.set(1,GSM.fire(c==='hg'?'ar|AK-47':'hg|Glock 17',{}));F.reset();const s0=F.state();r.kind=s0.kind;r.man=s0.man;r.modes=s0.modes;r.rpm=d.rpm;r.mag=d.mag;

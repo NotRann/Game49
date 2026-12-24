@@ -6,7 +6,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print(('PASS ' if ok else 'FAIL ')+t,x if not ok else '',flush=True)
 def go(b,w,h,t,sel='.fp-go'):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,device_scale_factor=1);pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]));pg.on('console',lambda m:m.type in('error','warning') and 'THREE' in m.text and pg.er.append(m.text[:300]))
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto('http://localhost:8797/index.html?v=in');pg.wait_for_selector('#pcmHQ.ui',timeout=60000);pg.evaluate("document.querySelectorAll('.hq-n')[3].click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=90000);pg.evaluate("PCM.arsenal._view().quality('low')");pg.wait_for_timeout(500);pg.click(sel);pg.wait_for_timeout(900);return pg
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto('http://localhost:8797/index.html?v=in');pg.wait_for_selector('#pcmHQ.ui',timeout=60000);pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=90000);pg.evaluate("PCM.arsenal._view().quality('low')");pg.wait_for_timeout(500);pg.click(sel);pg.wait_for_timeout(900);return pg
 RUN="""(ids)=>{const F=PCM.arsenal._fp(),A=F.sound,out={};let mark=0;
 const take=()=>{const L=A.log.filter(e=>e.i>mark);if(L.length)mark=L[L.length-1].i;return L.map(e=>e.k)};
 const look=()=>{const s=F.state(),w=F._w();return{u:+s.u.toFixed(3),m:Math.hypot(...(w.mag||[0])),h:s.hatch,st:s.st}};

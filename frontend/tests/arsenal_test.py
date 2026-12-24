@@ -9,7 +9,7 @@ def go(b,w,h,t,init='',args=None,route=None):
     pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');"+init)
     if route: pg.route(*route)
     pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.wait_for_timeout(600);return pg
-def op(pg): pg.evaluate("document.querySelectorAll('.hq-n')[3].click();0");pg.wait_for_function("window.PCM&&PCM.arsenal&&PCM.arsenal._state().open&&PCM.arsenal._state().cur",timeout=30000)
+def op(pg): pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click();0");pg.wait_for_function("window.PCM&&PCM.arsenal&&PCM.arsenal._state().open&&PCM.arsenal._state().cur",timeout=30000)
 def model(pg): pg.wait_for_function("(g=>g&&g.tris>400&&!document.querySelector('.ars-m.on'))("+GL+")",timeout=30000)
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])

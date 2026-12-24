@@ -25,7 +25,8 @@ function fire(g,id,back){RAW=1;try{window.menu(g)}finally{RAW=0}const b=document
 /* open a mode by its button id from anywhere (quest board, reminders) without going through the retired list pages */
 function goId(id){const MG=G('MENU_GROUPS')||{};const k=Object.keys(MG).find(x=>(MG[x].ids||[]).includes(id));if(!k)return false;return fire(k,id,(k==='mini'||k==='classic')?'mini':k==='story'?'story':'')}
 function hubWrap(kind,inner,bgs){if(FROM&&FROM!=='battle')inner=inner.replace('‹ แบทเทิล','‹ เมนูหลัก');const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bgs||bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
-const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k==='mission'?'cmd':k==='opx'?'ops':k==='skirm'?'brawl':k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
+const OWNBG={prof:'local',ach:'tourn',med:'quest'};
+const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k==='mission'?'cmd':k==='opx'?'ops':k==='skirm'?'brawl':OWNBG[k]||k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
 const P2H=['มีใครบางคนแอบอยู่ในแถบรูปเพื่อน · ลองแตะเขาดู','โน้ตสามแผ่นซ่อนอยู่ในแถบรูปเพื่อน · ตามหาให้ครบ','หน้ากากแขวนอยู่บนรูปเพื่อน · แตะเพื่อคืนทีละใบ','มีโน้ตจากอิทธิพัทธ์ในแถบรูป · อ่านแล้วอยู่นิ่ง ๆ ฟังเสียงเคาะ','เมนูเริ่มเรียงแถว · นับใหม่อีกครั้ง'];
 function p2Launch(a){try{localStorage.setItem('p2Play','1')}catch(e){}try{const s=G('p2S')();if(!s.act){s.act=1;G('p2W')(s)}if(s.t)s.t=0;G('p2W')(s)}catch(e){}
  try{G('closeArena')()}catch(e){document.getElementById('arena').hidden=true}document.querySelectorAll('.nh-sheet').forEach(x=>x.hidden=true);
@@ -34,7 +35,9 @@ function p2Launch(a){try{localStorage.setItem('p2Play','1')}catch(e){}try{const 
  const t=document.createElement('div');t.className='nh-p2t';t.innerHTML=`<b>👁️ he.exe · Part 2 · องก์ ${a}</b><span>${P2H[a-1]||''}</span>`;document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),6000);setTimeout(()=>t.remove(),6600);
  if(a===5){setTimeout(()=>{try{G('p2Go3d')(5)}catch(e){}},800)}}
 try{const f0=G('p2Fast');if(typeof f0==='function'){const nf=function(){try{if(localStorage.getItem('p2Play')==='1')return true}catch(e){}return f0.apply(this,arguments)};window.p2Fast=nf;(0,eval)('p2Fast=window.p2Fast')}}catch(e){}
-function battleHub(){if(upFrom())return;HUB='battle';ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent='⚔️ แบทเทิล';
+/* opened from the HQ: only what has no entry of its own there. 'play' = modes, 'mine' = own characters, quests, collections; '' = everything (classic home) */
+const OWN={prof:'profBtn',ach:'achBtn',med:'medBtn'};let PART='';const viaHQ=()=>!!(window.PCM&&PCM.launcher&&PCM.launcher.state!=='idle');
+function battleHub(){if(upFrom())return;const part=viaHQ()?PART:'';HUB='battle';ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent=part==='mine'?'📚 ของฉัน':part?'🎲 โหมดอื่น ๆ':'⚔️ แบทเทิล';
  const sv=G('svList')?G('svList')():[],MG=G('MENU_GROUPS')||{},MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0);
  const idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
@@ -45,27 +48,30 @@ function battleHub(){if(upFrom())return;HUB='battle';ROOT='battle';SET('MENU_G',
  const svB=sv.filter(([k])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return !g||g[0]!=='mini'});
  const sec=(ic,t,en,cnt,cls,body)=>`<section class="nh-sec"><p class="nh-h nh-sh"><span>${ic}</span><b>${t}</b><small>${en}</small></p><div class="nh-grid nh-b ${cls||''}" style="--n:${cnt}">${body}</div></section>`;
  const mineRow=[tile('mine','ตัวละครของฉัน','MY CHARACTERS','สร้างตัวเองได้ · ใช้ได้ทุกโหมด','','sm'),tile('quest','เควสต์ร่าง','QUESTS','ทุกร่างลับได้จากเควสต์ · Mastery','','sm'),calOn?tile('advc','ปฏิทินคริสต์มาส','ADVENT','เปิดวันละช่อง · 1–25 ธ.ค.','','sm'):'',tile('codex','Codex','CODEX','คู่ปรับ · ซินเนอร์จี · แผนที่ · ท่าทุกคน','','sm')].filter(Boolean);
+ /* from the HQ: what used to sit only in the ☰ sheet of the character page */
+ if(part==='mine')for(const [k,id,...x] of [['prof','profBtn','บัตรประจำตัว','ID CARD','โปรไฟล์และสถิติของคุณ'],['ach','achBtn','ความสำเร็จ','ACHIEVEMENTS','เหรียญที่ได้แล้วและที่เหลือ'],['med','medBtn','ทบทวนความรู้','STUDY','คลังทบทวนและแบบฝึก']])if(document.getElementById(id))mineRow.push(tile(k,...x,'','sm'));
  const w=hubWrap('battle',`
-  ${svB.length?`<p class="nh-h nh-sh"><span>▶️</span><b>เล่นต่อ</b><small>CONTINUE</small></p><div class="nh-sv">${svB.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
-  ${sec('⚔️','ต่อสู้','FIGHT',4,'nh-two',
+  ${svB.length&&part!=='mine'?`<p class="nh-h nh-sh"><span>▶️</span><b>เล่นต่อ</b><small>CONTINUE</small></p><div class="nh-sv">${svB.map(([k,ic,t,d])=>{const g=cats.find(([,M])=>(M.sv||[]).includes(k));return `<button class="nh-c" data-sv="${k}" data-g="${g?g[0]:'adv'}"><span>${ic}</span><b>${t}</b><small>${d}</small></button>`}).join('')}</div>`:''}
+  ${part==='mine'?'':part?sec('🃏','การ์ด · กลยุทธ์','CARDS & STRATEGY',3,'nh-two',[['cardtb','Card turn base','CARD TURN BASE','Versus Bot · Online · Tower · Roguelite · Auto Battle · Local Play'],['mission','ผู้บังคับหมู่ 49','COMMANDER','แทคติกตาราง 8×8 · 12 ภารกิจ · เลื่อนยศ'],['td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู']].map(x=>tile(...x,'','wb')).join('')):sec('⚔️','ต่อสู้','FIGHT',4,'nh-two',
    tile('brawlhub','Brawl','BRAWL','Skirmish · Team · Survival · Daily · Tournament · Boss Rush · Operations · Local Play','<em></em>','d2')+
    tile('cardtb','Card turn base','CARD TURN BASE','Versus Bot · Online · Tower · Roguelite · Auto Battle · Local Play','','d2')+
    tile('tactb','Tactical Brawl','TACTICAL BRAWL','ตัวละครสู้เอง · คุณสั่งแผน · PUSH / HOLD / FLANK · ข่าวกรอง · ซีรีส์ 2 ใน 3','','wb')+
    tile('smash','Smash 49','SMASH 49','ตีให้กระเด็นตกขอบ · 1v1 / FFA · สกิลเฉพาะตัว · แมพสุ่ม + อีเวนต์ · Observe','','wb'))}
-  ${sec('🎖️','กลยุทธ์','STRATEGY',3,'nh-two',
+  ${part?'':sec('🎖️','กลยุทธ์','STRATEGY',3,'nh-two',
    tile('mission','ผู้บังคับหมู่ 49','COMMANDER','แทคติกตาราง 8×8 · 12 ภารกิจ · เลื่อนยศ','','sm d2')+
    tile('breach','REALISM: BREACH','BREACH','เคลียร์อาคารหลายชั้น · ตัวประกัน · เก็บกู้ · จับกุม · ตัดสินใจก่อนใช้กำลัง','','sm d2')+
    tile('td','Attack on Thos','TOWER DEFENSE','วางป้อมเพื่อนกันศัตรู','','sm d2'))}
-  ${sec('🕹️','มินิเกม','MINI GAMES',1,'nh-one',
+  ${part?'':sec('🕹️','มินิเกม','MINI GAMES',1,'nh-one',
    tile('mini','มินิเกม','MINI GAMES','Arcade · วอร์ดวน 49 · กีฬา · Simulation · เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm','','wb'))}
-  ${sec('📚','ตัวละคร · เควสต์ · ข้อมูล','COLLECTION',mineRow.length,'nh-fit',mineRow.join(''))}
-  ${sec('🧪','ทดลอง · อัปเดต','LABS',2,'nh-two',
+  ${part==='play'?'':sec('📚','ตัวละคร · เควสต์ · ข้อมูล','COLLECTION',mineRow.length,'nh-fit',mineRow.join(''))}
+  ${part==='mine'?'':sec('🧪',part?'ทดลอง':'ทดลอง · อัปเดต','LABS',part?1:2,'nh-two',
    tile('beta','BETA','IN DEVELOPMENT','กำลังพัฒนา',`<span class="nh-ch">${chip('battle','mBetaDg','🗝️ ดันเจี้ยน')}${chip('battle','mBetaLw','🛡️ Lane War')}</span>`,'sm cs d2')+
-   tile('patch','Patch Notes','PATCH NOTES','อัปเดตและบันทึกการเปลี่ยนแปลง','','sm d2'))}
+   (part?'':tile('patch','Patch Notes','PATCH NOTES','อัปเดตและบันทึกการเปลี่ยนแปลง','','sm d2')))}
   `);
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');const k=b.dataset.k;
   const map={brawl:['battle','mBrawl'],team:['battle','mTB2'],turn:['battle','mCpu'],surv:['battle','mSurv'],tower:['adv','mTower'],rogue:['adv','mRogue'],online:['battle','mNet'],auto:['adv','mAuto'],td:['adv','mTD'],tourn:['battle','mTour'],rush:['battle','mRush'],daily:['battle','mDaily'],bnet:['battle','mNetB'],local:['battle','m2p'],mine:['battle','mMine'],ww:['adv','mWL'],beta:['battle','mBetaDg'],quest:['battle','mQB'],advc:['battle','mAdv']};
   if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,k==='mini'?'mini':undefined);return}
+  if(OWN[k]){const x=document.getElementById(OWN[k]);x&&x.click();return}
   if(k==='smash'){if(window.SM)SM.open();return}
   if(k==='breach'){if(window.BXU)BXU.open();return}
   if(k==='tactb'){if(window.TB)TB.open();return}
@@ -100,7 +106,7 @@ function brawlHub(){if(FROM==='none')return leave();HUB='brawl';ROOT='battle';SE
    ${tile('daily','Daily Challenge','DAILY',sub(()=>G('dailyMenuSub')(),'รอดให้นานสุด vs บอสประจำวัน'))}
    ${tile('tourn','Tournament','TOURNAMENT',sub(()=>G('trMenuSub')(),'สาย 8 / 16 คน ชิงแชมป์'))}
    ${tile('rush','Boss Rush','BOSS RUSH',sub(()=>G('rushMenuSub')(),'สู้บอส 5 ตัวติดกัน'),'','w2')}
-   ${tile('opx','ปฏิบัติการ 49','OPERATIONS','Gunsmith · อุปกรณ์ · คาโม · เล่นคนเดียว 1v1–3v3','<em></em>','w2')}
+   ${viaHQ()?'':tile('opx','ปฏิบัติการ 49','OPERATIONS','Gunsmith · อุปกรณ์ · คาโม · เล่นคนเดียว 1v1–3v3','<em></em>','w2')}
    ${tile('local','Local Play','LOCAL PLAY','2 คนเครื่องเดียว · เล่นกับเพื่อนบนเครื่องเดียวกัน','','w2')}
   </div>`,bg('bgbattle'));
  w.querySelector('[data-act=back]').onclick=()=>battleHub();
@@ -233,7 +239,7 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
  e.stopImmediatePropagation();e.preventDefault();try{SET('G',null)}catch(_){}
  if(B.querySelector('#mBack')){ROOT==='story'?storyHub():battleHub();return}
  window.menu()},true);
-window.NH={get from(){return FROM},set from(v){FROM=v||'';const b=document.querySelector('#arBody .nm-back');if(b&&FROM&&FROM!=='battle')b.textContent='‹ เมนูหลัก'},curHub,brawl:()=>{if(FROM)FROM='brawl';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();brawlHub()},go:goId,mini:()=>{if(FROM)FROM='mini';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub()},battle:()=>{if(FROM)FROM='battle';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{if(FROM)FROM='story';G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
+window.NH={get from(){return FROM},set from(v){FROM=v||'';const b=document.querySelector('#arBody .nm-back');if(b&&FROM&&FROM!=='battle')b.textContent='‹ เมนูหลัก'},curHub,brawl:()=>{if(FROM)FROM='brawl';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();brawlHub()},go:goId,mini:()=>{if(FROM)FROM='mini';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub()},battle:p=>{if(FROM)FROM='battle';PART=typeof p==='string'?p:'';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{if(FROM)FROM='story';G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
 const s=document.createElement('style');s.textContent=`
 #arena.nh-on .ar-body{padding:0}
 .nh{position:relative;flex:none;align-self:stretch;width:100%;min-height:100%;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif;background:#0b0d10}

@@ -80,7 +80,7 @@ engines.register({id:'realism',displayName:'REALISM',accent:'#9db39c',art:'img/m
  actions:[
   {id:'qm',label:'Quick Match',sub:'เลือกโหมด · แผนที่ · แล้วลงสนาม',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
   {id:'cp',label:'Operation 49',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
-  {id:'arsenal',label:'Loadout',sub:'ชุดอาวุธ · อุปกรณ์ · คาโม',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
+  {id:'arsenal',label:'ชุดลงสนาม',sub:'เพิร์ก · อุปกรณ์ · คาโม ของแต่ละคน',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
   {id:'breach',label:'Realism: Breach',sub:'เคลียร์อาคารหลายชั้น',run:()=>{if(!window.BXU)throw new Error('BXU');BXU.open()}}]});
 
 /* BRAWL — in-page canvas engine, entered through the existing hub (online/lockstep untouched) */
@@ -92,10 +92,9 @@ engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/
  briefing:[{k:'MODES',v:'Skirmish · Team · Survival · Daily · Tournament · Boss Rush'},{k:'ARENA',v:'ซากกำแพง · พังได้ทุกชิ้น'},{k:'WARD',v:'6 สภาพสนาม · Standard Ruined Structural Industrial Night Disaster'},{k:'ONLINE',v:'ผ่านฮับ Brawl'}],
  available:()=>window.NH&&NH.brawl?{ok:true}:{ok:false,reason:'เมนู Brawl ยังโหลดไม่เสร็จ'},
  actions:[
-  {id:'hub',root:'brawl',label:'Brawl',sub:'ทุกโหมดในที่เดียว',run:()=>{NH.brawl()}},
+  {id:'hub',root:'brawl',label:'Brawl',sub:'Skirmish · Team · Survival · Tournament',run:()=>{NH.brawl()}},
   {id:'smash',label:'Smash 49',sub:'ตีให้กระเด็นตกขอบ',run:()=>{if(!window.SM)throw new Error('SM');S.safe(()=>NH.brawl());SM.open()}},
-  {id:'tact',label:'Tactical Brawl',sub:'สั่งแผน PUSH / HOLD / FLANK',run:()=>{if(!window.TB)throw new Error('TB');S.safe(()=>NH.brawl());TB.open()}},
-  {id:'all',root:'battle',label:'ทุกโหมด',sub:'การ์ด · Tower · Roguelite · ออนไลน์',run:()=>{NH.battle()}}]});
+  {id:'tact',label:'Tactical Brawl',sub:'สั่งแผน PUSH / HOLD / FLANK',run:()=>{if(!window.TB)throw new Error('TB');S.safe(()=>NH.brawl());TB.open()}}]});
 
 /* CAMPAIGN — Story hub (in-page) and Q6 (separate page, full navigation; progress stays in its own save) */
 engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',
@@ -110,4 +109,15 @@ engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img
   {id:'story',root:'story',label:'Story',sub:'ทุกเรื่อง · เล่นต่อ',run:()=>{NH.story()}},
   {id:'q6',navigates:true,label:'Q6',sub:'BETA · เซฟแยก',live:()=>{const n=q6Progress();return n?n+'/15 ภารกิจ · เล่นต่อ':'BETA · เริ่มใหม่'},
    run:()=>{location.href='q6/index.html';return{navigates:true}}}]});
+
+/* MORE — everything else that is played: card battles, strategy, the BETA modes and the mini games. The old "all modes" page repeated Brawl, Smash, Breach and the patch notes; from here it lists only what has no entry of its own */
+engines.register({id:'more',displayName:'MORE MODES',accent:'#7fa8c9',art:'img/menu/b_turn.jpg',
+ tagline:'Cards · strategy · mini games',description:'การ์ดเทิร์นเบส ออนไลน์ Tower Roguelite ผู้บังคับหมู่ ป้อมปราการ และมินิเกมทั้งหมด',
+ capabilities:['card battles','online','strategy','mini games'],featured:['การ์ดเทิร์นเบส · ออนไลน์','Tower · Roguelite · Auto Battle','ผู้บังคับหมู่ 49 · Attack on Thos','มินิเกม 9 เกม'],
+ entryPoint:'index.html (in-page)',
+ briefing:[{k:'CARDS',v:'Versus Bot · Online · Tower · Roguelite · Auto Battle'},{k:'STRATEGY',v:'ผู้บังคับหมู่ 49 · Attack on Thos'},{k:'MINI',v:'เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm'}],
+ available:()=>window.NH&&NH.battle?{ok:true}:{ok:false,reason:'เมนูโหมดอื่นยังโหลดไม่เสร็จ'},
+ actions:[
+  {id:'modes',root:'battle',label:'การ์ด · กลยุทธ์',sub:'เล่นต่อ · การ์ด · ผู้บังคับหมู่ · ป้อม · BETA',run:()=>{NH.battle('play')}},
+  {id:'mini',root:'mini',label:'มินิเกม',sub:'Arcade · กีฬา · Simulation',run:()=>{NH.mini()}}]});
 })();

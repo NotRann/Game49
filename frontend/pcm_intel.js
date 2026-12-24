@@ -29,7 +29,7 @@ function css(){if(document.getElementById('pcmIntelCss'))return;const s=document
 `;document.head.appendChild(s)}
 
 function caseHTML(){const p=S.profile(),m=q6(),n=m.filter(Boolean).length,last=S.LS('pcmLast'),e=last&&PCM.engines&&PCM.engines.get(last);
- const rows=[['SEASON',p.season?esc(p.season):'—'],['OPS RANK',p.ops?esc(p.ops.rank)+' · '+p.ops.pct+'%':'—'],['LAST DEPLOY',e?esc(e.displayName):'—'],['BUILD','v3.1']];
+ const rows=[['SEASON',p.season?esc(p.season):'—'],['OPS RANK',p.ops?esc(p.ops.rank)+' · '+p.ops.pct+'%':'—'],['LAST DEPLOY',e?esc(e.displayName):'—'],['BUILD',S.safe(()=>'v'+PN_LIST[0].v,'—')]];
  return `<header><span>CASE FILE · PCM-49</span><em>RESTRICTED</em></header><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
  <div class="hq-q6" role="img" aria-label="Q6 file ${n} of 15 missions complete">${m.map(d=>`<i class="${d?'':'x'}"></i>`).join('')}</div><div class="hq-q6c"><span>Q6 FILE</span><span>${n}/15 ${n<15?'· REDACTED':''}</span></div>`}
 

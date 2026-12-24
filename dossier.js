@@ -308,7 +308,7 @@ function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggl
   else if(a==='cmp')clk('#cmpBtn');
   else if(a==='fav')clk('#favBtn');
   else if(a==='hide'){const h=[...document.querySelectorAll('.acts button')].find(x=>/ซ่อน/.test(x.textContent));h&&h.click()}
-  else if(a==='duel'){try{(0,eval)('BR_FOC='+p.i)}catch(_){}try{if(window.NH){NH.battle();setTimeout(()=>{const t=document.querySelector('.nh-t[data-k=brawl]');t&&t.click()},60)}else clk('#battleBtn')}catch(_){}}});
+  else if(a==='duel'){try{(0,eval)('BR_FOC='+p.i)}catch(_){}try{if(window.NH){NH.brawl();setTimeout(()=>{const t=document.querySelector('.nh-t[data-k=skirm]');t&&t.click()},60)}else clk('#battleBtn')}catch(_){}}});
  syncFav(el)}
 function syncFav(el){const f=document.getElementById('favBtn');const b=el.querySelector('[data-a=fav]');if(f&&b)b.textContent=f.getAttribute('aria-pressed')==='true'?'★ ปักแล้ว':'☆ ปักหมุด'}
 function stamp(b){b.classList.remove('thud');void b.offsetWidth;b.classList.add('thud')}

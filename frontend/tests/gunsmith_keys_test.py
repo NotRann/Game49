@@ -8,7 +8,7 @@ def ck(t,ok,x=''):
 def go(b,w,h,t):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t);pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]))
     pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(400)
-    pg.evaluate("document.querySelectorAll('.hq-n')[3].click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=30000)
+    pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=30000)
     pg.evaluate("[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w==='ar|Colt M4A1').click()");pg.wait_for_timeout(500);pg.evaluate("document.querySelector('.fp-go').click()");pg.wait_for_function("PCM.arsenal._fp&&PCM.arsenal._fp()&&PCM.arsenal._fp().state().st==='idle'",timeout=20000);pg.wait_for_timeout(400);return pg
 S="PCM.arsenal._fp().state()";st=lambda pg:pg.evaluate(S)
 def held(pg,press,release,name):

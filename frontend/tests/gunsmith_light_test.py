@@ -8,7 +8,7 @@ def ck(t,ok,x=''):
 V="PCM.arsenal._view()"
 def go(b,w,h,t,init=''):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,device_scale_factor=2 if t else 1);pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]));pg.on('console',lambda m:m.type in('error','warning') and 'THREE' in m.text and pg.er.append(m.text[:300]))
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');"+init);pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=40000);pg.evaluate("document.querySelectorAll('.hq-n')[3].click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=60000);pg.wait_for_timeout(1200);return pg
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');"+init);pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=40000);pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click()");pg.wait_for_function("window.PCM.arsenal&&PCM.arsenal._state().gl&&PCM.arsenal._state().gl.tris>400",timeout=60000);pg.wait_for_timeout(1200);return pg
 GRAB="""(fx)=>{const v=PCM.arsenal._view();v.fx(fx);v.draw();const c=document.querySelector('.ars-gl canvas'),d=document.createElement('canvas');d.width=c.width;d.height=c.height;d.getContext('2d').drawImage(c,0,0);return d.toDataURL('image/png')}"""
 def grab(pg,ao,cs,sh):
     import base64
