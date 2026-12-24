@@ -6,7 +6,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 
 | Weapon | Shortest, cm | In step | Share of frames under 7 cm | Largest wrist bend |
 |---|---|---|---|---|
-| ln · RPG-7 family | 0.1 | M | 5 % | 54° |
+| ln · RPG-7 family | 0 | M | 5 % | 54° |
 | ln · RPG-7 | 0.2 | L | 37 % | 62° |
 | me · ZLR Talonhawk | 3 | T | 6 % | 58° |
 | me · FS Fighting Knife | 3.2 | T | 7 % | 58° |
@@ -87,7 +87,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | smg · X-58 Nyx | 8.6 | m | 0 % | 44° |
 | sg · Echo 12 | 8.6 | m | 0 % | 53° |
 | ln · FGM-148 Javelin | 8.6 | L | 0 % | 41° |
-| ar · TR-76 Geist | 8.7 | m | 0 % | 51° |
+| ar · TR-76 Geist | 8.7 | m | 0 % | 52° |
 | smg · REV-46 | 8.7 | m | 0 % | 54° |
 | smg · LWRC SMG-45 | 8.7 | m | 0 % | 55° |
 | smg · RK-9 | 8.7 | m | 0 % | 53° |
@@ -125,7 +125,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | sn · Barrett MRAD | 9.2 | m | 0 % | 57° |
 | sn · LA-B 330 | 9.2 | m | 0 % | 58° |
 | ar · Axion | 9.3 | m | 0 % | 53° |
-| ar · MXR-17 | 9.3 | m | 0 % | 52° |
+| ar · MXR-17 | 9.3 | m | 0 % | 54° |
 | ar · VX Compact | 9.3 | m | 0 % | 44° |
 | br · ACR .450 | 9.3 | m | 0 % | 55° |
 | br · M14 | 9.3 | k | 0 % | 40° |
@@ -218,7 +218,6 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | me · Katana | 9.8 | B | 0 % | 51° |
 | ar · EGRT-17 | 9.9 | m | 0 % | 53° |
 | ar · FN SCAR-H | 9.9 | m | 0 % | 56° |
-| mk · KRS-7.62 | 9.9 | k | 0 % | 54° |
 | mk · KAC SR-25 (MWII) | 9.9 | m | 0 % | 53° |
 | mk · Mk 14 EBR | 9.9 | k | 0 % | 56° |
 | mk · Type 63 | 9.9 | b | 0 % | 43° |
@@ -252,19 +251,20 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | smg · Bizon (MWII) | 10.2 | b | 0 % | 44° |
 | smg · CZ EVO 3 | 10.2 | m | 0 % | 58° |
 | lmg · Mammoth | 10.2 | c | 0 % | 51° |
-| lmg · RPD | 10.2 | b | 0 % | 48° |
-| lmg · Stoner 63 | 10.2 | j | 0 % | 50° |
 | mk · Dragunov | 10.2 | b | 0 % | 58° |
+| mk · KRS-7.62 | 10.2 | k | 0 % | 54° |
 | mk · SWAT 5.56 | 10.2 | b | 0 % | 44° |
 | sn · AI AX50 (MWII) | 10.2 | m | 0 % | 57° |
 | sn · Dragunov (BO6) | 10.2 | k | 0 % | 52° |
 | smg · Lachmann Shroud | 10.3 | m | 0 % | 41° |
 | lmg · Type 73 | 10.3 | c | 0 % | 59° |
 | lmg · PKP Pecheneg | 10.3 | c | 0 % | 55° |
+| lmg · RPD | 10.3 | b | 0 % | 48° |
 | lmg · CETME Ameli | 10.3 | c | 0 % | 61° |
 | lmg · PKM | 10.3 | j | 0 % | 56° |
 | lmg · QBZ-97 LSW | 10.3 | k | 0 % | 59° |
 | lmg · HK MG36 (MWIII) | 10.3 | k | 0 % | 55° |
+| lmg · Stoner 63 | 10.3 | c | 0 % | 50° |
 | mk · SA-B 50 | 10.3 | a | 0 % | 50° |
 | sg · Expedite 12 | 10.3 | b | 0 % | 53° |
 | ar · HK G36 | 10.4 | k | 0 % | 55° |
@@ -319,7 +319,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | me · Skateboard | 16 | K | 0 % | 55° |
 | sn · Karabiner 31 | 16.1 | b | 0 % | 52° |
 | sg · Remington 870 MCS | 16.1 | n | 0 % | 54° |
-| me · Dual Kamas | 16.5 | S | 0 % | 51° |
+| me · Dual Kamas | 16.6 | S | 0 % | 51° |
 | me · Kali Sticks | 16.8 | D | 0 % | 47° |
 | me · Hammer and Sickle | 16.9 | S | 0 % | 51° |
 | lmg · RAPP H | 17 | e | 0 % | 57° |
@@ -328,7 +328,7 @@ Shortest distance between the axes of the two arms (hand, forearm, upper arm) ov
 | me · Executioner's Duet | 18.6 | E | 0 % | 47° |
 | me · Sai | 19.2 | E | 0 % | 75° |
 | sg · Mossberg 500 | 19.5 | u | 0 % | 51° |
-| me · Prizefighters | 20 | B | 0 % | 28° |
+| me · Prizefighters | 19.9 | B | 0 % | 28° |
 | sg · Citori 725 (MWII) | 22.2 | M | 0 % | 32° |
 | me · Tonfa | 22.2 | F | 0 % | 71° |
 | sg · Akita | 22.6 | M | 0 % | 35° |
