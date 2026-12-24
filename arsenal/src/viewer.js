@@ -5,6 +5,7 @@ import { assemble, freeMaterials, purge, setDetail, dup, FX } from './forge.js';
 import { createLight, keyLight, studioEnv, TIERS } from './light.js';
 import { CAT } from './catalog.js';
 import { createRange } from './range.js';
+import { createArena } from './arena/play.js';
 const LIGHT = { studio: { key: 0xfff6ea, k: 3, rim: 0xbcd4f5, r: 2.6, env: 1.35, fill: .42 }, warm: { key: 0xffc58a, k: 3.3, rim: 0xff8f52, r: 1.8, env: .6, fill: .26 }, night: { key: 0x9fbdff, k: 1.7, rim: 0x6a94ff, r: 3.4, env: .34, fill: .14 } };
 const HOME = { yaw: -.42, pitch: .13, dist: 1 };
 const free = (o) => o.traverse((m) => m.isMesh && m.geometry.dispose());                 // materials are shared by every weapon and released with the viewer
@@ -14,6 +15,15 @@ const slotOf = (k) => PART[k[0] === 'p' && PART[k.slice(1)] ? k.slice(1) : { pam
 const sock = (k) => (k === 'pamm' ? 'ammo' : k[0] === 'p' ? k.slice(1) : k);
 import { user as CUSER, byId as CAMOS, paint, camoDetail, loaded, drop } from './camo.js';
 import { user as IUSER, SETS, label as ironLabel } from './sights.js';
+/* arena: a renderer of its own, one weapon view, one map */
+export function openArena(host, o) {
+  const R = new WebGLRenderer({ antialias: !o.touch, alpha: false, powerPreference: 'high-performance' }); R.outputColorSpace = SRGBColorSpace; R.toneMapping = ACESFilmicToneMapping; R.toneMappingExposure = 1.05; const cv = R.domElement; cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0'; host.appendChild(cv); setDetail(o.touch ? 256 : 512); camoDetail(256); for (const k in CUSER) delete CUSER[k]; Object.assign(CUSER, o.camos || {}); try { Object.assign(IUSER, JSON.parse(localStorage.getItem('pcmGsIron') || '{}')); } catch (_) {}
+  const env = studioEnv(R), lit = createLight(R); let q = o.quality || (o.touch ? 'mid' : 'high'); lit.set(q === 'high' && !o.touch ? 'mid' : 'low'); const PX = { low: 1, mid: 1.35, high: 2 }; let A = null, ms = 16, lost = false, at = 0;
+  const size = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; R.setPixelRatio(Math.min(PX[q], devicePixelRatio || 1) * at9); R.setSize(w, h, false); A && A.size(); }; let at9 = 1;
+  A = createArena({ R, env: env.texture, host, lit: q === 'high' && !o.touch ? lit : null, tier: () => (q === 'low' ? 'low' : 'mid'), ...o }); try { const g = JSON.parse(localStorage.getItem('pcmGsHand') || '0'); A.range.glove(g.s || 0, g.t == null ? 1 : g.t); } catch (_) {} const ro = new ResizeObserver(size); ro.observe(host); size(); cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; o.onLost && o.onLost(); });
+  return { A, R, frame(dt) { if (lost) return; FX.uT.value = (FX.uT.value + dt) % 900; FX.uHot.value = A.range.heat(); A.step(dt); A.draw(); ms += (dt * 1000 - ms) * .05; /* keep it playable: fewer pixels when frames take too long */ if ((at += dt) > 2.5) { at = 0; const w = ms > 30 && at9 > .6 ? at9 - .13 : ms < 19 && at9 < 1 ? at9 + .07 : at9; if (w !== at9) { at9 = Math.min(1, w); size(); } } }, quality(k) { q = k; size(); }, get ms() { return ms; }, get scale() { return at9; }, stats: () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, geometries: R.info.memory.geometries, textures: R.info.memory.textures }), destroy() { ro.disconnect(); A.destroy(); freeMaterials(); lit.destroy(); env.dispose(); R.dispose(); R.forceContextLoss(); cv.remove(); } };
+}
+export { MODES as ARENA_MODES, SKILL as ARENA_SKILL, MAPS as ARENA_MAPS, COURSES as ARENA_COURSES, planOf as arenaPlan, arcade } from './arena/play.js';
 export function createViewer(host, opt = {}) {
   const touch = !!opt.touch, calm = !!opt.reduced; let R;
   R = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });       // throws when WebGL is unavailable: caller shows the fallback
