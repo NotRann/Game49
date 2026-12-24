@@ -7,7 +7,7 @@ export const WHY = {
   grip: 'ด้ามจับเป็นชิ้นเดียวกับตัวปืน', stk: 'พานท้ายเป็นชิ้นเดียวกับตัวปืน', shot: 'ใช้กับลูกซองเท่านั้น', slug: 'ลูกซองใช้กระสุนชนิดนี้ไม่ได้', s556: 'ใช้กับปืน 5.56 เท่านั้น', man: 'ปืนขึ้นลำด้วยมือ ใส่ชุดเร่งกลไกหรือสปริงไม่ได้', cyl: 'ปืนลูกโม่และปืนหักลำไม่มีแม็กกาซีน', bow: 'หน้าไม้ใส่ชิ้นส่วนนี้ไม่ได้', none: 'อาวุธนี้ปรับแต่งไม่ได้'
 };
 export const BRL = [1.14, 1.2, 1.32, .84, .55, .76, 1.18, .72, .94, 1.1, 1.06, 1.04, 1.25, 1.12, .78, 1.02]; // same lengths as BRA in forge.js
-const c556 = (w) => /AK-19/.test(w[0]) ? 1 : /Type 88|\|C25|VSS|AK|Galil ACE|CETME|SIG SG|AN-94|STG|FG 42|SCAR-H|FAL|OTs|ShAK|TKB|AS Val|Han 86|Sokol|RPK|PU-21|Kastov|Honey/.test(w[0]) ? 0 : 1;
+const c556 = (w) => /AK-19/.test(w[0]) ? 1 : /Type 88|\|C25|VSS|AK|Galil ACE|CETME|SIG SG|AN-94|STG|FG 42|SCAR-H|FAL|OTs|ShAK|TKB|^AS Val|Han 86|Sokol|RPK|PU-21|Kastov|Honey/.test(w[0]) ? 0 : 1;
 /* the sizes that are really made for this magazine well: table in ammo_data.js */
 const nomg = (w, slot, i) => { const A = globalThis.window && window.AMMO; return !!A && !!A.made && !A.made(w[2] + '|' + w[0], i); };
 export function why(s, w, slot, i) {

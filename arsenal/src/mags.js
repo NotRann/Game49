@@ -7,7 +7,8 @@ let ID = 1;
 export const KEEP = ['auto', 'keep', 'drop'];
 export const detach = (w) => w.kind === 'mag' || w.kind === 'belt';
 /* belt guns fire from an open bolt: nothing waits in the chamber */
-export const chambered = (w) => (w.kind !== 'belt' && w.cased !== false && w.ammo > 0 && !w.open ? 1 : 0);
+/* …and so do some submachine guns and the AA-12: w.chamber says how many rounds wait outside the magazine (ammo_data.js) */
+export const chambered = (w) => (w.kind !== 'belt' && !(w.kind === 'mag' && w.chamber === 0) && w.cased !== false && w.ammo > 0 && !w.open ? 1 : 0);
 export function stock(w) { if (!detach(w)) return; const b = w.D.mb || {}, big = ['drum', 'twin'].includes(b.k) || w.kind === 'belt'; w.slots = w.spare && !w.hand ? w.spare : w.s.pistol ? 3 : big ? 2 : 4; w.mags = Array.from({ length: w.slots }, () => ({ id: ID++, n: w.mag })); w.magId = ID++; w.noMag = 0; w.next = null; w.used = w.flip = 0; join(w); }
 /* two magazines taped together. The partner is still one of the spare magazines (m.on), it only travels with the weapon.
    A fresh pair: the first change turns the pair over. After that both halves are used and the next change is an ordinary one, which brings the next pair. */
