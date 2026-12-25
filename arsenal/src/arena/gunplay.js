@@ -42,7 +42,7 @@ export function cone(b, H, e, now) {
   let hip = H.base * still + (H.max - H.base) * q + H.base * (v * H.mv + (b.on ? 0 : H.air)); if (b.cr > .5 && b.on && !b.slide) hip *= 1 + (H.cr - 1) * (1 - v * .6); hip = cl(hip, H.min, H.max * 1.35);
   const aim = H.ads + H.adsUp * q + (v > .55 ? .0045 * (v - .3) : 0) + (b.on ? 0 : .011); return hip + (aim - hip) * cl(e, 0, 1);
 }
-export const pattern = (H, e) => (H.pat || 0) * (1 - .18 * e);
+export const pattern = (H, e) => (H.pat || 0) * (1 - .32 * e);
 export function shotHeat(b, H, e, now) { b.heat = Math.min(1, (b.heat || 0) + H.inc * (1 - .5 * (b.heat || 0)) * (1 - .35 * e)); b.shotT = now; }
 export function cool(b, H, dt, now) { if (b.heat > 0 && now - (b.shotT || 0) > H.wait) b.heat = Math.max(0, b.heat - H.rec * dt * (.45 + .55 * b.heat)); }
 /* ---------- computer players ---------- react: seconds before the first shot (varies from sighting to sighting); acq: error when a target is first seen; settle: how quickly it is corrected; err: what never goes away; lag: how old the picture is that it follows; track: turning speed; lead: how much of the target's movement it allows for; mv: worse while moving; burst: patience, 1 fires in short bursts and waits for the gun to settle */

@@ -437,3 +437,7 @@ For 200 health, in ARENA FPS and the firing range. REALISM and Brawl keep their 
 | Thunder 50 | 60 | 1 | to 16 m: 152 (above the waist 235.6), 1 · to 30 m: 105, 2 · beyond: 70, 3 | ×2 |
 | SASS 308 | 70 | 1 | to 18 m: 132 (above the waist 204.6), 1 · to 30 m: 105, 2 · beyond: 70, 3 | ×2 |
 | MTs-569 | 240 | 5 | to 13 m: 84.4, 3 · to 27.5 m: 58.9, 4 · to 42 m: 45.3, 5 · beyond: 36.9, 6 | ×1.6 |
+
+## Shotguns while aiming (v3.33)
+
+The pellet pattern shrinks to 68 % of its hip size with the sight up (before: 82 %). It changes with the sight, so half way up is half way there. Hip pattern, damage and number of pellets are as before; computer players use the same rule.

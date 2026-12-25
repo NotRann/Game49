@@ -36,7 +36,7 @@ export function strip(w, left) {
     } else if (s < tc + (man ? .74 : .44)) { A.rh = ['bolt', seg(s, tc, tc + .28)]; A.rfrom = 'well'; A.rfo = POUCH; }
     else { A.rh = ['bolt', 1 - seg(s, tc + (man ? .74 : .5), T)]; if (!man) A.hold = 1.05; }
   };
-  f.one = one; f.T = T * k0; f.n = n; f.tc = tc / T; f.at = (j) => (t0 + j * len) / T; f.take = take;
+  f.one = one; f.ins = Array.from({ length: n }, (_, j) => (t0 + (j + (one ? .7 : .42)) * len) / T); f.T = T * k0; f.n = n; f.tc = tc / T; f.at = (j) => (t0 + j * len) / T; f.take = take;
   f.ev = (x) => { const e = (s) => s / T, ev = was ? [] : [[e(.18), () => x.snd.play('mode')], [e(.46), () => { x.snd.play('back'); x.kick(.06); x.out(); }]]; ev.push([e(t0 - .04), () => x.snd.play('cloth')]);
     for (let j = 0; j < n; j++) { const a = t0 + j * len; if (one) ev.push([e(a + .56 * len), () => x.snd.play('shell')], [e(a + .72 * len), () => { x.snd.play('mode'); x.add(1); }]); else { const m = take(j); ev.push([e(a + .43 * len), () => { x.snd.play('mode'); x.kick(.04); }]); for (let i = 0; i < m; i++) ev.push([e(a + (.47 + .31 * (i + .8) / m) * len), () => { x.add(1); if (!i || i === m - 1 || i % 2 === 0) x.snd.play('shell'); }]); ev.push([e(a + .83 * len), () => x.snd.play('case')]); } }
     return ev.concat(man ? [[e(tc + .5), () => { x.snd.play('fwd'); x.shut(); x.kick(-.1); }], [e(tc + .7), () => x.snd.play('mode')]] : [[e(tc + .44), () => { x.snd.play('fwd'); x.shut(); x.kick(-.2); }]]); };

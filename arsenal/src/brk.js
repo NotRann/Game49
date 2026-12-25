@@ -37,5 +37,5 @@ export function clip(w, P, k, ev) {
       A.shell = s > (first ? from - .02 : L.a - .06) && s < L.b; A.shell2 = A.shell && first && j + 1 < load.length && s < L.b || (first && j + 1 < load.length && s >= L.b && s < L.e); if (A.shell2 && !A.shell) A.shellAt = 'two'; A.py -= .005 * Math.sin(cl((s - L.b + .05) / .12, 0, 1) * Math.PI);
     }
   };
-  f.brk = 1; f.one = true; f.T = T; f.tc = at(t.back); f.at = (j) => at(j < load.length ? (load[j].a) : t.back); f.can = () => live(w) > 0; f.ev = E.map(([s, g]) => [at(s), g]).sort((a, b) => a[0] - b[0]); f.t = t; f.k = k; return f;
+  f.brk = 1; f.one = true; f.ins = load.map((L) => at(L.b)); f.T = T; f.tc = at(t.back); f.at = (j) => at(j < load.length ? (load[j].a) : t.back); f.can = () => live(w) > 0; f.ev = E.map(([s, g]) => [at(s), g]).sort((a, b) => a[0] - b[0]); f.t = t; f.k = k; return f;
 }

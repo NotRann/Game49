@@ -32,3 +32,11 @@ export function fumbleDuo(kind, f, d, ev, T, k, x) {
   const g = (u, A) => { const s = u * D; if (s < a) return f(s / d, A); if (s > a + X) return f((s - X) / d, A); const q = (s - a) / X, j = miss ? seg(q, .04, .13) - seg(q, .16, .55) : seg(q, .66, .82) - seg(q, .84, 1); f((a + C(q) * k) / d, A); A.rx += .07 * j; A.py += .016 * j; A.rz += (miss ? .05 : .01) * j; };
   Object.assign(g, f); g.fum = kind; const e = ev.map(([u, q]) => [mp(u * d), q]), at = (q) => (a + X * q) / D; if (miss) e.push([at(.13), () => { x.snd.play('shell'); x.kick(-.05, .12); x.tell('miss'); }]); else e.push([at(.02), () => x.snd.play('shell')], [at(.24), () => { x.snd.play('mode'); x.tell('seat'); }]); e.sort((p, q) => p[0] - q[0]); return { f: g, d: D, ev: e };
 }
+/* one round at a time: the nose meets the edge of the port and is lined up again ('miss1'), or it does not go all the way and gets a second push ('seat1'). The movement itself runs back a little and forward again, so hand, round and gun stay together. ins: share of the clip at which the round goes in, gap: seconds one round takes */
+const ONE_M = curve([[0, 0], [.1, .12], [.42, -1], [.6, -.92], [1, 0]]), ONE_S = curve([[0, 0], [.12, 0], [.4, -1], [.56, -1], [.86, 0], [1, 0]]);
+export function fumbleOne(kind, f, d, ev, ins, gap, x) {
+  const miss = kind === 'miss', X = miss ? .6 : .5, g0 = cl(gap, .3, .8), a = ins * d - (miss ? .15 * g0 : .014), D = d + X, C = miss ? ONE_M : ONE_S, B = g0 * (miss ? .2 : .12), mp = (s) => (s < a ? s : s + X) / D;
+  const g = (u, A) => { const s = u * D; if (s < a) return f(s / d, A); if (s > a + X) return f((s - X) / d, A); const q = (s - a) / X, j = miss ? seg(q, .03, .12) - seg(q, .15, .5) : seg(q, .7, .86) - seg(q, .87, 1); f((a + C(q) * B) / d, A); A.rx += (miss ? .05 : .035) * j; A.py += .009 * j; A.rz += (miss ? .035 : .012) * j; };
+  Object.assign(g, f); g.fum = kind + '1'; if (f.at) g.at = (j) => mp(f.at(j) * d); if (f.tc != null) g.tc = mp(f.tc * d);
+  const e = ev.map(([u, q]) => [mp(u * d), q]), at = (q) => (a + X * q) / D; if (miss) e.push([at(.1), () => { x.snd.play('shell'); x.kick(-.03, .06); x.tell('miss1'); }]); else e.push([at(.02), () => x.snd.play('shell')], [at(.3), () => x.tell('seat1')]); e.sort((p, q) => p[0] - q[0]); return { f: g, d: D, ev: e };
+}
