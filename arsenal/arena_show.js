@@ -1,7 +1,7 @@
 /* arena_show.js — what is shown before a match of ARENA FPS: the loading screen of the map and its introduction.
    Pictures: img/map/arena/<key>.jpg, 16:9. To change one, put another file in its place and raise ART below; nothing else has to be touched. A missing file falls back to the plan of the map.
    MAP: at: where it is, say: the briefing, shots: [camera from, camera to, look from, look to, seconds]. Every map has its own way of being shown. The last shot is made at run time: the squad at its start, the camera comes down into the player's eyes. */
-export const ART = 2, artOf = (k, night) => `img/map/arena/${k}${night ? '_night' : ''}.jpg?v=${ART}`;
+export const ART = 3, artOf = (k, night) => `img/map/arena/${k}${night ? '_night' : ''}.jpg?v=${ART}`;
 export const MAP = {
   yard: { at: 'ท่าเรือตู้สินค้า', say: 'หลังคาตู้คือทางลัด ใครอยู่ข้างบนเห็นก่อน แต่โดนเห็นด้วย', shots: [[[-19, 9, 14], [-6, 8, 13], [0, 1, 0], [4, 1, -2], 2.2], [[19, 1.4, -2], [9, 1.6, -3.4], [0, 1.4, 0], [-4, 1.4, 1], 1.6]] },
   roofs: { at: 'ดาดฟ้ากลางเมืองยามเย็น', say: 'แป้นดีดพาขึ้นตึกสูง ระวังช่องว่างระหว่างหลังคา', shots: [[[-23, 11, -23], [-23, 10, 4], [0, 3, 0], [0, 3, 0], 2.4], [[8, 5.4, -8], [5.5, 5, 6], [0, 3.4, 0], [0, 3.4, 0], 1.8]] },
