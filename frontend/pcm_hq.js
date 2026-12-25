@@ -14,8 +14,11 @@ const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!doc
 
 /* the Arsenal (3D viewer included) is imported on first use only. A placeholder keeps the launcher informed while the module downloads. */
 function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngine='arsenal-load';ph.style.cssText='position:fixed;inset:0;z-index:2147468990;background:#0a0c0f';document.body.appendChild(ph);
- import(new URL('arsenal/arsenal.js?v=30',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
+ import(new URL('arsenal/arsenal.js?v=31',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
+/* the firing range, straight from the main menu */
+function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=31',document.baseURI).href;
+ import(u).catch(()=>import(u+'&r='+Date.now())).then(m=>{PCM.range=m;return m.open()}).catch(e=>{console.warn('range',e);setTimeout(()=>toast('เปิดสนามยิงไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove())}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
  {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Arena FPS · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
@@ -25,6 +28,7 @@ const SECS=[
  {k:'settings',n:'SETTINGS',th:'ตั้งค่า',d:'เสียง · ประสิทธิภาพ · การควบคุม · เซฟ · แพตช์โน้ต',ok:()=>!!(window.G49S&&G49S.open),run:()=>PCM.launcher.handoff('settings','SETTINGS',()=>G49S.open())}];
 /* secondary (restrained): features that existed on the old home and the ☰ sheet — kept reachable, not promoted */
 const SEC2=[
+ {k:'range',n:'สนามยิงปืน',ok:()=>!!(window.GSM&&window.OPS&&window.OPX_DATA),run:()=>PCM.launcher.handoff('range','RANGE',()=>openRange())},
  {k:'cards',n:'การ์ดสะสม 49',ok:()=>!!(window.TCG&&TCG.open),run:()=>PCM.launcher.handoff('tcg','CARDS',()=>TCG.open('hub'))},
  {k:'mine',n:'ของฉัน · เควสต์',ok:()=>!!(window.NH&&NH.battle),run:()=>PCM.launcher.handoff('mine','MINE',()=>NH.battle('mine'),'battle')},
  {k:'notes',n:'แพตช์โน้ต',ok:()=>!!(window.NH&&typeof G('mnAll')==='function'),run:()=>PCM.launcher.handoff('notes','NOTES',()=>{NH.battle('mine');G('mnAll')()})}];

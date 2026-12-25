@@ -104,7 +104,7 @@ engines.register({id:'arenafps',displayName:'ARENA FPS',accent:'#ff8a3d',art:'im
  briefing:[{k:'MODES',v:'FFA · TDM · HP · KC · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'}],
  available:()=>window.GSM&&window.OPS?{ok:true}:{ok:false,reason:'ระบบอาวุธยังโหลดไม่เสร็จ'},
  actions:[{id:'play',label:'ลงสนาม',sub:'เลือกโหมด · สนาม · ปืน',run:()=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
-  import(new URL('arsenal/arena.js?v=30',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())}}]});
+  import(new URL('arsenal/arena.js?v=31',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())}}]});
 
 /* CAMPAIGN — Story hub (in-page) and Q6 (separate page, full navigation; progress stays in its own save) */
 engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',

@@ -17,7 +17,7 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelector('[data-mo=tdm]').click();document.querySelector('[data-mp=yard]').click();document.querySelector('[data-a=go]').click();afHalt()")
     pg.evaluate("""()=>{const A=afST().G.A,M=A.M,me=A.me;M.think=()=>{};afRun(200);window.LOG=[];const f=M.say;M.say=(k,x)=>{LOG.push({k,...x});f.call(M,k,x)};window.K9=(c,d)=>document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c,bubbles:true,cancelable:true}));
     window.PUT=(k)=>{M.pr=[];M.zones=[];LOG.length=0;Object.assign(me,{x:-20,z:-14,y:0,yaw:0,pitch:-.02,vx:0,vz:0,dead:0,hp:200,blind:0,stun:0,emp:0,mark:0});A.look(0,0);M.P.forEach((p,i)=>{if(i)Object.assign(p,{x:p.team?-9.5:14,z:-13.4+i*.2 /* the nearest one well inside the 1.5 m of a thermite */,y:0,dead:0,hp:200,prot:0,yaw:Math.PI,vx:0,vz:0,blind:0,stun:0,emp:0,mark:0})});const s=PCM.arenafps._state(),G={};const e=GEAR9[k],z=e.s;me.gear[z]={k,n:e.n,cd:0};return z}}""")
-    pg.evaluate("import(new URL('arsenal/viewer.min.js?v='+V9,document.baseURI).href).then(e=>{window.GEAR9=e.ARENA_GEAR;window.ENG=e})".replace('V9',"'30'"))
+    pg.evaluate("import(new URL('arsenal/viewer.min.js?v='+V9,document.baseURI).href).then(e=>{window.GEAR9=e.ARENA_GEAR;window.ENG=e})".replace('V9',"'31'"))
     pg.wait_for_function("window.GEAR9")
     EXP={'frag':'dmg','m26':'dmg','semtex':'dmg','impact':'dmg','thermite':'burn','molotov':'fire','c4':'dmg','mine':'none','knife':'blade','flash':'flash','stun':'stun','smoke':'smoke','screen':'smoke3','gas':'gas','decoy':'decoy','noise':'noise','snapshot':'snap','sensor':'mark','emp':'emp','jammer':'none'}
     R={}
