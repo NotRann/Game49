@@ -68,7 +68,7 @@ const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.mission
 
 /* the first-person arena: REALISM's Quick Match, and the button of the Operations screen */
 PCM.openArena=()=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
-  import(new URL('arsenal/arena.js?v=51',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
+  import(new URL('arsenal/arena.js?v=52',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
 
 /* REALISM — launches through Operations (OPHUB), which owns loadout, rewards and the realism.html iframe contract.
    The Phaser runtime is not offered: it is non-production until the parity/real-device criteria in REALISM_PHASER_MIGRATION_REPORT.md are met. */
@@ -76,7 +76,7 @@ engines.register({id:'realism',displayName:'REALISM',tape:'BETA',accent:'#9db39c
  tagline:'Tactical military combat',description:'Quick Match เป็นมุมมองบุคคลที่หนึ่ง วิ่ง สไลด์ ปีน และแต่งปืนเองได้ ส่วนโหมดมุมบนแบบเดิมอยู่ใน Legacy Mode',
  capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
  featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','10 สนาม · ฝน ฝุ่น ไฟไหม้ กลางคืน + NVG','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
- entryPoint:'realism.html?v=36',
+ entryPoint:'realism.html?v=37',
  briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'},{k:'LEGACY',v:'มุมบน · 8 โหมด · 10 สนาม · 41 สภาพสนาม'}],
  async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},

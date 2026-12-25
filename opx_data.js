@@ -229,7 +229,7 @@ D.MAT={wood:{n:'ไม้',hp:240,b:1,x:2},sand:{n:'กระสอบทรา�
  c('sn|Remington 700','sn','R700 Chassis','bo',112,52,10,92,2.9,['โครงอะลูมิเนียม','แม็กถอดได้ 10 นัด','พานท้ายปรับได้'],'7.62x51');
  c('mk|Mosin–Nagant','mk','Mosin AA9130','bo',58,350,10,48,2.4,['พานท้ายพอลิเมอร์พร้อมด้ามปืนพก','แม็กถอดได้ 10 นัด'],'7.62x54R');
  c('sg|Remington 870','sg','Remington 870 DM','pu',170,72,6,10,2.7,['แม็กถอดได้ 6 นัด','พานท้ายสีดำ','ไม่ต้องยัดทีละนัด'],'12 ga');
- c('sg|Akita','sg','Akita Akimbo','au',95,120,24,6,3.9,['สองกระบอก ถือข้างละมือ ยิงสลับกัน','สายกระสุนจากกล่องแทนแม็ก','ไม่มีพานท้าย เล็งผ่านศูนย์ไม่ได้'],'12 ga');
+ c('sg|Akita','sg','Akita Akimbo','au',95,120,24,6,3.9,['สองกระบอก ถือข้างละมือ ยิงสลับกัน','สายกระสุนไม่มีหมด ไม่ต้องบรรจุ แต่ยิงค้างนานจะร้อนเกิน','ไม่มีพานท้าย เล็งผ่านศูนย์ไม่ได้'],'12 ga');
  c('mk|SKS','mk','SKS-M','se',49,345,30,52,2.4,['ใช้แม็ก AK','ไม่ใช้คลิปกระสุน'],'7.62x39');
  D.PLAT.push(['HK416 / HK417','ar|HK HK416',{A:['ar|MK35 ISR'],B:['mk|M110A1 CSASS','ar|HK HK433'],C:['ar|Colt M4A1']}],['MG 42 / MG3','lmg|MG3 KWS',{A:[],B:[],C:['lmg|MG 34']}],['L85 / L86','lmg|L86A2',{A:[],B:[],C:['ar|Steyr AUG A3']}],['AK-12','ar|AK-12K',{A:[],B:['lmg|RPK-16','lmg|RPK-12'],C:['ar|AK-103','ar|AK-74N']}],['RPK','lmg|RPK',{A:[],B:['ar|AK-47','lmg|RPK-16'],C:['lmg|RPD']}],['FN FAL','ar|FN FAL',{A:[],B:[],C:['br|HK HK91A2','br|M14']}],['AS / VSS','ar|AS Val',{A:[],B:[],C:['ar|OTs-14 Groza']}],['M14','br|M14',{A:['mk|M14'],B:['mk|Mk 14 EBR'],C:[]}],['Steyr AUG','ar|Steyr AUG A3',{A:['smg|Steyr AUG A3'],B:['mk|Steyr AUG A1','lmg|Steyr AUG HBAR'],C:[]}],['Accuracy International','sn|AI AWM',{A:[],B:['sn|AI AX50 (MW19)'],C:[]}]);
 })();

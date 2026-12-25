@@ -3,7 +3,8 @@
    Spread (where bullets can land) is worked out here. Recoil (what gun and camera do) stays in range.js. */
 import { tune } from './parts.js';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (t) => t * t * (3 - 2 * t);
-export const HP = 200;
+/* health of a player. The fixed damage of grenades, launchers, blades, blows and machines was written down for 200: hpk() turns it into the health of today, rounded up, so that the number of hits stays what it was */
+export const HP = 150, HPK = HP / 200, hpk = (v) => Math.ceil(v * HPK - 1e-9);
 /* class defaults. base: standing, first shots over. first: share of base for the first shot after a rest. min: share of base that is never undercut. max: widest, as a multiple of base. inc: growth per shot (share of the way to max). rec: recovery per second. wait: seconds after the last shot before it recovers. mv, air: added at full speed / in the air, in shares of base. cr: crouching. ads: aimed. adsUp: what sustained fire adds while aimed. t: seconds to bring the sight up. m: mean damage, rate, range of the class */
 export const CLASS = {
   hg: { base: .021, first: .72, min: .6, max: 2.7, inc: .17, rec: 2.5, wait: .16, mv: .3, air: 1, cr: .84, ads: .0024, adsUp: .009, t: .15, m: [30, 330, 20] },

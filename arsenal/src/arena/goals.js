@@ -1,4 +1,5 @@
 /* goals.js — modes with places to hold: Domination (three points, held all at once) and Search and Destroy (one life, a charge, rounds). Scores, progress and what computer players go for. */
+import { HPK } from './gunplay.js';
 const hyp = Math.hypot; export const DOM = { take: 5, every: 5 }, SND = { plant: 4, defuse: 5.5, bomb: 38, live: 100, pause: 4.5, wins: 4, r: 9 };
 const inside = (p, z, k = 1) => p.dead <= 0 && hyp(p.x - z.x, p.z - z.z) < z.r * k && Math.abs(p.y - z.y) < 2.2;
 export function goalsFor(M) {
@@ -14,7 +15,7 @@ export function goalsFor(M) {
   M.canUse = (b) => { const s = M.sd; if (!s || b.dead > 0 || !b.on) return ''; if (s.ph === 'live' && b.team === s.atk && M.S9.some((z) => inside(b, z))) return 'plant'; if (s.ph === 'set' && b.team !== s.atk && hyp(b.x - s.b.x, b.z - s.b.z) < 1.7 && Math.abs(b.y - s.b.y) < 1.6) return 'defuse'; return ''; };
   M.stepSnd = (dt) => { const s = M.sd; s.t -= dt; if (s.ph === 'end') { if (s.t <= 0) next(); return; }
     const up = [0, 0]; for (const p of M.P) if (p.dead <= 0) up[p.team]++; if (!up[1 - s.atk]) return round(s.atk, 'ตัดฝ่ายป้องกันหมด'); if (!up[s.atk] && s.ph === 'live') return round(1 - s.atk, 'ตัดฝ่ายบุกหมด');
-    if (s.ph === 'live' && s.t <= 0) return round(1 - s.atk, 'หมดเวลา'); if (s.ph === 'set' && s.t <= 0) { const p = [s.b.x, s.b.y + .3, s.b.z]; M.say('boom', { p, id: 'bomb', fx: 'he', r: SND.r, g: 'c4' }); for (const b of M.P) if (b.dead <= 0) { const d = hyp(b.x - p[0], b.z - p[2]); if (d < SND.r) { b.prot = 0; M.hurt(b, null, 260 * (1 - d / SND.r), 'bomb', 0, p); } } return round(s.atk, 'ระเบิดทำงาน'); }
+    if (s.ph === 'live' && s.t <= 0) return round(1 - s.atk, 'หมดเวลา'); if (s.ph === 'set' && s.t <= 0) { const p = [s.b.x, s.b.y + .3, s.b.z]; M.say('boom', { p, id: 'bomb', fx: 'he', r: SND.r, g: 'c4' }); for (const b of M.P) if (b.dead <= 0) { const d = hyp(b.x - p[0], b.z - p[2]); if (d < SND.r) { b.prot = 0; M.hurt(b, null, 260 * HPK * (1 - d / SND.r), 'bomb', 0, p); } } return round(s.atk, 'ระเบิดทำงาน'); }
     let u = s.use && M.P[s.use.i]; if (u && (M.canUse(u) !== s.use.w || !u.use)) { s.use = null; u = null; } if (!u) for (const p of M.P) { const w = p.use && M.canUse(p); if (w) { s.use = { i: p.i, w, k: 0 }; M.say('use', { i: p.i, w, p: [p.x, p.y, p.z] }); break; } }
     if (s.use) { s.use.k += dt / SND[s.use.w]; if (s.use.k >= 1) { const p = M.P[s.use.i]; p.score += 150; p.obj = (p.obj || 0) + 1; if (s.use.w === 'plant') { const z = M.S9.find((q) => inside(p, q)); s.ph = 'set'; s.t = SND.bomb; s.b = { x: p.x, y: M.w.ground(p.x, p.z, p.y + .2, .2), z: p.z, n: z ? z.n : '' }; s.use = null; M.say('plant', { i: p.i, n: s.b.n }); } else { s.use = null; round(1 - s.atk, 'กู้ระเบิดสำเร็จ'); } } } };
   /* where a computer player should be. Returns a goal or null; sets b.use */

@@ -9,8 +9,8 @@ STEP="""window.afST=()=>PCM.arenafps._state();window.afRun=(n,f)=>{const G=afST(
 H="""()=>{window.K9=(c,d)=>document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c,bubbles:true,cancelable:true}));window.A9=()=>afST().G.A;
 window.sum=a=>a.reduce((x,y)=>x+y,0);window.TOT=()=>{const b=A9().bag();return b.n+sum(b.mags)+b.res};window.GND=()=>A9().M.drops.reduce((a,d)=>a+(d.n||0)+sum(d.mags||[])+(d.res||0),0);
 /* the player alone in a quiet corner, everybody else out of the way */
-window.QUIET=()=>{const A=A9(),M=A.M;M.cd=0;M.think=()=>{};M.P.forEach((p,i)=>{if(i)Object.assign(p,{x:0,y:60+i*3,z:0,vy:0,prot:9999})});M.drops=[];const S=M.w.m.spawns[0];M.home=[S[0],S[1],S[2]];Object.assign(A.me,{prot:0,hp:200,vx:0,vz:0})};
-window.DIE=()=>{const A=A9();A.me.prot=0;A.me.hp=200;A.M.hurt(A.me,A.M.P[1],999,'ar|AK-47',0,[0,1,0])};window.WAITR=()=>{let i=0;while(A9().range.busy()&&i++<900)A9().step(1/60);return i/60};window.SHOOT=k=>{const A=A9();for(let i=0;i<k;i++){const a=A.bag().n;let j=0;A.trigger(true);while(A.bag().n===a&&j++<60)A.step(1/60);A.trigger(false);let q=0;while((A.range.busy()||q<14)&&q++<200)A.step(1/60)}return A.bag().n};0}"""
+window.QUIET=()=>{const A=A9(),M=A.M;M.cd=0;M.think=()=>{};M.P.forEach((p,i)=>{if(i)Object.assign(p,{x:0,y:60+i*3,z:0,vy:0,prot:9999})});M.drops=[];const S=M.w.m.spawns[0];M.home=[S[0],S[1],S[2]];Object.assign(A.me,{prot:0,hp:150,vx:0,vz:0})};
+window.DIE=()=>{const A=A9();A.me.prot=0;A.me.hp=150;A.M.hurt(A.me,A.M.P[1],999,'ar|AK-47',0,[0,1,0])};window.WAITR=()=>{let i=0;while(A9().range.busy()&&i++<900)A9().step(1/60);return i/60};window.SHOOT=k=>{const A=A9();for(let i=0;i<k;i++){const a=A.bag().n;let j=0;A.trigger(true);while(A.bag().n===a&&j++<60)A.step(1/60);A.trigger(false);let q=0;while((A.range.busy()||q<14)&&q++<200)A.step(1/60)}return A.bag().n};0}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def go(w,h,t,opt=None,mode='tdm',map='yard'):
