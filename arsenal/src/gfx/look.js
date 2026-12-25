@@ -6,7 +6,7 @@ const L = {
   bunker: { ex: 1.75, haze: .006, hazeH: 2.2, grade: { lift: [.004, .01, .008], gain: [1, 1.01, .95], sat: .94, con: .18 } },
   sand: { dir: [-.46, .7, .36], haze: .006, hazeH: 3, cloud: .15, wx: ['dust', .5], grade: { lift: [.014, .008, .002], gain: [1.03, 1, .93], sat: 1.05, con: .14 } },
   lab: { ex: 1.25, haze: .002, grade: { lift: [.002, .006, .012], gain: [.98, 1, 1.03], sat: 1, con: .12 } },
-  snow: { ex: .98, dir: [-.6, .5, .44], fk: 'snow', haze: .012, hazeH: 4, cloud: .75, snow: .85, wx: ['snow', .7], grade: { lift: [.008, .014, .024], gain: [.98, 1, 1.03], sat: .95, con: .12 } },
+  snow: { ex: .84, dir: [-.6, .5, .44], fk: 'snow', haze: .012, hazeH: 4, cloud: .75, snow: .85, wx: ['snow', .7], grade: { lift: [.008, .014, .024], gain: [.98, 1, 1.03], sat: .95, con: .12 } },
   neon: { dir: [-.3, .8, .4], fk: 'asphalt', haze: .008, hazeH: 4, ex: 1.95, wet: .95, pud: 1, wx: ['rain', .7], cloud: .3, grade: { lift: [.012, .006, .026], gain: [1.02, .98, 1.04], sat: 1.14, con: .16 } },
   canyon: { dir: [-.55, .6, .4], haze: .006, hazeH: 4, cloud: .2, wx: ['dust', .35], grade: { lift: [.012, .01, .01], gain: [1.01, 1, .97], sat: .9, con: .16 } },
   ward: { ex: 1.15, haze: .002, grade: { lift: [.002, .01, .008], gain: [.99, 1.01, .99], sat: .92, con: .12 } },

@@ -33,3 +33,10 @@ What these are and are not: the sun's shadow is one map for the whole arena, not
 After a match the settings may suggest another preset from the time a frame took. Nothing is changed by itself except the number of pixels, as before.
 
 Checks: `frontend/tests/arena_gfx_test.py` (every preset draws without shader errors, switching in any order gives the same picture, no textures are left behind). **Speed on real graphics cards and phones has not been measured**: tests run on a software renderer.
+
+## Stage 3 and 8 (v3.62): buildings, sky, weather
+* `gfx/detail.js`: frames round doors and panes, copings, plinths, corner posts, rails and door bars on containers, cleats on ramps, pipes and boxes high on walls, ducts under ceilings, lamps in every closed room (they also light it), stones and tufts along walls. Worked out from the solids of the arena. Nothing here stops a body or a bullet; below head height it stands out at most 8 cm.
+* Sky: thin cloud, sun disc and glow (Medium and up).
+* `gfx/weather.js`: rain (Neon Alley, Black Tideline, Breakwater), snow (Snowgate, Cold Front), blowing dust (Sand Temple, Canyon, Dustline), ash (Dead City). It does not fall through roofs. Fixed for each arena, never by chance, thin so that it hides nobody, and can be switched off. Weather has no sound and no effect on play.
+* Not there: thunderstorms, sandstorms that block the view, footprints, heat haze.
+* The pictures of the arenas in the menu were taken again from the game (Ultra).
