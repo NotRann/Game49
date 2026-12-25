@@ -33,7 +33,7 @@ with sync_playwright() as p:
     pg.fill('.ars-q','BP50');pg.wait_for_timeout(300);ck('search by original game name',pg.evaluate("document.querySelector('.ars-i b').textContent")=='FN F2000 Tactical')
     pg.fill('.ars-q','zzzz');pg.wait_for_timeout(300);ck('empty search explains itself',pg.evaluate("!!document.querySelector('.ars-none')"));pg.fill('.ars-q','');pg.wait_for_timeout(300)
     pg.click('[data-c=sg]');ck('category filter',pg.evaluate(ST)['count']==pg.evaluate("OPX_DATA.WP.filter(w=>w[2]=='sg'&&!OPX_DATA.CV['sg|'+w[0]]&&!OPX_DATA.FI['sg|'+w[0]]).length"));pg.click('[data-c=all]')
-    seen=pg.evaluate("OPX_DATA.WP.filter((w,i)=>i%7===0&&!OPX_DATA.CV[w[2]+'|'+w[0]]).map(w=>w[2]+'|'+w[0])");G=[];fail=[]
+    seen=pg.evaluate("OPX_DATA.WP.filter((w,i)=>i%7===0&&!OPX_DATA.CV[w[2]+'|'+w[0]]&&!OPX_DATA.FI[w[2]+'|'+w[0]]).map(w=>w[2]+'|'+w[0])");G=[];fail=[]
     for i in seen:
         pg.evaluate("id=>{const b=[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id);b.click()}",i)
         try: pg.wait_for_function("(id=>PCM.arsenal._state().gl.weapon===id&&!document.querySelector('.ars-m.on')&&PCM.arsenal._state().gl.tris>150)",arg=i,timeout=15000)

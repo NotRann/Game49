@@ -5,9 +5,9 @@
    Krasue     light shell with a black spine, sensor head that stands clear of the gun on a thin neck, red wiring
    Rot Fai    thick plate, rows of rivets, wooden or rubber wrap, welds and bolts left as they are
    fic: which shared parts fit (rules.js). em: no powder gas, no cases. Units and axes as in weapons.js */
-import { MUZ } from './forge.js';
+import { fiction2 } from './fiction_models2.js';
 export function fiction({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod }) {
-  const o = (id, f, n) => { CAT[id] = { st: 'orig', f: () => ({ ficId: id, ...f() }), n }; }, none = () => {};
+  const o = (id, f, n) => { CAT[id] = { st: 'orig', f: () => ({ ficId: id, ...f() }), n }; };
   const flip = (xr, xf, y, m) => (g, S) => { const q = { ...S, hgN: xf + 1.6 }; SI.flip(xr, y, m)(g, q); S.eye = q.eye || S.eye; S.iron = q.iron; };
   /* repeated details of the makers */
   const rivets = (g, x0, x1, n, y, w, r = .32) => { for (let i = 0; i < n; i++) g.pin(x0 + (x1 - x0) * i / (n - 1 || 1), y, r, w, 'stl'); };
@@ -49,5 +49,5 @@ export function fiction({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod }) {
     hg: { f: (g, n) => { g.cx(-1, 38, 1.35, 'blu', { y: -3.2 }).cx(37.8, 40, 1.6, 'brs', { y: -3.2 }); g.bx(33, 35, -4.6, 1.5, 2.8, 'gun', { b: .2 }); g.to('pump').bx(9.4, 21, -4.9, -1.7, 3.6, 'gun', { b: .3 }); rivets(g, 10.8, 19.6, 4, -3.2, 3.6, .3); g.bx(13.4, 17.4, -6.4, -4.8, 3, 'prk', { b: .3 }).cy(15.4, -13.6, -6, 1.45, 'wd').cy(15.4, -14.6, -13.4, 1.9, 'gun').cy(15.4, -6.8, -5.8, 1.9, 'gun'); g.to('handguard'); }, n: 21, min: 14, gap: 1 },
     gp: null, sk: { x: -24, y: -1, f: (g, k) => { const x = k.x, y = k.y; for (const [y0, z] of [[1.6, 1], [1.6, -1], [-2.4, 0]]) g.wire([x + .6, y + y0, z, x - 9, y + y0 - .4, z, x - 20, y + y0 - 2.4, z], .5, 'gun'); g.ex([x - 18, y + 2, x - 18, y - 7.8, x - 21, y - 8.4, x - 22.4, y + 1.8], 3.4, 'wd', { b: .7 }); g.ex([x - 21, y - 8.6, x - 22.6, y - 8.6, x - 24, y + 1.9, x - 22.4, y + 1.9], 3.5, 'rub', { b: .4 }); g.bx(x - 9, x - 7.6, y - 3.4, y + 2, 2.8, 'gun', { b: .2 }); } },
     op: { x: -9.4, y: 3.66 }, si: SI.open(-14, 44, 3.9, 1.5, 3), fix: 1, un: null, la: { x: 30, y: -.6, z: 1.6 }, am: [-9, -.1], rw: 4.4 }), 'original: plate-and-rivet pump gun with a coupling handle');
-  void K; void STK; void HG; void MUZ; void none;
+  fiction2({ o, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod, h: { flip, rivets, fins, coil, strp, head, cell } });
 }
