@@ -99,12 +99,12 @@ engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/
 /* ARENA FPS — first person, loaded on demand; offline against computer players */
 engines.register({id:'arenafps',displayName:'ARENA FPS',accent:'#ff8a3d',art:'img/menu/op_ffa.jpg',
  tagline:'Fast first-person arena',description:'ยิงมุมมองบุคคลที่หนึ่ง วิ่งเร็ว สไลด์ กระโดดต่อเนื่อง ใช้ปืนและชิ้นส่วนจาก Gunsmith',
- capabilities:['first person','10 arenas','6 modes','computer players'],featured:['Free For All · Team Deathmatch','Hardpoint · Kill Confirmed · Gun Game','Parkour จับเวลา','10 สนาม'],
+ capabilities:['first person','10 arenas','8 modes','computer players'],featured:['Free For All · Team Deathmatch','Domination · Hardpoint · Search & Destroy','Kill Confirmed · Gun Game','Parkour จับเวลา','10 สนาม'],
  entryPoint:'arsenal/arena.js',
- briefing:[{k:'MODES',v:'FFA · TDM · HP · KC · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'}],
+ briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'}],
  available:()=>window.GSM&&window.OPS?{ok:true}:{ok:false,reason:'ระบบอาวุธยังโหลดไม่เสร็จ'},
  actions:[{id:'play',label:'ลงสนาม',sub:'เลือกโหมด · สนาม · ปืน',run:()=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
-  import(new URL('arsenal/arena.js?v=32',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())}}]});
+  import(new URL('arsenal/arena.js?v=33',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())}}]});
 
 /* CAMPAIGN — Story hub (in-page) and Q6 (separate page, full navigation; progress stays in its own save) */
 engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',
