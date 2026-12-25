@@ -21,6 +21,6 @@ Every primary and secondary of the shared catalogue can be used with its own mod
 * 200 health since v3.25; the table above is from v3.23, sniper rifles now 130–195, launchers 190, melee 110. Spread and aiming: ARENA_FPS_AIMING.md. Headshot ×1.6 (sniper ×2, shotgun ×1.25). Shotguns fire 8 pellets; the number is per pellet.
 * Damage falls off with distance to a floor per class. Snipers do not lose damage.
 * Reload is 72 % of the catalogue time. Gunsmith parts still change reload, recoil, sight and magazine.
-* Launchers are not offered in the weapon list. Platform conversions are reached through "แต่งปืน".
+* Launchers can be chosen as a secondary weapon since v3.26 (ARENA_FPS_EQUIPMENT.md). Platform conversions are reached through "แต่งปืน".
 * Weapon malfunctions are always off in this mode.
-* Shots are immediate rays, not flying bullets.
+* Shots of guns are immediate rays. Launcher rounds and equipment really fly.
