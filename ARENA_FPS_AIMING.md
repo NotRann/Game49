@@ -3,7 +3,7 @@
 Code: `arsenal/src/arena/gunplay.js` (numbers and rules), `sim.js` (bots, shots), `play.js` (player), `arsenal/arena.js` (crosshair, touch), `range.js` (aiming time). Only this mode uses it. REALISM, Brawl and the firing range are unchanged.
 
 ## Health
-Everybody has 200 health instead of 100, so a fight takes longer. Sniper rifles, launchers and melee were raised so that they keep their role: a sniper rifle needs two hits to the body or one to the head, melee two hits.
+Everybody has 200 health instead of 100, so a fight takes longer. Since v3.29.2 the classes that lost their job through this have their own damage, `role()` in `gunplay.js` (see ARENA_FPS_WEAPON_INTEGRATION.md). Melee needs two hits.
 
 ## Where a bullet can go
 The next shot lands inside a cone. The cone is worked out by one function, `cone()`, for the player, for the bots and for the crosshair.

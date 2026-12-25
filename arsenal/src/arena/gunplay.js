@@ -3,6 +3,18 @@
    Spread (where bullets can land) is worked out here. Recoil (what gun and camera do) stays in range.js. */
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (t) => t * t * (3 - 2 * t);
 export const HP = 200;
+/* marksman rifles that are worked by hand (as their models are). They fire about 2.4 times a second at most, whatever the catalogue says */
+const HAND = new Set(['Mosin–Nagant', 'Oris 8.6', 'Mauser Kar98k', 'Remington 700', 'SA-B 50', 'Q Mini Fix', 'FT300', 'Obrez', 'Mosin AA9130', 'Marlin Model 336', 'MK2 Carbine']);
+const HANDSG = new Set(['Warlord', 'M10 Breacher', 'Mossberg 590M', 'DP-12', 'Echo 12', 'Mossberg 500', 'Remington 870', 'Mossberg 590', 'Ithaca 37', 'Remington 870 MCS', 'VLK Rogue', 'Kel-Tec KSG', 'KS-23M', 'Serbu Super-Shorty', 'Ithaca Stakeout', 'Remington 870 DM', 'Akita', 'Citori 725 (MWII)', 'Citori 725 (MW19)', 'Stevens DB', 'Beretta DT11', '.410 Ironhide', 'SSG-410']);
+/* damage for 200 health, by what a gun is for: { dmg, head, chest, min }. chest: factor for a hit above the waist. Only the guns that lost their job when health doubled are here; the rest follows the catalogue (sim.js) */
+export function role(w) {
+  const [n, , c, sub, d, rpm, mag] = w, r = (v, a, b) => cl(v, a, b);
+  if (c === 'sn') return sub === 'am' ? { dmg: r(d * 1.9, 202, 260), head: 2, chest: 1, min: 1 } /* anti-materiel: anywhere */ : { dmg: r(d * 1.4, 130, 185), head: 2, chest: 1.55, min: 1 }; /* above the waist one, below it two */
+  if (c === 'mk') { if (rpm < 120 || mag <= 1) return { dmg: r(d * 1.3, 132, 150), head: 2, chest: 1.55, min: 1 }; if (HAND.has(n)) return { dmg: r(d * 2, 104, 130), head: 2, chest: 1, min: .97, rpm: Math.min(rpm, 145) /* for the computer players: the player's own hands take that long anyway */ }; if (rpm >= 440) return { dmg: r(d * 1.3, 40, 60), head: 1.6, chest: 1, min: .9 }; return { dmg: r(d * 1.46, 55, 96), head: 1.9, chest: 1, min: .97 }; }
+  if (c === 'sg') return { dmg: HANDSG.has(n) ? r(d / 5, 25.5, 30) : r(d / 8, 16, 19) }; /* a pellet: pump and break action can kill with one full pattern close up */
+  if (c === 'hg' && mag <= 1) return { dmg: r(d * 1.6, 132, 155), head: 2, chest: 1.55 }; if (c === 'hg' && sub === 'mg') return { dmg: r(d * 1.35, 36, 95) };
+  return null;
+}
 /* class defaults. base: standing, first shots over. first: share of base for the first shot after a rest. min: share of base that is never undercut. max: widest, as a multiple of base. inc: growth per shot (share of the way to max). rec: recovery per second. wait: seconds after the last shot before it recovers. mv, air: added at full speed / in the air, in shares of base. cr: crouching. ads: aimed. adsUp: what sustained fire adds while aimed. t: seconds to bring the sight up. m: mean damage, rate, range of the class */
 export const CLASS = {
   hg: { base: .021, first: .72, min: .6, max: 2.7, inc: .17, rec: 2.5, wait: .16, mv: .3, air: 1, cr: .84, ads: .0024, adsUp: .009, t: .15, m: [30, 330, 20] },
