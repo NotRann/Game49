@@ -1,0 +1,15 @@
+/* pieces.js — the parts of an arena that change during a match: doors that open, glass that breaks, light things that are shot to bits. No page access and no graphics: pieces_view.js draws them.
+   A map lists them in pieces: { k: 'door' | 'glass' | 'prop', x, z, w, d, h, y, m: surface, hp, hinge: ±1 }. x and z = centre when closed. A piece stands in the world as a solid of its own (World.addBox) and leaves it when it opens or breaks. The paths of the computer players are laid with the doors open: they open what stands in their way. */
+export const HPS = { door: 220, glass: 1, prop: 90 };
+export function piecesFor(M) {
+  const w = M.w, L = M.pcs = (w.m.pieces || []).map((q, i) => ({ i, hp: 0, max: q.hp || HPS[q.k], open: 0, box: null, m: 'c', y: 0, ...q })); if (!L.length) return L; let round = M.sd ? M.sd.no : 0, tick = 0; const hyp = Math.hypot;
+  const put = (p) => { if (p.box != null) return; p.box = w.addBox({ x: p.x, z: p.z, w: p.w, d: p.d, h: p.h, y: p.y, m: p.m, r: -1, pc: p }); }, take = (p) => { if (p.box != null) w.dropBox(p.box); p.box = null; }, mid = (p) => [p.x, p.y + p.h / 2, p.z];
+  const all = () => { for (const p of L) { p.hp = p.max; p.open = 0; put(p); } }; all();
+  /* somebody stands in the doorway: it cannot be shut on them */ const busy = (p) => M.P.some((b) => !(b.dead > 0) && b.y < p.y + p.h && b.y + 1.7 > p.y && Math.abs(b.x - p.x) < p.w / 2 + .42 && Math.abs(b.z - p.z) < p.d / 2 + .42);
+  M.door = (b) => { let r = null, D = 1.9; for (const p of L) { if (p.k !== 'door' || p.hp <= 0 || Math.abs(b.y - p.y) > 1.4) continue; const d = hyp(b.x - p.x, b.z - p.z), f = ((p.x - b.x) * Math.cos(b.yaw) + (p.z - b.z) * Math.sin(b.yaw)) / (d || 1); if (d < D && (f > .25 || d < .5)) { D = d; r = p; } } return r; };
+  M.swing = (p, b) => { if (!p || p.hp <= 0 || p.open && busy(p)) return false; p.open ^= 1; /* it opens away from whoever opens it */ if (p.open) { p.side = b ? ((p.w > p.d ? p.z - b.z : p.x - b.x) >= 0 ? 1 : -1) : 1; take(p); } else put(p); M.say('door', { i: p.i, o: p.open, p: mid(p), by: b ? b.i : -1 }); return true; };
+  M.harmPiece = (p, dmg, a, at) => { if (!p || p.hp <= 0) return false; p.hp -= dmg; if (p.hp > 0) return false; take(p); M.say('brk', { i: p.i, p: at || mid(p), g: p.k, m: p.m, by: a ? a.i : -1 }); return true; };
+  M.blastPieces = (a, p, G) => { for (const q of L) { if (q.hp <= 0) continue; const x = Math.max(q.x - q.w / 2, Math.min(q.x + q.w / 2, p[0])), y = Math.max(q.y, Math.min(q.y + q.h, p[1])), z = Math.max(q.z - q.d / 2, Math.min(q.z + q.d / 2, p[2])), d = hyp(x - p[0], y - p[1], z - p[2]); if (d < G.splash) M.harmPiece(q, G.dmg * (1.6 - 1.2 * d / G.splash), a); } };
+  M.stepPieces = (dt) => { if (M.sd && M.sd.no !== round) { round = M.sd.no; all(); } if ((tick -= dt) > 0) return; tick = .1; for (const b of M.P) { if (!b.bot || b.dead > 0 || hyp(b.vx, b.vz) > .3 && !(M.door(b))) continue; const p = M.door(b); if (p && !p.open && hyp(b.x - p.x, b.z - p.z) < 1.6) M.swing(p, b); } };
+  return L;
+}
