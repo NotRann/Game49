@@ -49,7 +49,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(200);z=pg.evaluate(S)['ads']
         if z<.1: break
     ck('right button aims while held',a>.9 and z<.1,(a,z))
-    pg.keyboard.press('r');pg.wait_for_timeout(200);ck('R reloads',pg.evaluate(S)['st']=='reload');pg.wait_for_function("PCM.arsenal._fp().state().st==='idle'",timeout=90000);ck('…to a full magazine',pg.evaluate(S)['ammo']-pg.evaluate(S)['mag'] in(0,1));pg.keyboard.press('q');pg.wait_for_timeout(2500);ck('Q switches weapon',pg.evaluate(S)['cur']==1 and pg.inner_text('.fp-n')!='AK-47',pg.inner_text('.fp-n'));pg.keyboard.press('q');pg.wait_for_timeout(2500)
+    pg.keyboard.press('r');pg.wait_for_timeout(200);ck('R reloads',pg.evaluate(S)['st']=='reload');pg.wait_for_function("PCM.arsenal._fp().state().st==='idle'",timeout=90000);ck('…to a full magazine',pg.evaluate(S)['ammo']-pg.evaluate(S)['mag'] in(0,1));pg.keyboard.press('q');pg.wait_for_function("PCM.arsenal._fp().state().cur===1",timeout=30000);pg.wait_for_timeout(1500);ck('Q switches weapon',pg.evaluate(S)['cur']==1 and pg.inner_text('.fp-n')!='AK-47',pg.inner_text('.fp-n'));pg.keyboard.press('q');pg.wait_for_timeout(2500)
     pg.keyboard.press('b');pg.wait_for_timeout(100);ck('B changes the fire mode','ทีละนัด' in pg.evaluate("document.querySelector('[data-f=mode]').textContent"));pg.evaluate("document.querySelector('[data-f=look]').click()");pg.wait_for_timeout(300);ck('inspect',pg.evaluate(S)['st']=='inspect');pg.evaluate("document.querySelector('[data-f=reset]').click()");s0=pg.evaluate(S);pg.wait_for_timeout(200)
     for _ in range(40):
         s=pg.evaluate(S)
