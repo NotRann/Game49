@@ -75,7 +75,7 @@ const RATE={semi:1.3,cyl:1.3,hybrid:1.3,auto:1.8},MODE={semi:['semi'],cyl:['semi
 for(const q of SG.split('|')){const m=/^(.+)=(\w+)(,semi)?(?: (e[xj]))? ([rgu])$/.exec(q);if(!m){bad.push(q);continue}ACT['sg|'+m[1]]={act:m[2],modes:m[3]?['auto','semi']:MODE[m[2]],barrels:['twin','ou','sxs'].includes(m[2])?2:1,ej:m[4]==='ej',src:m[5]}}
 for(const k of['hg|Thunder 50','hg|SASS 308','ln|M79'])ACT[k]={act:'one',modes:['semi'],barrels:1,ej:false,src:'r'};
 ACT['hg|TP-82']={act:'tri',modes:['semi'],barrels:3,ej:false,src:'r'};
-window.AMMO.act=id=>ACT[id]||null;window.AMMO.acts=Object.keys(ACT);window.AMMO.rateWas={};
+/* weapons that are added later (fiction_data.js) */window.AMMO.add=(id,r)=>{A[id]=r;const o=OFF[id]={},p=id.slice(0,3)==='hg|',v=r.sizes;if(r.hand)return;[0,1,2].forEach(i=>{if(v[i])r.ext[i]=v[i]});if(!v[2])r.ext[2]=v[1]||v[0]||r.cap;if(v[3])r.drum=v[3];if(v[4])r.alt=v[4];if(v[5])r.sm=v[5];if(p){if(!v[0])o[0]=1;if(!v[1])o[1]=1;if(!v[3])o[3]=1;if(!v[5])o[5]=1}else{for(const i of[0,1,2])if(!v[i])o[i]=1;if(!v[3])o[9]=1;if(!v[0])o[10]=1;if(!v[4])o[11]=1;if(!v[5])o[12]=1}};window.AMMO.addAct=(id,a)=>{ACT[id]=a};window.AMMO.act=id=>ACT[id]||null;window.AMMO.acts=Object.keys(ACT);window.AMMO.rateWas={};
 D.WP.forEach(w=>{const a=w[2]==='sg'&&ACT[K(w)];if(a&&RATE[a.act]){window.AMMO.rateWas[K(w)]=w[5];w[5]=Math.round(w[5]*RATE[a.act]/5)*5}});
 if(D.SUBS.sg&&D.SUBS.sg.db){D.SUBS.sg.db[1]='สองลำกล้องหรือคานเหวี่ยง · แรง รีโหลดนาน';delete D.SUBS.sg.db[2].burst}
 /* ---------- night vision goggles ----------

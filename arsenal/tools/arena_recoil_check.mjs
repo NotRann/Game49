@@ -1,5 +1,5 @@
 // recoil of every weapon in ARENA FPS, by numbers, without a browser: node arsenal/tools/arena_recoil_check.mjs $PWD [--doc]
-import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,idOf=w=>w[2]+'|'+w[0];
+import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js','fiction_data.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,idOf=w=>w[2]+'|'+w[0];
 const C=await import(R+'/arsenal/src/arena/recoil.js'),B=await import(R+'/arsenal/src/arena/balance.js');let n=0,bad=0;const ck=(t,ok,x='')=>{n++;bad+=!ok;console.log(ok?'PASS':'FAIL',t,JSON.stringify(x).slice(0,900))};
 const G=D.WP.filter(w=>w[2]!=='me'),P=new Map(G.map(w=>[idOf(w),C.recoilOf(w,{},D.A)])),deg=x=>x*57.2958,b0={vx:0,vz:0,on:1,cr:0};
 const path=(R,k)=>{let u=0,s=0;const o=[];for(let i=0;i<k;i++){const q=C.step(R,i);u+=q[0];s+=q[1];o.push([u,s])}return o};

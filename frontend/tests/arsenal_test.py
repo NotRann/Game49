@@ -18,7 +18,7 @@ with sync_playwright() as p:
     save=pg.evaluate("localStorage.getItem('g49ops')")
     op(pg);model(pg);s=pg.evaluate(ST)
     ck('HQ ARSENAL opens the page with a 3D model',s['open'] and s['cur']=='ar|AK-47',s['gl']['tris'])
-    ck('every database weapon is listed',s['count']==pg.evaluate('OPX_DATA.WP.length-Object.keys(OPX_DATA.CV).length'),s['count'])
+    ck('every database weapon is listed',s['count']==pg.evaluate('OPX_DATA.WP.length-Object.keys(OPX_DATA.CV).length-Object.keys(OPX_DATA.FI).length'),s['count'])
     ck('no model files are requested: weapons are built on the device',not [u for u in pg.rq if '.glb' in u and '/arsenal/' in u])
     cv=pg.locator('.ars-gl canvas');bb=cv.bounding_box();cx,cy=bb['x']+bb['width']/2,bb['y']+bb['height']/2
     y0=pg.evaluate(GL)['yaw'];pg.mouse.move(cx,cy);pg.mouse.down();pg.mouse.move(cx+500,cy+40,steps=8);pg.mouse.up();y1=pg.evaluate(GL)['yaw'];ck('mouse drag rotates',abs(y1-y0)>2,round(y1-y0,2))
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.fill('.ars-q','famas');pg.wait_for_timeout(300);t=pg.evaluate("[...document.querySelectorAll('.ars-i b')].map(e=>e.textContent)");ck('search',len(t)>=3 and all('famas' in x.lower() for x in t),t)
     pg.fill('.ars-q','BP50');pg.wait_for_timeout(300);ck('search by original game name',pg.evaluate("document.querySelector('.ars-i b').textContent")=='FN F2000 Tactical')
     pg.fill('.ars-q','zzzz');pg.wait_for_timeout(300);ck('empty search explains itself',pg.evaluate("!!document.querySelector('.ars-none')"));pg.fill('.ars-q','');pg.wait_for_timeout(300)
-    pg.click('[data-c=sg]');ck('category filter',pg.evaluate(ST)['count']==pg.evaluate("OPX_DATA.WP.filter(w=>w[2]=='sg'&&!OPX_DATA.CV['sg|'+w[0]]).length"));pg.click('[data-c=all]')
+    pg.click('[data-c=sg]');ck('category filter',pg.evaluate(ST)['count']==pg.evaluate("OPX_DATA.WP.filter(w=>w[2]=='sg'&&!OPX_DATA.CV['sg|'+w[0]]&&!OPX_DATA.FI['sg|'+w[0]]).length"));pg.click('[data-c=all]')
     seen=pg.evaluate("OPX_DATA.WP.filter((w,i)=>i%7===0&&!OPX_DATA.CV[w[2]+'|'+w[0]]).map(w=>w[2]+'|'+w[0])");G=[];fail=[]
     for i in seen:
         pg.evaluate("id=>{const b=[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id);b.click()}",i)

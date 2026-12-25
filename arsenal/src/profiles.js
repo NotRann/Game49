@@ -5,7 +5,12 @@
    Melee: F flat of the blade · E along the edge · T thumb on the edge · H heft in both hands · S slow turn of the head · G regrip · P power switch · D both weapons crossed · B back side · K knock · O spin round the hand
    t top or in-line magazine lifted off · p slide press-check
    Magazine letters follow the real lock-up: AK, FAL, G36, HK33/91, SIG 550, Galil, AS Val, Dragunov, Saiga and similar rock in at the front; STANAG and PDW magazines go straight. */
-const T = `ar|HK HK416=R m h c a/1.03
+const T = `ar|Hornbill KR6=L t c R/1.05
+smg|Stormcell V=T m R M/.95
+mk|Needlework S7=M L m c/1.05
+sn|Longwave X9=M R m a/1.25
+sg|Coupler 12=R u n L/1.1
+ar|HK HK416=R m h c a/1.03
 ar|Daewoo K2=L m c f/1.03
 ar|Daewoo K1A=T m c R/.92
 ar|Type 88=R k b f/1.06

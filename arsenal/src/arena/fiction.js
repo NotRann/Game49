@@ -1,0 +1,38 @@
+/* fiction.js — the mechanisms of PCM's own weapons in ARENA FPS: heat, charge, guided rounds, two systems in one gun. Data of the weapons: fiction_data.js, looks: fiction_models.js.
+   heat  [what one shot adds, cooling a second, seconds locked after overheating]. Heat rises only while firing; the cell is still limited and has to be changed.
+   chg   seconds the trigger has to be held before a magnetic gun fires. Let go earlier: no shot, no round lost.
+   smart cone: radians round the middle of the sight in which a target is taken · lock: seconds of steady aim · far: metres · bend: the most a round turns, radians. Always toward the trunk, never the head.
+         Works only through the raised sight. Lost at once when the target is out of sight (walls, smoke) or leaves the cone twice as wide.
+   hyb   the second mode of the gun: use rounds, chg, dmg as share of a full kill at reach
+   col   colour of the trace, tf: time to kill against an ordinary gun of the class (above 1: slower), because the mechanism helps or hinders */
+export const MECH = {
+  'smg|Stormcell V': { heat: [.041, .62, 1.5], col: 0xffc45a, tf: .97 },
+  'mk|Needlework S7': { smart: { cone: .055, lock: .38, far: 62, bend: .045 }, col: 0xff8a8a, tf: 1.14 },
+  'sn|Longwave X9': { chg: .5, col: 0xffa060, tf: 1 }
+};
+const cl = (v, a, b) => Math.max(a, Math.min(b, v)), hyp = Math.hypot;
+/* the mechanism of the gun in the hands. T: parts.js tune, k('heat'), k('chg'), k('cone'), k('lock') */
+export class Fic {
+  constructor() { this.h = {}; this.off(); }
+  off() { this.c = 0; this.held = 0; this.s = { i: 0, t: 0 }; }
+  /* another gun in the hands: heat stays with the gun, everything else starts again */
+  of(id) { if (this.id !== id) { this.id = id; this.off(); } return MECH[id]; }
+  heat(id) { return this.h[id] || (this.h[id] = { v: 0, vent: 0, t: -9 }); }
+  /* the trigger. Returns 'go' fire as usual, 'wait' it is charging, 'no' it may not */
+  pull(id, x) { const Q = this.of(id); if (!Q) return 'go'; if (Q.heat && this.heat(id).vent > 0) return x ? 'no' : 'go'; if (Q.chg) { this.held = x ? 1 : 0; if (!x) this.c = 0; return x ? 'wait' : 'go'; } return 'go'; }
+  shot(id, now, T) { const Q = MECH[id]; if (!Q || !Q.heat) return 0; const q = this.heat(id); q.v = Math.min(1, q.v + Q.heat[0] * T.k('heat')); q.t = now; if (q.v >= 1) { q.vent = Q.heat[2]; return 1; } return 0; }
+  /* dt: time; busy: the hands do something else. Returns 1 when a charge is complete */
+  step(dt, now, busy, T, id) {
+    for (const g in this.h) { const q = this.h[g], Q = MECH[g]; if (q.vent > 0) { q.vent = Math.max(0, q.vent - dt); q.v = q.vent > 0 ? Math.max(.0, q.vent / Q.heat[2]) : 0; } else if (now - q.t > .22) q.v = Math.max(0, q.v - Q.heat[1] * dt); }
+    const Q = this.of(id); if (!Q || !Q.chg) return 0; if (busy) { this.c = 0; return 0; } if (!this.held) return 0; this.c = Math.min(1, this.c + dt / (Q.chg * T.k('chg'))); if (this.c >= 1) { this.c = 0; this.held = 0; return 1; } return 0;
+  }
+  /* guided rounds: who is in the cone. eye, dir: the view; up: how far the sight is raised */
+  aim(dt, M, me, eye, dir, up, T) {
+    const Q = this.of(me.gun), S = Q && Q.smart, s = this.s; if (!S || up < .8 || me.dead > 0) { s.i = 0; s.t = 0; return 0; }
+    const off = (b) => { const x = b.x - eye[0], y = b.y + (b.cr > .5 ? .7 : 1.05) - eye[1], z = b.z - eye[2], l = hyp(x, y, z); if (l > S.far || l < 2) return 9; const a = Math.acos(cl((x * dir[0] + y * dir[1] + z * dir[2]) / l, -1, 1)); return a; }, sees = (b) => M.vis(eye, [b.x, b.y + 1.05, b.z]), C = S.cone * T.k('cone');
+    const c = s.i ? M.P[s.i] : null; if (!c || c.dead > 0 || off(c) > C * 2 || !sees(c)) { s.i = 0; s.t = 0; } let best = 0, bs = C; for (const b of M.P) { if (!b.i || b.dead > 0 || !(b.dummy || M.foe(me, b))) continue; const a = off(b); if (a < bs && sees(b)) { bs = a; best = b.i; } }
+    if (best && best !== s.i && (!s.i || bs < off(M.P[s.i]) * .6)) { s.i = best; s.t = 0; } if (s.i) s.t = Math.min(1, s.t + dt / (S.lock * T.k('lock'))); return s.t >= 1 ? s.i : 0;
+  }
+  /* turns a direction toward the trunk of the target, at most by bend */
+  guide(M, me, eye, d) { const Q = MECH[me.gun], s = this.s; if (!Q || !Q.smart || s.t < 1 || !s.i) return d; const b = M.P[s.i]; if (!b || b.dead > 0) return d; const x = b.x - eye[0], y = b.y + (b.cr > .5 ? .7 : 1.05) - eye[1], z = b.z - eye[2], l = hyp(x, y, z) || 1, g = [x / l, y / l, z / l], a = Math.acos(cl(d[0] * g[0] + d[1] * g[1] + d[2] * g[2], -1, 1)), k = a < 1e-5 ? 1 : Math.min(1, Q.smart.bend / a), o = d.map((v, i) => v + (g[i] - v) * k), n = hyp(...o); return o.map((v) => v / n); }
+}

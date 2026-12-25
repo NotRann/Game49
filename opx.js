@@ -25,7 +25,7 @@ const nvOf=p=>D.NV.some(t=>String(p.name).includes(t));
 /* ---------- armory ---------- */
 const WP=D.WP,WBY={};WP.forEach(w=>WBY[w[2]+'|'+w[0]]=w);
 const K=w=>w?w[2]+'|'+w[0]:'',wOf=k=>k?WBY[k]||null:null,SUBof=w=>D.SUBS[w[2]][w[3]];
-const wlist=(c,sub,own)=>WP.filter(w=>w[2]===c&&(!sub||w[3]===sub)&&(!(D.CV||{})[K(w)]||K(w)===own));
+const wlist=(c,sub,own)=>WP.filter(w=>w[2]===c&&!(D.FI||{})[K(w)]&&(!sub||w[3]===sub)&&(!(D.CV||{})[K(w)]||K(w)===own));
 const firstFree=(c,sub)=>{const L=wlist(c,sub);return L.find(w=>w[9]<=1)||L[0]};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const isRanged=p=>!!wclass(p);
@@ -191,7 +191,7 @@ function launch(){const n=S.n,mine=S.team.slice(0,n);if(mine.some(i=>i==null))re
  BR_N=n;window.OPS_ON=1;OPS_IDS=mine.concat(foes).slice().sort((a,b)=>a-b).join(',');try{brIntro(mine.concat(foes))}catch(e){console.warn('ops intro',e)}}
 
 /* ---------- match setup ---------- */
-function aiLoad(p,rk){const c=wclass(p)||'ar',cap=Math.max(3,Math.min(28,rk+2)),pool=cl=>WP.filter(w=>(Array.isArray(cl)?cl.includes(w[2]):w[2]===cl)&&w[9]<=cap);
+function aiLoad(p,rk){const c=wclass(p)||'ar',cap=Math.max(3,Math.min(28,rk+2)),pool=cl=>WP.filter(w=>(Array.isArray(cl)?cl.includes(w[2]):w[2]===cl)&&w[9]<=cap&&!(D.FI||{})[K(w)]);
  const L={att:{},le:PICK(D.G.le.filter(g=>g[4]<=Math.max(6,rk+4)))[0],ta:PICK(D.G.ta.filter(g=>g[4]<=Math.max(6,rk+4)&&g[0]!=='nvg'))[0],fu:PICK(D.G.fu.filter(g=>g[4]<=Math.max(5,rk+3)))[0],camo:-1};
  if(c){L.p=K(PICK(Math.random()<.5?pool(c):pool(['ar','br','smg','lmg','mk','sn','sg'])));const r=Math.random();L.s=r<.55?K(PICK(pool('hg'))):r<.7?K(PICK(pool('ln'))):'';L.m=K(PICK(pool('me')));L.satt={};if(L.s&&(wOf(L.s)||[])[2]==='hg'&&D.PSLOTS){const np=Math.min(D.PMAX,Math.floor(rk/8));for(let k=0;k<np;k++){const q=PICK(D.PSLOTS);L.satt[q]=Math.floor(Math.random()*D.A[q].length)}}
   const sl=Object.keys(D.SLOTN).filter(s=>s!=='trg'||/^BURST×[3-9]/.test(fmOf(wOf(L.p)))),na=Math.min(5,Math.floor(rk/6)+1);for(let k=0;k<na;k++){const s=PICK(sl);L.att[s]=Math.floor(Math.random()*D.A[s].length)}}
