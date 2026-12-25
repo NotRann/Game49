@@ -1,0 +1,79 @@
+# ARENA FPS — launchers, lethal and tactical equipment (v3.26)
+
+Code: `arsenal/src/arena/gear.js` (catalogue and rules, no pictures), `gear_view.js` (models and effects), `range.js` (`toss`, throwing with the hand), `play.js` (joins them), `arsenal/arena.js` (loadout, keys, screen, sound). A new item is one row in `GEAR`, one model in `gearModel` and, if it does something new, one rule.
+
+## What existed before
+Launchers hit at once like a gun. The three launchers under the barrel in the Gunsmith only had a text. Throwables existed as numbers in REALISM and Brawl (2D) and are unchanged. In first person there was nothing.
+
+## Equipment
+
+| Item | Slot | Per life | What it does | Thrown | Model | Animation | Sound | Rules | Tested by program |
+|---|---|---|---|---|---|---|---|---|---|
+| M67 | lethal | 1, one back after 32 s | bounces, goes off 3.4 s after the pin, may be held; 235 in the middle, 6 m | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| M26 | lethal | 1, one back after 30 s | rolls little, 4.1 s, wider and weaker: 170, 8.5 m | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Semtex | lethal | 1, one back after 32 s | sticks to anything and anybody, blinks, 1.9 s; 205, 5 m | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Impact | lethal | 2, one back after 26 s | goes off on contact; 125, 3.6 m | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Thermite | lethal | 1, one back after 32 s | sticks, burns white on a small spot for 7 s, 130 a second | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Molotov | lethal | 1, one back after 34 s | breaks on the ground, wide fire for 6 s, 58 a second, edge marked | high lob | new | shared throw of its kind, own grip | own | done | yes |
+| C4 | lethal | 1, one back after 36 s | sticks, waits, same button sets it off; 260, 5.5 m | low toss | new | shared throw of its kind, own grip | own | done | yes |
+| Proximity | lethal | 1, one back after 36 s | ready after 1 s, goes off when an enemy is within 2.4 m; blinks and beeps | set down | new | shared throw of its kind, own grip | own | done | yes |
+| Throwing Knife | lethal | 2, one back after 30 s | silent; 150 to the body, 300 to the head; can be picked up again | flick across the body | new | shared throw of its kind, own grip | own | done | yes |
+| M84 | tactical | 2, one back after 24 s | blinds by distance, by where one looks and by what is between | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Concussion | tactical | 2, one back after 24 s | slower walking and turning, 1.2 to 3.8 s | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| M18 | tactical | 1, one back after 30 s | round cloud, 12 s, hides from people and bots; four colours | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Smoke Screen | tactical | 1, one back after 30 s | wall of smoke 11 m wide, 7 s | low toss | new | shared throw of its kind, own grip | own | done | yes |
+| Gas | tactical | 1, one back after 32 s | low cloud, 8 s: slow, 9 a second | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Decoy | tactical | 1, one back after 26 s | gunfire and a false dot on the radar, 9 s, no damage | low toss | new | shared throw of its kind, own grip | own | done | yes |
+| Noisemaker | tactical | 2, one back after 22 s | silent for 2 s, then footsteps and reloading for 10 s; not on the radar | low toss | new | shared throw of its kind, own grip | own | done | yes |
+| Snapshot | tactical | 2, one back after 24 s | one pulse: enemies in plain sight within 13 m are marked for 2.5 s | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Sensor | tactical | 1, one back after 34 s | sticks; marks enemies within 9 m every 1.5 s, through walls, and they are told | low toss | new | shared throw of its kind, own grip | own | done | yes |
+| EMP | tactical | 1, one back after 34 s | radar, crosshair and aim help off for 6 s; destroys sensor, decoy, noisemaker, jammer, C4 and mines of the other side | over the shoulder | new | shared throw of its kind, own grip | own | done | yes |
+| Jammer | tactical | 1, one back after 34 s | stands for 14 s; enemies within 8 m have no radar and no aim help | set down | new | shared throw of its kind, own grip | own | done | yes |
+
+One of each slot is carried. Everything is refilled at a respawn, and single pieces come back in time during a life. Not in Gun Game and Parkour. No item has to be unlocked.
+
+**Honest about the animations:** there are five ways of throwing plus the clacker of the C4. Items share them by kind; what differs per item is the way it is held, what comes off when it is made ready (pin, cap, flame, light) and the moment of release. There are not twenty separately drawn animations.
+
+## Launchers
+
+| Launcher | Round | Speed | Flight | Blast (200 health) | Rounds |
+|---|---|---|---|---|---|
+| M79 | 40 mm grenade | 40 m/s | curved | 200, 4.2 m | 1 to 6 loaded, 4 spare |
+| Milkor MGL | 40 mm grenade | 36 m/s | curved | 165, 3.8 m | 1 to 6 loaded, 0 spare |
+| A.R.C. M1 | energy bolt | 58 m/s | nearly straight | 120, 2.6 m | 1 to 6 loaded, 3 spare |
+| RPG-7 family | rocket | 26 → 60 m/s | nearly straight | 235, 4.6 m | 1 to 6 loaded, 1 spare |
+| RPG-7 | rocket | 26 → 60 m/s | nearly straight | 235, 4.6 m | 1 to 6 loaded, 1 spare |
+| PILA | rocket | 26 → 74 m/s | nearly straight | 235, 4 m | 1 to 6 loaded, 1 spare |
+| CIGMA 2B | rocket | 26 → 60 m/s | follows a target it saw when fired | 235, 4.6 m | 1 to 6 loaded, 1 spare |
+| Cigma 2 | rocket | 26 → 60 m/s | follows a target it saw when fired | 235, 4.6 m | 1 to 6 loaded, 1 spare |
+| AAROW 109 | rocket | 26 → 60 m/s | follows a target it saw when fired | 205, 4 m | 1 to 6 loaded, 1 spare |
+| Stormender | EMP bolt | 44 m/s | nearly straight | 60, 5 m | 1 to 6 loaded, 1 spare |
+| Strela-P | rocket | 26 → 70 m/s | follows a target it saw when fired | 205, 3.8 m | 1 to 6 loaded, 1 spare |
+| FGM-148 Javelin | rocket | 16 → 60 m/s | climbs for far targets, then follows it saw when fired | 260, 5.4 m | 1 to 6 loaded, 0 spare |
+| under the barrel: HE | 40 mm grenade | 38 m/s | curved | 170, 3.8 m | 2 per life |
+| under the barrel: Drill | 40 mm grenade | 36 m/s | curved | 190, 3.2 m | 2 per life |
+| under the barrel: Smoke | 40 mm grenade | 32 m/s | curved | smoke 3.8 m, 9 s | 2 per life |
+
+* Launchers can be chosen as a secondary weapon in ARENA FPS. Their ammunition is limited.
+* 40 mm rounds are not live for the first 3.2 m: closer than that they only bounce.
+* In the firing range launchers now also fire a visible round. REALISM and Brawl keep their own 2D rounds.
+* Launchers under the barrel are fired with B (or the "40" button) when the part is fitted in the Gunsmith. There is no reload animation for them.
+
+## Rules that hold for all
+One system moves everything. A thing cannot pass through a wall (it is moved along its path, not from place to place), goes off once, does not hurt friends, and hurts its owner at a reduced rate. At most 24 things in flight, 5 clouds of smoke and 5 fires.
+
+## Computer players
+Each carries one random lethal and one tactical item (no knife). They use them on places where they saw somebody in the last 3.5 seconds, wait 9 to 25 seconds between two, and throw with an error that depends on the difficulty. They cannot see through smoke, are blinded, slowed and jammed like the player, and follow decoys and noise. In bot matches about 3 % of all eliminations came from equipment. They show no throwing movement.
+
+## Screen
+Slots with picture, number and time to the next one. Arrow and distance for live grenades close by. Marks on enemies that were found, and a message when the player was found. White screen, smoke, interference.
+
+Keys: G lethal, E tactical, hold to keep it in the hand, B launcher under the barrel. On phones two buttons (three with a launcher).
+
+## Checked and not checked
+`frontend/tests/arena_gear_test.py`, emulated Chromium: every item is thrown and does what it says, all 12 launchers, the three under the barrel, held too long, C4, mine, sticking to a person, EMP, smoke hides, respawn, saved choice, phone buttons, bots, many effects at once (under 70 more draw calls). Throwing was looked at in still pictures for ten items, effects for nine.
+
+**Not checked:** real phones and their frame rate, how it sounds, balance between people.
+
+## Not made
+Breaching charge, trophy system, tactical insertion and deployable cover are not in the game. There is no underbarrel reload and no throwing movement of the bots.
