@@ -55,6 +55,8 @@ const CATS=[
   T({en:'SNOW',th:'หิมะ (Season 0)',d:'หิมะตกบนแบนเนอร์ฤดูกาล · มีผลเมื่อเปิดใหม่',def:true,re:1,get:()=>L('g49snow')!=='off',set:v=>L('g49snow',v?'on':'off')}),
   SEL({en:'PHOTO WHEEL',th:'ความเร็ววงล้อรูป',d:'แถบรูปตัวละครที่หมุนเองในหน้าตัวละคร (มือถือและ PC)',def:'normal',opts:[['off','หยุด'],['slow','ช้า'],['normal','ปกติ'],['fast','เร็ว']],get:()=>O().speed||'normal',set:v=>{setO('speed',v);L('g49wheel',{off:0,slow:.22,normal:.45,fast:.9}[v])}})]},
  {k:'ui',en:'INTERFACE',th:'หน้าจอ',rows:[
+  SEL({en:'LANGUAGE',th:'ภาษา / Language',d:'เมนูและโหมดหลักเป็นภาษาอังกฤษแล้ว เนื้อเรื่องและแฟ้มบางส่วนยังเป็นภาษาไทย เปลี่ยนแล้วหน้าจะโหลดใหม่',def:'th',opts:[['th','ไทย'],['en','English']],get:()=>window.PCM_LANG?PCM_LANG.get():'th',set:v=>{if(window.PCM_LANG&&v!==PCM_LANG.get())setTimeout(()=>PCM_LANG.set(v),150)}}),
+  ...(window.PCM_LANG&&PCM_LANG.get()==='en'&&PCM_LANG.canAuto()?[T({en:'AUTO-TRANSLATE THE REST',th:'แปลส่วนที่เหลืออัตโนมัติ',d:'ให้เบราว์เซอร์แปลข้อความที่ยังไม่มีคนแปล มีเส้นประใต้ข้อความ อาจแปลผิด',def:false,get:()=>PCM_LANG.auto(),set:v=>PCM_LANG.setAuto(v)})]:[]),
   SEL({en:'FONT',th:'ฟอนต์',d:'ฟอนต์ภาษาไทยทั่วทั้งเกม',def:'kanit',opts:[['kanit','ปกติ'],['chakra','ทหาร'],['mali','กลม'],['itim','ลายมือ']],get:()=>S.font||'kanit',set:v=>{sv('font',v);setO('font',v)},fp:1}),
   SEL({en:'TEXT SIZE',th:'ขนาดตัวอักษร (หน้าตัวละคร)',d:'ขนาดตัวอักษรของหน้าตัวละครและแฟ้ม',def:'m',opts:[['s','เล็ก'],['m','กลาง'],['l','ใหญ่']],get:()=>O().size||'m',set:v=>setO('size',v)}),
   T({en:'BOLD TEXT',th:'ตัวหนา',d:'ทำให้ตัวหนังสือหนาขึ้น อ่านง่ายบนจอเล็ก',def:false,get:()=>!!S.bold,set:v=>sv('bold',v)}),

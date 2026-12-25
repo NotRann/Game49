@@ -151,7 +151,7 @@ function profHTML(){const p=S.profile();const nm=p.name?esc(p.name):'PCM';const 
 
 function build(){css();R=document.createElement('div');R.id='pcmHQ';R.setAttribute('role','dialog');R.setAttribute('aria-label','PCM Game HQ');
  R.innerHTML=`<div class="pcm-stage" id="hmIntro"></div><div class="hq-shade"></div>
- <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div class="hq-prof" id="hqProf"></div></div>
+ <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div style="display:flex;align-items:center;gap:10px"><button class="hq-lang" id="hqLang" data-i18n="off" aria-label="Language / ภาษา" style="min-width:52px;height:40px;border:1px solid #ffffff38;background:#0009;color:#eef1f4;font:600 13px/1 Kanit,sans-serif;pointer-events:auto;cursor:pointer">${window.PCM_LANG&&PCM_LANG.get()==='en'?'ไทย':'EN'}</button><div class="hq-prof" id="hqProf"></div></div></div>
  <nav class="hq-nav hq-ui" id="hqNav" aria-label="เมนูหลัก"></nav><aside class="hq-ctx hq-ui" id="hqCtx" aria-live="polite"></aside>
  <div class="hq-ft hq-ui">↑ ↓ เลือก · ENTER ยืนยัน · ESC ย้อนกลับ</div>
  <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();mountStage();S.safe(()=>PCM.intel&&PCM.intel.mount(R))}
