@@ -1,7 +1,7 @@
 /* PCM frontend · HQ — cinematic intro + headquarters main menu + PLAY selector.
    Replaces the look of home.js (the classic screen stays available: ?home=classic, or localStorage pcmHome='classic').
    Owns presentation and navigation only. Gameplay, saves and engine messaging stay in their own modules.
-   Background stage = the existing title.js still-life (G49TITLE) so there is one renderer, not two. */
+   Background: one picture for every section (img/hub), two layers that fade into each other. The old title.js still-life (G49TITLE) takes over only when no picture can be loaded. */
 (function(){'use strict';
 const PCM=window.PCM,S=PCM&&PCM.svc;if(!S||!PCM.launcher)return;
 const q=new URLSearchParams(location.search);
@@ -70,6 +70,9 @@ function css(){if(document.getElementById('pcmHqCss'))return;const s=document.cr
 #pcmHQ *{box-sizing:border-box}:where(#pcmHQ) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
 #pcmHQ #hmIntro.pcm-stage{position:absolute;inset:0;z-index:0;cursor:default;transform:none;background:#070605 center/cover no-repeat;opacity:0;transition:opacity .9s ease}#pcmHQ.on #hmIntro.pcm-stage{opacity:1}#pcmHQ.quick #hmIntro.pcm-stage{transition-duration:.5s}
 #pcmHQ .tt-ui{display:none!important}
+.hq-bg{position:absolute;inset:0;z-index:0;overflow:hidden;opacity:0;transition:opacity .9s ease;pointer-events:none}#pcmHQ.on .hq-bg{opacity:1}#pcmHQ.quick .hq-bg{transition-duration:.5s}
+.hq-b{position:absolute;inset:0;opacity:0;transition:opacity .75s ease}.hq-b.on{opacity:1}.hq-b i{position:absolute;inset:-14px;background:center/cover no-repeat;background-position:var(--bp,64%) 50%;transform:translate3d(var(--px,0),var(--py,0),0) scale(1.02);transition:transform .5s cubic-bezier(.2,.7,.3,1);will-change:transform}
+.hq-b.on i{animation:hqDrift 34s ease-in-out infinite alternate}@keyframes hqDrift{from{scale:1}to{scale:1.045}}.hq-bg.par .hq-b.on i{animation:none}/* the camera screen showed the old desk: with a real picture behind it, it only covers it */#pcmHQ.pics .hq-mon{display:none}
 #pcmHQ .hq-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#07080cf5 0%,#07080cd0 30%,#07080c55 55%,transparent 75%),linear-gradient(0deg,#07080ccc 0%,transparent 28%),linear-gradient(180deg,#07080c99 0%,transparent 22%)}
 /* the season-XP toast (#bpXP) is above HQ in z-order; it is informational, so it must never swallow taps meant for HQ */
 body:has(#pcmHQ) #bpXP{pointer-events:none!important}
@@ -136,7 +139,7 @@ html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw
 .hq-err{position:absolute;left:50%;bottom:calc(60px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;max-width:min(520px,92vw);background:#1a0f0e;border:1px solid #c0584d;padding:12px 16px;font-size:13px;display:flex;gap:14px;align-items:center}.hq-err button{min-height:36px;padding:0 12px;border:1px solid #ffffff3d}
 /* portrait / narrow: not the desktop menu shrunk — a bottom sheet of full-width rows, context folded into the rows */
 @media (max-aspect-ratio:11/10),(max-width:720px){
- .hq-shade{background:linear-gradient(0deg,#07080cf5 0%,#07080ccc 46%,transparent 66%),linear-gradient(180deg,#07080c99 0%,transparent 20%)}
+ .hq-shade{background:linear-gradient(0deg,#07080c 0%,#07080cf2 40%,#07080c8c 54%,transparent 70%),linear-gradient(180deg,#07080c99 0%,transparent 20%)}.hq-b i{inset:-8px -8px 34% -8px;background-position:50% 50%;-webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
  .hq-top{flex-direction:column;align-items:flex-start;gap:10px}.hq-prof{font-size:12px;padding:6px 10px}
  .hq-nav{left:0;right:0;top:auto;bottom:calc(28px + env(safe-area-inset-bottom));transform:none;width:auto;padding:0 18px;max-height:62vh;overflow-y:auto;gap:0;-webkit-overflow-scrolling:touch}
  .hq-n{min-height:58px;padding:8px 6px;border-bottom:1px solid #ffffff12;align-items:center;flex-wrap:wrap;column-gap:14px;row-gap:0;opacity:.92}.hq-n b{font-size:21px}.hq-n.on{transform:none}.hq-n span{flex:1 0 100%;margin:0 0 0 calc(2em + 14px);font-size:11.5px;white-space:normal;text-align:left;line-height:1.3}.hq-n i{align-self:center}
@@ -152,7 +155,7 @@ function profHTML(){const p=S.profile();const nm=p.name?esc(p.name):'PCM';const 
  (p.tierMax?`<div>Lv ${p.tier}<small style="color:var(--mut)"> / ${p.tierMax}</small></div>`:'')+(p.ops?`<div title="Operations rank">OPS ${p.ops.rank}</div>`:'')+`<div>✨ ${(p.dust||0).toLocaleString()}</div>`}
 
 function build(){css();R=document.createElement('div');R.id='pcmHQ';R.setAttribute('role','dialog');R.setAttribute('aria-label','PCM Game HQ');
- R.innerHTML=`<div class="pcm-stage" id="hmIntro"></div><div class="hq-shade"></div>
+ R.innerHTML=`<div class="pcm-stage" id="hmIntro"></div><div class="hq-bg" aria-hidden="true"></div><div class="hq-shade"></div>
  <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div style="display:flex;align-items:center;gap:10px"><button class="hq-lang" id="hqLang" data-i18n="off" aria-label="Language / ภาษา" style="min-width:52px;height:40px;border:1px solid #ffffff38;background:#0009;color:#eef1f4;font:600 13px/1 Kanit,sans-serif;pointer-events:auto;cursor:pointer">${window.PCM_LANG&&PCM_LANG.get()==='en'?'ไทย':'EN'}</button><div class="hq-prof" id="hqProf"></div></div></div>
  <nav class="hq-nav hq-ui" id="hqNav" aria-label="เมนูหลัก"></nav><aside class="hq-ctx hq-ui" id="hqCtx" aria-live="polite"></aside>
  <div class="hq-ft hq-ui">↑ ↓ เลือก · ENTER ยืนยัน · ESC ย้อนกลับ</div>
@@ -164,15 +167,27 @@ function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length
  `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
  nav.querySelectorAll('.hq-n').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{pick(i);S.audio.sfx('tap');L[i].run()};if(!S.gfx.touch())b.onmouseenter=()=>{if(view==='menu')pick(i,true)};b.onfocus=()=>pick(i,true)});
  nav.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.audio.sfx('tap');SEC2.find(x=>x.k===b.dataset.x).run()});drawCtx()}
-function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;if(view==='menu'&&L[sel])setRoute(L[sel].k);R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(!quiet)S.audio.sfx('tap')}
-function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();let meta='';
+function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;if(view==='menu'&&L[sel])setRoute(L[sel].k);R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(L[sel])scene(L[sel].k);if(!quiet)S.audio.sfx('tap')}
+function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();let meta='',last='';
+ if(s.k==='arsenal'){const w=String(S.LS('pcmArsLast')||'').split('|')[1];if(w)last=w}
  if(s.k==='progress'&&p.tierMax)meta=`${esc(p.season)} · Lv ${p.tier}/${p.tierMax}`;
- else if(s.k==='arsenal'&&p.ops)meta=`OPS RANK ${p.ops.rank} · ${p.ops.pct}%`;
+ else if(s.k==='arsenal'&&(p.ops||last))meta=[p.ops?`OPS RANK ${p.ops.rank} · ${p.ops.pct}%`:'',last?'เปิดดูล่าสุด: '+esc(last):''].filter(Boolean).join('<br>');
  else if(s.k==='play'){const l=S.LS('pcmLast'),e=l&&PCM.engines.get(l);meta=e?'ล่าสุด: '+e.displayName:''}
  const c=R.querySelector('#hqCtx');c.style.animation='none';void c.offsetWidth;c.style.animation='';c.innerHTML=`<small>${String(sel+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</small><h3>${s.n}</h3><p>${esc(s.d)}</p>${meta?`<div class="meta">${meta}</div>`:''}`}
 
-/* ---- stage: reuse the title.js renderer; dispose it whenever HQ is hidden (frees canvas memory on iOS) ---- */
-function mountStage(){stage=R.querySelector('#hmIntro');
+/* ---- stage: the pictures; the title.js renderer only as a way out; dispose it whenever HQ is hidden (frees canvas memory on iOS) ---- */
+/* one picture for a section, a narrower cut of it for upright phones. A picture is fetched once and its layer stays; the next and the previous section are fetched ahead */
+let bgK='',bgBad=0,bgOff=null;const pics=new Map(),shots=new Map(),held=[],slim=()=>matchMedia('(max-aspect-ratio:11/10),(max-width:720px)').matches;
+function pic(k){const u='img/hub/'+k+(slim()?'_m':'')+'.jpg?v=1';let p=pics.get(u);if(!p){p=new Promise((ok,no)=>{const m=new Image();m.decoding='async';m.onload=()=>{shots.set(k,u);held.push(m);ok(u)};m.onerror=()=>{pics.delete(u);no(new Error(u))};m.src=u});pics.set(u,p)}return p}
+function scene(k,now){if(!R)return;const B=R.querySelector('.hq-bg');if(!B)return;bgK=k;const box=R;
+ pic(k).then(u=>{if(R!==box)return;let e=B.querySelector(`[data-b="${k}"]`);if(!e){e=document.createElement('div');e.className='hq-b';e.dataset.b=k;e.innerHTML='<i></i>';B.appendChild(e);void e.offsetWidth}const i=e.firstChild,q=`url("${u}")`;if(i.style.backgroundImage!==q)i.style.backgroundImage=q;bgBad=0;box.classList.add('pics');
+  if(bgK!==k)return; /* another section was chosen while this one was on its way */ if(now)e.style.transition='none';B.querySelectorAll('.hq-b').forEach(x=>x.classList.toggle('on',x===e));if(now){void e.offsetWidth;e.style.transition=''}
+  const L=secs(),n=L.findIndex(x=>x.k===k);for(const d of[1,-1]){const s=L[(n+d+L.length)%L.length];if(s)pic(s.k).catch(()=>{})}}).catch(()=>{if(R!==box||bgK!==k)return;/* no picture: the last one stays; if there is none at all, the older stage */if(!B.querySelector('.hq-b.on')&&!bgBad){bgBad=1;B.style.display='none';oldStage()}})}
+/* the picture leans a little against the mouse. Not on touch, not with reduced motion or the low setting */
+function lean(){const B=R.querySelector('.hq-bg');if(!B||S.gfx.touch()||reduced()||document.body.classList.contains('perf'))return;let raf=0,x=0,y=0;const f=()=>{raf=0;B.style.setProperty('--px',(-x*9).toFixed(1)+'px');B.style.setProperty('--py',(-y*6).toFixed(1)+'px')},m=e=>{x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;B.classList.add('par');if(!raf)raf=requestAnimationFrame(f)};window.addEventListener('pointermove',m,{passive:true});bgOff=()=>{window.removeEventListener('pointermove',m);cancelAnimationFrame(raf)}}
+const turn=()=>{if(R&&bgK)scene(bgK)};try{matchMedia('(max-aspect-ratio:11/10),(max-width:720px)').addEventListener('change',turn)}catch(e){}
+function mountStage(){stage=R.querySelector('#hmIntro');bgBad=0;if(bgOff){bgOff();bgOff=null}const L=secs();scene((L[sel]||{}).k||'play',true);lean()}
+function oldStage(){
  const photos=S.safe(()=>{const pool=typeof ALLP==='function'?ALLP():(typeof PEOPLE!=='undefined'?PEOPLE:[]);return pool.filter(p=>p&&p.img).map(p=>p.img)},[]);
  let ok=false;try{ok=!!(window.G49TITLE&&G49TITLE.mount(stage,S.gfx.touch()||reduced()?{photos,top:'',dpr:1.25,fps:30,fallback:()=>stageFallback()}:{photos,top:'',fallback:()=>stageFallback()}))}catch(e){}
  if(!ok)stageFallback()}
@@ -218,7 +233,7 @@ function openPlay(focus,fromRoute){view='play';if(!fromRoute)setRoute(focus==='c
 function closePlay(fromRoute){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');if(fromRoute!==true){const L=secs();setRoute(L[sel]?L[sel].k:'play')}S.audio.sfx('back')}
 
 /* ---- launch hand-off ---- */
-function curtainOn(label){if(!curtain){curtain=document.createElement('div');curtain.className='hq-cur';curtain.innerHTML='<span></span>';document.body.appendChild(curtain)}curtain.firstChild.textContent=label||'';requestAnimationFrame(()=>curtain.classList.add('on'))}
+function curtainOn(label){if(!curtain){curtain=document.createElement('div');curtain.className='hq-cur';curtain.innerHTML='<span></span>';document.body.appendChild(curtain)}curtain.firstChild.textContent=label||'';/* the picture of the section stays behind the word while the section loads */{const k=(secs()[sel]||{}).k,u=k&&shots.get(k);curtain.style.background=u?`linear-gradient(#07080c8c,#07080cd9),#07080c url("${u}") 64% 50%/cover no-repeat`:''}requestAnimationFrame(()=>curtain.classList.add('on'))}
 function curtainOff(){if(!curtain)return;const c=curtain;curtain=null;c.classList.remove('on');setTimeout(()=>c.remove(),420)}
 async function go(eid,aid,card){if(busy||PCM.launcher.state!=='idle')return;busy=true;try{await PCM.launcher.launch(eid,aid)}finally{busy=false}}
 
@@ -245,7 +260,7 @@ function show(o){o=o||{};if(R&&document.body.contains(R)){R.style.display='';ret
  returning=!!o.quick;const mode=o.quick?'quick':introMode();runIntro(mode);S.nav.go('hq');if(o.quick&&depth()>0)rewind()}
 function hide(keepPage){if(!R)return;clearIntro();S.audio.ambience(false);document.removeEventListener('keydown',onKey);
  /* dispose the stage (stops its animation loop and frees its canvases) */
- S.safe(()=>PCM.intel&&PCM.intel.unmount());R.remove();R=null;stage=null;view='menu';if(keepPage)S.nav.go('app')}
+ if(bgOff){bgOff();bgOff=null}S.safe(()=>PCM.intel&&PCM.intel.unmount());R.remove();R=null;stage=null;view='menu';if(keepPage)S.nav.go('app')}
 
 /* ---- take over from home.js ---- */
 (function(){const H=document.getElementById('g49home');if(H)H.remove();const x=document.getElementById('nhIntroHide');x&&x.remove();
