@@ -2,7 +2,7 @@
    gunplay.js says how wide a shot may stray (chance), this file says where the gun itself goes (a path that can be learnt). The bullet follows the view, so the path is real: what is seen is what hits.
    A profile comes from three things: the kind of gun as a starting point, its own numbers in the catalogue (damage, rate, magazine, reach), and its own signature: hand-set in OWN where the gun is known for something, otherwise drawn from its name, always the same.
    Angles in radians. +up is up, +side is to the right. */
-import { tune } from './parts.js';
+import { tune } from './parts.js'; import { AM } from './cartridge.js';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 /* climb: radians a second the sight would rise in steady fire at the ordinary rate (automatic) · one: radians a shot (everything fired shot by shot) · side: sideways share · n: shots until the climb is at its strongest · hold: shots after which it flattens · rec: how fast the view comes back, per second · wait: seconds before it does · first: the first shot as a share · dev: chance in every step · m: ordinary damage, rate, magazine */
 export const KIND = {
@@ -28,7 +28,7 @@ export const OWN = Object.fromEntries([
 /* the same name always gives the same numbers: six of them between −1 and 1 */
 export const sign = (id) => { let h = 2166136261; const o = []; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); for (let i = 0; i < 6; i++) { h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; o.push(((h >>> 0) % 20001) / 10000 - 1); } return o; };
 /* ---------- parts ---------- the changes come from parts.js, limits included; bi: a bipod, which only works crouched and standing still */
-export const partsOf = (w, att) => { const T = tune(w, att); return { up: T.k('up'), side: T.k('side'), rec: T.k('rec'), first: T.k('first'), dev: 1, imp: T.k('imp'), bi: T.bi }; };
+export const partsOf = (w, att) => { const T = tune(w, att); return { up: T.k('up'), side: T.k('side'), rec: T.k('rec'), first: T.k('first'), dev: (AM[T.am] || {}).even || 1, imp: T.k('imp'), bi: T.bi }; };
 const RV = /Stubb|Model 500|Python|RSh-12|Mateba|1858|Judge|Redhawk|Thunder|Gyrojet|TP-82/;
 export const kindOf = (w) => (w[2] === 'hg' ? (w[3] === 'au' ? 'mp' : RV.test(w[0]) ? 'rv' : 'hg') : KIND[w[2]] ? w[2] : null);
 /* the profile of one gun. w: row of the catalogue */

@@ -1,0 +1,18 @@
+"""Kinds of ammunition in the real page: chosen in the loadout, seen in the numbers, felt in the match."""
+import sys,os
+from playwright.sync_api import sync_playwright
+SRC=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_parts_test.py')).read()
+SRC=SRC[SRC.index('"""',3)+3:]
+exec(SRC[:SRC.index('\nwith sync_playwright')])
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    pg=go(1440,810);start(pg);pg.evaluate(F)
+    r=pg.evaluate("""()=>{const o={};o.m=FIT('p','ar|Colt M4A1',[['xrd','ap']],0);const row=k=>{const e=document.querySelector(`.lo-r [data-r=${k}]`);return e?e.innerText.replace(/\\s+/g,' '):''};o.pen=row('pen');o.mach=row('mach');o.dmg=row('dmg');const c=[...document.querySelectorAll('.af-lo .lo-sl [data-lt=xrd]')][0];c.classList.contains('on')||c.click();o.list=[...document.querySelectorAll('.af-lo [data-lp]')].map(e=>e.dataset.lp).filter(Boolean);LC('[data-lx=apply]');LIFE();CALM();o.att=A9().config(0).att;o.am=A9().M.arcFor(A9().me,A9().me.gun).am.pen;return o}""")
+    ck('chosen in the loadout: penetration, machines and damage change on the page, the gun in the hands has it',not r['m'] and '→' in r['pen'] and '→' in r['mach'] and '→' in r['dmg'] and r['att'].get('xrd')=='ap' and r['am']>.5 and 'he' not in r['list'] and 'cryo' not in r['list'] and len(r['list'])>=7,r)
+    HIT="""window.HIT9=()=>{const A=A9(),M=A.M,me=A.me,e=M.P.find(q=>M.foe(me,q));me.prot=1e9;M.think=()=>{};for(let j=0;j<60;j++){const y=j*.105,x=me.x+Math.cos(y)*9,z=me.z+Math.sin(y)*9,g=M.w.ground(x,z,9,.1);if(Math.abs(g-me.y)<.3&&M.w.free(x,z,g+.05,.4,1.8)&&M.vis([me.x,me.y+1.6,me.z],[x,g+1.05,z])){Object.assign(e,{x,y:g,z,dead:0,hp:1e4,prot:0,vx:0,vz:0,cr:0,fire9:null,chill:0,stun:0});me.yaw=y;me.pitch=Math.atan2(g+1.05-me.y-1.62,9);A.look(0,0);break}}A.ads(true);for(let i=0;i<50;i++){A.step(1/60);e.hp=1e4;}me.pitch=Math.atan2(e.y+1.05-me.y-1.62,9);A.look(0,0);const h=e.hp;const ev=[];const say=M.say;M.say=function(k,x){ev.push(k);return say.call(this,k,x)};A.trigger(true);S9(1);A.trigger(false);const d0=h-e.hp,st=[e.chill||0,e.stun||0,!!e.fire9];S9(150);M.say=say;A.ads(false);return {d0:+d0.toFixed(1),d1:+(h-e.hp).toFixed(1),st,pop:ev.filter(k=>k==='pop').length,burn:ev.filter(k=>k==='burn').length}};0"""
+    pg.evaluate(HIT)
+    r=pg.evaluate("""()=>{const o={},t=(id,L,k='p')=>{A9().M.A=A9().M.B=0;const m=FIT(k,id,L);const g=A9().me.gun;return {...HIT9(),m,g}};o.std=t('ar|Colt M4A1',[]);o.hp=t('ar|Colt M4A1',[['xrd','hp']]);o.inc=t('ar|Colt M4A1',[['xrd','inc']]);o.he=t('sn|Barrett M82',[['xrd','he']]);o.dup=t('br|M14',[['xrd','dup']]);o.bird=t('sg|Remington 870',[['xsh','bird']]);o.frag=t('sg|Remington 870',[['xsh','frag']]);o.cryo=t('ar|Ionfall C11',[['xmod','cryo']]);return o}""")
+    ck('in a match: hollow point hits harder, incendiary burns on, explosive and frag shells burst, cryo slows',r['hp']['d0']>r['std']['d0']>0 and r['inc']['burn']>=6 and r['inc']['d1']>r['inc']['d0']+10 and r['he']['pop']==1 and r['frag']['pop']==1 and r['cryo']['st'][0]>0 and all(v['d0']>0 for v in r.values()) and not any(v['m'] for v in r.values()),r)
+    r=pg.evaluate("""()=>{const o={};A9().M.A=A9().M.B=0;const a=FIT('p','ar|Colt M4A1',[['ammo',3],['xrd','hp']],0);o.a=a;o.w=[...document.querySelectorAll('.af-lo .lk small,.af-lo .lo-why')].map(e=>e.innerText).join('|').slice(0,400);LC('[data-lx=rev]');return o}""");ck('ammunition in the main slot: a second kind is refused with the reason',bool(r['a']) or 'ช่องหลัก' in r['w'],r)
+    ck('no errors',not pg.er,pg.er)
+print(f'{n} checks {bad} failed');sys.exit(bad>0)

@@ -1,7 +1,7 @@
 /* PCM frontend · HQ — cinematic intro + headquarters main menu + PLAY selector.
    Replaces the look of home.js (the classic screen stays available: ?home=classic, or localStorage pcmHome='classic').
    Owns presentation and navigation only. Gameplay, saves and engine messaging stay in their own modules.
-   Background: one picture for every section (img/hub), two layers that fade into each other. The old title.js still-life (G49TITLE) takes over only when no picture can be loaded. */
+   Background: the title.js still-life (G49TITLE) as long as nothing is chosen; over it one picture for every section (img/hub), faded in while its button is under the mouse, focused or opened. */
 (function(){'use strict';
 const PCM=window.PCM,S=PCM&&PCM.svc;if(!S||!PCM.launcher)return;
 const q=new URLSearchParams(location.search);
@@ -14,10 +14,10 @@ const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!doc
 
 /* the Arsenal (3D viewer included) is imported on first use only. A placeholder keeps the launcher informed while the module downloads. */
 function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngine='arsenal-load';ph.style.cssText='position:fixed;inset:0;z-index:2147468990;background:#0a0c0f';document.body.appendChild(ph);
- import(new URL('arsenal/arsenal.js?v=53',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
+ import(new URL('arsenal/arsenal.js?v=54',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* the firing range, straight from the main menu */
-function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=53',document.baseURI).href;
+function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=54',document.baseURI).href;
  import(u).catch(()=>import(u+'&r='+Date.now())).then(m=>{PCM.range=m;return m.open()}).catch(e=>{console.warn('range',e);setTimeout(()=>toast('เปิดสนามยิงไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove())}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
@@ -165,9 +165,10 @@ function drawProf(){const e=R&&R.querySelector('#hqProf');if(e)e.innerHTML=profH
 function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length)sel=0;const n=S.notify();
  nav.innerHTML=L.map((s,i)=>`<button class="hq-n${i===sel?' on':''}" data-i="${i}" data-k="${s.k}" role="menuitem"><i>${String(i+1).padStart(2,'0')}</i><b>${s.n}</b><span>${esc(s.th)}</span></button>`).join('')+
  `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
- nav.querySelectorAll('.hq-n').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{pick(i);S.audio.sfx('tap');L[i].run()};if(!S.gfx.touch())b.onmouseenter=()=>{if(view==='menu')pick(i,true)};b.onfocus=()=>pick(i,true)});
+ nav.querySelectorAll('.hq-n').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{pick(i);S.audio.sfx('tap');L[i].run()};if(!S.gfx.touch())b.onmouseenter=()=>{if(view==='menu'){pick(i,true);scene(L[i].k)}};b.onfocus=()=>{pick(i,true);scene(L[i].k)}});
+ /* no button under the mouse and none focused: back to the hub's own picture */if(!S.gfx.touch())nav.onmouseleave=()=>{clearTimeout(homeT);homeT=setTimeout(()=>{if(R&&view==='menu'&&!nav.matches(':hover')&&!nav.querySelector('.hq-n:focus-visible'))scene('')},260)};nav.onfocusout=()=>{clearTimeout(homeT);homeT=setTimeout(()=>{if(R&&view==='menu'&&!nav.matches(':hover')&&!nav.contains(document.activeElement))scene('')},260)};
  nav.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.audio.sfx('tap');SEC2.find(x=>x.k===b.dataset.x).run()});drawCtx()}
-function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;if(view==='menu'&&L[sel])setRoute(L[sel].k);R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(L[sel])scene(L[sel].k);if(!quiet)S.audio.sfx('tap')}
+function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;if(view==='menu'&&L[sel])setRoute(L[sel].k);R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(!quiet){if(L[sel]&&view==='menu')scene(L[sel].k);S.audio.sfx('tap')}}
 function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();let meta='',last='';
  if(s.k==='arsenal'){const w=String(S.LS('pcmArsLast')||'').split('|')[1];if(w)last=w}
  if(s.k==='progress'&&p.tierMax)meta=`${esc(p.season)} · Lv ${p.tier}/${p.tierMax}`;
@@ -175,18 +176,19 @@ function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();
  else if(s.k==='play'){const l=S.LS('pcmLast'),e=l&&PCM.engines.get(l);meta=e?'ล่าสุด: '+e.displayName:''}
  const c=R.querySelector('#hqCtx');c.style.animation='none';void c.offsetWidth;c.style.animation='';c.innerHTML=`<small>${String(sel+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}</small><h3>${s.n}</h3><p>${esc(s.d)}</p>${meta?`<div class="meta">${meta}</div>`:''}`}
 
-/* ---- stage: the pictures; the title.js renderer only as a way out; dispose it whenever HQ is hidden (frees canvas memory on iOS) ---- */
+/* ---- stage: the title.js still-life with the pictures of the sections over it; dispose it whenever HQ is hidden (frees canvas memory on iOS) ---- */
 /* one picture for a section, a narrower cut of it for upright phones. A picture is fetched once and its layer stays; the next and the previous section are fetched ahead */
-let bgK='',bgBad=0,bgOff=null;const pics=new Map(),shots=new Map(),held=[],slim=()=>matchMedia('(max-aspect-ratio:11/10),(max-width:720px)').matches;
+let bgK='',bgOff=null;const pics=new Map(),shots=new Map(),held=[],slim=()=>matchMedia('(max-aspect-ratio:11/10),(max-width:720px)').matches;
 function pic(k){const u='img/hub/'+k+(slim()?'_m':'')+'.jpg?v=1';let p=pics.get(u);if(!p){p=new Promise((ok,no)=>{const m=new Image();m.decoding='async';m.onload=()=>{shots.set(k,u);held.push(m);ok(u)};m.onerror=()=>{pics.delete(u);no(new Error(u))};m.src=u});pics.set(u,p)}return p}
-function scene(k,now){if(!R)return;const B=R.querySelector('.hq-bg');if(!B)return;bgK=k;const box=R;
- pic(k).then(u=>{if(R!==box)return;let e=B.querySelector(`[data-b="${k}"]`);if(!e){e=document.createElement('div');e.className='hq-b';e.dataset.b=k;e.innerHTML='<i></i>';B.appendChild(e);void e.offsetWidth}const i=e.firstChild,q=`url("${u}")`;if(i.style.backgroundImage!==q)i.style.backgroundImage=q;bgBad=0;box.classList.add('pics');
+let homeT=0;
+function scene(k,now){if(!R)return;const B=R.querySelector('.hq-bg');if(!B)return;clearTimeout(homeT);bgK=k;const box=R;if(!k){B.querySelectorAll('.hq-b').forEach(x=>x.classList.remove('on'));return}
+ pic(k).then(u=>{if(R!==box)return;let e=B.querySelector(`[data-b="${k}"]`);if(!e){e=document.createElement('div');e.className='hq-b';e.dataset.b=k;e.innerHTML='<i></i>';B.appendChild(e);void e.offsetWidth}const i=e.firstChild,q=`url("${u}")`;if(i.style.backgroundImage!==q)i.style.backgroundImage=q;
   if(bgK!==k)return; /* another section was chosen while this one was on its way */ if(now)e.style.transition='none';B.querySelectorAll('.hq-b').forEach(x=>x.classList.toggle('on',x===e));if(now){void e.offsetWidth;e.style.transition=''}
-  const L=secs(),n=L.findIndex(x=>x.k===k);for(const d of[1,-1]){const s=L[(n+d+L.length)%L.length];if(s)pic(s.k).catch(()=>{})}}).catch(()=>{if(R!==box||bgK!==k)return;/* no picture: the last one stays; if there is none at all, the older stage */if(!B.querySelector('.hq-b.on')&&!bgBad){bgBad=1;B.style.display='none';oldStage()}})}
+  const L=secs(),n=L.findIndex(x=>x.k===k);for(const d of[1,-1]){const s=L[(n+d+L.length)%L.length];if(s)pic(s.k).catch(()=>{})}}).catch(()=>{if(R!==box||bgK!==k)return;/* no picture: the hub's own one stays */B.querySelectorAll('.hq-b').forEach(x=>x.classList.remove('on'))})}
 /* the picture leans a little against the mouse. Not on touch, not with reduced motion or the low setting */
 function lean(){const B=R.querySelector('.hq-bg');if(!B||S.gfx.touch()||reduced()||document.body.classList.contains('perf'))return;let raf=0,x=0,y=0;const f=()=>{raf=0;B.style.setProperty('--px',(-x*9).toFixed(1)+'px');B.style.setProperty('--py',(-y*6).toFixed(1)+'px')},m=e=>{x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;B.classList.add('par');if(!raf)raf=requestAnimationFrame(f)};window.addEventListener('pointermove',m,{passive:true});bgOff=()=>{window.removeEventListener('pointermove',m);cancelAnimationFrame(raf)}}
 const turn=()=>{if(R&&bgK)scene(bgK)};try{matchMedia('(max-aspect-ratio:11/10),(max-width:720px)').addEventListener('change',turn)}catch(e){}
-function mountStage(){stage=R.querySelector('#hmIntro');bgBad=0;if(bgOff){bgOff();bgOff=null}const L=secs();scene((L[sel]||{}).k||'play',true);lean()}
+function mountStage(){stage=R.querySelector('#hmIntro');if(bgOff){bgOff();bgOff=null}bgK='';R.classList.add('pics');oldStage();lean();/* the first pictures are fetched while nobody waits for them */setTimeout(()=>{if(R)secs().slice(0,2).forEach(s=>pic(s.k).catch(()=>{}))},900)}
 function oldStage(){
  const photos=S.safe(()=>{const pool=typeof ALLP==='function'?ALLP():(typeof PEOPLE!=='undefined'?PEOPLE:[]);return pool.filter(p=>p&&p.img).map(p=>p.img)},[]);
  let ok=false;try{ok=!!(window.G49TITLE&&G49TITLE.mount(stage,S.gfx.touch()||reduced()?{photos,top:'',dpr:1.25,fps:30,fallback:()=>stageFallback()}:{photos,top:'',fallback:()=>stageFallback()}))}catch(e){}
@@ -219,7 +221,7 @@ function cardHTML(e,i){const sm=S.safe(()=>e.summary(),{}),av=S.safe(()=>e.avail
  return `<article class="pc" data-e="${e.id}" style="--ac:${e.accent};--art:url('${e.art}')"><div class="art"></div>${e.tape?`<span class="tape">${esc(e.tape)}</span>`:''}<div class="in"><small>${esc(e.tagline.toUpperCase())}</small><h3>${esc(e.displayName)}</h3><p>${esc(e.description)}</p>
  ${briefHTML(e)}<div class="meta">${esc(sm.line||'')}</div>
  <div class="pc-acts">${e.actions.map((a,k)=>{const sub=a.live?S.safe(a.live,a.sub):a.sub;return `<button class="a${k===0?' pri':''}" data-a="${a.id}"><b>${esc(a.label)}</b><span>${esc(sub||'')}</span></button>`}).join('')}</div><div class="why" role="status"></div></div></article>`}
-function openPlay(focus,fromRoute){view='play';if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
+function openPlay(focus,fromRoute){view='play';scene('play');if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
  P.innerHTML=`<div class="hp-h"><button id="hpBack" aria-label="กลับ">‹</button><div><h2>PLAY</h2><span>เลือกประสบการณ์ · แต่ละอันมีเซฟและหน้าตาของตัวเอง</span></div></div><div class="hp-c">${L.map(cardHTML).join('')}</div>`;
  P.classList.add('on');R.querySelector('#hqNav').setAttribute('inert','');
  const last=S.LS('pcmLast');playFocus=focus||(L.find(e=>e.id===last)||L[0]).id;
@@ -230,7 +232,7 @@ function openPlay(focus,fromRoute){view='play';if(!fromRoute)setRoute(focus==='c
  /* availability is async (entry-file check): disable + explain, never silently fail */
  L.forEach(e=>Promise.resolve(S.safe(()=>e.available(),{ok:true})).then(av=>{if(av&&av.ok===false){const c=P.querySelector(`.pc[data-e="${e.id}"]`);if(!c)return;c.querySelectorAll('.a').forEach(b=>b.disabled=true);c.querySelector('.why').textContent=av.reason||''}}));
 }
-function closePlay(fromRoute){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');if(fromRoute!==true){const L=secs();setRoute(L[sel]?L[sel].k:'play')}S.audio.sfx('back')}
+function closePlay(fromRoute){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');if(fromRoute!==true){const L=secs();setRoute(L[sel]?L[sel].k:'play')}S.audio.sfx('back');if(!R.querySelector('#hqNav').matches(':hover'))scene('')}
 
 /* ---- launch hand-off ---- */
 function curtainOn(label){if(!curtain){curtain=document.createElement('div');curtain.className='hq-cur';curtain.innerHTML='<span></span>';document.body.appendChild(curtain)}curtain.firstChild.textContent=label||'';/* the picture of the section stays behind the word while the section loads */{const k=(secs()[sel]||{}).k,u=k&&shots.get(k);curtain.style.background=u?`linear-gradient(#07080c8c,#07080cd9),#07080c url("${u}") 64% 50%/cover no-repeat`:''}requestAnimationFrame(()=>curtain.classList.add('on'))}
