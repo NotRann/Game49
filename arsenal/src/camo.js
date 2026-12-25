@@ -51,7 +51,7 @@ const TX = new Map(); let SZ = 512; export const camoDetail = (n) => { SZ = n; }
 export function tex(c) { let t = TX.get(c.id); if (t) return t; t = new DataTexture(paint(c, SZ), SZ, SZ, RGBAFormat); t.wrapS = t.wrapT = RepeatWrapping; t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.colorSpace = SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; TX.set(c.id, t); return t; }
 export const loaded = () => [...TX.keys()], drop = (id) => { const t = TX.get(id); if (t) { t.dispose(); TX.delete(id); } }, freeCamo = () => { for (const k of [...TX.keys()]) drop(k); };
 /* ---------- which surfaces take it ---------- */
-const NO = new Set(['rub', 'chk', 'brc', 'smk', 'stl', 'chr', 'hole', 'lnk', 'brs', 'cop', 'red', 'ylw', 'wht', 'gls', 'glr', 'lens', 'lzr', 'lzg', 'lzb', 'lmp']);
+const NO = new Set(['rub', 'chk', 'brc', 'smk', 'stl', 'chr', 'hole', 'lnk', 'brs', 'cop', 'red', 'ylw', 'wht', 'gls', 'cmk', 'cdk', 'cam', 'cnt', 'cbr', 'glr', 'lens', 'lzr', 'lzg', 'lzb', 'lmp']);
 const BODY = new Set(['receiver', 'cover', 'handguard', 'stock', 'grip', 'frame', 'slide', 'pump', 'lever']), ALL = new Set(['barrel', 'charge', 'sights', 'mrel', 'bcatch', 'magcatch', 'bolt']), ATT = new Set(['underbarrel', 'muzzle', 'optic', 'laser']);
 export function zone(id, part, m) { const u = user[id]; if (!u || NO.has(m)) return ''; const b = byId[u.b], g = part === 'magazine' ? (u.m === '-' ? null : byId[u.m] || b) : BODY.has(part) ? b : ALL.has(part) ? (b && b.all ? b : null) : ATT.has(part) ? (u.a ? b : null) : null; return g ? g.id : ''; }
 /* ---------- shader ---------- */

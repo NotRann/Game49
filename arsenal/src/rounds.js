@@ -4,6 +4,7 @@
 import { InstancedMesh, Matrix4, Vector3, Quaternion, Group, Mesh, CylinderGeometry, BoxGeometry, CircleGeometry, MeshStandardMaterial } from 'three';
 import { mat } from './forge.js';
 import { live } from './belts.js';
+import { setClear } from './clear_mag.js';
 import { bores, headX, LIFT } from './brk.js';
 const M = new Matrix4(), P = new Vector3(), Q = new Quaternion(), S1 = new Vector3(), Z = new Vector3(0, 0, 1), X = new Vector3(1, 0, 0);
 export function rounds(w, hi, own) {
@@ -20,13 +21,15 @@ export function rounds(w, hi, own) {
     if (mb.top) { mg.traverse((m) => { if (m.isMesh && m.userData.part === 'magazine' && m.material.name === 'brs') m.visible = false; }); out.kind = 'top'; }
     else if (mb.belt || mb.x === -6.6 && mb.y === 0) out.kind = mb.belt ? 'belt' : 'side';
     else {
-      const pist = mb.pist, d = mb.d; out.kind = s.helix ? 'helix' : ['drum', 'twin'].includes(mb.k) ? 'drum' : 'box'; if (pist) { const g = new BoxGeometry(d * .94, mb.up, mb.w); g.translate(0, mb.up / 2, 0); G.add(up(new Mesh(g, mat('gun')))); out.body = G; }
+      const pist = mb.pist, d = mb.d; out.kind = s.helix ? 'helix' : ['drum', 'twin'].includes(mb.k) ? 'drum' : 'box'; if (pist) { const g = new BoxGeometry(d * .94, mb.up, mb.w); g.translate(0, mb.up / 2, 0); { const e = up(new Mesh(g, mat(mb.clr ? mb.clr.k : 'gun'))); if (mb.clr) { e.layers.disable(1); e.receiveShadow = false; } G.add(e); } out.body = G; }
       T = new Group(); for (let i = 0; i < 2; i++) { const g = new Group(); for (const [geo, m] of cart()) g.add(up(new Mesh(geo, m))); g.scale.set(Math.min(d * .84, 6.2), sg ? 1.7 : pist ? .9 : .95, sg ? 1.7 : pist ? .9 : .95); g.position.set(0, (pist ? mb.up : s.helix ? .7 : mb.up || 1.5) + .25 - i * .55, i ? -.35 : .25); T.add(g); } G.add(T); out.lips = T; { /* the follower: what is left to see in the open top when the last round has gone */ const y = (pist ? mb.up : s.helix ? .7 : mb.up || 1.5), g = new BoxGeometry(d * .8, .3, sg ? 1.7 : pist ? .95 : 1.3); g.rotateZ(.06); g.translate(0, y - .02, 0); const r = new CylinderGeometry(sg ? .5 : .28, sg ? .5 : .28, d * .7, 10); r.rotateZ(Math.PI / 2); r.translate(0, y + .1, .22); const F = new Group(); F.add(up(new Mesh(g, mat('gry'))), up(new Mesh(r, mat('gry')))); F.visible = false; G.add(F); out.fol = F; } if (mb.taped) { /* the open end of the partner points down */ const H = new Group(), T2 = T.clone(true); H.position.set(0, 2 * mb.yc, 2 * mb.zc); H.rotation.x = Math.PI; H.add(T2); G.add(H); out.mate = (k) => { T2.children[0].visible = k > 0; T2.children[1].visible = k > 1; }; }
     }
     let was = -1; out.sync = (k) => { if (k !== was) { was = k; if (out.fol) out.fol.visible = k <= 0; if (T) { T.children[0].visible = k > 0; T.children[1].visible = k > 1; } out.shown = k; } }; }
   if (mb && mb.belt && mg) { /* the belt is as long as the rounds that are left, and every round keeps its place in it */
     const f = out.sync, B = mb.lie === 0 ? null : live(mg, mb, up, own); if (B) { out.belt = B.meshes; out.sync = (k, tot) => { f(k); B.count(tot == null ? k : tot); }; out.lay = B.lay; out.lead = B.lead; out.feed = B.feed; B.count(0); B.lay(0); }
     else { const Q = [], NL = 6; mg.traverse((m) => { if (m.isMesh && ['brs', 'cop', 'lnk'].includes(m.material.name) && m.userData.part === 'magazine') Q.push([m, m.geometry.attributes.position.count / NL]); }); let was = -1; out.belt = Q.length; out.sync = (k, tot) => { f(k); const n = Math.min(NL, tot == null ? k : tot); if (n !== was) { was = n; Q.forEach(([m, c]) => { m.visible = n > 0; m.geometry.setDrawRange((NL - n) * c, n * c); }); } }; out.lay = (q) => Q.forEach(([m]) => { m.position.set(0, -1.8 * q, -1.3 * q); }); } }
+  /* see-through magazines: the same number again, for the rounds behind the wall */
+  if (mb && mb.clr && mg) { const f = out.sync, h = out.mate; out.clear = 1; out.sync = (k, tot, d) => { f(k, tot, d); setClear(mg, k); }; if (h) out.mate = (k) => { h(k); setClear(mg, null, k); }; }
   /* revolver and grenade cylinder, double barrels: every chamber on its own */
   if (s.rev && !s.brk && mg) { const r = D.mag[2] * .58, G = new Group(); G.position.y = .1; mg.add(G); const n = 6, f = cell(G, Array.from({ length: n }, (_, i) => [Math.cos(i * 1.047) * r, Math.sin(i * 1.047) * r]), .58, -7.42); out.kind = 'cyl'; out.n = n; out.lift = (p) => { G.position.x = -2.3 * p; }; out.sync = (k, tot, dumped) => { const c = Math.min(n, cap); if (dumped && dumped.from != null) return f(k, 0, dumped); const l = Math.round(k / cap * c); f(k > 0 ? Math.max(1, l) : 0, dumped ? 0 : c - (k > 0 ? Math.max(1, l) : 0)); }; }
   if (s.cyl && mg) { const f = cell(mg, Array.from({ length: 6 }, (_, i) => [Math.cos(i * 1.047) * 3.9, Math.sin(i * 1.047) * 3.9]), 1.9, -14.4); out.kind = 'mgl'; out.sync = (k, tot, dumped) => dumped && dumped.from != null ? f(k, 0, dumped) : f(Math.min(6, k), dumped ? 0 : Math.max(0, Math.min(6, cap) - k)); }
