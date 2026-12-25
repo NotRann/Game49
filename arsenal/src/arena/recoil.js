@@ -41,7 +41,7 @@ export function recoilOf(w, att) {
 export function step(R, i) { const grow = i ? 1 + .22 * Math.min(1, i / R.n) : R.first, flat = i <= R.hold ? 1 : Math.max(.3, 1 - (i - R.hold) * .09), early = i < 3 ? R.burst : 1, sw = Math.min(1, (i + 1) / 4); return [R.up * grow * flat * early, R.side * sw * (R.bias * (i <= R.hold ? 1 : .35) + Math.sin(i * R.w + R.ph) * .85)]; }
 /* standing and moving. e: how far the sight is up */
 export const planted = (b) => b.cr > .5 && b.on && !b.slide && Math.hypot(b.vx || 0, b.vz || 0) < .6;
-export const posture = (b, e, bi = 0) => { const v = Math.min(1.4, Math.hypot(b.vx || 0, b.vz || 0) / 7.2); return (bi && planted(b) ? 1 - bi : 1) * (b.on ? 1 : 1.25) * (1 + .16 * v) * (b.cr > .5 && b.on && !b.slide ? .84 : 1) * (.78 + .22 * e); };
+export const posture = (b, e, bi = 0) => { const v = Math.min(1.4, Math.hypot(b.vx || 0, b.vz || 0) / 7.2); return (bi && planted(b) ? 1 - bi : 1) * (b.on ? 1 : 1.25) * (1 + .16 * v) * (b.pr > .8 ? .66 : b.cr > .5 && b.on && !b.slide ? .84 : 1) * (.78 + .22 * e); };
 export class Recoil {
   constructor() { this.s = 0; this.reset(); }
   reset() { this.p = this.y = this.tp = this.ty = 0; this.n = 0; this.t = -9; this.R = null; this.peak = 0; this.back = 0; }
