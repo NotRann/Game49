@@ -87,3 +87,35 @@ Every lethal except the throwing knife can be set off by a bullet once it has co
 - Walls stop the bullet. The throwing knife is not part of it. Computer players do not aim at equipment on purpose; a stray bullet of theirs counts.
 - Tactical devices (sensor, decoy, noisemaker, jammer) and tactical grenades lying about break instead: a spark, no explosion and no further effect. Smoke, gas and fire that are already out stay.
 - Check: `node arsenal/tools/arena_laid_check.mjs`.
+
+## v3.56: eighteen more items (38 in all)
+Rules: `devices.js`. Models: `device_models.js`. Hands: `throws.js`. Damage below is for today's 150 health.
+
+| Item | Slot | What only it does | Stopped by |
+|---|---|---|---|
+| Bounding | lethal | jumps to the chest, then goes off; a quarter of the damage to somebody low | lying down, bullets; not EMP |
+| Breach Charge | lethal | works through up to 1.2 m of wall, takes doors out | thick walls |
+| Thermobaric | lethal | cloud, half a second, pressure; 40 % behind cover, +25 % under a roof | leaving the cloud |
+| Cluster | lethal | five pieces that scatter | interceptor, moving |
+| Incendiary Mine | lethal | fire across a path | bullets; not EMP |
+| Laser Tripwire | lethal | a visible light up to 7 m | crawling, bullets, EMP |
+| Anti-Equipment | lethal | destroys enemy devices within 11 m, through walls | hurts nobody |
+| Interceptor | tactical | stops two grenades or rockets within 5.5 m | 2 bullets, EMP, jammer |
+| Field Cover | tactical | a solid plate, 30 s | going round, explosives |
+| Munitions Box | tactical | ammunition and one lethal item, once a person; never itself | 3 bullets |
+| Stim | tactical | 80 health in a second | being shot meanwhile |
+| Heartbeat Sensor | tactical | rough dots ahead, 24 m, 9 s | jammer, EMP, being behind it |
+| Shock Charge | tactical | slows whoever walks in | bullets, EMP |
+| Door Jammer | tactical | keeps a door shut, 25 s; given back where there is no door | breaking the door, 2 bullets |
+| Motion Sensor | tactical | reports runners in its sight, 50 s | creeping, bullets |
+| Combat Drone | tactical | hunts what it sees, 15 s | 3 bullets, EMP, jammer |
+| Portable Radar | tactical | sweep every 4 s, and shows itself to the enemy | 2 bullets, jammer, EMP |
+| Active Camo | tactical | seen from 7 m still, 13 m running, 7 s | coming close, any shot or hit |
+
+Already there before and kept: the first 20. The streaks Trophy System, Deployable Cover and Ammo Resupply are separate rewards and unchanged.
+
+**Doors:** running at a closed door throws it open and dazes whoever stands behind it. A door locked by the enemy holds and loses a third of what it can bear.
+
+**Not done:** water (no map has any), online play (ARENA FPS has bots only). Bots use most items; Breach, Munitions Box, Door Jammer and Active Camo were not used in eight test matches because they only fit rare situations. Nobody has played with these numbers yet.
+
+Checks: `node arsenal/tools/arena_devices_check.mjs` (30), `frontend/tests/arena_gear_test.py`, `frontend/tests/arena_mouse_test.py`.

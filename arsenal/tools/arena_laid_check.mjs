@@ -9,7 +9,7 @@ const run = (M, s) => { const o = []; for (let i = 0; i < s * 60; i++) { M.t += 
 const aim = (M, by, x, z = 0, y = .11, off = 0) => { const o = [0, 1.6, 0], v = [x, y - 1.6, z + off], l = Math.hypot(...v); return M.shot(M.P[by], o, [v.map((q) => q / l)], 'ar|Colt M4A1'); };
 const L = Object.keys(GEAR).filter((k) => GEAR[k].s === 'l' && !GEAR[k].blade), foe = 1, mate = 2;
 { const M = mk(), team = M.P.map((p) => p.team); ck('player 1 is an enemy, 2 a friend', team[foe] !== team[0] && team[mate] === team[0]); }
-for (const k of L) { const M = mk(); put(M, k, foe, 10); const q = aim(M, 0, 10), b = run(M, .3); ck(`${k}: an enemy one goes off when shot, once`, b.length === 1 && b[0] === k && M.pr.length === 0 && q[0].who === -1, b); }
+for (const k of L) { const M = mk(); put(M, k, foe, 10); const q = aim(M, 0, 10), /* a cloud first, or pieces that go off later: more time, and as many blasts as it has */ later = { thermo: [1.2, 1], cluster: [3, 6] }[k] || [.3, 1], b = run(M, later[0]); ck(`${k}: an enemy one goes off when shot, once`, b.length === later[1] && b[0] === k && M.pr.length === 0 && q[0].who === -1, b); }
 { const M = mk(); put(M, 'c4', 0, 10); aim(M, 0, 10); ck('the own charge can be shot', run(M, .3).length === 1); }
 { const M = mk(); put(M, 'mine', mate, 10); aim(M, 0, 10); ck("a friend's mine cannot be set off", run(M, .5).length === 0 && M.pr.length === 1); }
 { const M = mk(); put(M, 'mine', foe, 10); aim(M, 0, 10, 0, .11, .5); ck('a bullet half a metre beside it does nothing', run(M, .5).length === 0); }
