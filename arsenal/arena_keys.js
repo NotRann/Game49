@@ -5,7 +5,7 @@ export const GROUPS = [['mv', 'การเคลื่อนที่'], ['cb',
 /* id: [name, group, first, second, where: b both, a arena, r range, 1 = must always have a key] */
 export const ACT = {
   fwd: ['เดินหน้า', 'mv', 'KeyW', 'ArrowUp', 'b', 1], back: ['ถอยหลัง', 'mv', 'KeyS', 'ArrowDown', 'b', 1], left: ['ซ้าย', 'mv', 'KeyA', 'ArrowLeft', 'b', 1], right: ['ขวา', 'mv', 'KeyD', 'ArrowRight', 'b', 1],
-  jump: ['กระโดด', 'mv', 'Space', '', 'b', 1], tac: ['วิ่งเร็ว (Tactical Sprint)', 'mv', 'ShiftLeft', '', 'b', 0], slide: ['สไลด์', 'mv', 'ControlLeft', '', 'b', 0], crouch: ['ย่อ', 'mv', 'KeyC', '', 'b', 0],
+  jump: ['กระโดด / ข้าม / ปีน', 'mv', 'Space', '', 'b', 1], tac: ['วิ่งเร็ว (Tactical Sprint)', 'mv', 'ShiftLeft', '', 'b', 0], slide: ['สไลด์', 'mv', 'ControlLeft', '', 'b', 0], crouch: ['ย่อ', 'mv', 'KeyC', '', 'b', 0],
   fire: ['ยิง', 'cb', 'Mouse0', '', 'b', 1], ads: ['เล็งผ่านศูนย์', 'cb', 'Mouse2', '', 'b', 1], melee: ['ฟาดพานท้าย / ค้างเพื่อหยิบอาวุธประชิด', 'cb', 'KeyV', '', 'b', 0],
   reload: ['บรรจุ', 'wp', 'KeyR', '', 'b', 1], mode: ['เปลี่ยนโหมดยิง', 'wp', 'KeyB', '', 'b', 0], inspect: ['ตรวจปืน', 'wp', 'KeyI', '', 'b', 0], w1: ['ปืนหลัก', 'wp', 'Digit1', '', 'b', 0], w2: ['ปืนรอง', 'wp', 'Digit2', '', 'b', 0], swap: ['สลับปืน', 'wp', 'WheelDown', 'WheelUp', 'b', 0], full: ['เติมกระสุนให้เต็ม', 'wp', 'KeyT', '', 'r', 0], beam: ['เปิดปิดเลเซอร์และไฟฉาย', 'wp', 'KeyL', '', 'r', 0], nv: ['กล้องกลางคืน', 'wp', 'KeyN', '', 'r', 0],
   le: ['อุปกรณ์สังหาร', 'eq', 'KeyG', 'Mouse3', 'b', 0], ta: ['อุปกรณ์ยุทธวิธี', 'eq', 'KeyQ', 'Mouse4', 'b', 0], gl: ['เครื่องยิงใต้ลำกล้อง', 'eq', 'KeyX', '', 'b', 0],
