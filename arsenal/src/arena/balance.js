@@ -23,7 +23,7 @@ const r1 = (x) => Math.round(x * 10) / 10, r5 = (x) => Math.round(x * 2) / 2;
 /* steps: [up to metres, damage, factor above the waist]; the last one has no end. head: factor for the head */
 export function balance(w) {
   const [n, , c, sub, d, rpm, mag, reach, rl] = w, R = reach * 1.05, Y = rhythm(w), out = (steps, head, x) => ({ steps, head, si: Y.si, rng: steps[0][0], every: Y.t(1), man: !!Y.man, ...x });
-  if (c === 'me') return out([[2.6, 110, 1], [1e9, 110, 1]], 1.6); if (c === 'ln') return out([[1e9, HP, 1]], 1);
+  /* close combat. Heavy: one hit, but slow. Two weapons: quick, short reach. A knife is the middle */ if (c === 'me') { const [far, dm] = { hv: [2.9, 200], du: [2.4, 100], sh: [2.2, 100], sp: [2.5, 135] }[sub] || [2.6, 110]; return out([[far, dm, 1], [1e9, dm, 1]], 1.6); } if (c === 'ln') return out([[1e9, HP, 1]], 1);
   /* one shot above the waist inside the reach of the gun, two further away. Anti-materiel: anywhere, then above the waist */
   if (c === 'sn') { const D = r1(cl(d * 1.4, 130, 185)), k = r5(R * (SEMISN.has(n) ? .46 : .74)); return sub === 'am' ? out([[r5(R * .46), r1(cl(d * 1.9, 202, 260)), 1], [r5(R * .8), 139, 1.45], [1e9, 125, 1]], 2) : out([[k, D, 1.55], [r5(k * 1.5), D, 1.2], [1e9, 110, 1]], 2); }
   if (c === 'mk' && (rpm < 120 || mag <= 1)) return out([[r5(cl(R * .8, 24, 46)), r1(cl(d * 1.3, 132, 150)), 1.55], [r5(cl(R * 1.4, 44, 80)), 118, 1], [1e9, 101, 1]], 2);
