@@ -1157,6 +1157,8 @@ try{PN_LIST.unshift({v:'3.0',d:'22 ธ.ค. 2569',ic:'🌙',t:'อัปเด�
  '🤖 บอทใช้อุปกรณ์ด้วย และโดนควัน แสง กับ EMP เหมือนกัน']});
  PN_LIST.unshift({v:'3.27',d:'25 ธ.ค. 2569',ic:'🧰',t:'ดูอุปกรณ์ 20 แบบใน ARSENAL',tag:['battle'],l:[
  '🧰 ARSENAL มีหมวด “อุปกรณ์” แล้ว หมุนดูโมเดล 3D ของทั้ง 20 แบบ พร้อมคำอธิบายและค่าที่ใช้จริงใน ARENA FPS']});
+ PN_LIST.unshift({v:'3.27.1',d:'25 ธ.ค. 2569',ic:'🔧',t:'แก้ ARENA FPS ค้างบนมือถือ',tag:['battle'],l:[
+ '🔧 แก้เกมค้างตอนศัตรูอยู่ตรงเป้าเล็ง เกิดเมื่อเปิดยิงอัตโนมัติ (เปิดไว้เป็นค่าเริ่มต้นบนมือถือ)']});
  if(typeof MODE_NOTES!=='undefined'&&MODE_NOTES.gen){const P=PN_LIST[0];MODE_NOTES.gen.n='v'+P.v+' · '+P.t.split(' · ')[0];MODE_NOTES.gen.ic=P.ic;MODE_NOTES.gen.v='p'+P.v;MODE_NOTES.gen.l=P.l}}catch(e){}
 
 /* style */
