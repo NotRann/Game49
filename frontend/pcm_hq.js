@@ -14,14 +14,14 @@ const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!doc
 
 /* the Arsenal (3D viewer included) is imported on first use only. A placeholder keeps the launcher informed while the module downloads. */
 function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngine='arsenal-load';ph.style.cssText='position:fixed;inset:0;z-index:2147468990;background:#0a0c0f';document.body.appendChild(ph);
- import(new URL('arsenal/arsenal.js?v=49',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
+ import(new URL('arsenal/arsenal.js?v=50',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* the firing range, straight from the main menu */
-function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=49',document.baseURI).href;
+function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=50',document.baseURI).href;
  import(u).catch(()=>import(u+'&r='+Date.now())).then(m=>{PCM.range=m;return m.open()}).catch(e=>{console.warn('range',e);setTimeout(()=>toast('เปิดสนามยิงไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove())}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
- {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Arena FPS · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
+ {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
  {k:'operators',n:'OPERATORS',th:'ตัวละคร',d:'แฟ้มเพื่อนรุ่น 49 · ค่าพลัง · เทียบตัวต่อตัว',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
  {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ดูอาวุธทุกชิ้นแบบ 3D หมุนได้รอบตัว · ค่าพลัง · จัดชุดอาวุธ',ok:()=>!!(window.OPX_DATA&&OPX_DATA.WP),run:()=>PCM.launcher.handoff('arsenal','ARSENAL',()=>openArsenal())},
  {k:'progress',n:'PROGRESSION',th:'พาส · ภารกิจ',d:'เส้นทางรางวัลของซีซัน · ภารกิจรายวันและรายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
@@ -115,6 +115,8 @@ html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw
 .pc .meta{font-size:11.5px;color:var(--ac);margin-top:4px;min-height:1em}.pc .pc-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pc .a{min-height:44px;padding:8px 14px;border:1px solid #ffffff3d;background:#07080c99;display:flex;flex-direction:column;justify-content:center}.pc .a b{font:600 14px "Oswald","Kanit";letter-spacing:.1em}.pc .a span{font-size:10.5px;color:var(--mut)}
 .pc .a.pri{background:var(--ac);color:#120d06;border-color:var(--ac)}.pc .a.pri span{color:#120d06b0}.pc .a:hover:not(:disabled),.pc .a:focus-visible{border-color:var(--ac);outline:0}.pc .a.pri:hover{filter:brightness(1.08)}
+.pc .tape{position:absolute;z-index:2;top:26px;right:-46px;width:190px;transform:rotate(38deg);pointer-events:none;text-align:center;font:700 14px/26px "Oswald","Kanit";letter-spacing:.34em;text-indent:.34em;color:#14100a;background:#f2b632;border-block:5px solid #14100a;border-image:repeating-linear-gradient(115deg,#14100a 0 9px,#f2b632 9px 18px) 5;box-shadow:0 4px 14px #0009}
+@media(max-width:700px),(max-height:520px){#pcmHQ .pc .tape{top:14px;right:-44px;width:150px;font-size:11px;line-height:18px;border-width:4px 0}}@media(max-height:520px) and (min-width:560px){#pcmHQ .pc:has(.tape){flex-grow:1.6}#pcmHQ .pc.on:has(.tape){flex-grow:2}#pcmHQ .pc:has(.tape) .pc-acts{gap:6px}#pcmHQ .pc:has(.tape) .a{padding:6px 10px}#pcmHQ .pc:has(.tape) .a b{font-size:12.5px;letter-spacing:.04em}}
 .pc .a:disabled{opacity:.45;cursor:not-allowed}.pc .why{font-size:11.5px;color:#e9a6a0;margin-top:6px}
 .pc .brief{margin-top:8px;border-top:1px solid #ffffff22;padding-top:8px;max-width:46em}.pc .pbh{display:flex;justify-content:space-between;font:600 10px "Oswald";letter-spacing:.24em;color:var(--mut);margin-bottom:6px}.pc .pbh em{font-style:normal;color:#c0584d}
 .pc .brief dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px;line-height:1.4}.pc .brief dt{font:500 10.5px "Oswald";letter-spacing:.16em;color:var(--ac);padding-top:2px}.pc .brief dd{margin:0;color:#dfe3e6;position:relative;overflow:hidden}
@@ -199,7 +201,7 @@ function runIntro(mode){
 function briefHTML(e){const B=e.briefing||[];if(!B.length)return `<ul>${e.featured.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
  return `<div class="brief"><div class="pbh"><span>BRIEFING</span><em>PCM-INTERNAL</em></div><dl>${B.map((r,i)=>`<dt>${esc(r.k)}</dt><dd style="--d:${i*110}ms"><span>${esc(r.live?S.safe(r.live,''):r.v)}</span></dd>`).join('')}</dl></div>`}
 function cardHTML(e,i){const sm=S.safe(()=>e.summary(),{}),av=S.safe(()=>e.available(),{ok:true});
- return `<article class="pc" data-e="${e.id}" style="--ac:${e.accent};--art:url('${e.art}')"><div class="art"></div><div class="in"><small>${esc(e.tagline.toUpperCase())}</small><h3>${esc(e.displayName)}</h3><p>${esc(e.description)}</p>
+ return `<article class="pc" data-e="${e.id}" style="--ac:${e.accent};--art:url('${e.art}')"><div class="art"></div>${e.tape?`<span class="tape">${esc(e.tape)}</span>`:''}<div class="in"><small>${esc(e.tagline.toUpperCase())}</small><h3>${esc(e.displayName)}</h3><p>${esc(e.description)}</p>
  ${briefHTML(e)}<div class="meta">${esc(sm.line||'')}</div>
  <div class="pc-acts">${e.actions.map((a,k)=>{const sub=a.live?S.safe(a.live,a.sub):a.sub;return `<button class="a${k===0?' pri':''}" data-a="${a.id}"><b>${esc(a.label)}</b><span>${esc(sub||'')}</span></button>`}).join('')}</div><div class="why" role="status"></div></div></article>`}
 function openPlay(focus,fromRoute){view='play';if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();

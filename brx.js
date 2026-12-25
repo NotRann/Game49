@@ -370,11 +370,11 @@ let lastV=null;
 function draw(){if(!root)return;const keep=lastV===view?root.scrollTop:0;lastV=view;let h='<div class="o-w">';
  const top=(t,s)=>`<div class="o-top"><button class="o-bk" data-v="bk" aria-label="กลับ">‹</button><div><h1>${t}</h1><div class="o-sub">${s}</div></div></div>`;
  if(view==='hub'){h+=top('OPERATION','สนามรบสมจริง · กระสุนจำกัด · ระบบแพทย์ · ที่กำบังทำลายได้')+
-  `<button class="o-big" data-v="qm"><i>⚡</i><span><b>Quick Match</b><small>เลือกโหมดและแผนที่ แล้วลงสนามทันที</small></span></button>
+  `${window.PCM&&PCM.openArena?'<button class="o-big" data-v="arena"><i>⚡</i><span><b>Quick Match<em class="o-tag">BETA</em></b><small>บุคคลที่หนึ่ง · เลือกโหมด สนาม ปืน</small></span></button>':''}<button class="o-big" data-v="qm"><i>🗺️</i><span><b>Legacy Mode</b><small>Quick Match แบบเดิม · มุมบน</small></span></button>
    <button class="o-big" data-v="cp"><i>🎖️</i><span><b>Operation 49</b><small>ภารกิจต่อเนื่อง 5 ด่าน · ผ่านด่านก่อนหน้าเพื่อปลดล็อก · ${cleared().length}/${MIS.length}</small></span></button>
    <button class="o-big" data-v="breach"><i>🚪</i><span><b>REALISM: BREACH</b><small>เคลียร์อาคารหลายชั้น · ช่วยตัวประกัน / เก็บกู้ / จับกุม · NVG ไฟฉาย เลเซอร์</small></span></button>`}
  else if(view==='qm'){const m=OPM.find(x=>x.k===selK);if(!m.sz.includes(selN))selN=m.sz[m.sz.length-1];
-  h+=top('QUICK MATCH','เลือกโหมด · ขนาดทีม · แผนที่')+'<div class="o-h">โหมด</div><div class="o-g">'+OPM.map(x=>`<button class="o-c im${x.k===selK?' on':''}" style="--bg:url('img/menu/op_${x.k}.jpg')" data-v="m:${x.k}"><i>${x.ic}</i><span><b>${E(x.n)}</b><small>${E(x.d)}</small></span></button>`).join('')+LOCKED.map(x=>`<button class="o-c lk" data-v="soon"><i>${x[0]}</i><span><b>${E(x[1])}</b><small>เร็วๆ นี้</small></span></button>`).join('')+'</div>'+
+  h+=top('LEGACY MODE','Quick Match แบบเดิม · มุมบน · เลือกโหมด ขนาดทีม แผนที่')+'<div class="o-h">โหมด</div><div class="o-g">'+OPM.map(x=>`<button class="o-c im${x.k===selK?' on':''}" style="--bg:url('img/menu/op_${x.k}.jpg')" data-v="m:${x.k}"><i>${x.ic}</i><span><b>${E(x.n)}</b><small>${E(x.d)}</small></span></button>`).join('')+LOCKED.map(x=>`<button class="o-c lk" data-v="soon"><i>${x[0]}</i><span><b>${E(x[1])}</b><small>เร็วๆ นี้</small></span></button>`).join('')+'</div>'+
   '<div class="o-h">ขนาดทีม</div><div class="o-r">'+m.sz.map(n=>`<button class="o-p${n===selN?' on':''}" data-v="n:${n}">${n}v${n}</button>`).join('')+'</div>'+
   mapPick(m)+
   '<div class="o-h">ตัวเลือกก่อนเริ่มแมตช์</div><div class="o-r"><button class="o-p'+(OO.col?' on':'')+'" data-v="o:col">💥 สนามถล่ม (ขอบแผนที่พังทีละช่วง)</button><button class="o-p'+(OO.ev?' on':'')+'" data-v="o:ev">🌪️ เหตุการณ์สุ่ม (ลมแรง · เฮลิคอปเตอร์ส่องไฟ)</button></div>'+`<button class="o-go" data-v="go">เลือกกำลังพล ›</button>`}
@@ -393,6 +393,7 @@ function launch(k,map,n,mission){const m=OPM.find(x=>x.k===k);const mp=map==='au
 function act(v){msg='';
  if(v==='bk'){if(view==='hub'||(view===entry&&window.NH&&NH.from==='none')){close();try{if(NH.from==='none')closeArena();else if(!document.getElementById('arena').hidden&&!NH.curHub())window.menu()}catch(e){}return}view='hub';return draw()}   /* opened straight from the main menu: back returns there */
  if(v==='qm'||v==='cp'){view=v;return draw()}
+ if(v==='arena')return PCM.openArena();
  if(v==='breach'){close();if(window.BXU)BXU.open();return}if(v==='soon'){msg='เร็วๆ นี้ · ยังไม่เปิดให้เล่น';return draw()}if(v==='lock'){msg='ต้องผ่านภารกิจก่อนหน้าก่อน';return draw()}
  if(v.startsWith('o:')){const k=v.slice(2);OO[k]=OO[k]?0:1;LSs('opOpt',JSON.stringify(OO));return draw()}if(v.startsWith('m:')){selK=v.slice(2);return draw()}if(v.startsWith('n:')){selN=+v.slice(2);return draw()}if(v.startsWith('mp:')){selM=v.slice(3);return draw()}if(v.startsWith('vr:')){const[,mk,vk]=v.split(':');if(mk==='night'){selNV=vk;LSs('rlmNightVar',vk)}else{VSEL[mk]=vk;LSs('rlmMapVar',JSON.stringify(VSEL))}return draw()}
  if(v==='go')return launch(selK,selM,selN);

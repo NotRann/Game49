@@ -19,7 +19,8 @@ Handlers: `frontend/pcm_hq.js` (sections, secondary row, PLAY), `frontend/pcm_la
 | menu row 2 | มินิเกม | `mini` | hub:mini |
 | menu row 2 | ทุกโหมด | `modes` | hub:battle |
 | menu row 2 | แพตช์โน้ต | `notes` | arena: 📋 Patch Notes | 📋 แพตช์โน้ต |
-| PLAY | Quick Match | `qm` | overlay:operations > QUICK MATCH |
+| PLAY | Quick Match | `qm` | first-person arena (since v3.47) |
+| PLAY | Legacy Mode | `legacy` | overlay:operations > LEGACY MODE |
 | PLAY | Operation 49 | `cp` | overlay:operations > OPERATION 49 |
 | PLAY | Loadout | `arsenal` | arena: 🎖️ ปฏิบัติการ 49 | ปฏิบัติการ 49 |
 | PLAY | Realism: Breach | `breach` | overlay:breach |
@@ -87,7 +88,8 @@ Handlers: `frontend/pcm_hq.js` (sections, secondary row, PLAY), `frontend/pcm_la
 | menu row 2 | การ์ดสะสม 49 | `cards` | overlay:cards |
 | menu row 2 | ของฉัน · เควสต์ | `mine` | hub:battle |
 | menu row 2 | แพตช์โน้ต | `notes` | arena: 📋 Patch Notes | 📋 แพตช์โน้ต |
-| PLAY | Quick Match | `qm` | overlay:operations > QUICK MATCH |
+| PLAY | Quick Match | `qm` | first-person arena (since v3.47) |
+| PLAY | Legacy Mode | `legacy` | overlay:operations > LEGACY MODE |
 | PLAY | Operation 49 | `cp` | overlay:operations > OPERATION 49 |
 | PLAY | ชุดลงสนาม | `arsenal` | arena: 🎖️ ปฏิบัติการ 49 | ปฏิบัติการ 49 |
 | PLAY | Realism: Breach | `breach` | overlay:breach |

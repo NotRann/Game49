@@ -9,7 +9,7 @@ def page(b,w,h,init='',t=False):
     pg=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t).new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:160]));pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1.2');"+init);pg.goto('http://localhost:8797/index.html?v=v12');pg.wait_for_selector('#pcmHQ.ui',timeout=25000);pg.wait_for_timeout(1200);return pg
 def go(pg,md):
     if md=='realism':
-        pg.evaluate("PCM.launcher.launch('realism','qm');0");pg.wait_for_selector('#oph .o-maps')
+        pg.evaluate("PCM.launcher.launch('realism','legacy');0");pg.wait_for_selector('#oph .o-maps')
         for v in ('m:tdm','n:2','mp:yard','go'): pg.evaluate("v=>document.querySelector(`#oph [data-v=\"${v}\"]`).click()",v);pg.wait_for_timeout(150)
     else: pg.evaluate("PCM.launcher.launch('brawl','hub');0");pg.wait_for_timeout(900);pg.evaluate("BR_N=1;brPick([])")
     pg.wait_for_selector('.csel');pg.wait_for_timeout(500)

@@ -3,7 +3,7 @@
 ```
 MAIN MENU
 ├─ 01 PLAY                      everything that is played
-│   ├─ REALISM                  Quick Match · Operation 49 · ชุดลงสนาม · Breach
+│   ├─ REALISM (BETA)           Quick Match (first person) · Legacy Mode · Operation 49 · ชุดลงสนาม · Breach
 │   ├─ BRAWL                    Brawl hub (Skirmish · Team 2v2/3v3 · Survival · Daily · Tournament · Boss Rush) · Smash 49 · Tactical Brawl
 │   ├─ CAMPAIGN                 Story (Q1–Q5, Q6, recap) · Q6
 │   └─ MORE MODES               การ์ด · กลยุทธ์ (continue · card battles · Commander · Attack on Thos · BETA) · มินิเกม

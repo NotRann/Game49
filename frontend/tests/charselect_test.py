@@ -9,7 +9,7 @@ def page(b,w=1366,h=768,t=False,init=''):
     pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1');"+init);pg.goto('http://localhost:8797/index.html?v=ct');pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.wait_for_timeout(400);return pg
 def enter(pg,md,mode='tdm',size=None):
     if md=='realism':
-        pg.evaluate("PCM.launcher.launch('realism','qm');0");pg.wait_for_selector('#oph .o-maps')
+        pg.evaluate("PCM.launcher.launch('realism','legacy');0");pg.wait_for_selector('#oph .o-maps')
         for v in ['m:'+mode]+(['n:%d'%size] if size else [])+['go']: pg.evaluate("v=>document.querySelector(`#oph [data-v=\"${v}\"]`).click()",v);pg.wait_for_timeout(150)
     else: pg.evaluate("PCM.launcher.launch('brawl','hub');0");pg.wait_for_timeout(900);pg.evaluate("n=>{BR_N=n;brPick([])}",size or 1)
     pg.wait_for_selector('.csel');pg.wait_for_timeout(400)

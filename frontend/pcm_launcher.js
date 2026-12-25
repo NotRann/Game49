@@ -12,7 +12,7 @@ const engines=PCM.engines={
   if(!d||!d.id||!d.displayName||!Array.isArray(d.actions)||!d.actions.length||d.actions.some(a=>typeof a.run!=='function'))throw new Error('engine definition incomplete: '+(d&&d.id));
   if(REG.some(e=>e.id===d.id))throw new Error('engine already registered: '+d.id);
   REG.push(Object.assign({capabilities:[],featured:[],accent:'#f2a93b',tagline:'',description:'',art:'',available:()=>({ok:true}),summary:()=>({})},d));return d.id},
- list:()=>REG.slice(),get:id=>REG.find(e=>e.id===id)};
+ /* what PLAY shows */ list:()=>REG.filter(e=>!e.hidden),get:id=>REG.find(e=>e.id===id)};
 
 /* ---------- lifecycle ---------- */
 const L={state:'idle',cur:null,t0:0,seen:false,miss:0,timer:0,hooks:{out:()=>Promise.resolve(),back:()=>{},error:()=>{},cover:()=>{}},mo:null,gt:0};
@@ -66,19 +66,24 @@ const launcher=PCM.launcher={
 const G=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
 const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++){const k='m'+(i<10?'0':'')+i;if(m[k]&&m[k].done)n++}return n};
 
+/* the first-person arena: REALISM's Quick Match, and the button of the Operations screen */
+PCM.openArena=()=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
+  import(new URL('arsenal/arena.js?v=50',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
+
 /* REALISM — launches through Operations (OPHUB), which owns loadout, rewards and the realism.html iframe contract.
    The Phaser runtime is not offered: it is non-production until the parity/real-device criteria in REALISM_PHASER_MIGRATION_REPORT.md are met. */
-engines.register({id:'realism',displayName:'REALISM',accent:'#9db39c',art:'img/menu/op_tdm.jpg',
- tagline:'Tactical military combat',description:'ปฏิบัติการสมจริง กระสุนจำกัด ระบบแพทย์ อุปกรณ์ยุทธวิธี ที่กำบังพังได้ และแผนที่กลางคืนพร้อม NVG',
+engines.register({id:'realism',displayName:'REALISM',tape:'BETA',accent:'#9db39c',art:'img/menu/op_tdm.jpg',
+ tagline:'Tactical military combat',description:'Quick Match เป็นมุมมองบุคคลที่หนึ่ง วิ่ง สไลด์ ปีน และแต่งปืนเองได้ ส่วนโหมดมุมบนแบบเดิมอยู่ใน Legacy Mode',
  capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
  featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','10 สนาม · ฝน ฝุ่น ไฟไหม้ กลางคืน + NVG','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
  entryPoint:'realism.html?v=36',
- briefing:[{k:'MODES',v:'8 · TDM FFA S&D DOM HP KC GG LS'},{k:'MAPS',v:'10 สนาม · 41 สภาพสนาม'},{k:'SECRET',v:'ทางลับพังได้ทุกสนาม · สังเกตรอยต่อบนผนัง'},{k:'RUNTIME',v:'Legacy canvas (production) · Phaser = ทดสอบเท่านั้น'}],
+ briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'},{k:'LEGACY',v:'มุมบน · 8 โหมด · 10 สนาม · 41 สภาพสนาม'}],
  async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
  summary:()=>{const o=S.safe(()=>OPS.state(),null);return o?{line:'Rank '+OPS.rankOf(o.xp||0).r}:{}},
  actions:[
-  {id:'qm',label:'Quick Match',sub:'เลือกโหมด · แผนที่ · แล้วลงสนาม',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
+  {id:'qm',label:'Quick Match',sub:'บุคคลที่หนึ่ง · เลือกโหมด สนาม ปืน',run:()=>PCM.openArena()},
+  {id:'legacy',label:'Legacy Mode',sub:'Quick Match แบบเดิม · มุมบน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
   {id:'cp',label:'Operation 49',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
   {id:'arsenal',label:'ชุดลงสนาม',sub:'เพิร์ก · อุปกรณ์ · คาโม ของแต่ละคน',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
   {id:'breach',label:'Realism: Breach',sub:'เคลียร์อาคารหลายชั้น',run:()=>{if(!window.BXU)throw new Error('BXU');BXU.open()}}]});
@@ -96,15 +101,14 @@ engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/
   {id:'smash',label:'Smash 49',sub:'ตีให้กระเด็นตกขอบ',run:()=>{if(!window.SM)throw new Error('SM');S.safe(()=>NH.brawl());SM.open()}},
   {id:'tact',label:'Tactical Brawl',sub:'สั่งแผน PUSH / HOLD / FLANK',run:()=>{if(!window.TB)throw new Error('TB');S.safe(()=>NH.brawl());TB.open()}}]});
 
-/* ARENA FPS — first person, loaded on demand; offline against computer players */
-engines.register({id:'arenafps',displayName:'ARENA FPS',accent:'#ff8a3d',art:'img/menu/op_ffa.jpg',
+/* ARENA FPS — first person, loaded on demand; offline against computer players. It has no card of its own any more (REALISM > Quick Match opens it); the entry stays so that it can be started by name */
+engines.register({id:'arenafps',hidden:true,displayName:'ARENA FPS',accent:'#ff8a3d',art:'img/menu/op_ffa.jpg',
  tagline:'Fast first-person arena',description:'ยิงมุมมองบุคคลที่หนึ่ง วิ่งเร็ว สไลด์ กระโดดต่อเนื่อง ใช้ปืนและชิ้นส่วนจาก Gunsmith',
  capabilities:['first person','10 arenas','8 modes','computer players'],featured:['Free For All · Team Deathmatch','Domination · Hardpoint · Search & Destroy','Kill Confirmed · Gun Game','Parkour จับเวลา','10 สนาม'],
  entryPoint:'arsenal/arena.js',
  briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'}],
  available:()=>window.GSM&&window.OPS?{ok:true}:{ok:false,reason:'ระบบอาวุธยังโหลดไม่เสร็จ'},
- actions:[{id:'play',label:'ลงสนาม',sub:'เลือกโหมด · สนาม · ปืน',run:()=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
-  import(new URL('arsenal/arena.js?v=49',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())}}]});
+ actions:[{id:'play',label:'ลงสนาม',sub:'เลือกโหมด · สนาม · ปืน',run:()=>PCM.openArena()}]});
 
 /* CAMPAIGN — Story hub (in-page) and Q6 (separate page, full navigation; progress stays in its own save) */
 engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',

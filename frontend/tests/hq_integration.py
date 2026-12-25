@@ -41,7 +41,7 @@ with sync_playwright() as p:
     pg.keyboard.press('ArrowDown'); pg.keyboard.press('ArrowDown'); check('ArrowDown moves selection', pg.evaluate("PCM.hq.state().sel") == 2)
     pg.keyboard.press('ArrowUp'); check('ArrowUp moves selection', pg.evaluate("PCM.hq.state().sel") == 1)
     pg.keyboard.press('ArrowUp'); pg.keyboard.press('Enter'); pg.wait_for_timeout(500); check('Enter opens PLAY', pg.evaluate("PCM.hq.state().view") == 'play')
-    check('PLAY lists registry engines', pg.evaluate("[...document.querySelectorAll('.pc')].map(c=>c.dataset.e)") == ['realism','brawl','arenafps','campaign','more'])
+    check('PLAY lists registry engines', pg.evaluate("[...document.querySelectorAll('.pc')].map(c=>c.dataset.e)") == ['realism','brawl','campaign','more'])
     pg.keyboard.press('Escape'); check('Esc closes PLAY', pg.evaluate("PCM.hq.state().view") == 'menu')
     before = snap(pg)
     # ---------- C. launches + return ----------
@@ -50,7 +50,7 @@ with sync_playwright() as p:
             if pg.evaluate("document.getElementById('arena').hidden"): break
             pg.evaluate("document.getElementById('arX').click()"); pg.wait_for_timeout(250)
     # Realism (Operations quick match)
-    pg.evaluate("PCM.launcher.launch('realism','qm')"); pg.wait_for_function("document.getElementById('oph')", timeout=6000)
+    pg.evaluate("PCM.launcher.launch('realism','legacy')"); pg.wait_for_function("document.getElementById('oph')", timeout=6000)
     check('realism: Operations quick-match opens', pg.evaluate("!!document.querySelector('#oph [data-v^=\"m:\"]')"))
     check('realism: HQ hidden while engine active', pg.evaluate("!PCM.hq.state().visible && PCM.launcher.state==='active'"))
     check('realism: Night Operations map offered in Quick Match', pg.evaluate("!!document.querySelector('#oph [data-v=\"mp:night\"]')"))
@@ -91,7 +91,7 @@ with sync_playwright() as p:
     try: wait_hq(pg, True, 6000); check('cards (TCG): close → HQ', True)
     except Exception: check('cards (TCG): close → HQ', False, 'tcg close selector not found; closing via dispatch'); pg.evaluate("dispatchEvent(new Event('tcgclose'));document.body.classList.remove('tcg-open');document.getElementById('tcg')&&document.getElementById('tcg').classList.remove('on')"); wait_hq(pg, True, 6000)
     # ---------- D. failure handling ----------
-    pg.evaluate("window.__O=window.OPHUB;window.OPHUB=undefined"); res = pg.evaluate("PCM.launcher.launch('realism','qm').then(r=>r.reason)")
+    pg.evaluate("window.__O=window.OPHUB;window.OPHUB=undefined"); res = pg.evaluate("PCM.launcher.launch('realism','legacy').then(r=>r.reason)")
     pg.wait_for_timeout(500); check('missing engine entry → graceful (unavailable)', res == 'unavailable' and pg.evaluate("PCM.hq.state().visible && !!document.querySelector('.hq-err')"), res)
     pg.evaluate("window.OPHUB=window.__O;0")
     res = pg.evaluate("PCM.launcher.handoff('boom','B',()=>{throw new Error('x')}).then(r=>r.reason)"); pg.wait_for_timeout(700)
