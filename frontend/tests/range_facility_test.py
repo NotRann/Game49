@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 U=(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8797')+'/index.html?v=pg';n=bad=0
 def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:900],flush=True)
-INIT="localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');localStorage.setItem('pcmArsLast','ar|Colt M4A1');Element.prototype.requestPointerLock=()=>Promise.resolve();"
+INIT="if(!localStorage.pcmGsJam)localStorage.setItem('pcmGsJam','off');localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9');localStorage.setItem('pcmArsLast','ar|Colt M4A1');Element.prototype.requestPointerLock=()=>Promise.resolve();"
 # g49_shared is written by the old game on a timer and has nothing to do with weapons
 # the page's own loop is replaced by hand-made steps of 1/60 s
 STEP="""window.pgHalt=()=>{window.__raf=window.__raf||window.requestAnimationFrame;window.requestAnimationFrame=()=>0};window.R9=()=>PCM.range._G();window.ACT=(...a)=>PCM.range._act(...a);window.run9=(n,f)=>{for(let i=0;i<n&&R9();i++){f&&f(R9().A,i);R9().A.step(1/60)}};window.K9=(c,d)=>document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c==='Tab'?'Tab':c,bubbles:true,cancelable:true}));

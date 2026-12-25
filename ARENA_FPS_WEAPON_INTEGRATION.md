@@ -18,23 +18,9 @@ Every primary and secondary of the shared catalogue can be used with its own mod
 | me | 43 | 60–60 | 0–0 | 0–0 | 0–0 | 1.18–1.18 | 0–0 |
 
 
-* 200 health since v3.25; the damage column above is from v3.23. Hits needed since v3.29.2, inside the full damage range (rifles and launchers checked by `arsenal/tools/arena_damage_check.mjs`):
-
-| Group | Head | Above the waist | Below |
-|---|---|---|---|
-| Sniper rifles (31) | 1 | 1 | 2 |
-| Anti-materiel rifles (12) | 1 | 1 | 1 |
-| Marksman, semi-automatic (VSS 4 to the body) | 2 | 3 | 3 |
-| Marksman, 440 rounds a minute and more | 3 (Ruger 10-22: 4) | 4 (Type 63, Ruger 10-22: 5) | same |
-| Marksman, bolt and lever action | 1 | 2 | 2 |
-| Kar98k, FT300 | 1 | 1 | 2 |
-| Pump, lever and break action shotguns | one shot with 7 or 8 of the 8 pellets, close up only | | |
-| Single shot pistols | 1 | 1 | 2 |
-| Launchers and HE / Drill under the barrel, straight on | 1 | 1 | 1 |
-
+* The damage column above is from v3.23. Since v3.31 every gun has its own damage by distance: `balance.js`, tables in ARENA_FPS_BALANCE.md.
 * The blast of a launcher has two or three steps by distance, per launcher (`rings` in `gear.js`). Thrown equipment keeps its smooth curve. The smoke round does not kill.
-* Assault, battle, sub-machine and light machine guns and ordinary pistols are unchanged. Melee 110. Spread and aiming: ARENA_FPS_AIMING.md. Headshot ×1.6 (sniper ×2, shotgun ×1.25). Shotguns fire 8 pellets; the number is per pellet.
-* Damage falls off with distance to a floor per class. Snipers do not lose damage.
+* Melee 110.
 * Reload is 72 % of the catalogue time. Gunsmith parts still change reload, recoil, sight and magazine.
 * Launchers can be chosen as a secondary weapon since v3.26 (ARENA_FPS_EQUIPMENT.md). Platform conversions are reached through "แต่งปืน".
 * Weapon malfunctions are always off in this mode.

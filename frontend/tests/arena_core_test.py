@@ -66,6 +66,10 @@ with sync_playwright() as p:
     pg=go(1000,640,False,{'fta':1});start(pg)
     r=pg.evaluate("""()=>{const A=A9(),o={},n0=A.bag().n;A.press(true,1);A.step(1/60);o.at0=[A.range.aim()<.5,A.bag().n===n0];let i=0;while(A.bag().n===n0&&i++<90)A.step(1/60);o.aim=A.range.aim();o.f=i;A.press(false,1);for(let i=0;i<60;i++)A.step(1/60);o.down=A.range.aim();const n1=A.bag().n;A.press(true,0);A.step(1/60);A.step(1/60);A.press(false,0);o.hip=[A.bag().n<n1,A.range.aim()<.2];return o}""")
     ck('fire that aims: the sight comes up first at its own speed, then the shot; switched off it fires from the hip at once',r['at0']==[True,True] and r['aim']>.9 and r['f']>4 and r['down']<.1 and r['hip']==[True,True],r);pg.c9.close()
+    # ---- damage by distance and rhythm in the hands
+    pg=go(1000,640,False);r=pg.evaluate("document.querySelector('.af-cols').innerText");ck('menu shows damage by distance of both guns',r.count('ไกลกว่า')>=2 and 'ดาเมจตามระยะ' in r,r[-300:]);start(pg)
+    r=pg.evaluate("""()=>{const A=A9(),out={};for(const id of ['sn|Barrett M82','sg|Saiga-12','hg|Deagle (MW19)','mk|SKS','ar|AK-47']){const i=id[0]==='h'?1:0;A.setGuns(i?'ar|Colt M4A1':id,i?id:'hg|Glock 17');DIE();for(let k=0;k<200;k++)A.step(1/60);if(i)A.swap(1);for(let k=0;k<90;k++)A.step(1/60);A.ads(true);for(let k=0;k<60;k++)A.step(1/60);const n0=A.bag().n;let c=0;for(let k=0;k<60;k++){A.trigger(true);A.step(1/120);A.trigger(id==='ar|AK-47');A.step(1/120);if(A.bag().n<n0-c)c=n0-A.bag().n}A.trigger(false);A.ads(false);out[id]=[c,A.me.gun]}return out}""")
+    ck('one second of the fastest possible tapping: big semi-automatics keep their own rhythm',all(r[k][1]==k for k in r) and r['sn|Barrett M82'][0]<=2 and 3<=r['sg|Saiga-12'][0]<=4 and 3<=r['hg|Deagle (MW19)'][0]<=4 and 5<=r['mk|SKS'][0]<=6 and 9<=r['ar|AK-47'][0]<=10,r);pg.c9.close()
     # ---- 8 phone
     for w,h in((844,390),(667,375)):
         pg=go(w,h,True);start(pg);pg.evaluate("PCM.arenafps._paint()")

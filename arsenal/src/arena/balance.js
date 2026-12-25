@@ -1,0 +1,44 @@
+/* balance.js — damage of every weapon in ARENA FPS and the firing range, in steps by distance, for 200 health. REALISM is not touched.
+   How it works: every kind of weapon has a time it should need to kill at four distances (GOAL). For each single gun this time is moved a little: up when it is easy to use (big magazine, small spread, little climb, quick to the eye, long reach, quick reload), down when it is hard to use or when the catalogue gives it more punch.
+   Then the gun's own real rhythm (bursts with their pause, bolts, pumps, triggers that need the finger again) says how many hits fit into that time, and the damage follows from the hits. So a slow gun hits harder and a fast one softer, and both take about as long.
+   The distances of the steps come from the reach of the gun in the catalogue, so they differ from gun to gun. */
+import { handling, CLASS, HP } from './gunplay.js';
+const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ln = Math.log, S = (s) => new Set(s.split('|'));
+/* worked by hand, as their models are */
+const HANDMK = S('Mosin–Nagant|Oris 8.6|Mauser Kar98k|Remington 700|SA-B 50|Q Mini Fix|FT300|Obrez|Mosin AA9130|Marlin Model 336|MK2 Carbine'), SEMISN = S('Signal .50|GM6 Lynx|Barrett M82|Barrett XM109|Longbow|Carrack .300|Shadow SK|Dragunov (BO6)|Dragunov (MW19)|Mjolnir ASR');
+const PUMP = S('M10 Breacher|Mossberg 590M|Mossberg 500|Remington 870|Mossberg 590|Ithaca 37|Remington 870 MCS|VLK Rogue|Kel-Tec KSG|KS-23M|Serbu Super-Shorty|Ithaca Stakeout|Remington 870 DM|.410 Ironhide|SSG-410'), TWIN = S('Warlord|DP-12|Echo 12'), BREAK = S('Akita|Citori 725 (MWII)|Citori 725 (MW19)|Stevens DB|Beretta DT11'), AUTOSG = S('USAS-12|Riveter|MX Guardian|AA-12');
+/* seconds from the first to the last hit: near, middle, far, beyond */
+export const GOAL = { smg: [.42, .56, .8, 1.05], ar: [.5, .56, .7, .86], br: [.42, .46, .53, .64], lmg: [.47, .51, .57, .68], mk: [.36, .36, .4, .54], tb: [.44, .46, .52, .7], hg: [.7, .86, 1.15, 1.5], au: [.6, .8, 1.15, 1.5], mg: [.62, .76, 1, 1.3] };
+/* what is ordinary for a class: damage, rounds a minute, magazine, reload, reach */
+const MEAN = { smg: [26, 830, 32, 1.95, 16], ar: [30, 720, 31, 2.3, 32], br: [40, 560, 21, 2.6, 40], lmg: [31.5, 690, 90, 3.6, 41], mk: [54, 350, 15, 2.3, 48], hg: [30, 360, 12, 1.7, 15] };
+/* the rhythm of a gun: { t(k): when hit k (0 = first) lands if nothing misses, si: shortest time between two pulls of the trigger } */
+export function rhythm(w) {
+  const [n, , c, sub, , rpm, mag] = w, iv = 60 / Math.max(20, rpm), semi = (si) => ({ si, t: (k) => k * si }), hand = (() => { const d = cl(iv * .8, .38, 1.15) + .03; return { si: 0, t: (k) => k * d, man: 1 }; })(), burst = (b, m, p) => ({ si: 0, b, t: (k) => Math.floor(k / b) * ((b - 1) * m + p) + (k % b) * m });
+  if (c === 'sn') return SEMISN.has(n) ? semi(sub === 'am' ? 1 : .68) : hand; if (c === 'mk') return HANDMK.has(n) ? hand : sub === 'tb' ? burst(3, 60 / Math.max(500, rpm), .22) : semi(cl(iv, .16, .22));
+  if (c === 'sg') return TWIN.has(n) ? { si: .26, t: (k) => Math.floor(k / 2) * (.26 + cl(120 / rpm - .25, .4, .75)) + (k % 2) * .26 } : PUMP.has(n) ? hand : BREAK.has(n) ? semi(.24) : AUTOSG.has(n) ? { si: 0, t: (k) => k * iv } : semi(cl(iv * .7, .26, .34));
+  if (c === 'hg') return sub === 'au' ? { si: .16, t: (k) => k * iv } : semi(mag <= 1 ? .2 : sub === 'mg' ? cl(iv, .19, .33) : .18); if (sub === 'bu') return burst(3, 60 / Math.max(500, rpm), .22); if (sub === 'hb') return burst(2, 60 / 1800, .22);
+  return { si: 0, t: (k) => k * iv };
+}
+const r1 = (x) => Math.round(x * 10) / 10, r5 = (x) => Math.round(x * 2) / 2;
+/* steps: [up to metres, damage, factor above the waist]; the last one has no end. head: factor for the head */
+export function balance(w) {
+  const [n, , c, sub, d, rpm, mag, reach, rl] = w, R = reach * 1.05, Y = rhythm(w), out = (steps, head, x) => ({ steps, head, si: Y.si, rng: steps[0][0], every: Y.t(1), man: !!Y.man, ...x });
+  if (c === 'me') return out([[2.6, 110, 1], [1e9, 110, 1]], 1.6); if (c === 'ln') return out([[1e9, HP, 1]], 1);
+  /* one shot above the waist inside the reach of the gun, two further away. Anti-materiel: anywhere, then above the waist */
+  if (c === 'sn') { const D = r1(cl(d * 1.4, 130, 185)), k = r5(R * (SEMISN.has(n) ? .46 : .74)); return sub === 'am' ? out([[r5(R * .46), r1(cl(d * 1.9, 202, 260)), 1], [r5(R * .8), 139, 1.45], [1e9, 125, 1]], 2) : out([[k, D, 1.55], [r5(k * 1.5), D, 1.2], [1e9, 110, 1]], 2); }
+  if (c === 'mk' && (rpm < 120 || mag <= 1)) return out([[r5(cl(R * .8, 24, 46)), r1(cl(d * 1.3, 132, 150)), 1.55], [r5(cl(R * 1.4, 44, 80)), 118, 1], [1e9, 101, 1]], 2);
+  if (c === 'mk' && Y.man) return out([[r5(R * .62), r1(cl(d * 2.1, 108, 130)), 1], [r5(R * 1.15), 101, 1], [1e9, 70, 1]], 2);
+  if (c === 'hg' && mag <= 1) return out([[r5(cl(R * .7, 8, 18)), r1(cl(d * 1.6, 132, 155)), 1.55], [r5(cl(R * 1.3, 16, 30)), 105, 1], [1e9, 70, 1]], 2);
+  if (c === 'sg') { /* a pellet, eight in a shell. Pump: a full pattern kills. Two barrels: the second shot is quick, the pattern dies early. Self-loading: two shells */
+    const slow = rpm <= 75, k = cl(R * .66, 3.8, 8.5) * (slow ? 1.18 : 1), D = PUMP.has(n) ? (slow ? 33.5 : cl(d / 5, 25.5, 29)) : BREAK.has(n) || TWIN.has(n) ? 26 : AUTOSG.has(n) ? 18.5 : cl(d / 6.6, 19, 22); return out([[r5(k), r1(D), 1], [r5(k * 1.8), r1(D * .62), 1], [r5(k * 3.2), r1(D * .34), 1], [1e9, r1(D * .16), 1]], 1.25); }
+  const kind = c === 'mk' ? (sub === 'tb' ? 'tb' : 'mk') : c === 'hg' ? (sub === 'au' ? 'au' : sub === 'mg' ? 'mg' : 'hg') : c, G = GOAL[kind], M = MEAN[c], K = CLASS[c], H = handling(w, {}, {});
+  /* how easy it is, how hard it hits */
+  const easy = .45 * ln(mag / M[2]) - .55 * ln(H.base / K.base) - .45 * ln(H.inc / K.inc) - .55 * ln(H.t / K.t) - .3 * ln(rl / M[3]) + .5 * ln(reach / M[4]), punch = ln(d * rpm / (M[0] * M[1])), q = (1 + .12 * Math.tanh(easy)) * (1 - .1 * Math.tanh(punch * 1.4)), u = cl((d / M[0] - .8) / .5, 0, 1);
+  const D = [cl(R * .62, 6, 34), cl(R * 1.05, 11, 58), cl(R * 1.6, 17, 85), 1e9], low = c === 'mk' ? 3 : c === 'hg' ? 3 : 4; let last = low, top = 999; const steps = D.map((to, i) => { /* hits are whole numbers: a gun that ends up a little too quick for its step gets a shorter one, a slow one a longer */ let k = last, b = 9; for (let h = last; h <= 14; h++) { const e = Math.abs(Y.t(h - 1) - G[i] * q); if (e < b - 1e-9) { b = e; k = h; } } last = k; const lo = HP / k, hi = HP / (k - 1); let v = Math.ceil((lo + (hi - lo) * (.03 + .5 * u)) * 10) / 10; if (v >= top) v = Math.max(lo, top - .1); top = v; const up = kind === 'mk' ? 1.2 : 1; /* marksman rifles: the count holds for hits above the waist, lower down it takes one more */ return [to > 1e8 ? to : r5(to * cl(Y.t(k - 1) / (G[i] * q), .82, 1.2)), Math.ceil(v / up * 10) / 10, up]; });
+  /* steps that need the same number of hits are one step */
+  const S9 = steps.filter((s, i) => i === steps.length - 1 || Math.ceil(HP / (s[1] * s[2]) - 1e-9) !== Math.ceil(HP / (steps[i + 1][1] * s[2]) - 1e-9)); return out(S9, c === 'mk' && kind === 'mk' ? 2.25 : 1.6, { rng: steps[1][0], q });
+}
+/* what a hit does at a distance: [damage, factor above the waist] */
+export const at = (G, D) => { for (const s of G.steps) if (D <= s[0]) return s; return G.steps[G.steps.length - 1]; };
+/* seconds and hits to kill at a distance, trunk only (or the head), nothing missed. Shotguns: share of the pellets that hit */
+export function ttk(w, D, o = {}) { const G = o.G || balance(w), s = at(G, D), v = s[1] * (o.head ? G.head : o.legs ? 1 : s[2]) * (w[2] === 'sg' ? Math.max(1, Math.round(8 * (o.share || 1))) : 1), k = Math.ceil(HP / v - 1e-9); return { hits: k, t: rhythm(w).t(k - 1), dmg: v }; }
