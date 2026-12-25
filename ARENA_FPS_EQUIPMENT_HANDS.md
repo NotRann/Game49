@@ -1,0 +1,52 @@
+# Hands and equipment (v3.29)
+
+`arsenal/src/throws.js` holds one entry per item: grip, how it is held up, how it is drawn back, let go and followed through, and what the right hand does. `range.js` plays it with the hands, joints and springs that reloads use. Fingers close on the real surface of each model.
+
+| Item | Right hand | Left hand |
+|---|---|---|
+| M67 | hooks the ring, pulls it aside | overhand |
+| M26 | pinches the ring, turns and pulls down | from the side, rolled wrist |
+| Semtex | tears the red cord up | pushed, open palm |
+| Impact | twists off the red cap | short snap |
+| Thermite | pulls the ring up and back | heavy, stiff arm |
+| Molotov | brings a lighter to the rag | high lob |
+| C4 | carries the other side, thumb over the switch | both hands push it away |
+| C4 remote | stays on the gun | squeezes the remote |
+| Proximity | carries the other side, turns the plate | both hands set it down |
+| Throwing knife | stays on the gun | blade between the fingers, flick across |
+| M84 | hooks the ring, fast and level | high and quick |
+| Concussion | pinches the ring, pulls down | low, wide |
+| M18 | hooks the ring | shaken, then a high arc |
+| Smoke Screen | tears the yellow strip aside | low, palm up |
+| Gas | turns and pulls the ring | long arm |
+| Decoy | presses the top | underhand |
+| Noisemaker | pulls out the aerial | flat push |
+| Snapshot | presses the button | spun out of the wrist |
+| Sensor | presses the dome | flat backhand, palm down |
+| EMP | turns the top a quarter | lob |
+| Jammer | carries the other side, aerials rise | both hands set it down |
+
+Not changed: when an item is armed, when it leaves the hand (0.70, 0.82 or 0.95 s), speed, damage, number carried. The gun fires again no sooner than before.
+
+Small differences each time: where it is held, how far it is drawn back, the follow-through. Never the time or the place of release. Reduced motion switches them off.
+
+## Interruptions
+
+| When | What happens |
+|---|---|
+| Change gun, fire or take another item before it is armed | put back, nothing used |
+| Change gun after it is armed | thrown first, then the gun changes |
+| Fire after it is armed | the gun waits |
+| Death | nothing stays in the hand |
+
+## Tests
+
+`equip_hands_test.py`, 13 checks: right hand under 1.2 cm from the part it works, one release each at the old moment, hands under 9 cm per 1/120 s, interruptions, 25 quick changes leave nothing behind.
+
+## Known limits
+
+- No placeholders: every item has its own entry. Several share the same kind of right-hand action.
+- Checked in still pictures by the author. Nobody has judged the movement on a real device.
+- The EMP is partly hidden by the right hand while it is turned.
+- The spoon of a grenade is heard but not seen flying off.
+- Computer players still use one simple throwing pose.

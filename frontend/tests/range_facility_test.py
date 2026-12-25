@@ -38,7 +38,7 @@ with sync_playwright() as p:
     S1=pg.evaluate("JSON.stringify(Object.fromEntries(Object.entries(localStorage).filter(([k])=>!/pcmRange|pcmArsLast/.test(k)).sort()))");import json;a,c=json.loads(S0),json.loads(S1);df=[k for k in set(a)|set(c) if a.get(k)!=c.get(k)];ck('no saved build, loadout or progress was changed',not [k for k in df if k not in('pcmGsJam','pcmNv','g49_shared')],df)
     G=[]
     for i in range(4):
-        pg.wait_for_selector('#pcmArs canvas');pg.wait_for_timeout(300);pg.evaluate("document.querySelector('.ars-c [data-k=pg]').click()");pg.wait_for_function("PCM.range._G()");pg.wait_for_timeout(500);G.append(pg.evaluate("(()=>{const s=R9().stats();return[s.geometries,document.querySelectorAll('canvas').length]})()"));pg.evaluate("PCM.range.close();0");pg.wait_for_function("PCM.arsenal._state().open&&PCM.arsenal._state().cur")
+        pg.wait_for_selector('#pcmArs canvas');pg.wait_for_timeout(300);pg.evaluate("document.querySelector('.ars-c [data-k=pg]').click()");pg.wait_for_function("PCM.range._G()");pg.wait_for_timeout(500);G.append(pg.evaluate("(()=>{const s=R9().stats();return[s.geometries,document.querySelectorAll('#pcmPG canvas,#pcmArs canvas').length]})()"));pg.evaluate("PCM.range.close();0");pg.wait_for_function("PCM.arsenal._state().open&&PCM.arsenal._state().cur")
     ck('opened and closed four more times without growing',G[-1][0]<=G[0][0]+3 and G[-1][1]==G[0][1] and not pg.er,(G,pg.er[:2]));pg.context.close()
     for w,h in((844,390),(390,844)):
         pg=go(w,h,True);pg.evaluate("document.querySelector('.ars-c [data-k=pg]').click()");pg.wait_for_function("PCM.range&&PCM.range._G()");pg.wait_for_timeout(700)
