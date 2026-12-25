@@ -47,7 +47,7 @@ with sync_playwright() as p:
     for i in eq:
         pg.evaluate("id=>[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id).click()",i);pg.wait_for_function("i=>PCM.arsenal._state().gl.weapon===i",arg=i);r=pg.evaluate("[PCM.arsenal._state().gl.tris,document.querySelector('.ars-n.al').innerText.length,getComputedStyle(document.querySelector('.gs-go')).display]")
         if r[0]<150 or r[1]<80 or r[2]!='none':be.append((i,r))
-    ck('equipment: 20 items with a model and their numbers, no gun buttons',len(eq)==20 and not be,(len(eq),be));pg.evaluate("document.querySelector('[data-c=all]').click()");pg.evaluate("id=>[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id).click()",mi);pg.wait_for_timeout(300)
+    ck('equipment: 38 items with a model and their numbers, no gun buttons',len(eq)==38 and not be,(len(eq),be));pg.evaluate("document.querySelector('[data-c=all]').click()");pg.evaluate("id=>[...document.querySelectorAll('.ars-i')].find(x=>x.dataset.w===id).click()",mi);pg.wait_for_timeout(300)
     pg.keyboard.press('ArrowDown');ck('arrow keys step the list',pg.evaluate(ST)['cur']!=mi)
     ck('save data untouched',pg.evaluate("localStorage.getItem('g49ops')")==save)
     pg.keyboard.press('Escape');pg.wait_for_timeout(900);ck('Esc returns to the main menu, viewer destroyed',pg.evaluate("PCM.hq.state().visible&&PCM.hq.state().view==='menu'&&!document.querySelector('.ars-gl')"))

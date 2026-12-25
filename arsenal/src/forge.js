@@ -1,7 +1,7 @@
 /* forge.js — builds weapons from separate physical parts. Original geometry made for this game: no scans, no ripped or third-party models.
    Units are centimetres. +x = towards the muzzle, bore axis at y = 0, x = 0 at the front face of the receiver, z = sideways.
    A weapon is a specification (weapons.js); this file turns specification + fitted attachments into named parts and mounting sockets. */
-import { SKIN, kindOf, plan, inside } from './clear_mag.js'; import { extras } from './extras.js';
+import { gx, GX } from './gfx/gx.js'; import { SKIN, kindOf, plan, inside } from './clear_mag.js'; import { extras } from './extras.js';
 import { Group, Mesh, Shape, Path, ExtrudeGeometry, CylinderGeometry, TubeGeometry, CatmullRomCurve3, SphereGeometry, TorusGeometry, LatheGeometry, Vector2, Vector3, MeshStandardMaterial, MeshPhysicalMaterial, CanvasTexture, RepeatWrapping, SRGBColorSpace, Color, Object3D, Matrix4, BufferAttribute } from 'three';
 import { finish } from './finish.js';
 import { byId, zone, shade3, freeCamo } from './camo.js';
@@ -36,8 +36,8 @@ ${X ? X.dec : ''}vec2 occ(){ if (uAOn < .5) return vec2(1.); vec2 u = gl_FragCoo
 ` + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
  ${X ? X.body : ''}
  ${wear === 1 ? 'float wr = vWear * smoothstep(.36, .82, vn(vOP * .8) * .45 + vn(vOP * 3.1) * .3 + vn(vOP * 11.) * .25); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.27, .28, .29), wr * .62); metalnessFactor = mix(metalnessFactor, 1., wr); roughnessFactor = mix(roughnessFactor, .42, wr * .8);' : wear === 2 ? 'float wr = vWear * (.35 + .65 * vn(vOP * 2.1)); diffuseColor.rgb *= 1. + wr * .28; roughnessFactor *= 1. - wr * .16;' : ''} diffuseColor.rgb *= .94 + .12 * vn(vOP * .33);`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (X ? X.glow : '')).replace('#include <aomap_fragment>', `#include <aomap_fragment>
- { vec2 oc = occ(); float ao = mix(1., oc.x, uAOI); vec3 al = material.diffuseColor; vec3 mb = max(vec3(ao), ((ao * (2.0404 * al - .3324) - 4.7951 * al + .6417) * ao + 2.7552 * al + .6903) * ao); reflectedLight.indirectDiffuse *= mb; float nv = saturate(dot(normal, normalize(vViewPosition))), so = saturate(pow(nv + ao, exp2(-16. * material.roughness - 1.)) - 1. + ao); reflectedLight.indirectSpecular *= mix(1., so, .92); float cs = mix(1., oc.y, uKey); reflectedLight.directDiffuse *= cs; reflectedLight.directSpecular *= cs; }`); };
-  m.customProgramCacheKey = () => 'forge' + wear + (X ? X.key : ''); m.userData.wear = wear; m.userData.camo = camo || ''; return m;
+ { vec2 oc = occ(); float ao = mix(1., oc.x, uAOI); vec3 al = material.diffuseColor; vec3 mb = max(vec3(ao), ((ao * (2.0404 * al - .3324) - 4.7951 * al + .6417) * ao + 2.7552 * al + .6903) * ao); reflectedLight.indirectDiffuse *= mb; float nv = saturate(dot(normal, normalize(vViewPosition))), so = saturate(pow(nv + ao, exp2(-16. * material.roughness - 1.)) - 1. + ao); reflectedLight.indirectSpecular *= mix(1., so, .92); float cs = mix(1., oc.y, uKey); reflectedLight.directDiffuse *= cs; reflectedLight.directSpecular *= cs; }`); gx(sh, m); };
+  m.customProgramCacheKey = () => 'forge' + wear + (X ? X.key : '') + GX.key; m.userData.wear = wear; m.userData.camo = camo || ''; return m;
 }
 /* a copy that keeps the shader additions (highlights, two-sided hands) */
 export const dup = (m) => { const c = m.clone(); c.name = m.name; if (m.userData.wear != null) patch(c, m.userData.wear, m.userData.camo); return c; };
