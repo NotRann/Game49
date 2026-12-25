@@ -47,3 +47,42 @@ No person has played it, no real phone, Safari or Firefox; nobody has listened t
 
 ## 7. Not finished
 Nothing of the 14. Not built: a tablet screen for choosing strike places (the place is chosen by looking at it).
+
+
+## 26 more (v3.58), 40 in all
+Rules `streaks2.js`, shapes `streak_models.js`. All are PCM's own machines and names.
+
+| Reward | Kills | Score | What it does | Stopped by |
+|---|---|---|---|---|
+| Kite | 3 | 300 | Floats behind you and reports enemies it sees within 14 m. Easy to shoot down. | any gun |
+| Listening Post | 4 | 400 | Stands on the ground and hears footsteps within 16 m every 3 seconds. Creeping is not heard. | creeping, bullets, EMP |
+| High Watch | 8 | 1000 | Flies above the reach of guns and reports the whole map every 5 seconds. Radar jamming does not stop it. | active camo, locking launchers |
+| Plate Drop | 4 | 450 | Everybody on the team takes armour once. It carries 60% of the damage until 75 are used up. | shooting the box, explosives |
+| Skyguard | 5 | 550 | Fires 4 missiles at enemy machines in the air. Never at people. | bullets, EMP |
+| Hum Tower | 5 | 600 | Enemies it sees within 6.5 m are slowed and lose health slowly. Keeps people off a point. | shooting from afar, EMP |
+| Bulwark Gun | 8 | 1000 | A turret behind an armour plate. Fires only 110 degrees ahead. You can hide behind the shield. | going round, explosives, EMP |
+| Scout Cart | 3 | 300 | Drive it by its camera. Enemies the camera sees within 13 m are marked for the team. | any gun, EMP |
+| Cart Charge | 5 | 550 | Drive up and press fire to set it off. It goes off by itself when time is up. | shooting it first, EMP |
+| Stinger Drone | 5 | 600 | Flies along the paths to the nearest enemy and dives at them. Heard before it arrives. | shooting it down, EMP |
+| Bomb Kite | 6 | 750 | Fly it yourself, press fire to drop a bomb straight down. It has 4. | shooting it down, EMP |
+| Mule | 8 | 1050 | A tracked cart with a machine gun. You drive and fire. Slow but tough. You yourself stay where you are. | explosives, EMP, its owner |
+| Shepherd Drone | 7 | 900 | Floats over your head and fires at enemies it sees within 20 m. Gone when you die. | shooting it down, EMP |
+| Starlings | 10 | 1350 | Eight small drones go out one after another. Each is weak. | one bullet each, EMP, narrow places |
+| Scatter Strike | 6 | 750 | 14 small bombs scattered over an 11 m circle. Safe under a roof. | roofs, leaving the ring |
+| Gun Run | 6 | 700 | A line of fire 28 m long in the direction you face. Narrow but quick. | stepping aside, roofs |
+| Silent Run | 9 | 1200 | Enemies get no warning on the map. They hear it one second before the line of bombs. | listening, staying inside |
+| Lifter | 9 | 1250 | Drops one package, then hovers and holds the place with its gun. | launchers, Skyguard |
+| Night Owl | 9 | 1200 | Circles over you, marks enemies it sees and fires short accurate bursts. | launchers, Skyguard, roofs |
+| Door Gunner | 10 | 1400 | You aim and fire the gun of a helicopter. It overheats when held too long. | launchers, Skyguard, its owner |
+| Long Carpet | 12 | 1700 | A long warning of 3.4 seconds, then three rows of bombs 34 m long. | leaving the lanes, going inside |
+| Heavy Suit | 11 | 1500 | Armour that takes 650 damage. Slow steps, no slide, no sprint, no healing. | fire from many, headshots, launchers |
+| Hounds | 10 | 1350 | Two four-legged robots run enemies down and bite. | shooting them first, high places, EMP |
+| Hammerhead | 12 | 1800 | A slow walker with a gun and grenades. Very tough but turns slowly. | launchers, explosives, EMP, going behind |
+| Blackout | 11 | 1500 | Radar, crosshair and every machine of the enemy off for 12 seconds. Those in the air fall. | iron sights, plain guns |
+| Last Word | 25 | 5000 | Counts down 12 seconds. If you live, your side wins at once. | killing the caller in time |
+
+* Small maps: Silent Run, Lifter, Long Carpet and Hammerhead cannot be chosen, and blasts are a quarter smaller.
+* Last Word is off unless the player allows it in the rules of the match.
+* Eliminations by a reward give no progress toward the next one. Nothing can be steered after death.
+* Online play does not exist in ARENA FPS, so nothing was synchronised.
+* Checks: `node arsenal/tools/arena_streaks2_check.mjs`. The prices are a first guess: nobody has played with them.

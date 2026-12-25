@@ -26,7 +26,7 @@ export const MORE = {
 /* standing devices that a bullet or a blast can break, and those that need current */ export const DEV2 = ['aps', 'mbox', 'djam', 'motion', 'drone', 'radar'], EL2 = ['aps', 'djam', 'motion', 'drone', 'radar', 'shock'];
 export function devicesFor(M, h) {
   const { GEAR } = h, side = (b) => (M.M.solo ? 'p' + b.i : 't' + b.team), foe = (z, b) => !b.dead && M.foe(M.P[z.a], b), S9 = new Map(), mates = (a, b) => a === b || !M.foe(a, b), eyes = (b) => [b.x, b.y + (b.cr > .5 ? .8 : 1.4), b.z];
-  /* what a side has on its map from ground sensors: { i: { x, z, t, T } } */ const blip = (s, b, T, j = 0) => { let m = S9.get(s); if (!m) S9.set(s, m = {}); const q = () => (j ? (M.rnd() * 2 - 1) * j : 0); m[b.i] = { x: b.x + q(), z: b.z + q(), yaw: null, t: T, T }; }; M.dblips = (b) => S9.get(side(b)) || null;
+  /* what a side has on its map from ground sensors: { i: { x, z, t, T } } */ const blip = (s, b, T, j = 0) => { let m = S9.get(s); if (!m) S9.set(s, m = {}); const q = () => (j ? (M.rnd() * 2 - 1) * j : 0); m[b.i] = { x: b.x + q(), z: b.z + q(), yaw: null, t: T, T }; }; M.dblips = (b) => S9.get(side(b)) || null; M.skBlip = (s, b, T, j) => blip(s, b, T, j);
   /* a jammer of the other side reaches this place */ const hush = (x, z, a) => M.zones.some((q) => q.k === 'jam' && q.t < q.T && M.foe(M.P[q.a], a) && hyp(q.x - x, q.z - z) < q.R);
   M.camoOff = (b) => { if (b.camo > 0) { b.camo = 0; M.say('camo', { i: b.i, o: 0 }); } };
   /* how far a hidden player can be told from the wall behind him */ M.camoFar = (p) => (p.camo > 0 ? (hyp(p.vx, p.vz) > 4 ? 13 : 7) : 1e9);

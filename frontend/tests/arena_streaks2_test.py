@@ -1,0 +1,20 @@
+"""The newer rewards in the real page: chosen in the menu, seen, steered with the keys, left again; each one drawn without an error. Emulated Chromium. arena_streaks2_test.py [http://localhost:8798]"""
+import sys
+from playwright.sync_api import sync_playwright
+U=(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8798')+'/index.html';n=bad=0
+def ck(t,ok,x=''):
+    global n,bad;n+=1;bad+=not ok;print('ok  ' if ok else 'FAIL',t,'' if ok else x,flush=True)
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    for w,h,t in ((1100,620,False),(844,390,True)):
+        pg=b.new_context(viewport={'width':w,'height':h},service_workers='block',has_touch=t,is_mobile=t).new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:250]));pg.set_default_timeout(120000);pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')")
+        pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go')
+        r=pg.evaluate("""()=>{const o={};document.querySelector('[data-mp=dustline]').click();const L=()=>[...document.querySelectorAll('[data-skp]')];o.n=L().length;o.last=L().some(e=>e.dataset.skp==='last');o.ic=L().every(e=>e.querySelector('svg path').getAttribute('d').length>10&&e.innerText.includes('หยุดได้ด้วย'));for(const k of ['scout','mule','hounds'])document.querySelector(`[data-skp=${k}]`).click();o.on=[...document.querySelectorAll('[data-skp].on')].map(e=>e.dataset.skp).sort().join();o.w=document.documentElement.scrollWidth<=innerWidth+1;return o}""")
+        ck(('phone' if t else 'PC')+': 39 rewards to choose from with picture and counter, Last Word hidden, three kept',r['n']==39 and not r['last'] and r['ic'] and r['on']=='hounds,mule,scout' and r['w'],r)
+        pg.evaluate("()=>{document.querySelector('.af-go').click();window.requestAnimationFrame=()=>0;window.A9=PCM.arenafps._state().G.A;A9.M.think=()=>{};A9.M.skAim=()=>false;A9.M.cd=0;window.S9=n=>{for(let i=0;i<n;i++)A9.step(1/60)};S9(30)}")
+        if not t:
+            r=pg.evaluate("""()=>{const M=A9.M,me=A9.me,K=(c,d)=>document.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c,bubbles:true}));me.sk.x=['mule'];const o={};A9.streak(3);S9(20);o.mark=!!A9.mark;for(let i=0;i<12&&!(A9.mark&&A9.mark.ok);i++){A9.look(-160,i?0:60,.0033);S9(6)}A9.press(true);A9.press(false);o.m2=A9.mark&&[A9.mark.ok,A9.mark.why];S9(20);const e=M.ents.find(q=>q.k==='mule');o.ents=M.ents.map(q=>q.k).join();o.ctl=me.ctl===e&&!!e;if(!e)return o;const x=[e.x,e.z];K('KeyW',1);S9(90);K('KeyW',0);o.d=Math.hypot(e.x-x[0],e.z-x[1]);const y=e.yaw;A9.look(200,0,.01);S9(2);o.t=Math.abs(e.yaw-y);PCM.arenafps._paint();o.hud=document.querySelector('.hu-ct').innerText;let n=0;const s=M.say;M.say=(k,x)=>{if(k==='skfire')n++;s.call(M,k,x)};A9.press(true);S9(40);A9.press(false);o.f=n;A9.streak(0);S9(2);o.out=!me.ctl;return o}""")
+            ck('a gun cart: placed, driven with W, turned, fired, left with the key; the screen says what to do',r.get('mark') and r.get('ctl') and r.get('d',0)>.8 and r['t']>.1 and 'Mule' in r['hud'] and r['f']>3 and r['out'],r)
+        r=pg.evaluate("""()=>{const M=A9.M,me=A9.me,bad=[],calls=[];const K=PCM.arenafps._state();for(const k of ['kite','post','watch','plates','skyg','humt','bulw','scout','boomc','sting','bombk','shep','starl','scat','gunr','silent','lifter','owl','doorg','carpet','suit','hounds','hammer','black']){try{me.hp=150;me.dead=0;M.ents=[];M.strikes=[];me.ctl=null;me.sk.x=[k];const p=[me.x+Math.cos(me.yaw)*2,me.y,me.z+Math.sin(me.yaw)*2],w=M.skUse(me,3,p);if(w)bad.push([k,w]);S9(150);A9.draw();PCM.arenafps._paint();if(me.ctl)A9.streak(0)}catch(e){bad.push([k,String(e.stack).slice(0,200)])}}return bad}""");ck('every one used and drawn without an error',not r and not pg.er,[r,pg.er]);pg.context.close()
+    b.close()
+print(f'{n} checks {bad} failed');sys.exit(bad>0)
