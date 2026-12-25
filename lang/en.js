@@ -3964,4 +3964,7 @@ PCM_LANG.add([["เอนจินไม่ตอบสนอง","The engine is
 ["ขวา #%","Right #%"],
 ["ซ้าย #%","Left #%"],
 [" # นัด"," # rounds"],
-["# / # นัด","# / # rounds"]]);
+["# / # นัด","# / # rounds"],
+["ต้องล็อกเป้าก่อน","Lock on first"],
+["เล็งค้างที่ศัตรูหรือเครื่องจักรจนขึ้นว่าล็อกแล้ว","Keep aiming at an enemy or machine until it says Locked"],
+["เล็งค้างที่หุ่นคนจนขึ้นว่าล็อกแล้ว","Keep aiming at a dummy until it says Locked"]]);
