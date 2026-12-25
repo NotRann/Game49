@@ -77,3 +77,13 @@ Keys: G lethal, E tactical, hold to keep it in the hand, B launcher under the ba
 
 ## Not made
 Breaching charge, trophy system, tactical insertion and deployable cover are not in the game. There is no underbarrel reload and no throwing movement of the bots.
+
+## Shooting equipment that lies about (v3.32)
+
+Every lethal except the throwing knife can be set off by a bullet once it has come to rest or sticks to something: C4, proximity mine, Semtex, thermite, and a grenade that has stopped rolling. An explosion also sets off the ones within three quarters of its radius and in sight, one after another.
+
+- Whoever sets it off owns the explosion: it hurts that player's enemies and the kill is theirs. Their own things can be shot too.
+- A team-mate's equipment is left alone (unless friends can hurt each other in that mode).
+- Walls stop the bullet. The throwing knife is not part of it. Computer players do not aim at equipment on purpose; a stray bullet of theirs counts.
+- Tactical devices (sensor, decoy, noisemaker, jammer) and tactical grenades lying about break instead: a spark, no explosion and no further effect. Smoke, gas and fire that are already out stay.
+- Check: `node arsenal/tools/arena_laid_check.mjs`.
