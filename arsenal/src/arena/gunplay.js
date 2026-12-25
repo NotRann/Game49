@@ -1,7 +1,7 @@
 /* gunplay.js — how accurate a gun is at this moment. Used by the player, by the computer players and by the crosshair, so that all three always agree.
    Angles are half angles of a cone, in radians. Everything starts from the shared catalogue: class, sub class, damage, rate, range, magazine and reload of the gun, and the parts that are fitted. REALISM is not touched.
    Spread (where bullets can land) is worked out here. Recoil (what gun and camera do) stays in range.js. */
-import { tune } from './parts.js';
+import { tune } from './parts.js'; import { own } from './aim.js';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (t) => t * t * (3 - 2 * t);
 /* health of a player. The fixed damage of grenades, launchers, blades, blows and machines was written down for 200: hpk() turns it into the health of today, rounded up, so that the number of hits stays what it was */
 export const HP = 150, HPK = HP / 200, hpk = (v) => Math.ceil(v * HPK - 1e-9);
@@ -34,7 +34,7 @@ export const parts = (w, att) => { const T = tune(w, att); return { h: T.k('hip'
 export function handling(w, att) {
   const c = w[2], K = CLASS[c] || CLASS.ar, S = (SUB[c] || {})[w[3]] || {}, O = OWN[c + '|' + w[0]] || {}, P = parts(w, att), [mD, mR, mG] = K.m, D = cl(w[4] / mD, .5, 1.8), R = cl((w[5] || mR) / mR, .4, 1.8), G = cl(w[7] / mG, .5, 1.8), L = cl((w[6] || 1) / ({ hg: 14, smg: 34, ar: 32, br: 22, lmg: 80, mk: 12, sn: 6, sg: 7 }[c] || 5), .3, 3);
   /* a longer barrel (more range) is clumsier from the hip and tighter through the sight; power makes it climb; at a high rate each single shot adds less but there are more of them; a big magazine is weight */
-  const h = (S.h || 1) * (O.h || 1) * P.h * Math.pow(G, .22) * Math.pow(D, .12), i = (S.i || 1) * (O.i || 1) * P.i * Math.pow(D, .55) * Math.pow(R, -.35), base = K.base * h, t = K.t * (S.t || 1) * (O.t || 1) * P.t * Math.pow(G, .18) * Math.pow(L, .07);
+  const h = (S.h || 1) * (O.h || 1) * P.h * Math.pow(G, .22) * Math.pow(D, .12), i = (S.i || 1) * (O.i || 1) * P.i * Math.pow(D, .55) * Math.pow(R, -.35), base = K.base * h, t = K.t * (S.t || 1) * (O.t || 1) * P.t * Math.pow(G, .18) * Math.pow(L, .07) * (1 + .045 * own(c + '|' + w[0]));
   return { base, first: K.first, min: base * K.min, max: base * cl(K.max * Math.pow(D, .1) * Math.pow(R, .15), 1.3, 3.2), inc: cl(K.inc * i, .015, .8), rec: K.rec * Math.pow(P.i, -.4) * Math.pow(D, -.15), wait: K.wait + 60 / (w[5] || mR) * .6, mv: K.mv * (S.v || 1) * (O.v || 1), air: K.air, cr: K.cr, ads: K.ads * Math.pow(G, -.4) * Math.pow(P.i, .5), adsUp: K.adsUp * i, t: cl(t, .1, .62), pat: K.pat ? K.pat * (S.p || 1) * (O.p || 1) * Math.pow(G, -.35) * Math.pow(P.i, .3) * P.T.k('pat') : 0, sm: P.T.k('stab'), stf: P.T.k('stf'), lock: P.T.k('lock'), own: !!OWN[c + '|' + w[0]] };
 }
 /* b: body with vx, vz, on, cr, heat (0…1, grown by firing) and shotT (time of the last shot); e: how far the sight has really come up, 0…1 as drawn */

@@ -1,120 +1,448 @@
-# ARENA FPS — aiming, spread, bots and aim help (v3.25)
+# ARENA FPS: aiming times and the price of parts (v3.59)
 
-Code: `arsenal/src/arena/gunplay.js` (numbers and rules), `sim.js` (bots, shots), `play.js` (player), `arsenal/arena.js` (crosshair, touch), `range.js` (aiming time). Only this mode uses it. REALISM, Brawl and the firing range are unchanged.
+Rules: `arsenal/src/arena/aim.js` (times), `gunplay.js` `handling().t` (base), `parts.js` (what every part changes). Checks: `node arsenal/tools/arena_aim_check.mjs` (numbers), `frontend/tests/arena_aim_test.py` (the hands in a real match against the numbers shown). ARENA FPS and its firing range only.
 
-## Health
-Everybody has 200 health instead of 100, so a fight takes longer. Since v3.29.2 the classes that lost their job through this have their own damage, `role()` in `gunplay.js` (see ARENA_FPS_WEAPON_INTEGRATION.md). Melee needs two hits.
+* The base time comes from class, sub class, length, magazine, the gun itself and its parts. A character of its own of at most 4.5 % separates guns that are alike on paper. That last bit is a design choice, not a measurement of a real gun.
+* From a run, tactical sprint, a slide, a dive or another gun it takes longer, by class and gun. Parts that change readiness after a run change these too.
+* Fire after tactical sprint used to be 170 ms for every gun. It now goes from about 120 (pistols) to 265 ms (launchers, machine guns).
+* Walking while aiming used to be 62 % of walking for every gun. It now goes from about 44 % to 79 %, and parts that make a gun slower to raise slow it a little.
+* The time to aim used in the game is the one on the screen. Measured in the page within 20 ms (30 ms after a swap).
+* Bots have no hands to raise: their reaction and settling times were not changed.
+* Bullet speed is not listed because most guns hit at once in this mode; only launchers and rockets fly.
+* Swapping guns has no draw animation in this mode yet. The extra time after a swap is the only cost.
 
-## Where a bullet can go
-The next shot lands inside a cone. The cone is worked out by one function, `cone()`, for the player, for the bots and for the crosshair.
+Milliseconds, without parts:
 
-* From the hip: the gun's own base, times 0.72–0.9 for the first shot after a rest, plus what firing has built up (never more than the gun's maximum), plus moving and jumping, less when crouched.
-* **Sustained fire** builds up a share from 0 to 1. It grows with every shot by the gun's own amount, more slowly the higher it is, and recovers at the gun's own rate after a short wait.
-* **Bringing the sight up**: the cone goes from hip to aimed in step with the sight as it is drawn, not with the button. Letting go half way opens it again from where it is. What firing has built up is kept.
-* Recoil (what gun and camera do) is separate and was not changed.
-* Shotguns: the whole pattern goes somewhere inside a small cone, the pellets lie in a pattern of the gun's own size, which narrows by 18 % when aimed.
-
-## Numbers per class (half angles in degrees, factory configuration)
-
-| Class | Guns | Hip | Widest | Growth per shot | Recovery /s | Moving | Aimed | Aim time s | Pattern |
+| Weapon | Up | From run | From tac sprint | After slide | After dive | After swap | Down | Fire after tac sprint | Walk aimed |
 |---|---|---|---|---|---|---|---|---|---|
-| Pistols | 45 | 0.95–2.09 | 2.46–5.52 | 11 %–78 % | 2.3–2.8 | 30 %–30 % | 0.12–0.18 | 0.12–0.21 | — |
-| Submachine guns | 70 | 1.00–2.01 | 2.35–4.75 | 4 %–11 % | 2.0–2.2 | 10 %–18 % | 0.18–0.24 | 0.11–0.19 | — |
-| Assault rifles | 83 | 1.28–2.24 | 3.13–5.18 | 5 %–14 % | 1.8–1.8 | 26 %–37 % | 0.09–0.12 | 0.17–0.26 | — |
-| Battle rifles | 12 | 2.05–2.40 | 4.94–5.87 | 13 %–19 % | 1.6–1.7 | 40 %–40 % | 0.08–0.09 | 0.24–0.25 | — |
-| Machine guns | 50 | 1.74–3.13 | 3.29–6.47 | 3 %–9 % | 1.0–1.1 | 50 %–83 % | 0.11–0.14 | 0.24–0.40 | — |
-| Marksman rifles | 48 | 2.12–3.53 | 4.18–7.05 | 8 %–50 % | 1.6–1.9 | 50 %–50 % | 0.05–0.06 | 0.23–0.30 | — |
-| Sniper rifles | 43 | 4.71–7.45 | 7.51–11.91 | 31 %–73 % | 1.2–1.2 | 55 %–77 % | 0.02–0.03 | 0.38–0.57 | — |
-| Shotguns | 37 | 0.59–0.72 | 1.52–2.08 | 12 %–60 % | 1.6–1.7 | 40 %–40 % | 0.24–0.30 | 0.19–0.25 | 2.55–3.65 |
-| Launchers | 12 | 1.11–1.37 | 1.65–1.98 | 38 %–60 % | 0.9–1.0 | 60 %–60 % | 0.09–0.12 | 0.26–0.42 | — |
-
-Every gun gets its own numbers from its catalogue data: sub class, damage, rate, range, magazine. 399 of 400 come out different. **49 guns** also have a hand-set correction:
-
-| Gun | Correction | Why |
-|---|---|---|
-| HK MP5A3 | hip ×0.86, growth ×0.8 | closed bolt, soft recoil |
-| FN P90 (MWII) | hip ×0.84, growth ×0.78, moving ×0.7 | short, weight over the hand |
-| FN P90 (MW19) | hip ×0.84, growth ×0.78, moving ×0.7 | short, weight over the hand |
-| Vector (MWII) | hip ×0.92, growth ×0.72 | recoil led downwards |
-| Vector (MW19) | hip ×0.92, growth ×0.72 | recoil led downwards |
-| IMI Uzi (MWIII) | hip ×1.05, growth ×0.92, aim time ×1.05 | heavy open bolt |
-| IMI Uzi (MW19) | hip ×1.05, growth ×0.92, aim time ×1.05 | heavy open bolt |
-| Ingram MAC-10 | hip ×1.3, growth ×1.25, aim time ×0.85 | tiny, very fast |
-| Bizon (MWII) | growth ×0.84 | weight of the helical magazine under the barrel |
-| Bizon (MW19) | growth ×0.84 | weight of the helical magazine under the barrel |
-| PPSh-41 | hip ×1.06, growth ×0.86 | fast but heavy, muzzle brake |
-| HK UMP45 | hip ×0.98, growth ×1.08 | slow, .45 |
-| AK-47 | hip ×1.06, growth ×1.18 | 7.62x39, muzzle climbs |
-| AK-74N | growth ×0.84 | muzzle brake |
-| AN-94 (MWIII) | growth ×0.78 | two shots before the recoil is felt |
-| AN-94 (MW19) | growth ×0.78 | two shots before the recoil is felt |
-| Colt M4A1 | hip ×0.95, aim time ×0.92 | short barrel |
-| M16A4 | hip ×1.08, growth ×0.9, aim time ×1.08 | long barrel |
-| Steyr AUG A3 | hip ×0.88, moving ×0.85 | bullpup with front grip |
-| HK G36 | growth ×0.92 | soft gas system |
-| HK HK416 | growth ×0.95 | heavier barrel |
-| FAMAS F1 | hip ×0.96, growth ×1.12 | very fast |
-| STG44 | hip ×1.02, growth ×0.85, aim time ×1.12 | slow and heavy |
-| AS Val | hip ×0.86, growth ×0.96 | short, subsonic |
-| M14 | hip ×1.12, growth ×1.35 | full power rifle, high stock |
-| FN FAL | hip ×1.08, growth ×1.2 | full power, long |
-| FN SCAR-H | hip ×0.96, growth ×0.95 | heavy bolt carrier |
-| M60 | hip ×1.05, growth ×0.85 | slow and heavy |
-| MG 42 | hip ×1.12, growth ×1.35 | 1,200 rounds a minute |
-| PKM | hip ×0.95 | light for a belt gun |
-| RPK | hip ×0.82, growth ×1.1, aim time ×0.86 | a long AK |
-| Deagle (MW19) | hip ×1.28, growth ×1.6, aim time ×1.2 | two kilograms, .50 |
-| Deagle (MWII) | hip ×1.28, growth ×1.6, aim time ×1.2 | two kilograms, .50 |
-| Glock 17 | hip ×0.94, growth ×0.9 | low bore |
-| Glock 18 | hip ×1.15, growth ×1.05 | automatic |
-| Colt M1911A1 | hip ×0.98, growth ×1.12 | .45, crisp trigger |
-| FN Five-seveN | hip ×0.92, growth ×0.74 | light round |
-| Makarov PM (MW19) | hip ×1.06, aim time ×0.9 | small, short sight line |
-| Python (MW19) | hip ×1.05, growth ×1.25 | heavy revolver |
-| Remington 870 | pattern ×0.97 | long barrel |
-| SPAS-12 (MWIII) | aim time ×1.12, pattern ×0.94 | long and heavy |
-| Saiga-12 | growth ×0.9, pattern ×1.05 | box magazine |
-| AA-12 | growth ×0.55, pattern ×1.12 | recoil system, open bolt |
-| KS-23M | growth ×1.6, pattern ×0.86 | four gauge |
-| Barrett M82 | hip ×1.1, aim time ×1.12 | fourteen kilograms |
-| AI AWM | aim time ×1.04 | long and heavy |
-| Mauser Kar98k | hip ×0.92, aim time ×0.9 | short rifle |
-| SKS | hip ×0.86, growth ×0.9, aim time ×0.92 | short, light round |
-| Mosin–Nagant | hip ×1.08, aim time ×1.08 | long rifle |
-
-All other guns use the class numbers changed by their own catalogue data. The corrections are judgement, not measurements.
-
-## Parts
-Existing part values are used, no new ones were made. Lasers count for the hip. Barrels, stocks, grips and foregrips count partly for the hip and for growth. Muzzle devices count for growth. Weight, magnification and big magazines count for aiming time. A sight does nothing for the hip.
-
-## Aim help (touch only)
-| Setting | Value |
-|---|---|
-| Distance | 42 m |
-| Angle | 9.7° from the middle |
-| Works within | 2° around the body |
-| Slows the view by | up to 42 % × strength |
-| Follows the target's movement | up to 50 % × strength |
-| Gentle turn | at most 18°/s × strength |
-| Another target must be | 1.5 × better |
-| From the hip / aimed | 75 % / 100 % |
-
-It works only while a thumb turns the view or the player walks, only on enemies in plain sight, checks for targets ten times a second, and is off as soon as a key or mouse is used. The player chooses off, light, normal or strong.
-
-## Bots
-They no longer aim at where the target is. They follow a picture that is 0.15–0.3 s old, start with an error that shrinks, keep a wandering error that grows with distance, movement of both sides and their own fire, react after a time that varies, and fire through the same cone as the player. They pause when the gun gets away from them.
-
-Hits with an M4A1 against a player walking sideways (24 runs each, before → now):
-
-| Distance | Easy | Normal | Hard |
-|---|---|---|---|
-| 8 m | 20 → 7 % | 33 → 18 % | 58 → 37 % |
-| 18 m | 6 → 8 % | 15 → 15 % | 32 → 30 % |
-| 32 m | 2 → 4 % | 8 → 7 % | 14 → 13 % |
-
-Close up they hit much less, far away about as often as before; with 200 health and slower reactions a kill takes two to three times as long at every distance.
-
-## Checked
-`arena_fps_test.py`: cone, growth, recovery, walking, crouching, aiming step by step, letting go half way, crosshair equal to the cone, every gun, parts, aim help (moving target, two targets, wall, no thumb, switched off). Aiming was also looked at in four still pictures with one gun.
-
-**Not checked:** a real phone, how the help feels, balance between people. Supported machine guns (bipod) do not exist in this mode.
+| ar FN F2000 Tactical | 207 | 260 | 309 | 250 | 332 | 237 | 159 | 169 | 62% |
+| ar FAMAS Valorisé | 212 | 264 | 296 | 256 | 327 | 245 | 167 | 166 | 62% |
+| ar TR-76 Geist | 207 | 252 | 312 | 258 | 325 | 242 | 163 | 176 | 63% |
+| ar SIG SG 550 | 205 | 252 | 306 | 258 | 317 | 235 | 172 | 172 | 64% |
+| ar OTs-14 Groza | 210 | 257 | 294 | 254 | 344 | 242 | 173 | 177 | 64% |
+| ar QBZ-95 | 209 | 251 | 303 | 254 | 342 | 240 | 160 | 170 | 62% |
+| ar FAMAS F1 | 201 | 241 | 298 | 243 | 311 | 230 | 160 | 165 | 63% |
+| ar ShAK-12 | 202 | 252 | 306 | 249 | 321 | 236 | 164 | 175 | 61% |
+| ar IWI Tavor CTAR-21 | 214 | 266 | 323 | 258 | 340 | 249 | 166 | 165 | 64% |
+| ar Hyeon Burst | 219 | 267 | 308 | 275 | 335 | 248 | 169 | 179 | 64% |
+| ar DS20 Mirage | 210 | 250 | 310 | 262 | 312 | 237 | 176 | 170 | 64% |
+| ar ArmaLite AR-18 | 207 | 253 | 314 | 255 | 336 | 243 | 165 | 164 | 63% |
+| ar M16A3 | 214 | 255 | 301 | 259 | 321 | 243 | 164 | 173 | 62% |
+| ar FAMAS G2 FELIN | 220 | 267 | 324 | 266 | 351 | 248 | 179 | 173 | 62% |
+| ar AN-94 (MW19) | 225 | 278 | 317 | 273 | 370 | 263 | 186 | 177 | 62% |
+| ar Axion | 204 | 245 | 288 | 259 | 303 | 232 | 168 | 177 | 63% |
+| ar Cronen Osprey | 193 | 234 | 275 | 247 | 288 | 224 | 153 | 177 | 65% |
+| ar SIG MCX (BO7) | 193 | 241 | 280 | 239 | 284 | 225 | 161 | 160 | 65% |
+| ar MXR-17 | 184 | 226 | 265 | 229 | 284 | 209 | 153 | 166 | 62% |
+| ar Peacekeeper Mk1 | 192 | 228 | 294 | 240 | 292 | 220 | 158 | 173 | 63% |
+| ar EGRT-17 | 195 | 236 | 292 | 241 | 314 | 225 | 155 | 160 | 63% |
+| ar Maddox RFB | 198 | 245 | 282 | 251 | 317 | 227 | 156 | 164 | 62% |
+| ar X9 Maverick | 198 | 248 | 293 | 240 | 317 | 226 | 166 | 170 | 62% |
+| ar MK35 ISR | 200 | 250 | 298 | 254 | 317 | 229 | 160 | 169 | 64% |
+| ar TKB-022PM | 204 | 246 | 310 | 247 | 307 | 238 | 157 | 175 | 62% |
+| ar AN-94 (MWIII) | 194 | 241 | 282 | 248 | 307 | 222 | 156 | 164 | 63% |
+| ar HK G36 | 199 | 244 | 290 | 242 | 323 | 232 | 156 | 178 | 62% |
+| ar QBZ-97 | 200 | 247 | 294 | 240 | 325 | 229 | 159 | 161 | 61% |
+| ar Remington ACR | 200 | 237 | 294 | 243 | 299 | 227 | 161 | 176 | 64% |
+| ar BAL-27 | 207 | 259 | 303 | 249 | 315 | 240 | 167 | 178 | 64% |
+| ar M4A1 Block III | 193 | 242 | 271 | 237 | 313 | 222 | 151 | 176 | 63% |
+| ar FN SCAR-L | 193 | 242 | 272 | 233 | 294 | 221 | 149 | 180 | 62% |
+| ar HK HK93A2 / HK33 | 200 | 248 | 299 | 246 | 309 | 234 | 156 | 165 | 62% |
+| ar Steyr AUG A3 | 204 | 242 | 294 | 260 | 323 | 230 | 154 | 167 | 61% |
+| ar AAC Honey Badger | 191 | 229 | 293 | 235 | 289 | 220 | 152 | 169 | 64% |
+| ar B&T APC556 | 208 | 261 | 297 | 256 | 343 | 237 | 170 | 162 | 62% |
+| ar SIG MCX (MWII) | 193 | 232 | 275 | 245 | 316 | 220 | 163 | 160 | 63% |
+| ar Colt Model 723 | 190 | 225 | 272 | 232 | 309 | 219 | 159 | 173 | 62% |
+| ar HK HK433 | 196 | 245 | 284 | 238 | 289 | 229 | 155 | 163 | 61% |
+| ar Colt M4A1 | 175 | 217 | 262 | 213 | 260 | 198 | 136 | 163 | 63% |
+| ar SIG MCX (MW19) | 203 | 254 | 304 | 245 | 323 | 231 | 172 | 164 | 62% |
+| ar IWI Galil ACE | 188 | 228 | 270 | 237 | 308 | 219 | 141 | 177 | 62% |
+| ar SIG SG 551 | 207 | 251 | 301 | 258 | 340 | 240 | 172 | 175 | 64% |
+| ar VX Compact | 179 | 217 | 250 | 229 | 276 | 207 | 140 | 176 | 64% |
+| ar AK-105 | 177 | 221 | 267 | 223 | 287 | 201 | 146 | 180 | 61% |
+| ar AKS-74U | 176 | 212 | 268 | 222 | 285 | 200 | 144 | 161 | 61% |
+| ar HS Produkt VHS-K2 | 177 | 215 | 264 | 221 | 291 | 204 | 143 | 166 | 62% |
+| ar M13C | 190 | 235 | 269 | 232 | 293 | 217 | 157 | 180 | 61% |
+| ar CETME Model L | 188 | 228 | 267 | 237 | 283 | 213 | 158 | 170 | 62% |
+| ar AS Val | 174 | 210 | 251 | 211 | 257 | 198 | 134 | 171 | 61% |
+| ar Han 86 | 244 | 299 | 353 | 303 | 389 | 285 | 186 | 173 | 64% |
+| sg Warlord | 238 | 285 | 321 | 278 | 364 | 272 | 200 | 151 | 67% |
+| ar AK-12K | 241 | 294 | 363 | 292 | 384 | 272 | 187 | 160 | 64% |
+| ar AK-74N | 226 | 271 | 324 | 279 | 358 | 257 | 186 | 180 | 62% |
+| ar FG 42 | 226 | 269 | 343 | 279 | 351 | 262 | 184 | 160 | 61% |
+| ar CZ 805 BREN A2 | 237 | 292 | 358 | 287 | 361 | 278 | 191 | 167 | 64% |
+| ar STG44 | 264 | 330 | 374 | 328 | 406 | 302 | 205 | 161 | 62% |
+| ar AK-103 | 232 | 289 | 352 | 281 | 343 | 266 | 192 | 173 | 62% |
+| ar Galil ACE | 239 | 293 | 340 | 298 | 384 | 271 | 197 | 175 | 64% |
+| ar FN FAL | 223 | 278 | 324 | 269 | 355 | 254 | 168 | 177 | 61% |
+| ar FN SCAR-H | 228 | 271 | 340 | 287 | 361 | 257 | 184 | 165 | 61% |
+| ar AK-47 | 245 | 304 | 347 | 309 | 368 | 284 | 192 | 169 | 63% |
+| br SIG MCX-SPEAR | 236 | 287 | 360 | 310 | 381 | 278 | 199 | 199 | 55% |
+| br Patriot XMR | 241 | 298 | 375 | 309 | 381 | 280 | 197 | 188 | 57% |
+| br ACR .450 | 233 | 293 | 337 | 302 | 392 | 276 | 203 | 179 | 57% |
+| br CZ BREN 2 BR | 251 | 324 | 379 | 332 | 406 | 295 | 202 | 189 | 56% |
+| br Beretta ARX200 | 235 | 295 | 346 | 307 | 392 | 275 | 184 | 187 | 57% |
+| br HCAR | 243 | 303 | 357 | 320 | 410 | 282 | 198 | 181 | 57% |
+| br HK HK91A2 | 250 | 306 | 382 | 315 | 401 | 299 | 208 | 190 | 59% |
+| br M14 | 243 | 309 | 389 | 301 | 405 | 285 | 201 | 184 | 57% |
+| br FN SCAR-H | 236 | 292 | 342 | 306 | 367 | 277 | 206 | 198 | 58% |
+| br FTAC Recon | 232 | 281 | 354 | 307 | 355 | 272 | 192 | 186 | 57% |
+| br Cronen Squall | 241 | 309 | 365 | 318 | 395 | 288 | 200 | 190 | 57% |
+| smg PPSh-41 | 179 | 210 | 240 | 210 | 254 | 201 | 138 | 148 | 71% |
+| smg Wz. 55 Striga | 175 | 207 | 241 | 200 | 265 | 191 | 141 | 146 | 73% |
+| smg CMMG Four Six | 178 | 212 | 233 | 210 | 266 | 195 | 135 | 146 | 74% |
+| smg Bizon (MWII) | 194 | 225 | 257 | 223 | 279 | 216 | 146 | 151 | 73% |
+| smg Bizon (BOCW) | 195 | 233 | 267 | 230 | 286 | 214 | 142 | 150 | 74% |
+| smg Bizon (MW19) | 185 | 220 | 254 | 210 | 274 | 205 | 136 | 140 | 73% |
+| smg Dravec 45 | 159 | 184 | 218 | 186 | 230 | 179 | 120 | 144 | 72% |
+| smg Ryden 45K | 165 | 190 | 229 | 195 | 238 | 181 | 130 | 137 | 72% |
+| smg REV-46 | 162 | 191 | 213 | 191 | 231 | 180 | 126 | 145 | 74% |
+| smg Sturmwolf 45 | 157 | 181 | 218 | 181 | 243 | 173 | 113 | 140 | 71% |
+| smg HK UMP45 | 149 | 176 | 197 | 170 | 220 | 165 | 111 | 140 | 71% |
+| smg Beretta PMX | 157 | 182 | 208 | 180 | 225 | 174 | 126 | 143 | 74% |
+| smg B&T APC45 | 160 | 187 | 219 | 190 | 225 | 176 | 126 | 143 | 74% |
+| smg Lachmann Shroud | 159 | 187 | 219 | 188 | 232 | 178 | 120 | 150 | 70% |
+| smg Milano 821 | 163 | 193 | 220 | 186 | 232 | 179 | 121 | 141 | 73% |
+| smg KSP 45 | 160 | 186 | 212 | 188 | 246 | 180 | 126 | 148 | 72% |
+| smg LWRC SMG-45 | 157 | 180 | 211 | 186 | 224 | 173 | 123 | 146 | 72% |
+| smg Gremlin | 127 | 151 | 172 | 147 | 185 | 142 | 102 | 144 | 74% |
+| smg Kogot-7 | 128 | 151 | 177 | 149 | 196 | 142 | 100 | 142 | 71% |
+| smg Kel-Tec P50 | 134 | 154 | 184 | 158 | 189 | 149 | 98 | 143 | 72% |
+| smg Vector (MWII) | 124 | 146 | 166 | 145 | 182 | 138 | 91 | 152 | 73% |
+| smg Ingram MAC-10 | 105 | 121 | 143 | 121 | 161 | 117 | 82 | 138 | 71% |
+| smg OTs-9 | 138 | 160 | 187 | 157 | 202 | 154 | 101 | 136 | 71% |
+| smg LAPA SM Modelo 3 | 129 | 154 | 171 | 149 | 185 | 143 | 101 | 150 | 73% |
+| smg Intratec TEC-9 | 136 | 162 | 179 | 161 | 211 | 152 | 98 | 143 | 71% |
+| smg IMI Uzi (MW19) | 141 | 167 | 199 | 165 | 207 | 156 | 107 | 153 | 73% |
+| smg Vector (MW19) | 125 | 145 | 171 | 146 | 184 | 137 | 93 | 147 | 73% |
+| smg ISO Nightshade | 156 | 183 | 218 | 184 | 242 | 172 | 113 | 152 | 70% |
+| smg MPC-25 | 163 | 194 | 228 | 186 | 243 | 180 | 123 | 152 | 71% |
+| smg Razor 9mm | 157 | 183 | 218 | 180 | 237 | 172 | 119 | 148 | 72% |
+| smg RK-9 | 166 | 190 | 227 | 190 | 234 | 186 | 121 | 137 | 71% |
+| smg HK MP5 (BO6) | 164 | 187 | 223 | 192 | 242 | 185 | 131 | 141 | 74% |
+| smg IWI Uzi Pro | 158 | 187 | 218 | 186 | 244 | 177 | 125 | 141 | 71% |
+| smg CMMG MkG | 161 | 187 | 211 | 189 | 236 | 179 | 119 | 140 | 74% |
+| smg IMI Uzi (MWIII) | 166 | 192 | 219 | 191 | 233 | 182 | 131 | 148 | 71% |
+| smg CZ EVO 3 (MWIII) | 159 | 187 | 223 | 183 | 238 | 174 | 119 | 142 | 73% |
+| smg HK UMP9 | 152 | 176 | 200 | 172 | 236 | 169 | 118 | 148 | 72% |
+| smg Tavor 9mm | 151 | 176 | 211 | 176 | 229 | 168 | 118 | 137 | 74% |
+| smg MX9 | 157 | 183 | 214 | 185 | 242 | 174 | 112 | 144 | 73% |
+| smg HK MP7 (MWII) | 162 | 188 | 217 | 186 | 241 | 179 | 117 | 150 | 70% |
+| smg HK MP5 (MWII) | 158 | 188 | 218 | 180 | 238 | 179 | 123 | 137 | 73% |
+| smg AR-57 | 166 | 190 | 220 | 189 | 254 | 183 | 121 | 149 | 72% |
+| smg SIG Sauer MPX | 156 | 187 | 208 | 181 | 230 | 173 | 112 | 150 | 73% |
+| smg ISO 9mm | 156 | 180 | 215 | 183 | 239 | 173 | 118 | 146 | 70% |
+| smg AKS-74U | 166 | 196 | 221 | 197 | 240 | 183 | 126 | 141 | 71% |
+| smg LC10 | 155 | 178 | 207 | 182 | 224 | 174 | 125 | 139 | 70% |
+| smg HK MP5A3 | 158 | 183 | 208 | 181 | 237 | 178 | 114 | 148 | 70% |
+| smg CZ EVO 3 (MW19) | 163 | 192 | 228 | 192 | 232 | 181 | 125 | 138 | 71% |
+| smg B&T APC9 | 154 | 182 | 201 | 179 | 239 | 169 | 112 | 138 | 71% |
+| smg X-58 Nyx | 165 | 190 | 225 | 188 | 238 | 183 | 120 | 150 | 71% |
+| smg Carbon 57 | 163 | 189 | 222 | 186 | 250 | 179 | 121 | 149 | 71% |
+| smg CZ EVO 3 | 162 | 187 | 226 | 186 | 239 | 178 | 126 | 150 | 74% |
+| smg B&T MP9-N | 160 | 190 | 225 | 190 | 232 | 180 | 122 | 138 | 73% |
+| smg PP-19 Vityaz | 158 | 183 | 217 | 183 | 245 | 173 | 122 | 151 | 71% |
+| smg FN P90 (MWII) | 167 | 192 | 224 | 192 | 248 | 186 | 120 | 147 | 72% |
+| smg Steyr AUG A3 | 164 | 190 | 231 | 190 | 254 | 180 | 118 | 153 | 72% |
+| smg FN P90 (MW19) | 170 | 201 | 227 | 198 | 242 | 191 | 134 | 137 | 72% |
+| smg HK MP7 (MW19) | 162 | 188 | 216 | 186 | 236 | 181 | 121 | 150 | 73% |
+| lmg APOC-338 | 378 | 523 | 603 | 508 | 654 | 461 | 349 | 234 | 48% |
+| lmg MK.78 | 385 | 506 | 677 | 523 | 628 | 482 | 360 | 246 | 46% |
+| lmg Type 73 | 405 | 534 | 647 | 575 | 717 | 490 | 355 | 237 | 46% |
+| lmg XM325 | 365 | 501 | 605 | 503 | 613 | 460 | 343 | 236 | 47% |
+| lmg Mammoth | 382 | 504 | 652 | 530 | 654 | 478 | 332 | 227 | 46% |
+| lmg PU-21 | 368 | 476 | 629 | 515 | 671 | 443 | 355 | 250 | 47% |
+| lmg GPMG-7 | 390 | 514 | 628 | 556 | 700 | 474 | 373 | 231 | 47% |
+| lmg Feng 82 | 396 | 515 | 670 | 562 | 646 | 493 | 378 | 229 | 46% |
+| lmg PKP Pecheneg | 393 | 528 | 653 | 536 | 680 | 484 | 350 | 228 | 47% |
+| lmg TAQ Eradicator | 402 | 555 | 674 | 556 | 730 | 489 | 372 | 251 | 47% |
+| lmg TAQ Evolvere | 377 | 525 | 614 | 502 | 615 | 470 | 365 | 234 | 46% |
+| lmg IWI Negev NG7 | 400 | 556 | 645 | 529 | 676 | 504 | 372 | 254 | 47% |
+| lmg RPD | 397 | 528 | 642 | 561 | 638 | 483 | 373 | 252 | 47% |
+| lmg M60 | 389 | 533 | 640 | 523 | 679 | 472 | 355 | 244 | 47% |
+| lmg CETME Ameli | 375 | 504 | 617 | 516 | 670 | 468 | 357 | 234 | 44% |
+| lmg PKM | 399 | 548 | 704 | 558 | 693 | 492 | 387 | 241 | 46% |
+| lmg Rheinmetall MG5 | 384 | 496 | 673 | 513 | 684 | 483 | 345 | 229 | 46% |
+| lmg MG 34 | 373 | 500 | 619 | 522 | 656 | 466 | 357 | 226 | 47% |
+| lmg FN Minimi / M249 | 395 | 538 | 660 | 548 | 689 | 499 | 378 | 249 | 47% |
+| lmg FiNN LMG | 398 | 514 | 621 | 545 | 641 | 486 | 374 | 243 | 47% |
+| lmg RAAL MG | 389 | 513 | 683 | 560 | 708 | 494 | 340 | 228 | 46% |
+| lmg Sokol 545 | 284 | 377 | 496 | 397 | 462 | 360 | 257 | 244 | 47% |
+| lmg XMG | 283 | 382 | 490 | 381 | 470 | 347 | 248 | 253 | 46% |
+| lmg QBZ-97 LSW | 276 | 383 | 485 | 397 | 454 | 342 | 254 | 254 | 47% |
+| lmg HK MG36 (MWIII) | 269 | 372 | 437 | 356 | 452 | 341 | 236 | 239 | 47% |
+| lmg Kastov LSW | 278 | 388 | 451 | 374 | 486 | 344 | 254 | 246 | 46% |
+| lmg Steyr AUG HBAR | 266 | 350 | 454 | 376 | 474 | 334 | 258 | 237 | 45% |
+| lmg FightLite MCR | 290 | 397 | 510 | 398 | 523 | 366 | 280 | 233 | 47% |
+| lmg RPK | 213 | 285 | 369 | 300 | 373 | 269 | 195 | 230 | 47% |
+| lmg RAPP H | 295 | 399 | 463 | 407 | 503 | 366 | 273 | 235 | 47% |
+| lmg Stoner 63 | 296 | 383 | 508 | 419 | 541 | 378 | 258 | 239 | 45% |
+| lmg L86A2 | 268 | 348 | 461 | 368 | 461 | 325 | 260 | 234 | 47% |
+| lmg HK MG36 (MW19) | 270 | 366 | 429 | 361 | 483 | 328 | 238 | 250 | 45% |
+| mk Mosin–Nagant | 279 | 349 | 440 | 365 | 450 | 326 | 248 | 189 | 53% |
+| mk Oris 8.6 | 267 | 343 | 389 | 348 | 431 | 319 | 232 | 193 | 54% |
+| mk Dragunov | 263 | 331 | 420 | 336 | 402 | 304 | 226 | 195 | 54% |
+| mk Marlin Model 336 | 259 | 335 | 415 | 337 | 414 | 302 | 233 | 190 | 53% |
+| mk Mauser Kar98k | 241 | 303 | 376 | 327 | 395 | 279 | 217 | 195 | 55% |
+| mk Remington 700 | 255 | 329 | 397 | 341 | 419 | 296 | 213 | 197 | 57% |
+| mk MAR-9 | 274 | 351 | 408 | 363 | 447 | 322 | 240 | 205 | 57% |
+| mk Warden 308 | 255 | 321 | 384 | 328 | 418 | 294 | 226 | 211 | 57% |
+| mk KRS-7.62 | 281 | 350 | 445 | 358 | 464 | 333 | 253 | 198 | 56% |
+| mk Swordfish A1 | 293 | 377 | 427 | 397 | 499 | 341 | 253 | 198 | 55% |
+| mk SWAT 5.56 | 291 | 371 | 445 | 370 | 499 | 345 | 249 | 195 | 56% |
+| mk KAC SR-25 (BO6) | 282 | 352 | 451 | 372 | 438 | 334 | 231 | 209 | 53% |
+| mk ACR DMR | 261 | 327 | 399 | 331 | 404 | 307 | 218 | 211 | 57% |
+| mk DM56 | 280 | 342 | 418 | 356 | 451 | 326 | 248 | 190 | 54% |
+| mk CZ BREN 2 DMR | 263 | 331 | 381 | 342 | 437 | 316 | 229 | 205 | 54% |
+| mk Torque 35 | 240 | 299 | 346 | 325 | 394 | 285 | 199 | 192 | 54% |
+| mk SIG Sauer 716 | 286 | 359 | 416 | 375 | 469 | 339 | 235 | 211 | 54% |
+| mk SA-B 50 | 272 | 336 | 418 | 362 | 452 | 318 | 234 | 206 | 56% |
+| mk TAQ-M | 286 | 361 | 446 | 377 | 445 | 338 | 243 | 189 | 57% |
+| mk KAC SR-25 (MWII) | 276 | 354 | 416 | 356 | 473 | 323 | 226 | 202 | 54% |
+| mk Mk 14 EBR | 287 | 356 | 453 | 378 | 463 | 335 | 239 | 206 | 56% |
+| mk MK2 Carbine | 256 | 319 | 396 | 325 | 405 | 305 | 212 | 200 | 56% |
+| mk SKS | 251 | 324 | 400 | 335 | 397 | 297 | 218 | 200 | 56% |
+| mk M34 Novaline | 285 | 354 | 421 | 379 | 446 | 343 | 256 | 201 | 55% |
+| mk M8A1 | 300 | 387 | 461 | 399 | 484 | 352 | 249 | 202 | 53% |
+| mk AEK-971 | 295 | 372 | 459 | 394 | 504 | 356 | 240 | 209 | 54% |
+| mk Type 63 | 260 | 333 | 382 | 342 | 405 | 309 | 212 | 190 | 54% |
+| mk M16A1 | 276 | 339 | 419 | 355 | 432 | 325 | 239 | 202 | 55% |
+| mk Steyr AUG A1 | 288 | 367 | 427 | 385 | 439 | 347 | 230 | 202 | 55% |
+| mk M14 | 265 | 336 | 394 | 357 | 412 | 314 | 214 | 199 | 55% |
+| mk HK G11 | 276 | 347 | 423 | 361 | 453 | 328 | 240 | 201 | 55% |
+| mk Crossbow | 227 | 284 | 350 | 295 | 374 | 275 | 198 | 198 | 55% |
+| sn Signal .50 | 487 | 585 | 675 | 643 | 709 | 558 | 423 | 237 | 46% |
+| sn XR-3 Ion | 517 | 607 | 728 | 720 | 816 | 597 | 468 | 226 | 45% |
+| sn CheyTac M200 | 507 | 616 | 678 | 700 | 775 | 596 | 421 | 223 | 45% |
+| sn GM6 Lynx | 490 | 599 | 673 | 645 | 739 | 565 | 410 | 220 | 44% |
+| sn Barrett M82 | 618 | 727 | 863 | 852 | 934 | 710 | 518 | 233 | 45% |
+| sn ZRG 20mm | 479 | 581 | 661 | 651 | 682 | 560 | 437 | 235 | 45% |
+| sn HDR | 536 | 628 | 758 | 728 | 829 | 626 | 455 | 240 | 46% |
+| sn Barrett XM109 | 493 | 596 | 717 | 641 | 719 | 569 | 423 | 225 | 46% |
+| sn KG-7 Vulcan | 370 | 436 | 503 | 489 | 563 | 429 | 330 | 228 | 47% |
+| sn VS Recon | 393 | 475 | 545 | 506 | 606 | 463 | 348 | 238 | 46% |
+| sn Hawker HX | 402 | 486 | 578 | 560 | 630 | 474 | 366 | 227 | 45% |
+| sn Strider 300 | 415 | 497 | 587 | 543 | 608 | 479 | 383 | 220 | 45% |
+| sn LW3A1 Frostline | 386 | 460 | 562 | 531 | 590 | 456 | 324 | 234 | 45% |
+| sn Longbow | 420 | 508 | 566 | 564 | 607 | 488 | 389 | 241 | 47% |
+| sn AI AX50 (MWIII) | 377 | 462 | 519 | 502 | 553 | 447 | 345 | 221 | 45% |
+| sn MORS | 373 | 442 | 499 | 497 | 562 | 429 | 324 | 218 | 47% |
+| sn Barrett MRAD | 405 | 492 | 581 | 547 | 636 | 468 | 343 | 223 | 46% |
+| sn AI AX50 (MWII) | 373 | 440 | 533 | 511 | 567 | 433 | 328 | 231 | 47% |
+| sn FJX Imperium | 387 | 477 | 563 | 529 | 571 | 454 | 328 | 232 | 45% |
+| sn Carrack .300 | 392 | 476 | 568 | 507 | 612 | 449 | 339 | 227 | 46% |
+| sn Remington 700 | 381 | 449 | 543 | 506 | 556 | 449 | 352 | 219 | 46% |
+| sn LW3 - Tundra | 389 | 477 | 528 | 521 | 589 | 455 | 328 | 238 | 47% |
+| sn Karabiner 31 | 413 | 493 | 571 | 532 | 612 | 481 | 357 | 224 | 45% |
+| sn AI AX50 (MW19) | 384 | 473 | 554 | 518 | 599 | 453 | 354 | 233 | 46% |
+| sn Shadow SK | 412 | 499 | 593 | 550 | 594 | 470 | 358 | 240 | 46% |
+| sn LR 7.62 | 385 | 466 | 534 | 499 | 570 | 454 | 320 | 217 | 44% |
+| sn Dragunov (BO6) | 407 | 483 | 591 | 547 | 622 | 464 | 350 | 220 | 45% |
+| sn Zastava M93 | 379 | 451 | 507 | 516 | 546 | 442 | 322 | 223 | 47% |
+| sn LA-B 330 | 396 | 477 | 534 | 514 | 563 | 468 | 340 | 230 | 45% |
+| sn Victus XMR | 397 | 489 | 559 | 533 | 595 | 460 | 356 | 217 | 45% |
+| sn Dragunov (MW19) | 422 | 498 | 613 | 581 | 648 | 497 | 371 | 225 | 47% |
+| sg Akita | 241 | 295 | 347 | 285 | 363 | 277 | 197 | 151 | 65% |
+| sg Rezi 12 | 235 | 277 | 327 | 275 | 342 | 268 | 191 | 153 | 65% |
+| sg M10 Breacher | 222 | 265 | 314 | 264 | 350 | 248 | 184 | 167 | 66% |
+| sg USAS-12 | 247 | 303 | 345 | 297 | 380 | 277 | 190 | 161 | 68% |
+| sg Riveter | 239 | 283 | 344 | 285 | 358 | 272 | 198 | 162 | 66% |
+| sg Expedite 12 | 223 | 269 | 316 | 267 | 329 | 252 | 174 | 165 | 68% |
+| sg Mossberg 590M | 243 | 293 | 345 | 288 | 370 | 280 | 186 | 162 | 68% |
+| sg MX Guardian | 243 | 284 | 345 | 284 | 386 | 278 | 202 | 164 | 68% |
+| sg SPAS-12 (BOCW) | 230 | 279 | 336 | 269 | 348 | 259 | 173 | 157 | 68% |
+| sg Striker-12 | 246 | 294 | 355 | 288 | 394 | 277 | 197 | 161 | 67% |
+| sg DP-12 | 239 | 281 | 329 | 285 | 360 | 274 | 196 | 167 | 67% |
+| sg Fostech Origin-12 | 260 | 308 | 364 | 312 | 402 | 299 | 210 | 150 | 64% |
+| sg AA-12 | 256 | 301 | 374 | 303 | 398 | 289 | 211 | 153 | 67% |
+| sg Echo 12 | 199 | 240 | 273 | 238 | 313 | 226 | 154 | 162 | 68% |
+| sg Citori 725 (MWII) | 192 | 226 | 281 | 225 | 297 | 217 | 150 | 156 | 67% |
+| sg .410 Ironhide | 200 | 245 | 281 | 233 | 297 | 231 | 151 | 161 | 64% |
+| sg Citori 725 (MW19) | 184 | 218 | 255 | 215 | 292 | 208 | 145 | 166 | 66% |
+| sg SG-12 | 230 | 269 | 320 | 273 | 350 | 260 | 173 | 166 | 67% |
+| sg Mossberg 500 | 210 | 252 | 284 | 252 | 307 | 236 | 164 | 152 | 64% |
+| sg Remington 870 | 233 | 279 | 341 | 279 | 370 | 261 | 195 | 154 | 67% |
+| sg Saiga-12 | 219 | 269 | 294 | 262 | 334 | 250 | 175 | 157 | 66% |
+| sg SPAS-12 (MWIII) | 258 | 315 | 355 | 301 | 384 | 295 | 213 | 169 | 65% |
+| sg Mossberg 590 | 230 | 275 | 331 | 266 | 342 | 264 | 191 | 166 | 66% |
+| sg Vepr-12 | 221 | 265 | 300 | 267 | 350 | 257 | 183 | 164 | 67% |
+| sg Ithaca 37 | 216 | 253 | 298 | 260 | 326 | 244 | 164 | 157 | 68% |
+| sg Remington 870 MCS | 231 | 282 | 338 | 266 | 372 | 264 | 181 | 167 | 65% |
+| sg VLK Rogue | 230 | 272 | 309 | 274 | 347 | 262 | 192 | 168 | 65% |
+| hg Sang 9mm | 136 | 158 | 182 | 156 | 185 | 146 | 97 | 124 | 76% |
+| hg Velox 5.7 | 133 | 149 | 170 | 152 | 188 | 142 | 93 | 121 | 78% |
+| hg IWI Uzi Pro | 131 | 151 | 169 | 154 | 192 | 142 | 97 | 119 | 75% |
+| hg Glock 18 | 132 | 150 | 177 | 152 | 195 | 143 | 92 | 129 | 75% |
+| hg Beretta 93R (BOCW) | 134 | 151 | 168 | 155 | 189 | 143 | 97 | 127 | 74% |
+| hg Škorpion vz. 61 | 134 | 151 | 176 | 153 | 198 | 145 | 100 | 129 | 76% |
+| hg Beretta 93R (MW19) | 137 | 158 | 173 | 160 | 188 | 149 | 99 | 132 | 74% |
+| hg Makarov PM (MW19) | 118 | 134 | 153 | 138 | 174 | 128 | 87 | 119 | 74% |
+| hg Astaroth .57 | 159 | 180 | 200 | 186 | 235 | 172 | 115 | 122 | 78% |
+| hg Mojave .357 | 160 | 184 | 203 | 185 | 217 | 174 | 112 | 132 | 74% |
+| hg Jäger 45 | 159 | 183 | 200 | 181 | 227 | 172 | 111 | 124 | 77% |
+| hg S&W Model 500 | 157 | 177 | 197 | 180 | 225 | 171 | 120 | 126 | 75% |
+| hg Deagle (MWII) | 192 | 221 | 247 | 225 | 271 | 205 | 146 | 127 | 77% |
+| hg Python (BOCW) | 156 | 176 | 197 | 180 | 228 | 170 | 107 | 123 | 76% |
+| hg Python (MW19) | 160 | 185 | 202 | 186 | 229 | 173 | 115 | 129 | 75% |
+| hg Deagle (MW19) | 209 | 234 | 267 | 242 | 293 | 228 | 155 | 129 | 74% |
+| hg Krait P68 | 143 | 162 | 184 | 169 | 194 | 155 | 100 | 118 | 78% |
+| hg PM-40 Anvil | 136 | 153 | 180 | 161 | 191 | 148 | 94 | 127 | 78% |
+| hg CODA 9 | 152 | 176 | 200 | 177 | 221 | 164 | 111 | 130 | 77% |
+| hg Makarov PM (BO6) | 135 | 153 | 176 | 154 | 197 | 146 | 97 | 127 | 74% |
+| hg GS45 | 133 | 149 | 173 | 152 | 197 | 143 | 95 | 129 | 75% |
+| hg Glock 21 (MWIII) | 144 | 161 | 192 | 168 | 202 | 156 | 108 | 119 | 75% |
+| hg RSh-12 | 136 | 154 | 176 | 157 | 201 | 147 | 101 | 129 | 74% |
+| hg SIG Sauer P220 | 128 | 145 | 160 | 148 | 180 | 137 | 95 | 121 | 75% |
+| hg Glock 17 | 147 | 170 | 186 | 173 | 203 | 157 | 109 | 127 | 78% |
+| hg FTAC Siege | 146 | 163 | 190 | 167 | 205 | 156 | 106 | 130 | 77% |
+| hg TP-82 | 133 | 152 | 173 | 156 | 191 | 144 | 91 | 118 | 77% |
+| hg Glock 21 (MW19) | 134 | 154 | 178 | 154 | 195 | 144 | 101 | 120 | 77% |
+| hg Colt M1911A1 | 137 | 153 | 175 | 160 | 201 | 148 | 98 | 123 | 76% |
+| hg SIG Sauer P320 | 141 | 159 | 188 | 165 | 196 | 152 | 106 | 125 | 76% |
+| ln RPG-7 family | 315 | 414 | 497 | 432 | 551 | 392 | 306 | 245 | 49% |
+| ln CIGMA 2B | 317 | 421 | 485 | 440 | 531 | 387 | 296 | 255 | 47% |
+| ln Cigma 2 | 331 | 427 | 514 | 452 | 545 | 413 | 295 | 262 | 47% |
+| ln RPG-7 | 352 | 467 | 549 | 495 | 581 | 434 | 327 | 237 | 47% |
+| ln A.R.C. M1 | 278 | 360 | 427 | 365 | 434 | 336 | 267 | 245 | 48% |
+| ln Milkor MGL | 289 | 374 | 460 | 384 | 508 | 359 | 267 | 262 | 48% |
+| ln AAROW 109 | 385 | 484 | 599 | 505 | 625 | 459 | 366 | 254 | 47% |
+| ln Stormender | 390 | 512 | 630 | 539 | 662 | 482 | 346 | 263 | 46% |
+| ln PILA | 400 | 517 | 626 | 547 | 679 | 486 | 348 | 261 | 47% |
+| ln Strela-P | 379 | 484 | 579 | 507 | 632 | 467 | 351 | 248 | 47% |
+| ln FGM-148 Javelin | 436 | 554 | 652 | 613 | 699 | 527 | 407 | 243 | 49% |
+| ar MK18 CQBR | 188 | 224 | 267 | 230 | 303 | 218 | 147 | 168 | 61% |
+| mk MK12 SPR | 289 | 355 | 460 | 380 | 490 | 347 | 255 | 194 | 57% |
+| ar M16A4 | 246 | 305 | 349 | 300 | 383 | 288 | 207 | 180 | 65% |
+| ar C7A2 | 201 | 243 | 306 | 246 | 330 | 229 | 158 | 175 | 64% |
+| ar SIG MCX Rattler | 172 | 206 | 256 | 211 | 272 | 202 | 129 | 162 | 65% |
+| ar HK G36K | 185 | 221 | 273 | 234 | 292 | 209 | 155 | 165 | 63% |
+| ar HK G36C | 186 | 233 | 266 | 224 | 302 | 218 | 154 | 172 | 65% |
+| ar AK-104 | 236 | 291 | 338 | 291 | 383 | 274 | 179 | 163 | 65% |
+| smg HK MP5K | 148 | 174 | 205 | 169 | 209 | 163 | 115 | 140 | 72% |
+| smg Mini Uzi | 128 | 152 | 173 | 151 | 187 | 141 | 94 | 150 | 71% |
+| mk FN Mk 20 SSR | 282 | 354 | 423 | 381 | 454 | 333 | 232 | 189 | 54% |
+| ar HK HK416 | 198 | 241 | 291 | 242 | 294 | 226 | 152 | 177 | 64% |
+| ar Daewoo K2 | 205 | 246 | 295 | 261 | 331 | 232 | 158 | 174 | 62% |
+| ar Daewoo K1A | 170 | 206 | 242 | 217 | 270 | 196 | 132 | 165 | 62% |
+| ar Type 88 | 213 | 264 | 307 | 268 | 325 | 248 | 171 | 180 | 62% |
+| mk Q Mini Fix | 249 | 317 | 381 | 335 | 390 | 288 | 213 | 193 | 57% |
+| mk QBU-88 | 260 | 330 | 386 | 342 | 446 | 311 | 216 | 202 | 54% |
+| mk SVU | 252 | 310 | 382 | 318 | 397 | 302 | 221 | 190 | 56% |
+| mk Ruger 10-22 | 258 | 316 | 374 | 337 | 419 | 302 | 220 | 202 | 54% |
+| mk M110A1 CSASS | 289 | 371 | 427 | 383 | 483 | 338 | 241 | 193 | 53% |
+| mk Walther WA2000 | 271 | 338 | 403 | 360 | 435 | 322 | 232 | 189 | 54% |
+| mk FT300 | 223 | 289 | 348 | 292 | 360 | 265 | 195 | 194 | 56% |
+| sn Mjolnir ASR | 391 | 458 | 570 | 528 | 579 | 453 | 326 | 234 | 47% |
+| sn JG-90 | 396 | 474 | 563 | 517 | 587 | 451 | 341 | 224 | 46% |
+| sn AI AWM | 403 | 487 | 569 | 531 | 585 | 471 | 354 | 232 | 48% |
+| sn Serbu BFG-50 | 475 | 585 | 658 | 644 | 711 | 554 | 437 | 227 | 47% |
+| sn Sako TRG-42 | 378 | 452 | 529 | 507 | 581 | 445 | 352 | 234 | 47% |
+| sn PGM Hecate II | 522 | 616 | 753 | 715 | 772 | 603 | 461 | 230 | 47% |
+| sn FN Ballista | 392 | 476 | 572 | 527 | 564 | 448 | 335 | 228 | 45% |
+| sn DSR-50 | 490 | 600 | 669 | 657 | 731 | 563 | 450 | 217 | 47% |
+| sn VKS Vykhlop | 377 | 441 | 519 | 500 | 573 | 439 | 319 | 227 | 46% |
+| lmg MG3 KWS | 400 | 524 | 694 | 537 | 702 | 505 | 384 | 229 | 45% |
+| lmg M1918A2 BAR | 240 | 311 | 397 | 321 | 388 | 295 | 224 | 235 | 46% |
+| lmg RPK-16 | 274 | 377 | 472 | 374 | 499 | 334 | 252 | 254 | 47% |
+| lmg RPK-12 | 272 | 366 | 425 | 382 | 491 | 327 | 255 | 236 | 47% |
+| lmg KORD-R | 262 | 344 | 461 | 349 | 477 | 330 | 237 | 241 | 47% |
+| lmg HK MG4 | 372 | 516 | 654 | 494 | 682 | 452 | 330 | 242 | 47% |
+| lmg KAC ChainSAW | 385 | 509 | 655 | 543 | 688 | 480 | 364 | 238 | 47% |
+| lmg MG80 | 400 | 515 | 704 | 563 | 709 | 488 | 357 | 242 | 46% |
+| smg M3A1 | 155 | 185 | 218 | 178 | 221 | 170 | 112 | 138 | 72% |
+| smg MGV-176 | 192 | 222 | 263 | 221 | 287 | 213 | 153 | 153 | 71% |
+| smg OTs-126 | 157 | 183 | 217 | 179 | 243 | 174 | 125 | 147 | 71% |
+| smg SMX-9 | 160 | 186 | 214 | 185 | 228 | 178 | 121 | 149 | 72% |
+| smg RAMA 1130 | 131 | 157 | 180 | 155 | 200 | 146 | 100 | 148 | 72% |
+| smg FIVE-0 | 169 | 194 | 227 | 195 | 259 | 187 | 130 | 141 | 71% |
+| smg Arm Pistol | 157 | 188 | 220 | 182 | 242 | 175 | 116 | 153 | 72% |
+| smg Coilgun | 145 | 169 | 202 | 165 | 220 | 161 | 110 | 144 | 72% |
+| sg SSG-410 | 216 | 266 | 316 | 258 | 315 | 245 | 166 | 163 | 67% |
+| sg Kel-Tec KSG | 232 | 284 | 311 | 271 | 365 | 266 | 184 | 158 | 67% |
+| sg KS-23M | 216 | 253 | 301 | 257 | 326 | 242 | 172 | 161 | 67% |
+| sg Stevens DB | 198 | 234 | 266 | 236 | 305 | 226 | 151 | 163 | 68% |
+| sg Beretta DT11 | 189 | 231 | 259 | 222 | 299 | 216 | 156 | 160 | 65% |
+| sg SCX-12 | 246 | 299 | 333 | 292 | 360 | 279 | 188 | 165 | 66% |
+| hg FN Five-seveN | 148 | 168 | 197 | 171 | 215 | 158 | 100 | 123 | 77% |
+| hg USFA ZiP 22 | 129 | 145 | 162 | 149 | 185 | 138 | 97 | 129 | 78% |
+| hg AMT Automag III | 175 | 202 | 234 | 203 | 240 | 190 | 128 | 126 | 76% |
+| hg LAR Grizzly | 168 | 188 | 219 | 197 | 239 | 182 | 119 | 127 | 76% |
+| hg GSh-18 | 139 | 156 | 180 | 161 | 195 | 150 | 103 | 132 | 75% |
+| hg MBA Gyrojet | 142 | 160 | 181 | 163 | 211 | 153 | 108 | 119 | 77% |
+| hg AF2011-A1 | 164 | 189 | 210 | 187 | 231 | 176 | 114 | 130 | 77% |
+| hg MP-412 REX | 164 | 183 | 216 | 191 | 228 | 176 | 125 | 132 | 75% |
+| hg Mateba 6 Unica | 158 | 183 | 203 | 182 | 224 | 172 | 116 | 118 | 74% |
+| hg 1858 New Army | 156 | 176 | 209 | 179 | 220 | 170 | 113 | 119 | 77% |
+| hg Redhawk 44 | 170 | 191 | 217 | 198 | 237 | 185 | 121 | 120 | 76% |
+| hg Taurus Judge | 144 | 165 | 189 | 164 | 202 | 154 | 107 | 126 | 76% |
+| hg Thunder 50 | 167 | 192 | 214 | 192 | 242 | 180 | 127 | 122 | 76% |
+| hg SASS 308 | 180 | 202 | 234 | 209 | 264 | 197 | 126 | 127 | 78% |
+| hg MTs-569 | 170 | 197 | 226 | 200 | 250 | 185 | 118 | 126 | 76% |
+| ln M79 | 259 | 334 | 399 | 352 | 418 | 307 | 235 | 240 | 47% |
+| ar C8A3 | 200 | 244 | 295 | 242 | 325 | 229 | 165 | 177 | 64% |
+| ar C25 | 191 | 237 | 273 | 240 | 282 | 224 | 156 | 174 | 63% |
+| ar M231 | 171 | 209 | 241 | 216 | 253 | 196 | 138 | 172 | 63% |
+| lmg LSV M-04 | 255 | 332 | 435 | 348 | 447 | 312 | 238 | 233 | 46% |
+| smg Colt 633 | 149 | 175 | 197 | 175 | 217 | 164 | 112 | 153 | 74% |
+| lmg M27 IAR | 246 | 326 | 418 | 351 | 435 | 311 | 233 | 245 | 46% |
+| ar HK M38A7 | 205 | 255 | 291 | 259 | 321 | 236 | 157 | 170 | 62% |
+| mk M28 GDMR | 268 | 342 | 389 | 358 | 410 | 318 | 235 | 206 | 54% |
+| mk PL8 | 273 | 348 | 418 | 364 | 436 | 328 | 244 | 196 | 56% |
+| smg PDC-45 | 160 | 191 | 217 | 187 | 230 | 180 | 124 | 154 | 74% |
+| ar L85A2 | 200 | 242 | 301 | 242 | 305 | 229 | 151 | 173 | 61% |
+| ar L22A2 | 170 | 201 | 251 | 205 | 263 | 197 | 135 | 171 | 64% |
+| ar EF88 | 195 | 242 | 279 | 239 | 306 | 225 | 148 | 179 | 63% |
+| ar AK-15 | 228 | 280 | 328 | 286 | 346 | 260 | 188 | 172 | 65% |
+| ar AK-19 | 196 | 237 | 279 | 241 | 320 | 222 | 148 | 177 | 65% |
+| ar VHS-D2 | 217 | 264 | 325 | 276 | 334 | 251 | 174 | 180 | 65% |
+| lmg M60E6 | 388 | 513 | 654 | 514 | 697 | 476 | 364 | 250 | 45% |
+| lmg FN HAMR | 251 | 323 | 439 | 332 | 448 | 306 | 217 | 238 | 48% |
+| lmg RPK-74 | 268 | 370 | 427 | 383 | 488 | 333 | 240 | 244 | 45% |
+| lmg FALO 50.41 | 263 | 349 | 448 | 365 | 441 | 330 | 251 | 252 | 46% |
+| br SA58 SPR | 252 | 320 | 387 | 332 | 379 | 300 | 206 | 192 | 56% |
+| lmg MG 42 | 405 | 542 | 708 | 581 | 738 | 504 | 380 | 234 | 46% |
+| mk VSS Vintorez | 245 | 300 | 380 | 317 | 378 | 282 | 197 | 202 | 54% |
+| mk M21 | 289 | 376 | 425 | 372 | 493 | 347 | 255 | 190 | 54% |
+| sg Serbu Super-Shorty | 196 | 238 | 265 | 236 | 314 | 227 | 157 | 161 | 65% |
+| sg Ithaca Stakeout | 207 | 253 | 280 | 247 | 321 | 239 | 156 | 157 | 65% |
+| mk Obrez | 237 | 295 | 362 | 300 | 376 | 277 | 201 | 212 | 55% |
+| sn AI AWS | 380 | 457 | 530 | 505 | 575 | 439 | 332 | 226 | 46% |
+| sn SFG 50 | 437 | 511 | 594 | 597 | 649 | 515 | 384 | 229 | 45% |
+| lmg M249 STANAG | 351 | 463 | 592 | 487 | 643 | 437 | 309 | 243 | 47% |
+| lmg MCR STANAG | 254 | 329 | 414 | 345 | 421 | 320 | 223 | 240 | 47% |
+| ar Stoner 63A | 204 | 250 | 289 | 247 | 335 | 231 | 168 | 176 | 65% |
+| sn R700 Chassis | 433 | 533 | 609 | 581 | 619 | 505 | 389 | 223 | 46% |
+| mk Mosin AA9130 | 265 | 330 | 397 | 339 | 413 | 309 | 238 | 212 | 55% |
+| sg Remington 870 DM | 227 | 276 | 313 | 274 | 333 | 261 | 176 | 160 | 68% |
+| sg Akita Akimbo | 245 | 301 | 350 | 292 | 376 | 278 | 204 | 169 | 65% |
+| mk SKS-M | 296 | 369 | 464 | 375 | 480 | 347 | 258 | 193 | 57% |
+| ar Hornbill KR6 | 205 | 249 | 292 | 257 | 332 | 233 | 168 | 177 | 64% |
+| smg Stormcell V | 154 | 179 | 203 | 181 | 219 | 171 | 115 | 142 | 73% |
+| mk Needlework S7 | 272 | 350 | 422 | 347 | 421 | 319 | 231 | 194 | 55% |
+| sn Longwave X9 | 406 | 490 | 563 | 561 | 623 | 462 | 376 | 223 | 45% |
+| sg Coupler 12 | 234 | 277 | 323 | 275 | 343 | 262 | 188 | 156 | 67% |
+| ar Monsoon A3 | 194 | 232 | 291 | 242 | 287 | 222 | 164 | 175 | 62% |
+| ar Ionfall C11 | 225 | 281 | 337 | 282 | 340 | 257 | 174 | 179 | 61% |
+| ar Whisperline S4 | 178 | 212 | 262 | 226 | 290 | 203 | 142 | 160 | 62% |
+| ar Sleeper 47 | 239 | 296 | 337 | 300 | 371 | 274 | 193 | 173 | 63% |
+| smg Tuktuk 9R | 121 | 139 | 164 | 138 | 182 | 134 | 87 | 145 | 71% |
+| smg Gecko PD5 | 155 | 179 | 209 | 179 | 225 | 174 | 119 | 141 | 73% |
+| smg Mantis S2 | 158 | 185 | 212 | 183 | 240 | 177 | 124 | 149 | 71% |
+| br Banyan BR8 | 239 | 293 | 380 | 307 | 361 | 285 | 198 | 191 | 58% |
+| br Lodestone G7 | 251 | 316 | 396 | 317 | 378 | 298 | 210 | 182 | 56% |
+| lmg Buffalo 80 | 385 | 513 | 668 | 546 | 659 | 486 | 353 | 242 | 47% |
+| lmg Sunder L20 | 275 | 379 | 483 | 386 | 480 | 346 | 256 | 243 | 47% |
+| lmg Mekong H9 | 269 | 369 | 436 | 375 | 452 | 331 | 247 | 229 | 47% |
+| mk Heron DM4 | 268 | 345 | 422 | 343 | 408 | 320 | 215 | 208 | 53% |
+| mk Fathom G3 | 281 | 346 | 409 | 376 | 476 | 328 | 235 | 199 | 56% |
+| sn Kestrel LR1 | 413 | 494 | 595 | 552 | 611 | 471 | 348 | 233 | 45% |
+| sn Signalman 12 | 497 | 611 | 707 | 677 | 724 | 576 | 439 | 228 | 45% |
+| sg Arcspread E6 | 250 | 303 | 339 | 291 | 370 | 290 | 201 | 164 | 68% |
+| sg Flock S3 | 260 | 315 | 364 | 312 | 378 | 298 | 201 | 157 | 66% |
+| hg Sparrow P9 | 146 | 168 | 196 | 168 | 212 | 158 | 111 | 127 | 78% |
+| hg Lantern E2 | 174 | 199 | 226 | 202 | 242 | 188 | 124 | 126 | 77% |
+| hg Stubb 50 | 151 | 175 | 194 | 173 | 222 | 163 | 111 | 120 | 78% |
+| ln Tidewall W1 | 300 | 382 | 497 | 406 | 526 | 376 | 287 | 259 | 47% |
+| ln Switchyard G3 | 260 | 328 | 390 | 348 | 449 | 311 | 249 | 265 | 47% |
+| ln Swarm M6 | 364 | 481 | 580 | 515 | 593 | 437 | 346 | 262 | 48% |
+| ar Twinrail H2 | 193 | 239 | 271 | 241 | 303 | 226 | 161 | 163 | 63% |
