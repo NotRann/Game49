@@ -1,7 +1,7 @@
 /* forge.js — builds weapons from separate physical parts. Original geometry made for this game: no scans, no ripped or third-party models.
    Units are centimetres. +x = towards the muzzle, bore axis at y = 0, x = 0 at the front face of the receiver, z = sideways.
    A weapon is a specification (weapons.js); this file turns specification + fitted attachments into named parts and mounting sockets. */
-import { SKIN, kindOf, plan, inside } from './clear_mag.js';
+import { SKIN, kindOf, plan, inside } from './clear_mag.js'; import { extras } from './extras.js';
 import { Group, Mesh, Shape, Path, ExtrudeGeometry, CylinderGeometry, TubeGeometry, CatmullRomCurve3, SphereGeometry, TorusGeometry, LatheGeometry, Vector2, Vector3, MeshStandardMaterial, MeshPhysicalMaterial, CanvasTexture, RepeatWrapping, SRGBColorSpace, Color, Object3D, Matrix4, BufferAttribute } from 'three';
 import { finish } from './finish.js';
 import { byId, zone, shade3, freeCamo } from './camo.js';
@@ -259,6 +259,7 @@ export function assemble(spec, att = {}, o = {}) {
   if (s.un && !pist) { const U = s.un, x = a.ub >= 11 ? Math.min(Math.max(U.x, 13.4), bl - 14) : Math.min(U.x, (S.hgN || 99) - 2.6, bl - 3); if (has('ub')) { g.to('underbarrel'); if (U.clamp) { g.cx(x - 1.8, x + 1.8, U.clamp, 'blk', { y: U.y + U.clamp - .3 }); } g.push(x, U.y); UND[a.ub](g); g.pop(); } S.ub = [x, U.y - 1, 0]; }
   if (s.la && !pist) { const L = s.la, x = Math.min(L.x, (S.hgN || 99) - 3.6, bl - 4); if (has('las')) { g.to('laser').push(x, L.y || 0, L.z); LAS[a.las](g); g.pop(); } S.las = [x, L.y || 0, L.z + 1]; }
   s.xt && s.xt(g.to('receiver'), S, bl);
+  for (const k in att) if (k[0] === 'x') { S.x = extras(g, S, att, s, o.tr == null ? -8 : o.tr, o.probe); break; }
   const G = g.finish(o.shadow); if (S.mb && S.mb.clr && !o.nofill) { const h = G.children.find((e) => e.name === 'magazine'), b = S.mb, put = (own) => { const I = inside(b.clr, mat, { hi: o.hi, own }), H = new Group(); H.position.set(b.x, b.y, 0); H.rotation.z = b.a; H.add(I); return [H, I]; }; if (h) { h.add(put(o.own)[0]); if (b.taped) { const [H, I] = put(0), W = new Group(); I.userData.mate = 1; W.position.set(b.x, b.y, 0); W.rotation.z = b.a; H.position.set(0, 2 * b.yc, 2 * b.zc); H.rotation.set(Math.PI, 0, 0); W.add(H); h.add(W); } } }
   G.userData = { sockets: S, bl, spec: s.name }; return G;
 }

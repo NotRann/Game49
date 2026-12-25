@@ -13,7 +13,7 @@ export function createDetails(x) {
   }
   /* all numbers of one gun with these parts */
   function calc(id, att) {
-    const w = W(id), A = eng.arcade(w), H = eng.arenaHandling(w, att, D.A), f0 = M.fire(id, att), f = { ...f0, rl0: A.rl * (f0.rl / (w[8] || f0.rl)) }, T = eng.ARENA_TUNE, w2 = w.slice(); w2[5] = f.rpm; const Y0 = eng.arenaRhythm(w), Y = Y0.si ? Y0 : eng.arenaRhythm(w2), dg = 180 / Math.PI, R = AM.row(id) || {}, c = Y.t(1) || 60 / f.rpm, burst = Y.b || 0;
+    const w = W(id), P9 = eng.ARENA_PARTS, T9 = P9.tune(w, att), A = P9.arcWith(eng.arcade(w), w, T9), H = eng.arenaHandling(w, att, D.A), f0 = P9.finish(M.fire(id, att), M.fire(id, {}), w, att), f = { ...f0, rl0: A.rl * (f0.rl / (w[8] || f0.rl)) }, T = eng.ARENA_TUNE, w2 = w.slice(); w2[5] = f.rpm; const Y0 = eng.arenaRhythm(w), Y = Y0.si ? Y0 : eng.arenaRhythm(w2), dg = 180 / Math.PI, R = AM.row(id) || {}, c = Y.t(1) || 60 / f.rpm, burst = Y.b || 0;
     return { id, w, A, H, f, Y, R, rpm: burst ? 60 / ((Y.t(burst * 4) - Y.t(0)) / (burst * 4)) : 60 / c, burst, rl: reload(id, f, w),
       hip0: H.base * H.first * dg, hip: H.base * dg, hipM: H.max * dg, inc: H.inc * 100, mvs: H.base * (1 + H.mv) * dg, ads: H.ads * dg, adsM: (H.ads + H.adsUp) * dg, pat: H.pat * dg, patA: eng.arenaPattern(H, 1) * dg, wait: H.wait * 1000, t: H.t * 1000, walk: T.walk * A.mv, aim: T.walk * A.mv * T.ads, low: T.crouch * A.mv, slide: T.slideV * A.mv };
   }
