@@ -8,6 +8,7 @@ export function build(def) {
   def.f(k); const [W, D] = def.size, H = def.wall == null ? 5 : def.wall; if (H) for (const [x, z, w, d] of [[0, -D / 2 - .5, W + 2, 1], [0, D / 2 + .5, W + 2, 1], [-W / 2 - .5, 0, 1, D + 2], [W / 2 + .5, 0, 1, D + 2]]) add(x, z, w, d, H, 0, 'w');
   return { ...def, boxes: B, spawns: S, points: Z, pads: J, floor: def.floor !== false };
 }
+import { MAP as FACILITY } from './facility.js';
 const crate = (k, x, z, y = 0, s = 1.4) => k(x, z, s, s, s, y, 'c');
 export const MAPS = [
   { k: 'yard', n: 'ลานตู้คอนเทนเนอร์', en: 'BOXYARD', d: 'ตู้คอนเทนเนอร์ซ้อนสองชั้น เลนสั้นสามเลน วิ่งบนหลังคาได้', size: [44, 32], theme: 'port', kind: 'เล็ก · กลางแจ้ง', f: (k) => {
@@ -48,5 +49,6 @@ export const COURSES = [
   { k: 'run1', n: 'ทางวิ่งมือใหม่', en: 'FIRST STEPS', d: 'กระโดดสั้น ช่องไม่กว้าง', size: [200, 200], theme: 'orbit', wall: 0, floor: false, par: [40, 28, 21], f: course(4917, 19) },
   { k: 'run2', n: 'ทางวิ่งลอยฟ้า', en: 'SKYLINE', d: 'ช่องกว้างขึ้น ต้องสไลด์แล้วกระโดด', size: [260, 260], theme: 'dusk', wall: 0, floor: false, par: [70, 50, 38], f: course(90211, 31) }
 ];
-export const mapOf = (k) => { const d = [...MAPS, ...COURSES].find((m) => m.k === k) || MAPS[0], m = build(d); if (COURSES.includes(d)) { const c = {}; const keep = []; d.f({ add: (x, z, w, dd, h, y, mm) => { if (mm === 'b') keep.push([x, y + h, z]); }, set course(v) { c.v = v; } }); m.course = keep; m.spawns = [[[keep[0][0], keep[0][2], 0]], []]; } return m; };
+export const mapOf = (k) => { const d = [...MAPS, ...COURSES, FACILITY].find((m) => m.k === k) || MAPS[0], m = build(d); if (COURSES.includes(d)) { const c = {}; const keep = []; d.f({ add: (x, z, w, dd, h, y, mm) => { if (mm === 'b') keep.push([x, y + h, z]); }, set course(v) { c.v = v; } }); m.course = keep; m.spawns = [[[keep[0][0], keep[0][2], 0]], []]; } return m; };
 void P2;
+export { FACILITY };

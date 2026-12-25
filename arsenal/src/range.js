@@ -130,7 +130,7 @@ export function createRange(o) {
   }
   /* ---------- faults: jam.js decides which and how likely, this plays them ---------- */
   let jamL = 'low'; try { const q = localStorage.getItem('pcmGsJam'); if (JM.LEVELS.includes(q)) jamL = q; } catch (_) {} let jamRnd = Math.random, jamForce = '';
-  function jamAsk(w) { if (WD) return ''; const F9 = jamForce; if (F9 && JM.kinds(w)[F9]) { jamForce = ''; return fits9(w, F9) ? F9 : ''; } if (w.kind === 'melee') return ''; const heat = Math.max(0, (w.heat || 0) - (now - (w.heatT || now)) * 5), k = JM.roll(w, jamL, heat, { shots: (w.shotsN || 0) - (w.jamN == null ? -1e9 : w.jamN), s: now - (w.jamT == null ? -1e9 : w.jamT) }, jamRnd); return k && fits9(w, k) ? k : ''; }
+  function jamAsk(w) { if (WD && !WD.jam) return ''; const F9 = jamForce; if (F9 && JM.kinds(w)[F9]) { jamForce = ''; return fits9(w, F9) ? F9 : ''; } if (w.kind === 'melee') return ''; const heat = Math.max(0, (w.heat || 0) - (now - (w.heatT || now)) * 5), k = JM.roll(w, jamL, heat, { shots: (w.shotsN || 0) - (w.jamN == null ? -1e9 : w.jamN), s: now - (w.jamT == null ? -1e9 : w.jamT) }, jamRnd); return k && fits9(w, k) ? k : ''; }
   /* what goes wrong after a shot needs another round behind it, and a rack that stays open on the last one hides it */
   const fits9 = (w, k) => (JM.BEFORE(k) ? w.ammo > 0 : k === 'stove' ? w.ammo > 1 : w.ammo > 1);
   function fault(w, k) { w.fault = k; w.jamT = now; w.jamN = w.shotsN || 0; w.fs = 0; w.jamD = 0; trig = false; burstN = 0; snd.play(JM.BEFORE(k) ? 'dry' : k === 'batt' || k === 'stove' ? 'mode' : 'rattle'); if (k === 'dud') setTimeout(() => {}, 0); K.vp += JM.BEFORE(k) ? -.12 : -.25; warn = 'j_' + k; report(); }
