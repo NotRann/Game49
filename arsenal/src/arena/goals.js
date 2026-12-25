@@ -10,7 +10,7 @@ export function goalsFor(M) {
     M.domT -= dt; if (M.domT <= 0) { M.domT += DOM.every; for (const z of M.Z) if (z.own >= 0) add(z.own, 1); } };
   /* one side has won the round */
   const round = (t, why) => { const s = M.sd; if (s.ph === 'end') return; s.ph = 'end'; s.t = SND.pause; s.last = t; s.why = why; s.wins[t]++; add(t, 1); s.use = null; M.say('round', { t, why, no: s.no }); };
-  const next = () => { const s = M.sd; if (Math.max(...s.wins) >= M.lim) return M.end(); s.no++; if (s.no % 2 === 1) s.atk = 1 - s.atk; s.ph = 'live'; s.t = SND.live; s.b = null; s.use = null; M.drops = []; M.pr = []; M.zones = []; M.lastD = null; for (const b of M.P) { b.dead = 0; M.spawn(b, true); } M.cd = 3; M.say('go', { no: s.no, atk: s.atk }); };
+  const next = () => { const s = M.sd; if (Math.max(...s.wins) >= M.lim) return M.end(); s.no++; if (s.no % 2 === 1) s.atk = 1 - s.atk; s.ph = 'live'; s.t = SND.live; s.b = null; s.use = null; if (M.sk) M.skRound(); M.drops = []; M.pr = []; M.zones = []; M.lastD = null; for (const b of M.P) { b.dead = 0; M.spawn(b, true); } M.cd = 3; M.say('go', { no: s.no, atk: s.atk }); };
   M.canUse = (b) => { const s = M.sd; if (!s || b.dead > 0 || !b.on) return ''; if (s.ph === 'live' && b.team === s.atk && M.S9.some((z) => inside(b, z))) return 'plant'; if (s.ph === 'set' && b.team !== s.atk && hyp(b.x - s.b.x, b.z - s.b.z) < 1.7 && Math.abs(b.y - s.b.y) < 1.6) return 'defuse'; return ''; };
   M.stepSnd = (dt) => { const s = M.sd; s.t -= dt; if (s.ph === 'end') { if (s.t <= 0) next(); return; }
     const up = [0, 0]; for (const p of M.P) if (p.dead <= 0) up[p.team]++; if (!up[1 - s.atk]) return round(s.atk, 'ตัดฝ่ายป้องกันหมด'); if (!up[s.atk] && s.ph === 'live') return round(1 - s.atk, 'ตัดฝ่ายบุกหมด');

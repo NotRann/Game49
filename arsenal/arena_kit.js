@@ -58,7 +58,7 @@ export function createKit(x) {
   /* the prompt of the one button that takes, plants and defuses */
   function prompt(A) {
     const M = A.M, me = A.me, w = me.dead > 0 || M.cd > 0 || M.over ? '' : M.canUse(me), k = touch ? '' : `<kbd>${x.useKey ? E(x.useKey()) : 'E'}</kbd> ค้าง · `; if (w) { const u = M.sd.use, p = u && u.i === 0 ? u.k : 0; return { w, h: `${k}${w === 'plant' ? 'วางระเบิด' : 'กู้ระเบิด'}${u && u.i !== 0 ? ' (เพื่อนกำลังทำ)' : ''}`, k: p }; }
-    const o = A.offer; if (!o) return null; const left = o.hand ? o.res : (o.mags || []).reduce((a, b) => a + b, 0), i = sec1(o.id) ? 1 : 0, old = A.guns()[i], n = Object.keys(o.att || {}).length; return { w: 'take', h: `${k}หยิบ <b>${E(nm(o.id))}</b> ${o.n}+${left}${n ? ` · ${n} ชิ้นส่วน` : ''}${old ? `<small>แทน ${E(nm(old))}</small>` : ''}`, k: A.held };
+    const c9 = M.sk && me.dead <= 0 && !me.ctl ? M.crateOf(me) : null; if (c9) return { w: 'open', h: `${k}เปิดพัสดุ${c9.side === M.sideOf(me) ? ' <b>' + E(x.eng().ARENA_STREAKS[c9.c].n) + '</b>' : ' ของศัตรู'}`, k: c9.w === 0 ? c9.k9 : 0 }; const o = A.offer; if (!o) return null; const left = o.hand ? o.res : (o.mags || []).reduce((a, b) => a + b, 0), i = sec1(o.id) ? 1 : 0, old = A.guns()[i], n = Object.keys(o.att || {}).length; return { w: 'take', h: `${k}หยิบ <b>${E(nm(o.id))}</b> ${o.n}+${left}${n ? ` · ${n} ชิ้นส่วน` : ''}${old ? `<small>แทน ${E(nm(old))}</small>` : ''}`, k: A.held };
   }
   /* ---------- the end ---------- */
   function results(M, me) {
