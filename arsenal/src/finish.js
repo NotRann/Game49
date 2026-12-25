@@ -5,6 +5,7 @@ const R = (a) => a.map(([re, m]) => [re, m]);
 const TABLE = R([
   /* order matters: the first match decides */
   /* PCM's own */ [/Coupler 12|Sleeper|Tuktuk|Buffalo|Signalman|Stubb|Switchyard/, { blk: 'prk', gun: 'prk', blu: 'enm', wd: 'wdr' }], [/Hornbill|Monsoon|Gecko|Banyan|Mekong|Heron|Kestrel|Sparrow|Twinrail/, { blk: 'nit', gun: 'nit' }], [/Stormcell|Longwave|Ionfall|Lodestone|Sunder|Fathom|Arcspread|Lantern|Tidewall/, { blk: 'nit', gun: 'gym' }], [/Needlework|Whisperline|Mantis|Flock|Swarm/, { blk: 'ano', gun: 'nit' }],
+  [/Sang 9mm/, { blk: 'nit', gun: 'prk' }], [/Akita|Riveter|MX Guardian|Origin-12/, { blk: 'enm', gun: 'prk' }],
   [/Uzi|MAC-10|OTs-9|Kiparis|TEC-9|korpion|M3A1|PPSh|RAMA|Arm Pistol|Striga|LAPA|MGV/, { blk: 'enm', gun: 'prk', blu: 'enm' }],
   [/AK-12|AK-15|AK-19|RPK-16|RPK-12|AK-10[345]|Galil|Vityaz|Vepr|Bizon|AS Val|VSS|SVU|OTs-14|AEK|AN-94|KRS|RK-9|Kastov|PU-21|Sokol/, { blk: 'enm', gun: 'prk', wd: 'lam', wdr: 'lam', bak: 'bkl' }],
   [/AK-|AKS|AK_|RPK|Dragunov|PKM|PKP|RPD|SKS|Type 63|Type 73|Type 88|Saiga|QBU|Han 86/, { blk: 'enm', gun: 'prk', blu: 'enm', wd: 'lam', wdr: 'lam', bak: 'bkl' }],
