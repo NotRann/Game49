@@ -153,10 +153,11 @@ const HD={/* cut helmet with a raised ridge and cheek plates */crest:K=>P('M75 6
  crew:K=>P('M73 72C64 24 84 18 100 18s36 6 27 54l-9 3q2-20-4-26-14-5-28 0-6 6-4 26z','#26292a','stroke="#0009"')+L('M88 20q-3 14-2 28M100 18v29M112 20q3 14 2 28','#44494a',4)+HS(K),
  band:K=>P('M77 50q23-9 46 0v6q-23-9-46 0z',K.A,'stroke="#0005"')};
 const LENS={d:'#1d2529',a:'#9a6b22',b:'#27506a',s:'#6b7f86',r:'#6e2a24',g:'#2c5340'};
-const PATCH=(F,x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="${F.sh}" fill="${c?mix(F.dark,'#ffffff',.05):F.dark}" stroke="${c?mix(F.col,F.dark,.55):F.col}" stroke-width="1.400"/><g fill="${c?mix(F.col,F.dark,.45):F.col}" stroke="none">${F.em}</g></g>`;
+const PNG=F=>{const m=window.RLMMARK&&window.RLMMARK[F.id];return m&&`data:image/png;base64,${m}`};
+const PATCH=(F,x,y,s,c)=>PNG(F)?`<image href="${PNG(F)}" x="${x-11*s}" y="${y-11*s}" width="${22*s}" height="${22*s}"${c?' opacity=".72"':''}/>`:`<g transform="translate(${x} ${y}) scale(${s})"><path d="${F.sh}" fill="${c?mix(F.dark,'#ffffff',.05):F.dark}" stroke="${c?mix(F.col,F.dark,.55):F.col}" stroke-width="1.400"/><g fill="${c?mix(F.col,F.dark,.45):F.col}" stroke="none">${F.em}</g></g>`;
 const cache=new Map();
 /* the marks of the five sides, in a square of -10…10 */
-function mark(F,size=96){return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24" width="${size}" height="${size}">${PATCH(F,0,0,1)}</svg>`)}
+function mark(F,size=96){if(PNG(F))return `img/fac/${F.id}.png`;return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24" width="${size}" height="${size}">${PATCH(F,0,0,1)}</svg>`)}
 function svg(v,k,F){const id=k+F.id+JSON.stringify(v);if(cache.has(id))return cache.get(id);
  const seed=[...id].reduce((a,c)=>Math.imul(a^c.charCodeAt(0),16777619)>>>0,2166136261),u='f'+seed.toString(36),c=v.c,t=v.t||c,mk=(n,cm,cs)=>`<pattern id="${u}${n}" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="${cs[0]}"/>${(CAM[cm]||CAM.plain)(cs,rnd(seed%9973+n.charCodeAt(0)))}</pattern>`,V=v.vc,A=v.va||lt(V,.07);
  const K={v,F,S:`url(#${u}s)`,S0:c[0],T:`url(#${u}t)`,V,A,M:v.st||dk(V,.35),sk:SK[v.sk],hc:HC[v.hc],B:v.bc||'#23282a',H:v.hh||dk(V,.1),Hc:v.hx?v.hh||c[0]:`url(#${u}s)`,Hb:v.hh||'#3b2b2b',lens:LENS[v.ln||'d'],X:v.x||'#5c6669'};if(v.S2)K.S2=v.S2;const shut=['gas','plate','facet','shell'].includes(v.cov),hid=v.cov==='bala'||shut||v.hd==='onyx',cap9=!['none','band','set','beret','back'].includes(v.hd);

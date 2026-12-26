@@ -15,7 +15,7 @@ The 270 places of the roster keep their keys. Loadouts, wins and favourites are 
 A team comes from one side; the two teams never wear the same; nobody stands in a match twice (Free For All too). Who is chosen changes looks only: health and weapons do not depend on it. In Breach the seven numbers belong to the roster place, as before; the list shows the first kit of each operator.
 
 ## What the pictures are, honestly
-Drawings (SVG) made by the program from modular parts, each operator with a written configuration of his own. They are not 3D models: REALISM is seen from above and has none. In the Phaser match the soldier is drawn from above with his cloth, vest, pack and headgear colours; in the older renderer the portrait stands in the ring. The fifth side was asked for after a unit of another game; it has a name, mark and people of its own instead.
+Drawings (SVG) made by the program from modular parts, each operator with a written configuration of his own. They are not 3D models: REALISM is seen from above and has none. In the Phaser match the soldier is drawn from above with his cloth, vest, pack and headgear colours; in the older renderer the portrait stands in the ring. The fifth side carries the name the owner of the game asked for, SHADOW COMPANY; its people, uniforms and crest are drawn for this game and are not those of any other. Crests: WC, VP, ID and ED were supplied by the owner (`img/fac`), OG is drawn here.
 
 ## WESTERN COALITION
 A joint force of five invented countries. Standard kit, long training, everything by procedure.
@@ -121,7 +121,7 @@ A secret organisation without a country. Dressed to be overlooked, with marks on
 | ED19 | OBOL | Theodosia Kyriakou | Quartermaster | Procurement |
 | ED20 | AFTERIMAGE | Soren Vantage | Special Agent | Specialist |
 
-## OBSIDIAN GROUP
+## SHADOW COMPANY
 A hired heavy assault force in black and dark grey. Thick armour, covered faces, first in and last out.
 
 | id | call sign | name | rank | specialty |
