@@ -62,7 +62,7 @@ D.WP.forEach(w=>{const r=row(K(w));if(r){RES[K(w)]=w[6];w[6]=r.cap}});
 const mk=(a,k)=>{if(!a||!a[3])return;if(k)a[3].mk=k;else delete a[3].mag};(D.A.mag||[]).forEach((a,i)=>mk(a,{0:1,1:2,2:3,9:4,10:3,11:5,12:6}[i]));(D.A.pmag||[]).forEach((a,i)=>mk(a,{0:1,1:2,3:4,5:6}[i]));
 for(const c in D.SUBS)for(const k in D.SUBS[c]){const x=D.SUBS[c][k][2];if(x&&c!=='me')delete x.mag}
 /* what a fitted laser unit really puts out: 1 red beam, 2 green beam, 4 white light. Travels with the attachment effects, read by the range and by Realism */
-const EM={las:[5,1,2,1,1,4,3],plas:[1,4,2,1,3]};for(const s in EM)(D.A[s]||[]).forEach((a,i)=>{if(a&&a[3]&&EM[s][i])a[3].em=EM[s][i]});window.AMMO.emit=att=>{const a=att||{};return a.las!=null?EM.las[a.las]||0:a.plas!=null?EM.plas[a.plas]||0:0};
+const EM={las:[5,1,2,1,1,4,3],plas:[1,4,2,1,3]};for(const s in EM)(D.A[s]||[]).forEach((a,i)=>{if(a&&a[3]&&EM[s][i])a[3].em=EM[s][i]});window.AMMO.emit=att=>{const a=att||{};let r=0;/* and what is clamped on the rails of ARENA */for(const k in a)if(/^x[rlbt][1-9]$/.test(k))r|=a[k]==='lamp'?4:a[k]==='dot'?2:0;return r|(a.las!=null?EM.las[a.las]||0:a.plas!=null?EM.plas[a.plas]||0:0)};
 window.AMMO.capM=(id,m)=>{const r=row(id),k=m&&m.mk;return!r?0:r.hand||!k?r.cap:k===4?r.drum:k===5?r.alt:k===6?r.sm:r.ext[k-1]};
 window.AMMO.resM=(id,m)=>{const r=row(id);return!r?0:r.hand?r.spare:r.spare*window.AMMO.capM(id,m)};
 /* ---------- how each shotgun works ----------

@@ -1,7 +1,7 @@
 /* forge.js — builds weapons from separate physical parts. Original geometry made for this game: no scans, no ripped or third-party models.
    Units are centimetres. +x = towards the muzzle, bore axis at y = 0, x = 0 at the front face of the receiver, z = sideways.
    A weapon is a specification (weapons.js); this file turns specification + fitted attachments into named parts and mounting sockets. */
-import { gx, GX } from './gfx/gx.js'; import { SKIN, kindOf, plan, inside } from './clear_mag.js'; import { extras } from './extras.js';
+import { gx, GX } from './gfx/gx.js'; import { SKIN, kindOf, plan, inside } from './clear_mag.js'; import { extras } from './extras.js'; import { barrels, KEYS as RK, side as rSide, count as rCount, at as rAt, sideOf as rOf, noOf as rNo } from './rails.js';
 import { Vector4, Group, Mesh, Shape, Path, ExtrudeGeometry, CylinderGeometry, TubeGeometry, CatmullRomCurve3, SphereGeometry, TorusGeometry, LatheGeometry, Vector2, Vector3, MeshStandardMaterial, MeshPhysicalMaterial, CanvasTexture, RepeatWrapping, SRGBColorSpace, Color, Object3D, Matrix4, BufferAttribute } from 'three';
 import { finish } from './finish.js';
 import { byId, zone, shade3, freeCamo } from './camo.js';
@@ -224,6 +224,7 @@ const SUPS = [{ L: 19, R: 2.05, k: 'mono' }, { L: 16, R: 1.9, m: 'tan' }, null, 
 const MZA = { 2: 'comp', 4: 'zehmn', 6: 'bfb', 10: 'ported', 11: 'brake' };
 /* barrel attachments: [length ×, radius ×, finish, extra] */
 const BRA = [[1.14, 1, 'blk'], [1.2, 1.05, 'gun', 'flute'], [1.32, 1.05, 'stl'], [.84, 1, 'blk'], [.55, 1, 'blk'], [.76, 1.04, 'gun'], [1.18, 1.35, 'blk'], [.72, .86, 'blk'], [.94, .84, 'stl'], [1.1, 1.2, 'gun', 'ring'], [1.06, 1.38, 'gun', 'flute'], [1.04, 1.24, 'blk', 'ring'], [1.25, 1, 'gun'], [1.12, 1.08, 'stl', 'spiral'], [.78, 1, 'gun'], [1.02, 1.12, 'blu']];
+barrels(BRA.map((q) => q[0]));
 const GRA = [null, ['ar', 'rub'], ['mg', 'pol'], null, null, ['ar', 'gry'], ['a2', 'pol'], ['thin', 'pol'], ['thin', 'gry']];
 export function assemble(spec, att = {}, o = {}) {
   const g = new Pen(o.hi || 1), s = spec; { const F0 = finish(spec.id), bare = o.bare; g.fin = { map: (p, m) => { const b = F0.map(p, m) || m, c = bare ? '' : zone(spec.id, p, b); return c ? b + '@' + c : b === m ? null : b; } }; } const S = { hatch: s.hatch || null, id: s.id || '' }, pist = !!s.pistol, a = pist ? { muz: att.pmuz, bar: att.pbar, las: att.plas, opt: att.popt, mag: att.pmag, ammo: att.pamm } : att, has = (k) => a[k] != null && a[k] >= 0;
@@ -264,6 +265,7 @@ export function assemble(spec, att = {}, o = {}) {
   if (s.un && !pist) { const U = s.un, x = a.ub >= 11 ? Math.min(Math.max(U.x, 13.4), bl - 14) : Math.min(U.x, (S.hgN || 99) - 2.6, bl - 3); if (has('ub')) { g.to('underbarrel'); if (U.clamp) { g.cx(x - 1.8, x + 1.8, U.clamp, 'blk', { y: U.y + U.clamp - .3 }); } g.push(x, U.y); UND[a.ub](g); g.pop(); } S.ub = [x, U.y - 1, 0]; }
   if (s.la && !pist) { const L = s.la, x = Math.min(L.x, (S.hgN || 99) - 3.6, bl - 4); if (has('las')) { g.to('laser').push(x, L.y || 0, L.z); LAS[a.las](g); g.pop(); } S.las = [x, L.y || 0, L.z + 1]; }
   s.xt && s.xt(g.to('receiver'), S, bl);
+  /* the places on the rails, for whoever points at them */ if (s.hg && !pist) for (const k of RK) if (rNo(k) <= rCount(s, att) && !rSide(s, rOf(k), att)) { const L = s.la, z = L ? L.z : (s.rw || 3.4) * .62, d = rOf(k), x = rAt(s, k, att); S[k] = d === 'R' || d === 'L' ? [x, L ? L.y || 0 : 0, (d === 'R' ? 1 : -1) * (z + .8)] : d === 'B' ? [x, (s.un ? s.un.y : -2.8) - .6, 0] : [x, 3, 0]; }
   for (const k in att) if (k[0] === 'x') { S.x = extras(g, S, att, s, o.tr == null ? -8 : o.tr, o.probe); break; }
   const G = g.finish(o.shadow); if (S.mb && S.mb.clr && !o.nofill) { const h = G.children.find((e) => e.name === 'magazine'), b = S.mb, put = (own) => { const I = inside(b.clr, mat, { hi: o.hi, own }), H = new Group(); H.position.set(b.x, b.y, 0); H.rotation.z = b.a; H.add(I); return [H, I]; }; if (h) { h.add(put(o.own)[0]); if (b.taped) { const [H, I] = put(0), W = new Group(); I.userData.mate = 1; W.position.set(b.x, b.y, 0); W.rotation.z = b.a; H.position.set(0, 2 * b.yc, 2 * b.zc); H.rotation.set(Math.PI, 0, 0); W.add(H); h.add(W); } } }
   G.userData = { sockets: S, bl, spec: s.name }; return G;
