@@ -4,7 +4,7 @@ import { formOf } from '../audio/profiles.js'; import { Vector3, Box3, Orthograp
 export const RANGE = { AREAS, DIST, TYPES, MOVES, TRAIN, LINE };
 /* where the camera of a steered machine sits: forward, up */ const EYE9 = { scout: [.2, .36], boomc: [.22, .42], mule: [.15, 1.16] };
 export { WAYS }; export { blastOf } from './gear.js'; export { pattern } from './gunplay.js'; import { aimOf as aimTimes } from './aim.js'; export { aimTimes }; export { rhythm, at as damageAt } from './balance.js'; export { MODES, SKILL, TUNE, arcade, MAPS, COURSES, HP, handling, ASSIST, GEAR, SMOKES, ROUNDS };
-export { OPS, OPT9 as OPS_TIME, HOW as DEPLOY_HOW, DEPLOYS }; export { STREAKS, SK_GROUP, GUNS as SK_GUNS, ENT as SK_ENT, skAllowed, skFit };
+export { TIP as THREAT_TIP } from './threats.js'; export { OPS, OPT9 as OPS_TIME, HOW as DEPLOY_HOW, DEPLOYS }; export { STREAKS, SK_GROUP, GUNS as SK_GUNS, ENT as SK_ENT, skAllowed, skFit };
 export const planOf = (k) => { const m = build([...MAPS, ...COURSES].find((x) => x.k === k)); return { size: m.size, boxes: m.boxes.map((b) => [b.x, b.z, b.w, b.d, b.y + b.h, b.m]), points: m.points, theme: m.theme }; };
 /* o: what createRange needs, and m: match options, fire(id): weapon for the hands with arcade numbers, onEvent */
 const hyp3 = (x, y, z) => Math.hypot(x, y, z);

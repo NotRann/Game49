@@ -19,7 +19,7 @@ const kindOf = (id) => { const c = String(id || '').split('|')[0]; return !id ? 
 export function createFeedback(x) {
   const op = (k) => { const v = x.opt()[k]; return v == null ? FB_DEF[k] : v; }, soft = () => x.calm || op('fbCalm') ? 1 : 0, E = x.E;
   let cv = null, g = null, R = 0, el = {}, B = null, mark = null, heat = 0, src = [], neutral = null, card = null, wait = [], aside = [], rows = [], T = 0, lowT = 0, lowN = 0, low = false, dirty = false, sndT = -1, ghost = 1, tx = {}, shown = {};
-  const none = () => ({ n: 0, who: new Set(), kills: new Map(), arm: 0, brk: 0, head: 0, crit: 0, dev: 0, devK: 0, out: 0, id: '', inH: 0, inA: 0, inB: 0 });
+  const none = () => ({ n: 0, who: new Set(), kills: new Map(), arm: 0, brk: 0, head: 0, crit: 0, dev: 0, devK: 0, weak: 0, out: 0, id: '', inH: 0, inA: 0, inB: 0 });
   /* sound: levels go through the game's own volume and mute (x.tone, x.hush), then through this slider */
   const tone = (f, t, v, y, to) => op('sndF') > 0 && x.tone(f, t, v * op('sndF'), y, to), hush = (t, f, v, y, to, q) => op('sndF') > 0 && x.hush(t, f, v * op('sndF'), y, to, q), later = [], at = (ms, f) => { later.push(setTimeout(f, ms)); if (later.length > 40) later.splice(0, 20); };
   /* one spent case that falls on a hard floor: the sound of a kill here, once for each in a row */ const brass = (i, v) => { tone(3050 + i * 310, .07, .075 * v, 'triangle', 2700 + i * 310); tone(4620 + i * 420, .045, .045 * v, 'sine'); };
@@ -42,7 +42,7 @@ export function createFeedback(x) {
       if (e.i === 0) { const arm = e.arm || 0, hp = e.hp == null ? e.d : e.hp; B.inH += hp; B.inA += arm; if (e.brk) B.inB = 1; from(e.from, e.a, hp, arm); }
       return false; }
     if (e.k === 'hit' && e.i === 0) { from(e.from, 0, 20, 0); return false; }
-    if (e.k === 'mark') { if (e.ent) { B.dev++; B.id = B.id || e.id || ''; if (e.killed && !B.n) B.devK++; } return true; }
+    if (e.k === 'mark') { if (e.ent) { B.dev++; if (e.weak) B.weak = 1; B.id = B.id || e.id || ''; if (e.killed && !B.n) B.devK++; } return true; }
     if (e.k === 'kill') { feed(e, M); if (e.a === 0 && e.i !== 0) { if (!B.kills.has(e.i)) B.kills.set(e.i, e); } return false; }
     if (e.k === 'assist' && e.i === 0) { note(`ช่วยกำจัด${e.b != null ? ` <u>${E(x.human(e.b))}</u>` : ''}`, e.n || 40, 1.7); if (T - (shown.as || -9) > .25) { shown.as = T; SND.assist(); } return true; }
     if (e.k === 'spawn' && e.i === 0) reborn(); if (e.k === 'go') { reborn(); card = null; wait = []; } return false; }
@@ -51,7 +51,7 @@ export function createFeedback(x) {
   function from(p, a, hp, arm) { const v = Math.max(8, hp + arm * .7); if (!p) { neutral = { t: op('dirT'), v: cl((neutral && neutral.t > 0 ? neutral.v * .6 : 0) + v, 0, 120), arm: arm > hp }; return; } let s = src.find((q) => q.a === a && Math.hypot(q.p[0] - p[0], q.p[2] - p[2]) < 9); if (!s) { s = { a, v: 0 }; src.push(s); if (src.length > 6) src.sort((q, r) => r.t - q.t).pop(); } s.p = [p[0], p[1], p[2]]; s.v = cl(s.v * cl(s.t || 0, 0, 1) * .6 + v, 0, 130); s.t = op('dirT'); s.arm = arm > hp; }
   /* ---------- once in a frame ---------- */
   function settle(M, me) { const b = B; B = none();
-    if (b.n || b.dev || b.kills.size) { const c = String(b.id || (b.kills.size ? [...b.kills.values()][0].id : '')).split('|')[0], F = FEEL[c] || FEEL.ar, kind = b.kills.size || b.devK || b.out ? 'kill' : b.brk ? 'brk' : b.head ? 'head' : b.arm ? 'arm' : b.crit ? 'crit' : b.n ? 'body' : 'dev'; const old = mark && mark.t > 0 && RANK.indexOf(mark.k) < RANK.indexOf(kind) && mark.t > mark.T * .45; heat = Math.min(1, heat + .16);
+    if (b.n || b.dev || b.kills.size) { const c = String(b.id || (b.kills.size ? [...b.kills.values()][0].id : '')).split('|')[0], F = FEEL[c] || FEEL.ar, kind = b.kills.size || b.devK || b.out ? 'kill' : b.brk ? 'brk' : b.head ? 'head' : b.arm ? 'arm' : b.crit ? 'crit' : b.n ? 'body' : b.weak ? 'crit' : 'dev'; const old = mark && mark.t > 0 && RANK.indexOf(mark.k) < RANK.indexOf(kind) && mark.t > mark.T * .45; heat = Math.min(1, heat + .16);
       /* a weightier mark is left standing: the next small hit only keeps it alive */ if (old) mark.t = Math.max(mark.t, mark.T * .6); else { const T9 = F[0] * ({ kill: 1.9, brk: 1.7, head: 1.35 }[kind] || 1); mark = { k: kind, t: T9, T: T9, s: F[1] * (1 + .05 * Math.min(8, Math.max(0, b.n - 1))), w: F[2] * (1 + (c === 'sg' ? .09 * Math.min(8, b.n) : 0)), n: b.who.size, head: !!b.head || [...b.kills.values()].some((e) => e.head), arm: b.arm > 0, px: c === 'sg' ? b.n : 0 }; }
       /* one sound a frame, never closer than 45 ms, softer while the trigger is held */ if (kind === 'kill' || T - sndT > .045) { sndT = T; const n = b.kills.size ? Math.max(1, ...[...b.kills.values()].map((e) => e.multi || 1)) : 1; SND[kind](F[3], F[4] * (kind === 'kill' ? 1 : 1 - .45 * heat), n); if (n >= 3) SND.great(1, 1, n); } }
     if (b.kills.size) praise([...b.kills.values()], M, me);

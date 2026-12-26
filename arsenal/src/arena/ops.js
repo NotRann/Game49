@@ -9,15 +9,17 @@ export const OPS = {
 };
 /* seconds. up: the gun goes down, the device comes up · act: it is worked · hit: when in it the reward is called · down: back to the gun. Pressing fire or aim during the last part goes straight back */
 export const TIME = { tablet: { up: .42, act: .36, hit: .24, down: .32 }, desig: { up: .36, act: .52, hit: .48, down: .3 }, radio: { up: .36, act: .92, hit: .76, down: .32 }, remote: { up: .4, act: .34, hit: .26, down: .3 }, launch: { up: .38, act: .46, hit: .28, down: .28 }, switch: { up: .36, act: .4, hit: .28, down: .28 }, place: { up: .36, act: .44, hit: .34, down: .28 } };
+/* the tablet asks the radar once for each reward: an edge that runs outward from the player (metres a second), and what it met stays where it was seen for some seconds. No following, nothing on the small map, nothing while the enemy jams */ export const SWEEP = { v: 55, life: 6 };
 export const AIMED = { tablet: 1, desig: 1, place: 1 }, LINED = { carpet: 1, silent: 1, cruise: 1 }, WAIT = 3.5;
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), cl = (v, a, b) => Math.max(a, Math.min(b, v));
 /* x: { M, me, S: STREAKS, hands: { up(k, y) → bool, act(y, sec), down(sec), drop(soft), led(c), busy(), cur(u, v) }, tell(what, extra), look(): [eye, direction] } */
 export function createOps(x) {
-  const { M, me, S } = x; let q = null; const [W, D] = M.w.m.size;
+  const { M, me, S } = x; let q = null; const asked = {}; const [W, D] = M.w.m.size;
   const spot = () => { const z = M.skSpot(me, q.k, q.cur[0], q.cur[1]); q.p = z.p; q.ok = z.ok; q.why = z.why; }, sight = () => { const [e, d] = x.look(), z = M.skMark(me, q.k, e, d); q.p = z.p; q.ok = z.ok; q.why = z.why; q.yaw = me.yaw; q.far = z.p ? Math.hypot(z.p[0] - e[0], z.p[1] - e[1], z.p[2] - e[2]) : 0; };
   const aim = () => (q.y === 'tablet' ? spot() : sight()), go = (ph) => { q.ph = ph; q.t = 0; }, end = (soft) => { q = null; x.hands.drop(soft); };
   /* is the place still good at the moment it counts? */ const still = () => { if (q.y === 'tablet') { spot(); return q.ok ? '' : q.why || 'far'; } if (q.y === 'desig') { /* the laser has to stay on it */ const [e] = x.look(), l = Math.hypot(q.at[0] - e[0], q.at[2] - e[2]); return M.w.sees(e, [q.at[0], q.at[1] + .3, q.at[2]]) && l < S[q.k].put + 3 ? '' : 'lost'; } const l = Math.hypot(q.at[0] - me.x, q.at[2] - me.z); if (l > S[q.k].put + 1.1) return 'moved'; return M.w.free(q.at[0], q.at[2], q.at[1] + .06, .26, .9) ? '' : 'wall'; };
-  function call() { const w = q.at && AIMED[q.y] ? still() : '', r = w || M.skUse(me, q.slot, q.at ? q.at.slice() : null, q.yaw); if (r) { x.hands.led('no'); x.tell('no', { why: r }); q.bad = r; return false; } q.done = 1; x.hands.led('ok'); x.tell('ok', { p: q.at }); return true; }
+  const sweep = (dt) => { const jam = M.jammed && M.jammed(me); let w = q.sw; if (!w) { if (q.done || asked[q.k] || jam) return; asked[q.k] = 1; w = q.sw = { x: me.x, z: me.z, r: 0, b: {}, n: 0, on: 1 }; x.tell('sweep'); } for (const i in w.b) if ((w.b[i].t -= dt) <= 0) delete w.b[i]; if (!w.on) return; if (jam) { w.on = 0; return; } w.r += SWEEP.v * dt; for (const p of M.P) if (!p.dead && !w.b[p.i] && !(w.hit || (w.hit = {}))[p.i] && M.foe(me, p) && Math.hypot(p.x - w.x, p.z - w.z) <= w.r) { w.hit[p.i] = 1; w.b[p.i] = { x: p.x, z: p.z, t: SWEEP.life, T: SWEEP.life }; w.n++; } if (w.r > Math.hypot(W, D)) w.on = 0; };
+  function call() { const w = q.at && AIMED[q.y] ? still() : '', r = w || M.skUse(me, q.slot, q.at ? q.at.slice() : null, q.yaw); if (r) { x.hands.led('no'); x.tell('no', { why: r }); q.bad = r; return false; } q.done = 1; delete asked[q.k]; x.hands.led('ok'); x.tell('ok', { p: q.at }); return true; }
   return {
     get on() { return !!q; }, get q() { return q; }, get kind() { return q ? q.y : ''; }, /* the place that is being chosen, for the picture and the screen */ get mark() { return q && AIMED[q.y] && q.ph !== 'down' && q.ph !== 'wait' ? { slot: q.slot, k: q.k, y: q.y, p: q.at || q.p, ok: q.ok, why: q.why, yaw: q.yaw, set: !!q.at, far: q.far } : null; },
     /* → '' or why not. The same key again puts it away */ start(slot, k, why) { if (q) { if (q.slot === slot || q.done) { this.cancel(); return ''; } if (q.ph === 'act') return 'busy'; this.cancel(1); } if (why) return why; q = { slot, k, y: OPS[k] || 'radio', ph: 'wait', t: 0, p: null, ok: false, why: '', yaw: me.yaw, cur: null, at: null, done: 0, far: 0 }; if (q.y === 'tablet') { /* the first place: some way ahead, on the map */ const f = Math.min(16, Math.min(W, D) * .3); q.cur = [cl(me.x + Math.cos(me.yaw) * f, -W / 2 + 1, W / 2 - 1), cl(me.z + Math.sin(me.yaw) * f, -D / 2 + 1, D / 2 - 1)]; } this.step(0); return ''; },
@@ -27,7 +29,7 @@ export function createOps(x) {
     step(dt) {
       if (!q) return; const T = TIME[q.y]; q.t += dt; if (me.dead > 0 || M.over || me.ctl && !q.done) { end(false); return; } if (!q.done && M.skAt(me, q.slot) !== q.k) { end(true); return; }
       if (q.ph === 'wait') { if (!x.hands.busy() && !me.tr && !(me.dive > 0)) { if (x.hands.up(q.k, q.y)) { go('up'); x.tell('up'); } } if (q && q.ph === 'wait') { if (q.t > WAIT) { q = null; x.tell('no', { why: 'busy' }); } return; } }
-      if (AIMED[q.y] && !q.at) aim();
+      if (AIMED[q.y] && !q.at) aim(); if (q.y === 'tablet' && q.ph !== 'up') sweep(dt);
       if (q.ph === 'up' && q.t >= T.up) go(AIMED[q.y] ? 'aim' : 'act0');
       if (q.ph === 'aim' && q.want) { q.want = 0; if (q.ok) { q.at = q.p.slice(); go('act0'); } }
       if (q.ph === 'act0') { go('act'); x.hands.act(q.y, T.act); x.tell({ tablet: 'tap', desig: 'lock', radio: 'talk', remote: 'key', launch: 'key', switch: 'key', place: 'set' }[q.y]); }

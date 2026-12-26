@@ -29,8 +29,10 @@ Setting `intro`: 0 off, 2 always short, 1 whole the first time, 3 always whole. 
 | carried and set down | ammo cover trophy sentry post plates skyg humt bulw scout boomc mule | choose, then 0.34 s |
 
 One moment counts: `M.skUse` is called while the device is worked. Before it: the same key, aiming, death or the end of the match put it away and the reward stays. At it: the place is checked again (laser line, distance, free space, rules); if it fails the lamp goes red, the reason is said, the reward stays. After it: firing goes straight back to the gun.
+The devices with a screen are held with the glass turned to the eye (3 to 9 degrees off, before v3.70 28 to 43). The tablet asks the radar once for each reward (`SWEEP` in ops.js: 55 m/s, places kept 6 s): everybody the edge meets is drawn where he was then, on the tablet only. Putting it away and taking it out again gives no second look; a Counter-UAV of the enemy blocks it, and the look is kept for later.
+
 Changed for players: a call now takes 0.6 to 1.2 seconds in which one cannot shoot, and rewards of the tablet can be put on any open place of the map instead of only where one looks. Costs, damage, times and limits of the rewards are the same.
 Computer players call at once as before; from outside a hand goes to the radio for a second.
 
 ## Tests
-`arena_ops_test.py` (10 checks: all 40 rewards from key to gun, putting away, death, refusal, laser cut, walking off, reload, tablet, end), `arena_deploy_test.py` (7 checks: all ways of 19 maps, and the move into first person). Emulated Chromium with a software renderer. Not tested: real phones, Safari, Firefox, how sounds are to the ear.
+`arena_ops_test.py` (13 checks: all 40 rewards from key to gun, putting away, death, refusal, laser cut, walking off, reload, tablet, the radar look, the angle of the glass, end), `arena_deploy_test.py` (7 checks: all ways of 19 maps, and the move into first person). Emulated Chromium with a software renderer. Not tested: real phones, Safari, Firefox, how sounds are to the ear.

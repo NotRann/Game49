@@ -6,9 +6,9 @@ const round = (w, h, d, r) => { const s = new Shape(), x = w / 2, y = h / 2; s.m
 /* w, h: pixels of the picture */ const screenOf = (g, sx, sy, z, w, h, rx = 0, y = 0) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.generateMipmaps = false; t.minFilter = 1006; const m = new MeshBasicMaterial({ map: t, toneMapped: false, fog: false }), e = new Mesh(new PlaneGeometry(sx, sy), m); e.position.set(0, y, z); e.rotation.x = rx; g.add(e); g.userData.screen = { c, g: c.getContext('2d'), t, e, w: sx, h: sy }; return e; };
 /* grips and places in the left hand [x along the fingers, y, z away from the palm, three turns], how it is held up [right, up, back, tilt, turn, roll] and what it does while it works: end of the movement, 0 = stays */
 export const GRIP = {
-  tablet: { g: [1.5, 1.6, 12.9, 0, -1.571, 0], pose: 'cup', show: [-.137, -.112, -.225, .3, 0, 0], r: 'tap' },
-  desig: { g: [1.4, .5, 7.3, .72, -1.571, 0], pose: 'ball', show: [-.08, -.118, -.25, .16, .02, .74], r: 'two' }, remote: { g: [1.6, .4, 9, .6, -1.571, 0], pose: 'ball', show: [-.098, -.14, -.24, .5, .02, .62], r: 'two', thumb: 1 },
-  radio: { g: [1.5, -1.6, 2.9, 0, -1.571, 0], pose: 'wrap', show: [-.105, -.13, -.27, .22, .12, .14], act: [-.075, -.085, -.215, .42, .3, .2], talk: 1, thumb: 1 }, switch: { g: [1.4, -1, .2, 0, -1.571, 0], pose: 'wrap', show: [-.075, -.105, -.29, .5, .2, .1], act: [-.072, -.115, -.295, .46, .2, .1], back: 1, thumb: 1 },
+  tablet: { g: [1.5, 1.6, 12.9, 0, -1.571, 0], pose: 'cup', show: [-.137, -.074, -.236, -.32, 0, 0], r: 'tap' },
+  desig: { g: [1.4, .5, 7.3, .72, -1.571, 0], pose: 'ball', show: [-.08, -.112, -.25, -.3, .02, .74], r: 'two' }, remote: { g: [1.6, .4, 9, .6, -1.571, 0], pose: 'ball', show: [-.098, -.128, -.24, -.4, .02, .62], r: 'two', thumb: 1 },
+  radio: { g: [1.5, -1.6, 2.9, 0, -1.571, 0], pose: 'wrap', show: [-.105, -.13, -.27, -.32, .12, .14], act: [-.075, -.085, -.215, -.12, .3, .2], talk: 1, thumb: 1 }, switch: { g: [1.4, -1, .2, 0, -1.571, 0], pose: 'wrap', show: [-.075, -.105, -.29, .5, .2, .1], act: [-.072, -.115, -.295, .46, .2, .1], back: 1, thumb: 1 },
   place: { g: [1.5, .4, 12.6, .8, -1.571, 0], pose: 'ball', show: [-.132, -.165, -.31, .12, .02, .82], act: [-.13, -.3, -.46, -.5, .02, .8], r: 'two', out: .76 },
   launch: { g: [1.5, 8.6, .1, 0, -1.571, 0], pose: 'wrap', show: [-.07, -.2, -.36, .22, .08, .04], act: [-.05, .03, -.47, .75, .05, 0], out: .62, dip: [-.08, -.27, -.31, .05, .08, .04] }
 };

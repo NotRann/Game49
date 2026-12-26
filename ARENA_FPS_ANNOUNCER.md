@@ -10,7 +10,7 @@ Universe: PCM_REALISM_ARENA.
 | `arsenal/tools/voice_build.py` | makes the packs, takes real recordings where there are some |
 
 ## State of the voices
-**All 236 lines have a clip in all three voices, and all of them are synthetic.** They were made with Piper and the model "en-us-libritts-high" (LibriTTS, http://www.openslr.org/60/, CC BY 4.0), speakers 518 (command), 287 (assault), 345 (special operations). No actor has recorded anything, and there is no spoken Thai: the free model has none. Thai is shown as words.
+**All 239 lines have a clip in all three voices, and all of them are synthetic.** They were made with Piper and the model "en-us-libritts-high" (LibriTTS, http://www.openslr.org/60/, CC BY 4.0), speakers 518 (command), 287 (assault), 345 (special operations). No actor has recorded anything, and there is no spoken Thai: the free model has none. Thai is shown as words.
 To replace a line: put `WORK/own/<voice>/<id>.wav` and run `voice_build.py MODEL.onnx arsenal/voice WORK`. Ids and words are in the list below. To add a voice: an entry in `VOICES`, a fourth text in each line, a pack.
 
 ## Rules
@@ -125,6 +125,9 @@ Only the chosen voice is fetched, once, 1.8 / 1.7 / 1.5 MB. Clips are decoded wh
 | hunter | 2 | A hunter drone is on you. Shoot it down. | Drone on you! Kill it! | Drone on you. | โดรนกำลังไล่คุณ |
 | disrupted | 1 | Enemy systems disrupted. | Fried them! Move in! | Systems disrupted. | ระบบของศัตรูขัดข้อง |
 | sold | 1 | Your equipment is offline. | They fried your gear! | Equipment offline. | อุปกรณ์ของคุณขัดข้อง |
+| locked | 2 | You are targeted. Break line of sight. | It is locked on you! Get behind something! | You are targeted. Break contact. | ถูกเล็งอยู่ หลบให้พ้นสายตา |
+| asset | 2 | Enemy anti-air is tracking our aircraft. | They are locking on to our bird! | Our aircraft is targeted. | ต่อต้านอากาศยานของศัตรูล็อกเครื่องของเรา |
+| passed | 0 | The threat has passed. | It is gone! Move! | Threat gone. | ภัยผ่านไปแล้ว |
 | ev_rain | 1 | Heavy rain moving in. | Here comes the rain! | Rain inbound. | ฝนหนักกำลังเข้ามา |
 | ev_fog | 2 | Coastal fog approaching. Visibility will drop. | Fog is rolling in! Watch your corners! | Fog inbound. Visibility dropping. | หมอกกำลังเข้า ทัศนวิสัยจะลดลง |
 | ev_storm | 2 | Severe thunderstorm approaching. | Big storm coming! Hold on to something! | Storm inbound. | พายุฝนฟ้าคะนองกำลังมา |
