@@ -118,3 +118,4 @@ export function createViewer(host, opt = {}) {
     destroy() { dead = true; ++req; cancelAnimationFrame(raf); if (fp) { fp.destroy(); fp = null; } clear(); for (const h of hot.values()) h.dispose(); hot.clear(); freeMaterials(); lit.destroy(); if (key.shadow.map) key.shadow.map.dispose(); for (const m of [sh, ring, cat]) { m.geometry.dispose(); m.material.dispose(); } st.dispose(); env.dispose(); document.removeEventListener('visibilitychange', vis); ro.disconnect(); R.dispose(); R.forceContextLoss(); cv.remove(); } };
   api.light('studio'); size(); return api;
 }
+export { handOf } from "./handling.js"; export const TUBE_IDS = Object.keys(TUBES); import { TUBES } from "./tubes.js";

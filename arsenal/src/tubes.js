@@ -1,0 +1,39 @@
+/* tubes.js — loading the launchers that have neither a magazine nor a rocket in front: what is really changed on each, and by which hand.
+   breech: opened behind, the round slid in from the rear, shut again · tube: the empty tube is changed for a full one below the view, then its battery goes into the grip and is turned tight · cell: an energy cell comes out of the housing and a new one goes in.
+   The whole takes as long as it always did; it counts as loaded when the last part is shut, not before. Centimetres of the gun: x to the muzzle, y up, z to the right. */
+import { Group, Mesh, CylinderGeometry, SphereGeometry, BoxGeometry } from 'three';
+const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (t) => t * t * (3 - 2 * t), seg = (u, a, b) => sm(cl((u - a) / (b - a), 0, 1)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+/* at: where the part sits, from: where it comes from, before the last push · pose: how the gun is held for it [right, up, back, muzzle up, left, roll] */
+const T = {
+  'ln|AAROW 109': { k: 'breech', at: [-34, 0, 0], from: [-74, -4, -7], r: 4.2, l: 34, rear: -52, pose: [.2, -.02, -.3, .1, -1.02, -.1] }, 'ln|Strela-P': { k: 'breech', at: [-58, 0, 0], from: [-98, -4, -7], r: 3.5, l: 36, rear: -84, pose: [.4, .05, -.4, .02, -1.3, -.06] },
+  'ln|CIGMA 2B': { k: 'tube', at: [16.5, -10.6, 0], from: [30, -14, -3], r: 1.9, l: 8.5, turn: 1.2, pose: [-.01, .055, -.07, .2, .12, -.5] }, 'ln|Cigma 2': { k: 'tube', at: [5, -8.9, 0], from: [19, -13, -3], r: 1.65, l: 13, turn: 1.2, pose: [-.01, .055, -.07, .2, .12, -.5] },
+  'ln|PILA': { k: 'tube', at: [31, -7, 0], from: [31, -17, -4], r: 2.65, ball: 1, turn: 1.4, pose: [-.03, .06, -.02, .2, .1, -.45] }, 'ln|FGM-148 Javelin': { k: 'tube', at: [4, -9.5, 0], from: [4, -20, -6], r: 2, l: 7, turn: 1.1, pose: [-.02, .05, -.06, .2, .12, -.45] },
+  'ln|A.R.C. M1': { k: 'cell', at: [-4, -5.6, 0], from: [-4, -17, -5], box: [8, 5.4, 3.8], em: 0x6fb8ff, pose: [-.01, .06, -.08, .26, .1, -.55] }, 'ln|Stormender': { k: 'cell', at: [3, -5.4, 0], from: [3, -18, -5], box: [9, 5.6, 4.4], em: 0x8fd0ff, pose: [-.01, .06, -.08, .26, .1, -.5] }
+};
+export const TUBES = T;
+export function tubeProp(id, mat, glow) { const q = T[id]; if (!q) return null; const g = new Group(), add = (geo, m, x = 0, y = 0, z = 0) => { const e = new Mesh(geo, m); e.position.set(x, y, z); g.add(e); return e; }, X = (r, r2, l, x, m) => { const e = add(new CylinderGeometry(r2, r, l, 20), m, x); e.rotation.z = -Math.PI / 2; return e; };
+  if (q.k === 'breech') { X(q.r, q.r, q.l * .62, -q.l * .14, mat('od')); X(q.r, q.r * .45, q.l * .28, q.l * .31, mat('od')); X(q.r * 1.02, q.r * 1.02, 1.2, q.l * .1, mat('ylw')); X(q.r * .8, q.r * .8, 2, -q.l * .47, mat('gun')); X(q.r * .4, q.r * .3, 2.4, q.l * .48, mat('alu')); }
+  else if (q.k === 'cell') { const [a, b, c] = q.box; add(new BoxGeometry(a, b, c), mat('gry')); add(new BoxGeometry(a * .7, b * .3, c + .15), glow(q.em)); add(new BoxGeometry(a + .3, .8, c + .3), mat('blk'), 0, -b / 2 + .3); }
+  else if (q.ball) { add(new SphereGeometry(q.r, 20, 14), mat('od')); X(1.4, 1.4, 1.4, -2.7, mat('gun')); } else { X(q.r, q.r, q.l, 0, mat('gun')); X(q.r * 1.06, q.r * 1.06, 1, -q.l * .3, mat('alu')); X(q.r * .7, q.r * .7, 1, q.l / 2 + .4, mat('blk')); }
+  g.traverse((e) => { if (e.isMesh) { e.layers.mask = 1; e.frustumCulled = false; } }); return g; }
+/* u 0…1 over the whole time */
+export function tubeClip(w, D) {
+  const q = T[w.id] || { k: 'tube', at: [0, -6, 0], from: [0, -18, -5], r: 1.8, l: 8, pose: [0, .05, -.06, .2, .1, -.45] }, bag = [w.tr[0] - 2, -36, -15], P = q.pose, two = q.k === 'tube', s0 = two ? .4 : 0, V = (u) => (u - s0) / (1 - s0), U = (v) => s0 + v * (1 - s0), out = q.k !== 'tube';
+  /* v: the part itself. The old one comes out first where there is one that can be drawn out */
+  const a = out ? [.1, .2, .3, .42] : [0, 0, 0, .12], b = [a[3], a[3] + (q.k === 'breech' ? .05 : .12), .64, .76, .84, .97], away = q.k === 'breech' ? [-92, -6, -8] : q.from;
+  const f = (u, A) => {
+    if (two) { /* the tube is changed below the view, both arms at it */ const t = seg(u, 0, .13) * (1 - seg(u, .29, .43)); A.py -= .5 * t; A.rx -= .42 * t; A.rz += .12 * Math.sin(u * 34) * t; A.pz += .04 * t; }
+    const v = V(u); if (v <= 0) return; const g = seg(v, two ? .02 : 0, .16) * (1 - seg(v, .84, 1)); A.px += P[0] * g; A.py += P[1] * g; A.pz += P[2] * g; A.rx += P[3] * g; A.ry += P[4] * g; A.rz += P[5] * g; let p = null, h = null, tn = 0, on = 0;
+    if (out && v < a[3]) { /* the empty one */ on = seg(v, 0, a[0]); const t = seg(v, a[1], a[2]); h = v < a[2] ? mix(q.at, away, t) : mix(away, bag, seg(v, a[2], a[3])); p = v > a[1] - .01 ? h : null; }
+    else if (v < b[4]) { on = 1; const L = v < b[0] + .02 ? bag : v < b[2] ? mix(bag, q.from, seg(v, b[1], b[2] - (q.k === 'breech' ? .015 : .04))) : mix(q.from, q.at, seg(v, b[2], b[3])); if (!out && v < b[0]) on = seg(v, 0, b[0]); h = L; p = v > b[0] + .02 && v < b[3] + .012 ? L : null; tn = q.turn ? q.turn * seg(v, b[3] - .01, b[4]) : 0; if (v > b[3] && !q.turn) h = mix(q.at, [q.at[0], q.at[1] - 2.4, q.at[2] - 1], seg(v, b[3], b[4])); const s = seg(v, b[3] - .02, b[3]) * (1 - seg(v, b[3], b[3] + .05)); A.pz += .012 * s; A.rx -= .035 * s; }
+    else { on = 1 - seg(v, b[4], b[5]); h = q.at; }
+    if (h) { /* on the way to the pouch the arm does not pull the gun along */ A.loose9 = v > a[1] && v < b[2] - .05 ? 1 : 0; A.lh = ['spot', on, h]; A.lp = q.k === 'breech' ? 'cup' : q.k === 'cell' ? 'ball' : 'wrap'; A.lq = q.k === 'breech' || q.k === 'cell' ? 'under' : 'side'; } if (h && q.rear) { /* the hand stays behind the breech and pushes with the palm; it comes there on the way up, not at once */ const k = seg(h[1], -30, -6); A.lh = ['spot', on, [h[0] + (Math.min(h[0] - 3, q.rear) - h[0]) * k, h[1] - .5 * k, h[2]]]; } if (p) A.tp = [p[0], p[1], p[2], tn, q.k === 'breech' ? .12 * (1 - seg(v, b[1], b[2] - .02)) : 0]; else if (two && v >= b[3]) A.tp = [q.at[0], q.at[1], q.at[2], tn, 0]; };
+  f.T = D; f.keys = [[.02, 'cloth'], ...(two ? [[.17, 'off'], [.3, 'take']] : [[U(a[1]), 'open'], [U(a[1] + .04), 'off']]), [U(b[1]), 'cloth'], [U(b[2]), 'touch'], [U(b[3] - .01), 'in'], [U(b[4] - .02), 'shut'], [Math.min(.985, U(.93)), 'arm']]; return f;
+}
+
+/* the launcher under the barrel: tube forward, a round from the pouch into its rear, tube back. B: the box of the part {x0,x1,y0,y1} in cm of the gun */
+export const GLD = 1.55;
+export function underClip(w, B) { const y = (B.y0 + B.y1) / 2, port = [B.x0 + 3, y, 0], grip = [(B.x0 + B.x1) / 2 + 2, y - .5, 0], bag = [w.tr[0] - 2, -36, -15], pre = [B.x0 + 1, y - 7, -5];
+  const f = (u, A) => { const g = seg(u, 0, .14) * (1 - seg(u, .84, 1)); A.px -= .02 * g; A.py += .045 * g; A.pz -= .05 * g; A.rx += .22 * g; A.ry += .1 * g; A.rz -= .42 * g; A.ubx = 6.5 * seg(u, .15, .25) * (1 - seg(u, .74, .82)); let h, on = 1, p = null; if (u < .26) { on = seg(u, 0, .13); h = [grip[0] + A.ubx, grip[1], 0]; } else if (u < .42) { h = mix([grip[0] + 6.5, grip[1], 0], bag, seg(u, .26, .42)); A.loose9 = 1; } else if (u < .7) { h = u < .58 ? mix(bag, pre, seg(u, .44, .57)) : mix(pre, port, seg(u, .59, .68)); p = h; A.loose9 = u < .52 ? 1 : 0; } else { h = mix(port, [grip[0] + A.ubx, grip[1], 0], seg(u, .7, .75)); on = 1 - seg(u, .84, .98); } A.lh = ['spot', on, h]; A.lp = p ? 'ball' : 'wrap'; A.lq = 'under'; if (p) A.tg = p; };
+  f.keys = [[.02, 'cloth'], [.18, 'open'], [.44, 'cloth'], [.6, 'touch'], [.68, 'in'], [.8, 'shut']]; return f; }
+export function shell40(mat) { const g = new Group(), X = (r, r2, l, x, m) => { const e = new Mesh(new CylinderGeometry(r2, r, l, 18), m); e.position.x = x; e.rotation.z = -Math.PI / 2; g.add(e); }; X(2, 2, 4.4, -1.4, mat('alu')); X(1.95, 1.95, 2.2, 1.9, mat('od')); const s = new Mesh(new SphereGeometry(1.9, 16, 10), mat('brs')); s.position.x = 3; g.add(s); g.traverse((e) => { if (e.isMesh) { e.layers.mask = 1; e.frustumCulled = false; } }); return g; }
