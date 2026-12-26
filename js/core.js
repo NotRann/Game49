@@ -1237,7 +1237,7 @@ const PN_LIST=[
 const PN_GO={dle:()=>dleLaunch(),cm:()=>cmLaunch(),wr:()=>wrLaunch(),wl:()=>wlLaunch(),md:()=>{closeArena&&closeArena();mdLaunch()},kd:()=>kdLaunch(),m3:()=>m3Open()};
 const MODE_NOTES={gen:{n:'v'+PN_LIST[0].v+' · '+PN_LIST[0].t,ic:PN_LIST[0].ic,v:'p'+PN_LIST[0].v,major:1,l:PN_LIST[0].l},
  wl:{id:'mWL',ic:'🧩',n:'วอร์ดวน 49',v:'w2.6',l:PN_LIST.find(x=>x.v==='2.0.7').l}};
-function pnSecret(){let done=false;try{done=(hxProg().n||0)>=6}catch(e){}if(done)return `<div class="pn-x done">👁️ he.exe · ${hxN()+1}/${hxN()+1} · counted.</div>`;let live=false;try{live=hxLive()}catch(e){}return `<button type="button" class="pn-x" id="pnX">👁️ ▮▮.▮▮▮ · ${live?'[READY]':'29.11'} · <s>██████</s></button>`}
+function pnSecret(){return '';let done=false;try{done=(hxProg().n||0)>=6}catch(e){}if(done)return `<div class="pn-x done">👁️ he.exe · ${hxN()+1}/${hxN()+1} · counted.</div>`;let live=false;try{live=hxLive()}catch(e){}return `<button type="button" class="pn-x" id="pnX">👁️ ▮▮.▮▮▮ · ${live?'[READY]':'29.11'} · <s>██████</s></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#pnX');if(!b)return;b.dataset.n=(+b.dataset.n||0)+1;const n=+b.dataset.n;
  const L=['👁️ ▮▮.▮▮▮ · 29.11 · <s>██████</s>','👁️ he.▮▮▮ · 5 ▮▮▮▮▮▮ · 29.11 · <s>██████</s>','👁️ he.exe · 5 nights · 29.11 · <s>INSERT COIN_</s>'];
  if(n<3){b.innerHTML=L[n];b.classList.add('pn-gl');setTimeout(()=>b.classList.remove('pn-gl'),260);return}
@@ -3751,7 +3751,7 @@ function kdBanner(){const now=Date.now();if(now>KD_LATE_END)return;let d=documen
 /* Kardia countdown banner removed (v2.7.1) */
 /* ---------- 📼 teaser: He's coming ---------- */
 const HZ={to:Date.parse('2026-11-30T23:59:59+07:00'),p:.03};
-function hzMaybe(run,cv){if(run.sim)return;let seen=0;try{seen=sessionStorage.getItem('hzS')==='1'}catch(e){}const fH=window.hzForce==='h',fE=window.hzForce==='e';window.hzForce=0;const r=Math.random(),live=Date.now()<=HZ.to&&!seen;const doH=fH||(!fE&&live&&r<HZ.p),doE=fE||(!fH&&live&&r>=HZ.p&&r<HZ.p+.02);if(!doH&&!doE)return;try{sessionStorage.setItem('hzS','1')}catch(e){}setTimeout(()=>{if(BR===run&&!run.over&&!run.dead){doH?hzRun(run,cv):eyeRun(run)}},700+Math.random()*1500)}
+function hzMaybe(run,cv){if(run.sim)return;let seen=0;try{seen=sessionStorage.getItem('hzS')==='1'}catch(e){}const fH=window.hzForce==='h',fE=window.hzForce==='e';window.hzForce=0;const r=Math.random(),live=false;const doH=fH||(!fE&&live&&r<HZ.p),doE=fE||(!fH&&live&&r>=HZ.p&&r<HZ.p+.02);if(!doH&&!doE)return;try{sessionStorage.setItem('hzS','1')}catch(e){}setTimeout(()=>{if(BR===run&&!run.over&&!run.dead){doH?hzRun(run,cv):eyeRun(run)}},700+Math.random()*1500)}
 function hzLines(run){const me=run.f.find(f=>f.s===0),nm=me?nm1(me.p.name):'?';let w=0;try{w=Object.values(brWins()).reduce((a,b)=>a+(+b||0),0)}catch(e){}const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),late=d.getHours()<5||d.getHours()>=23;
  const L=[['I can see you','ฉันเห็นเธอนะ'],["Don't look away",'อย่าหันหนี'],['You blinked.','เธอเพิ่งกะพริบตา'],["I'm behind the screen",'ฉันอยู่หลังจอ'],['Why did you stop?','หยุดทำไม'],
   ['I know you, '+nm,'ฉันรู้จักเธอ '+nm],late?["It's "+hm+'. You should be asleep.','ตี '+hm+' แล้วนะ ทำไมยังไม่นอน']:["It's "+hm+'. I always know.','ตอนนี้ '+hm+' ฉันรู้เสมอ'],[w+' wins. I watched every one.','ชนะมา '+w+' ครั้ง ฉันดูทุกครั้ง'],['You came back.','เธอกลับมาอีกแล้ว'],
@@ -3813,7 +3813,6 @@ function eyeRun(run){if(document.querySelector('.eye-o'))return;hzMark();if(run)
    if(s>6.5&&!shown){shown=1;T.textContent=TX[0][lang];T.style.opacity=.85;if(!RM){setTimeout(()=>T.style.opacity=0,1400);setTimeout(()=>T.style.opacity=.85,1650)}}}
   if(au)au.g.gain.setTargetAtTime(s>2.5?.035:0,au.A.currentTime,.5);
   requestAnimationFrame(step)};requestAnimationFrame(step)}
-try{document.getElementById('start').addEventListener('click',()=>{const d=25000+Math.random()*45000;setTimeout(()=>{if(Date.now()>HZ.to||hzSeen()||BR||document.querySelector('.hz,.eye-o'))return;if(Math.random()<.02)eyeRun(null)},d)})}catch(e){}
 
 /* ---------- 🕹️ he.exe ---------- */
 const HX_W=96,HX_H=160,HX_S=4,HXC={k:'#000',dg:'#0f2a1a',g:'#2f6b3f',gr:'#8a8f8a',w:'#e8ece6',r:'#b3261e',y:'#c9c35a',dk:'#07130c',bl:'#3b6fd8',pk:'#e86aa8',or:'#e8902a',pu:'#7a3fb0'};
@@ -4082,7 +4081,8 @@ addEventListener('DOMContentLoaded',()=>{try{BR_K[BALLOT.name]={t:'Election Day'
 function hxLive(){return Date.now()>=Date.parse('2026-11-29T00:00:00+07:00')}
 function heExeStart(){if(hxLive())hxOpen()}
 /* ---------- 🦠 system invasion ---------- */
-function hxInvLv(){try{if(localStorage.getItem('hxEx')==='1')return 0}catch(e){}return Math.min(5,hxProg().n||0)}
+/* v3.78: he.exe stays inside its own game. Nothing of it runs on the other pages any more: no changed photos, faces, names, titles or strangers in Brawl */
+function hxInvLv(){return 0}
 function hxInvTick(){}
 let HX_INV_T=null;
 function hxInvInit(){const lv=hxInvLv();if(!lv||HX_INV_T)return;
@@ -4094,14 +4094,12 @@ let HX_TMP=null;
 function hxInvBrawl(run){const lv=hxInvLv();if(lv<2||run.sim)return;if(Math.random()<.12){setTimeout(()=>{try{if(BR===run){brFeed('[???] joined the match');run.hxSil={t:2,x:Math.random()<.5?18:BR_W-18,y:Math.random()<.5?24:BR_W-24};setTimeout(()=>{if(BR===run)brFeed('[???] left')},5000)}}catch(e){}},4000+Math.random()*8000)}}
 function hxInvDraw(x,B){const S=B.hxSil;if(!S||S.t<=0)return;S.t-=1/60;x.save();x.globalAlpha=Math.min(1,S.t*2)*.85;x.fillStyle='#050505';x.fillRect(S.x-5,S.y-22,10,10);x.fillRect(S.x-7,S.y-12,14,22);x.fillStyle='#fff';x.fillRect(S.x-3,S.y-18,2,2);x.fillRect(S.x+1,S.y-18,2,2);x.restore()}
 function hxInfected(){const lv=hxInvLv();if(lv<4)return null;const d=new Date(),k=d.getFullYear()*400+d.getMonth()*31+d.getDate(),L=PEOPLE;return L[k%L.length].name}
-try{setTimeout(hxInvInit,3000)}catch(e){}
 
 /* ---------- 👤 #51 ??? ---------- */
 const N51={i:RGP.length,name:hxId(),s:[4.2,4.2,4.2,4.2,4.2],rar:3,secret:true,cat:'ลับ',notes:{pros:['█████','███'],cons:['he was never in the class photo']},img:SIL_IMG,ov:4.2,cxS:1,n51S:1};RGP.push(N51);
 function n51On(){return !!achGet('achN51',0)}
 function n51Portrait(){try{const P=PEOPLE.concat(SECRET).filter(q=>hfOk(hfImg(q)));if(P.length>1){const c=document.createElement('canvas');c.width=300;c.height=360;const a=rgPick(P),b=rgPick(P);if(Math.random()<.3)hfStage2(c,hfImg(a),hfImg(b),.75,.4);else{c._lbl=hxId();uncDraw(c,hfImg(a),uncRand(),.8,uncStyleRand())}return c.toDataURL()}}catch(e){}try{const c=document.createElement('canvas');c.width=c.height=18;hxMashDraw(c,4,{dots:Math.random()<.5});const b=document.createElement('canvas');b.width=180;b.height=225;const x=b.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle='#050505';x.fillRect(0,0,180,225);x.drawImage(c,0,0,18,18,10,20,160,160);x.fillStyle='rgba(0,0,0,.35)';for(let y=0;y<225;y+=3)x.fillRect(0,y,180,1);return b.toDataURL()}catch(e){return SIL_IMG}}
-try{if(n51On()){hxPool().forEach(p=>hxFace(p,9));PEOPLE.concat(SECRET).forEach(hfImg)}}catch(e){}
-try{card=(o=>function(p,r){if(p&&p.n51S)p.img=n51Portrait();const e=o(p,r);try{const nm=hxInfected();if(nm&&p&&p.name===nm){const im=e.querySelector('img');if(im){const c=document.createElement('canvas');c.width=c.height=18;hxMashDraw(c,3);const b=document.createElement('canvas');b.width=180;b.height=225;const x=b.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,18,18,0,20,180,180);im.src=b.toDataURL()}}}catch(_){}return e})(card)}catch(e){}
+try{card=(o=>function(p,r){const e=o(p,r);try{const nm=hxInfected();if(nm&&p&&p.name===nm){const im=e.querySelector('img');if(im){const c=document.createElement('canvas');c.width=c.height=18;hxMashDraw(c,3);const b=document.createElement('canvas');b.width=180;b.height=225;const x=b.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(c,0,0,18,18,0,20,180,180);im.src=b.toDataURL()}}}catch(_){}return e})(card)}catch(e){}
 function cxInT(src,tgt,d,kind){const B=BR;if(tgt.k.cxK==='aml'&&tgt.amlQ>B.time&&kind!=='self')return d*.7;if(tgt.k.cxK!=='n51'||kind==='dot'||kind==='self')return d;if(!(tgt.phN>B.time)){tgt.phN=B.time+10;brPop(tgt.x,tgt.y-tgt.r-16,'…','#e5e7eb',18);return 0}if(tgt.skinD>B.time&&Math.random()<.5){brPop(tgt.x,tgt.y-tgt.r,'MISS','#e5e7eb',14);return 0}return d}
 addEventListener('DOMContentLoaded',()=>{try{
  CXSTEP.n51=(f,dt)=>{const B=BR;if(!f.n51I){f.n51I=1;f.n51B0=f.pMv||1;const g=cxNear(f);if(g&&g.k.ps)f.k=Object.assign({},f.k,{ps:g.k.ps});f.phN=B.time+2}
@@ -4917,7 +4915,7 @@ function uncFaceURL(p,kind,style){try{const c=document.createElement('canvas');c
 /* ---------- 📆 calendar distortion: intro + main menu (Mon 23 → Sun 29) ---------- */
 function hxDone6(){try{return (hxProg().n||0)>=6}catch(e){return false}}
 function hdDay(){try{const v=localStorage.getItem('heDayF');if(v!=null&&v!=='')return +v}catch(e){}const d=heDay();return d>=6&&!hxDone6()?4:d}
-function hdOff(){try{return localStorage.getItem('hxEx')==='1'||hxDone6()}catch(e){return false}}
+function hdOff(){return true}
 const HD_RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function hdIntroFx(intro,log,title,go,prog){return;const d=hdDay();if(d<0||d>=6||hdOff())return;intro.classList.add('hd');for(let i=1;i<=d;i++)intro.classList.add('hd'+i);
  const cls=intro.querySelector('.cls.top'),cls0=cls&&cls.textContent,go0=go.textContent;let alive=1;
@@ -4960,7 +4958,6 @@ function hdAd(){const o=document.createElement('div');o.className='hd-ad';o.inne
 /* Thursday: one card replaced for the day */
 function hdReplaced(){const d=hdDay();if(d<3||d>5||hdOff())return null;const dd=new Date(),k=dd.getFullYear()*400+dd.getMonth()*31+dd.getDate()+7,L=PEOPLE;return L[k%L.length].name}
 try{card=(o=>function(p,r){const e=o(p,r);try{if(p&&p.name===hdReplaced()){const im=e.querySelector('img');const c=document.createElement('canvas');c.width=200;c.height=240;const go=()=>{c._lbl='duplicate';uncDraw(c,hfImg(p),['grin','mask','cartoon','eyes4','melt','foreEyes'][new Date().getDate()%6],.8,['intruder','darkgrain','vhs'][new Date().getDate()%3]);try{im.src=c.toDataURL()}catch(_){}};const I=hfImg(p);if(hfOk(I))go();else I.addEventListener('load',go,{once:true});const rk=e.querySelector('.rank');if(rk)rk.textContent=hxId();const dl=e.querySelector('.dial');if(dl){dl.classList.add('hd-q');dl.onclick=ev=>{ev.stopPropagation();dl.dataset.t='count again.';dl.classList.add('hd-q-t');setTimeout(()=>dl.classList.remove('hd-q-t'),1500)}}}}catch(_){}return e})(card)}catch(e){}
-try{setTimeout(hdMenuStart,2500)}catch(e){}
 
 /* ---------- 📟 he.exe intro countdown (Mon 23 → Sun 29) ---------- */
 const HE_D0=Date.parse('2026-11-23T00:00:00+07:00');

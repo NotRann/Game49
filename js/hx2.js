@@ -7,7 +7,9 @@ function p2Beta(){try{return localStorage.getItem('p2Beta')==='1'}catch(e){retur
 function p2Part1(){try{return (hxProg().n||0)>=6||n51On()}catch(e){return false}}
 function p2Eligible(){if(p2Beta())return true;if(Date.now()<P2_REL)return false;const s=p2S();return !!s.code||p2Part1()}
 function p2Fast(){const s=p2S();return p2Beta()||s.replay}
-function p2Act(){const s=p2S();if(!p2Eligible())return 0;if(!s.act){s.act=1;p2W(s)}if(s.act>5)return 0;if(!p2Fast()&&s.t&&Date.now()<s.t+P2_DAY)return 0;return s.act}
+/* only after Part 2 was started from the story page in this tab, and never over the main menu */
+function p2Runs(){try{if(sessionStorage.getItem('p2Run')!=='1')return false}catch(e){return false}const h=document.getElementById('pcmHQ');return !(h&&h.offsetWidth>0)}
+function p2Act(){if(!p2Runs())return 0;const s=p2S();if(!p2Eligible())return 0;if(!s.act){s.act=1;p2W(s)}if(s.act>5)return 0;if(!p2Fast()&&s.t&&Date.now()<s.t+P2_DAY)return 0;return s.act}
 function p2Solve(k){const s=p2S();if(s.act!==k)return;s.act=k+1;s.t=Date.now();p2W(s);p2Hum()}
 function p2Me(){try{return hxMe()}catch(e){return PEOPLE[0]}}
 const P2_PAC='พชร เพชรโชติ',P2_ITT='อิทธิพัทธ์ ธีราวัฒนานนท์';
@@ -95,7 +97,7 @@ async function p2Finale(replay){const o=document.createElement('div');o.classNam
 function p2Epi(){const s=p2S();if(s.act<5)return;try{const P=RGP.find(p=>p.name===P2_PAC);if(P&&P.notes&&!P.p2h){P.p2h=1;P.notes.cons=P.notes.cons.map(c=>c.startsWith('ถ้าไม่ใช่เพื่อน')?'heard.':c)}}catch(e){}
  if(s.ending==='A'&&Date.now()<s.doneAt+P2_DAY&&!document.getElementById('p2ep')){const d=document.createElement('div');d.id='p2ep';d.className='p2-ep';d.innerHTML='<img src="img/x08.png?v=1" alt=""><span><b>All present. '+(hxN()+1)+'/'+(hxN()+1)+'.</b><small>found you.</small></span>';const h=document.getElementById('annBan')||document.getElementById('winBan')||document.querySelector('header');h&&h.after(d)}}
 /* main loop */
-setInterval(()=>{if(document.hidden||!document.body.classList.contains('started'))return;p2Epi();const a=p2Act();if(!a)return;
+setInterval(()=>{if(document.hidden||!document.body.classList.contains('started'))return;if(p2Runs())p2Epi();const a=p2Act();if(!a)return;
  if(a===1){p2A1();const c=document.getElementById('count');if(c){try{c.textContent=(ALLP().filter(p=>inCat(p,cat)).length+1)+' คน'}catch(e){}}}
  if(a===2)p2A2();
  if(typeof P3!=='undefined'&&!P3.flat&&a>=3&&a<=5){p2Go3d(a);return}
@@ -105,8 +107,6 @@ setInterval(()=>{if(document.hidden||!document.body.classList.contains('started'
 function p2Go3d(a){if(P3.busy||document.querySelector('.p2-ov,.p3,.hx,.arena:not([hidden])'))return;if(a===4){const s=p2S();if(s.k4&&!p2Fast()&&Date.now()<s.k4+P2_DAY)return}
  P3.busy=1;const L={3:[['a door you never noticed is open.','behind the dorm. the storage room.'],'go in'],4:[['a knock.','far down the hallway.'],'follow it'],5:[['the menu is lining up.','count again.'],'count']}[a];
  p2Say(L[0],[[L[1],1]]).then(async()=>{const ok=await p3Ok();if(!ok){P3.flat=1;P3.busy=0;return}try{await [p3Act3,p3Act4,p3Act5][a-3]()}catch(e){console.error(e);try{P3.st&&P3.st.end()}catch(_){}P3.st=null;P3.flat=1}P3.busy=0})}
-/* blank mask: stay with it long enough and the title remembers */
-setInterval(()=>{const t=document.querySelector('#stage .p2blank-t');if(!t){p2BT=0;return}p2BT=(p2BT||0)+1;if(p2BT>=34&&t.textContent==='ผู้ลืม'){p2BT=0;t.textContent='พชร';setTimeout(()=>{if(t.isConnected)t.textContent='ผู้ลืม'},1200)}},900);let p2BT=0;
 /* after part 1: glitch → "I'm not done yet" → red countdown bar to part 2 */
 (function(){const st=document.createElement('style');st.textContent=`
 .p2-red{position:fixed;left:0;right:0;top:0;z-index:99990;display:flex;align-items:center;justify-content:center;gap:10px;height:30px;padding-top:env(safe-area-inset-top,0px);background:#7f1d1d;color:#fecaca;font:600 12.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;box-shadow:0 2px 12px rgba(127,29,29,.5);cursor:pointer;border:none;width:100%}
@@ -116,16 +116,5 @@ body.p2-redon{padding-top:30px}
 .p2-gl{position:fixed;inset:0;z-index:100006;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}
 .p2-glx{animation:p2glx 2.4s steps(12) forwards}@keyframes p2glx{0%{filter:none;transform:none}20%{filter:hue-rotate(40deg) contrast(1.3);transform:translateX(-6px) skewX(3deg)}40%{filter:grayscale(1) contrast(1.6);transform:translate(5px,-3px)}60%{filter:hue-rotate(-60deg) saturate(2);transform:skewY(-2deg)}80%{filter:grayscale(1) brightness(.6);transform:translateX(-4px)}100%{filter:grayscale(1) brightness(.25);transform:none}}
 @media (prefers-reduced-motion:reduce){.p2-glx{animation:none;filter:grayscale(1) brightness(.4)}.p2-red.tw{animation:none}}`;document.head.appendChild(st)})();
-function p2Tease(){if(p2Tease.on)return;const s=p2S();if(s.act||p2Beta()||Date.now()>=P2_REL||!p2Part1())return p2RedBar();let seen=false;try{seen=localStorage.getItem('p2Tease')==='1'}catch(e){}if(seen)return p2RedBar();
- if(document.querySelector('.p2-ov,.p3,.hx,.arena:not([hidden])'))return;p2Tease.on=1;try{localStorage.setItem('p2Tease','1')}catch(e){}
- const app=document.querySelector('.app')||document.body,gl=document.createElement('div');gl.className='p2-gl';document.body.appendChild(gl);app.classList.add('p2-glx');try{p2Ctx();p3Noise&&p3Noise(1.6,.18,300)}catch(e){}
- setTimeout(async()=>{gl.remove();await p2Say(['…59. all present.','you counted him.','you thought that was the end.',{t:"I'm not done yet.",q:1}],[['…',1]]);app.classList.remove('p2-glx');p2Tease.on=0;p2RedBar(true)},2500)}
-function p2RedBar(anim){let b=document.getElementById('p2red');const s=p2S();const want=p2Part1()&&!s.act&&!p2Beta()&&(()=>{try{return localStorage.getItem('p2Tease')==='1'}catch(e){return false}})();
- if(!want){if(b){b.remove();document.body.classList.remove('p2-redon')}return}
- if(!b){b=document.createElement('button');b.type='button';b.id='p2red';b.className='p2-red';document.body.appendChild(b);document.body.classList.add('p2-redon');b.onclick=()=>{b.classList.remove('tw');void b.offsetWidth;b.classList.add('tw');try{p2Ctx()&&p2Knock()}catch(e){}const t=b.querySelector('i');if(t){t.textContent=['count again.','not done yet.',"there's still one more.",'he.exe part 2'][Math.floor(Math.random()*4)]}};if(anim){b.style.transform='translateY(-100%)';b.style.transition='transform .8s';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.transform=''))}}
- const left=P2_REL-Date.now();if(left<=0){b.innerHTML='👁️ <i>he.exe part 2</i> <b>[READY]</b>';return}
- const d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),sec=Math.floor(left%6e4/1e3),pad=x=>String(x).padStart(2,'0');
- const t=b.querySelector('b');const txt=`${d}d ${pad(h)}:${pad(m)}:${pad(sec)}`;if(t){t.textContent=txt}else{b.innerHTML=`👁️ <i>he.exe part 2</i> <b>${txt}</b>`}}
-setInterval(()=>{if(document.hidden||!document.body.classList.contains('started'))return;try{p2Tease()}catch(e){}},1000);
 /* arcade replay */
-function p2Replay(){const o=p2S(),s={act:5,replay:1,code:1,kept:o.kept||0};p2W(s);try{localStorage.removeItem('hxEx')}catch(e){}location.reload()}
+function p2Replay(){const o=p2S(),s={act:5,replay:1,code:1,kept:o.kept||0};p2W(s);try{localStorage.removeItem('hxEx');sessionStorage.setItem('p2Run','1')}catch(e){}location.reload()}
