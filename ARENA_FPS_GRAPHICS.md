@@ -57,3 +57,18 @@ Checks: `frontend/tests/arena_gfx_test.py` (every preset draws without shader er
 * `range.js`: changing guns, heat and smoke of the barrel, coated glass, steps of magnification for scopes of four times and more, brightness of the reticle. Heat and weather change only what is seen.
 * `replay.js`: positions, views and shots of the last eleven seconds are written down 30 times a second and played again: the last kill, the best run of two or more kills, then the three best. Not in the record: bullets in flight, devices, broken walls (they are shown as they are at the end), the hands seen from inside.
 * Not done: real refraction in lenses, moving cloth, a separate low-detail model for each weapon.
+
+## Lighting overhaul (v3.81)
+
+**Found.** Three.js r188, WebGL2, forward rendering, linear half-float buffer, ACES curve. The parts were there, their balance was not: the sky lit the shade almost as strongly as the sun lit the open, the sky itself burned out to white, haze was brighter than what it covered, and dark places had one flat tint. No other engine is needed.
+
+**Changed**
+* `gfx/look.js`: by day the sun is much stronger than the sky, less so behind cloud (`cloud`). Shade takes the colour of the sky, the underside of things the colour of the ground. Places that are dark by nature (Neon Alley, Midnight, Yule, Orbit) have their own balance (`dark`). Strong tints were taken back in Neon Alley, Midnight, Yule, Rooftops and Chaos.
+* `gfx/world.js`, `gfx/gx.js`: two sun shadow maps. The whole arena once (again when a wall falls), and a fine one of 32 m round the player every frame with everything that stands and moves (1.6 cm per texel), faded into the first. PC only, from shadow size 2048.
+* `gfx/post.js`: light shafts (the line of sight asks the sun's shadow at 12 or 20 steps), floor reflections (screen space, for puddles and smooth floors only).
+* `arena/play.js`: eye adaptation. Read from the light grid, not from the picture, so a shot or a lamp cannot make it pump. At most 55% brighter in the dark. Off at night.
+* `gfx/tiers.js`: three new settings (light shafts, floor reflections, eye adaptation). Profiles: Medium = mobile, High = balanced, Ultra = high-end.
+
+**Cost**, median of 9 frames on a software renderer without a graphics card, before → after, Container Yard / Breakwater: phone preset 151 → 133 / 154 → 141 ms, High 282 → 370 / 300 → 412 ms, Ultra 603 → 610 / 571 → 659 ms. These numbers only compare the two versions. Draw calls hardly change (177 → 180). **Real graphics cards and phones have not been measured.**
+
+**Limits.** Floor reflections show only what is in the picture. Light shafts come from the sun, not from lamps. Shadow edges have one width, they do not widen with distance. The light grid is not worked out again when a wall falls. Rooms under a roof have no shadow maps from their lamps, only the light grid and contact shade.
