@@ -1,6 +1,12 @@
 /* gunsmith.js — Gunsmith rules, stat sheets and saved builds. One source for the 3D workshop (arsenal/gunsmith.js), the Operations loadout screen and Realism.
    Weapons, parts and their effects come from OPX_DATA; the equipped configuration lives where it always did (g49ops → ld[fighter].att / .satt).
    New here: ld[fighter].wa = parts remembered per weapon, and localStorage g49gs = named builds. Nothing existing is renamed or removed. */
+/* while a page of its own is being fetched nobody should see what lies underneath (the old character screen). A plain dark plate with the name of what is coming; it goes as soon as that page stands, or when opening failed. sel: the page that is waited for */
+window.PCMCover = function (name, sel) {
+  const e = document.createElement('div'); e.className = 'pcm-cover'; e.setAttribute('role', 'status'); e.style.cssText = 'position:fixed;inset:0;z-index:2147469500;background:radial-gradient(90% 80% at 50% 42%,#1c2228 0%,#0d1013 60%,#08090b 100%);color:#eef1f4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:"Oswald","Kanit",system-ui,sans-serif;transition:opacity .18s'; e.innerHTML = '<b style="font-size:24px;font-weight:600;letter-spacing:.14em"></b><span style="width:180px;height:2px;background:#ffffff1f;overflow:hidden"><i style="display:block;width:40%;height:100%;background:#f2a93b"></i></span><small style="font-family:Kanit,system-ui,sans-serif;font-size:13px;color:#9da7b0">กำลังเปิด</small>'; e.querySelector('b').textContent = name;
+  try { if (!matchMedia('(prefers-reduced-motion:reduce)').matches) e.querySelector('i').animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(250%)' }], { duration: 1100, iterations: Infinity }); } catch (_) {}
+  document.body.appendChild(e); let gone = false; const off = () => { if (gone) return; gone = true; ob.disconnect(); clearTimeout(t); e.style.opacity = 0; e.style.pointerEvents = 'none'; setTimeout(() => e.remove(), 200); }, look = () => { if (sel && document.querySelector(sel)) requestAnimationFrame(() => requestAnimationFrame(off)); }, ob = new MutationObserver(look), t = setTimeout(off, 25000); ob.observe(document.body, { childList: true }); return off;
+};
 (function () {
 'use strict';
 const D = window.OPX_DATA, O = window.OPS, X = O && O._gs, G = window.GSM_DATA; if (!D || !X || !G) return;
@@ -78,5 +84,5 @@ const builds = {
 const status = (id) => { const w = G.w[id]; return w ? { k: ['own', 'same', 'temp', 'insp', 'orig'][w[0]], ref: w[2] || null, note: w[3] || '', conf: w[4] || '' } : { k: 'none' }; };
 window.GSM = { camo, camos, setCamo, camoAt: (c, id) => camoAt(CI[c], id), camoOk, camoTint, camoList: CM, favs, fav, platform, convert, baseOf, why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, fire, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
   /* open the 3D workshop on a weapon for a fighter (roster index); done() runs after it closes */
-  open(id, fi, done) { return import(new URL('arsenal/arsenal.js?v=82', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }); } };
+open(id, fi, done) { const off = window.PCMCover('GUNSMITH', '#pcmArs'); return import(new URL('arsenal/arsenal.js?v=83', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }).finally(off); } };
 })();
