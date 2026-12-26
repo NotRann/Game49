@@ -21,18 +21,22 @@
     'arena-streak': [R, 'streak rewards of ARENA FPS', () => (U.arena ? U.arena.streaks : []), 'arsenal/src/arena/streaks*.js'],
   };
   /* what can be started, by engine|action of the launcher */
-  const PLAY = { 'realism|qm': R, 'realism|legacy': R, 'realism|cp': R, 'realism|arsenal': R, 'realism|breach': '?breach', 'arenafps|play': R, 'brawl|hub': O, 'brawl|smash': O, 'brawl|tact': O, 'campaign|story': O, 'campaign|q6': O, 'more|modes': '?cards', 'more|mini': '?mini' };
+  const PLAY = { 'realism|qm': R, 'realism|legacy': R, 'realism|cp': R, 'realism|arsenal': R, 'realism|breach': R, 'arenafps|play': R, 'brawl|hub': O, 'brawl|smash': O, 'brawl|tact': O, 'campaign|story': O, 'campaign|q6': O, 'more|modes': O, 'more|mini': O };
+  /* answered by the makers on 26 December 2026 */
+  const DECIDED = {
+    people: ['The people of class 49 belong to PCM_ORIGINAL, not to REALISM.', O],
+    breach: ['Realism: Breach belongs to PCM_REALISM_ARENA.', R],
+    cards: ['Card battles, Tower, Roguelite, Commander 49, Attack on Thos belong to PCM_ORIGINAL.', O],
+    mini: ['The mini games belong to PCM_ORIGINAL.', O],
+    q6: ['Q6 THE DEAD FREQUENCY is canon to the timeline of PCM_ORIGINAL.', O],
+  };
   const OPEN = {
-    breach: ['Realism: Breach', 'Is it named after REALISM only, or does it happen there? It uses its own buildings and rules and none of the people.', R],
-    cards: ['Card battles, Tower, Roguelite, Commander 49, Attack on Thos', 'They use the people of class 49, but nothing says that their events are part of Brawl or of a story.', O],
-    mini: ['Mini games', 'School life of class 49. Nothing says whether they count as events.', O],
-    q6: ['Q6 THE DEAD FREQUENCY', 'The hub places it on an unknown timeline. It is counted with the campaign because it is one; that says nothing about how it is linked to Q1 to Q5.', O],
-    people: ['People of class 49 as operators of REALISM', 'The operators there carry the names of class 49. Are they the same persons, or their counterparts? Until that is answered each stays one record in PCM_ORIGINAL that also appears in PCM_REALISM_ARENA.', O],
+    operators: ['REALISM operators named after class 49', 'The people are PCM_ORIGINAL only, yet REALISM still shows operators with their names. Keep them as guests outside the story, or give REALISM names of its own?', R],
     shell: ['Main hub, profile, pass, card collection', 'The frame round both. It belongs to neither and is no universe of its own.', null],
   };
-  const U = window.PCM_UNIVERSE = { IDS: [O, R], KIND, PLAY, OPEN, arena: null,
+  const U = window.PCM_UNIVERSE = { IDS: [O, R], KIND, PLAY, DECIDED, OPEN, arena: null,
     /* → universe, or '' when it is not known or still open */ of(kind, id) { if (kind === 'play') { const v = PLAY[id]; return !v || v[0] === '?' ? '' : v; } const k = KIND[kind]; return k && (id == null || k[2]().includes(id)) ? k[0] : ''; },
-    appears: (kind) => (kind === 'person' ? [O, R] : KIND[kind] ? [KIND[kind][0]] : []),
+    appears: (kind) => (KIND[kind] ? [KIND[kind][0]] : []),
     /* everything counted; missing: things that can be started and stand nowhere here; twice: the same id twice in one kind */
     audit() { const n = {}, twice = []; for (const k in KIND) { const L = KIND[k][2](); n[k] = { u: KIND[k][0], n: L.length }; const s = new Set(); for (const i of L) { if (s.has(i)) twice.push(k + ':' + i); s.add(i); } } const missing = [], E = window.PCM && PCM.engines; if (E) for (const id of ['realism', 'arenafps', 'brawl', 'campaign', 'more', ...E.list().map((x) => x.id)]) { const e = E.get(id); if (e) for (const a of e.actions || []) if (!(e.id + '|' + a.id in PLAY)) missing.push(e.id + '|' + a.id); } return { n, twice, missing: [...new Set(missing)], open: Object.keys(OPEN) }; } };
 })();

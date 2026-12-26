@@ -24,13 +24,17 @@ Smash 49 and Tactical Brawl are on the Brawl card and count with it. Operation 4
 
 Nothing was moved, renamed, merged or written new. No story text was touched.
 
-## Open: only the makers can decide
+## Decided by the makers (26 December 2026)
 
-1. **People of class 49 as operators of REALISM.** Same names in both. The same persons, or counterparts? Until then: one record each, in PCM_ORIGINAL, that also appears in the other.
-2. **Realism: Breach.** By its name it would be PCM_REALISM_ARENA. Nothing in it says so.
-3. **Card battles, Tower, Roguelite, Commander 49, Attack on Thos.** They use the people of class 49. Do their events count?
-4. **Mini games.** Same question.
-5. **Q6 THE DEAD FREQUENCY.** Counted with the campaign. How it is linked to Q1 to Q5 stays unsaid, as the Q6 bible asks for.
+1. **People of class 49** belong to PCM_ORIGINAL, not to REALISM.
+2. **Realism: Breach** belongs to PCM_REALISM_ARENA.
+3. **Card battles, Tower, Roguelite, Commander 49, Attack on Thos** belong to PCM_ORIGINAL.
+4. **Mini games** belong to PCM_ORIGINAL.
+5. **Q6 THE DEAD FREQUENCY** is canon to the timeline of PCM_ORIGINAL. Its story text is unchanged.
+
+## Still open
+
+* **REALISM operators named after class 49.** They are still in the game although the people belong to PCM_ORIGINAL. Keep them as guests outside the story, or give REALISM names of its own? Nothing is renamed until this is answered.
 
 The hub, the profile, the pass and the card collection are the frame round both and belong to neither.
 
@@ -40,4 +44,4 @@ The hub, the profile, the pass and the card collection are the frame round both 
 * A new mode, map or kind of content is entered in `js/universe.js` in the same commit. The test fails for a launcher entry that is not there.
 * A record exists once. Somebody who can be met in both is one record with a note, not two.
 * What is not known is entered as open, with its question. Nothing is filled in by guessing.
-* One universe does not quote people, places or events of the other in player-facing text until question 1 is answered.
+* One universe does not quote people, places or events of the other in player-facing text.
