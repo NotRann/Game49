@@ -40,7 +40,7 @@ export function handling(w, att) {
 /* b: body with vx, vz, on, cr, heat (0…1, grown by firing) and shotT (time of the last shot); e: how far the sight has really come up, 0…1 as drawn */
 export function cone(b, H, e, now) {
   const v = Math.min(1.4, Math.hypot(b.vx, b.vz) / 7.2), q = b.heat || 0, still = now - (b.shotT == null ? -9 : b.shotT) > H.wait && q < .02 ? H.first : 1;
-  let hip = H.base * still + (H.max - H.base) * q + H.base * (v * H.mv + (b.on ? 0 : H.air)); if (b.cr > .5 && b.on && !b.slide) hip *= 1 + (H.cr - 1) * (1 - v * .6); hip = cl(hip, H.min, H.max * 1.35);
+  let hip = H.base * still + (H.max - H.base) * q + H.base * (v * H.mv + (b.on ? 0 : H.air)); if (b.cr > .5 && b.on && !b.slide && !(b.su > .1)) hip *= 1 + (H.cr - 1) * (1 - v * .6); /* on the back the gun is held over the chest with bent arms */ if (b.su > .1) hip *= 1 + .3 * b.su; hip = cl(hip, H.min, H.max * 1.35);
   const aim = H.ads + H.adsUp * q + (v > .55 ? .0045 * (v - .3) * (H.sm || 1) : 0) + (b.on ? 0 : .011); return hip + (aim - hip) * cl(e, 0, 1);
 }
 export const pattern = (H, e) => (H.pat || 0) * (1 - .32 * e);

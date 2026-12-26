@@ -30,11 +30,11 @@ export function handOf(w, len) {
     /* breathing: slow with a heavy gun */ air: cl(Math.pow(m, -.12), .86, 1.16) * (1 + .06 * own(w.id, 6)), hold: { lmg: 1.5, smg: 1.1, ar: 1, br: 1.15, hg: .6, mk: .4, sn: .2, sg: .6 }[c] || 0 };
 }
 export class Handling {
-  constructor() { this.h = null; this.w = null; this.a = this.c = this.p = this.s = this.cr = this.f = this.ph = this.fp = 0; this.y = this.yv = this.x = this.xv = this.v = 0; this.on = true; this.bx = this.by = this.bn = this.bl = 0; }
+  constructor() { this.h = null; this.w = null; this.a = this.c = this.p = this.s = this.cr = this.f = this.u = this.ph = this.fp = 0; this.y = this.yv = this.x = this.xv = this.v = 0; this.on = true; this.bx = this.by = this.bn = this.bl = 0; }
   /* b: the man { sp speed, cr crouched 0…1, pr lying 0…1, sl sliding, on on the ground, vy, lat to the right, m/s }. g: { idle hands free of any clip, run pose is a run, hot seconds since the last shot, auto, n shots in a row, move } */
   step(dt, w, len, b, g, calm) {
     if (this.w !== w || this.len !== len) { this.w = w; this.len = len; this.h = handOf(w, len); } const h = this.h, k = (r) => 1 - Math.exp(-dt * r), hv = Math.min(1.4, Math.sqrt(h.m)), to = (n, v, up, dn) => { this[n] += (v - this[n]) * k(v > this[n] ? up : dn); if (Math.abs(this[n]) < 1e-4) this[n] = 0; };
-    const lying = b.pr > .5, sl = b.sl ? 1 : 0; to('p', b.pr, 9 / hv, 9 / hv); to('c', lying || sl ? 0 : b.cr, 10 / hv, 10 / hv); to('s', sl, 13 / hv, 9 / hv);
+    const lying = b.pr > .5, sl = b.sl && !(b.su > 0) ? 1 : 0; /* on the back: the gun lies over the chest, muzzle between the feet, pulled in and turned a little to the left */ to('u', b.su > .02 ? b.su : 0, 15 / hv, 8 / hv); to('p', b.pr, 9 / hv, 9 / hv); to('c', lying || sl || b.su > .1 ? 0 : b.cr, 10 / hv, 10 / hv); to('s', sl, 13 / hv, 9 / hv);
     /* crawling: the gun is laid over the arms; back in front of the eye at once when it is needed */ const cw = lying && b.sp > .35 && g.idle && !g.busy && g.hot > .7 ? 1 : 0; to('cr', cw, 5.5 / hv, 15); this.fp += dt * (1.2 + 3.1 * b.sp);
     /* steps: as many as the legs make, not more */ const wk = b.on && !lying && !sl ? cl(b.sp / 4.6, 0, 1.45) : 0; to('a', wk, 9, 11); this.ph += dt * (2.6 + 1.12 * b.sp) * h.step;
     /* long fire: the shoulder goes in behind the gun, and gives when it stops */ to('f', g.auto && g.n > 2 && g.hot < .16 ? h.hold : 0, 7, 5);
@@ -43,6 +43,6 @@ export class Handling {
   /* adds it to the pose. e: how far the sight is not up, 0…1; run: 0 while he runs with the gun carried */
   pose(A, e, still) {
     if (e <= .001) return; const h = this.h, q = h.q, add = (v, k) => { if (k < .001) return; A.px += v[0] * k; A.py += v[1] * k; A.pz += v[2] * k; A.rx += v[3] * k; A.ry += v[4] * k; A.rz += v[5] * k; }, w = this.cr, u = still;
-    add(q.C, this.c * e * u); add(q.P, this.p * (1 - w) * e * u); add(q.W, this.p * w * e); add(q.S, this.s * e * u); if (w > .01) { const s = Math.sin(this.fp), n = w * e * this.p * this.br; A.px += .02 * s * n; A.pz -= .03 * s * n; A.ry += .07 * s * n; A.rz += .08 * s * n; A.py += .012 * Math.abs(Math.cos(this.fp)) * n; }
+    add(q.C, this.c * e * u); add(q.P, this.p * (1 - w) * e * u); add(q.W, this.p * w * e); add(q.S, this.s * e * u); if (this.u > .001) { const z = this.u * e, m = Math.min(1.25, Math.max(.75, h.arm || 1)), sh = this.br * Math.sin(this.fp * 2.3) * Math.min(1, this.u * 1.4); A.px += -.05 * z * m; A.py += (.03 + .003 * sh) * z; A.pz += .075 * z * m; A.rx += (.13 + .006 * sh) * z; A.ry += .1 * z; A.rz += .5 * z * m; } if (w > .01) { const s = Math.sin(this.fp), n = w * e * this.p * this.br; A.px += .02 * s * n; A.pz -= .03 * s * n; A.ry += .07 * s * n; A.rz += .08 * s * n; A.py += .012 * Math.abs(Math.cos(this.fp)) * n; }
     const f = this.f * e; if (f) { A.pz += .013 * f; A.px -= .006 * f; A.rx -= .01 * f; } A.py += this.y * e; A.rx -= this.y * 1.5 * h.arm * e; A.px += this.x * e; A.rz += this.x * 3.2 * e; A.ry -= this.x * 1.1 * e; A.rx += this.bn * e; A.rz += this.bl * e; }
 }
