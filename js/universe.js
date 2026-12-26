@@ -14,6 +14,7 @@
     'brawl-skill': [O, 'support skills', () => keys(G('SUP')), 'js/core.js, js/classes.js'],
     'brawl-weapon': [O, 'kinds of Brawl weapons', () => keys(G('BR_WK')), 'js/core.js'],
     'firearm': [R, 'firearms, launchers and melee weapons of the Gunsmith', () => ((G('OPX_DATA') || {}).WP || []).map((w) => w[2] + '|' + w[0]), 'arsenal data'],
+    'soldier': [R, 'the soldiers of REALISM, one for each place of the roster', () => (window.RLMID ? RLMID.all().map((q) => q.no + ' ' + q.call + ' ' + q.kit) : []), 'js/rlm_ident.js'],
     'attachment': [R, 'groups of attachments', () => keys((G('OPX_DATA') || {}).A), 'arsenal data'],
     'realism-map': [R, 'maps of REALISM, legacy view from above', () => (G('RLM_MAPLIST') || []).slice(), 'realism_maps.js'],
     'arena-map': [R, 'maps of ARENA FPS', () => (U.arena ? U.arena.maps : []), 'arsenal/src/arena/maps*.js'],
@@ -28,10 +29,10 @@
     breach: ['Realism: Breach belongs to PCM_REALISM_ARENA.', R],
     cards: ['Card battles, Tower, Roguelite, Commander 49, Attack on Thos belong to PCM_ORIGINAL.', O],
     mini: ['The mini games belong to PCM_ORIGINAL.', O],
+    operators: ['REALISM has soldiers of its own names and pictures (js/rlm_ident.js). Class 49 is not in it, not even as guests. ARENA FPS shows plain soldiers with call signs.', R],
     q6: ['Q6 THE DEAD FREQUENCY is canon to the timeline of PCM_ORIGINAL.', O],
   };
   const OPEN = {
-    operators: ['REALISM operators named after class 49', 'The people are PCM_ORIGINAL only, yet REALISM still shows operators with their names. Keep them as guests outside the story, or give REALISM names of its own?', R],
     shell: ['Main hub, profile, pass, card collection', 'The frame round both. It belongs to neither and is no universe of its own.', null],
   };
   const U = window.PCM_UNIVERSE = { IDS: [O, R], KIND, PLAY, DECIDED, OPEN, arena: null,

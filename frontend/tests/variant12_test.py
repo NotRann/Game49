@@ -23,7 +23,7 @@ with sync_playwright() as p:
             go(pg,md)
             for i,nm in enumerate(N):
                 r=pg.evaluate("n=>{const p=RGP.find(q=>q.name===n),e=document.querySelector(`.csel-g [data-v=\"f:${p.i}\"]`);if(!e)return 0;e.click();return 1}",nm);pg.wait_for_timeout(700)
-                img=pg.evaluate("n=>{const p=RGP.find(q=>q.name===n);return [...document.querySelectorAll('.cs-art .cur')].some(i=>i.src.endsWith(p.img)&&i.complete&&i.naturalWidth===640)}",nm);ck(f'{w}px {md}: {nm} can be tapped, portrait loads',r and img)
+                img=pg.evaluate("n=>{const p=RGP.find(q=>q.name===n),R=document.querySelector('.cs-r');/* REALISM shows a soldier of its own in this place */return [...document.querySelectorAll('.cs-art .cur')].some(i=>i.complete&&(R?i.src===RLMID.of(p).img&&i.naturalWidth>100:i.src.endsWith(p.img)&&i.naturalWidth===640))}",nm);ck(f'{w}px {md}: {nm} can be tapped, portrait loads',r and img)
                 if i==1 or md=='realism' and i==2: pg.screenshot(path=f'/tmp/v_{md}_{w}_{i}.png')
             if md=='realism': pg.goto('http://localhost:8797/index.html?v=v12');pg.wait_for_selector('#pcmHQ.ui');pg.wait_for_timeout(1200)
         ck(f'{w}px: no page errors',not pg.er,pg.er[:2]);pg.context.close()

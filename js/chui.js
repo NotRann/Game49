@@ -48,7 +48,7 @@ function kd(e){if(e.key==='Escape')close()}
 function close(){if(sheet){sheet.remove();sheet=null}document.removeEventListener('keydown',kd)}
 /* ---------- decoration of existing tiles (all modes) ---------- */
 function pOf(t){if(t.dataset.pt)return byName(t.dataset.pt);const i=t.dataset.pk??t.dataset.smi??t.dataset.i;return i!=null&&/^\d+$/.test(i)?(G('RGP')||[])[+i]:null}
-function deco(root){(root||document).querySelectorAll('[data-pt]:not([data-chd]),[data-pk]:not([data-chd]),[data-smi]:not([data-chd])').forEach(t=>{if(t.closest('#tbDock,.ch-sh'))return;const p=pOf(t);if(!p||!p.name)return;const m=meta(p);t.dataset.chd='1';t.style.setProperty('--ca',m.ac);
+function deco(root){(root||document).querySelectorAll('[data-pt]:not([data-chd]),[data-pk]:not([data-chd]),[data-smi]:not([data-chd])').forEach(t=>{if(t.closest('#tbDock,.ch-sh,#bxR,.cs-r,.opx'))return;/* REALISM has soldiers of its own, js/rlm_ident.js */const p=pOf(t);if(!p||!p.name)return;const m=meta(p);t.dataset.chd='1';t.style.setProperty('--ca',m.ac);
   if(getComputedStyle(t).position==='static')t.style.position='relative';
   if(!t.querySelector('.ch-bt'))t.insertAdjacentHTML('afterbegin','<s class="ch-bt"></s>');
   if(m.gen&&!t.querySelector('.ch-gn'))t.insertAdjacentHTML('beforeend',`<em class="ch-gn${m.special?' sp':''}">${m.special||m.gen.replace('PCM','')}</em>`);

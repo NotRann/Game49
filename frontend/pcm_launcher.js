@@ -68,7 +68,7 @@ const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.mission
 
 /* the first-person arena: REALISM's Quick Match, and the button of the Operations screen */
 PCM.openArena=()=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
-  import(new URL('arsenal/arena.js?v=74',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
+  import(new URL('arsenal/arena.js?v=75',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
 
 /* REALISM — launches through Operations (OPHUB), which owns loadout, rewards and the realism.html iframe contract.
    The Phaser runtime is not offered: it is non-production until the parity/real-device criteria in REALISM_PHASER_MIGRATION_REPORT.md are met. */
@@ -84,7 +84,7 @@ engines.register({id:'realism',displayName:'REALISM',tape:'BETA',accent:'#9db39c
  actions:[
   {id:'qm',label:'Quick Match',sub:'บุคคลที่หนึ่ง · เลือกโหมด สนาม ปืน',run:()=>PCM.openArena()},
   {id:'legacy',label:'Legacy Mode',sub:'Quick Match แบบเดิม · มุมบน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
-  {id:'cp',label:'Operation 49',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
+  {id:'cp',label:'Operation MERIDIAN',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
   {id:'arsenal',label:'ชุดลงสนาม',sub:'เพิร์ก · อุปกรณ์ · คาโม ของแต่ละคน',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
   {id:'breach',label:'Realism: Breach',sub:'เคลียร์อาคารหลายชั้น',run:()=>{if(!window.BXU)throw new Error('BXU');BXU.open()}}]});
 

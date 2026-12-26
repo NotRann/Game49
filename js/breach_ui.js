@@ -39,14 +39,14 @@ const pool=()=>RGP.filter(p=>!p.pcm&&!p.codeOnly&&p.img&&p.s);
 function open(){css();if(root)root.remove();root=document.createElement('div');root.id='bxR';document.body.appendChild(root);fit();root.onclick=click;
  U={gear:[0,1,2,3].map(()=>({nvg:0,fl:1,lz:1})),mode:'hostage',team:[],seed:(Math.random()*1e6|0)+1,q:'',view:'setup',sel:0,tgt:null,fl:0,speed:1,showObj:0,povN:0};setup()}
 function close(){clearInterval(tmr);tmr=null;const p=$('#bxPov');p&&p.remove();if(root){root.remove();root=null}M=null}
-function setup(){const sh=pool().filter(p=>!U.q||p.name.includes(U.q)).slice(0,60),ok=U.team.length===4;
+function setup(){const sh=pool().filter(p=>!U.q||(RLMID.of(p).call+' '+RLMID.of(p).name).toLowerCase().includes(String(U.q).toLowerCase())).slice(0,60),ok=U.team.length===4;
  top0();root.innerHTML=`<div class="w"><div class="top"><button class="bk" data-a="x" aria-label="ปิด">‹</button><div><h1>REALISM: BREACH</h1><div class="sub">เคลียร์อาคารแบบเรียลไทม์หยุดเวลาได้ · วินิจฉัยก่อนใช้กำลัง</div></div></div>
  <h3>ประเภทภารกิจ</h3><div class="md">${Object.entries(D.MODES).map(([k,m])=>`<button class="mc${U.mode===k?' on':''}" data-a="mode" data-v="${k}"><b>${m.ic} ${m.n}</b><small>${m.d}</small></button>`).join('')}</div>
  <h3>SEED (ใช้เล่นซ้ำภารกิจเดิม)</h3><div class="row"><input class="q" value="${U.seed}" data-a="seed" inputmode="numeric"><button class="pill" data-a="rs">🎲 สุ่ม</button></div>
  <h3>ทีม 4 คน (${U.team.length}/4)</h3><div class="row"><button class="pill" data-a="auto">🎲 สุ่มครบทีม</button><button class="pill" data-a="clr">ล้าง</button><input class="q" placeholder="ค้นหาชื่อ" value="${E(U.q)}" data-a="q" style="width:150px"></div>
- <div class="row" style="margin:8px 0">${U.team.map((p,i)=>{const a=BX.attrs(p);return`<div class="mb" style="min-width:130px;border-color:${MC[i]}"><b>${E(nm1(p.name))}</b>${atH(a)}</div>`}).join('')}</div>
- <div class="sq">${sh.map(p=>`<button class="t${U.team.includes(p)?' on':''}" data-pk="${RGP.indexOf(p)}"><img loading="lazy" src="${E(p.img)}" alt="">${E(nm1(p.name))}</button>`).join('')}</div>
- <div class="sub" style="margin-top:6px">ค่า 7 ด้านคำนวณจากสถิติ/คลาส/ทุนที่มีอยู่ในเกม (ประมาณการ) ไม่ได้แก้ข้อมูลตัวละคร</div>
+ <div class="row" style="margin:8px 0">${U.team.map((p,i)=>{const a=BX.attrs(p);return`<div class="mb" style="min-width:130px;border-color:${MC[i]}"><b>${E(RLMID.of(p).call)}</b>${atH(a)}</div>`}).join('')}</div>
+ <div class="sq">${sh.map(p=>`<button class="t${U.team.includes(p)?' on':''}" data-pk="${RGP.indexOf(p)}"><img loading="lazy" src="${E(RLMID.of(p).img)}" alt="">${E(RLMID.of(p).call)}</button>`).join('')}</div>
+ <div class="sub" style="margin-top:6px">ค่า 7 ด้านเป็นความถนัดของทหารแต่ละคนในภารกิจนี้</div>
  <button class="go" data-a="brief" ${ok?'':'disabled'}>${ok?'รับฟังบรีฟ':'เลือกให้ครบ 4 คน'}</button></div>`;
  const q=root.querySelector('input[data-a=seed]');q.onchange=()=>{U.seed=+q.value||1};const s=root.querySelector('input[data-a=q]');s.oninput=()=>{U.q=s.value.trim();setup();const n=root.querySelector('input[data-a=q]');n.focus();n.setSelectionRange(99,99)}}
 const atH=a=>`<div class="at">${BX.ATT.map(([k,n])=>`<span>${n}<i><b style="width:${a[k]*20}%"></b></i></span>`).join('')}</div>`;

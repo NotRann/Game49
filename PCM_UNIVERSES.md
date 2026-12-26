@@ -28,13 +28,13 @@ Nothing was moved, renamed, merged or written new. No story text was touched.
 
 1. **People of class 49** belong to PCM_ORIGINAL, not to REALISM.
 2. **Realism: Breach** belongs to PCM_REALISM_ARENA.
+2b. **Soldiers of REALISM** (answered 26 December 2026): REALISM has people of its own, `js/rlm_ident.js`. Every place of the roster keeps its key, so loadouts, wins and unlocks stay, but call sign, name, number and picture belong to REALISM. Class 49 does not appear in it, not even as guests. ARENA FPS shows plain soldiers with call signs and no choice of a person.
 3. **Card battles, Tower, Roguelite, Commander 49, Attack on Thos** belong to PCM_ORIGINAL.
 4. **Mini games** belong to PCM_ORIGINAL.
 5. **Q6 THE DEAD FREQUENCY** is canon to the timeline of PCM_ORIGINAL. Its story text is unchanged.
 
 ## Still open
 
-* **REALISM operators named after class 49.** They are still in the game although the people belong to PCM_ORIGINAL. Keep them as guests outside the story, or give REALISM names of its own? Nothing is renamed until this is answered.
 
 The hub, the profile, the pass and the card collection are the frame round both and belong to neither.
 

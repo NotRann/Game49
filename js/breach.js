@@ -43,7 +43,7 @@ function mk(mode,seed,team,gear){const R=rng(seed),pick=a=>a[R()*a.length|0],M0=
  const cv=npc.find(n=>n.k==='civ'&&!n.injured);if(cv)say(n=>`ผู้อาศัยบางส่วนซ่อนตัวอยู่ใกล้ ${n}`,0,cv.room);
  if(!intel.some(i=>i.ok)){intel[0].ok=1;intel[0].rel='B'}
  const dgt=pick(['อาคารสั้นเงียบ มีเสียงดังเป็นระยะ','ไฟบางห้องดับ','มีสัญญาณเตือนบางจุด']);intel.push({rel:'C',ok:1,room:null,txt:dgt});
- const mem=team.map((p,i)=>({gear:Object.assign({nvg:0,fl:0,lz:0},gear&&gear[i]||{}),i,p,name:p.name.split(' ')[0],att:attrs(p),at:T.entries[0],hp:100,stress:0,act:null,pend:[],esc:[],out:0,down:0,hold:null,dev:0,low:0,mis:0}));
+ const mem=team.map((p,i)=>({gear:Object.assign({nvg:0,fl:0,lz:0},gear&&gear[i]||{}),i,p,name:window.RLMID?RLMID.of(p).call:'SOLDIER '+(i+1),att:attrs(p),at:T.entries[0],hp:100,stress:0,act:null,pend:[],esc:[],out:0,down:0,hold:null,dev:0,low:0,mis:0}));
  const M={mode,seed,tk,T,rooms,order,doors,dm,npc,ev,dev,mem,intel,t:0,lim:M0.lim,alert:0,tension:0,paused:true,over:null,dil:null,log:[],R,st:{civHarm:0,civDead:0,force:0,excess:0,wrong:0,lowq:0,dev:0,mis:0,fails:0,escaped:0,evGone:0,hosHarm:0,fast:0},rep:[],tgtId:tgt?tgt.id:-1,hosR};
  M.entries=T.entries;rooms[T.entries[0]].vis=1;rooms[T.entries[0]].tk=2;rooms[T.entries[1]].vis=0;
  log(M,'เริ่มภารกิจ · '+D.MODES[mode].n,'info');return M}

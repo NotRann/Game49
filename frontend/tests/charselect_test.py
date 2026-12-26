@@ -42,14 +42,14 @@ with sync_playwright() as p:
         for i in range(2,12):
             if len(pg.evaluate(SL))>=need: break
             click(pg,i*3)
-        ids=pg.evaluate("[...document.querySelectorAll('.csel .xb-slb img')].map(i=>RGP.findIndex(p=>p.img&&i.src.endsWith(p.img)))");pg.evaluate("document.querySelector('.cs-go').click()");pg.wait_for_timeout(900)
+        ids=pg.evaluate("[...document.querySelectorAll('.csel .xb-slb img')].map(i=>RGP.findIndex(p=>p.img&&(i.closest('.cs-r')?i.src===RLMID.of(p).img:i.src.endsWith(p.img))))");pg.evaluate("document.querySelector('.cs-go').click()");pg.wait_for_timeout(900)
         if md=='realism':
             ck('realism: Next opens the existing loadout step with the chosen squad',pg.evaluate("!!document.querySelector('.opx')"))
             for _ in range(5):
                 if pg.query_selector('#rlm-fr'): break
                 pg.evaluate("(()=>{const b=[...document.querySelectorAll('#arena button')].filter(b=>b.offsetParent&&!b.disabled).find(b=>/ต่อไป|เริ่ม|ลงสนาม/.test(b.textContent));b&&b.click()})()");pg.wait_for_timeout(700)
             fr=pg.wait_for_selector('#rlm-fr').content_frame();fr.wait_for_function("window.__rlm&&document.getElementById('sPk').classList.contains('on')",timeout=20000);fr.evaluate("document.getElementById('bGo').click()");pg.wait_for_timeout(700)
-            nm=fr.evaluate("__rlm.G().acts.map(a=>a.name)");ex=pg.evaluate("i=>i.map(k=>RGP[k].name.split(' ')[0])",ids);ck('realism: the match starts with exactly those operators, same order',nm==ex,(nm,ex) if nm!=ex else '')
+            nm=fr.evaluate("__rlm.G().acts.map(a=>a.name)");ex=pg.evaluate("i=>i.map(k=>RLMID.of(RGP[k]).call)",ids);ck('realism: the match starts with exactly those operators, same order',nm==ex,(nm,ex) if nm!=ex else '')
         else:
             ck('brawl: Next opens the existing loadout step',pg.evaluate("!!document.querySelector('.xb-load')"))
             for _ in range(7):
