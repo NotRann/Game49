@@ -6,9 +6,10 @@ export function build(def) {
   const B = [], S = [[], []], Z = [], J = [], add = (x, z, w, d, h, y = 0, m = 'a', o) => { B.push({ x, z, w, d, h, y, m, r: -1, ...(o || {}) }); }, ramp = (x, z, w, d, h, dir, y = 0, m = 'b') => { B.push({ x, z, w, d, h, y, m, r: dir }); };
   const PC = []; const k = { add, ramp, piece: (o) => PC.push({ y: 0, m: 'c', ...o }), /* the same place for both sides, mirrored instead of turned */ spawnM: (x, z, a) => { S[0].push([x, z, a]); S[1].push([-x, z, Math.PI - a]); }, half: (f) => { const a1 = (...q) => add(...q), a2 = (x, z, w, d, h, y, m, o) => add(-x, -z, w, d, h, y, m, o); if (FILL[def.k]) { a1.fill = filler(FILL[def.k], PC, 1); a2.fill = filler(FILL[def.k], PC, -1); } f(a1, ramp, 1); const n = B.length; f(a2, (x, z, w, d, h, dir, y, m) => ramp(-x, -z, w, d, h, (dir + 2) % 4, y, m), -1); void n; }, spawn: (x, z, a) => { S[0].push([x, z, a]); S[1].push([-x, -z, a + Math.PI]); }, point: (x, z, r = 4, y = 0) => Z.push([x, z, r, y]), pad: (x, z, v = 13, y = 0) => J.push([x, z, v, y]), one: (t, x, z, a) => S[t].push([x, z, a]) };
   def.f(k); if (REWORK[def.k]) for (const s of [1, -1]) REWORK[def.k](tools(B, PC, s)); if (FILL[def.k]) settle(B, PC); const [W, D] = def.size, H = def.wall == null ? 5 : def.wall; if (H) for (const [x, z, w, d] of [[0, -D / 2 - .5, W + 2, 1], [0, D / 2 + .5, W + 2, 1], [-W / 2 - .5, 0, 1, D + 2], [W / 2 + .5, 0, 1, D + 2]]) add(x, z, w, d, H, 0, 'w');
-  return { ...def, pieces: PC, boxes: B, spawns: S, points: Z, pads: J, floor: def.floor !== false };
+  if (LOW[def.k]) LOW[def.k].build(B, PC);
+  return { ...def, low: lowOf(def), pieces: PC, boxes: B, spawns: S, points: Z, pads: J, floor: def.floor !== false };
 }
-import { MAP as FACILITY } from './facility.js'; import { REWORK, FILL, tools, filler, settle } from './rework.js'; import { MAPS2, wall } from './maps2.js';
+import { MAP as FACILITY } from './facility.js'; import { REWORK, FILL, tools, filler, settle } from './rework.js'; import { MAPS2, wall } from './maps2.js'; import { MAPS3 } from './maps3.js'; import { LOW, lowOf } from './low.js';
 const crate = (k, x, z, y = 0, s = 1.4) => k(x, z, s, s, s, y, 'c');
 export const MAPS = [
   { k: 'yard', n: 'ลานตู้คอนเทนเนอร์', en: 'BOXYARD', d: 'ตู้คอนเทนเนอร์ซ้อนสองชั้น เลนสั้นสามเลน วิ่งบนหลังคาได้', size: [44, 32], theme: 'port', kind: 'เล็ก · กลางแจ้ง', f: (k) => {
@@ -73,7 +74,7 @@ export const MAPS = [
       /* down into the bed; a service truck that stayed; a leg of the gantry that carries the sensor mast */ r(-2.7, 13.4, 2.6, 2.4, 1.2, 2); a(-1.5, 5.4, 1.7, 3.6, 1.05, 0, 'r'); a(-1.5, 6.4, 1.6, 1.5, .8, 1.05, 'b'); a(-4.4, -7, .8, .8, 7.4, 1.2, 'b'); });
     k.add(0, -10.4, 9, 2.4, .3, 1.1, 'b'); k.add(0, 10.4, 9, 2.4, .3, 1.1, 'b'); k.add(0, 0, 8.4, 3, .35, 1.1, 'b'); k.add(-1.4, -1.25, 1.6, .3, .9, 1.45, 'g'); k.add(1.4, 1.25, 1.6, .3, .9, 1.45, 'g');
     for (const z of [-14, -8, 3.6, 8, 14.4]) k.spawn(-22.6, z, 0); k.point(0, 0, 3.6, 1.45); k.point(-11.4, -2, 3.4, 4.2); k.point(11.4, 2, 3.4, 4.2); }, high: 1.2 },
-  ...MAPS2
+  ...MAPS2, ...MAPS3
 ];
 /* how large an arena is, by its ground */ export const sizeOf = (m) => { const a = m.size[0] * m.size[1]; return a < 2200 ? 's' : a < 5200 ? 'm' : 'l'; };
 /* movement courses: platforms to cross in order; the last one is the finish */

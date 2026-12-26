@@ -19,6 +19,8 @@ const L = {
   drill: { dir: [-.48, .64, .42], haze: .004, cloud: .4, grade: { sat: 1.03, con: .14 } },
   cargo: { dir: [-.8, .3, .4], haze: .012, hazeH: 5, cloud: .6, wet: .35, pud: .9, grade: { lift: [.014, .008, .022], gain: [1.05, .98, .94], sat: 1.1, con: .17 } },
   orbit: { dir: [-.6, .62, .36], haze: 0, grade: { lift: [.002, .004, .012], gain: [1, 1, 1.02], sat: 1.05, con: .16 } },
+  yule: { dir: [-.55, .42, .5], haze: .006, hazeH: 6, cloud: .5, fk: 'snow', wx: ['snow', .55], grade: { lift: [.008, .008, .02], gain: [1.03, 1, 1], sat: 1.12, con: .14 } },
+  midnight: { dir: [.5, .7, -.4], haze: .003, hazeH: 8, cloud: .12, wet: .3, pud: .7, grade: { lift: [.006, .004, .018], gain: [1.04, .99, 1.02], sat: 1.14, con: .16 } },
   crew: {}
 };
 /* the ground of a cold base is snow, the ice shelf too: looked up by name of the arena first */

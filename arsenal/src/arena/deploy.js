@@ -1,7 +1,7 @@
 /* deploy.js — how the player's side comes to its place before a match of ARENA FPS: by helicopter, on a truck, on foot, by parachute, or simply there. Pictures only: nobody is moved in the match, everybody ends where the match has put him. Which way is used is a wish of the map (HOW); whether there is room and open sky is looked up in the map itself, and the next way is taken when there is not. */
 import { Group, Mesh, MeshStandardMaterial, BoxGeometry, CylinderGeometry, SphereGeometry, DoubleSide } from 'three'; import { StreakView } from './streak_view.js';
 const hyp = Math.hypot, cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (t) => t * t * (3 - 2 * t), seg = (u, a, b) => sm(cl((u - a) / (b - a), 0, 1)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
-export const HOW = { yard: 'truck', roofs: 'heli', bunker: 'walk', temple: 'para', lab: 'walk', snow: 'truck', neon: 'truck', canyon: 'heli', ward: 'walk', orbit: 'direct', chaos: 'walk', killhouse: 'walk', site09: 'heli', tideline: 'heli', district: 'truck', dustline: 'para', breakwater: 'heli', deadcity: 'para', coldfront: 'heli' };
+export const HOW = { yard: 'truck', roofs: 'heli', bunker: 'walk', temple: 'para', lab: 'walk', snow: 'truck', neon: 'truck', canyon: 'heli', ward: 'walk', orbit: 'direct', chaos: 'walk', killhouse: 'walk', site09: 'heli', tideline: 'heli', district: 'truck', dustline: 'para', breakwater: 'heli', deadcity: 'para', coldfront: 'heli', yule: 'walk', midnight: 'heli' };
 export const NAMES = { heli: 'ลงจากเฮลิคอปเตอร์', truck: 'มาทางรถ', walk: 'เดินเท้าเข้าพื้นที่', para: 'กระโดดร่ม', direct: 'เข้าประจำจุด' };
 /* which ways there is room for, the wish first. small games and single players have no squad to bring in */
 export function waysOf(M, map, mode) {

@@ -10,7 +10,7 @@ Universe: PCM_REALISM_ARENA.
 | `arsenal/tools/voice_build.py` | makes the packs, takes real recordings where there are some |
 
 ## State of the voices
-**All 244 lines have a clip in all three voices, and all of them are synthetic.** They were made with Piper and the model "en-us-libritts-high" (LibriTTS, http://www.openslr.org/60/, CC BY 4.0), speakers 518 (command), 287 (assault), 345 (special operations). No actor has recorded anything, and there is no spoken Thai: the free model has none. Thai is shown as words.
+**All 246 lines have a clip in all three voices, and all of them are synthetic.** They were made with Piper and the model "en-us-libritts-high" (LibriTTS, http://www.openslr.org/60/, CC BY 4.0), speakers 518 (command), 287 (assault), 345 (special operations). No actor has recorded anything, and there is no spoken Thai: the free model has none. Thai is shown as words.
 To replace a line: put `WORK/own/<voice>/<id>.wav` and run `voice_build.py MODEL.onnx arsenal/voice WORK`. Ids and words are in the list below. To add a voice: an entry in `VOICES`, a fourth text in each line, a pack.
 
 ## Rules
@@ -166,6 +166,8 @@ Only the chosen voice is fetched, once, 1.9 / 1.7 / 1.5 MB. Clips are decoded wh
 | map_breakwater | 3 | Breakwater. | Breakwater! | Breakwater. |  |
 | map_deadcity | 3 | Dead City. | Dead City! | Dead City. |  |
 | map_coldfront | 3 | Cold Front. | Cold Front! | Cold Front. |  |
+| map_yule | 3 | Yule Market. | Yule Market! | Yule Market. |  |
+| map_midnight | 3 | Countdown Plaza. | Countdown Plaza! | Countdown Plaza. |  |
 | map_tempest | 3 | Tempest. | Tempest! | Tempest. |  |
 | map_parallax | 3 | Parallax. | Parallax! | Parallax. |  |
 | map_fracture | 3 | Fracture. | Fracture! | Fracture. |  |
