@@ -77,7 +77,7 @@ engines.register({id:'realism',displayName:'REALISM',tape:'BETA',accent:'#9db39c
  capabilities:['8 modes','tactical equipment','loadouts','night ops + NVG','dynamic lighting','destruction'],
  featured:['8 โหมด · TDM FFA GG DOM HP S&D KC LS','10 สนาม · ฝน ฝุ่น ไฟไหม้ กลางคืน + NVG','อุปกรณ์ยุทธวิธี · ชุดอาวุธ · เพิร์ก','ที่กำบังพังได้ · แสงไดนามิก'],
  entryPoint:'realism.html?v=37',
- briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'},{k:'LEGACY',v:'มุมบน · 8 โหมด · 10 สนาม · 41 สภาพสนาม'}],
+ briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'21 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'สูงสุด 10 ต่อ 10 กับบอท · ยังไม่มีออนไลน์'},{k:'LEGACY',v:'มุมบน · 8 โหมด · 10 สนาม · 41 สภาพสนาม'}],
  async available(){if(typeof OPHUB!=='function'||!window.OPS||!OPS.kit||!OPS.reward)return{ok:false,reason:'ระบบปฏิบัติการ 49 ยังโหลดไม่เสร็จ · รีเฟรชหน้า'};
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
  summary:()=>{const o=S.safe(()=>OPS.state(),null);return o?{line:'Rank '+OPS.rankOf(o.xp||0).r}:{}},
@@ -104,9 +104,9 @@ engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/
 /* ARENA FPS — first person, loaded on demand; offline against computer players. It has no card of its own any more (REALISM > Quick Match opens it); the entry stays so that it can be started by name */
 engines.register({id:'arenafps',hidden:true,displayName:'ARENA FPS',accent:'#ff8a3d',art:'img/menu/op_ffa.jpg',
  tagline:'Fast first-person arena',description:'ยิงมุมมองบุคคลที่หนึ่ง วิ่งเร็ว สไลด์ กระโดดต่อเนื่อง ใช้ปืนและชิ้นส่วนจาก Gunsmith',
- capabilities:['first person','10 arenas','8 modes','computer players'],featured:['Free For All · Team Deathmatch','Domination · Hardpoint · Search & Destroy','Kill Confirmed · Gun Game','Parkour จับเวลา','10 สนาม'],
+ capabilities:['first person','21 arenas','8 modes','computer players'],featured:['Free For All · Team Deathmatch','Domination · Hardpoint · Search & Destroy','Kill Confirmed · Gun Game','Parkour จับเวลา','21 สนาม'],
  entryPoint:'arsenal/arena.js',
- briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'10 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'คุณกับบอทสูงสุด 11 ตัว · ยังไม่มีออนไลน์'}],
+ briefing:[{k:'MODES',v:'FFA · TDM · DOM · HP · KC · S&D · GG · Parkour'},{k:'MAPS',v:'21 สนาม · 2 เส้นทางวิ่ง'},{k:'PLAYERS',v:'สูงสุด 10 ต่อ 10 กับบอท · ยังไม่มีออนไลน์'}],
  available:()=>window.GSM&&window.OPS?{ok:true}:{ok:false,reason:'ระบบอาวุธยังโหลดไม่เสร็จ'},
  actions:[{id:'play',label:'ลงสนาม',sub:'เลือกโหมด · สนาม · ปืน',run:()=>PCM.openArena()}]});
 
