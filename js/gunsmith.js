@@ -71,10 +71,10 @@ const list = (id) => { const l = load().w[id]; return Array.isArray(l) ? l.filte
 const clean = (n, d) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 28) || d, get = (id, b) => list(id).find((x) => x.id === b);
 const builds = {
   list, get, limit: LIM,
-  save(id, name, att, cam) { const l = list(id); if (l.length >= LIM) return null; const { att: ok } = into(id, out(att)), t = Date.now(), b = { id: 'b' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36), w: id, name: clean(name, 'แบบที่ ' + (l.length + 1)), att: out(ok), tune: {}, at: t, mt: t }, cm = tidy(cam); if (cm) b.cam = cm; load().w[id] = l.concat(b); return keep() ? b : null; },
-  update(id, b, att, cam) { const x = get(id, b); if (!x) return false; const cm = tidy(cam); if (cm) x.cam = cm; else delete x.cam; x.att = out(into(id, out(att)).att); x.mt = Date.now(); return keep(); },
+  save(id, name, att, cam, ex) { const l = list(id); if (l.length >= LIM) return null; const { att: ok } = into(id, out(att)), t = Date.now(), b = { id: 'b' + t.toString(36) + Math.floor(Math.random() * 1296).toString(36), w: id, name: clean(name, 'แบบที่ ' + (l.length + 1)), att: out(ok), tune: {}, at: t, mt: t }, cm = tidy(cam); if (cm) b.cam = cm; if (ex && Object.keys(ex).length) b.x = { ...ex }; load().w[id] = l.concat(b); return keep() ? b : null; },
+  update(id, b, att, cam, ex) { const x = get(id, b); if (!x) return false; const cm = tidy(cam); if (cm) x.cam = cm; else delete x.cam; if (ex) { if (Object.keys(ex).length) x.x = { ...ex }; else delete x.x; } x.att = out(into(id, out(att)).att); x.mt = Date.now(); return keep(); },
   rename(id, b, name) { const x = get(id, b); if (!x) return false; x.name = clean(name, x.name); x.mt = Date.now(); return keep(); },
-  dup(id, b) { const x = get(id, b); return x ? builds.save(id, x.name.slice(0, 21) + ' (สำเนา)', into(id, x.att).att, x.cam) : null; },
+  dup(id, b) { const x = get(id, b); return x ? builds.save(id, x.name.slice(0, 21) + ' (สำเนา)', into(id, x.att).att, x.cam, x.x) : null; },
   del(id, b) { load().w[id] = list(id).filter((x) => x.id !== b); if (!B.w[id].length) delete B.w[id]; return keep(); },
   read: (id, b) => { const x = get(id, b); return x ? into(id, x.att) : null; },
   /* apply to a fighter: parts above this fighter's weapon level are left out and reported */
@@ -84,5 +84,5 @@ const builds = {
 const status = (id) => { const w = G.w[id]; return w ? { k: ['own', 'same', 'temp', 'insp', 'orig'][w[0]], ref: w[2] || null, note: w[3] || '', conf: w[4] || '' } : { k: 'none' }; };
 window.GSM = { camo, camos, setCamo, camoAt: (c, id) => camoAt(CI[c], id), camoOk, camoTint, camoList: CM, favs, fav, platform, convert, baseOf, why, slots, slotN, max, set, swap, equip, place, eq, cfg, put, odd, sheet, fire, builds, status, pid, pix, out, into, roster, chips: X.chips, fxTxt: X.fxTxt,
   /* open the 3D workshop on a weapon for a fighter (roster index); done() runs after it closes */
-open(id, fi, done) { const off = window.PCMCover('GUNSMITH', '#pcmArs'); return import(new URL('arsenal/arsenal.js?v=83', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }).finally(off); } };
+open(id, fi, done) { const off = window.PCMCover('GUNSMITH', '#pcmArs'); return import(new URL('arsenal/arsenal.js?v=84', document.baseURI).href).then((m) => { if (window.PCM) window.PCM.arsenal = m; return m.open({ gs: id, fi, done }); }).finally(off); } };
 })();

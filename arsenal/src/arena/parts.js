@@ -60,7 +60,7 @@ export const XS = {
   xsta: { n: 'ตัวกันสั่นราง', en: 'Rail Stabiliser', c: ALL, em: ['mag'], p: [['damp', 'Rail Dampers', 'รางไม่สะบัด หนักขึ้น', 'up-10 first-6 ads+8'], ['lrail', 'Light Rails', 'ยกไว สะบัดมากขึ้น', 'ads-9 mv+1.5 up+9']] },
   xwr: { n: 'ด้ามและน้ำหนัก', en: 'Handle Kit', c: ['me'], p: [['cord', 'Cord Wrap', 'กระชับมือ เดินไว เอื้อมสั้นลง', 'mv+3 reach-6'], ['long', 'Extended Handle', 'เอื้อมไกล ช้าลง', 'reach+10 mv-4'], ['lan', 'Lanyard', 'พร้อมใช้หลังวิ่ง เกะกะตอนเดิน', 'stf-15 mv-1.5']] }
 };
-export const XMAX = 3;
+/* no limit: a gun takes a part in every place it has. What keeps builds in bounds are the limits above (LIM) and the price of every part */ export const XMAX = 99;
 /* weapon level that opens the first, second… kind of a slot */
 export const XLV = [2, 9, 17, 25, 5, 13, 21, 28, 24, 27], lvX = (s, id) => XLV[Math.max(0, XS[s].p.findIndex((p) => p[0] === id))];
 const memo = new Map(); export const read = (t) => { if (memo.has(t)) return memo.get(t); const o = {}; for (const q of String(t || '').split(/\s+/)) { const m = /^([a-z]+)([+-]?[\d.]+)?$/.exec(q); if (m) o[m[1]] = m[2] == null ? 1 : +m[2]; } memo.set(t, o); return o; };
@@ -103,7 +103,7 @@ export const GOALS = { light: ['เคลื่อนที่', { ads: 1, mv: 2
 /* what a whole build is for, from its sums; two that come out nearly the same: mixed */
 export function aimOf(w, att) { const T = tune(w, att); if (!T.n) return ''; const L = Object.keys(GOALS).filter((k) => k !== 'bal').map((k) => { const W = GOALS[k][1]; let v = 0, z = 0; for (const s in W) { const u = s === 'mv' ? W[s] * 1 : W[s]; v += T.raw[s] * STAT[s] * u; z += (u * Math.max(Math.abs(LIM[s][0]), Math.abs(LIM[s][1])) * .6) ** 2; } if (T.bi && k === 'supp') v += 20; return [k, v / Math.sqrt(z)]; }).sort((a, b) => b[1] - a[1]); if (L[0][1] < .12) return 'สมดุล'; return L[0][1] - L[1][1] < .06 ? `${GOALS[L[0][0]][0]} + ${GOALS[L[1][0]][0]}` : GOALS[L[0][0]][0]; }
 /* list: [[slot, index]…] that may be fitted; more(s, i): worth of what the shared data adds for this goal; ex: pairs that share a place */
-export function suggest(w, goal, list, max, more = () => 0) {
+export function suggest(w, goal, list, max, more = () => 0, bad = () => false) {
   const W = (GOALS[goal] || GOALS.bal)[1], val = (att) => { const T = tune(w, att); let v = T.bi && ['supp', 'long', 'ctrl'].includes(goal) ? 22 * T.bi : 0; for (const k in STAT) v += T.raw[k] * STAT[k] * (W[k] || .22 * (k === 'noise' ? .3 : k === 'mv' ? 3 : k === 'rpm' ? 5 : 1)); for (const s in att) v += more(s, att[s], goal); return v; };
-  let att = {}, cur = 0; for (let n = 0; n < 12; n++) { let best = null, bv = cur + .6; const base = Object.keys(att).filter((s) => !XS[s]).length, ext = Object.keys(att).length - base; for (const [s, i] of list) { if (att[s] != null) continue; if (XS[s] ? ext >= XMAX : base >= max) continue; if (XS[s] && XS[s].ex && att[XS[s].ex] != null || s === 'ub' && att.xbp != null) continue; const v = val({ ...att, [s]: i }); if (v > bv) { bv = v; best = [s, i]; } } if (!best) break; att[best[0]] = best[1]; cur = bv; }
+  let att = {}, cur = 0; for (let n = 0; n < 30; n++) { let best = null, bv = cur + .6; const base = Object.keys(att).filter((s) => !XS[s]).length, ext = Object.keys(att).length - base; for (const [s, i] of list) { if (att[s] != null) continue; if (XS[s] ? ext >= XMAX : base >= max) continue; if (XS[s] && XS[s].ex && att[XS[s].ex] != null || s === 'ub' && att.xbp != null || bad(s, i, att)) continue; const v = val({ ...att, [s]: i }); if (v > bv) { bv = v; best = [s, i]; } } if (!best) break; att[best[0]] = best[1]; cur = bv; }
   return att; }
