@@ -18,7 +18,7 @@ export function build(M, T, lvl, lamps = []) {
   const sides = (b, f) => { f('x', b.x0, b.x1, b.z1, 1); f('x', b.x0, b.x1, b.z0, -1); f('z', b.z0, b.z1, b.x1, 1); f('z', b.z0, b.z1, b.x0, -1); };
   const bar = (B, ax, a, b, c, sg, y0, y1, t, i = 0) => { const p = sg > 0 ? c - i : c - t, q = sg > 0 ? c + t : c + i; ax === 'x' ? B.box(a, b, y0, y1, p, q) : B.box(p, q, y0, y1, a, b); };
   const at = (ax, u, c, sg, o) => (ax === 'x' ? [u, c + sg * o] : [c + sg * o, u]);
-  for (const b of m.boxes) { if (b.pc || b.live === 0) continue; const h = b.y1 - b.y0, k = kind(b.m), outer = b.w > W || b.d > D, ln = Math.max(b.w, b.d), sh = Math.min(b.w, b.d);
+  for (const b of m.boxes) { if (b.pc || b.mv || b.live === 0) continue; const h = b.y1 - b.y0, k = kind(b.m), outer = b.w > W || b.d > D, ln = Math.max(b.w, b.d), sh = Math.min(b.w, b.d);
     if (b.r >= 0) { /* a way up: cheeks at the sides and cleats across it */ const along = b.r % 2 ? 'z' : 'x', a0 = along === 'x' ? b.x0 : b.z0, a1 = along === 'x' ? b.x1 : b.z1, L = a1 - a0, sl = Math.hypot(L, b.h) / L, up = b.r < 2 ? 1 : -1, y = (u) => b.y0 + b.h * (up > 0 ? (u - a0) / L : (a1 - u) / L), N = Math.floor(L * sl / .55), wd = k !== 'grate'; if (lvl > 0) for (let i = 1; i < N; i++) { const u = a0 + L * i / N, e = .03, hh = y(u) + .012; if (!(along === 'x' ? air(u, hh + .12, (b.z0 + b.z1) / 2) : air((b.x0 + b.x1) / 2, hh + .12, u))) continue; along === 'x' ? (wd ? wo : st).box(u - e, u + e, hh - .05, hh + .014, b.z0 + .06, b.z1 - .06, .8, 'y') : (wd ? wo : st).box(b.x0 + .06, b.x1 - .06, hh - .05, hh + .014, u - e, u + e, .8, 'y'); }
       continue; }
     /* a container: posts, castings, rails, bars on its doors */
