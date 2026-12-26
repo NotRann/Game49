@@ -10,7 +10,7 @@ export const TICON = {
 };
 /* behind the button with the dots */ const MORE = { md: 'โหมดยิง', vw: 'ดูปืน', bm: 'ไฟฉาย เลเซอร์', sb: 'ตารางคะแนน', lo: 'ชุดอาวุธ', map: 'แผนที่' };
 /* a finger on these may turn the view while it holds them */ const DRAG = new Set(['f', 'f2', 'ads', 'jump', 'slide', 'pr', 'rl', 'sw', 'ml', 'le', 'ta', 'gl']), OPT = Object.keys(DEF).filter((k) => DEF[k][6]);
-const US = { take: 'หยิบ', plant: 'วาง', defuse: 'กู้', open: 'เปิด', door: 'ประตู' };
+const US = { exit: 'ค้าง: ออก',  take: 'หยิบ', plant: 'วาง', defuse: 'กู้', open: 'เปิด', door: 'ประตู' };
 export function createTouch(x) { /* x: { E, host(), opt(), save(), sfx(k), on(), act: { key(down, how) }, stick(x, z, far), look(dx, dy), pre(e) → true when it was something else, quick(): turned very fast just now?, has(k), HU, calm, again() } */
   let Z = null, B = null, ed = null, wt = 0; const E = x.E, css = (e, o) => Object.assign(e.style, o);
   /* ---------- the saved layouts ---------- three of them in opt.tl; the places somebody chose in the old version (opt.btn, shares of the screen) become one of them once */

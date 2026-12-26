@@ -10,7 +10,7 @@ Universe: PCM_REALISM_ARENA.
 | `arsenal/tools/voice_build.py` | makes the packs, takes real recordings where there are some |
 
 ## State of the voices
-**All 239 lines have a clip in all three voices, and all of them are synthetic.** They were made with Piper and the model "en-us-libritts-high" (LibriTTS, http://www.openslr.org/60/, CC BY 4.0), speakers 518 (command), 287 (assault), 345 (special operations). No actor has recorded anything, and there is no spoken Thai: the free model has none. Thai is shown as words.
+**All 244 lines have a clip in all three voices, and all of them are synthetic.** They were made with Piper and the model "en-us-libritts-high" (LibriTTS, http://www.openslr.org/60/, CC BY 4.0), speakers 518 (command), 287 (assault), 345 (special operations). No actor has recorded anything, and there is no spoken Thai: the free model has none. Thai is shown as words.
 To replace a line: put `WORK/own/<voice>/<id>.wav` and run `voice_build.py MODEL.onnx arsenal/voice WORK`. Ids and words are in the list below. To add a voice: an entry in `VOICES`, a fourth text in each line, a pack.
 
 ## Rules
@@ -26,7 +26,7 @@ To replace a line: put `WORK/own/<voice>/<id>.wav` and run `voice_build.py MODEL
 `annOn annV annP annR annF annS`: on, volume, voice, radio sound, how often, words (1 both, 2 language of the game, 3 spoken, 0 none). Game mute and volume apply too. A muted game still shows the words.
 
 ## Size
-Only the chosen voice is fetched, once, 1.8 / 1.7 / 1.5 MB. Clips are decoded when first needed; 40 stay in memory.
+Only the chosen voice is fetched, once, 1.9 / 1.7 / 1.5 MB. Clips are decoded when first needed; 40 stay in memory.
 
 ## Tests
 `frontend/tests/arena_announcer_test.py` (26 checks). Not tested: how it sounds to a person, real phones, Safari, Firefox.
@@ -128,6 +128,11 @@ Only the chosen voice is fetched, once, 1.8 / 1.7 / 1.5 MB. Clips are decoded wh
 | locked | 2 | You are targeted. Break line of sight. | It is locked on you! Get behind something! | You are targeted. Break contact. | ถูกเล็งอยู่ หลบให้พ้นสายตา |
 | asset | 2 | Enemy anti-air is tracking our aircraft. | They are locking on to our bird! | Our aircraft is targeted. | ต่อต้านอากาศยานของศัตรูล็อกเครื่องของเรา |
 | passed | 0 | The threat has passed. | It is gone! Move! | Threat gone. | ภัยผ่านไปแล้ว |
+| ctl_on | 1 | You have control. | You have it! Take them down! | Control is yours. | คุณควบคุมแล้ว |
+| ctl_off | 0 | Control released. | Hands back on your weapon! | Link closed. | เลิกควบคุมแล้ว |
+| ctl_cut | 2 | Signal disrupted. Stand by. | They are jamming the link! Hold on! | Link disrupted. | สัญญาณถูกรบกวน |
+| ctl_back | 1 | Signal restored. | The link is back! Go! | Link restored. | สัญญาณกลับมาแล้ว |
+| ctl_lost | 2 | Connection lost. The unit is destroyed. | We lost the unit! Get back in the fight! | Unit destroyed. Link lost. | ขาดการติดต่อ เครื่องถูกทำลาย |
 | ev_rain | 1 | Heavy rain moving in. | Here comes the rain! | Rain inbound. | ฝนหนักกำลังเข้ามา |
 | ev_fog | 2 | Coastal fog approaching. Visibility will drop. | Fog is rolling in! Watch your corners! | Fog inbound. Visibility dropping. | หมอกกำลังเข้า ทัศนวิสัยจะลดลง |
 | ev_storm | 2 | Severe thunderstorm approaching. | Big storm coming! Hold on to something! | Storm inbound. | พายุฝนฟ้าคะนองกำลังมา |
