@@ -47,6 +47,7 @@ export function gx(sh, m) {
   if (GX.fog) f = f.replace('#include <fog_fragment>', `#ifdef USE_FOG
  { vec3 V = gxPw - cameraPosition; float d = length(V), hz = gxF.y; vec3 v = V / max(d, .01); float y0 = cameraPosition.y - gxF.w, k = abs(v.y) < .01 ? 1. : (1. - exp(-v.y * d / hz)) / (v.y * d / hz); float lo = 1. - exp(-gxF.x * d * exp(-max(y0, 0.) / hz) * k), fa = smoothstep(fogNear, fogFar, vFogDepth), gl9 = pow(max(dot(v, gxSD), 0.), 7.); float ff = 1. - (1. - lo) * (1. - fa); gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor + gxSC * gl9 * gxF.z, ff); }
 #endif`);
+  /* at the rim of a shape a point can come out as no number; it takes the colour of the haze, or it would spread through glow and night vision */ { const i = f.lastIndexOf('}'); f = f.slice(0, i) + ' if (isnan(gl_FragColor.r + gl_FragColor.g + gl_FragColor.b) || isinf(gl_FragColor.r + gl_FragColor.g + gl_FragColor.b)) gl_FragColor.rgb = ' + (f.includes('#include <fog_pars_fragment>') ? '\n#ifdef USE_FOG\n fogColor;\n#else\n vec3(0.);\n#endif\n' : 'vec3(0.);') + '}' + f.slice(i + 1); }
   sh.fragmentShader = f;
 }
 Material.prototype.onBeforeCompile = function (sh) { gx(sh, this); };
