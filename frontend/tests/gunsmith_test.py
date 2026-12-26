@@ -2,7 +2,7 @@
    Emulated browsers only (Chromium, software GPU)."""
 import json,sys
 from playwright.sync_api import sync_playwright
-B='http://localhost:8797/index.html?v=gst';n=bad=0
+B=(__import__('sys').argv[1] if len(__import__('sys').argv)>1 else 'http://localhost:8797')+'/index.html?v=gst';n=bad=0
 def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,x,flush=True)
 def go(b,w,h,t,init=''):

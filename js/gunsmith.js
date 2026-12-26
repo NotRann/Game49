@@ -19,7 +19,7 @@ const slotN = (s) => D.SLOTN[s] || (D.PSLOTN || {})[s] || s, max = (id) => ((wOf
 const pid = (s, i) => (D.A[s] && D.A[s][i] ? D.A[s][i][0] : null), pix = (s, n) => (D.A[s] || []).findIndex((a) => a[0] === n);
 /* attachment set by stable names ↔ by index */
 const out = (att) => { const o = {}; for (const s in att || {}) { const n = pid(s, att[s]); if (n) o[s] = n; } return o; };
-function into(id, names) { const att = {}, skip = []; for (const s in names || {}) { const i = pix(s, names[s]); if (i < 0) skip.push([s, names[s], 'ไม่มีชิ้นส่วนนี้แล้ว']); else { const y = why(id, s, i); if (y) skip.push([s, names[s], y]); else if (Object.keys(att).length >= max(id)) skip.push([s, names[s], 'เกินจำนวนที่ใส่ได้']); else att[s] = i; } } return { att, skip }; }
+function into(id, names, most) { const att = {}, skip = []; for (const s in names || {}) { const i = pix(s, names[s]); if (i < 0) skip.push([s, names[s], 'ไม่มีชิ้นส่วนนี้แล้ว']); else { const y = why(id, s, i); if (y) skip.push([s, names[s], y]); else if (Object.keys(att).length >= (most || max(id))) skip.push([s, names[s], 'เกินจำนวนที่ใส่ได้']); else att[s] = i; } } return { att, skip }; }
 /* where a weapon sits in this fighter's loadout: p, s, m or '' when that fighter cannot carry it */
 const place = (p, id) => { const w = wOf(id); if (!w || !p) return ''; const c = w[2]; if (c === 'me') return isRanged(p) ? 'm' : 'p'; if (c === 'hg') return 's'; if (c === 'ln') return isRanged(p) ? 's' : ''; return isRanged(p) ? 'p' : ''; };
 const eq = (p, id) => { const k = place(p, id); return !!k && ld(p)[k] === id; };
