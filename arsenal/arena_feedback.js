@@ -79,7 +79,7 @@ export function createFeedback(x) {
         else seg(x0, y0, x0 + sx * l, y0 + sy * l); }
       if (m.k === 'crit') { seg(-r0 - len * .9, 0, -r0 - len * .2, 0); seg(r0 + len * .2, 0, r0 + len * .9, 0); }
       if (m.head && (m.k === 'head' || kill)) { const y = -r0 - len * .75; g.beginPath(); g.moveTo(-5.5 * S, y - 5 * S); g.lineTo(0, y); g.lineTo(5.5 * S, y - 5 * S); g.stroke(); }
-      if (kill) { const p = still ? 1 : cl(u * 3.2, 0, 1); g.beginPath(); g.arc(0, 0, r0 + len * .62, -TAU / 4, -TAU / 4 + TAU * p); g.stroke(); } };
+ };
     strokes('#0009', (2.2 * m.w + 2) * Math.sqrt(S)); strokes(col, 2.2 * m.w * Math.sqrt(S));
     if (m.px > 1) { /* pellets that met something */ g.fillStyle = col; for (let i = 0; i < Math.min(12, m.px); i++) g.fillRect((i - Math.min(12, m.px) / 2) * 5 + 1, r0 + len + 7, 3, 4); } if (m.n > 1) { g.font = '600 14px Oswald,Kanit,sans-serif'; g.textAlign = 'left'; g.lineWidth = 3; g.strokeStyle = '#000a'; g.strokeText('×' + m.n, r0 + len + 6, 5); g.fillStyle = '#fff'; g.fillText('×' + m.n, r0 + len + 6, 5); } g.globalAlpha = 1; }
   /* angles are taken anew every frame: from the place where the harm came from to the way the player looks now. Ahead one thin line, at the side a line with an arrow, behind two lines */

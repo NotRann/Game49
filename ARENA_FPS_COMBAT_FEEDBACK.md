@@ -28,7 +28,7 @@ Tags: `head long close boom equip thru rev back end obj`. `long`: from 45 m snip
 ## Rules of the presentation
 - The events of one frame are gathered and shown once: one mark, one sound, `×n` for several people, small bars for pellets.
 - A shot at somebody who has just come in and cannot be harmed makes no mark (it did before).
-- Shapes differ, not only colours: strokes (body), strokes and side bars (upper chest), strokes and a chevron (head), corners (armour), corners that come apart (armour broken), ring (elimination), upright cross (device).
+- Shapes differ, not only colours: strokes (body), strokes and side bars (upper chest), strokes and a chevron (head), corners (armour), corners that come apart (armour broken), the same strokes in red, longer and moving outward (elimination), upright cross (device).
 - Direction: ahead one line, at the side a line with an arrow, behind two lines; dashed and blue when armour took most; a dotted ring when there is no direction (gas, burning).
 - Sounds are made on the device from oscillators and noise, no recordings. An elimination is the sound of a case falling on a hard floor, once for each in a row. At most one hit sound every 45 ms, softer while the trigger is held. They go through the game's volume and mute.
 - Heartbeat: seven beats after health falls under 35%, then quiet until healed.
