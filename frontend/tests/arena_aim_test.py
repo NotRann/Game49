@@ -15,12 +15,12 @@ with sync_playwright() as p:
       for(let g=0;g<2;g++){S9(300);const A=A9.aims,q={gun:me.gun,A,t:{},f:{}};q.t.in=up();q.t.out=down();S9(60);
         for(const k of ['run','tac','slide']){back();clear();A9.inp.mz=1;if(k==='tac')A9.inp.tac=1;S9(200);if(k==='slide'){A9.inp.slide=1;A9.inp.crouch=true;S9(20)}q.v=me.slide;q.t[k]=up();q.f[k]=me.from9;A9.ads(false);A9.inp.crouch=false;A9.inp.slide=0;A9.inp.mz=0;A9.inp.tac=0;S9(400)}
         back();A9.inp.mz=1;A9.ads(true);S9(160);q.walk=Math.hypot(me.vx,me.vz);q.full=7.2*M.arcFor(me,me.gun).mv;A9.inp.mz=0;A9.ads(false);S9(100);
-        o['g'+g]=q;if(!g){A9.swap(1);A9.ads(true);let z=0;while(z<900&&A9.aim<.999){S9(1);z++}o.sw=[z/240,A9.aims.swap,me.from9];A9.ads(false)}}return o}""")
+        o['g'+g]=q;if(!g){A9.swap(1);let d9=0;while(d9<400&&A9.range.state().st==='swap'){S9(1);d9++}o.draw=d9/240;A9.ads(true);let z=0;while(z<900&&A9.aim<.999){S9(1);z++}o.sw=[z/240,A9.aims.swap,me.from9];A9.ads(false)}}return o}""")
     for g in ('g0','g1'):
         q=r[g];A=q['A'];near=lambda k:abs(q['t'][k]-A[k])<.02
         ck(q['gun']+': up and down in the time shown',near('in') and near('out'),[q['t'],A])
         ck(q['gun']+': from a run, tactical sprint and slide in the time shown',all(near(k) and q['f'][k]==k for k in('run','tac','slide')),[q['t'],q['f'],A])
         ck(q['gun']+': walks aimed at the speed shown',abs(q['walk']-q['full']*A['aw'])<.15,[q['walk'],q['full']*A['aw']])
-    ck('after a swap in the time shown',abs(r['sw'][0]-r['sw'][1])<.03 and r['sw'][2]=='swap',r['sw']);ck('no errors',not er,er)
+    ck('the change of guns itself takes a third of a second to a second',.3<r['draw']<1.1,r['draw']);ck('after a swap in the time shown',abs(r['sw'][0]-r['sw'][1])<.03 and r['sw'][2]=='swap',r['sw']);ck('no errors',not er,er)
     b.close()
 print(f'{n} checks {bad} failed');sys.exit(bad>0)

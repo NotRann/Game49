@@ -9,7 +9,7 @@ Rules: `arsenal/src/arena/aim.js` (times), `gunplay.js` `handling().t` (base), `
 * The time to aim used in the game is the one on the screen. Measured in the page within 20 ms (30 ms after a swap).
 * Bots have no hands to raise: their reaction and settling times were not changed.
 * Bullet speed is not listed because most guns hit at once in this mode; only launchers and rockets fly.
-* Swapping guns has no draw animation in this mode yet. The extra time after a swap is the only cost.
+* Changing guns is a movement since v3.64: the old gun goes down, the new one comes up, about 0.35 to 1 s by weight of both. Before, the new gun was there at once. It cannot fire until it is up; the time to aim after a swap counts from there.
 
 Milliseconds, without parts:
 

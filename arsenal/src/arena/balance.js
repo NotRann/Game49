@@ -5,7 +5,7 @@
 import { handling, CLASS, HP, HPK, hpk } from './gunplay.js'; import { MECH } from './fiction.js';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ln = Math.log, S = (s) => new Set(s.split('|'));
 /* worked by hand, as their models are */
-const HANDMK = S('Mosin–Nagant|Oris 8.6|Mauser Kar98k|Remington 700|SA-B 50|Q Mini Fix|FT300|Obrez|Mosin AA9130|Marlin Model 336|MK2 Carbine'), SEMISN = S('Longwave X9|Signal .50|GM6 Lynx|Barrett M82|Barrett XM109|Longbow|Carrack .300|Shadow SK|Dragunov (BO6)|Dragunov (MW19)|Mjolnir ASR');
+const HANDMK = S('Mosin–Nagant|Oris 8.6|Mauser Kar98k|Remington 700|SA-B 50|Q Mini Fix|FT300|Obrez|Mosin AA9130|Marlin Model 336|MK2 Carbine'), SEMISN = S('Relay L5|Longwave X9|Signal .50|GM6 Lynx|Barrett M82|Barrett XM109|Longbow|Carrack .300|Shadow SK|Dragunov (BO6)|Dragunov (MW19)|Mjolnir ASR');
 const PUMP = S('Coupler 12|M10 Breacher|Mossberg 590M|Mossberg 500|Remington 870|Mossberg 590|Ithaca 37|Remington 870 MCS|VLK Rogue|Kel-Tec KSG|KS-23M|Serbu Super-Shorty|Ithaca Stakeout|Remington 870 DM|.410 Ironhide|SSG-410'), TWIN = S('Warlord|DP-12|Echo 12'), BREAK = S('Citori 725 (MWII)|Citori 725 (MW19)|Stevens DB|Beretta DT11'), AUTOSG = S('USAS-12|Riveter|MX Guardian|AA-12|Akita Akimbo');
 /* two bullets for one pull: the table is worked out for the pull, each bullet does half of it */ export const PAIR = S('AF2011-A1');
 /* how a shotgun is worked: hand, semi or auto */ export const shellKind = (w) => (AUTOSG.has(w[0]) ? 'auto' : PUMP.has(w[0]) || TWIN.has(w[0]) || BREAK.has(w[0]) ? 'hand' : 'semi');
@@ -17,7 +17,7 @@ const MEAN = { smg: [26, 830, 32, 1.95, 16], ar: [30, 720, 31, 2.3, 32], br: [40
 /* the rhythm of a gun: { t(k): when hit k (0 = first) lands if nothing misses, si: shortest time between two pulls of the trigger } */
 export function rhythm(w) {
   const [n, , c, sub, , rpm, mag] = w, iv = 60 / Math.max(20, rpm), semi = (si) => ({ si, t: (k) => k * si }), hand = (() => { const d = cl(iv * .8, .38, 1.15) + .03; return { si: 0, t: (k) => k * d, man: 1 }; })(), burst = (b, m, p) => ({ si: 0, b, t: (k) => Math.floor(k / b) * ((b - 1) * m + p) + (k % b) * m });
-  if (c === 'sn') return SEMISN.has(n) ? semi(sub === 'am' ? 1 : .68) : hand; if (c === 'mk') return HANDMK.has(n) ? hand : sub === 'tb' ? burst(3, 60 / Math.max(500, rpm), .22) : semi(cl(iv, .16, .22));
+  /* PCM's own that do not fire the way their kind does */ if (n === 'Static M3') return burst(3, 60 / Math.max(500, rpm), .22); if (n === 'Estuary R4') return semi(.18); if (c === 'sn') return SEMISN.has(n) ? semi(sub === 'am' ? 1 : .68) : hand; if (c === 'mk') return HANDMK.has(n) ? hand : sub === 'tb' ? burst(3, 60 / Math.max(500, rpm), .22) : semi(cl(iv, .16, .22));
   if (c === 'sg') return TWIN.has(n) ? { si: .26, t: (k) => Math.floor(k / 2) * (.26 + cl(120 / rpm - .25, .4, .75)) + (k % 2) * .26 } : PUMP.has(n) ? hand : BREAK.has(n) ? semi(.24) : AUTOSG.has(n) ? { si: 0, t: (k) => k * iv } : semi(cl(iv * .7, .26, .34));
   if (c === 'hg') return sub === 'au' ? { si: .16, t: (k) => k * iv } : semi(mag <= 1 ? .2 : sub === 'mg' ? cl(iv, .19, .33) : .18); if (sub === 'bu') return burst(3, 60 / Math.max(500, rpm), .22); if (sub === 'hb') return burst(2, 60 / 1800, .22);
   return { si: 0, t: (k) => k * iv };

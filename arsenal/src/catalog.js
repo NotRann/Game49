@@ -1,7 +1,7 @@
 /* catalog.js — which layout each of the 338 game weapons uses. Key = the game's own weapon id (cls|name), never renamed here.
    o = weapon-specific layout of a real firearm · s = the same real firearm listed twice, sharing one documented configuration (4th field)
    t = fictional weapon with no real counterpart: an original stand-in, reported as a temporary placeholder */
-import { refs } from './ref_models.js';
+import { blades } from './blades.js'; import { refs } from './ref_models.js';
 import { conversions } from './conv_models.js';
 import { famas, f2000, tavor, qbz, aug, vector, g11, aa12, spas12, fg42, ump as umpb, mp7 as mp7b, mp9, mac10, tec9, evo3, g36 as g36b, acrb, fal, groza, GLOCK, M1911, DEAGLE, B93R, SKORP, MAKAROV, m60, m249, pk as pkb, mg34, m82b, m200, asval } from './ref.js';
 import { tray, lid, K, SE, SB, HG, SI, bipod, beltbox, SCP, BIG } from './weapons.js';
@@ -264,6 +264,7 @@ M('Chainsaw', (g) => { g.ex([-24, -7, 0, -7, 3, -4, 3, 5, -4, 8, -20, 8, -24, 4]
 M('Power Drill', (g) => { g.ex([-14, -3.6, 0, -3.4, 2, -2, 2, 3, -13, 3.8, -15, 1], 6, 'ylw', { b: 1.4 }); g.cx(2, 5, 2.4, 'blk').cx(5, 9, 2.2, 'gun', { r2: 1.1 }).cx(9, 21, .42, 'stl'); for (let i = 0; i < 9; i++) { g.push(10 + i * 1.15, 0, 0, .5, 1, 0, i * 1.5); g.bx(-.3, .3, -.62, .62, .5, 'stl', { b: .1 }); g.pop(); } g.ex([-10, -3, -4, -3, -6, -14, -11.4, -14], 3.6, 'blk', { b: .9 }); g.bx(-13.6, -3, -19, -14, 6.4, 'blk', { b: .8 }); g.bx(-4.4, -3, -6, -3.8, 1, 'red'); });
 M('Sawtooth', (g) => { const p = [0, -2]; for (let i = 0; i < 10; i++) p.push(2 + i * 2.6, -2, 3.4 + i * 2.6, -3.4); p.push(30, -1, 32, 1.4, 0, 2.2); g.ex(p, .6, 'gun', { b: .16 }); g.bx(-1, .4, -4, 3, 1.8, 'gun'); g.ex([-1, -1.6, -13, -2.2, -14, 1.6, -1, 1.6], 2.4, 'wdk', { b: .7 }); g.wire([0, -4, 0, -7, -6, 0, -13, -2.6, 0], .5, 'gun'); });
 import { SphereGeometry } from 'three'; function sph(r, x, y, z) { const g = new SphereGeometry(r, 22, 16); g.scale(x, y, z); return g; }
+blades({ M, wrap });
 /* weapons that used to share a stand-in model: see inspired.js */
 inspired({ tray, lid, CAT, K, HG, SI, SE, SB, STK, GRP, bipod, beltbox, SCP, BIG, P, RV, M, S762, S9, sgm, handle, wrap, blade, cog, sig550, rpk, autoSG, pkm, mcx, bren }); phantom({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod, beltbox, tray, lid, P, RV, S762, S9, sgm, M1911, POPM }); conversions({ CAT, K, SI, SCP, SE, bipod, S762 }); refs({ CAT, K, SI, SE, GRP, P });
 fiction({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod });

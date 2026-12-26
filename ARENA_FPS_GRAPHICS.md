@@ -48,3 +48,12 @@ Checks: `frontend/tests/arena_gfx_test.py` (every preset draws without shader er
 * `gfx/marks.js`: marks and particles by material: stone chips and dust, metal sparks and bright dents, wood splinters, sand, snow. Blasts throw a ring of dust, leave smoke that hangs for two to three seconds (it does not stop bots from seeing) and a scorch mark. 50 marks of each kind, the oldest goes first.
 * The player's sleeves have the cloth of the arena.
 * Not there: smoke does not take light from the sun, soft smoke edges are cut where they meet the ground.
+
+## Stage 4 and 9 (v3.64): weapons, end of the match
+
+* Weapons, one line each with measured triangles, moving parts, aim, kick: `ARENA_FPS_WEAPON_LEDGER.md` (`sh arsenal/tools/arena_parts_check.sh ledger --doc`).
+* `blades.js`: 25 melee weapons rebuilt with ground edges, tangs, shaped handles. The place of the hands and the reach are the old ones.
+* `forge.js`: what a hand or a shoulder holds (stock, grip, wooden fore-end) has rounded edges and curved outlines. The trigger is a part of its own.
+* `range.js`: changing guns, heat and smoke of the barrel, coated glass, steps of magnification for scopes of four times and more, brightness of the reticle. Heat and weather change only what is seen.
+* `replay.js`: positions, views and shots of the last eleven seconds are written down 30 times a second and played again: the last kill, the best run of two or more kills, then the three best. Not in the record: bullets in flight, devices, broken walls (they are shown as they are at the end), the hands seen from inside.
+* Not done: real refraction in lenses, moving cloth, a separate low-detail model for each weapon.

@@ -68,7 +68,7 @@ const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.mission
 
 /* the first-person arena: REALISM's Quick Match, and the button of the Operations screen */
 PCM.openArena=()=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
-  import(new URL('arsenal/arena.js?v=65',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
+  import(new URL('arsenal/arena.js?v=66',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open()}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
 
 /* REALISM — launches through Operations (OPHUB), which owns loadout, rewards and the realism.html iframe contract.
    The Phaser runtime is not offered: it is non-production until the parity/real-device criteria in REALISM_PHASER_MIGRATION_REPORT.md are met. */

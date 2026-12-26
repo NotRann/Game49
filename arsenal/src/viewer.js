@@ -1,6 +1,6 @@
 /* 3D weapon viewer (Three.js). Bundled into arsenal/viewer.min.js by arsenal/tools/build.sh and imported only when the Arsenal opens.
    Weapons are assembled from parts by forge.js. One weapon in memory at a time; draws only while something moves; everything is released on destroy(). */
-import { resolve, viaBuffer, PRE as GFX_PRE, SET as GFX_SET, ORDER as GFX_ORDER, autoOf as gfxAuto } from './gfx/tiers.js'; export { GX as GFX_X } from './gfx/gx.js'; export { GFX_PRE, GFX_SET, GFX_ORDER, gfxAuto };
+import { resolve, viaBuffer, PRE as GFX_PRE, SET as GFX_SET, ORDER as GFX_ORDER, autoOf as gfxAuto } from './gfx/tiers.js'; export { GX as GFX_X } from './gfx/gx.js'; export { FX as FX_9 } from './forge.js'; export { GFX_PRE, GFX_SET, GFX_ORDER, gfxAuto };
 import { Raycaster, Vector2, WebGLRenderer, WebGLRenderTarget, Scene, PerspectiveCamera, Group, Box3, Vector3, DirectionalLight, HemisphereLight, ShadowMaterial, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture, RingGeometry, ACESFilmicToneMapping, SRGBColorSpace } from 'three';
 import { assemble, freeMaterials, purge, setDetail, dup, FX } from './forge.js';
 import { createLight, keyLight, studioEnv, TIERS } from './light.js';

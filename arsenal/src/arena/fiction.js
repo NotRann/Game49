@@ -4,8 +4,17 @@
    smart cone: radians round the middle of the sight in which a target is taken · lock: seconds of steady aim · far: metres · bend: the most a round turns, radians. Always toward the trunk, never the head.
          Works only through the raised sight. Lost at once when the target is out of sight (walls, smoke) or leaves the cone twice as wide.
    hyb   the second mode of the gun: use rounds, chg, dmg as share of a full kill at reach
+         pel, pat: small shot instead of one bullet and how wide it lies (radians) · rpm: another rate · all of them only in that mode, chg may be missing
+   zap   [hits, within seconds, for seconds]: so many hits on one man switch off what he carries
+   blade [damage, reach, seconds]: the blow of this gun instead of that of its class
    col   colour of the trace, tf: time to kill against an ordinary gun of the class (above 1: slower), because the mechanism helps or hinders */
 export const MECH = {
+  /* guns with two faces: the second fire mode is another way to use the same barrel */
+  'br|Estuary R4': { hyb: { mode: 'choke', use: 2, pel: 9, pat: .052, steps: [[7, 15, 1], [13, 10.5, 1], [22, 5, 1], [1e9, 1.5, 1]] }, tf: 1.05 },
+  'ar|Shuttle K2': { hyb: { mode: 'slow', use: 1, rpm: 480, steps: [[34, 42, 1], [58, 34, 1], [1e9, 25, 1]] }, tf: 1.04 },
+  'sn|Relay L5': { hyb: { mode: 'auto', use: 1, rpm: 430, steps: [[26, 31, 1], [48, 25, 1], [1e9, 19, 1]] }, tf: 1.06 },
+  'smg|Static M3': { zap: [3, .6, 2.4], heat: [.05, .55, 1.5], col: 0x9fd0ff, tf: 1.06 },
+  'ar|Taphan B7': { blade: [125, 2.6, .7], tf: 1.04 },
   'smg|Stormcell V': { heat: [.041, .62, 1.5], col: 0xffc45a, tf: .97 },
   'mk|Needlework S7': { smart: { cone: .055, lock: .38, far: 62, bend: .045 }, col: 0xff8a8a, tf: 1.14 },
   'sn|Longwave X9': { chg: .5, col: 0xffa060, tf: 1 },
@@ -24,7 +33,7 @@ export class Fic {
   of(id) { if (this.id !== id) { this.id = id; this.off(); } return MECH[id]; }
   heat(id) { return this.h[id] || (this.h[id] = { v: 0, vent: 0, t: -9 }); }
   /* the trigger. Returns 'go' fire as usual, 'wait' it is charging, 'no' it may not */
-  pull(id, x) { const Q = this.of(id); if (!Q) return 'go'; if (Q.hyb && this.mode === Q.hyb.mode) { this.held = x ? 1 : 0; if (!x) this.c = 0; if (x && this.rounds < Q.hyb.use) { this.held = 0; return 'no'; } return x ? 'wait' : 'go'; } if (Q.heat && this.heat(id).vent > 0) return x ? 'no' : 'go'; if (Q.chg) { this.held = x ? 1 : 0; if (!x) this.c = 0; return x ? 'wait' : 'go'; } return 'go'; }
+  pull(id, x) { const Q = this.of(id); if (!Q) return 'go'; if (Q.hyb && this.mode === Q.hyb.mode && !Q.hyb.chg) { if (x && this.rounds > 0 && this.rounds < Q.hyb.use) return 'no'; } else if (Q.hyb && this.mode === Q.hyb.mode) { this.held = x ? 1 : 0; if (!x) this.c = 0; if (x && this.rounds < Q.hyb.use) { this.held = 0; return 'no'; } return x ? 'wait' : 'go'; } if (Q.heat && this.heat(id).vent > 0) return x ? 'no' : 'go'; if (Q.chg) { this.held = x ? 1 : 0; if (!x) this.c = 0; return x ? 'wait' : 'go'; } return 'go'; }
   shot(id, now, T) { const Q = MECH[id]; if (!Q || !Q.heat) return 0; const q = this.heat(id); q.v = Math.min(1, q.v + Q.heat[0] * T.k('heat')); q.t = now; if (q.v >= 1) { q.vent = Q.heat[2]; return 1; } return 0; }
   /* dt: time; busy: the hands do something else. Returns 1 when a charge is complete */
   step(dt, now, busy, T, id) {
