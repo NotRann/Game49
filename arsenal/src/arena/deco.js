@@ -12,7 +12,7 @@ export const DECO = {
 };
 const TONE = { road: ['3b3d40', .5], line: ['e0b04a', .55] };
 export function deco(m, T, gfx) {
-  const d = DECO[m.k], G = new Group(), own = []; if (!d) return { G, own, tris: 0 }; const [W, D] = m.size, X = W / 2, Z = D / 2; let s = 77 + m.k.length * 131 + W * 7; const R = (a = 1, b) => { s = (s * 16807) % 2147483647; const u = s / 2147483647; return b == null ? u * a : a + u * (b - a); };
+  const d = DECO[m.k] || m.deco, G = new Group(), own = []; if (!d) return { G, own, tris: 0 }; const [W, D] = m.size, X = W / 2, Z = D / 2; let s = 77 + m.k.length * 131 + W * 7; const R = (a = 1, b) => { s = (s * 16807) % 2147483647; const u = s / 2147483647; return b == null ? u * a : a + u * (b - a); };
   const P = [], N = [], C = [], I = [], q = new Color(), haze = new Color('#' + T.sky[1]);
   /* a far thing takes some of the colour of the sky: k 0..1 */ const col = (h, k = 0, l = 1) => { q.set('#' + h).multiplyScalar(l); if (k) q.lerp(haze, k); return [q.r, q.g, q.b]; };
   const quad = (a, b, c, e, k) => { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [e[0] - a[0], e[1] - a[1], e[2] - a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1, i = P.length / 3; for (const p of [a, b, c, e]) { P.push(...p); N.push(n[0] / l, n[1] / l, n[2] / l); C.push(...k); } I.push(i, i + 1, i + 2, i, i + 2, i + 3); };

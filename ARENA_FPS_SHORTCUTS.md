@@ -1,7 +1,7 @@
 # Movement shortcuts (Arena FPS)
 Universe: `PCM_REALISM_ARENA`. Written by `arsenal/tools/arena_low_doc.mjs` from the list in `arsenal/src/arena/low.js` and `maps3.js`; do not edit by hand.
 
-**21 maps, 128 ways: 42 slide, 45 prone, 41 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 12 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
+**24 maps, 148 ways: 48 slide, 53 prone, 47 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 14 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
 
 ## Rules for every map, new ones too
 - At least one way for each posture. A map without them fails `arena_low_check.mjs`.
@@ -186,3 +186,28 @@ Blocked upright and, for a crawl, crouched · passable low both ways · nobody s
 | midnight-3 | prone only | (-28.9, -12.8) → (-24.9, -12.8)<br>(28.9, 12.8) → (24.9, 12.8) | duct frame, grille pulled off | ช่องส่งของหลังร้านอาหาร เข้าถึงชั้นล่างจากตรอกหลัง |
 | midnight-4 | prone only | (11.5, -17) → (11.5, -25.2)<br>(-11.5, 17) → (-11.5, 25.2) | open underside | คลานใต้เวทีจากหน้าลานไปหลังเวที หลบแนวยิงยาวหน้าเวที |
 | midnight-5 | supine slide only | (-23.4, 20.9) → (-23.4, 15)<br>(23.4, -20.9) → (23.4, -15) | duct frame, grille pulled off | ร่องใต้ผนังเกมเซ็นเตอร์จากตรอกใต้ โผล่กลางห้องตู้เกม |
+
+### TEMPEST (`tempest`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| tempest-1 | slide (crouch-walk also fits) | (-23, -30.8) → (-19, -30.8)<br>(23, -30.8) → (19, -30.8) | roller door stuck halfway | ลอดประตูม้วนที่ค้างครึ่งทาง จากโรงเก็บเครื่องบินออกลานเรดาร์ |
+| tempest-2 | prone only | (-31, -30.4) → (-31, -25.6)<br>(31, -30.4) → (31, -25.6) | open underside | คลานใต้ท้องเครื่องบิน ตัดผ่านกลางโรงเก็บโดยไม่โดนเห็นจากประตูใหญ่ |
+| tempest-3 | prone only | (-5.3, -10.9) → (-5.3, -7.5)<br>(5.3, -10.9) → (5.3, -7.5) | duct frame, grille pulled off | ช่องสายไฟเข้าโรงไฟฟ้า โผล่หลังเครื่องปั่นไฟ |
+| tempest-4 | supine slide only | (-33.8, 33.2) → (-33.8, 38.8)<br>(33.8, 33.2) → (33.8, 38.8) | duct frame, grille pulled off | ช่องระบายน้ำใต้กำแพงกันคลื่น จากถนนเข้าอุโมงค์ ทางเดียว **One way only.** |
+
+### PARALLAX (`parallax`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| parallax-1 | slide (crouch-walk also fits) | (-29.3, -27.6) → (-29.3, -31.6)<br>(29.3, 27.6) → (29.3, 31.6) | roller door stuck halfway | ลอดประตูกันไฟที่ค้างครึ่งบาน จากห้องแล็บเข้าทางหลังอาคาร |
+| parallax-2 | prone only | (-27.8, -7.4) → (-27.8, -10.7)<br>(27.8, 7.4) → (27.8, 10.7) | duct frame, grille pulled off | ช่องลมจากโถงยาวเข้าห้องแล็บ |
+| parallax-3 | supine slide only | (-14.6, 14.3) → (-20.4, 14.3)<br>(14.6, -14.3) → (20.4, -14.3) | duct frame, grille pulled off | ช่องใต้ผนังห้องกักกัน สไลด์หงายจากหน้าห้องทดลองเข้าห้องขัง |
+
+### FRACTURE (`fracture`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| fracture-1 | slide (crouch-walk also fits) | (-12.6, -0.8) → (-8.4, -0.8)<br>(12.6, 0.8) → (8.4, 0.8) | duct frame, grille pulled off | ลอดฝาครอบเครื่องจักรใต้แท่นประกอบ จากปีกตะวันตกไปใต้ลิฟต์ |
+| fracture-2 | prone only | (-39.8, -16.2) → (-39.8, -19.8)<br>(39.8, 16.2) → (39.8, 19.8) | duct frame, grille pulled off | ช่องเศษเหล็กเข้าโรงแปรรูปจากลานขนของ |
+| fracture-3 | supine slide only | (-45.8, 14.8) → (-45.8, 20.6)<br>(45.8, -14.8) → (45.8, -20.6) | roller door stuck halfway | ช่องระบายใต้ผนังโรงหลอม สไลด์หงายจากหน้าท่าขนของ |

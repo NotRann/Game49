@@ -36,3 +36,12 @@ With the developer console on: menu of the arena → "ลานทดสอบ�
 
 ## Tested, and not
 Automatic: `node arsenal/tools/arena_events_check.mjs` (rules), `frontend/tests/arena_events_test.py` (page, desktop and two phone sizes in emulated Chromium, screenshots looked at). **Not done:** real phones, Safari, Firefox, a real graphics card, listening to the sounds, a match between people. To try by hand: is fog fair at long range, is a flash comfortable with "calm" on and off, does the frame rate hold on a phone in a storm.
+
+## Every arena has events (v3.84)
+* `events_maps.js`: a list with names of its own for each of the 21 older arenas; `maps4.js`: TEMPEST, PARALLAX and FRACTURE say theirs in their own record. On top of that all arenas share `ANY`: a supply drop that belongs to nobody and a low flyover (both only under an open sky).
+* New kinds: sandstorm, blizzard, ashfall, dark sky, steam from several places (hides, computer players cannot look through it), low flyover (covers footsteps for seven seconds), neutral supply drop (opening takes everybody the same 2.6 seconds; the reward follows the usual rules, kills made with it count for no further reward), crane (a container is set down across a lane and taken up again).
+* An arena may give an event its own name, words and strength: `{ id: 'storm', n: 'พายุสุริยะ', env: { flash: 1, elec: 1 } }`.
+* Places for cranes come from `arsenal/tools/arena_hook_find.mjs`: free ground, no start, goal, pad or low way near, and every start still has a way to every goal.
+* Eight new announcer lines in three voices, synthetic like the others. Nobody has listened to them yet.
+* Checked for all 24 arenas (`arena_events_check.mjs`, 71 checks): everything in a list can happen, water spares starts and goals, every arrangement keeps a way to every goal, and in seven minutes with events at more than twice the usual rate nobody ends inside anything.
+* Off: rules of the match › events.
