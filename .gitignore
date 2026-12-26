@@ -1,3 +1,4 @@
 frontend/tests/out_fp.json
 frontend/tests/out_inspect.json
 frontend/tests/out_mech.json
+__pycache__/
