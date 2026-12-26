@@ -72,3 +72,17 @@ Checks: `frontend/tests/arena_gfx_test.py` (every preset draws without shader er
 **Cost**, median of 9 frames on a software renderer without a graphics card, before → after, Container Yard / Breakwater: phone preset 151 → 133 / 154 → 141 ms, High 282 → 370 / 300 → 412 ms, Ultra 603 → 610 / 571 → 659 ms. These numbers only compare the two versions. Draw calls hardly change (177 → 180). **Real graphics cards and phones have not been measured.**
 
 **Limits.** Floor reflections show only what is in the picture. Light shafts come from the sun, not from lamps. Shadow edges have one width, they do not widen with distance. The light grid is not worked out again when a wall falls. Rooms under a roof have no shadow maps from their lamps, only the light grid and contact shade.
+
+## Materials overhaul (v3.82)
+
+**Audit.** All arenas share one library of 18 surfaces made by the graphics card, so faults were everywhere at once: bricks three times life size, concrete with craters, relief two to three times too deep, blurred surfaces at arm's length, the same tile visible again and again, nothing dirty and nothing written anywhere.
+
+* `gfx/surface.js`: concrete (sheets, tie holes, fine pores, water marks), asphalt, brick (courses of 7.5 cm), cut blocks, tiles and corrugated steel (small rust with a dark edge, drips, scratches) made again. Relief of the others reduced. New: a grain picture for what stands within eight metres.
+* `gfx/gx.js`: grain by kind of surface (glazed tile almost none, concrete most); asphalt, sand, snow, rock and plaster mix in a second turned copy, so the tile is not seen (High and up); dirt by place: foot of walls, water marks, worn patches on the ground. How much belongs to the arena (`wear`, `dirt` in `gfx/look.js`): laboratory 0.18, dead city 1.
+* `gfx/decals.js`: 32 marks in one picture of 1024 px, one mesh for each arena: oil, drips, tyres, patches, drains, covers, leaks, rust, damp, bullet marks, vents, signs, posters, container numbers. Each lies whole on one flat face with free air before it. The names on them are our own and say nothing about the match.
+* `gfx/detail.js`: finer and denser grass, same places and height.
+* No solid, way, start or bullet path was changed: everything here is drawn only.
+
+**Cost**, same measurement as above, v3.81 → v3.82, Container Yard / Breakwater: phone preset 126 → 152 / 155 → 145 ms, High 345 → 372 / 372 → 378 ms, Ultra 689 → 724 / 627 → 806 ms. Single runs differ by 10 to 20% on this machine.
+
+**Limits.** No photographed textures: everything is made from numbers. No new props that stand in the way, because they would need collision. Marks on a wall stay when a breakable wall beside them falls (they are not placed on breakable parts). Trees and buildings behind the walls are still simple shapes. Not seen on a real graphics card or phone.
