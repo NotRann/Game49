@@ -240,13 +240,25 @@ export class MatchScene extends Phaser.Scene {
       g.fillStyle(0xf2a93b, 1).fillPoints([[10, 0], [-7, -8], [-7, 8]].map(([x, y]) => ({ x: X + x * c - y * s, y: Y + x * s + y * c })), true);
     }
   }
+  /* the uniform from above: pack, shoulders, vest, head. Looks only; the ring says whose side he is on and his size never changes */
+  soldier(g, a, u) {
+    const h = (c) => parseInt(String(c || '#444444').slice(1), 16), x = a.x, y = a.y, A = a.ang, c = Math.cos(A), s = Math.sin(A), at = (f, r) => [x + c * f - s * r, y + s * f + c * r], dot = (f, r, q, k) => { const p = at(f, r); g.fillStyle(k, 1).fillCircle(p[0], p[1], q); };
+    g.fillStyle(0x14191d, 1).fillCircle(x, y, 12);
+    if (u.b) this.rot(g, x, y, A, -10.5 - (u.b > 1 ? .8 : 0), -5.5, 5 + u.b, 11, h(u.v));
+    const w = 7.2 + (u.w || 0) * .5; dot(-.5, -w, 3.9, h(u.c)); dot(-.5, w, 3.9, h(u.c)); this.rot(g, x, y, A, -4.6, -w, 8.2, w * 2, h(u.c)); this.rot(g, x, y, A, -3.4, -w - 1.6, 2.4, 2.6, h(u.d)); this.rot(g, x, y, A, -1.2, w - 1.4, 2.6, 2.4, h(u.d));
+    dot(5, -4.6, 2.5, h(u.c)); dot(7.4, 2.2, 2.4, h(u.c)); this.rot(g, x, y, A, -4.4, -4.6, 8.6, 9.2, h(u.v));
+    dot(.6, 0, 5, 0x0c0f11); dot(.6, 0, 4.4, h(u.h)); dot(-.4, -1.2, 1.5, this.pale(h(u.h)));
+  }
+  pale(k) { const m = (q) => Math.min(255, q + 34); return m(k >> 16 & 255) << 16 | m(k >> 8 & 255) << 8 | m(k & 255); }
   actor(g, a, G) {
     if (a.dead) return;
     const col = a.team ? 0xef4444 : 0xfacc15, gn = S.gun(a);
     if (gn.melee) { const sw = a.mel > 0 ? Math.sin((1 - a.mel / .16) * Math.PI) * 1.6 - .8 : 0; this.rot(g, a.x, a.y, a.ang + sw, 8, -2, 22, 3, 0xcfd6dc); this.rot(g, a.x, a.y, a.ang + sw, 4, -2.5, 6, 5, 0x1b2128); }
     else { const L = ({ ar: 26, br: 28, smg: 20, lmg: 32, mk: 32, sn: 38, sg: 28, hg: 14 })[gn.s.c] || 22; this.rot(g, a.x, a.y, a.ang, 6, -2, L, 4, 0x10151a); this.rot(g, a.x, a.y, a.ang, 6, -1, L - 4, 2, a.kit && a.kit.cam && a.kit.cam[gn.s.k] ? parseInt(a.kit.cam[gn.s.k].slice(1), 16) : 0x2b343c); }
-    g.fillStyle(0x1b2128, 1).fillCircle(a.x, a.y, 12);
+    const un = a.kit && a.kit.uni;
+    if (un) this.soldier(g, a, un); else { g.fillStyle(0x1b2128, 1).fillCircle(a.x, a.y, 12);
     g.fillStyle(0xe9edf0, 1).fillCircle(a.x + 2 * Math.cos(a.ang) , a.y + 2 * Math.sin(a.ang), 5);   // head marker (legacy fallback when no portrait)
+    }
     g.lineStyle(2.5, col, 1).strokeCircle(a.x, a.y, 12);
     if (a.inv > 0) g.lineStyle(1.5, 0xffffff, .53).strokeCircle(a.x, a.y, 16);
     if (!a.isP) {

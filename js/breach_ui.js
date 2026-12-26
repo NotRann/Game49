@@ -34,16 +34,16 @@ function css(){if(sty)return;sty=document.createElement('style');sty.textContent
 @media(prefers-reduced-motion:reduce){#bxPov .st{animation:none!important;opacity:.5}}`;document.head.appendChild(sty)}
 function fit(){const v=window.visualViewport;if(!root)return;root.style.left=(v?v.offsetLeft:0)+'px';root.style.top=(v?v.offsetTop:0)+'px';root.style.width=(v?v.width:innerWidth)+'px';root.style.height=(v?v.height:innerHeight)+'px'}
 addEventListener('resize',fit);const top0=()=>{if(root)root.scrollTop=0};window.visualViewport&&visualViewport.addEventListener('resize',fit);
-const pool=()=>RGP.filter(p=>!p.pcm&&!p.codeOnly&&p.img&&p.s);
+/* one entry for each operator of the chosen side; the numbers are those of his first field kit, as before */const pool=()=>{const u=new Set();return RGP.filter(p=>!p.pcm&&!p.codeOnly&&p.img&&p.s&&RLMID.fits(p,0)).filter(p=>{const k=RLMID.key(p);return !u.has(k)&&u.add(k)}).sort((a,b)=>RLMID.op(a).no-RLMID.op(b).no)};
 /* ---------- setup ---------- */
 function open(){css();if(root)root.remove();root=document.createElement('div');root.id='bxR';document.body.appendChild(root);fit();root.onclick=click;
  U={gear:[0,1,2,3].map(()=>({nvg:0,fl:1,lz:1})),mode:'hostage',team:[],seed:(Math.random()*1e6|0)+1,q:'',view:'setup',sel:0,tgt:null,fl:0,speed:1,showObj:0,povN:0};setup()}
 function close(){clearInterval(tmr);tmr=null;const p=$('#bxPov');p&&p.remove();if(root){root.remove();root=null}M=null}
-function setup(){const sh=pool().filter(p=>!U.q||(RLMID.of(p).call+' '+RLMID.of(p).name).toLowerCase().includes(String(U.q).toLowerCase())).slice(0,60),ok=U.team.length===4;
+function setup(){U.team=U.team.filter(p=>RLMID.fits(p,0));const sh=pool().filter(p=>!U.q||(RLMID.of(p).call+' '+RLMID.of(p).name).toLowerCase().includes(String(U.q).toLowerCase())).slice(0,60),ok=U.team.length===4;
  top0();root.innerHTML=`<div class="w"><div class="top"><button class="bk" data-a="x" aria-label="ปิด">‹</button><div><h1>REALISM: BREACH</h1><div class="sub">เคลียร์อาคารแบบเรียลไทม์หยุดเวลาได้ · วินิจฉัยก่อนใช้กำลัง</div></div></div>
  <h3>ประเภทภารกิจ</h3><div class="md">${Object.entries(D.MODES).map(([k,m])=>`<button class="mc${U.mode===k?' on':''}" data-a="mode" data-v="${k}"><b>${m.ic} ${m.n}</b><small>${m.d}</small></button>`).join('')}</div>
  <h3>SEED (ใช้เล่นซ้ำภารกิจเดิม)</h3><div class="row"><input class="q" value="${U.seed}" data-a="seed" inputmode="numeric"><button class="pill" data-a="rs">🎲 สุ่ม</button></div>
- <h3>ทีม 4 คน (${U.team.length}/4)</h3><div class="row"><button class="pill" data-a="auto">🎲 สุ่มครบทีม</button><button class="pill" data-a="clr">ล้าง</button><input class="q" placeholder="ค้นหาชื่อ" value="${E(U.q)}" data-a="q" style="width:150px"></div>
+ <h3>ทีม 4 คน (${U.team.length}/4)</h3><div class="row" role="radiogroup" aria-label="ฝ่าย">${RLMID.ORDER.map(k=>`<button class="pill${RLMID.sides()[0]===k?' on':''}" role="radio" aria-checked="${RLMID.sides()[0]===k}" data-a="fac" data-v="${k}" style="display:inline-flex;align-items:center;gap:7px"><img src="${RLMID.mark(k)}" alt="" style="width:22px;height:22px">${RLMID.F[k].n}</button>`).join('')}</div><div class="row"><button class="pill" data-a="auto">🎲 สุ่มครบทีม</button><button class="pill" data-a="clr">ล้าง</button><input class="q" placeholder="ค้นหาชื่อ" value="${E(U.q)}" data-a="q" style="width:150px"></div>
  <div class="row" style="margin:8px 0">${U.team.map((p,i)=>{const a=BX.attrs(p);return`<div class="mb" style="min-width:130px;border-color:${MC[i]}"><b>${E(RLMID.of(p).call)}</b>${atH(a)}</div>`}).join('')}</div>
  <div class="sq">${sh.map(p=>`<button class="t${U.team.includes(p)?' on':''}" data-pk="${RGP.indexOf(p)}"><img loading="lazy" src="${E(RLMID.of(p).img)}" alt="">${E(RLMID.of(p).call)}</button>`).join('')}</div>
  <div class="sub" style="margin-top:6px">ค่า 7 ด้านเป็นความถนัดของทหารแต่ละคนในภารกิจนี้</div>
@@ -121,6 +121,7 @@ function click(e){const t=e.target;let b;
  if((b=t.closest('[data-m]'))){U.sel=+b.dataset.m;U.tgt=null;const m=M.mem[U.sel];if(m)U.fl=M.rooms[m.at].fl||0;return upd(1)}
  if((b=t.closest('[data-pk]'))){const p=RGP[+b.dataset.pk],i=U.team.indexOf(p);if(i>=0)U.team.splice(i,1);else if(U.team.length<4)U.team.push(p);return setup()}
  if(!(b=t.closest('[data-a]')))return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==='fac'){RLMID.setSide(0,v);return setup()}
  if(a==='x')return close();if(a==='mode'){U.mode=v;return setup()}if(a==='rs'){U.seed=(Math.random()*1e6|0)+1;return setup()}
  if(a==='auto'){const P=pool().filter(p=>!U.team.includes(p));while(U.team.length<4)U.team.push(P.splice(Math.random()*P.length|0,1)[0]);return setup()}if(a==='clr'){U.team=[];return setup()}
  if(a==='g'){const[i,k]=v.split(':');if(k==='nvg'&&!U.gear[i].nvg&&U.gear.filter(g=>g.nvg).length>=2){return}U.gear[+i][k]=U.gear[+i][k]?0:1;M.mem[+i].gear=Object.assign({},U.gear[+i]);return brief()}if(a==='brief')return brief();if(a==='setup')return setup();if(a==='start')return start();
