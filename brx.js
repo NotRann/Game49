@@ -58,12 +58,13 @@ function platOf(p){try{if(/^รัญชน์ เทวา/.test(p.name))return
 /* REALISM: one operator (js/rlm_ident.js) may have several places in the roster, his field kits; he can stand in a match once */
 const RZ=()=>window.__OPM&&window.RLMID&&RLMID.key?RLMID:null,famK=p=>{const z=RZ();if(z)return z.key(p);try{return FAM_OF[p.name]||p.name}catch(e){return p.name}};
 function remForm(id){try{const t=document.createElement('span');t.dataset.pn='x';t.dataset.v='zz:'+id;t.style.display='none';document.body.appendChild(t);t.click();t.remove()}catch(e){}}
-brPick=function(sel=[],keep){arRound.textContent='🎯 เลือกกำลังพล';const BM=window.BRM,MD=BM?BM.mod(BM.mode()):null,SZ=window.__OPM&&window.__OPM.sz?window.__OPM.sz:(MD?MD.sz:null);if(SZ&&!SZ.includes(BR_N)){BR_N=SZ[SZ.length-1]}const n=BR_N,W=brWins(),favs=(O.favs||[]),keepY=keep?arBody.scrollTop:0;
+/* REALISM: whose side the list shows. It follows the slot that was tapped and goes on to the other team when one is full */let RSIDE=0;
+brPick=function(sel=[],keep){if(!keep)RSIDE=BR_ACT<BR_N?0:1;arRound.textContent='🎯 เลือกกำลังพล';const BM=window.BRM,MD=BM?BM.mod(BM.mode()):null,SZ=window.__OPM&&window.__OPM.sz?window.__OPM.sz:(MD?MD.sz:null);if(SZ&&!SZ.includes(BR_N)){BR_N=SZ[SZ.length-1]}const n=BR_N,W=brWins(),favs=(O.favs||[]),keepY=keep?arBody.scrollTop:0;
  let pool=draftPool();pool=pool.filter(p=>favs.includes(p.i)).concat(pool.filter(p=>!favs.includes(p.i)));
  const RF=RZ(),every=pool;if(RF&&!every.some(p=>RF.fits(p,0)&&every.some(q=>RF.fits(q,1))))pool=every;
  sel=[...Array(2*n)].map((_,j)=>sel[j]!=null&&pool.some(p=>p.i===sel[j])&&(!RF||RF.fits(RGP[sel[j]],j<n?0:1))?sel[j]:null);
- if(BR_ACT>=2*n)BR_ACT=0;if(sel[BR_ACT]!=null){const e=sel.findIndex(x=>x==null);if(e>=0)BR_ACT=e}
- /* a team is chosen from its own side only */if(RF)pool=every.filter(p=>RF.fits(p,BR_ACT<n?0:1));
+ if(BR_ACT>=2*n)BR_ACT=0;if(RF){const a=RSIDE*n,own=j=>j>=a&&j<a+n,e=sel.findIndex((x,j)=>x==null&&own(j));if(!own(BR_ACT)||sel[BR_ACT]!=null)BR_ACT=e>=0?e:own(BR_ACT)?BR_ACT:a}else if(sel[BR_ACT]!=null){const e=sel.findIndex(x=>x==null);if(e>=0)BR_ACT=e}
+ /* a team is chosen from its own side only */if(RF)pool=every.filter(p=>RF.fits(p,RSIDE));
  const foc=BR_FOC!=null&&pool.some(p=>p.i===BR_FOC)?BR_FOC:(sel[BR_ACT]!=null?sel[BR_ACT]:(RF?pool.slice().sort((a,b)=>RF.op(a).no-RF.op(b).no)[0]:pool[0]).i);
  const full=sel.every(x=>x!=null),sideOf=j=>j<n?0:1,lab=j=>`${sideOf(j)?'B':'A'}${j%n+1}`;
  const slot=j=>{const id=sel[j],p=id!=null?RGP[id]:null,act=j===BR_ACT;return `<div class="xb-sl s${sideOf(j)}${act?' act':''}"><button class="xb-slb" data-v="s:${j}" aria-label="ช่อง ${lab(j)}">${p?`<img src="${p.img}" alt=""><span><b>${E(nm(p))}</b><small>${window.SQ?SQ.badge(p,14,'xb-nsq'):''}${lab(j)}${n>1&&j%n===0?' · หัวหน้า':''}</small></span>`:`<span class="em"><b>${lab(j)}</b><small>${act?'เลือกด้านล่าง':'ว่าง'}</small></span>`}</button>${p?`<button class="xb-slx" data-v="x:${j}" aria-label="ล้างช่อง">✕</button>`:`<button class="xb-slx" data-v="rs:${j}" aria-label="สุ่มช่องนี้">🎲</button>`}</div>`};
@@ -97,14 +98,15 @@ brPick=function(sel=[],keep){arRound.textContent='🎯 เลือกกำล�
  const put=i=>{const q=sel.indexOf(i);if(q>=0){sel[q]=null;BR_ACT=q;return}const f2=sel.findIndex(x=>x!=null&&famK(RGP[x])===famK(RGP[i]));if(f2>=0){sel[f2]=i;return}sel[BR_ACT]=i;nextEmpty()};
  keyNav({Enter:'go',r:'rnd',R:'rnd',Escape:'back'});
  simWait().then(v=>{keyOff();if(v.startsWith('md:')){BM.setMode(v.slice(3));return brPick(sel,1)}if(v.startsWith('vf:')){const i=+v.slice(3),f2=sel.findIndex(x=>x!=null&&famK(RGP[x])===famK(RGP[i]));if(f2>=0){sel[f2]=i;BR_ACT=f2;}else{sel[BR_ACT]=i;nextEmpty()}BR_FOC=i;return brPick(sel,1)}if(MD&&MD.k==='ar'&&(v==='go'||v==='rnd')){const r=brRnd(3);brRecentAdd(r);return brIntro(r)}if(v==='back'){BR_FOC=null;if(window.__OPM){TACON=false;const q=window.__OPM;window.__OPM=null;return window.OPHUB('qm')}return menu()}if(v==='tour')return trStart();if(v==='rush')return rushStart();if(v==='surv')return svPick();
-  if(v.startsWith('fac:')&&RF){RF.setSide(BR_ACT<n?0:1,v.slice(4));BR_FOC=null;return brPick(sel,1)}if(v.startsWith('rs:')){const j=+v.slice(3),un9=new Set(sel.filter(x=>x!=null).map(x=>famK(RGP[x]))),c=(RF?every.filter(p=>RF.fits(p,j<n?0:1)&&!un9.has(famK(p))):pool).filter(p=>!sel.includes(p.i));if(c.length){sel[j]=rgPick(c).i;BR_FOC=sel[j]}nextEmpty();return brPick(sel,1)}
+  if(v.startsWith('fac:')&&RF){RF.setSide(RSIDE,v.slice(4));BR_FOC=null;return brPick(sel,1)}if(v.startsWith('rs:')){RSIDE=+v.slice(3)<n?0:1;const j=+v.slice(3),un9=new Set(sel.filter(x=>x!=null).map(x=>famK(RGP[x]))),c=(RF?every.filter(p=>RF.fits(p,j<n?0:1)&&!un9.has(famK(p))):pool).filter(p=>!sel.includes(p.i));if(c.length){sel[j]=rgPick(c).i;BR_FOC=sel[j]}nextEmpty();return brPick(sel,1)}
   if(v[0]==='n'&&v.length===2){BR_N=+v[1];LSs('brN',BR_N);BR_ACT=0;return brPick(sel)}
   if(v==='tac'){TACON=!TACON;LSs('brTact',TACON?'1':'0');return brPick(sel,1)}if(v==='rnd'){const r=RF?RF.draw(every,n):brRnd(n);if(n===1&&SUP_ON)supRnd(r);brRecentAdd(r);return goNext(r,sel)}
   if(v==='go'){if(!full)return brPick(sel,1);brRecentAdd(sel);return goNext(sel.slice(),sel)}
+  const full9=()=>{if(RF&&!sel.some((x,j)=>x==null&&(j<n?0:1)===RSIDE)&&sel.some(x=>x==null)){RSIDE=1-RSIDE;BR_FOC=null}};if(/^(s|x|rs):/.test(v))RSIDE=+v.split(':')[1]<n?0:1;
   if(v.startsWith('s:')){BR_ACT=+v.slice(2);if(sel[BR_ACT]!=null)BR_FOC=sel[BR_ACT];return brPick(sel,1)}
   if(v.startsWith('x:')){const j=+v.slice(2);sel[j]=null;BR_ACT=j;return brPick(sel,1)}
-  if(v.startsWith('f:')){const i=+v.slice(2);BR_FOC=i;if(sel.indexOf(i)<0&&sel[BR_ACT]==null)put(i);return brPick(sel,1)}
-  if(v.startsWith('a:')){put(+v.slice(2));return brPick(sel,1)}
+  if(v.startsWith('f:')){const i=+v.slice(2);BR_FOC=i;if(sel.indexOf(i)<0&&sel[BR_ACT]==null){put(i);full9()}return brPick(sel,1)}
+  if(v.startsWith('a:')){const was=sel.includes(+v.slice(2));put(+v.slice(2));if(!was)full9();return brPick(sel,1)}
   return brPick(sel,1)})};
 
 /* keyboard helper for xb screens (PC) */

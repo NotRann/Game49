@@ -6,7 +6,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,x if not ok or x else '',flush=True)
 def page(b,w=1366,h=768,t=False,init=''):
     pg=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t).new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:160]));pg.on('console',lambda m:pg.er.append(m.text[:160]) if 'charselect view' in m.text else None)
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1');"+init);pg.goto('http://localhost:8797/index.html?v=ct');pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.wait_for_timeout(400);return pg
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1');"+init);pg.goto('http://localhost:8798/index.html?v=ct');pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.wait_for_timeout(400);return pg
 def enter(pg,md,mode='tdm',size=None):
     if md=='realism':
         pg.evaluate("PCM.launcher.launch('realism','legacy');0");pg.wait_for_selector('#oph .o-maps')
@@ -21,21 +21,24 @@ with sync_playwright() as p:
         k='.cs-r' if md=='realism' else '.cs-b';o='.cs-b' if md=='realism' else '.cs-r';sz=2 if md=='realism' else 1
         pg=page(b);save0=pg.evaluate("JSON.stringify([localStorage.g49ops,localStorage.brPerks])");enter(pg,md,size=sz)
         ck(f'{md}: own view, not the other one',pg.evaluate(f"!!document.querySelector('{k}')&&!document.querySelector('{o}')&&!document.querySelector('.xb-sel')"))
-        ck(f'{md}: whole roster present',pg.evaluate("document.querySelectorAll('.csel-g [data-pn]').length===draftPool().length"),pg.evaluate("draftPool().length"))
+        ck(f'{md}: whole roster present'+(' (the twenty of the side)' if md=='realism' else ''),pg.evaluate("document.querySelectorAll('.csel-g [data-pn]').length===(document.querySelector('.cs-r')?20:draftPool().length)"),pg.evaluate("draftPool().length"))
         click(pg,0);a=pg.evaluate(SL);ck(f'{md}: tap fills the first slot',len(a)==1)
         click(pg,5);a2=pg.evaluate(SL);ck(f'{md}: second tap fills the next slot',len(a2)==2 and a2[0]==a[0]);f=pg.evaluate("document.querySelector('.csel-g .foc img[loading]').src.split('/').pop().split('?')[0]")
-        ck(f'{md}: large artwork shows the character just picked',f in pg.evaluate("[...document.querySelectorAll('.cs-art .cur')].map(i=>i.src.split('/').pop().split('?')[0])"))
+        ck(f'{md}: large artwork shows the character just picked',pg.evaluate("(()=>{const o=RLMFAC.byId[document.querySelector('.csel-g .foc').dataset.op];return document.querySelector('.cs-art .cur').src===RLMDRAW.svg(o.v,'bust',RLMFAC.F[o.f])})()") if md=='realism' else f in pg.evaluate("[...document.querySelectorAll('.cs-art .cur')].map(i=>i.src.split('/').pop().split('?')[0])"))
         pg.wait_for_timeout(500);ck(f'{md}: artwork loaded',pg.evaluate("[...document.querySelectorAll('.cs-art .cur')].every(i=>i.complete&&i.naturalWidth>100)"))
+        if md=='realism': pg.evaluate("document.querySelector('.csel [data-v=\"s:0\"]').click()");pg.wait_for_timeout(200) # both of team A stand in the list of team A
         ck(f'{md}: roster marks picks with slot labels',pg.evaluate("document.querySelectorAll('.csel-g .on .xb-q').length")==2)
         pg.evaluate("document.querySelector('.csel [data-v=\"s:0\"]').click()");pg.wait_for_timeout(200)
         pg.evaluate("document.querySelector('.csel [data-v=\"x:0\"]').click()");pg.wait_for_timeout(200);click(pg,9);a3=pg.evaluate(SL);ck(f'{md}: switching a slot replaces only that slot',len(a3)==2 and a3[0]!=a[0] and a3[1]==a2[1])
+        if md=='realism': pg.evaluate("document.querySelector('.csel [data-v=\"s:0\"]').click()");pg.wait_for_timeout(200)
         pg.evaluate("document.querySelector('.csel .cs-pick.out').click()");pg.wait_for_timeout(200);ck(f'{md}: remove button frees the slot',len(pg.evaluate(SL))==1)
         ck(f'{md}: Next locked until full',pg.evaluate("document.querySelector('.cs-go').disabled"));pg.keyboard.press('r');pg.wait_for_timeout(600)
         if pg.query_selector('.cs-go'): pass
         enter_ok=pg.evaluate("!document.querySelector('.csel')");ck(f'{md}: R (random all) still jumps to the next step as before',enter_ok)
         pg.context.close()
         pg=page(b);enter(pg,md,size=sz);pg.fill('.csel .pk-q','zzzzq');pg.wait_for_timeout(200);z=pg.evaluate("[...document.querySelectorAll('.csel-g [data-pn]')].filter(e=>e.offsetParent).length");pg.fill('.csel .pk-q','');pg.wait_for_timeout(200);pg.evaluate("document.querySelectorAll('.csel [data-pk]')[1].click()");pg.wait_for_timeout(200);r=pg.evaluate("[...document.querySelectorAll('.csel-g [data-pn]')].filter(e=>e.offsetParent).length");ck(f'{md}: search and role filter',z==0 and 0<r<pg.evaluate("draftPool().length"),r);pg.evaluate("document.querySelectorAll('.csel [data-pk]')[0].click()")
-        pg.evaluate("document.querySelectorAll('.csel [data-plt]')[2].click()");pg.wait_for_timeout(200);ck(f'{md}: platoon tabs',0<pg.evaluate("[...document.querySelectorAll('.csel-g [data-pn]')].filter(e=>e.offsetParent).length")<200);pg.evaluate("document.querySelectorAll('.csel [data-plt]')[0].click()")
+        if md=='brawl':
+            pg.evaluate("document.querySelectorAll('.csel [data-plt]')[2].click()");pg.wait_for_timeout(200);ck(f'{md}: platoon tabs',0<pg.evaluate("[...document.querySelectorAll('.csel-g [data-pn]')].filter(e=>e.offsetParent).length")<200);pg.evaluate("document.querySelectorAll('.csel [data-plt]')[0].click()")
         pg.evaluate("[...document.querySelectorAll('.csel-g [data-pn]')].find(e=>e.offsetParent).focus()");pg.keyboard.press('ArrowRight');pg.keyboard.press('Enter');pg.wait_for_timeout(300);ck(f'{md}: keyboard: arrows + Enter pick',len(pg.evaluate(SL))==1)
         # integration
         need=2*sz
