@@ -140,7 +140,7 @@ Only the chosen voice is fetched, once, 1.9 / 1.7 / 1.5 MB. Clips are decoded wh
 | ev_surge | 3 | Coastal surge warning. Leave the low ground. | Water is coming up! Get off the low ground! | Surge warning. Move high. | คลื่นหนุน ออกจากพื้นที่ต่ำ |
 | ev_calm | 0 | Conditions are improving. | It is clearing up! Back to work! | Conditions improving. | สภาพอากาศดีขึ้นแล้ว |
 | ev_lit | 0 | Power restored. | Lights are back! | Power restored. | ไฟกลับมาแล้ว |
-| ev_slow | 2 | Temporal anomaly detected. Rounds will slow inside it. | Anomaly! Bullets crawl in there! | Anomaly forming. | พบเขตเวลาผิดปกติ กระสุนข้างในจะช้าลง |
+| ev_slow | 2 | Temporal anomaly detected. Grenades and rockets will slow inside it. | Anomaly! Your grenades will crawl in there! | Anomaly forming. Explosives will slow. | พบเขตเวลาผิดปกติ ระเบิดและจรวดข้างในจะช้าลง |
 | ev_hold | 2 | Containment is unstable. Doors and machines will stop. | Everything is locking up! Find another way! | Containment unstable. | ระบบกักกันไม่เสถียร ประตูและเครื่องจักรจะหยุด |
 | ev_flow | 0 | Temporal systems restored. | Time is back to normal! | Systems restored. | ระบบเวลากลับเป็นปกติ |
 | ev_bridge | 2 | Bridge rotation in progress. Stand clear. | The bridge is turning! Get off it! | Bridge rotating. | สะพานกำลังหมุน |
