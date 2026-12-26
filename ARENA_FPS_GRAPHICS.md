@@ -40,3 +40,11 @@ Checks: `frontend/tests/arena_gfx_test.py` (every preset draws without shader er
 * `gfx/weather.js`: rain (Neon Alley, Black Tideline, Breakwater), snow (Snowgate, Cold Front), blowing dust (Sand Temple, Canyon, Dustline), ash (Dead City). It does not fall through roofs. Fixed for each arena, never by chance, thin so that it hides nobody, and can be switched off. Weather has no sound and no effect on play.
 * Not there: thunderstorms, sandstorms that block the view, footprints, heat haze.
 * The pictures of the arenas in the menu were taken again from the game (Ultra).
+
+## Stage 5 and 6 (v3.63): people, impacts, blasts
+* `gfx/operator.js`: computer players are now shaped people in PCM's own outfits: fatigues with printed cloth, plate carrier, pouches, knee pads, boots, gloves, three helmets and a cap with headset, face always covered. Colours follow the arena, the side colour stays on arms, back, chest and helmet. The body that can be hit is the same as before.
+* New in their movement: breath, push of each shot, jerk when hit, leaning into a strafe, gun lowered while running with nobody in sight, hand to the belt while loading. Dying is still the old fall. They do not lie down or dive.
+* Their shadow falls on ground and walls, in the open, at Medium shadows (2048) or better on PC, within 17 m of what the player looks at. Phones keep the soft patch under the feet.
+* `gfx/marks.js`: marks and particles by material: stone chips and dust, metal sparks and bright dents, wood splinters, sand, snow. Blasts throw a ring of dust, leave smoke that hangs for two to three seconds (it does not stop bots from seeing) and a scorch mark. 50 marks of each kind, the oldest goes first.
+* The player's sleeves have the cloth of the arena.
+* Not there: smoke does not take light from the sun, soft smoke edges are cut where they meet the ground.
