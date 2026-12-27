@@ -72,9 +72,9 @@ export class Pen {
   /* both sides: small plates, pins, slots standing .03 proud of a wall w wide */
   sd(x0, x1, y0, y1, w, m, t = .06) { for (const s of [1, -1]) this.ex([x0, y0, x1, y0, x1, y1, x0, y1], t * 2, m, { b: .02, z: s * w / 2 }); return this; }
   pin(x, y, r, w, m = 'gun') { return this.cz(x, y, r, w + .16, m); }
-  cx(x0, x1, r, m, o = {}) { const g = new CylinderGeometry(o.r2 == null ? r : o.r2, r, Math.abs(x1 - x0), o.s || (this.hi > 1 ? 28 : 18), 1, !!o.open); g.rotateZ(-Math.PI / 2); g.translate((x0 + x1) / 2, o.y || 0, o.z || 0); return this.add(g, m); }
+  cx(x0, x1, r, m, o = {}) { const g = new CylinderGeometry(o.r2 == null ? r : o.r2, r, Math.abs(x1 - x0), o.s || (this.hi > 1 ? (r > 1.1 ? 40 : 28) : 18), 1, !!o.open); g.rotateZ(-Math.PI / 2); g.translate((x0 + x1) / 2, o.y || 0, o.z || 0); return this.add(g, m); }
   cy(x, y0, y1, r, m, o = {}) { const g = new CylinderGeometry(o.r2 == null ? r : o.r2, r, Math.abs(y1 - y0), o.s || 18); g.translate(x, (y0 + y1) / 2, o.z || 0); return this.add(g, m); }
-  cz(x, y, r, w, m, o = {}) { const g = new CylinderGeometry(r, r, w, o.s || (r > 2 ? 32 : 14)); g.rotateX(Math.PI / 2); g.translate(x, y, o.z || 0); return this.add(g, m); }
+  cz(x, y, r, w, m, o = {}) { const g = new CylinderGeometry(r, r, w, o.s || (this.hi > 1 ? (r > 2 ? 40 : 22) : r > 2 ? 32 : 14)); g.rotateX(Math.PI / 2); g.translate(x, y, o.z || 0); return this.add(g, m); }
   ring(x, y, r, t, m, z = 0) { const g = new TorusGeometry(r, t, 8, 22); g.rotateY(Math.PI / 2); g.translate(x, y, z); return this.add(g, m); }
   ball(x, y, z, r, m) { const g = new SphereGeometry(r, 14, 10); g.translate(x, y, z); return this.add(g, m); }
   wire(p, r, m, closed) { const v = []; for (let i = 0; i < p.length; i += 3) v.push(new Vector3(p[i], p[i + 1], p[i + 2])); return this.add(new TubeGeometry(new CatmullRomCurve3(v, !!closed, 'catmullrom', .12), v.length * 7, r, 7, !!closed), m); }
