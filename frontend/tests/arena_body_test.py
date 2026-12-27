@@ -8,7 +8,7 @@ exec(s[s.index('import sys'):s.index("    OPEN=")].replace('__file__','F')+'''
       window.HEAD=(f,b)=>{f.head.updateWorldMatrix(true,false);const e=f.head.matrixWorld.elements,E=A.M.eyeOf(b);return +(e[13]-E[1]).toFixed(3)};AT(0);for(let i=0;i<30;i++)A.step(1/60)}""")
     r=pg.evaluate("""()=>{const A=A9(),f=A.figures[0];return {on:A.own.on,n:A.figures.length,p:A.M.P.length,off:f.rg.s.off,view:f.rg.M.map(e=>e.layers.mask),whole:f.r2.s.off,sun:f.r2.M.map(e=>e.layers.mask),same:f.r2.s.bones[0]===f.rg.s.bones[0]}}""")
     ck('he has a body, one of all the figures',r['on'] and r['n']==r['p'],r['n'])
-    ck('what the eye draws has no head and no arms, what the sun sees is whole, and both hang on the same joints',r['off'].count(0)==6 and not r['whole'] and r['same'] and all(m&1 for m in r['view']) and all(not m&1 and m&64 for m in r['sun']),r)
+    ck('what the eye draws has no head and no arms, what the sun sees is whole, and both hang on the same joints',r['off'].count(0)==6 and not r['whole'] and r['same'] and all(m&1 for m in r['view']) and all(not m&1 and m&128 for m in r['sun']) and sum(1 for m in r['sun'] if m&64)==2,r)
     # his body goes where he goes
     r=pg.evaluate("""()=>{const A=A9(),f=A.figures[0],R=[];AT(-1.2);A.inp.mz=1;for(let i=0;i<50;i++){A.step(1/60);R.push([f.legs[0][0].rotation.z,f.legs[1][0].rotation.z,Math.hypot(f.g.position.x-A.me.x,f.g.position.z-A.me.z)])}A.inp.mz=0;for(let i=0;i<40;i++)A.step(1/60);const a=R.map(x=>x[0]),b=R.map(x=>x[1]);return {l:[Math.min(...a),Math.max(...a)],r:[Math.min(...b),Math.max(...b)],far:Math.max(...R.map(x=>x[2])),still:Math.abs(f.legs[0][0].rotation.z)}}""")
     ck('walking moves both legs, standing does not',r['l'][1]-r['l'][0]>.5 and r['r'][1]-r['r'][0]>.5 and r['still']<.1,r);ck('the trunk stays under the eye',r['far']<.36,r['far'])
@@ -27,6 +27,9 @@ exec(s[s.index('import sys'):s.index("    OPEN=")].replace('__file__','F')+'''
             try: r=pg.evaluate(LOG,[id,mode])
             except Exception as e: ck(f'{id} {mode}',False,str(e)[:200]);continue
             ck(f'{id}, {mode}: '+(f'the hand goes to the {kind} and ' if kind else '')+'the weapon is loaded',(not kind or r['near'][kind]<.17) and r['n1']>r['n0'],r);ck(f'{id}, {mode}: no round gained'+(' or lost' if kind!='x' and mode=='part' else ''),r['sum1']<=r['sum0'],[r['sum0'],r['sum1']])
+    # one weapon only: the copy the body holds is for the sun and the puddles, never for his own eye. After every way of getting another weapon
+    r=pg.evaluate("""()=>{const A=A9(),f=A.figures[0],C=A.range.cam,o=[];const see=(n)=>{for(let i=0;i<4;i++)A.step(1/60);let k=0;f.gun.traverse(e=>{if(e.isMesh&&e.layers.test(C.layers))k++});o.push([n,f.gun.children.length,k])};see('start');for(const s of [1,0,1,0]){A.swap(s);IDLE();see('swap')}for(const g of ['smg|HK MP5A3','sn|AI AWM','ar|Colt M4A1']){GET(g);IDLE();see(g)}return o}""")
+    ck('one weapon before his eyes, also after changing and picking up',all(x[1]>=1 and x[2]==0 for x in r),r)
     # broken off
     r=pg.evaluate("""()=>{const A=A9();GET('ar|Colt M4A1');IDLE();AT(-.4);A.trigger(true);for(let i=0;i<14;i++)A.step(1/60);A.trigger(false);IDLE();const s0=ALL9(),R=[];for(const w of [10,30,55,80,110]){A.reload(0,0);for(let i=0;i<w;i++)A.step(1/60);A.swap(1);for(let i=0;i<90;i++)A.step(1/60);A.swap(0);IDLE();R.push(ALL9());if(A.bag().noMag){A.reload(0,0);IDLE()}}IDLE();return {s0,R,end:ALL9(),full:A.own.full(),bag:A.bag().mags,n:A.bag().n}}""")
     ck('a reload broken off at five different moments never makes a round',all(x<=r['s0'] for x in r['R']) and r['end']<=r['s0'],r);ck('afterwards the pouches show no more magazines than there are',sum(r['full'])<=len(r['bag']),[r['full'],r['bag']])
