@@ -1,7 +1,7 @@
 # Movement shortcuts (Arena FPS)
 Universe: `PCM_REALISM_ARENA`. Written by `arsenal/tools/arena_low_doc.mjs` from the list in `arsenal/src/arena/low.js` and `maps3.js`; do not edit by hand.
 
-**24 maps, 148 ways: 48 slide, 53 prone, 47 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 14 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
+**28 maps, 172 ways: 56 slide, 61 prone, 55 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 20 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
 
 ## Rules for every map, new ones too
 - At least one way for each posture. A map without them fails `arena_low_check.mjs`.
@@ -211,3 +211,35 @@ Blocked upright and, for a crawl, crouched · passable low both ways · nobody s
 | fracture-1 | slide (crouch-walk also fits) | (-12.6, -0.8) → (-8.4, -0.8)<br>(12.6, 0.8) → (8.4, 0.8) | duct frame, grille pulled off | ลอดฝาครอบเครื่องจักรใต้แท่นประกอบ จากปีกตะวันตกไปใต้ลิฟต์ |
 | fracture-2 | prone only | (-39.8, -16.2) → (-39.8, -19.8)<br>(39.8, 16.2) → (39.8, 19.8) | duct frame, grille pulled off | ช่องเศษเหล็กเข้าโรงแปรรูปจากลานขนของ |
 | fracture-3 | supine slide only | (-45.8, 14.8) → (-45.8, 20.6)<br>(45.8, -14.8) → (45.8, -20.6) | roller door stuck halfway | ช่องระบายใต้ผนังโรงหลอม สไลด์หงายจากหน้าท่าขนของ |
+
+### VERNISSAGE (`vernissage`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| vernissage-1 | slide (crouch-walk also fits) | (-14.3, -29.3) → (-14.3, -24.8)<br>(14.3, -29.3) → (14.3, -24.8) | roller door stuck halfway | ลอดประตูม้วนขนงานศิลป์ที่ค้างครึ่งบาน จากลานหลังเข้าห้องแสดง |
+| vernissage-2 | prone only | (-28.8, -23.3) → (-25.2, -23.3)<br>(28.8, -23.3) → (25.2, -23.3) | duct frame, grille pulled off | ช่องลมข้างปีกอาคาร คลานเข้าใต้บันได |
+| vernissage-3 | supine slide only | (-23.3, 27) → (-23.3, 21.4)<br>(23.3, 27) → (23.3, 21.4) | open underside | ใต้กระจกหลังคาเฟ่ที่แตก สไลด์หงายจากสวนเข้าใน |
+
+### STEELFRAME (`steelframe`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| steelframe-1 | slide (crouch-walk also fits) | (-20.4, -12.8) → (-15.8, -12.8)<br>(20.4, 12.8) → (15.8, 12.8) | split boards | ลอดแผ่นไม้แบบที่ยังตอกไม่เสร็จ ตัดกลางชั้นล่างของโครงตึก |
+| steelframe-2 | prone only | (-29.3, -2) → (-29.3, -6.2)<br>(29.3, 2) → (29.3, 6.2) | duct frame, grille pulled off | ช่องงานท่อใต้ผนังไม้ จากลานวัสดุเข้าใต้ตึก |
+| steelframe-3 | supine slide only | (-23.6, 17.3) → (-17.8, 17.3)<br>(23.6, -17.3) → (17.8, -17.3) | split boards | สไลด์หงายใต้รั้วไม้อัด โผล่ข้างรถเหล็ก **One way only.** |
+
+### MOVING DAY (`movingday`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| movingday-1 | slide (crouch-walk also fits) | (-17.3, 5.4) → (-17.3, 0.6)<br>(17.3, 5.4) → (17.3, 0.6) | roller door stuck halfway | ลอดประตูโรงรถที่ยกค้าง จากถนนเข้าหลังบ้าน |
+| movingday-2 | prone only | (-13, 0.8) → (-16.6, 0.8)<br>(13, 0.8) → (16.6, 0.8) | split boards | ช่องแมวข้างโรงรถ คลานเข้าจากทางเดินข้างบ้าน |
+| movingday-3 | supine slide only | (-12.2, -17) → (-17.6, -17)<br>(12.2, -17) → (17.6, -17) | split boards | ใต้ผนังโรงเก็บของที่ผุ สไลด์หงายจากสนามหญ้า **One way only.** |
+
+### WINGFALL (`wingfall`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| wingfall-1 | slide (crouch-walk also fits) | (-26, 26.3) → (-30.8, 26.3)<br>(26, -26.3) → (30.8, -26.3) | roller door stuck halfway | ลอดประตูม้วนโรงตัดซาก จากข้างรถบรรทุก |
+| wingfall-2 | prone only | (-35.3, 13) → (-35.3, 17)<br>(35.3, -13) → (35.3, -17) | duct frame, grille pulled off | ช่องเศษโลหะเข้าโรงตัด โผล่หลังโต๊ะงาน |
+| wingfall-3 | supine slide only | (-29.8, -28.5) → (-35, -28.5)<br>(29.8, 28.5) → (35, 28.5) | stands on timber, marked edge | ใต้ตู้สำนักงาน สไลด์หงายเข้าใต้บันได **One way only.** |
