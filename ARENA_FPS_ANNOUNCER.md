@@ -280,3 +280,10 @@ Only the chosen voice is fetched, once, 1.9 / 1.7 / 1.5 MB. Clips are decoded wh
 | n_last | 1 | Last Word | Last Word | Last Word |  |
 | own_last | 2 | Last Word is counting. Stay alive. | Last Word! Hold on and we win! | Last Word. Survive. | Last Word กำลังนับ อยู่ให้รอด |
 | foe_last | 3 | The enemy has armed Last Word. Stop the carrier. | Last Word! Find him! Kill him now! | Last Word, hostile. Stop him. | ศัตรูใช้ Last Word หยุดคนถือ |
+
+## v4.00.3: livelier voices
+
+* Every line was made again (`arsenal/tools/voice_build.py`, acting and mix in `arsenal/tools/voice_act.py`): up to three takes per line, the melody widened, stressed syllables lifted, compression, bass, presence and a short room. A speech recogniser chose the take that can be understood best.
+* Still synthetic. This is not voice acting, and nobody has listened to it here: it was judged by measurements only (range of the melody, loudness, words a recogniser misses). Real recordings still replace lines through `WORK/own/<voice>/<id>.wav`.
+* `<voice>.json` now says for each clip where the words end (4th number), so that a second clip begins there while the room of the first rings on.
+* Before the words comes a short sound made in the page (`sting` in `arsenal/announcer.js`), by kind of news. Setting `annX`, on by default. A limiter keeps voice and sound together below the top.
