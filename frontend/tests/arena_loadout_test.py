@@ -8,7 +8,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:800],flush=True)
 H="""()=>{window.DEV={on:true,flags:{rlAll:true}};window.A9=()=>afST().G.A;window.LQ=q=>document.querySelector('.af-lo '+q);window.LC=q=>{const e=LQ(q);if(!e)throw new Error('no '+q);e.click()};window.LOopen=()=>LQ('')||document.querySelector('.af-lo').classList.contains('on');window.OPEN=()=>{if(!document.querySelector('.af-lo').classList.contains('on'))document.body.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyL',key:'l',bubbles:true,cancelable:true}))};
 window.KEY=(c,d)=>document.body.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c==='Escape'?c:c,bubbles:true,cancelable:true}));
-window.LIFE=()=>{const A=A9(),M=A.M;A.me.prot=0;M.hurt(A.me,M.P[1],9999,'ar|AK-47',0,[0,1,0]);for(let i=0;i<260&&(A.me.dead>0||i<5);i++)A.step(1/60);for(let i=0;i<60;i++)A.step(1/60);A.me.prot=1e9};
+window.LIFE=()=>{const A=A9(),M=A.M;/* fifty lives would end the match */M.A=M.B=0;A.me.prot=0;M.hurt(A.me,M.P[1],9999,'ar|AK-47',0,[0,1,0]);for(let i=0;i<260&&(A.me.dead>0||i<5);i++)A.step(1/60);for(let i=0;i<60;i++)A.step(1/60);A.me.prot=1e9};
 window.CALM=()=>{const M=A9().M;M.cd=0;M.think=()=>{};M.P.forEach((p,i)=>{if(i)Object.assign(p,{x:0,y:60+i*3,z:0,prot:1e9})});A9().me.prot=1e9;M.drops=[]};
 window.TOT=()=>{const b=A9().bag();return b.n+b.mags.reduce((a,c)=>a+c,0)+b.res};window.PICK=(k,id)=>{LC(`[data-ls=${k}]`);if(!document.querySelector('.af-lo[data-v=pick],.af-lo[data-v=gear]'))LC('[data-lx=pick]');const all=LQ('[data-lc=""]');if(all)all.click();[...document.querySelectorAll('.af-lo [data-lg]')].find(b=>b.dataset.lg===id).click();LC('[data-lx=take]')};0}"""
 with sync_playwright() as p:

@@ -14,6 +14,7 @@ const RULE = [
   ['xbp', 'xhg', (a, b) => b === 'slim' && a === 'hv', 'ขาทรายหนักต้องยึดกับราง ประกับท่อบางไม่มีราง'],
   ['xch', 'muz', () => true, 'โช้กกับอุปกรณ์ปากลำกล้องใช้เกลียวเดียวกัน'],
   ['xmw', 'mag', (a, b) => a === 'couple' && /Flip|Combo/.test(b), 'แม็กประกบคู่ไม่เหลือที่ให้ติดห่วงดึง'],
+  ['xopt', 'opt', () => true, 'รางบนมีศูนย์อยู่แล้ว ถอดอันเดิมก่อน'],
   ['xst', 'pmag', (a, b) => a === 'brace' && b === 'Quick Draw Grip', 'พานท้ายปืนพกกับด้ามชักไวยึดที่ด้ามเดียวกัน']
 ];
 export function clash(s, i, at) { for (const [a, b, f, why] of RULE) { const o = s === a ? b : s === b ? a : ''; if (!o || !has(at, o)) continue; const v = nmOf(s, i), w = nmOf(o, at[o]); if (s === a ? f(v, w) : f(w, v)) return [why, o]; } return null; }
@@ -22,10 +23,10 @@ export const clashes = (at) => { const o = []; for (const s in at) { const r = {
 /* what putting something on does to the pieces on the rails. no: it stands in the way itself; off: these lose what holds them (another handguard, a shorter barrel) and come off with it. at: without this slot */
 export function onRails(P9, w, at, s, i, name, cur) { const was = P9.loose(w, cur || at).map((q) => q[0]), n = P9.loose(w, i == null ? at : { ...at, [s]: i }).filter((q) => !was.includes(q[0])); if (!n.length) return { no: '', off: [] }; return ['las', 'ub', 'xbp'].includes(s) && i != null ? { no: `ที่ตรงนี้มี ${n.map((q) => name(q[0], q[1])).join(' และ ')} อยู่ ถอดก่อน`, off: [] } : { no: '', off: n.map((q) => q[0]) }; }
 /* how a slot is held on the gun */
-export const MOUNT = { muz: 'เกลียวปากลำกล้อง', pmuz: 'เกลียวปากลำกล้อง', bar: 'รังเพลิงและบุชลำกล้อง', pbar: 'สไลด์และรังเพลิง', ub: 'รางใต้ประกับ', las: 'รางข้างประกับ', plas: 'รางใต้โครงปืน', opt: 'รางบนตัวปืน', popt: 'ฐานบนสไลด์', stk: 'ท่อหรือฐานท้ายโครงปืน', grip: 'สลักด้ามจับ', mag: 'ช่องแม็กและตัวล็อก', pmag: 'ช่องแม็กในด้าม', ammo: 'รังเพลิง', pamm: 'รังเพลิง', trg: 'ชุดลั่นไก', xhg: 'บุชลำกล้องและโครงปืน', xcomb: 'สันพานท้าย', xpad: 'ท้ายพานท้าย', xfc: 'ช่องชุดลั่นไก', xbolt: 'ในโครงปืนส่วนบน', xmw: 'รอบช่องแม็ก', xbp: 'รางใต้ประกับ', xch: 'เกลียวปากลำกล้อง', xsh: 'รังเพลิง', xrd: 'รังเพลิง', xcar: 'ข้างโครงปืน', xsl: 'รางโครงปืน', xpg: 'ด้ามปืน', xst: 'ท้ายด้ามปืน', xrv: 'ลูกโม่' };
+export const MOUNT = { xopt: 'รางบนตัวปืน', xmgn: 'รางบน หลังศูนย์', xcnt: 'รางบน เอียงขวา 45°', xret: 'ในตัวศูนย์', muz: 'เกลียวปากลำกล้อง', pmuz: 'เกลียวปากลำกล้อง', bar: 'รังเพลิงและบุชลำกล้อง', pbar: 'สไลด์และรังเพลิง', ub: 'รางใต้ประกับ', las: 'รางข้างประกับ', plas: 'รางใต้โครงปืน', opt: 'รางบนตัวปืน', popt: 'ฐานบนสไลด์', stk: 'ท่อหรือฐานท้ายโครงปืน', grip: 'สลักด้ามจับ', mag: 'ช่องแม็กและตัวล็อก', pmag: 'ช่องแม็กในด้าม', ammo: 'รังเพลิง', pamm: 'รังเพลิง', trg: 'ชุดลั่นไก', xhg: 'บุชลำกล้องและโครงปืน', xcomb: 'สันพานท้าย', xpad: 'ท้ายพานท้าย', xfc: 'ช่องชุดลั่นไก', xbolt: 'ในโครงปืนส่วนบน', xmw: 'รอบช่องแม็ก', xbp: 'รางใต้ประกับ', xch: 'เกลียวปากลำกล้อง', xsh: 'รังเพลิง', xrd: 'รังเพลิง', xcar: 'ข้างโครงปืน', xsl: 'รางโครงปืน', xpg: 'ด้ามปืน', xst: 'ท้ายด้ามปืน', xrv: 'ลูกโม่' };
 export const isRail = (k) => /^x[rlbt][1-9]$/.test(k);
 /* the 3D place that stands for a slot of ARENA only: [socket, along the gun, up] in centimetres from it */
-export const NEAR = { xhg: ['ub', 6, 2], xcomb: ['stk', -9, 4], xpad: ['stk', -21, -2], xfc: ['trg', 0, 0], xbolt: ['ammo', 0, 1], xmw: ['mag', 0, 0], xbp: ['ub', 9, -1], xch: ['muz', 0, 0], xsh: ['ammo', 0, 0], xrd: ['ammo', 4, 0], xcar: ['ammo', -4, -2], xsl: ['opt', 0, 0], xpg: ['grip', 0, -3], xst: ['grip', -4, 1], xrv: ['ammo', 0, 0], xmod: ['ammo', 0, 0], xln: ['grip', 0, 0] };
+export const NEAR = { xopt: ['opt', 0, 0], xmgn: ['opt', -6, 0], xcnt: ['opt', 6, -1], xhg: ['ub', 6, 2], xcomb: ['stk', -9, 4], xpad: ['stk', -21, -2], xfc: ['trg', 0, 0], xbolt: ['ammo', 0, 1], xmw: ['mag', 0, 0], xbp: ['ub', 9, -1], xch: ['muz', 0, 0], xsh: ['ammo', 0, 0], xrd: ['ammo', 4, 0], xcar: ['ammo', -4, -2], xsl: ['opt', 0, 0], xpg: ['grip', 0, -3], xst: ['grip', -4, 1], xrv: ['ammo', 0, 0], xmod: ['ammo', 0, 0], xln: ['grip', 0, 0] };
 
 export function createRules(x) {
   const W = x.W, P9 = () => x.eng().ARENA_PARTS;
