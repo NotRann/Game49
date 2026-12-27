@@ -2,11 +2,11 @@
    A camouflage is laid on in weapon space from three sides (triplanar): the pattern has the same size in centimetres on every gun, runs on across neighbouring parts and never stretches.
    It covers painted and coated surfaces; rubber, checkering, bare steel, lenses, brass and marks keep their own look, and coated edges still wear through to steel. */
 import { DataTexture, RepeatWrapping, LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace, RGBAFormat, Color } from 'three';
-import { CAMO, FINISH } from './camo_data.js'; import { hash, md, sm, cl, mix, N, F, cells, lay, mixc, shade, ramp } from './camo_math.js'; import { MORE } from './camo_paint.js'; import { MOVE } from './camo_move.js';
+import { CAMO, FINISH } from './camo_data.js'; import { hash, md, sm, cl, mix, N, F, cells, lay, mixc, shade, ramp } from './camo_math.js'; import { MORE } from './camo_paint.js'; import { MOVE } from './camo_move.js'; import { RGBM, RGBDEC, STYLES, rgbBody, rgbUni, styleOf, isRgb } from './camo_rgb.js';
 export { CAMO };
 const BY = Object.fromEntries(CAMO.map((c) => [c.id, c])), DER = {};
 /* one finish by its name. 'olive~gl' is a plain colour in another surface (FINISH) */
-export const byId = (id) => { if (!id) return undefined; if (BY[id]) return BY[id]; if (DER[id]) return DER[id]; const [a, f] = String(id).split('~'), c = BY[a], q = FINISH[f]; return c && c.cat === 'solid' && q ? (DER[id] = { ...c, id, p: q.p || 'solid', m: q.m, r: q.r, cm: q.cm || c.cm, o: q.o, all: q.m >= .8 ? 1 : c.all }) : undefined; };
+export const byId = (id) => { if (!id) return undefined; if (BY[id]) return BY[id]; if (DER[id]) return DER[id]; const [a, f] = String(id).split('~'), c = BY[a], q = FINISH[f]; return c && c.cat === 'solid' && q ? (DER[id] = { ...c, id, p: q.p || 'solid', m: q.m, r: q.r, cm: q.cm || c.cm, o: q.o, all: q.m >= .8 ? 1 : c.all }) : c && c.cat === 'rgb' && STYLES[f] ? (DER[id] = { ...c, id, an: styleOf(c.an, f) }) : undefined; };
 /* weapon id → { b: whole weapon, m: magazine ('' = as the weapon, '-' = factory), z: { r receiver, h fore-end, s stock and grip } each the same way, a: 1 = attachments too }. Filled by the pages that show weapons */
 export const user = {};
 /* ---------- painting ---------- */
@@ -62,9 +62,9 @@ const ANIM = { ...MOVE,
 };
 /* additions to the forge shader for one finish: declarations, code that runs before edges wear through, code for the glow, uniforms */
 export function shade3(c, FX) {
-  const an = ANIM[c.an] ? c.an : '', s = 1 / (c.cm || 16);
-  return { key: 'c' + an, uni: { uCam: { value: tex(c) }, uCs: { value: s }, uCm: { value: c.m == null ? -1 : c.m }, uCr: { value: c.r == null ? -1 : c.r }, uA: { value: new Color('#' + (c.g || ['ffffff'])[0]) }, uB: { value: new Color('#' + (c.g || ['', 'ffffff'])[1]) }, uK: { value: c.k == null ? .8 : c.k }, uT: FX.uT, uHot: FX.uHot, uShot: FX.uShot },
-    dec: 'varying vec3 vON; uniform sampler2D uCam; uniform float uCs, uCm, uCr, uK, uT, uHot; uniform vec2 uShot; uniform vec3 uA, uB; vec3 cGlow = vec3(0.);\n',
-    body: `{ vec3 w3 = pow(abs(normalize(vON)), vec3(10.)); w3 /= w3.x + w3.y + w3.z; vec3 q3 = vOP * uCs; vec4 c4 = texture2D(uCam, q3.zy) * w3.x + texture2D(uCam, q3.xz + .37) * w3.y + texture2D(uCam, q3.xy) * w3.z; vec3 base = c4.rgb * (uCm > .6 ? .92 : .66), glow = vec3(0.); float cM = c4.a, T = uT, H = uHot, SN = uShot.x, ST = uShot.y; if (uCm >= 0.) metalnessFactor = uCm; else metalnessFactor *= .35; if (uCr >= 0.) roughnessFactor *= uCr / max(.05, roughness); else roughnessFactor = max(roughnessFactor, .58); ${an ? ANIM[an] : ''} diffuseColor.rgb = base; cGlow = glow; }`,
+  const an = ANIM[c.an] ? c.an : '', s = 1 / (c.cm || 16), rgb = isRgb(c.id) && RGBM[c.an] ? c.an : '';
+  return { key: 'c' + (rgb || an), uni: { uCam: { value: tex(c) }, uCs: { value: s }, uCm: { value: c.m == null ? -1 : c.m }, uCr: { value: c.r == null ? -1 : c.r }, uA: { value: new Color('#' + (c.g || ['ffffff'])[0]) }, uB: { value: new Color('#' + (c.g || ['', 'ffffff'])[1]) }, uK: { value: c.k == null ? .8 : c.k }, uT: FX.uT, uHot: FX.uHot, uShot: FX.uShot, uFX: FX.uFX, uFT: FX.uFT, ...(rgb ? rgbUni(c.id) : {}) },
+    dec: (rgb ? RGBDEC : 'uniform vec4 uFX; uniform float uFT;\n') + 'varying vec3 vON; uniform sampler2D uCam; uniform float uCs, uCm, uCr, uK, uT, uHot; uniform vec2 uShot; uniform vec3 uA, uB; vec3 cGlow = vec3(0.);\n',
+    body: `{ vec3 w3 = pow(abs(normalize(vON)), vec3(10.)); w3 /= w3.x + w3.y + w3.z; vec3 q3 = vOP * uCs; vec4 c4 = texture2D(uCam, q3.zy) * w3.x + texture2D(uCam, q3.xz + .37) * w3.y + texture2D(uCam, q3.xy) * w3.z; vec3 base = c4.rgb * (uCm > .6 ? .92 : .66), glow = vec3(0.); float cM = c4.a, T = uT, H = uHot, SN = uShot.x, ST = uShot.y; if (uCm >= 0.) metalnessFactor = uCm; else metalnessFactor *= .35; if (uCr >= 0.) roughnessFactor *= uCr / max(.05, roughness); else roughnessFactor = max(roughnessFactor, .58); ${rgb ? rgbBody(rgb) : an ? 'T = uFT; if (uFX.z < .5) { H = 0.; SN = 0.; ST = 99.; } ' + ANIM[an] : ''} diffuseColor.rgb = base; cGlow = glow * uFX.y; }`,
     glow: 'totalEmissiveRadiance += cGlow;' };
 }

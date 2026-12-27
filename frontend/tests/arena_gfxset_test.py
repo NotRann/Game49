@@ -15,7 +15,7 @@ exec(src[src.index('import sys'):src.index("    OPEN=")]+'''
     ck('the menu holds every setting in one of eight categories',r[0]==8 and r[1]==r[2] and r[3] and r[4],r)
     pg.c9.close()
     # where each setting shows, with what it is compared (from, to), and with what else switched on
-    T=[('yard',0,[-12,0,-4.8,.6,0],['scale','aa','lod','probe','ao','sun','soft','sdist','cs','refl','fog','tex','nrm','det','ani','sharp','vig','grade','grain','ca','cloud','gun','vol','px']),('inkrain',0,[0,0,12,1.2,-.28],['mdl','ssr','plan','wx']),('breakwater',0,[-52,0,-44,3.93,-.2],['water']),('kilnside',0,[6,0,3,.5,-.1],['pom','gi']),('emberhouse',0,None,['bloom']),('flakridge',0,[-20,0,-14,.7,.08],['leaf'])]
+    T=[('yard',0,[-12,0,-4.8,.6,0],['scale','aa','lod','probe','ao','sun','soft','sdist','cs','refl','fog','tex','nrm','det','ani','sharp','vig','grade','grain','ca','cloud','gun','vol','px']),('yard',0,[0,0,12,.3,-1.35],['body']),('inkrain',0,[0,0,12,1.2,-.28],['mdl','ssr','plan','wx']),('breakwater',0,[-52,0,-44,3.93,-.2],['water']),('kilnside',0,[6,0,3,.5,-.1],['pom','gi']),('emberhouse',0,None,['bloom']),('flakridge',0,[-20,0,-14,.7,.08],['leaf'])]
     TO={'scale':(1,.5),'aa':('none','fxaa'),'cloud':(1,3),'tex':(128,1024),'sun':(0,2048),'soft':(1,3),'ani':(1,16),'gun':('low','high'),'plan':(0,.75),'wx':(0,1.4),'lod':(2.4,.6),'mdl':(0,3),'sdist':(0,16),'water':(0,2),'vol':(0,2),'ao':(0,2),'cs':(0,2),'gi':(0,2),'pom':(0,2),'det':(0,2),'sharp':(0,1),'vig':(0,1),'grain':(0,1),'ca':(0,1),'bloom':(0,1),'nrm':(0,1)}
     seen=set();none=[]
     for mk,ni,p0,KS in T:

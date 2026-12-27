@@ -14,6 +14,7 @@ const O = {
   emberhouse: ['CHECKOUT TIME', 29, 'VARESSA CITY', 'VARESSA', 'GRAND EMBER HOTEL', '2010', '0230', '31V KE 240 150'], ivyworks: ['GREEN IRON', 16, 'LOWER BRACKEN', 'EAST ELSMARK', 'ABANDONED WORKS', '1015', '0200', '35U NB 377 290'], flakridge: ['UNDER HILL', 11, 'NAM SIRIN HIGHLANDS', 'NAM SIRIN', 'GUN RIDGE', '0905', '0350', '48Q WB 715 444'], pineline: ['FIRST FROST', 18, 'BORDER FOREST', 'ELSMARK', 'TRENCH LINE EAST', '0640', '0325', '34W DS 630 088'],
   highterrace: ['STONE STAIR', 20, 'SAN OREVO', 'VARESSA', 'UPPER VILLAGE', '1520', '0145', '31V KE 352 270'], rotorfall: ['SAFE RETURN', 10, 'QASR HALIM', 'KHANDORA', 'CARAVAN TOWN', '1350', '0215', '38R LQ 498 688'], nightfreight: ['SAME DAY DELIVERY', 3, 'HALVEN', 'VARESSA', 'PARCEL HUB', '0200', '0315', '31V KE 283 172'], touchdown: ['SPLASHDOWN', 30, 'RED BASIN', 'KHANDORA', 'RECOVERY ZONE', '1625', '0250', '38R LQ 566 701'],
   thrustyard: ['LONG STRIDE', 21, 'MERROW FLATS', 'VARESSA', 'PROVING GROUND 7', '0615', '0240', '31V KE 416 208'],
+  glitch: ['OPEN LOOP', 34, 'HALE PLATEAU', 'VARESSA', 'SIMULATION HALL 2', '0900', '0200', '31V KE 402 236'],
   burntborder: ['BURNING BELL', 23, 'VESK CROSSING', 'EAST ELSMARK', 'BORDER TOWN', '1715', '0220', '35U NB 430 351']
 };
 /* weather as the arena is drawn */ const W = { rain: ['ฝน', 'RAIN'], snow: ['หิมะ', 'SNOW'], dust: ['ฝุ่น', 'DUST'], ash: ['เถ้าและควัน', 'ASH AND SMOKE'], fog: ['หมอก', 'FOG'], cloud: ['เมฆมาก', 'OVERCAST'], clear: ['ฟ้าเปิด', 'CLEAR'], in: ['ในอาคาร', 'INDOORS'] };
