@@ -86,3 +86,39 @@ Checks: `frontend/tests/arena_gfx_test.py` (every preset draws without shader er
 **Cost**, same measurement as above, v3.81 → v3.82, Container Yard / Breakwater: phone preset 126 → 152 / 155 → 145 ms, High 345 → 372 / 372 → 378 ms, Ultra 689 → 724 / 627 → 806 ms. Single runs differ by 10 to 20% on this machine.
 
 **Limits.** No photographed textures: everything is made from numbers. No new props that stand in the way, because they would need collision. Marks on a wall stay when a breakable wall beside them falls (they are not placed on breakable parts). Trees and buildings behind the walls are still simple shapes. Not seen on a real graphics card or phone.
+
+## Graphics and rendering overhaul (v3.94)
+
+**Audit.** Renderer: Three.js r188 on WebGL2, forward, linear half-float buffer, ACES. Already there from the earlier stages: light grid, two sun shadow maps, contact shade, glow, light shafts, screen reflections, weather, 21 settings in one long list. Faults found by looking at the same twelve scenes on every preset:
+* Medium to Low was a different game: the grey studio picture used for reflections on low presets washed colours out (a sunset roof was almost white), so Low was also brighter than High in dark arenas. It now has its own strength and exposure.
+* Night on Medium and up lay under a grey veil: a lift of the black level meant for daylight. The weapon in hand could not be seen while empty walls were grey. Black is black now, the exposure at night is higher, and low and high presets show about the same.
+* Rain on MSAA presets drew black dashes (edges of a drop read past its end).
+* Changing the preset in a match kept the strength of the sky light of the old one.
+
+**Settings.** 35 in 8 folding categories (`GROUPS`, `SET` in `gfx/tiers.js`), with a line of explanation where the name does not say it. "ปรับเอง" shows how many in a category differ from the preset. Presets Very Low to Extreme and Automatic as before; saved choices stay valid. FPS limit stays in the same panel.
+
+| New | What it is | From preset |
+|---|---|---|
+| Clouds 1/2/3 | flat; or a layer with depth, walked through in 10 or 18 steps, lit by the sun | 2 Ultra, 3 Extreme |
+| Bounce light | half-size pass: colour of lit surfaces nearby, from the picture | Ultra |
+| Contact shadows | 9 or 16 short steps toward the sun in the picture, only on faces the sun can reach | High |
+| Near shadow distance | half width of the fine shadow map, 10 to 28 m | High (PC only) |
+| Planar reflections (`gfx/planar.js`) | the scene drawn once more from below one level: puddles, polished floors, water | Ultra |
+| Water | waves, depth, foam at the shore from a distance map | waves Medium, all Ultra |
+| Parallax mapping | joints of brick, block and rock with depth, up close | Ultra |
+| Wind in leaves | leaves bend, trunks do not | Medium |
+| TAA | shifted samples and history, clamped to its neighbours | by choice |
+| Anisotropic filtering, detail distance, film grain, chromatic aberration, colour grading on or off, dynamic resolution on or off | as named | – |
+
+**Comparison scenes.** Graphics settings → "ดูฉากทดสอบภาพ 12 ฉาก" (`arena_gfxlab.js`): daylight, sunset, night, rain, indoors looking out, wet tarmac, puddles, water, polished floor, metal, vegetation, fire and smoke. Alone, no clock; arrows change the scene, numbers the preset, a menu on phones. `python3 arsenal/tools/gfx_tour.py out.jpg URL low,high,extreme` puts the same scenes side by side in one picture.
+
+**Checks.** `arena_gfxset_test.py`: each setting is switched between two values on a scene where it applies and must change the picture; the menu holds all of them; scenes open and change. `arena_gfx_test.py`: presets, switching in any order, nothing left behind. All in an emulated browser on a software renderer; pictures were looked at. **Not seen on a real graphics card, a real phone, Safari or Firefox, and speed there is not known.** Automatic starts phones on Medium and computers on High and lowers the number of pixels when pictures come late.
+
+**What a page cannot do, or this one does not, and has no setting for**
+* Hardware ray tracing, DLSS/FSR frame generation, exclusive full screen, V-Sync off, HDR output to the display: not open to WebGL2 pages.
+* Cascades: two sun maps (whole arena and near), not four. Lamps cast no shadow maps of their own.
+* Local reflection probes: rooms reflect the arena's sky dimmed by the light grid; mirrors work for one level per arena.
+* Texture streaming: surfaces are made on the card from numbers, there are no files to stream.
+* Occlusion culling: only what is outside the view is skipped.
+* Clouds with depth are in the sky only: no flying through them, no moving cloud shadow on the ground.
+* Bounce light and screen reflections know only what is in the picture.
