@@ -21,6 +21,7 @@ const L = {
   site: { wear: 0.7, dirt: '5a4a32', exK: .98, dir: [-.5, .55, .44], haze: .008, hazeH: 3, cloud: .4, grade: { lift: [.012, .01, .004], gain: [1.02, 1, .95], sat: 1.02, con: .14 } },
   drill: { wear: 0.55, dirt: '6d604a', dir: [-.48, .64, .42], haze: .004, cloud: .4, grade: { sat: 1.03, con: .14 } },
   cargo: { wear: 0.9, hemC: ['b0b2c2', '6c6158'], dir: [-.8, .3, .4], haze: .012, hazeH: 5, cloud: .6, wet: .35, pud: .9, grade: { lift: [.014, .008, .022], gain: [1.02, 1, .97], sat: .86, con: .16 } },
+  lowtide: { wear: .9, wet: .35, ex: 1.32, dir: [.34, .86, .28], haze: .0035, hazeH: 14, cloud: .85, grade: { lift: [.004, .014, .014], gain: [.98, 1.01, 1], sat: .94, con: .1 } },
   ascent: { wear: .35, ex: 1.16, dir: [-.62, .6, -.5], haze: .0016, hazeH: 60, cloud: .5, grade: { lift: [.004, .008, .016], gain: [1.02, 1, .98], sat: 1.06, con: .12 } },
   orbit: { wear: 0.15, dark: 1, dir: [-.6, .62, .36], haze: 0, grade: { lift: [.002, .004, .012], gain: [1, 1, 1.02], sat: 1.05, con: .16 } },
   yule: { wear: 0.4, dirt: '5c4a3a', dark: 1, hemC: ['a3aed0', '6e665e'], dir: [-.55, .42, .5], haze: .006, hazeH: 6, cloud: .5, fk: 'snow', wx: ['snow', .55], grade: { lift: [.008, .008, .02], gain: [1.03, 1, 1], sat: .9, con: .14 } },
