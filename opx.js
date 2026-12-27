@@ -440,7 +440,7 @@ function simOps(ia,ib,La,Lb,map){const s=[ia,ib];BR_W=Math.round((BR_MAPS[map].t
  const F=B.f,w=B.over?B.over.w:(F[0].hp/F[0].mx>=F[1].hp/F[1].mx?0:1);BR=null;return {w,t:n/60,to:!B.over}}
 function kit(i,ai){const p=RGP[i];if(!p)return null;const rk=rankOf(S.xp).r,L=ai?aiLoad(p,rk):ld(p);return{name:IDN(p).name,img:IDN(p).img,kit:{p:L.p,s:L.s,m:L.m,mods:mods(p,L),smods:mods(p,{att:L.satt||{}}),att:Object.assign({},L.att),le:L.le,ta:L.ta,fu:L.fu,camo:L.camo,uni:window.RLMID&&RLMID.uni?RLMID.uni(p):undefined,cam:ai||!window.GSM||!GSM.camoTint?undefined:GSM.camoTint(p,[L.p,L.s]),nv:nvOf(p)}}}
 function reward(res){if(!res)return;const xp=40+(res.win?80:res.draw?30:0)+res.k*10+(res.heads||0)*5;S.xp+=xp;if(res.wep){S.wxp[res.wep]=(S.wxp[res.wep]||0)+res.k*20+(res.win?30:10)}/* per weapon, for camouflage challenges: only what the match really counted for that weapon */
- const WS=S.ws=S.ws||{},of=id=>WS[id]||(WS[id]={k:0,h:0,m:0,w:0});for(const id in res.wk||{})if(wOf(id)){const q=of(id);q.k+=res.wk[id].k|0;q.h+=res.wk[id].h|0}if(res.wep&&wOf(res.wep)){const q=of(res.wep);q.m++;if(res.win)q.w++}
+ const WS=S.ws=S.ws||{},of=id=>WS[id]||(WS[id]={k:0,h:0,m:0,w:0});for(const id in res.wk||{})if(wOf(id)){const q=of(id);q.k+=res.wk[id].k|0;q.h+=res.wk[id].h|0;const X=res.wk[id].x;if(X){q.x=q.x||{};for(const c in X)if(/^[a-z]{2}$/.test(c))q.x[c]=(q.x[c]|0)+(X[c]|0)}}if(res.wep&&wOf(res.wep)){const q=of(res.wep);q.m++;if(res.win)q.w++}
  save();return xp}
 window.OPS={_gs:{devAll,ld,prof,mods,wOf,save,isRanged,fmOf,chips,fxTxt,roster:()=>roster()},open,tactical,kit,reward,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
 })();

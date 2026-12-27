@@ -2,23 +2,16 @@
    A camouflage is laid on in weapon space from three sides (triplanar): the pattern has the same size in centimetres on every gun, runs on across neighbouring parts and never stretches.
    It covers painted and coated surfaces; rubber, checkering, bare steel, lenses, brass and marks keep their own look, and coated edges still wear through to steel. */
 import { DataTexture, RepeatWrapping, LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace, RGBAFormat, Color } from 'three';
-import { CAMO } from './camo_data.js';
+import { CAMO, FINISH } from './camo_data.js'; import { hash, md, sm, cl, mix, N, F, cells, lay, mixc, shade, ramp } from './camo_math.js'; import { MORE } from './camo_paint.js'; import { MOVE } from './camo_move.js';
 export { CAMO };
-export const byId = Object.fromEntries(CAMO.map((c) => [c.id, c]));
-/* weapon id → { b: whole weapon, m: magazine ('' = as the weapon, '-' = factory), a: 1 = attachments too }. Filled by the pages that show weapons */
+const BY = Object.fromEntries(CAMO.map((c) => [c.id, c])), DER = {};
+/* one finish by its name. 'olive~gl' is a plain colour in another surface (FINISH) */
+export const byId = (id) => { if (!id) return undefined; if (BY[id]) return BY[id]; if (DER[id]) return DER[id]; const [a, f] = String(id).split('~'), c = BY[a], q = FINISH[f]; return c && c.cat === 'solid' && q ? (DER[id] = { ...c, id, p: q.p || 'solid', m: q.m, r: q.r, cm: q.cm || c.cm, o: q.o, all: q.m >= .8 ? 1 : c.all }) : undefined; };
+/* weapon id → { b: whole weapon, m: magazine ('' = as the weapon, '-' = factory), z: { r receiver, h fore-end, s stock and grip } each the same way, a: 1 = attachments too }. Filled by the pages that show weapons */
 export const user = {};
 /* ---------- painting ---------- */
-const hash = (x, y, s) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 2147483647 - 58); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-const md = (a, n) => ((a % n) + n) % n, sm = (x) => x * x * (3 - 2 * x), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
-/* tiling value noise with px × py cells over the tile */
-const N = (u, v, px, py, s) => { const x = u * px, y = v * py, a = Math.floor(x), b = Math.floor(y), f = sm(x - a), g = sm(y - b), q = (i, j) => hash(md(a + i, px), md(b + j, py), s); return mix(mix(q(0, 0), q(1, 0), f), mix(q(0, 1), q(1, 1), f), g); };
-const F = (u, v, px, py, s) => N(u, v, px, py, s) * .55 + N(u, v, px * 2, py * 2, s + 1) * .27 + N(u, v, px * 4, py * 4, s + 2) * .13 + N(u, v, px * 9, py * 9, s + 3) * .05;
-/* tiling cells: [distance, second distance, number of the cell]. kx, ky stretch the cells */
-const cells = (u, v, n, s, jit = .9, kx = 1, ky = 1) => { const x = u * n, y = v * n, a = Math.floor(x), b = Math.floor(y); let d = 9, e = 9, id = 0; const R = kx !== 1 || ky !== 1 ? 2 : 1; for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const p = md(a + i, n), q = md(b + j, n), ox = a + i + .5 + (hash(p, q, s) - .5) * jit - x, oy = b + j + .5 + (hash(p, q, s + 7) - .5) * jit - y, r = Math.hypot(ox * kx, oy * ky); if (r < d) { e = d; d = r; id = hash(p, q, s + 13); } else if (r < e) e = r; } return [d, e, id]; };
-const lay = (P, L) => { let c = P[0]; for (let i = 0; i < L.length; i++) if (L[i]) c = P[Math.min(P.length - 1, i + 1)]; return c; };
-const mixc = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)], shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k], ramp = (P, t) => { const x = md(t, 1) * P.length, i = Math.floor(x); return mixc(P[i % P.length], P[(i + 1) % P.length], sm(x - i)); };
 /* each returns [r, g, b, mask]; mask 0…1 is what glows or shimmers on the moving finishes */
-const PAINT = {
+const PAINT = { ...MORE,
   blob: (u, v, P, s, o) => { const k = o.k || 4, w = (N(u, v, 40, 40, s + 90) - .5) * .05; return [...lay(P, P.slice(1).map((_, i) => F(u, v, k + i, k + i + 1, s + i * 11) + w > (o.t || .54) + i * .025)), 1]; },
   brush: (u, v, P, s, o) => { const w = (N(u, v, 90, 7, s + 50) - .5) * .16; return [...lay(P, P.slice(1).map((_, i) => F(u + v * (i & 1 ? 1 : -1), v, o.k || 3, (o.k || 3) * 3, s + i * 9) + w > .55 + i * .02)), 1]; },
   tiger: (u, v, P, s) => { const y = v + (F(u, v, 3, 3, s) - .5) * .34; return [...lay(P, P.slice(1).map((_, i) => F(u, y, 2 + i, 11 + i * 3, s + 5 + i * 7) > .56 + i * .03)), 1]; },
@@ -52,10 +45,11 @@ export function tex(c) { let t = TX.get(c.id); if (t) return t; t = new DataText
 export const loaded = () => [...TX.keys()], drop = (id) => { const t = TX.get(id); if (t) { t.dispose(); TX.delete(id); } }, freeCamo = () => { for (const k of [...TX.keys()]) drop(k); };
 /* ---------- which surfaces take it ---------- */
 const NO = new Set(['rub', 'chk', 'brc', 'smk', 'stl', 'chr', 'hole', 'lnk', 'brs', 'cop', 'red', 'ylw', 'wht', 'gls', 'cmk', 'cdk', 'cam', 'cnt', 'cbr', 'glr', 'lens', 'lzr', 'lzg', 'lzb', 'lmp']);
-const BODY = new Set(['receiver', 'cover', 'handguard', 'stock', 'grip', 'frame', 'slide', 'pump', 'lever']), ALL = new Set(['barrel', 'charge', 'sights', 'mrel', 'bcatch', 'magcatch', 'bolt']), ATT = new Set(['underbarrel', 'muzzle', 'optic', 'laser']);
-export function zone(id, part, m) { const u = user[id]; if (!u || NO.has(m)) return ''; const b = byId[u.b], g = part === 'magazine' ? (u.m === '-' ? null : byId[u.m] || b) : BODY.has(part) ? b : ALL.has(part) ? (b && b.all ? b : null) : ATT.has(part) ? (u.a ? b : null) : null; return g ? g.id : ''; }
+const ZONE = { receiver: 'r', cover: 'r', frame: 'r', slide: 'r', lever: 'r', handguard: 'h', pump: 'h', stock: 's', grip: 's', magazine: 'm' }, ALL = new Set(['barrel', 'charge', 'sights', 'mrel', 'bcatch', 'magcatch', 'bolt']), ATT = new Set(['underbarrel', 'muzzle', 'optic', 'laser']);
+export const ZONES = ['r', 'h', 's', 'm'], zoneOf = (part) => ZONE[part] || '';
+export function zone(id, part, m) { const u = user[id]; if (!u || NO.has(m)) return ''; const b = byId(u.b), k = ZONE[part]; let g = null; if (k) { const own = k === 'm' ? u.m : u.z && u.z[k]; g = own === '-' ? null : byId(own) || b; } else if (ALL.has(part)) { const c = byId(u.z && u.z.r && u.z.r !== '-' ? u.z.r : u.b); g = c && c.all ? c : null; } else if (ATT.has(part)) g = u.a ? b : null; return g ? g.id : ''; }
 /* ---------- shader ---------- */
-const ANIM = {
+const ANIM = { ...MOVE,
   /* moving parts of the finish. cM = mask of the pattern, uA and uB = its two glow colours, T = time */
   flow: 'vec3 q = vOP * .13; float a = vn(q * 2. + vec3(T * .12, 0., T * .05)), f = vn(q * 3.4 + a * 2.6 - vec3(T * .16, T * .05, 0.)); float r = pow(1. - abs(f * 2. - 1.), 7.); glow = mix(uA, uB, vn(q * 1.3 + T * .07)) * r * 1.5; base *= .55 + .5 * a;',
   nebula: 'vec3 q = vOP * .1; float a = vn(q * 1.7 + T * .03), f = vn(q * 4. + a * 3. + vec3(0., T * .04, 0.)); glow = mix(uA, uB, a) * pow(f, 3.) * 1.15; vec3 c = floor(vOP * 3.2); float s = h31(c); vec3 o = fract(vOP * 3.2) - .5; glow += vec3(1.) * step(.955, s) * smoothstep(.3, .0, length(o)) * (.55 + .45 * sin(T * (1. + s * 3.) + s * 60.)) * 1.4;',
@@ -69,8 +63,8 @@ const ANIM = {
 /* additions to the forge shader for one finish: declarations, code that runs before edges wear through, code for the glow, uniforms */
 export function shade3(c, FX) {
   const an = ANIM[c.an] ? c.an : '', s = 1 / (c.cm || 16);
-  return { key: 'c' + an, uni: { uCam: { value: tex(c) }, uCs: { value: s }, uCm: { value: c.m == null ? -1 : c.m }, uCr: { value: c.r == null ? -1 : c.r }, uA: { value: new Color('#' + (c.g || ['ffffff'])[0]) }, uB: { value: new Color('#' + (c.g || ['', 'ffffff'])[1]) }, uK: { value: c.k == null ? .8 : c.k }, uT: FX.uT, uHot: FX.uHot },
-    dec: 'varying vec3 vON; uniform sampler2D uCam; uniform float uCs, uCm, uCr, uK, uT, uHot; uniform vec3 uA, uB; vec3 cGlow = vec3(0.);\n',
-    body: `{ vec3 w3 = pow(abs(normalize(vON)), vec3(10.)); w3 /= w3.x + w3.y + w3.z; vec3 q3 = vOP * uCs; vec4 c4 = texture2D(uCam, q3.zy) * w3.x + texture2D(uCam, q3.xz + .37) * w3.y + texture2D(uCam, q3.xy) * w3.z; vec3 base = c4.rgb * (uCm > .6 ? .92 : .66), glow = vec3(0.); float cM = c4.a, T = uT, H = uHot; ${an ? ANIM[an] : ''} diffuseColor.rgb = base; if (uCm >= 0.) metalnessFactor = uCm; else metalnessFactor *= .35; if (uCr >= 0.) roughnessFactor *= uCr / max(.05, roughness); else roughnessFactor = max(roughnessFactor, .58); cGlow = glow; }`,
+  return { key: 'c' + an, uni: { uCam: { value: tex(c) }, uCs: { value: s }, uCm: { value: c.m == null ? -1 : c.m }, uCr: { value: c.r == null ? -1 : c.r }, uA: { value: new Color('#' + (c.g || ['ffffff'])[0]) }, uB: { value: new Color('#' + (c.g || ['', 'ffffff'])[1]) }, uK: { value: c.k == null ? .8 : c.k }, uT: FX.uT, uHot: FX.uHot, uShot: FX.uShot },
+    dec: 'varying vec3 vON; uniform sampler2D uCam; uniform float uCs, uCm, uCr, uK, uT, uHot; uniform vec2 uShot; uniform vec3 uA, uB; vec3 cGlow = vec3(0.);\n',
+    body: `{ vec3 w3 = pow(abs(normalize(vON)), vec3(10.)); w3 /= w3.x + w3.y + w3.z; vec3 q3 = vOP * uCs; vec4 c4 = texture2D(uCam, q3.zy) * w3.x + texture2D(uCam, q3.xz + .37) * w3.y + texture2D(uCam, q3.xy) * w3.z; vec3 base = c4.rgb * (uCm > .6 ? .92 : .66), glow = vec3(0.); float cM = c4.a, T = uT, H = uHot, SN = uShot.x, ST = uShot.y; if (uCm >= 0.) metalnessFactor = uCm; else metalnessFactor *= .35; if (uCr >= 0.) roughnessFactor *= uCr / max(.05, roughness); else roughnessFactor = max(roughnessFactor, .58); ${an ? ANIM[an] : ''} diffuseColor.rgb = base; cGlow = glow; }`,
     glow: 'totalEmissiveRadiance += cGlow;' };
 }
