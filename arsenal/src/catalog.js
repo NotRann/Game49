@@ -51,7 +51,7 @@ o('ar|AK-105', () => K.ak({ ...pk, bl: 32, mz: 'cone' }));
 const su = () => K.ak({ hl: 12, bl: 21, gb: 0, rod: 0, mz: 'cone', sy: 3, sk: { k: 'tri' }, gp: { m: 'bak' }, mg: { m: 'bak', n: 18, c: 4.4, l: 1.2 } });
 o('ar|AKS-74U', su); s('smg|AKS-74U', 'ar|AKS-74U');
 o('ar|HS Produkt VHS-K2', () => K.bp({ L: 45, mx: -31, gx: -12, F: 17, h: 2, top: 'carry', crail: 1, ca: -30, cb: 12, guard: 1, bl: 26, m: 'pol', b: 1.1, mg: { m: 'pol' } }));
-o('ar|CETME Model L', () => K.hk({ L: 32, bl: 40, hl: 23, hm: 'grn', gm: 'od', sk: { m: 'od' }, gp: { m: 'od' }, hw: 4.7, mg: { n: 13, c: 1, m: 'gun' } }));
+o('ar|CETME Model L', () => K.hk({ L: 32, bl: 40, hl: 23, hm: 'od', gm: 'od', sk: { m: 'od' }, gp: { m: 'od' }, hw: 4.7, mg: { n: 13, c: 1, m: 'gun' } }));
 o('ar|AS Val', () => asval(K.ak({ hm: 'pol', hm2: 'pol', hl: 14, bl: 12, br: 1, gb: 0, rod: 0, hg: 'smooth', mz: 'sup', mzo: { L: 27, R: 2.15 }, sk: { k: 'tri' }, gp: { m: 'pol' }, mg: { m: 'pol', n: 13, c: 1, l: .4 } })));
 o('ar|AK-12K', () => K.ak({ tr: 1, hg: 'akr', hm: 'pol', hl: 17, bl: 29, mz: 'ak74', gp: { k: 'ar', m: 'pol' }, sk: { k: 'm4', tube: 1, y: .2 }, mg: { m: 'pol', n: 18, c: 4.6, l: 1.2 } }));
 o('ar|AK-74N', () => K.ak({ mz: 'ak74', hm: 'wdr', sk: { m: 'wdr' }, gp: { m: 'bak' }, mg: { m: 'bak', n: 18, c: 4.6, l: 1.2 } }));

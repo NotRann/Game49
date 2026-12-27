@@ -1,6 +1,6 @@
 /* optic_ui.js — the view of the sight in both Gunsmiths of ARENA FPS (arsenal/gunsmith.js, arena_loadout.js): the picture through the real sight, its magnification, and the mark with colour, strength and size.
    x: { E(text), eng(): the viewer module, id(), att(), slot(), put(slot, value or ''), sight(canvas, id, att, step, back, cb) } */
-export const PIC = ['opt', 'popt', 'xopt', 'xmgn', 'xcnt', 'xret'], MARKS = ['xret', 'xrc', 'xrb', 'xrz', 'xro', 'xri'];
+export const PIC = ['xam', 'opt', 'popt', 'xopt', 'xmgn', 'xcnt', 'xret'], MARKS = ['xret', 'xrc', 'xrb', 'xrz', 'xro', 'xri'];
 export function createOpticUI(x) {
   let step = null, back = 'day', last = '', tq = 0; const P9 = () => x.eng() && x.eng().ARENA_PARTS, on9 = (s) => PIC.includes(s) && !!P9() && !!P9().aims, chip = (k, v, n, on, extra = '') => `<button type="button" class="ox-c${on ? ' on' : ''}" data-ox="${k}" data-v="${v}" aria-pressed="${!!on}"${extra}>${n}</button>`;
   /* the picture alone, above the list of sights */

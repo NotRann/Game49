@@ -27,17 +27,18 @@ export const MECH = {
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), hyp = Math.hypot;
 /* the mechanism of the gun in the hands. T: parts.js tune, k('heat'), k('chg'), k('cone'), k('lock') */
 export class Fic {
-  constructor() { this.h = {}; this.off(); }
+  constructor() { this.h = {}; /* mechanisms given by an aftermarket kit, by gun */ this.ov = {}; this.off(); }
+  mq(id) { return this.ov[id] || MECH[id]; }
   off() { this.c = 0; this.held = 0; this.s = { i: 0, t: 0 }; }
   /* another gun in the hands: heat stays with the gun, everything else starts again */
-  of(id) { if (this.id !== id) { this.id = id; this.off(); } return MECH[id]; }
+  of(id) { if (this.id !== id) { this.id = id; this.off(); } return this.mq(id); }
   heat(id) { return this.h[id] || (this.h[id] = { v: 0, vent: 0, t: -9 }); }
   /* the trigger. Returns 'go' fire as usual, 'wait' it is charging, 'no' it may not */
   pull(id, x) { const Q = this.of(id); if (!Q) return 'go'; if (Q.hyb && this.mode === Q.hyb.mode && !Q.hyb.chg) { if (x && this.rounds > 0 && this.rounds < Q.hyb.use) return 'no'; } else if (Q.hyb && this.mode === Q.hyb.mode) { this.held = x ? 1 : 0; if (!x) this.c = 0; if (x && this.rounds < Q.hyb.use) { this.held = 0; return 'no'; } return x ? 'wait' : 'go'; } if (Q.heat && this.heat(id).vent > 0) return x ? 'no' : 'go'; if (Q.chg) { this.held = x ? 1 : 0; if (!x) this.c = 0; return x ? 'wait' : 'go'; } return 'go'; }
-  shot(id, now, T) { const Q = MECH[id]; if (!Q || !Q.heat) return 0; const q = this.heat(id); q.v = Math.min(1, q.v + Q.heat[0] * T.k('heat')); q.t = now; if (q.v >= 1) { q.vent = Q.heat[2]; return 1; } return 0; }
+  shot(id, now, T) { const Q = this.mq(id); if (!Q || !Q.heat) return 0; const q = this.heat(id); q.v = Math.min(1, q.v + Q.heat[0] * T.k('heat')); q.t = now; if (q.v >= 1) { q.vent = Q.heat[2]; return 1; } return 0; }
   /* dt: time; busy: the hands do something else. Returns 1 when a charge is complete */
   step(dt, now, busy, T, id) {
-    for (const g in this.h) { const q = this.h[g], Q = MECH[g]; if (q.vent > 0) { q.vent = Math.max(0, q.vent - dt); q.v = q.vent > 0 ? Math.max(.0, q.vent / Q.heat[2]) : 0; } else if (now - q.t > (Q.heat[3] || .22)) q.v = Math.max(0, q.v - Q.heat[1] * dt); }
+    for (const g in this.h) { const q = this.h[g], Q = this.mq(g); if (!Q || !Q.heat) { delete this.h[g]; continue; } if (q.vent > 0) { q.vent = Math.max(0, q.vent - dt); q.v = q.vent > 0 ? Math.max(.0, q.vent / Q.heat[2]) : 0; } else if (now - q.t > (Q.heat[3] || .22)) q.v = Math.max(0, q.v - Q.heat[1] * dt); }
     const Q = this.of(id); const ch = Q && (Q.chg || Q.hyb && this.mode === Q.hyb.mode && Q.hyb.chg); if (!ch) return 0; if (busy) { this.c = 0; return 0; } if (!this.held) return 0; this.c = Math.min(1, this.c + dt / (ch * T.k('chg'))); if (this.c >= 1) { this.c = 0; this.held = 0; return 1; } return 0;
   }
   /* guided rounds: who is in the cone. eye, dir: the view; up: how far the sight is raised */
@@ -48,5 +49,5 @@ export class Fic {
     if (best && best !== s.i && (!s.i || bs < off(M.P[s.i]) * .6)) { s.i = best; s.t = 0; } if (s.i) s.t = Math.min(1, s.t + dt / (S.lock * T.k('lock'))); return s.t >= 1 ? s.i : 0;
   }
   /* turns a direction toward the trunk of the target, at most by bend */
-  guide(M, me, eye, d) { const Q = MECH[me.gun], s = this.s; if (!Q || !Q.smart || s.t < 1 || !s.i) return d; const b = M.P[s.i]; if (!b || b.dead > 0) return d; const x = b.x - eye[0], y = b.y + (b.cr > .5 ? .7 : 1.05) - eye[1], z = b.z - eye[2], l = hyp(x, y, z) || 1, g = [x / l, y / l, z / l], a = Math.acos(cl(d[0] * g[0] + d[1] * g[1] + d[2] * g[2], -1, 1)), k = a < 1e-5 ? 1 : Math.min(1, Q.smart.bend / a), o = d.map((v, i) => v + (g[i] - v) * k), n = hyp(...o); return o.map((v) => v / n); }
+  guide(M, me, eye, d) { const Q = this.mq(me.gun), s = this.s; if (!Q || !Q.smart || s.t < 1 || !s.i) return d; const b = M.P[s.i]; if (!b || b.dead > 0) return d; const x = b.x - eye[0], y = b.y + (b.cr > .5 ? .7 : 1.05) - eye[1], z = b.z - eye[2], l = hyp(x, y, z) || 1, g = [x / l, y / l, z / l], a = Math.acos(cl(d[0] * g[0] + d[1] * g[1] + d[2] * g[2], -1, 1)), k = a < 1e-5 ? 1 : Math.min(1, Q.smart.bend / a), o = d.map((v, i) => v + (g[i] - v) * k), n = hyp(...o); return o.map((v) => v / n); }
 }
