@@ -1,0 +1,46 @@
+# wall running and the thruster pack in the real match: an entry of its own, keys, fuel on screen, chains, switch, other arenas, phone, test panel. `shot` writes pictures to /tmp/ae*.png
+import sys,os,json
+from playwright.sync_api import sync_playwright
+U=(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8797')+'/index.html';n=bad=0
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_fps_test.py')).read().split('\n')
+exec([l for l in src if l.startswith('INIT=')][0]);exec([l for l in src if l.startswith('STEP=')][0])
+def ck(t,ok,x=''):
+    global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:900],flush=True)
+H="""()=>{window.DEV={on:true,flags:{rlAll:true}};window.A9=()=>afST().G.A;window.S9=n=>{for(let i=0;i<n;i++)A9().step(1/60)};window.K9=(c,d,t)=>(t||document.body).dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,key:c,bubbles:true,cancelable:true}));window.LK=()=>{const cv=afST().G.R.domElement;Object.defineProperty(document,'pointerLockElement',{configurable:true,get:()=>window.NOLK?null:cv});document.dispatchEvent(new Event('pointerlockchange'))};
+window.M9=(t,b)=>afST().G.R.domElement.dispatchEvent(new MouseEvent(t,{button:b,bubbles:true,cancelable:true}));window.W9=d=>afST().G.R.domElement.dispatchEvent(new WheelEvent('wheel',{deltaY:d,bubbles:true,cancelable:true}));window.CALM=()=>{const M=A9().M;M.cd=0;M.think=()=>{};M.P.forEach((p,i)=>{if(i)Object.assign(p,{x:0,y:60+i*3,z:0,prot:1e9})});A9().me.prot=1e9;M.drops=[];const s=M.w.m.spawns[0][0];};
+window.GET=id=>{const A=A9(),d=A.M.put({k:'gun',id,att:{},cap:30,hand:0,n:3,mags:[30],res:9},A.me,{a:0,v:0,force:1});A.pick(d);A.M.drops=[]};window.FLAT=()=>{const M=A9().M;M.w.ground=()=>40;M.w.free=()=>true;M.w.ray=()=>null;M.w.sees=()=>true;Object.assign(A9().me,{x:0,y:40,z:0,vx:0,vy:0,vz:0,on:true,en:1,enW:0,enX:0})};window.SP=()=>+Math.hypot(A9().me.vx,A9().me.vz).toFixed(2);window.WAIT=ms=>new Promise(r=>setTimeout(r,ms));0}"""
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    def go(w=1200,h=720,t=False,opt=None):
+        c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,service_workers='block');pg=c.new_page();pg.c9=c;pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:300]));pg.on('console',lambda m:m.type in('warning','error') and 'arena' in m.text and print('CON',m.text[:400],flush=True));pg.on('dialog',lambda d:d.accept());pg.set_default_timeout(60000);pg.add_init_script(INIT+";localStorage.setItem('pcmGsJam','off');if(!localStorage.pcmArena)localStorage.setItem('pcmArena',"+json.dumps(json.dumps({'opt':{'mode':'tdm','p':'ar|Colt M4A1','s':'hg|Glock 17','me':'me|Combat Knife','full':0,**(opt or {})}}))+")");pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go');pg.evaluate(STEP);pg.evaluate(H);return pg
+    FLY="()=>{document.querySelector('.af-m [data-tr=fly]').click();afHalt();const M=A9().M;M.cd=0;A9().me.prot=1e9;afRun(2);LK()}"
+    PUT="(q)=>{const A=A9(),m=A.me;Object.assign(m,{x:q[0],y:q[1],z:q[2],yaw:q[3],pitch:q[4]||0,vx:0,vy:0,vz:0,on:true,fuel:1,wr:null,wrG:0,wrN:0,jet:0,jetN:0,tr:null,slide:0});A.inp.mz=A.inp.mx=0;A.look(0,0)}"
+    # W held, jump at x, then what the script says. Everything through the real keys
+    GO="""(o)=>{const A=A9(),m=A.me,P=PCM.arenafps._paint,L={wall:0,jet:0,txt:new Set(),top:0,roll:0,ev:[]};K9('KeyW',1);let j=0,off=0,t=0;const tap=n=>{K9('Space',1);A.step(1/60);A.step(1/60);if(!n)K9('Space',0)};
+      for(;t<(o.s||5);t+=1/60){A.step(1/60);P(1/60);if(m.wr){L.wall+=1/60;L.roll=Math.max(L.roll,Math.abs(A.range.cam.rotation.z))}if(m.jet>0)L.jet+=1/60;L.top=Math.max(L.top,m.y);const e=document.querySelector('.ae-f');if(e&&!e.hidden)L.txt.add(e.innerText.trim());
+        if(!j&&m.x>o.x){j=1;tap()}else if(o.off&&m.wr&&m.wr.t>o.off&&!off){off=t;tap()}else if(o.jet&&(o.off?off&&t-off>o.jet:j&&m.air>1+o.jet)&&!L.j){L.j=1;tap(o.hold)}if(o.stop&&(o.stop==='wall'?m.wr&&m.wr.t>.5:m.jet>.12))break;if(j&&m.on&&t>.5&&(!o.off||off)&&(!o.jet||L.j))break}K9('Space',0);K9('KeyW',0);L.txt=[...L.txt];L.at=[m.x,m.y,m.z].map(v=>+v.toFixed(1));L.fuel=+m.fuel.toFixed(2);return L}"""
+    pg=go(1200,700,False);r=pg.evaluate("[!!document.querySelector('.af-m [data-tr=fly]'),PCM.arenafps._eng().ARENA_MAPS.some(m=>m.k==='thrustyard')]");ck('the arena is in the list, and there is a way to try it alone',r==[True,True],r)
+    pg.evaluate(FLY);r=pg.evaluate("[A9().M.P.length,A9().M.w.m.k,!!A9().M.w.aero,A9().M.tl>1e8]");ck('alone, no clock',r==[1,'thrustyard',True,True],r)
+    pg.evaluate(PUT,[-58,3.3,-43.9,0]);r=pg.evaluate(GO,{'x':-53.6,'s':4});ck('W and space beside a panel: along the wall, the view leans, the page says so',r['wall']>1 and r['roll']>.08 and any('ไต่ผนัง' in t for t in r['txt']),r)
+    pg.evaluate(PUT,[-58,3.3,-42,0]);r=pg.evaluate(GO,{'x':-53.6,'jet':.3,'hold':1,'s':4});ck('space again in the air: thrust, fuel gone down and shown',r['jet']>.3 and r['fuel']<.6 and r['top']>7 and any('จุดแรงขับ' in t for t in r['txt']),r)
+    pg.evaluate(PUT,[-58,3.3,-42,0]);r=pg.evaluate(GO,{'x':-53.6,'s':3});ck('one press: the plain jump',r['jet']==0 and r['top']<4.6,r)
+    pg.evaluate(PUT,[-58,3.3,-43.9,0]);r=pg.evaluate(GO,{'x':-53.6,'off':.8,'jet':.35,'hold':1,'s':5});ck('wall, away, thrust: one after the other',r['wall']>.6 and r['jet']>.2,r);r=pg.evaluate("PCM.arenafps._ae.stat()");ck('the chain is counted',r['chains']>=1 and 'WALL' in r['last'] and 'JET' in r['last'],r)
+    pg.evaluate("()=>{PCM.arenafps._state().opt.aeroDev=1;PCM.arenafps._paint(.2)}");r=pg.evaluate("document.querySelector('.ae-d')&&document.querySelector('.ae-d').textContent");ck('test panel with the developer console',bool(r) and 'fuel' in r and 'wall' in r,r)
+    pg.evaluate("()=>{DEV.on=false;PCM.arenafps._paint(.2)}");ck('and never without it',pg.evaluate("!document.querySelector('.ae-d')"));pg.evaluate("DEV.on=true;PCM.arenafps._state().opt.aeroDev=0")
+    if 'shot' in sys.argv:
+        for i,(q,o) in enumerate([([-58,3.3,-43.9,0],{'x':-53.6,'stop':'wall'}),([-58,3.3,-42,0],{'x':-53.6,'jet':.3,'hold':1,'stop':'jet'})]): pg.evaluate(PUT,q);pg.evaluate(GO,o);pg.evaluate("A9().draw()");pg.screenshot(path='/tmp/ae%d.png'%i)
+        from PIL import Image
+        import io,base64
+        V=[(-58,3.3,-42,0,0),(-61,0,-14,-.5,.1),(-44,0,-12,-.6,.15),(-24,6.6,20,2.6,0),(-28,0,10,-2.6,.15),(-20,0,-6,.25,.1),(-55,0,30,-.7,.15),(26,5.4,-42,2.9,-.1)];o=Image.new('RGB',(1600,1840))
+        for i,v in enumerate(V): pg.evaluate(PUT,list(v));d=pg.evaluate("()=>{afRun(6);return shotc()}");o.paste(Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGB').resize((800,460)),(i%2*800,i//2*460))
+        o.save('/tmp/ae_v.jpg',quality=86)
+    r=pg.evaluate("()=>{const o=PCM.arenafps._state().opt;return [o.mode,o.map]}");ck('the chosen match is as before',r[1]!='thrustyard',r);ck('no errors',not pg.er,pg.er);pg.c9.close()
+    pg=go(1200,700,False);pg.evaluate("()=>{const o=PCM.arenafps._state().opt;o.map='thrustyard';o.mode='tdm';o.bots=9;o.night=0;PCM.arenafps._start();afHalt()}")
+    r=pg.evaluate("()=>{const A=A9(),M=A.M;M.cd=0;A.me.prot=1e9;let w=0,j=0;const F=A.fighters?A.fighters():[];for(let i=0;i<60*50;i++){A.step(1/60);for(const b of M.P){if(b.i&&b.wr)w++;if(b.i&&b.jet>0)j++}}return [M.P.length,w,j,M.nav.linkN.length,M.P.reduce((t,p)=>t+p.k,0)]}");ck('a whole match with nine others: they fight and use the pack',r[0]>=9 and r[2]>5 and r[4]>5,r);ck('no errors in it',not pg.er,pg.er)
+    pg.evaluate("()=>{PCM.arenafps._state().opt.aero=0;PCM.arenafps._start();afHalt()}");r=pg.evaluate("()=>[!!A9().M.w.aero,!!A9().M.nav.linkN]");ck('switched off in the settings: an arena like any other',r==[False,False],r)
+    pg.evaluate("()=>{const o=PCM.arenafps._state().opt;o.aero=1;o.map='yard';PCM.arenafps._start();afHalt()}");r=pg.evaluate("()=>{PCM.arenafps._paint(.1);return [!!A9().M.w.aero,!!document.querySelector('.ae-f')]}");ck('any other arena: nothing of it',r==[False,False],r);ck('no errors at the end',not pg.er,pg.er);pg.c9.close()
+    pg=go(844,390,True);pg.evaluate("()=>{document.querySelector('.af-m [data-tr=fly]').click();afHalt();A9().M.cd=0}");pg.evaluate(PUT,[-58,3.3,-42,0])
+    r=pg.evaluate("""()=>{const A=A9(),m=A.me,b=document.querySelector('.af-tc .jump'),ev=(t)=>b.dispatchEvent(new PointerEvent(t,{pointerId:7,bubbles:true,cancelable:true,pointerType:'touch'}));A.inp.mz=1;let j=0,L={jet:0};for(let i=0;i<240;i++){A.step(1/60);PCM.arenafps._paint(1/60);if(!j&&m.x>-53.8){j=1;ev('pointerdown');A.step(1/60);ev('pointerup')}else if(j===1&&m.air>1.3){j=2;ev('pointerdown');A.step(1/60)}if(m.jet>0){L.jet++;const e=document.querySelector('.ae-f').getBoundingClientRect(),J=b.getBoundingClientRect();L.box=[e.left,e.top,e.right,e.bottom].map(Math.round);L.hit=e.right>J.left&&e.bottom>J.top;if(L.jet===6)break}}return L}""");ck('phone: the jump button, touched twice',r['jet']>=6 and not r['hit'],r)
+    if 'shot' in sys.argv: pg.evaluate("A9().draw()");pg.screenshot(path='/tmp/ae_p.png')
+    ck('phone: no errors',not pg.er,pg.er);b.close()
+print(f'{n} checks {bad} failed')
