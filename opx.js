@@ -10,8 +10,10 @@ const hyp=Math.hypot,R=(a,b)=>a+Math.random()*(b-a),PICK=a=>a[Math.floor(Math.ra
 const rankOf=xp=>{let r=1,need=300;while(xp>=need&&r<55){xp-=need;r++;need=300+r*60}return {r,cur:xp,need}};
 /* dev console switch "unlock all": opens every gate while it is on. Real XP, ranks and K.O. counts are never written. */
 const devAll=()=>!!(window.DEV&&DEV.on&&DEV.flags&&DEV.flags.rlAll);
-/* the highest level anything asks for: some attachments ask for more than 30 */let topLv=0;const maxLv=()=>topLv||(topLv=Math.max(30,...WP.map(w=>w[9]||0),...Object.values(D.A).flat().map(a=>a[4]||0)));
-const wlv=nm=>devAll()?maxLv():Math.min(30,1+Math.floor(Math.sqrt((S.wxp[nm]||0)/60)));
+/* level 30 is the highest there is: nothing may ask for more */for(const s in D.A)for(const a of D.A[s])if(a[4]>30)a[4]=30;
+/* attachments: once one is unlocked it is unlocked for everybody and on every weapon it fits. The best level any fighter has reached counts */
+const plv=()=>{if(devAll())return 30;let x=0;for(const k in S.wxp)if(+S.wxp[k]>x)x=+S.wxp[k];return Math.min(30,1+Math.floor(Math.sqrt(x/60)))};
+const wlv=nm=>devAll()?30:Math.min(30,1+Math.floor(Math.sqrt((S.wxp[nm]||0)/60)));
 const wNext=nm=>{const l=wlv(nm);return l>=30?null:60*l*l};
 const camoOK=(nm,i)=>{if(devAll())return true;const k=S.ko[nm]||0,C=D.CAMO;if(i<4)return k>=C[i][4];if(i===4)return k>=C[3][4];const g=Object.keys(S.ko).filter(n=>(S.ko[n]||0)>=C[3][4]).length;return g>=10};
 /* ---------- fighters ---------- */
@@ -133,7 +135,7 @@ function gunsmith(me,L0,lv){const PS=AS==='s',L=PS?{p:L0.s,att:L0.satt||{}}:L0,M
  let h=`${statRow('ระยะ',b.rng/9,ws.rng/9)}${statRow('ความคล่อง',b.mv*50,ws.mv*50)}${statRow('อัตรายิง',100/b.cd/2,100/ws.cd/2)}${statRow('ความนิ่ง',60-b.spr*300,60-ws.spr*300)}${statRow('กระสุน',b.cap,ws.cap,100)}${statRow('รีโหลด',100-b.rl*15,100-ws.rl*15)}
   <div class="opx-fx">${fxSum(L).map(x=>`<i>${E(x)}</i>`).join('')}</div><p class="opx-note" style="margin-top:6px">ติดตั้ง ${used}/${MX} ชิ้น${L.att.trg!=null&&/^BURST×[3-9]/.test(fmOf(wOf(L.p)))?' · 🔫 AUTO (ดัดแปลงแล้ว)':''}${ws.sil?' · 🔇 เงียบ':''}${ws.th?' · 🌡️ Thermal':''}${ws.pen?' · 🔩 เจาะที่กำบัง':''}</p>
   <div class="opx-slots">${SK.map(s=>{const i=L.att[s],a=i!=null?D.A[s][i]:null;return `<button class="opx-slt${OPEN===s?' on':''}${a?' eq':''}" data-v="sl:${s}"><small>${E(SN(s))}</small><b>${a?E(a[0].split(' / ')[0]):'—'}</b></button>`}).join('')}</div>`;
- if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=lv<a[4],full=L.att[OPEN]==null&&used>=MX,no=window.GSM?GSM.why(L.p,OPEN,i):'',MGS=OPEN==='mag'||OPEN==='pmag';if(MGS&&no&&L.att[OPEN]!==i)return '';const NR=MGS&&window.AMMO?AMMO.cap(L.p,{[OPEN]:i}):0;return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full||no?' lk':''}" data-v="${lk||full||no?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}${NR?' · '+NR+' นัด':''}</b><span class="opx-chips">${chips(a[3])}</span><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small><small class="fx">${E(PS?'':fxTxt(OPEN,a))}</small>${no?`<small class="dn">${E(no)}</small>`:''}</span><em>${no?'ใส่ไม่ได้':lk?'🔒 Lv '+a[4]:full?'เต็ม '+MX+'/'+MX:''}</em></button>`}).join('')}</div>`;
+ if(OPEN&&D.A[OPEN])h+=`<div class="opx-opts"><button class="opx-op${L.att[OPEN]==null?' on':''}" data-v="at:${OPEN}:-1"><span><b>ไม่ติดตั้ง</b></span></button>${D.A[OPEN].map((a,i)=>{const lk=plv()<a[4],full=L.att[OPEN]==null&&used>=MX,no=window.GSM?GSM.why(L.p,OPEN,i):'',MGS=OPEN==='mag'||OPEN==='pmag';if(MGS&&no&&L.att[OPEN]!==i)return '';const NR=MGS&&window.AMMO?AMMO.cap(L.p,{[OPEN]:i}):0;return `<button class="opx-op${L.att[OPEN]===i?' on':''}${lk||full||no?' lk':''}" data-v="${lk||full||no?'x':`at:${OPEN}:${i}`}"><span><b>${E(a[0])}${NR?' · '+NR+' นัด':''}</b><span class="opx-chips">${chips(a[3])}</span><small><span class="up">${E(a[1]||'')}</span>${a[2]?` · <span class="dn">${E(a[2])}</span>`:''}</small><small class="fx">${E(PS?'':fxTxt(OPEN,a))}</small>${no?`<small class="dn">${E(no)}</small>`:''}</span><em>${no?'ใส่ไม่ได้':lk?'🔒 Lv '+a[4]:full?'เต็ม '+MX+'/'+MX:''}</em></button>`}).join('')}</div>`;
  return h}
 function open(){css();S.n=[1,2,3].includes(S.n)?S.n:1;const pool=roster();
  S.team=(S.team||[]).filter(i=>RGP[i]&&okP(RGP[i])).slice(0,S.n);if(SEL>=S.n)SEL=0;draw()}
@@ -443,7 +445,7 @@ function kit(i,ai){const p=RGP[i];if(!p)return null;const rk=rankOf(S.xp).r,L=ai
 function reward(res){if(!res)return;const xp=40+(res.win?80:res.draw?30:0)+res.k*10+(res.heads||0)*5;S.xp+=xp;if(res.wep){S.wxp[res.wep]=(S.wxp[res.wep]||0)+res.k*20+(res.win?30:10)}/* per weapon, for camouflage challenges: only what the match really counted for that weapon */
  const WS=S.ws=S.ws||{},of=id=>WS[id]||(WS[id]={k:0,h:0,m:0,w:0});for(const id in res.wk||{})if(wOf(id)){const q=of(id);q.k+=res.wk[id].k|0;q.h+=res.wk[id].h|0;const X=res.wk[id].x;if(X){q.x=q.x||{};for(const c in X)if(/^[a-z]{2}$/.test(c))q.x[c]=(q.x[c]|0)+(X[c]|0)}}if(res.wep&&wOf(res.wep)){const q=of(res.wep);q.m++;if(res.win)q.w++}
  save();return xp}
-window.OPS={_gs:{devAll,ld,prof,mods,wOf,save,isRanged,fmOf,chips,fxTxt,roster:()=>roster()},open,tactical,kit,reward,state:()=>S,rankOf,wlv,wclass,_sim:simOps,_K:K,_WP:WP};
+window.OPS={_gs:{devAll,ld,prof,mods,wOf,save,isRanged,fmOf,chips,fxTxt,roster:()=>roster()},open,tactical,kit,reward,state:()=>S,rankOf,wlv,plv,wclass,_sim:simOps,_K:K,_WP:WP};
 })();
 
 /* combat text: merge hit numbers per target, hide MISS, rate-limit small emoji pops, cap clutter (all Brawl modes) */
