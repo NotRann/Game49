@@ -55,7 +55,7 @@ export const SET = [
   ['vig', 'ขอบภาพเข้ม', 'Vignette', [OFF, [.2, 'เบา', 'Light'], [.4, 'มาก', 'Strong']], 'post', '']
 ];
 /* o: { q: preset or 'auto', g: { single changes } }; touch: a phone */
-export const autoOf = (touch, hw = {}) => (touch ? (hw.mem && hw.mem <= 3 ? 'low' : 'mid') : hw.soft ? 'low' : 'high');
+export const autoOf = (touch, hw = {}) => (touch ? (hw.mem && hw.mem <= 3 ? 'low' : 'mid') : hw.soft ? 'low' : PRE[hw.k] ? hw.k : 'high');
 export function resolve(q, g, touch, hw) { const k = PRE[q] ? q : autoOf(touch, hw), o = { ...PRE[k], k }; for (const [s, , , L] of SET) if (g && g[s] != null && L.some((c) => c[0] === g[s])) o[s] = g[s]; if (touch) { o.tex = Math.min(o.tex, 512); o.sun = Math.min(o.sun, 2048); o.px = Math.min(o.px, 1.75); o.plan = Math.min(o.plan, .35); } return o; }
 /* does the picture need to go through a buffer first */
 export const viaBuffer = (s) => s.aa !== 'none' || s.ao > 0 || s.bloom > 0 || s.sharp > 0 || s.vig > 0 || s.mblur > 0 || s.dof > 0 || s.vol > 0 || s.ssr > 0 || s.gi > 0 || s.cs > 0 || s.plan > 0 || s.grain > 0 || s.ca > 0;
