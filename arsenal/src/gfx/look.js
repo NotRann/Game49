@@ -28,6 +28,9 @@ const L = {
   frame: { wear: .7, dirt: '6a5c48', dir: [-.52, .6, .44], haze: .007, hazeH: 6, cloud: .45, grade: { lift: [.008, .01, .01], gain: [1.02, 1, .97], sat: 1.02, con: .15 } },
   suburb: { grass: 1, wear: .35, dirt: '5a5440', dir: [-.46, .66, .46], haze: .003, cloud: .3, grade: { lift: [.006, .008, .006], gain: [1.02, 1, .97], sat: 1.06, con: .13 } },
   scrap: { grass: 1, wear: 1, dirt: '6a4a2e', dir: [-.62, .5, .42], haze: .01, hazeH: 4, cloud: .2, wx: ['dust', .4], grade: { lift: [.014, .01, .004], gain: [1.02, 1, .95], sat: .98, con: .15 } },
+  depot: { wear: .8, dirt: '35332c', dir: [-.6, .48, .46], haze: .008, hazeH: 5, cloud: .6, wet: .25, pud: .7, grade: { lift: [.008, .01, .012], gain: [1.02, 1, .96], sat: .96, con: .15 } },
+  kiln: { wear: .95, dirt: '4a3428', dir: [-.6, .46, .5], haze: .012, hazeH: 5, cloud: .55, grade: { lift: [.012, .009, .006], gain: [1.03, 1, .94], sat: .98, con: .16 } },
+  station: { wear: .55, dirt: '4a4236', dir: [-.5, .56, .5], haze: .009, hazeH: 7, cloud: .5, wet: .1, pud: .5, grade: { lift: [.01, .009, .008], gain: [1.02, 1, .95], sat: .97, con: .14 } },
   crew: {}
 };
 /* the ground of a cold base is snow, the ice shelf too: looked up by name of the arena first */

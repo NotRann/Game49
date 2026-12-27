@@ -1,7 +1,7 @@
 # Movement shortcuts (Arena FPS)
 Universe: `PCM_REALISM_ARENA`. Written by `arsenal/tools/arena_low_doc.mjs` from the list in `arsenal/src/arena/low.js` and `maps3.js`; do not edit by hand.
 
-**28 maps, 172 ways: 56 slide, 61 prone, 55 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 20 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
+**31 maps, 190 ways: 62 slide, 67 prone, 61 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 26 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
 
 ## Rules for every map, new ones too
 - At least one way for each posture. A map without them fails `arena_low_check.mjs`.
@@ -243,3 +243,27 @@ Blocked upright and, for a crawl, crouched · passable low both ways · nobody s
 | wingfall-1 | slide (crouch-walk also fits) | (-26, 26.3) → (-30.8, 26.3)<br>(26, -26.3) → (30.8, -26.3) | roller door stuck halfway | ลอดประตูม้วนโรงตัดซาก จากข้างรถบรรทุก |
 | wingfall-2 | prone only | (-35.3, 13) → (-35.3, 17)<br>(35.3, -13) → (35.3, -17) | duct frame, grille pulled off | ช่องเศษโลหะเข้าโรงตัด โผล่หลังโต๊ะงาน |
 | wingfall-3 | supine slide only | (-29.8, -28.5) → (-35, -28.5)<br>(29.8, 28.5) → (35, 28.5) | stands on timber, marked edge | ใต้ตู้สำนักงาน สไลด์หงายเข้าใต้บันได **One way only.** |
+
+### LAST BUS (`lastbus`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| lastbus-1 | slide (crouch-walk also fits) | (-15.8, 11.4) → (-15.8, 18)<br>(15.8, -11.4) → (15.8, -18) | stands on timber, marked edge | ลอดใต้รถเมล์ที่ขึ้นแม่แรงในอู่ ตัดจากประตูไปหลังห้อง |
+| lastbus-2 | prone only | (-7.2, 18.8) → (-11, 18.8)<br>(7.2, -18.8) → (11, -18.8) | duct frame, grille pulled off | ช่องระบายควันข้างอู่ คลานเข้าหลังถังน้ำมัน |
+| lastbus-3 | supine slide only | (-19.4, 18.8) → (-25.7, 18.8)<br>(19.4, -18.8) → (25.7, -18.8) | stands on timber, marked edge | ช่องใต้ผนังหลังอู่ สไลด์หงายออกข้างตึก **One way only.** |
+
+### KILNSIDE (`kilnside`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| kilnside-1 | slide (crouch-walk also fits) | (-17.6, 15.8) → (-12.4, 15.8)<br>(17.6, 15.8) → (12.4, 15.8) | fallen rock | ลอดปากเตาที่ก่อปิดไว้ครึ่งเดียว จากลานดินเข้าเตาเผา |
+| kilnside-2 | prone only | (-30.8, -10.2) → (-30.8, -14)<br>(30.8, -10.2) → (30.8, -14) | duct frame, grille pulled off | ช่องสายพานหลังโกดัง คลานเข้าใต้ชั้นลอย |
+| kilnside-3 | supine slide only | (-13.4, -18.8) → (-19.4, -18.8)<br>(13.4, -18.8) → (19.4, -18.8) | roller door stuck halfway | ใต้ประตูโกดังริมท่าที่ลงไม่สุด **One way only.** |
+
+### GRAND CURVE (`grandcurve`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| grandcurve-1 | slide (crouch-walk also fits) | (-18.8, 13.1) → (-18.8, 17.6)<br>(18.8, 13.1) → (18.8, 17.6) | roller door stuck halfway | ลอดประตูม้วนโรงสินค้าที่ค้างครึ่งทาง จากหลังชานชาลา |
+| grandcurve-2 | prone only | (-35.2, 28.5) → (-31, 28.5)<br>(35.2, 28.5) → (31, 28.5) | duct frame, grille pulled off | ช่องสายพานพัสดุข้างโรงสินค้า คลานเข้าหลังบันได |
+| grandcurve-3 | supine slide only | (-50.3, 29.8) → (-50.3, 24.4)<br>(50.3, 29.8) → (50.3, 24.4) | open underside | หน้าต่างใต้ถุนตึกแถว สไลด์หงายจากถนนเข้าในตึก **One way only.** |
