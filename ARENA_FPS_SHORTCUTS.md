@@ -1,7 +1,7 @@
 # Movement shortcuts (Arena FPS)
 Universe: `PCM_REALISM_ARENA`. Written by `arsenal/tools/arena_low_doc.mjs` from the list in `arsenal/src/arena/low.js` and `maps3.js`; do not edit by hand.
 
-**31 maps, 190 ways: 62 slide, 67 prone, 61 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 26 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
+**45 maps, 274 ways: 90 slide, 95 prone, 89 supine. All of them are built and walked by the tests; none is only planned.** Every slide and prone way works in both directions; 52 of the supine ways are one way only, because there is no room to run up on the other side. The same way stands on both sides of a map (turned by 180°, mirrored on Killhouse), so neither side has an advantage.
 
 ## Rules for every map, new ones too
 - At least one way for each posture. A map without them fails `arena_low_check.mjs`.
@@ -267,3 +267,115 @@ Blocked upright and, for a crawl, crouched · passable low both ways · nobody s
 | grandcurve-1 | slide (crouch-walk also fits) | (-18.8, 13.1) → (-18.8, 17.6)<br>(18.8, 13.1) → (18.8, 17.6) | roller door stuck halfway | ลอดประตูม้วนโรงสินค้าที่ค้างครึ่งทาง จากหลังชานชาลา |
 | grandcurve-2 | prone only | (-35.2, 28.5) → (-31, 28.5)<br>(35.2, 28.5) → (31, 28.5) | duct frame, grille pulled off | ช่องสายพานพัสดุข้างโรงสินค้า คลานเข้าหลังบันได |
 | grandcurve-3 | supine slide only | (-50.3, 29.8) → (-50.3, 24.4)<br>(50.3, 29.8) → (50.3, 24.4) | open underside | หน้าต่างใต้ถุนตึกแถว สไลด์หงายจากถนนเข้าในตึก **One way only.** |
+
+### INK RAIN (`inkrain`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| inkrain-1 | slide (crouch-walk also fits) | (-20.3, -29.8) → (-20.3, -24.4)<br>(20.3, 29.8) → (20.3, 24.4) | roller door stuck halfway | ลอดประตูเหล็กในซอยหลังตลาด |
+| inkrain-2 | prone only | (-18.8, 18.8) → (-23.2, 18.8)<br>(18.8, -18.8) → (23.2, -18.8) | duct frame, grille pulled off | ช่องระบายน้ำข้างตึก คลานเข้าห้องล่าง |
+| inkrain-3 | supine slide only | (-48.8, -11.2) → (-48.8, -3.4)<br>(48.8, 11.2) → (48.8, 3.4) | open underside | หน้าต่างใต้ถุนแฟลต สไลด์หงายจากถนนฝั่งเหนือ **One way only.** |
+
+### M.V. AURELIA (`aurelia`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| aurelia-1 | slide (crouch-walk also fits) | (-32.6, 0) → (-27.4, 0)<br>(32.6, 0) → (27.4, 0) | roller door stuck halfway | ลอดประตูกันน้ำที่ปิดไม่สุด เข้าทางเดินกลางห้องพัก |
+| aurelia-2 | prone only | (-12.8, -12.9) → (-12.8, -8.9)<br>(12.8, -12.9) → (12.8, -8.9) | duct frame, grille pulled off | ช่องส่งผ้าจากทางเดินข้างลำเข้าห้องพัก |
+| aurelia-3 | supine slide only | (-12.4, 8.3) → (-7, 8.3)<br>(12.4, 8.3) → (7, 8.3) | open underside | ช่องเสิร์ฟอาหารใต้ผนัง สไลด์หงายจากห้องพักเข้าห้องเต้นรำ **One way only.** |
+
+### LANTERN LINE (`lanternline`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| lanternline-1 | slide (crouch-walk also fits) | (-17.3, -26.8) → (-17.3, -21.4)<br>(17.3, 26.8) → (17.3, 21.4) | roller door stuck halfway | ลอดประตูเหล็กในตรอกหลังโรงน้ำชา |
+| lanternline-2 | prone only | (-36.6, -15.8) → (-41, -15.8)<br>(36.6, 15.8) → (41, 15.8) | split boards | ช่องส่งของหลังร้าน คลานเข้าใต้ชั้นวาง |
+| lanternline-3 | supine slide only | (0.8, -12.4) → (0.8, -20.2)<br>(-0.8, 12.4) → (-0.8, 20.2) | roller door stuck halfway | ใต้ม่านเหล็กตู้เกมที่ปิดไม่สนิท **One way only.** |
+
+### COLD CUT (`coldcut`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| coldcut-1 | slide (crouch-walk also fits) | (-26.8, 3.8) → (-21.6, 3.8)<br>(26.8, 3.8) → (21.6, 3.8) | roller door stuck halfway | ลอดม่านห้องเย็นที่ค้างครึ่งบาน จากลานถังเข้าห้องแช่ |
+| coldcut-2 | prone only | (-17.2, 20.3) → (-21.6, 20.3)<br>(17.2, 20.3) → (21.6, 20.3) | duct frame, grille pulled off | ช่องทิ้งของหลังโรงเก็บ คลานจากคอกเข้าด้านใน |
+| coldcut-3 | supine slide only | (-12.8, 18.6) → (-12.8, 12.2)<br>(12.8, 18.6) → (12.8, 12.2) | duct frame, grille pulled off | รางล้างพื้นใต้ผนังโรง สไลด์หงายเข้าห้องแขวนเนื้อ |
+
+### DUST BORE (`dustbore`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| dustbore-1 | slide (crouch-walk also fits) | (-17.6, -18.8) → (-12.4, -18.8)<br>(17.6, 18.8) → (12.4, 18.8) | roller door stuck halfway | ลอดแผ่นกันลมที่ขาดครึ่ง |
+| dustbore-2 | prone only | (-17.2, -12.8) → (-12.8, -12.8)<br>(17.2, 12.8) → (12.8, 12.8) | duct frame, grille pulled off | ช่องท่อใต้แผ่นกันลม คลานไปหาแท่นเจาะ |
+| dustbore-3 | supine slide only | (-44.3, 15) → (-44.3, 7.6)<br>(44.3, -15) → (44.3, -7.6) | fallen rock | สไลด์หงายใต้รั้วสังกะสี จากร่องสายเคเบิลไปแนวท่อ **One way only.** |
+
+### EMBER GRAND (`emberhouse`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| emberhouse-1 | slide (crouch-walk also fits) | (-23.6, -15.8) → (-18.2, -15.8)<br>(23.6, -15.8) → (18.2, -15.8) | split boards | ลอดบานเลื่อนไฟไหม้ จากปีกโรงแรมออกช่องกลาง |
+| emberhouse-2 | prone only | (-27.9, 22.8) → (-32.4, 22.8)<br>(27.9, 22.8) → (32.4, 22.8) | duct frame, grille pulled off | ช่องส่งของข้างป้อมยาม คลานเข้าด้านใน |
+| emberhouse-3 | supine slide only | (-31.6, -14.3) → (-38.6, -14.3)<br>(31.6, -14.3) → (38.6, -14.3) | split boards | ใต้หน้าต่างห้องพัก สไลด์หงายออกข้างตึก **One way only.** |
+
+### IVY WORKS (`ivyworks`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| ivyworks-1 | slide (crouch-walk also fits) | (-8.3, -17.6) → (-8.3, -22.6)<br>(8.3, 17.6) → (8.3, 22.6) | fallen rock | ลอดกำแพงอิฐที่รากไม้ดันจนโหว่ |
+| ivyworks-2 | prone only | (-27.8, -9.8) → (-27.8, -14.2)<br>(27.8, 9.8) → (27.8, 14.2) | fallen rock | รูใต้กำแพงโรงเครื่อง คลานเข้าหลังเครื่องจักร |
+| ivyworks-3 | supine slide only | (-20.6, -23.3) → (-15, -23.3)<br>(20.6, 23.3) → (15, 23.3) | duct frame, grille pulled off | รางน้ำใต้ผนังโรงเครื่อง สไลด์หงายออกลานถัง **One way only.** |
+
+### FLAK RIDGE (`flakridge`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| flakridge-1 | slide (crouch-walk also fits) | (-23.6, -23.3) → (-18.4, -23.3)<br>(23.6, 23.3) → (18.4, 23.3) | fallen rock | ลอดปากกระสุนที่ถล่มของบังเกอร์ |
+| flakridge-2 | prone only | (-15.8, -15.8) → (-15.8, -20.2)<br>(15.8, 15.8) → (15.8, 20.2) | split boards | ช่องใต้รั้วไม้ซุง คลานหลังพุ่มไม้ |
+| flakridge-3 | supine slide only | (-22.6, -29) → (-22.6, -35.4)<br>(22.6, 29) → (22.6, 35.4) | fallen rock | ช่องระบายใต้ผนังบังเกอร์ สไลด์หงายออกด้านหลัง **One way only.** |
+
+### PINE LINE (`pineline`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| pineline-1 | slide (crouch-walk also fits) | (-9.4, -15.8) → (-14.4, -15.8)<br>(9.4, 15.8) → (14.4, 15.8) | split boards | ลอดขื่อไม้ที่หักข้างหลุมหลบภัย |
+| pineline-2 | prone only | (-26.4, -17.3) → (-21.8, -17.3)<br>(26.4, 17.3) → (21.8, 17.3) | fallen rock | รูหมาจิ้งจอกข้างหลุมหลบภัย |
+| pineline-3 | supine slide only | (-15.4, -19.5) → (-9.4, -19.5)<br>(15.4, 19.5) → (9.4, 19.5) | split boards | ใต้ซุงผนังข้าง สไลด์หงายออกป่า **One way only.** |
+
+### HIGH TERRACE (`highterrace`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| highterrace-1 | slide (crouch-walk also fits) | (-45.8, 14.4) → (-45.8, 9.4)<br>(45.8, 14.4) → (45.8, 9.4) | broken wall, rebar and chunks | ลอดกำแพงสวนที่ถล่มครึ่งบาน |
+| highterrace-2 | prone only | (-15.8, 23) → (-15.8, 18.8)<br>(15.8, 23) → (15.8, 18.8) | broken wall, rebar and chunks | ช่องระบายน้ำใต้กำแพง คลานจากสวนหลังบ้านออกลานน้ำพุ |
+| highterrace-3 | supine slide only | (-35.2, 21.8) → (-29.6, 21.8)<br>(35.2, 21.8) → (29.6, 21.8) | split boards | ช่องถ่านใต้ผนังบ้าน สไลด์หงายจากตรอกเข้าครัว **One way only.** |
+
+### ROTORFALL (`rotorfall`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| rotorfall-1 | slide (crouch-walk also fits) | (-7.2, -23.3) → (-1.6, -23.3)<br>(7.2, 23.3) → (1.6, 23.3) | broken wall, rebar and chunks | ลอดหน้าต่างที่พังถึงครึ่งกำแพง |
+| rotorfall-2 | prone only | (-27.8, -9.8) → (-27.8, -14.2)<br>(27.8, 9.8) → (27.8, 14.2) | broken wall, rebar and chunks | รางน้ำใต้กำแพงตรอก คลานเข้าหลังตลาด |
+| rotorfall-3 | supine slide only | (-34.2, -20.3) → (-39.6, -20.3)<br>(34.2, 20.3) → (39.6, 20.3) | split boards | ใต้ผนังหลังบ้าน สไลด์หงายออกตรอกนอก **One way only.** |
+
+### NIGHT FREIGHT (`nightfreight`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| nightfreight-1 | slide (crouch-walk also fits) | (-12.8, 4.9) → (-12.8, 10.2)<br>(12.8, -4.9) → (12.8, -10.2) | roller door stuck halfway | ลอดประตูม้วนที่ค้างครึ่งบาน |
+| nightfreight-2 | prone only | (-5.2, 18.8) → (-9.8, 18.8)<br>(5.2, -18.8) → (9.8, -18.8) | duct frame, grille pulled off | ช่องสายพานข้างคลัง คลานเข้าหลังชั้นวาง |
+| nightfreight-3 | supine slide only | (-20.4, 17.3) → (-28, 17.3)<br>(20.4, -17.3) → (28, -17.3) | stands on timber, marked edge | ใต้ผนังคลังใต้ชั้นลอย สไลด์หงายออกข้างรั้ว **One way only.** |
+
+### TOUCHDOWN (`touchdown`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| touchdown-1 | slide (crouch-walk also fits) | (-14.6, -25.8) → (-9.2, -25.8)<br>(14.6, 25.8) → (9.2, 25.8) | fallen rock | ลอดผนังโดมที่หินทับถล่ม |
+| touchdown-2 | prone only | (-33.8, -10.2) → (-33.8, -15)<br>(33.8, 10.2) → (33.8, 15) | fallen rock | โพรงใต้แนวหิน คลานเข้าหาสถานี |
+| touchdown-3 | supine slide only | (-33.8, -24.4) → (-33.8, -18.8)<br>(33.8, 24.4) → (33.8, 18.8) | duct frame, grille pulled off | ช่องสายไฟใต้ผนังสถานี สไลด์หงายออกลาน **One way only.** |
+
+### BURNT BORDER (`burntborder`)
+
+| Way | Posture | Entry → exit (x, z in metres) | Sign for who looks | Purpose |
+|---|---|---|---|---|
+| burntborder-1 | slide (crouch-walk also fits) | (-7.4, 15.8) → (-2, 15.8)<br>(7.4, 15.8) → (2, 15.8) | roller door stuck halfway | ลอดบานหน้าร้านที่พังครึ่งบาน |
+| burntborder-2 | prone only | (-15.8, -27.8) → (-15.8, -32.2)<br>(15.8, -27.8) → (15.8, -32.2) | broken wall, rebar and chunks | รูระเบิดใต้กำแพงหลังเมือง |
+| burntborder-3 | supine slide only | (-31.2, -21.8) → (-36.6, -21.8)<br>(31.2, -21.8) → (36.6, -21.8) | broken wall, rebar and chunks | ใต้ผนังข้างบ้าน สไลด์หงายออกถนนนอก **One way only.** |

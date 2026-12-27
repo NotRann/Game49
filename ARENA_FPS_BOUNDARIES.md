@@ -19,6 +19,7 @@ Outside the line for five seconds of match time: dead. Steps: 5–4 small, 3–2
 ## Which arenas
 * Walls removed (23): yard, roofs, temple, snow, neon, canyon, chaos, killhouse, site09, tideline, district, dustline, breakwater, deadcity, coldfront, yule, midnight, tempest, fracture, vernissage, steelframe, movingday, wingfall.
 * Built open: lastbus (compact), kilnside (intermediate), grandcurve (complex).
+* Built open in v3.87 (14): small pineline, nightfreight · medium aurelia, lanternline, coldcut, dustbore, ivyworks, flakridge, rotorfall, touchdown, burntborder · complex inkrain, emberhouse, highterrace. `builder.js` makes whole buildings, halls and trenches from one line each.
 * Walls kept, because they are the walls of a building: bunker, lab, ward, parallax. orbit never had any.
 * roofs and canyon now end in a real drop; yard, tideline, breakwater, tempest and kilnside end in the sea.
 
@@ -35,5 +36,6 @@ Places outside the line, in the air or under water are not on the graph. Half a 
 * What stands far outside the line is scenery without a body: who runs about 15 m or more out can walk into it before the five seconds are over.
 * The outlines of the older arenas follow their old frame loosely. Their layouts were not redrawn, and they have no named rooms yet.
 * Ladders are not in the movement of the game, so none are used. Hazards that hurt by touch (electricity, burning ground) are not built; steam, floods and moving parts come from the event system.
+* v3.86 drew the lids of tunnels only from above: in KILNSIDE and GRAND CURVE one saw the sky from inside. Fixed in v3.87, as was sunlight reaching rooms below ground.
 * No swimming: deep water kills.
 * Checked by program and by looking at rendered pictures on a machine without a graphics card. Not checked: real phones, Safari, Firefox, frame rate on a real GPU, sound by ear, people playing.

@@ -31,6 +31,20 @@ const L = {
   depot: { wear: .8, dirt: '35332c', dir: [-.6, .48, .46], haze: .008, hazeH: 5, cloud: .6, wet: .25, pud: .7, grade: { lift: [.008, .01, .012], gain: [1.02, 1, .96], sat: .96, con: .15 } },
   kiln: { wear: .95, dirt: '4a3428', dir: [-.6, .46, .5], haze: .012, hazeH: 5, cloud: .55, grade: { lift: [.012, .009, .006], gain: [1.03, 1, .94], sat: .98, con: .16 } },
   station: { wear: .55, dirt: '4a4236', dir: [-.5, .56, .5], haze: .009, hazeH: 7, cloud: .5, wet: .1, pud: .5, grade: { lift: [.01, .009, .008], gain: [1.02, 1, .95], sat: .97, con: .14 } },
+  shade: { wear: .8, dirt: '2f2f2c', dir: [-.5, .5, .5], haze: .012, hazeH: 6, cloud: .95, wet: .9, pud: 1, wx: ['rain', .75], ex: 1.25, grade: { lift: [.004, .01, .016], gain: [1, 1, 1], sat: .98, con: .16 } },
+  liner: { wear: .2, dirt: '6a5a48', dir: [-.45, .66, .5], haze: .003, cloud: .25, grade: { lift: [.004, .008, .012], gain: [1.02, 1, .98], sat: 1.06, con: .13 } },
+  lantern: { wear: .7, dirt: '241f1c', dark: 1, hemC: ['a094b8', '6a4a3c'], dir: [-.3, .7, .5], haze: .01, hazeH: 5, ex: 1.95, wet: .7, pud: 1, cloud: .4, grade: { lift: [.014, .006, .02], gain: [1.05, 1, .95], sat: 1, con: .14 } },
+  plant: { wear: .6, dirt: '4a4038', dir: [-.55, .56, .48], haze: .007, hazeH: 5, cloud: .65, wet: .25, pud: .6, grade: { lift: [.004, .01, .012], gain: [1, 1.01, .99], sat: .93, con: .15 } },
+  bore: { wear: .8, dirt: '7a5a34', dir: [-.6, .46, .5], haze: .018, hazeH: 7, cloud: .3, wx: ['dust', 1], grade: { lift: [.02, .012, .002], gain: [1.03, 1, .93], sat: .98, con: .15 } },
+  ember: { wear: .8, dirt: '241a14', dark: 1, hemC: ['a39a9a', '6a4c3a'], dir: [-.6, .4, .5], haze: .014, hazeH: 7, ex: 1.85, wet: .25, pud: .7, cloud: .7, wx: ['ash', .8], grade: { lift: [.012, .008, .008], gain: [1.04, 1, .94], sat: .92, con: .16 } },
+  ivy: { grass: 1, wear: .9, dirt: '3a402a', dir: [-.5, .6, .5], haze: .013, hazeH: 6, cloud: .5, grade: { lift: [.008, .014, .006], gain: [1, 1.02, .95], sat: 1.02, con: .14 } },
+  jungle: { grass: 1, wear: .7, dirt: '4a3c24', dir: [-.44, .7, .5], haze: .018, hazeH: 7, cloud: .45, wet: .3, pud: .7, grade: { lift: [.008, .014, .004], gain: [1.01, 1.02, .94], sat: 1.06, con: .15 } },
+  pines: { grass: 1, wear: .6, dirt: '3f3622', dir: [-.7, .36, .5], haze: .03, hazeH: 5, cloud: .7, grade: { lift: [.01, .013, .014], gain: [1.02, 1, .96], sat: .94, con: .15 } },
+  terrace: { grass: 1, wear: .5, dirt: '5a4c34', dir: [-.6, .56, .46], haze: .006, hazeH: 8, cloud: .4, grade: { lift: [.008, .01, .008], gain: [1.02, 1, .96], sat: 1.04, con: .14 } },
+  adobe: { wear: .6, dirt: '7a5f3c', dir: [-.5, .66, .5], haze: .008, hazeH: 6, cloud: .15, wx: ['dust', .5], grade: { lift: [.014, .01, .004], gain: [1.02, 1, .95], sat: 1, con: .15 } },
+  freight: { wear: .5, dirt: '26282a', dark: 1, hemC: ['8a9cb8', '4a4a4c'], dir: [-.4, .72, .5], haze: .008, hazeH: 5, ex: 1.95, wet: .6, pud: .9, cloud: .3, grade: { lift: [.004, .01, .022], gain: [1.01, 1, 1], sat: .94, con: .15 } },
+  redrock: { wear: .6, dirt: '6a3420', dir: [-.62, .5, .46], haze: .01, hazeH: 8, cloud: .25, wx: ['dust', .6], grade: { lift: [.014, .008, .008], gain: [1.03, 1, .96], sat: 1, con: .16 } },
+  border: { wear: .9, dirt: '332a22', dir: [-.66, .42, .5], haze: .012, hazeH: 7, cloud: .75, wet: .2, pud: .6, wx: ['ash', .7], grade: { lift: [.012, .01, .01], gain: [1.03, 1, .95], sat: .94, con: .16 } },
   crew: {}
 };
 /* the ground of a cold base is snow, the ice shelf too: looked up by name of the arena first */
