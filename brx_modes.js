@@ -47,7 +47,8 @@ const penOK=()=>{try{return Object.keys(brWins()).some(n=>/^รัญชน์ �
 const on=(k,d='1')=>LSg(k,d)!=='0';
 let MODE=LSg('brMode','brawl');if(!MODES.some(m=>m.k===MODE))MODE='brawl';
 let SEL=(()=>{try{const a=JSON.parse(LSg('brStreaks','[0,5,9]'));return Array.isArray(a)&&a.length?a.slice(0,3):[0,5,9]}catch(e){return [0,5,9]}})();
-const stkOK=j=>STREAKS[j]&&(!STREAKS[j].sec||penOK());
+/* dev console: Realism "unlock all" */const devAll=()=>!!(window.DEV&&DEV.on&&DEV.flags&&DEV.flags.rlAll);
+const stkOK=j=>STREAKS[j]&&(!STREAKS[j].sec||penOK()||devAll());
 function setStreaks(a){SEL=a.filter(stkOK).slice(0,3).sort((x,y)=>STREAKS[x].c-STREAKS[y].c);LSs('brStreaks',JSON.stringify(SEL))}
 let RP=+LSg('brRP','0')||0;
 const SER={};/* round series state */

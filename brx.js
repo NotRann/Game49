@@ -60,7 +60,7 @@ const RZ=()=>window.__OPM&&window.RLMID&&RLMID.key?RLMID:null,famK=p=>{const z=R
 function remForm(id){try{const t=document.createElement('span');t.dataset.pn='x';t.dataset.v='zz:'+id;t.style.display='none';document.body.appendChild(t);t.click();t.remove()}catch(e){}}
 /* REALISM: whose side the list shows. It follows the slot that was tapped and goes on to the other team when one is full */let RSIDE=0;
 brPick=function(sel=[],keep){if(!keep)RSIDE=BR_ACT<BR_N?0:1;arRound.textContent='🎯 เลือกกำลังพล';const BM=window.BRM,MD=BM?BM.mod(BM.mode()):null,SZ=window.__OPM&&window.__OPM.sz?window.__OPM.sz:(MD?MD.sz:null);if(SZ&&!SZ.includes(BR_N)){BR_N=SZ[SZ.length-1]}const n=BR_N,W=brWins(),favs=(O.favs||[]),keepY=keep?arBody.scrollTop:0;
- let pool=draftPool();pool=pool.filter(p=>favs.includes(p.i)).concat(pool.filter(p=>!favs.includes(p.i)));
+ let pool=draftPool();/* dev console, "unlock all" in OPERATION: hidden characters too, for as long as it is on; nothing is saved */if(window.__OPM&&window.DEV&&DEV.on&&DEV.flags&&DEV.flags.rlAll&&typeof SECRET!=='undefined')pool=pool.concat(SECRET.filter(p=>!pool.includes(p)));pool=pool.filter(p=>favs.includes(p.i)).concat(pool.filter(p=>!favs.includes(p.i)));
  const RF=RZ(),every=pool;if(RF&&!every.some(p=>RF.fits(p,0)&&every.some(q=>RF.fits(q,1))))pool=every;
  sel=[...Array(2*n)].map((_,j)=>sel[j]!=null&&pool.some(p=>p.i===sel[j])&&(!RF||RF.fits(RGP[sel[j]],j<n?0:1))?sel[j]:null);
  if(BR_ACT>=2*n)BR_ACT=0;if(RF){const a=RSIDE*n,own=j=>j>=a&&j<a+n,e=sel.findIndex((x,j)=>x==null&&own(j));if(!own(BR_ACT)||sel[BR_ACT]!=null)BR_ACT=e>=0?e:own(BR_ACT)?BR_ACT:a}else if(sel[BR_ACT]!=null){const e=sel.findIndex(x=>x==null);if(e>=0)BR_ACT=e}

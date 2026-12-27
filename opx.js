@@ -10,7 +10,8 @@ const hyp=Math.hypot,R=(a,b)=>a+Math.random()*(b-a),PICK=a=>a[Math.floor(Math.ra
 const rankOf=xp=>{let r=1,need=300;while(xp>=need&&r<55){xp-=need;r++;need=300+r*60}return {r,cur:xp,need}};
 /* dev console switch "unlock all": opens every gate while it is on. Real XP, ranks and K.O. counts are never written. */
 const devAll=()=>!!(window.DEV&&DEV.on&&DEV.flags&&DEV.flags.rlAll);
-const wlv=nm=>devAll()?30:Math.min(30,1+Math.floor(Math.sqrt((S.wxp[nm]||0)/60)));
+/* the highest level anything asks for: some attachments ask for more than 30 */let topLv=0;const maxLv=()=>topLv||(topLv=Math.max(30,...WP.map(w=>w[9]||0),...Object.values(D.A).flat().map(a=>a[4]||0)));
+const wlv=nm=>devAll()?maxLv():Math.min(30,1+Math.floor(Math.sqrt((S.wxp[nm]||0)/60)));
 const wNext=nm=>{const l=wlv(nm);return l>=30?null:60*l*l};
 const camoOK=(nm,i)=>{if(devAll())return true;const k=S.ko[nm]||0,C=D.CAMO;if(i<4)return k>=C[i][4];if(i===4)return k>=C[3][4];const g=Object.keys(S.ko).filter(n=>(S.ko[n]||0)>=C[3][4]).length;return g>=10};
 /* ---------- fighters ---------- */
