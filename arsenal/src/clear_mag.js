@@ -14,7 +14,7 @@ export const CLR = Object.fromEntries([
 ]);
 /* pistols: the factory magazine is closed; the two longer ones are clear plastic */
 export const PCLR = { 'hg|Glock 17': 'cmk', 'hg|Glock 18': 'cmk', 'hg|Glock 21 (MW19)': 'cmk', 'hg|Glock 21 (MWIII)': 'cmk' };
-export const SKIN = { cmk: [0x3a3f41, .5], cdk: [0x1d2022, .6], cam: [0x5a573a, .46], cnt: [0x83857a, .4], cbr: [0x332b22, .5] };
+export const SKIN = { cmk: [0x3a3f41, .5], cdk: [0x1d2022, .6], cam: [0x5a573a, .46], cnt: [0x83857a, .4], cbr: [0x332b22, .5], /* the plastic of the aftermarket kits */ kcl: [0xc4c9cd, .5] };
 /* attachments that are another make of magazine keep their own closed body: tan, bakelite, steel, drum */
 const SHUT = [6, 7, 8, 9];
 export const kindOf = (id, att, pist) => (pist ? (PCLR[id] && (att === 0 || att === 1) ? PCLR[id] : '') : att != null && SHUT.includes(att) ? '' : CLR[id] || '');
