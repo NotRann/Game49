@@ -1,0 +1,17 @@
+/* bolt.js — sniper rifles whose bolt is worked by hand, and what each is for. One list for handling (gunplay.js), damage (balance.js), recoil (recoil.js) and the hands (play.js → range.js).
+   Not in here, and so untouched: self-loading sniper rifles, anti-materiel rifles, marksman rifles and everything else. boltOf() gives null for them.
+   t: share of the class time to bring the scope up · reach: one-shot distance · up: climb · back: how fast the view comes back · mv: what walking costs while aimed */
+const S = (s) => new Set(s.split('|'));
+/* self-loading, as their models are */
+export const SEMISN = S('Relay L5|Longwave X9|Signal .50|GM6 Lynx|Barrett M82|Barrett XM109|Longbow|Carrack .300|Shadow SK|Dragunov (BO6)|Dragunov (MW19)|Mjolnir ASR');
+export const ROLE = {
+  light: { n: 'Lightweight', t: .66, reach: .92, up: .76, back: 1.5, mv: .8, q: S('Remington 700|Karabiner 31|LR 7.62|VKS Vykhlop|AI AWS|JG-90|VS Recon|Kestrel LR1|LA-B 330') },
+  std: { n: 'Standard', t: .72, reach: 1, up: .84, back: 1.42, mv: 1, q: S('') },
+  heavy: { n: 'Heavy', t: .85, reach: 1.15, up: .97, back: 1.25, mv: 1.25, q: S('AI AX50 (MWIII)|AI AX50 (MWII)|AI AX50 (MW19)|MORS|Barrett MRAD|Zastava M93|FJX Imperium|Victus XMR') } };
+/* how far the sight must be up, as drawn, for the shot to go where it points. The scope stands in line with the eye from here on */
+export const READY = .94;
+/* share of the damage in the legs, and where they end (share of the height of the eyes) */
+export const LIMB = .8, LEG = .44;
+/* w: row of the catalogue. → 'light', 'std', 'heavy' or '' */
+export const roleOf = (w) => (w[2] !== 'sn' || w[3] === 'am' || SEMISN.has(w[0]) ? '' : ROLE.light.q.has(w[0]) ? 'light' : ROLE.heavy.q.has(w[0]) ? 'heavy' : 'std');
+export const boltOf = (w) => ROLE[roleOf(w)] || null;

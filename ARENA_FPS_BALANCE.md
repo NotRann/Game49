@@ -339,43 +339,43 @@ For 150 health (200 until v3.48), in ARENA FPS and the firing range. REALISM and
 | ZRG 20mm | 50 | 3 | to 47.5 m: 156.8, 1 · to 83 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
 | HDR | 38 | 5 | to 65 m: 192.4, 1 · to 112.5 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
 | Barrett XM109 | 55 | 5 | to 50.5 m: 163.9, 1 · to 88 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
-| KG-7 Vulcan | 45 | 5 | to 76.5 m: 105 (above the waist 162.8), 1 · to 115 m: 105 (above the waist 126), 2 · beyond: 82.5, 2 | ×2 |
-| VS Recon | 45 | 6 | to 75 m: 105 (above the waist 162.8), 1 · to 112.5 m: 105 (above the waist 126), 2 · beyond: 82.5, 2 | ×2 |
-| Hawker HX | 50 | 7 | to 78.5 m: 115.5 (above the waist 179), 1 · to 118 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5, 2 | ×2 |
-| Strider 300 | 45 | 8 | to 80.5 m: 110.3 (above the waist 171), 1 · to 121 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5, 2 | ×2 |
-| LW3A1 Frostline | 45 | 5 | to 87 m: 105 (above the waist 162.8), 1 · to 130.5 m: 105 (above the waist 126), 2 · beyond: 82.5, 2 | ×2 |
+| KG-7 Vulcan | 45 | 5 | to 76.5 m: 105 (above the waist 162.8), 1 · to 115 m: 105 (above the waist 126), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| VS Recon | 45 | 6 | to 69 m: 105 (above the waist 162.8), 1 · to 103.5 m: 105 (above the waist 126), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| Hawker HX | 50 | 7 | to 78.5 m: 115.5 (above the waist 179), 1 · to 118 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| Strider 300 | 45 | 8 | to 80.5 m: 110.3 (above the waist 171), 1 · to 121 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| LW3A1 Frostline | 45 | 5 | to 87 m: 105 (above the waist 162.8), 1 · to 130.5 m: 105 (above the waist 126), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Longbow | 50 | 10 | to 51 m: 105 (above the waist 162.8), 1 · to 76.5 m: 105 (above the waist 126), 2 · beyond: 82.5, 2 | ×2 |
-| AI AX50 (MWIII) | 55 | 5 | to 77.5 m: 110.3 (above the waist 171), 1 · to 116.5 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5, 2 | ×2 |
-| MORS | 55 | 1 | to 78.5 m: 120.8 (above the waist 187.2), 1 · to 118 m: 120.8 (above the waist 145), 2 · beyond: 82.5, 2 | ×2 |
-| Barrett MRAD | 45 | 10 | to 85 m: 120.8 (above the waist 187.2), 1 · to 127.5 m: 120.8 (above the waist 145), 2 · beyond: 82.5, 2 | ×2 |
-| AI AX50 (MWII) | 45 | 5 | to 77.5 m: 110.3 (above the waist 171), 1 · to 116.5 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5, 2 | ×2 |
-| FJX Imperium | 50 | 5 | to 73 m: 110.3 (above the waist 171), 1 · to 109.5 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5, 2 | ×2 |
+| AI AX50 (MWIII) | 55 | 5 | to 89.5 m: 110.3 (above the waist 171), 1 · to 134.5 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| MORS | 55 | 1 | to 90.5 m: 120.8 (above the waist 187.2), 1 · to 136 m: 120.8 (above the waist 145), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| Barrett MRAD | 45 | 10 | to 98 m: 120.8 (above the waist 187.2), 1 · to 147 m: 120.8 (above the waist 145), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| AI AX50 (MWII) | 45 | 5 | to 89.5 m: 110.3 (above the waist 171), 1 · to 134.5 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| FJX Imperium | 50 | 5 | to 84 m: 110.3 (above the waist 171), 1 · to 126 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Carrack .300 | 50 | 6 | to 51 m: 115.5 (above the waist 179), 1 · to 76.5 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5, 2 | ×2 |
-| Remington 700 | 50 | 5 | to 87 m: 120.8 (above the waist 187.2), 1 · to 130.5 m: 120.8 (above the waist 145), 2 · beyond: 82.5, 2 | ×2 |
-| LW3 - Tundra | 45 | 5 | to 84.5 m: 115.5 (above the waist 179), 1 · to 127 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5, 2 | ×2 |
-| Karabiner 31 | 50 | 6 | to 83.5 m: 120.8 (above the waist 187.2), 1 · to 125.5 m: 120.8 (above the waist 145), 2 · beyond: 82.5, 2 | ×2 |
-| AI AX50 (MW19) | 42 | 5 | to 87 m: 131.3 (above the waist 203.5), 1 · to 130.5 m: 131.3 (above the waist 157.6), 1 · beyond: 82.5, 2 | ×2 |
+| Remington 700 | 50 | 5 | to 80 m: 120.8 (above the waist 187.2), 1 · to 120 m: 120.8 (above the waist 145), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| LW3 - Tundra | 45 | 5 | to 84.5 m: 115.5 (above the waist 179), 1 · to 127 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| Karabiner 31 | 50 | 6 | to 76.5 m: 120.8 (above the waist 187.2), 1 · to 115 m: 120.8 (above the waist 145), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| AI AX50 (MW19) | 42 | 5 | to 100 m: 131.3 (above the waist 203.5), 1 · to 150 m: 131.3 (above the waist 157.6), 1 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Shadow SK | 50 | 10 | to 50.5 m: 115.5 (above the waist 179), 1 · to 76 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5, 2 | ×2 |
-| LR 7.62 | 55 | 5 | to 80.5 m: 110.3 (above the waist 171), 1 · to 121 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5, 2 | ×2 |
+| LR 7.62 | 55 | 5 | to 74 m: 110.3 (above the waist 171), 1 · to 111 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Dragunov (BO6) | 45 | 10 | to 48.5 m: 115.5 (above the waist 179), 1 · to 73 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5, 2 | ×2 |
-| Zastava M93 | 50 | 5 | to 80.5 m: 110.3 (above the waist 171), 1 · to 121 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5, 2 | ×2 |
-| LA-B 330 | 55 | 5 | to 74 m: 110.3 (above the waist 171), 1 · to 111 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5, 2 | ×2 |
-| Victus XMR | 50 | 5 | to 82.5 m: 115.5 (above the waist 179), 1 · to 124 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5, 2 | ×2 |
+| Zastava M93 | 50 | 5 | to 92.5 m: 110.3 (above the waist 171), 1 · to 139 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| LA-B 330 | 55 | 5 | to 68 m: 110.3 (above the waist 171), 1 · to 102 m: 110.3 (above the waist 132.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| Victus XMR | 50 | 5 | to 95 m: 115.5 (above the waist 179), 1 · to 142.5 m: 115.5 (above the waist 138.6), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Dragunov (MW19) | 50 | 10 | to 47 m: 105 (above the waist 162.8), 1 · to 70.5 m: 105 (above the waist 126), 2 · beyond: 82.5, 2 | ×2 |
 | Mjolnir ASR | 60 | 10 | to 48.5 m: 105 (above the waist 162.8), 1 · to 73 m: 105 (above the waist 126), 2 · beyond: 82.5, 2 | ×2 |
-| JG-90 | 48 | 5 | to 74 m: 100.8 (above the waist 156.2), 1 · to 111 m: 100.8 (above the waist 121), 2 · beyond: 82.5, 2 | ×2 |
-| AI AWM | 46 | 5 | to 79.5 m: 113.4 (above the waist 175.8), 1 · to 119.5 m: 113.4 (above the waist 136.1), 2 · beyond: 82.5, 2 | ×2 |
+| JG-90 | 48 | 5 | to 68 m: 100.8 (above the waist 156.2), 1 · to 102 m: 100.8 (above the waist 121), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| AI AWM | 46 | 5 | to 79.5 m: 113.4 (above the waist 175.8), 1 · to 119.5 m: 113.4 (above the waist 136.1), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Serbu BFG-50 | 40 | 1 | to 54 m: 178.2, 1 · to 94 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
-| Sako TRG-42 | 47 | 5 | to 79.5 m: 111.3 (above the waist 172.5), 1 · to 119.5 m: 111.3 (above the waist 133.6), 2 · beyond: 82.5, 2 | ×2 |
+| Sako TRG-42 | 47 | 5 | to 79.5 m: 111.3 (above the waist 172.5), 1 · to 119.5 m: 111.3 (above the waist 133.6), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | PGM Hecate II | 45 | 7 | to 55 m: 171, 1 · to 95 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
-| FN Ballista | 50 | 8 | to 77.5 m: 109.2 (above the waist 169.3), 1 · to 116.5 m: 109.2 (above the waist 131), 2 · beyond: 82.5, 2 | ×2 |
+| FN Ballista | 50 | 8 | to 77.5 m: 109.2 (above the waist 169.3), 1 · to 116.5 m: 109.2 (above the waist 131), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | DSR-50 | 44 | 3 | to 54 m: 171, 1 · to 94 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
-| VKS Vykhlop | 52 | 5 | to 66.5 m: 107.1 (above the waist 166), 1 · to 100 m: 107.1 (above the waist 128.5), 2 · beyond: 82.5, 2 | ×2 |
-| AI AWS | 52 | 5 | to 68 m: 98.7 (above the waist 153), 1 · to 102 m: 98.7 (above the waist 118.4), 2 · beyond: 82.5, 2 | ×2 |
+| VKS Vykhlop | 52 | 5 | to 61 m: 107.1 (above the waist 166), 1 · to 91.5 m: 107.1 (above the waist 128.5), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
+| AI AWS | 52 | 5 | to 62.5 m: 98.7 (above the waist 153), 1 · to 94 m: 98.7 (above the waist 118.4), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | SFG 50 | 42 | 1 | to 35.5 m: 163.9, 1 · to 61.5 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
-| R700 Chassis | 52 | 10 | to 87 m: 117.6 (above the waist 182.3), 1 · to 130.5 m: 117.6 (above the waist 141.1), 2 · beyond: 82.5, 2 | ×2 |
+| R700 Chassis | 52 | 10 | to 87 m: 117.6 (above the waist 182.3), 1 · to 130.5 m: 117.6 (above the waist 141.1), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Longwave X9 | 60 | 5 | to 56.5 m: 97.5 (above the waist 151.1), 1 · to 85 m: 97.5 (above the waist 117), 2 · beyond: 82.5, 2 | ×2 |
-| Kestrel LR1 | 48 | 5 | to 90 m: 100.8 (above the waist 156.2), 1 · to 135 m: 100.8 (above the waist 121), 2 · beyond: 82.5, 2 | ×2 |
+| Kestrel LR1 | 48 | 5 | to 83 m: 100.8 (above the waist 156.2), 1 · to 124.5 m: 100.8 (above the waist 121), 2 · beyond: 82.5 (above the waist 99), 2 | ×2 |
 | Signalman 12 | 30 | 3 | to 59 m: 171, 1 · to 102.5 m: 104.3 (above the waist 151.2), 1 · beyond: 93.8, 2 | ×2 |
 | Relay L5 | 230 | 10 | to 42.5 m: 97.5 (above the waist 151.1), 1 · to 64 m: 97.5 (above the waist 117), 2 · beyond: 82.5, 2 | ×2 |
 
