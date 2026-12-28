@@ -148,3 +148,20 @@ Test: `frontend/tests/arena_nxw_test.py`.
 What breaks: doors, panes, weak walls, crates and barrels as on other maps, and on each map something big that comes down (`fall` in `pieces.js`): shoot its legs or its coils, it creaks for 1.1 s, drops, and lies there as cover. It hurts and never kills. Check: `node arsenal/tools/arena_falls_check.mjs`.
 
 No stair beside a door: `node arsenal/tools/arena_stairs_check.mjs`. Doors of older maps that stood beside one were moved, made a window or closed (`doorshift.js`).
+
+**Stage 10, the powered frame (v4.35).** `mobility.js` holds what an era changes about movement; `move()` and `climb.js` are the same for everybody and ask `tuneOf(world)`. A map without an era uses `TUNE` and moves step for step as before (`arena_mobility_check.mjs` compares a print of 2,400 steps).
+
+| measured on a flat field | Modern | NEXUS |
+|---|---|---|
+| run | 7.2 m/s | 7.2 m/s |
+| sprint | 8.78 m/s at once | 9.65 m/s after 0.35 s |
+| sprint lasts / comes back in | 3.0 s / 4.7 s | 4.6 s / 3.7 s |
+| jump, height | 1.10 m | 1.42 m |
+| jump, distance running / sprinting | 4.9 / 6.0 m | 5.5 / 7.4 m |
+| slide, distance running / sprinting | 5.3 / 5.3 m in 0.72 s | 5.4 / 6.5 m in 0.82 s |
+| four slides in a row | 5.3 m each | 5.4, 4.8, 4.1, 3.7 m |
+| highest ledge with two hands | 2.3 m, 1.0 s | 2.7 m, 0.8 s |
+
+One store for all of it, the one the sprint already had. A jump takes 7 % and a slide 10 %; with an empty store the jump is the common one. No second jump, no hovering. The same keys as before. Small motors are heard under the steps; soldiers wear struts and drives on their legs, inside the draw calls of their armour. Hit areas did not change.
+
+There is no network play in this game, so nothing about synchronisation was built or tested.
