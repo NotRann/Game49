@@ -89,3 +89,15 @@
 - `python3 frontend/tests/arena_sniper_test.py`: the same in a real match in the browser, through the trigger: timing of every rifle, shots during the movement, bolt, weapon change, interruption.
 
 Tested in an emulated browser with a stepped clock. Not tested: a real phone, Safari, frame rate, or how it feels to a person.
+
+## More help with aiming (v4.21)
+
+For all 47 sniper rifles and the marksman rifles worked by hand (Mosin–Nagant, Kar98k, Remington 700 …). `fineOf`, `FINE` in `arsenal/src/arena/bolt.js`.
+
+- **Aim assist on touch screens** is 1.45 times what is set, reaches 85 m instead of 42, starts a little further from the target, and counts as "normal" when the setting is off. With mouse and keyboard there is no aim assist, as before.
+- **Hits:** for the player's shots a body counts 10 cm wider on each side (68 → 88 cm) and a head 6 cm (38 → 50 cm across), also in zero gravity. Walls still stop the shot. Computer players do not get this.
+- Test: `frontend/tests/arena_fine_test.py`.
+
+## Marksman rifles worked by hand (v4.21)
+
+Mosin–Nagant, Oris 8.6, Remington 700, Marlin 336, SA-B 50, MK2 Carbine, Q Mini Fix, Obrez, Mosin AA9130: one shot above the waist now kills inside 11 to 24 m, by the reach of the gun (two shots before). Then 84 damage, 76, and 53 at the far end, against 121–158 and 99 of a sniper rifle, whose one-shot distance is 61 to 100 m. The Kar98k (46 m) and FT300 (30 m) could do it before and keep their numbers.

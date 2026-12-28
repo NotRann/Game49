@@ -58,8 +58,8 @@ export const ASSIST = { dist: 42, angle: .17, near: .035, slow: .42, follow: .5,
 export class Assist {
   constructor() { this.t = -1; this.th = 0; this.k = 0; this.slow = 1; this.a = null; }
   /* returns the turn to add this frame; used only while the thumb moves the view or the player walks. M: match, me, e: aiming progress, amount: the player's setting 0…1.5 */
-  step(M, me, eye, dt, e, amount, active) {
-    const S = ASSIST, w = M.w, ang = (p) => { const dx = p.x - eye[0], dy = p.y + (p.cr > .5 ? .7 : 1.15) - eye[1], dz = p.z - eye[2], d = Math.hypot(dx, dz); return { y: wrap(Math.atan2(dz, dx) - me.yaw), p: Math.atan2(dy, d) - me.pitch, d }; }; const out = { y: 0, p: 0 };
+  step(M, me, eye, dt, e, amount, active, F) {
+    const S = F ? { ...ASSIST, dist: F.dist, angle: F.angle, near: F.near } : ASSIST, w = M.w, ang = (p) => { const dx = p.x - eye[0], dy = p.y + (p.cr > .5 ? .7 : 1.15) - eye[1], dz = p.z - eye[2], d = Math.hypot(dx, dz); return { y: wrap(Math.atan2(dz, dx) - me.yaw), p: Math.atan2(dy, d) - me.pitch, d }; }; const out = { y: 0, p: 0 };
     if (!amount || me.dead > 0 || M.over || M.cd > 0) { this.t = -1; this.k = 0; this.slow = 1; this.a = null; return out; }
     if ((this.th -= dt) <= 0) { this.th = S.every; let best = -1, bs = 1e9; for (const b of M.P) { if (b === me || b.dead || b.prot > .3 || !M.foe(me, b)) continue; const a = ang(b); if (a.d > S.dist) continue; const off = Math.hypot(a.y, a.p); if (off > S.angle) continue; let s = off * (1 + a.d / 60); if (b.i === this.t) s /= S.stick; if (s < bs && (w.sees(eye, [b.x, b.y + (b.cr > .5 ? .8 : 1.35), b.z]) && !(M.veil && M.veil(eye, [b.x, b.y + 1.2, b.z])))) { bs = s; best = b.i; } } if (best !== this.t) { this.t = best; this.a = null; } }
     const b = this.t > 0 ? M.P[this.t] : null, a = b && !b.dead ? ang(b) : null, size = a ? Math.atan(.36 / Math.max(1, a.d)) : 0, off = a ? Math.hypot(Math.max(0, Math.abs(a.y) - size), Math.max(0, Math.abs(a.p) - size * 1.8)) : 9, on = off < S.near ? 1 - off / S.near * .6 : 0, str = amount * (S.hip + (S.ads - S.hip) * e);
