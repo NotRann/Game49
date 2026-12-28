@@ -11,7 +11,7 @@ export const tree = (a, x, z, h = 6, o = {}) => { a(x, z, .5, .5, h * .62, o.y |
 export const pine = (a, x, z, h = 9, o = {}) => { a(x, z, .46, .46, h * .7, o.y || 0, 'c', { hid: 1 }); V(a, 'pine', x, o.y || 0, z, 0, { h, ...o }); };
 export const palm = (a, x, z, h = 7, o = {}) => { a(x, z, .42, .42, h, o.y || 0, 'c', { hid: 1 }); V(a, 'palm', x, o.y || 0, z, 0, { h, ...o }); };
 /* a trunk that has come down */ export const log = (a, x, z, d, l = 5, r = .42) => { S(a, x, z, d, 0, 0, l, r * 2, r * 2, 0, 'c'); V(a, 'log', x, 0, z, d, { l, r }); };
-export const bags = (a, x, z, d, l = 3, h = 1.05, y = 0) => { S(a, x, z, d, 0, 0, l, .7, h, y, 'c'); V(a, 'bags', x, y, z, d, { l, h }); };
+export const bags = (a, x, z, d, l = 3, h = 1.05, y = 0, lo = 0) => { S(a, x, z, d, 0, 0, l, .7, h, y, 'c'); V(a, 'bags', x, y, z, d, { l, h, lo }); };
 export const drums = (a, x, z, n = 2, c = '7a4a2c', y = 0) => { const w = n * .64; a(x, z, w, .62, .92, y, 'g', { hid: 1 }); V(a, 'drums', x, y, z, 0, { n, c }); };
 export const lamp = (a, x, z, h = 6, d = 0, o = {}) => { a(x, z, .2, .2, h, o.y || 0, 'b', { hid: 1 }); V(a, 'lamp', x, o.y || 0, z, d, { h, ...o }); };
 export const stall = (a, x, z, d = 0, c = 'a4473a', w = 3) => { S(a, x, z, d, 0, 0, w, 1.1, .95, 0, 'c'); for (const u of [-w / 2 + .06, w / 2 - .06]) S(a, x, z, d, u, .9, .08, .08, 2.5, 0, 'b'); S(a, x, z, d, 0, -.5, w, .08, 1.7, .95, 'c'); V(a, 'stall', x, 0, z, d, { c, w }); };

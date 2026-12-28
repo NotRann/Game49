@@ -62,3 +62,27 @@ What is left: most draw calls are soldiers (about 5 surfaces each, in the pictur
 ### Measuring on your own device
 
 Open `https://notrann.github.io/Game49/bench.html`, choose a preset, press start and leave the window alone. It plays the same scene on four arenas (chance is replaced by a fixed row of numbers, every picture is exactly 1/60 s of the match) and shows frames per second, the slowest 1 %, processor time, draw calls and triangles. "Copy" gives the numbers as text. By address: `?q=high&maps=yard,lowtide&n=600&auto=1`.
+
+## v4.26.1: the maps of the regions measured
+
+Draw calls and thousands of triangles are the middle and the highest of 20 pictures, turning once round at the starting place, Team Deathmatch. Shadow passes and full-screen passes are counted. Rules: `sim.js` alone in Node, five on a side, three matches of 60 s, average and 95th percentile. No graphics card was used, so **no frame rate can be given**. The first four maps are older ones, for comparison.
+
+| Map | Medium: draws, middle / most | Medium: triangles | High: draws, middle / most | High: triangles | Rules, ms per step (95 %) |
+|---|---|---|---|---|---|
+| yard | 231 / 250 | 312 k | 314 / 374 | 472 k | 0.087 (0.156) |
+| steelframe | 217 / 233 | 362 k | 303 / 389 | 677 k | 0.088 (0.178) |
+| snow | 214 / 222 | 278 k | 281 / 326 | 500 k | 0.067 (0.128) |
+| canyon | 216 / 241 | 267 k | 285 / 334 | 436 k | 0.068 (0.143) |
+| sandhouse | 199 / 223 | 280 k | 271 / 319 | 427 k | 0.055 (0.115) |
+| tulou | 166 / 192 | 242 k | 293 / 361 | 514 k | 0.048 (0.087) |
+| icebound | 195 / 207 | 296 k | 292 / 341 | 526 k | 0.053 (0.115) |
+| ashfall | 203 / 214 | 283 k | 292 / 328 | 494 k | 0.043 (0.090) |
+| whiteout | 195 / 211 | 276 k | 272 / 341 | 460 k | 0.062 (0.137) |
+| rotunda | 226 / 246 | 340 k | 309 / 366 | 661 k | 0.054 (0.105) |
+| crosstown | 212 / 226 | 346 k | 293 / 346 | 605 k | 0.062 (0.123) |
+| timessquare | 267 / 301 | 311 k | 312 / 360 | 544 k | 0.064 (0.132) |
+| piccadilly | 247 / 270 | 347 k | 335 / 380 | 636 k | 0.078 (0.194) |
+| etoile | 159 / 187 | 304 k | 244 / 319 | 669 k | 0.068 (0.137) |
+| cinder | 208 / 234 | 428 k | 272 / 352 | 753 k | 0.059 (0.127) |
+
+What it says: the new maps draw about as much as the old ones and their rules cost no more. One was out of line: CINDER LINE had 1,236 k triangles at High. About 1,100 rounded sandbags along the trenches were the reason; they now have fewer faces (753 k). Medium did not change.
