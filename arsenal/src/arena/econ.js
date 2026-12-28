@@ -1,6 +1,7 @@
 /* econ.js — what everybody carries and what lies on the ground: magazines with their own number of rounds, loose rounds, weapons with their parts, equipment. The same rules for the player and for computer players.
    Rounds are never made here except by a fresh start of a life: everything else moves from one place to another.
    A magazine fits the same weapon (or a conversion of it) and only if it is not bigger than the ones that weapon takes now. */
+import { wetGun } from './swim.js';
 export const DROP = { life: 28, empty: 5, max: 28, reach: 1.75, touch: 1.15, grav: 15 };
 const hyp = Math.hypot, sum = (L) => L.reduce((a, b) => a + b, 0); let uid = 1;
 /* ammo(id, att): { cap, spare, hand } of a weapon: magazines carried besides the one in it, or loose rounds when it is loaded by hand. k: share allowed by the match rules, 0 = never runs out */
@@ -17,7 +18,7 @@ export function econFor(M) {
   M.botLoaded = (b) => { const g = cur(b), q = b.bot; if (!g || M.endless) { q.mag = M.arcOf(b.gun).mag; if (g) g.n = q.mag; return; } g.n = q.mag; if (g.hand) { const n = Math.min(g.cap - g.n, g.res); g.res -= n; g.n += n; } else if (g.mags.length) { const i = g.mags.indexOf(Math.max(...g.mags)), n = g.mags[i]; if (n > g.n) { g.mags.splice(i, 1); if (g.n > 0) g.mags.push(g.n); else M.put({ k: 'mag', id: g.id, cap: g.cap, n: 0 }, b); g.n = n; } } q.mag = g.n; };
   M.botTo = (b, c) => { const g = b.inv[c]; if (!g) return false; cur(b) && (cur(b).n = b.bot.mag); b.inv.c = c; b.gun = g.id; b.bot.mag = g.n; b.bot.rl = 0; b.bot.sw = .55; b.heat = 0; return true; };
   /* nothing left to load: the other gun, and in the end the hands */
-  M.botDry = (b) => { const o = b.inv.c === 'p' ? 's' : 'p'; if (left(b.inv[o]) > 0) return M.botTo(b, o); if (!me9(b.gun) && M.o.knife) { b.inv.c = 's'; b.inv.s = fresh(M.o.knife); b.gun = M.o.knife; b.bot.mag = 0; b.bot.sw = .4; } return false; };
+  M.botDry = (b) => { const o = b.inv.c === 'p' ? 's' : 'p'; if (left(b.inv[o]) > 0 && (!b.sw || b.inv[o] && wetGun(b.inv[o].id))) return M.botTo(b, o); if (!me9(b.gun) && M.o.knife) { b.inv.c = 's'; b.inv.s = fresh(M.o.knife); b.gun = M.o.knife; b.bot.mag = 0; b.bot.sw = .4; } return false; };
   /* put something on the ground at a person: it is thrown a little and lies where it lands */
   M.put = (x, b, o = {}) => { if (!R.drops && !o.force) return null; const a = o.a == null ? M.rnd() * 6.283 : o.a, v = o.v == null ? 1.1 + M.rnd() : o.v, d = { u: uid++, t: 0, T: x.k === 'mag' && !x.n ? DROP.empty : R.dropT || DROP.life, x: b.x, y: b.y + (o.h == null ? .95 : o.h), z: b.z, vx: Math.cos(a) * v, vy: 1.4, vz: Math.sin(a) * v, yaw: a, on: 0, from: b.i, life: o.dead ? b.d : -1, ...x }; if (M.drops.length >= DROP.max) { let w = 0; M.drops.forEach((q, i) => { if ((q.n || 0) + (q.k === 'gun' ? 99 : 0) < (M.drops[w].n || 0) + (M.drops[w].k === 'gun' ? 99 : 0)) w = i; }); M.drops.splice(w, 1); } M.drops.push(d); return d; };
   /* everything a person had when he fell. Runs once for one death */
