@@ -4417,3 +4417,5 @@ PCM_LANG.add([["ถนนคาลเดอร์ #","Calder Street #"],["สำ
 PCM_LANG.add([["แว่นกลางคืน: เล็งด้วยเลเซอร์ ไฟฉาย หรือจุดแดงแล้วภาพไม่มืดอีก","Night vision: aiming with a laser, a lamp or a red dot no longer turns the picture dark"],["รีโหลดแบบเก็บซองกระสุนเดิมเร็วขึ้นราว #%","A reload that keeps the old magazine is about #% quicker"]]);
 
 PCM_LANG.add([["กลางคืน: เอาโคมไฟที่ลอยอยู่เหนือสนามเพลาะ บนลัง และบนต้นไม้ออก เสาไฟในสนามส่องสว่างจริง", "Night: lamps that floated over trenches or hung on crates and trees are gone, and lamp posts on the maps give light"]]);
+
+PCM_LANG.add([["สุริยุปราคา", "Eclipse"], ["ORBITAL: โลกใหญ่ขึ้นและอยู่ไกลออกไป มีดวงจันทร์บนฟ้า", "ORBITAL: the Earth is larger and farther away, and the moon is in the sky"], ["ORBITAL กลางคืน: สุริยุปราคาเต็มดวง ดวงจันทร์บังดวงอาทิตย์ เห็นแสงเมืองบนโลก และมองได้โดยไม่ตาบอด", "ORBITAL at night: a total eclipse, the moon before the sun, towns shining on the Earth, and nothing that blinds you"]]);
