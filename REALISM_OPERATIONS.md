@@ -365,6 +365,18 @@ The chest in Paris was empty. What was in it is aboard an express that does not 
 |---|---|---|---|---|---|
 | 01 EXPRESS | `bullet` | 2027-02-18 0740 | UTC+1 | UELZEN, GERMANY (52°58′N 10°34′E) | Take the train before it reaches the end of the line, and find what was in the chest |
 
+### OP-282 DEEP EARTH
+
+The papers from the train point to one mountain. Under an old quarry lie a cave five floors deep and an installation that still has power. The squad goes in on ropes through the opening in the roof.
+
+- **WESTERN COALITION:** Reach the lowest floor before the goods are moved out.
+- **SHADOW COMPANY:** Shadow Company has orders to shut the blast door and gain time.
+- **If it fails:** Whoever built this knew of the chest before anybody else. If this fails there is no other address to follow.
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 DEEP EARTH | `deepearth` | 2027-02-27 1030 | UTC+1 | JULIAN ALPS, SLOVENIA (46°23′N 13°37′E) | Get down to the lowest floor and find out what is kept there |
+
 ### OP-349 GLASS VILLAGE
 
 Blacksite 09 has not answered for forty minutes. The roof over its hall stands open, and nobody ever pulled down the old village inside.

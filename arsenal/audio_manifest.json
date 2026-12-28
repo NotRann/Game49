@@ -17,7 +17,7 @@
   "weapons": 444,
   "firing": 401,
   "parts": 68,
-  "world": 149,
+  "world": 152,
   "recordings": 39,
   "voicePacks": 3
  },
@@ -11412,6 +11412,51 @@
    "final": false
   },
   {
+   "id": "synth:world/cave.air",
+   "path": null,
+   "source": "arsenal/src/audio/world.js",
+   "kind": "synthesised",
+   "event": "",
+   "system": "other",
+   "era": "both",
+   "play": "loop",
+   "seconds": 8.35,
+   "variants": 1,
+   "group": "env",
+   "spatial": true,
+   "final": false
+  },
+  {
+   "id": "synth:world/cable.run",
+   "path": null,
+   "source": "arsenal/src/audio/world.js",
+   "kind": "synthesised",
+   "event": "",
+   "system": "other",
+   "era": "both",
+   "play": "loop",
+   "seconds": 2.35,
+   "variants": 1,
+   "group": "env",
+   "spatial": true,
+   "final": false
+  },
+  {
+   "id": "synth:world/cable.grip",
+   "path": null,
+   "source": "arsenal/src/audio/world.js",
+   "kind": "synthesised",
+   "event": "",
+   "system": "other",
+   "era": "both",
+   "play": "one-shot",
+   "seconds": 0.4,
+   "variants": 1,
+   "group": "env",
+   "spatial": true,
+   "final": false
+  },
+  {
    "id": "synth:world/rail.in",
    "path": null,
    "source": "arsenal/src/audio/world.js",
@@ -13066,7 +13111,7 @@
   },
   {
    "what": "recorded machines, footsteps, explosions, places",
-   "n": 99,
+   "n": 102,
    "note": "drawn by code"
   },
   {
