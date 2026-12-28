@@ -140,3 +140,4 @@ export function createViewer(host, opt = {}) {
   api.light('studio'); size(); return api;
 }
 export { handOf } from "./handling.js"; export const TUBE_IDS = Object.keys(TUBES); import { TUBES } from "./tubes.js";
+export { FX as GUNFX } from './forge.js'; export { GX } from './gfx/gx.js';
