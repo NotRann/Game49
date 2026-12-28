@@ -9,9 +9,9 @@ State on 29 December 2026: **all five stages are built (v4.28 and v4.29).** What
 | Rendering | Three.js WebGL, `arsenal/src/viewer.js`, `src/arena/view.js`, `src/gfx/*`; built into one file | reused |
 | HUD | `arsenal/arena_hud.js` (panels, minimap, rewards), `arena_feedback.js`, `arena_nav.js` (compass, large map), `arena_threat.js`; HTML over the picture | extended by an era look and one state machine |
 | Rewards | 40, rules in `src/arena/streaks.js` and `streaks2.js`; cost, limits and use are decided in `M.skCan` and `M.skUse` | rules reused |
-| Choosing a place | `M.skMark` (where he looks) and `M.skSpot` (a point on a map) exist. `ops.js`, `ops_view.js` and `ops_models.js` already put a device into the hands for every reward (tablet, designator, radio, controller and more) with its own picture, times and way out (corrected on reading; the first version of this file said there was none). There are **no** multiple targets | extended: a wrist device and Tactical Command Vision |
+| Choosing a place | `M.skMark` (where he looks) and `M.skSpot` (a point on a map) exist. `ops.js`, `ops_view.js` and `ops_models.js` already put a device into the hands for every reward (tablet, designator, radio, controller and more) with its own picture, times and way out (corrected on reading; the first version of this file said there was none). There are **no** multiple targets | extended: headset, visor and Tactical Command Vision |
 | Steered machines | `arsenal/arena_remote.js`: seven machines, each with its own picture | restyled as Remote Control Vision |
-| Hands and guns | hands and arms with their own animation, left hand holds a device while the right one works it | the wrist device is one more device |
+| Hands and guns | hands and arms with their own animation, left hand holds a device while the right one works it | NEXUS uses the hand gesture without a device |
 | Soldiers | one jointed figure (`view.js`). `suit.js` hangs a space suit on its joints without touching hit areas | the same way for armour and helmets |
 | Insertion | `insert.js`: squads start together, nine ways, handover to the match | a transport of its own is new |
 | Maps, operations | `maps*.js`, `js/rlm_ops.js`, `js/rlm_brief.js` | reused |
@@ -30,7 +30,7 @@ Costly parts to watch: the minimap (36 pictures a second), full-screen passes, s
 ## Order of work
 
 1. **Profile and place.** `era: 'nexus'` on a map; BLACKSITE 09 built from the plan of TEST SITE 09; Combat Vision. A test that no other map gets anything of it.
-2. **Command.** Wrist device, Tactical Command Vision, the four kinds of call (quick, one target, several targets, steered). Each reward names its kind. Death, damage and a wrong target always lead back to Combat Vision.
+2. **Command.** Headset and visor (first a wrist device, replaced in v4.31), Tactical Command Vision, the four kinds of call (quick, one target, several targets, steered). Each reward names its kind. Death, damage and a wrong target always lead back to Combat Vision.
 3. **Machines.** Remote Control Vision, future shapes for fitting rewards, a few rewards of this era only.
 4. **Soldiers and arrival.** Armour and helmets hung on the joints, hit areas unchanged; a transport the squad rides in.
 5. **Presentation.** Opening, alerts, end, sound, the containment alarm (picture and sound only), measurements, full regression, final report.
@@ -47,13 +47,30 @@ Costly parts to watch: the minimap (36 pictures a second), full-screen passes, s
 - Operation OP-349 GLASS VILLAGE, 9 March 2061 (a proposal, see Story).
 - Test: `frontend/tests/arena_nexus_test.py`.
 
-**Stage 2, command (v4.29).** Every reward says what kind of call it is (`callOf` in `ops.js`): quick, one target, several targets, direct control. On NEXUS maps the wrist device replaces tablet, radio, controller, switch and designator (`nxt`, `nxs`, `nxd` in `ops_models.js`); steps, times, checks and ways out are those of `ops.js`, quick calls are shorter. The picture on the wrist (`ops_view.js`) is shown large as Tactical Command Vision; a finger on it chooses the place on a phone. Closed ground under a roof is drawn dark, by asking the rules. Several targets: up to three marks, never two on one spot, aim takes the last one back, nothing is sent before all are confirmed, and `M.skUse` looks at every place again.
+**Stage 2, command (v4.29).** Every reward says what kind of call it is (`callOf` in `ops.js`): quick, one target, several targets, direct control. *(Replaced in v4.31, see Stage 6.)* On NEXUS maps the wrist device replaced tablet, radio, controller, switch and designator (`nxt`, `nxs`, `nxd` in `ops_models.js`); steps, times, checks and ways out are those of `ops.js`, quick calls are shorter. The picture on the wrist (`ops_view.js`) is shown large as Tactical Command Vision; a finger on it chooses the place on a phone. Closed ground under a roof is drawn dark, by asking the rules. Several targets: up to three marks, never two on one spot, aim takes the last one back, nothing is sent before all are confirmed, and `M.skUse` looks at every place again.
 
-**Stage 3, machines (v4.29).** Machines are steered from the wrist, with the same visor over the picture. New shapes for UAV, Counter-UAV, Advanced UAV, High Watch, attack and escort aircraft, gunship, strike aircraft, missile, sentry, four drones, Mule, Hammerhead and package (`nx_models.js`); sizes, weak points and behaviour are the old ones. Two rewards of this era only: GRID SCAN (5 eliminations, quick) and TRIAD LANCE (7 eliminations, three targets). They are refused everywhere else, and shown for choosing on NEXUS maps only.
+**Stage 3, machines (v4.29).** Machines are steered with the same visor over the picture. New shapes for UAV, Counter-UAV, Advanced UAV, High Watch, attack and escort aircraft, gunship, strike aircraft, missile, sentry, four drones, Mule, Hammerhead and package (`nx_models.js`); sizes, weak points and behaviour are the old ones. Two rewards of this era only: GRID SCAN (5 eliminations, quick) and TRIAD LANCE (7 eliminations, three targets). They are refused everywhere else, and shown for choosing on NEXUS maps only.
 
 **Stage 4, soldiers and arrival (v4.29).** Armour over the ordinary figure in three fits (`armor.js`), three draw calls a soldier, strips in the colour of the side. No names, persons or abilities; hit areas are decided in `sim.js` and did not change. The squad comes by transit platform (`lifts.js`, `lift_models.js`, sequence of `lift.js`): it waits inside, takes its weapons, the doors open, all walk to their places.
 
 **Stage 5, presentation (v4.29).** Loading file, title, ending and results in the look of the era (`data-es`). Containment failure as an event of the base: amber lamps, a little of it in the light, two low notes. It changes no number of the match (tested).
+
+**Stage 6, headset and visor (v4.31).** The wrist device is gone: model, grips, screens and words. Nothing is taken out any more to call or to steer.
+
+| what the reward needs | how it is called | rewards |
+|---|---|---|
+| nothing but the call | a hand to the ear cup of the helmet, a short burst of radio, the answer. The other hand keeps the gun | UAV, Counter-UAV, Advanced UAV, High Watch, attack and escort aircraft, GRID SCAN, Hounds, Hammerhead, heavy armour, Blackout, Last Word |
+| a place | visor: the place that is looked at. Both hands stay on the gun | mortar, airstrike, carpet, silent, Scatter Strike, gun run, care package, airdrop, lifter |
+| three places | visor, three marks in order, then confirmation | TRIAD LANCE |
+| a hand on the machine | headset, then the machine's camera in the visor | gunship, door gun, cruise missile (its place is chosen in the visor first), Mule, Scout, charge cart, bomb drone once they are out |
+| something physical | set down or let go from the hand, as before: these are the machines and boxes themselves, not controllers | sentry, cover, trophy and other boxes, small drones |
+
+- `ops.js`: `NXDEV` says `head` or `visor`. For a place, `gaze` takes the surface the eye meets and asks **the same rule as the map** (`M.skSpot`); `M.skUse` checks everything again. Costs, limits, waiting times and strikes did not change.
+- A place that cannot be seen from here is still possible: the reload key (or the button on a phone) shows the ground from above in the visor, the same picture as before.
+- `visor_view.js`: a scan goes out from the eye and leaves up to 2400 points (900 on touch) on real surfaces, one draw call. Pale: surface. Green: may be chosen. Red: roof or out of reach. The rays know nothing about people. Marks stand in the world with ring, pole and number, faint behind walls.
+- Contacts are drawn at the place where the side last knew them, from the same reports the old map showed. The scan finds nobody.
+- The field of view does not change.
+- Sounds: `nx.click`, `nx.tx`, `nx.ack`, `nx.visor`, `nx.sweep`, `nx.mark`, `nx.auth`, `nx.no`, `nx.link`, `nx.cut`, `nx.close`. All made in code.
 
 ## Report
 
