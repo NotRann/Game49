@@ -8,7 +8,23 @@
    zap   [hits, within seconds, for seconds]: so many hits on one man switch off what he carries
    blade [damage, reach, seconds]: the blow of this gun instead of that of its class
    col   colour of the trace, tf: time to kill against an ordinary gun of the class (above 1: slower), because the mechanism helps or hinders */
+/* as      how the second mode is fired (auto, semi, burst) when its name is its own · hd: what the hands gain or lose in it, [raising the sight, hip fire, recoil] · own: [rounds] of its own store, filled at the start of a life, never by changing · fly: what it throws
+   flip    the drawn shape is the one of the second mode
+   change  seconds the parts travel. No shot, no second change until they have arrived */
 export const MECH = {
+  /* the NEXUS programme */
+  'smg|VXR-12 Manticore': { hyb: { mode: 'shell', as: 'semi', use: 4, pel: 9, pat: .055, rpm: 95, steps: [[6, 16, 1], [11, 11, 1], [17, 5, 1], [1e9, 1.5, 1]], hd: [1.12, 1, 1.9] }, change: .75, flip: 1, tf: 1.07 },
+  'ar|ARX-9 Splinter': { hyb: { mode: 'prec', as: 'semi', use: 1, rpm: 300, steps: [[40, 52, 1], [70, 44, 1], [1e9, 36, 1]], hd: [1.18, 1.4, 1.25] }, change: .8, tf: 1.05 },
+  'br|Helix Paradox': { hyb: { mode: 'heavy', as: 'semi', use: 5, chg: .42, rpm: 100, steps: [[40, 88, 1], [70, 70, 1], [1e9, 52, 1]], hd: [1.1, 1.2, 2] }, change: .7, col: 0x9fd8ff, tf: 1.04 },
+  'ar|KX-40 Breacher': { hyb: { mode: 'tube', as: 'semi', use: 0, own: 2, fly: { k: 'g40', v: 46, g: 9.8, r: 4.4, dmg: 150, arm: 6, hit: 1, rings: [[.4, 1], [.7, .55], [1, .25]] }, rpm: 60, steps: [[1e9, 1, 1]], hd: [1.1, 1, 2.2] }, change: .85, tf: 1.05 },
+  'ar|Raven Shift': { hyb: { mode: 'short', as: 'auto', use: 1, rpm: 900, steps: [[12, 25, 1], [22, 19, 1], [1e9, 13, 1]], hd: [.78, .74, 1.22] }, change: .6, tf: 1.04 },
+  'lmg|Orbit-5 Swarm': { smart: { cone: .07, lock: .5, far: 40, bend: .034 }, col: 0xffc89a, tf: 1.12 },
+  'ar|Cryox-3 Frostline': { heat: [.056, .48, 1.7], col: 0xd6f2ff, tf: .98 },
+  'smg|Volt-22 Arc': { heat: [.043, .6, 1.5], col: 0xb9c4ff, tf: .98 },
+  'ar|Phantom-6 Echo': { quiet9: 1, tf: 1.04 },
+  'sg|Nova-12 Afterburn': { hyb: { mode: 'focus', as: 'semi', use: 1, pel: 1, pat: .0004, chg: .2, rpm: 110, steps: [[18, 96, 1], [36, 70, 1], [1e9, 38, 1]], hd: [1, 1.3, .8] }, change: .55, col: 0xffb27a, tf: 1.03 },
+  'smg|Horizon-40 Vector': { hyb: { mode: 'steady', as: 'burst', use: 1, rpm: 960, rest: .2, steps: [[30, 32, 1], [50, 26, 1], [1e9, 19, 1]], hd: [1.12, 1.3, .8] }, change: .65, tf: 1.03 },
+  'sn|Omega-9 Singularity': { chg: .85, col: 0xc9b6ff, tf: 1.02 },
   /* guns with two faces: the second fire mode is another way to use the same barrel */
   'br|Estuary R4': { hyb: { mode: 'choke', use: 2, pel: 9, pat: .052, steps: [[7, 15, 1], [13, 10.5, 1], [22, 5, 1], [1e9, 1.5, 1]] }, tf: 1.05 },
   'ar|Shuttle K2': { hyb: { mode: 'slow', use: 1, rpm: 480, steps: [[34, 42, 1], [58, 34, 1], [1e9, 25, 1]] }, tf: 1.04 },
