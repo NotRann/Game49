@@ -1,0 +1,385 @@
+# one line for each gun: class|gun|name of its own kit|what is special (one or two)|temper
+# tempers: a quick  s steady  l far  c close  q silent  h heavy  f fast fire  b big magazine  r quick reload  w light
+ar|FN F2000 Tactical|Ejection Seat|nth6x2|r
+ar|FAMAS Valorisé|Bugle Call|burst3+fin45x1.35|a
+ar|TR-76 Geist|Poltergeist|cloak1.1|q
+ar|SIG SG 550|Alpenhorn|still1.22|l
+ar|OTs-14 Groza|Thunderclap|pop1.3x16|c
+ar|QBZ-95|Jade Dragon|burn5x2|b
+ar|FAMAS F1|Clairon|burst4|f
+ar|ShAK-12|Doorstop|stun.3|h
+ar|IWI Tavor CTAR-21|Sabra|slid1.28|w
+ar|Hyeon Burst|Triple Knock|burst3+ramp3x.1|s
+ar|DS20 Mirage|Heat Haze|fan3h|c
+ar|ArmaLite AR-18|Widowmaker Brace|last8x1.5|r
+ar|M16A3|Full Send|spin.6x.5|f
+ar|FAMAS G2 FELIN|Night School|open1.6x1.6|q
+ar|AN-94 (MW19)|Two Step|burst2+pierce.6|l
+ar|Axion|Slingshot|chg.24|h
+ar|Cronen Osprey|Fish Hawk|rev1.4|l
+ar|SIG MCX (BO7)|Black Seven|nth7x2.2|a
+ar|MXR-17|Zipline|pierce.75|w
+ar|Peacekeeper Mk1|Olive Branch|slow.7|a
+ar|EGRT-17|Egret|feed6|f
+ar|Maddox RFB|Long Lunch|last12x1.35|b
+ar|X9 Maverick|Lone Wolf|full1.4|a
+ar|MK35 ISR|Signal Fire|arc4x.35|s
+ar|TKB-022PM|Pocket Bear|ramp5x.07|f
+ar|AN-94 (MWIII)|Metronome|nth2x1.45|s
+ar|HK G36|Autobahn|spin.65x.9|b
+ar|QBZ-97|Jade Rain|fan3v|f
+ar|Remington ACR|Shapeshifter|twin|h
+ar|BAL-27|Pendulum|ramp6x.06|b
+ar|M4A1 Block III|Third Block|open1.2x1.45|l
+ar|FN SCAR-L|Scar Tissue|fin60x1.4|s
+ar|HK HK93A2 / HK33|Rolling Delay|nth4x1.7|h
+ar|Steyr AUG A3|Glasshouse|still1.18+pierce.5|l
+ar|AAC Honey Badger|Bad Attitude|slid1.35|q
+ar|B&T APC556|Swiss Click|nth5x1.9|r
+ar|SIG MCX (MWII)|Quick Study|feed8|a
+ar|Colt Model 723|Mogadishu Mile|last10x1.4|w
+ar|HK HK433|Third Reading|burst3+arc3x.3|s
+ar|Colt M4A1|Old Reliable|ramp4x.1|s
+ar|SIG MCX (MW19)|Night Shift|open2x1.7|q
+ar|IWI Galil ACE|Ace of Hearts|full1.32|c
+ar|SIG SG 551|Mountain Guide|rev1.3|a
+ar|VX Compact|Carry On|slid1.25|w
+ar|AK-105|Short Winter|slow.8|a
+ar|AKS-74U|Crankshaft|burn6x2|c
+ar|HS Produkt VHS-K2|Adriatic Wind|spin.55x.6|f
+ar|M13C|Hornet Nest|fan4x|c
+ar|CETME Model L|Siesta|open2.4x1.8|h
+ar|AS Val|Snowblind|slow.6+fin40x1.3|q
+ar|Han 86|Great Wall|still1.25|s
+ar|AK-12K|Short Fuse|stick.6x1.4x18|a
+ar|AK-74N|Tumbler|pierce.65|r
+ar|FG 42|Green Devil|last5x1.7|h
+ar|CZ 805 BREN A2|Bohemian Crystal|split18x3|l
+ar|STG44|First of Its Name|full1.45|s
+ar|AK-103|Export Grade|nth5x2|b
+ar|Galil ACE|High Ace|ramp3x.14|r
+ar|FN FAL|Right Arm|open1.4x1.5|l
+ar|FN SCAR-H|Hard Scar|stun.25|h
+ar|AK-47|Village Smith|burn7x3|h
+ar|MK18 CQBR|Bulkhead|fan3h+slid1.15|c
+ar|M16A4|Marksman's Oath|still1.28|l
+ar|C7A2|Maple Leaf|burst3+slow.5|s
+ar|SIG MCX Rattler|Rattlesnake|nth3x1.55|w
+ar|HK G36K|Fast Lane|spin.7x.35|a
+ar|HK G36C|Sidestreet|slid1.3|r
+ar|AK-104|Iron Bark|pop1.2x14|c
+ar|HK HK416|Piston Prayer|heat+nth4x1.5|f
+ar|Daewoo K2|Tiger Stripe|arc3.5x.4|a
+ar|Daewoo K1A|Paratrooper's Luck|last6x1.6|w
+ar|Type 88|Helix Parade|ramp8x.05|b
+ar|C8A3|Northern Light|chg.2|f
+ar|C25|Quarter Century|nth25x4|r
+ar|M231|Firing Port|spin.8x.3|f
+ar|HK M38A7|Seven Seals|nth7x2.5|q
+ar|L85A2|Kingsman's Fix|fin55x1.45|s
+ar|L22A2|Hatch Rat|fan3v|w
+ar|EF88|Southern Cross|fan4x|l
+ar|AK-15|Red Fifteen|last15x1.3|h
+ar|AK-19|Loose Change|rico1x.85|a
+ar|VHS-D2|Croatian Checker|nth2x1.5|f
+ar|Stoner 63A|Jigsaw|twin|b
+br|SIG MCX-SPEAR|Spearhead|pierce.85|l
+br|Patriot XMR|Liberty Bell|echo.3x.4|h
+br|ACR .450|Bison Heart|stun.35|c
+br|CZ BREN 2 BR|Brno Anvil|nth3x1.6|s
+br|Beretta ARX200|Lupa|full1.38|a
+br|HCAR|Browning's Ghost|spin.6x1|b
+br|HK HK91A2|Oberndorf Tonic|ramp3x.15|h
+br|M14|Drill Sergeant|open1.8x1.6|l
+br|FN SCAR-H|Mule Kick|stick.8x1.6x24|h
+br|FTAC Recon|Ten Paces|last3x1.8|r
+br|Cronen Squall|Squall Line|fan3h|f
+br|SA58 SPR|Austral|rev1.45|l
+smg|PPSh-41|Stalingrad Sewing|spin.6x.7|b
+smg|Wz. 55 Striga|Night Owl|open1.5x1.5|q
+smg|CMMG Four Six|Tax Season|pierce.6|r
+smg|Bizon (MWII)|Prairie Fire|burn4x2|b
+smg|Bizon (BOCW)|Stampede|ramp10x.04|f
+smg|Bizon (MW19)|Snow Bison|slow.6|s
+smg|Dravec 45|Forty-Five Winks|stun.2|h
+smg|Ryden 45K|Rider's Whip|slid1.32|a
+smg|REV-46|Rev Counter|spin.5x.6|f
+smg|Sturmwolf 45|Wolf Moon|full1.42|c
+smg|HK UMP45|Utility Bill|nth5x2.1|h
+smg|Beretta PMX|Vespa|slid1.25|w
+smg|B&T APC45|Bank Vault|last7x1.5|s
+smg|Lachmann Shroud|Burial Shroud|cloak1.2|q
+smg|Milano 821|Aperitivo|open1x1.35|a
+smg|KSP 45|Heartbeat|nth3x1.6|r
+smg|LWRC SMG-45|Copperhead|burn5x2|a
+smg|Gremlin|Sticky Fingers|stick.5x1.2x14|w
+smg|Kogot-7|Claw Mark|fin45x1.4|a
+smg|Kel-Tec P50|Fifty Foot Fall|last20x1.25|b
+smg|Vector (MWII)|Super V Dive|burst5|f
+smg|Ingram MAC-10|Miami Heat|heat+fan2v|c
+smg|OTs-9|Cypress Knee|slid1.4|w
+smg|LAPA SM Modelo 3|Carnival|wild|a
+smg|Intratec TEC-9|Bad Idea|fan4h|c
+smg|IMI Uzi (MW19)|Desert Broom|ramp5x.08|s
+smg|Vector (MW19)|Downforce|ramp7x.05|f
+smg|ISO Nightshade|Belladonna|slow.5+burn3x2|q
+smg|MPC-25|Quarter Pounder|nth4x1.8|r
+smg|Razor 9mm|Close Shave|full1.3|a
+smg|RK-9|Rook to E9|fan4x|c
+smg|HK MP5 (BO6)|Third Pin|burst3|s
+smg|IWI Uzi Pro|Pocket Money|feed10|w
+smg|CMMG MkG|Guard Duty|still1.25|l
+smg|IMI Uzi (MWIII)|Telescoping Tale|last9x1.45|b
+smg|CZ EVO 3 (MWIII)|Scorpion King|burn6x2|f
+smg|HK UMP9|Nine Lives|feed9|r
+smg|Tavor 9mm|Fig Leaf|slid1.28|a
+smg|MX9|Mix Tape|nth6x2.1|r
+smg|HK MP7 (MWII)|Needle Exchange|pierce.8|f
+smg|HK MP5 (MWII)|Clean Room|open1.4x1.5|q
+smg|AR-57|Topload|rev1.3|b
+smg|SIG Sauer MPX|Cross Traffic|arc3x.4|a
+smg|ISO 9mm|Isotope|heat+burn3x2|f
+smg|AKS-74U|Little Sister|fan2h|c
+smg|LC10|Low Country|rico1x.8|r
+smg|HK MP5A3|Balcony|still1.2+nth3x1.3|s
+smg|CZ EVO 3 (MW19)|Third Evolution|ramp3x.13|a
+smg|B&T APC9|Interlaken|nth9x3|s
+smg|X-58 Nyx|Goddess of Night|cloak1|q
+smg|Carbon 57|Carbon Copy|echo.2x.4|h
+smg|CZ EVO 3|Prague Spring|spin.7x.4|f
+smg|B&T MP9-N|Glacier Express|slow.7|w
+smg|PP-19 Vityaz|Knight Errant|fin50x1.4|s
+smg|FN P90 (MWII)|Project Ninety|last25x1.2|b
+smg|Steyr AUG A3|Tyrol Hopper|slid1.22|r
+smg|FN P90 (MW19)|Bee Line|pierce.7|l
+smg|HK MP7 (MW19)|Fourth Finger|nth4x1.75|a
+smg|HK MP5K|Briefcase|open.9x1.35|w
+smg|Mini Uzi|Half Pint|fan4v|f
+smg|M3A1|Grease Trap|slow1|h
+smg|MGV-176|Record Player|spin.55x1.1|b
+smg|OTs-126|Tula Spice|burn7x2|l
+smg|SMX-9|Smoke Break|full1.35|q
+smg|RAMA 1130|Temple Bells|arc3x.3|f
+smg|FIVE-0|Badge Number|stun.18|s
+smg|Arm Pistol|Handshake|stun.3|c
+smg|Colt 633|Hoover Building|last8x1.45|r
+smg|PDC-45|Ten Commandments|nth5x1.8|h
+sg|Warlord|Two Kingdoms|full1.3|r
+sg|Rezi 12|Resin Caster|slow1|a
+sg|M10 Breacher|Hinge Remover|stun.4|c
+sg|USAS-12|Lawnmower|heat|f
+sg|Riveter|Hot Rivets|burn5x3|b
+sg|Expedite 12|Express Lane|slid1.25|w
+sg|Mossberg 590M|Magazine Subscription|last3x1.35|r
+sg|MX Guardian|Shield Wall|stun.25|s
+sg|SPAS-12 (BOCW)|Raptor Pen|open2x1.35|h
+sg|Striker-12|Cylinder Seal|nth4x1.6|b
+sg|DP-12|Double Dutch|twin+full1.15|h
+sg|Fostech Origin-12|Origin Story|ramp4x.08|f
+sg|AA-12|Jackhammer Lullaby|spin.5x.8|s
+sg|Echo 12|Second Opinion|echo.35x.4|l
+sg|Citori 725 (MWII)|Clay Season|still1.2|l
+sg|.410 Ironhide|Rattle Shot|burn4x3|a
+sg|Citori 725 (MW19)|Sunday Driver|rev1.3|l
+sg|SG-12|Dirty Dozen|nth12x2.5|b
+sg|Mossberg 500|Farmhand|feed2|r
+sg|Remington 870|Wingmaster's Due|full1.35|s
+sg|Saiga-12|Steppe Antelope|slid1.3|a
+sg|SPAS-12 (MWIII)|Mode Switch|nth2x1.35|s
+sg|Mossberg 590|Bayonet Lug|slid1.35|c
+sg|Vepr-12|Wild Boar|stun.3|h
+sg|Ithaca 37|Slamfire Hymn|ramp3x.12|f
+sg|Remington 870 MCS|Three Tools|stick.7x1.6x30|c
+sg|VLK Rogue|Rogue Wave|fan5h|c
+sg|SSG-410|Snake Charmer|pierce.7|l
+sg|Kel-Tec KSG|Left Tube Right Tube|nth2x1.4|b
+sg|KS-23M|Aircraft Skin|slow1.4|h
+sg|Stevens DB|Coach House|twin|c
+sg|Beretta DT11|Olympic Torch|burn6x3|l
+sg|SCX-12|Tenfold|last4x1.4|w
+sg|Serbu Super-Shorty|Coat Pocket|slid1.4|w
+sg|Ithaca Stakeout|Overtime|open2.5x1.4|q
+sg|Remington 870 DM|Detachable Doubt|fin70x1.4|r
+lmg|APOC-338|Fourth Horseman|pierce.9|h
+lmg|MK.78|Seventy Eight Spins|spin.5x1.2|f
+lmg|Type 73|Ox Cart|still1.2|b
+lmg|Mammoth|Permafrost|slow.8|h
+lmg|PU-21|Twenty One|nth21x4|s
+lmg|GPMG-7|General Purpose|wild|b
+lmg|Feng 82|Phoenix Tail|burn4x3|l
+lmg|PKP Pecheneg|Forced Draft|ramp10x.04|s
+lmg|TAQ Eradicator|Clean Slate|fin55x1.35|c
+lmg|TAQ Evolvere|Metamorphosis|spin.6x1.6|b
+lmg|IWI Negev NG7|Negev Flood|feed15|r
+lmg|RPD|Jungle Rain|fan5v|c
+lmg|M60|Pig Roast|burn6x2|h
+lmg|CETME Ameli|Matador|slid1.25|w
+lmg|PKM|Kalinka|nth10x3|l
+lmg|Rheinmetall MG5|Ruhr Pressure|heat+ramp6x.05|s
+lmg|MG 34|Dual Trigger|open1.8x1.5|a
+lmg|FN Minimi / M249|Saw Teeth|nth3x1.5|b
+lmg|FiNN LMG|Midsummer|full1.35|a
+lmg|RAAL MG|Three Three Eight|stun.22|l
+lmg|Sokol 545|Falcon's Cadence|burst5|s
+lmg|XMG|Rolling Thunder|spin.45x1|c
+lmg|QBZ-97 LSW|Silk Road|rev1.35|l
+lmg|HK MG36 (MWIII)|Drumline|nth8x2.4|r
+lmg|Kastov LSW|Winter Coat|slow.6|s
+lmg|Steyr AUG HBAR|Danube Waltz|nth3x1.55|a
+lmg|FightLite MCR|Belt or Braces|twin+last20x1.2|h
+lmg|RPK|Bearded Uncle|last10x1.4|r
+lmg|RAPP H|Free Verse|fan2h|f
+lmg|Stoner 63|Commando Suite|slid1.2|w
+lmg|L86A2|Long Queue|still1.3|l
+lmg|HK MG36 (MW19)|Beta Test|spin.65x.8|b
+lmg|MG3 KWS|Bone Saw|ramp12x.03|f
+lmg|M1918A2 BAR|Walking Fire|slid1.18+nth5x1.6|h
+lmg|RPK-16|Siberian Tempo|arc4x.3|q
+lmg|RPK-12|Dozen Roses|nth12x3.2|a
+lmg|KORD-R|Wall Cutter|pierce1|l
+lmg|HK MG4|Fourth Estate|pop1x10|f
+lmg|KAC ChainSAW|Chain Letter|arc3x.35|c
+lmg|MG80|Eighty Proof|burn5x3|b
+lmg|LSV M-04|Beach Buggy|slid1.3|a
+lmg|M27 IAR|Semper Slow|open1.5x1.5|q
+lmg|M60E6|Piglet|last20x1.25|w
+lmg|FN HAMR|Heat Adaptive|heat+last8x1.3|s
+lmg|RPK-74|Thin Air|pierce.55|r
+lmg|FALO 50.41|Heavy Sleeper|open2.6x1.9|h
+lmg|MG 42|Linoleum|spin.8x.5|f
+lmg|M249 STANAG|Spoon Fed|burst6|r
+lmg|MCR STANAG|Short Belt|full1.3|w
+mk|Mosin–Nagant|Three Line Rifle|pierce.7|l
+mk|Oris 8.6|Clockmaker|nth2x1.3|q
+mk|Dragunov|Winter Palace|still1.15|l
+mk|Marlin Model 336|Cattle Drive|feed2|a
+mk|Mauser Kar98k|Gewehrmeister|open3x1.25|s
+mk|Remington 700|Varmint Clause|fin70x1.5|a
+mk|MAR-9|Subsonic Sermon|slow.8|q
+mk|Warden 308|Night Watch|open2x1.35|s
+mk|KRS-7.62|Kremlin Star|fan4v|c
+mk|Swordfish A1|Bill of Lading|burst3|f
+mk|SWAT 5.56|Stand Off|full1.3|l
+mk|KAC SR-25 (BO6)|Armorer's Pet|ramp3x.14|s
+mk|ACR DMR|Adaptive Focus|still1.2|a
+mk|DM56|Double Tap Dance|nth2x1.35|f
+mk|CZ BREN 2 DMR|Moravian Glass|split22x3|l
+mk|SIG Sauer 716|Patrol Log|last5x1.4|r
+mk|SA-B 50|Buffalo Jump|stun.5|h
+mk|TAQ-M|Mile High|rev1.4|l
+mk|KAC SR-25 (MWII)|Twenty Five Alive|fin60x1.35|b
+mk|Mk 14 EBR|Enhanced Battle Cry|pop1.4x20|h
+mk|MK2 Carbine|Frontier Justice|ramp3x.12|r
+mk|SKS|Ten Round Romance|last3x1.6|a
+mk|M34 Novaline|Supernova|stick.9x1.8x26|h
+mk|M8A1|Eighth Note|burst4|s
+mk|AEK-971|Balanced Diet|burst3+pierce.5|s
+mk|Type 63|Sixty Three Steps|nth3x1.5|b
+mk|M16A1|Black Rifle Blues|full1.35|w
+mk|Steyr AUG A1|Green Glass|open1.2x1.35|w
+mk|M14|Walnut Sermon|echo.3x.35|l
+mk|HK G11|Space Magic|burst3+ramp2x.1|f
+mk|MK12 SPR|Purple Heart|fin50x1.5|q
+mk|FN Mk 20 SSR|Tall Order|rev1.35|b
+mk|Q Mini Fix|Fold Flat|slid1.2|w
+mk|QBU-88|Bamboo Curtain|cloak1.4|q
+mk|SVU|Backwards Bear|echo.25x.4|c
+mk|Ruger 10-22|Tin Can Alley|rico2x.9|r
+mk|M110A1 CSASS|Compact Disc|nth4x1.7|a
+mk|Walther WA2000|Museum Piece|open3x1.2|l
+mk|FT300|Single File|pierce.95|h
+mk|M28 GDMR|Designated Driver|ramp4x.08|b
+mk|PL8|Licence Plate|nth8x2.4|r
+mk|VSS Vintorez|Thread Cutter|slow.6+fin45x1.3|q
+mk|M21|Paddy Field|cloak1.6|q
+mk|Obrez|Sawn Logic|burn8x3|c
+mk|Mosin AA9130|Ace of Aces|full1.15|l
+mk|SKS-M|Modern Romance|last9x1.3|b
+sn|Signal .50|Semaphore|stun.5|h
+sn|XR-3 Ion|Railyard|pierce1|f
+sn|CheyTac M200|Intervention|rev1.15|l
+sn|GM6 Lynx|Lynx Eye|open2x1.2|a
+sn|Barrett M82|Light Fifty|pop1.6x30|h
+sn|ZRG 20mm|Twenty Mil Hammer|stick1x2.4x60|h
+sn|HDR|Horizon Line|rev1.1|l
+sn|Barrett XM109|Payload|pop2x36|s
+sn|KG-7 Vulcan|Forge Hammer|burn9x4|h
+sn|VS Recon|Scout's Honour|slid1.2|w
+sn|Hawker HX|Falconer|full1.15|a
+sn|Strider 300|Seven League Boots|feed3|w
+sn|LW3A1 Frostline|Black Ice|slow1.8|s
+sn|Longbow|Yew Wood|open1.6x1.3|l
+sn|AI AX50 (MWIII)|Splitting Axe|split40x3|l
+sn|MORS|One and Done|full1.25|h
+sn|Barrett MRAD|Caliber Swap|wild|l
+sn|AI AX50 (MWII)|Tree Feller|fin90x1.4|s
+sn|FJX Imperium|Pax Romana|nth3x1.4|l
+sn|Carrack .300|Man-o'-War|echo.3x.4|b
+sn|Remington 700|Pine Box|still1.15|q
+sn|LW3 - Tundra|White Out|cloak1.5|q
+sn|Karabiner 31|Straight Pull|ramp3x.1|a
+sn|AI AX50 (MW19)|Kingfisher|pierce.8|s
+sn|Shadow SK|Second Shadow|echo.2x.45|a
+sn|LR 7.62|Letter Home|open2.5x1.25|r
+sn|Dragunov (BO6)|Ballet Russe|slid1.3|a
+sn|Zastava M93|Black Arrow|stick.8x2x44|s
+sn|LA-B 330|Lab Result|arc4x.4|r
+sn|Victus XMR|Bush Pilot|slid1.25|w
+sn|Dragunov (MW19)|Volga Boatman|ramp4x.08|b
+sn|Mjolnir ASR|Hammerfall|arc5x.45|h
+sn|JG-90|Morning Calm|still1.2|q
+sn|AI AWM|Magnum Opus|full1.12|l
+sn|Serbu BFG-50|Garage Project|stick1.2x2.8x70|c
+sn|Sako TRG-42|Forty Below|slow1.5|l
+sn|PGM Hecate II|Three Faced Goddess|fan3v|h
+sn|FN Ballista|Siege Engine|nth4x1.5|r
+sn|DSR-50|Backseat Driver|echo.4x.3|s
+sn|VKS Vykhlop|Exhaust Note|slow1.2|q
+sn|AI AWS|Whisper Network|cloak1.2|q
+sn|SFG 50|Bricklayer|stun.6|c
+sn|R700 Chassis|Bare Bones|feed4|w
+hg|Sang 9mm|First Blood|full1.4|a
+hg|Velox 5.7|Speed Reading|ramp4x.1|f
+hg|IWI Uzi Pro|Small Change|fan2h|f
+hg|Glock 18|Runaway|spin.7x.4|b
+hg|Beretta 93R (BOCW)|Raffica|burst3|s
+hg|Škorpion vz. 61|Sting Operation|burn5x2|f
+hg|Beretta 93R (MW19)|Roman Candle|burst3+burn3x2|a
+hg|Makarov PM (MW19)|Dead Drop|open1.8x1.6|q
+hg|Astaroth .57|Hell's Accountant|nth6x2.2|h
+hg|Mojave .357|Dry Lake|still1.25|l
+hg|Jäger 45|Woodcock|stun.25|s
+hg|S&W Model 500|Bear Spray|slow1|h
+hg|Deagle (MWII)|Gilded Cage|pierce.8|h
+hg|Python (BOCW)|Constrictor|slow.7+ramp3x.1|s
+hg|Python (MW19)|Coil Spring|chg.2|l
+hg|Deagle (MW19)|Sun Disc|burn8x2|h
+hg|Krait P68|Venom Gland|burn4x3|a
+hg|PM-40 Anvil|Blacksmith|nth4x1.9|h
+hg|CODA 9|Final Movement|last8x1.4|f
+hg|Makarov PM (BO6)|Pocket Radio|echo.2x.4|q
+hg|GS45|Government Surplus|last4x1.5|r
+hg|Glock 21 (MWIII)|Fat Cat|feed5|b
+hg|RSh-12|Ambassador|stun.4|h
+hg|SIG Sauer P220|Swiss Army|wild|c
+hg|Glock 17|Seventeen Again|last5x1.6|r
+hg|FTAC Siege|Siege Mentality|ramp6x.06|b
+hg|TP-82|Cosmonaut|fan3o|c
+hg|Glock 21 (MW19)|Blackjack|nth7x2.3|s
+hg|Colt M1911A1|Centennial|full1.3|h
+hg|SIG Sauer P320|Modular Home|slid1.3|w
+hg|FN Five-seveN|Pin Cushion|pierce.7|l
+hg|USFA ZiP 22|Lost Cause|rico3x.95|w
+hg|AMT Automag III|Third Time Lucky|nth3x1.6|l
+hg|LAR Grizzly|Honey Pot|stick.7x1.4x22|h
+hg|GSh-18|Tula Express|slid1.25|f
+hg|MBA Gyrojet|Moon Shot|rev1.6|l
+hg|AF2011-A1|Twin Speak|arc3x.4|c
+hg|MP-412 REX|King's Gambit|fin50x1.5|a
+hg|Mateba 6 Unica|Low Bore|ramp3x.13|a
+hg|1858 New Army|Powder and Ball|burn6x3|c
+hg|Redhawk 44|Red Tail|rev1.35|l
+hg|Taurus Judge|Gavel|fan5x|c
+hg|Thunder 50|Pocket Artillery|full1.4+pop1.6x20|s
+hg|SASS 308|Bottled Lightning|full1.55+arc4x.4|l
+hg|MTs-569|Tula Roulette|wild|r

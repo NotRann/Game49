@@ -100,6 +100,7 @@ export function setting(att, eye) {
 }
 /* ---------- each sight of a build keeps its own mark ---------- the marks in the open (xret…) belong to the sight in use, those of the others rest in xrm: exps=horse,grn,hi,m,o8,on;rmr=… */
 export const MARKS = ['xret', 'xrc', 'xrb', 'xrz', 'xro', 'xri'];
+/* shown as new in the lists */ export const NEWOX = ['e512', 'xps', 'krs', 'naga', 'rfx', 'rfw', 'rfc', 'elo', 'elot', 'elos'];
 export const sightOf = (a) => (a.xopt ? a.xopt : a.popt != null ? 'p' + a.popt : a.opt != null ? 'o' + a.opt : 'f');
 const unpack = (t) => new Map(String(t || '').split(';').filter(Boolean).map((q) => q.split('=')).filter((q) => q.length === 2 && /^\w{1,8}$/.test(q[0]) && q[1].split(',').length === MARKS.length)), pack = (m) => [...m].map((q) => q.join('=')).join(';');
 /* a build after a change: when the sight is another one, the old marks are put away and those of the new sight taken out. Builds from before have no xrm; their marks go with the sight they were set on */
@@ -129,7 +130,7 @@ export const steps = (E) => E.flatMap((e, i) => (e.k === 'scope' && e.mags ? e.m
 export const startOf = (E, L) => { const e = E[0], m = e.mags ? e.mags[e.z0 || 0] : e.mag || 1, i = L.findIndex((q) => q[0] === 0 && Math.abs(q[1] - m) < 1e-6); return Math.max(0, i); };
 /* ---------- as slots of parts.js ---------- hid: not in the list of slots, set in the view of the marks; free: no level, costs nothing and does not count as a part */
 export const SLOTS = {
-  xopt: { n: 'ศูนย์เล็งพิเศษ', en: 'Optic', ex: 'opt', op: 1, p: Object.entries(OX).map(([k, o]) => [k, NAME(o), `${CATS[o.cat][0]} · ${(o.mags || [Math.max(o.eye[3], 1)]).slice().reverse().map((m) => m + '×').join(' / ')}${o.also ? ' / 1×' : ''} · ${o.t.replace(/^[\d.]+( ถึง [\d.]+| กับ [^ ]+)? เท่า ?/, '')}`, o.l, o.lv || 0]) },
+  xopt: { n: 'ศูนย์เล็ง', en: 'Optic', ex: 'opt', op: 1, p: Object.entries(OX).map(([k, o]) => [k, NAME(o), `${CATS[o.cat][0]} · ${(o.mags || [Math.max(o.eye[3], 1)]).slice().reverse().map((m) => m + '×').join(' / ')}${o.also ? ' / 1×' : ''} · ${o.t.replace(/^[\d.]+( ถึง [\d.]+| กับ [^ ]+)? เท่า ?/, '')}`, o.l, o.lv || 0]) },
   xmgn: { n: 'แว่นขยายพับข้าง', en: 'Flip Magnifier', op: 1, p: Object.entries(MG).map(([k, o]) => [k, o.n, o.t, o.l]) },
   xcnt: { n: 'ศูนย์เอียง 45°', en: 'Offset Sight', op: 1, p: Object.entries(CT).map(([k, o]) => [k, o.n, o.t, o.l]) },
   xret: { n: 'ลายศูนย์เล็ง', en: 'Reticle', op: 1, free: 1, p: Object.entries(RET).map(([k, r]) => [k, r[1], r[0], '']) },

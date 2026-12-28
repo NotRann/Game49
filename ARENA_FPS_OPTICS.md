@@ -95,3 +95,7 @@ A mark that does not go with the sight is still shown, greyed out, with the reas
 - Pistols do not get the new sights; they keep the pistol sight slot.
 - The factory red dot of the older shared sights is drawn a little smaller than a red dot you set yourself.
 - Nobody has tried any of this on a real phone or in Safari, and no frame rate was measured.
+
+## Version 4.10
+
+The two sight slots are shown as one, in the workshop and in the match. New sights stand first, marked "New". Saved builds still hold `opt` or `xopt` as before; choosing one takes the other off.

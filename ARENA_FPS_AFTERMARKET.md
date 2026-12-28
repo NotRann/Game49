@@ -92,3 +92,17 @@ All in an emulated Chromium without a graphics card, with a stepped clock. No re
 | The 12 comparison scenes at low, high and extreme, before and after | same world, same light; only the gun is drawn finer |
 
 Pictures of all guns, and of about a hundred gun and kit pairs, were looked at. Two faults were found that way and put right: a charge cell that showed loose cartridges, and the double magazine on the Bizon, which no longer gets that kit.
+
+## Version 4.10: a kit for every gun
+
+383 guns have one more kit that fits nothing else. It stands first in the list, marked "Only for this gun". 38 guns have none: PCM's fictional guns and the ones that already work in a way of their own (XM325, Crossbow, Akita Akimbo, Coilgun and the like).
+
+- The ideas (name, trick, feel) are written by hand, one line a gun: `arsenal/tools/data/signature_ideas.txt`. `arsenal/tools/signature_make.sh` turns them into `arsenal/src/signature_data.js`; do not edit that file.
+- `arsenal/src/signature.js` reads the tricks and writes what the screen says. `arsenal/src/arena/kitfire.js` plays them.
+- No two kits share the same trick and feel, and no two share the same set of drawn parts.
+- Damage is worked out by the generator so that the time to a kill stays near the gun's own. That is a model, not play: nobody has tuned it in matches yet.
+- Checks: `arsenal/tools/arena_aftermarket_check.sh`, `frontend/tests/arena_signature_test.py`.
+
+## Version 4.10: ammunition you can see
+
+`arsenal/src/ammo_look.js` is the one table for what every kind of round looks like: case, bullet, paint, shell hull, band on the magazine. Clear magazines, belts, shell tubes, shell carriers, empties and the sample rounds beside the gun all read it. The two ammunition slots are shown as one; saved builds are unchanged. The special round of a kind that stands in both lists is shown once (REALISM LEGACY still lists all of the shared ones). Test: `frontend/tests/arena_rounds_test.py`.
