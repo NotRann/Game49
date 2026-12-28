@@ -1,10 +1,11 @@
-/* lifts.js — the lifts that four arenas have in their outer wall, one for each side, behind the place where the squad begins. The shaft is outside the arena: it takes no room from anybody. Its doors are part of the wall for everything that walks, shoots and looks for a way; only the pictures before the match (lift.js) open them.
+/* lifts.js — the lifts that five arenas have in their outer wall, one for each side, behind the place where the squad begins. The shaft is outside the arena: it takes no room from anybody. Its doors are part of the wall for everything that walks, shoots and looks for a way; only the pictures before the match (lift.js) open them.
    z, y: where along the wall and how high its sill is · w, d, h: the car inside, metres · dw, dh: the doors · edge: distance of the wall from the middle, where it is not half the size of the arena · tower: there is no wall yet, a shaft of its own is built
    Universe: PCM_REALISM_ARENA. */
 export const LIFTS = {
   roofs: { z: 5, y: 0, w: 3.2, d: 3.6, h: 2.6, dw: 2.2, dh: 2.3, edge: 26, tower: 1, n: 'ลิฟต์บริการตึกสูง', en: 'HIGH-RISE SERVICE ELEVATOR', at: 'ROOF ACCESS', from: 31, to: 'R' },
   lab: { z: -4, y: 3.6, w: 3.2, d: 3.8, h: 2.55, dw: 2.2, dh: 2.3, n: 'ลิฟต์นิรภัยศูนย์วิจัย', en: 'SECURE RESEARCH ELEVATOR', at: 'LEVEL 2 · RESTRICTED', from: -4, to: '2' },
   ward: { z: 0, y: 0, w: 2.9, d: 4.2, h: 2.5, dw: 2, dh: 2.25, n: 'ลิฟต์ขนเตียงของหอผู้ป่วย', en: 'WARD SERVICE ELEVATOR', at: 'WARD 49', from: 4, to: 'G', down: 1 },
+  /* NEXUS: down from the surface into the base */ blacksite: { z: 10, y: 0, w: 3.6, d: 4.4, h: 2.7, dw: 2.4, dh: 2.35, n: 'แท่นลำเลียงลงฐานใต้ดิน', en: 'TRANSIT PLATFORM', at: 'BLACKSITE 09 · ACCESS', from: 0, to: 'B9', down: 1 },
   bunker: { z: -6, y: 0, w: 3.8, d: 4.6, h: 2.8, dw: 2.8, dh: 2.45, n: 'ลิฟต์ขนของใต้ดิน', en: 'UNDERGROUND FREIGHT ELEVATOR', at: 'SUBLEVEL 7', from: 0, to: 'S7', down: 1 }
 };
 /* what is left of a box when a block of space is taken out of it */

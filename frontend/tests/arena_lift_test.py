@@ -1,4 +1,4 @@
-"""The four lifts, each map by itself. python3 frontend/tests/arena_lift_test.py URL"""
+"""The five lifts, each map by itself. python3 frontend/tests/arena_lift_test.py URL"""
 import os,sys,json
 _d=os.path.dirname(os.path.abspath(__file__));F=os.path.join(_d,'arena_train_test.py');s=open(F).read()
 exec(s[s.index('import sys'):s.index("    OPEN=")].replace('__file__','F')+'''
@@ -8,7 +8,7 @@ exec(s[s.index('import sys'):s.index("    OPEN=")].replace('__file__','F')+'''
         if(t<X.doors&&S.some(b=>!D.lift.inside([b.x,b.y,b.z])))R.early++;for(const [j,b] of D.body.entries())if(b.ges===1&&t>X.ready-.2)R.ready[j]=1;for(const id of ids){const b=G(id);if(!R.out.includes(id)&&!D.lift.inside([b.x,b.y,b.z]))R.out.push(id)}}
       A.film(null);const F=A.figures;R.t=t;R.end=Math.max(...D.put.map((b,i)=>{const p=M.P.find(q=>q.i===(ids[i]));return Math.hypot(b.x-p.x,b.z-p.z)+Math.abs(b.y-p.y)}));R.guns=JSON.stringify(G0)===JSON.stringify(M.P.map(p=>p.gun));R.same=am===JSON.stringify(A.bag());R.order=X.each.map(e=>e[0]);R.leadT=X.leader;R.lead=ids.find(i=>!X.each.some(e=>e[0]===i));
       for(let i=0;i<130;i++)A.step(1/30);R.ling=A.lingers;R.solid1=!M.w.free(L.x,L.z,L.y+.1,.3,1.7);R.play=[];const p0=M.P.map(p=>[p.x,p.z]);M.cd=0;for(let i=0;i<150;i++)A.step(1/30);R.moved=M.P.slice(1).filter((p,i)=>Math.hypot(p.x-p0[i+1][0],p.z-p0[i+1][1])>1).length;R.bots=M.P.length-1;R.shaft=M.P.filter(p=>{const c=Math.cos(L.yaw),s=Math.sin(L.yaw),u=(p.x-L.x)*c+(p.z-L.z)*s;return u<-.1&&Math.abs(-(p.x-L.x)*s+(p.z-L.z)*c)<3}).length;R.vis=F.every((f,i)=>!i||!f||f.gun.visible);return R}"""
-    for m in ['roofs','lab','ward','bunker']:
+    for m in ['roofs','lab','ward','bunker','blacksite']:
         pg=go(480,270,False);r=pg.evaluate(RUN,[m,9,'tdm',0]);N=m.upper();print('   ',N,{k:r.get(k) for k in('T','n','min','caught','out','moved','bots')},flush=True)
         ck(f'{N}: comes by lift, the squad stands together in the car',r['way']=='lift' and r['k']==m and r['in0'] and r['n']==5,[r['way'],r['n']])
         ck(f'{N}: empty hands at first; everybody gets his own weapon, one after the other, the leader last',r['bare0'] and len(r['caught'])==r['n'] and len(set(r['caught'].values()))==r['n'] and max(r['caught'],key=r['caught'].get)==str(r['lead']),r['caught'])
