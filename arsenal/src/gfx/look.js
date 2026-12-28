@@ -36,6 +36,7 @@ const L = {
   boulevard: { wear: .4, dirt: '3a362e', dir: [-.6, .46, .5], haze: .008, hazeH: 10, cloud: .7, wet: .35, pud: .7, stone: 'c9bfa6', grade: { lift: [.008, .008, .008], gain: [1.04, 1, .94], sat: 1.04, con: .14 } },
   nexsea: { wear: .05, dirt: '3a4a4e', dir: [.42, .74, .36], haze: .0012, hazeH: 6, cloud: .3, shaft: 1.2, ex: 1.12, nex: 4.6, grade: { lift: [0, .004, .008], gain: [.99, 1.005, 1.02], sat: .98, con: .14 } },
   nexfarm: { wear: .06, dirt: '3f4238', dir: [.6, .5, .34], haze: .0016, hazeH: 6, cloud: .25, shaft: 1.4, ex: 1.12, nex: 4.6, grade: { lift: [.004, .004, .002], gain: [1.02, 1.005, .97], sat: 1, con: .14 } },
+  express: { wear: .02, dirt: '3a3c3a', dir: [.35, .62, .7], haze: .0012, hazeH: 8, cloud: .35, shaft: 1, ex: 1.1, nex: 4.4, grade: { lift: [.002, .003, .006], gain: [1.01, 1, .99], sat: 1, con: .15 } },
   nextown: { wear: .06, dirt: '30383c', dir: [.5, .7, .4], haze: .0014, hazeH: 6, cloud: .3, shaft: 1.4, ex: 1.15, nex: 4.6, grade: { lift: [.002, .004, .008], gain: [1, 1, 1.01], sat: 1, con: .16 } },
   nexus: { wear: .3, dirt: '2c3236', dir: [.32, .82, .46], haze: .01, hazeH: 8, cloud: .35, shaft: 1.7, ex: 1.35, nex: 5, grade: { lift: [.002, .006, .009], gain: [.99, 1, 1.02], sat: .9, con: .15 } },
   calder: { wear: .8, dirt: '1c1f22', dark: 1, hemC: ['8a9ab4', '4a4a50'], dir: [-.5, .66, .56], fk: 'asphalt', haze: .008, hazeH: 8, ex: 1.9, nex: 4.4, wet: .8, pud: 1.2, cloud: .6, skyK: .5, wx: ['rain', .8], grade: { lift: [.002, .006, .012], gain: [.98, 1, 1.04], sat: .92, con: .16 } },
