@@ -1,7 +1,7 @@
 """The installation at work (base_state.js, base_view.js) and the operations network (nexus_hud.js) on NEXUS maps. arena_base_test.py [http://localhost:8797]"""
 import sys;U0=sys.argv[1:];s=open(__file__.replace('arena_base_test','arena_load_test')).read();exec(s[:s.index("OVER=")])
 JS="""()=>{const G=window.GG9=afST().G,A=G.A,M=A.M,me=A.me;window.requestAnimationFrame=()=>0;M.cd=0;M.think=()=>{};me.prot=1e9;window.run=(n)=>{for(let i=0;i<n;i++){A.step(1/60);if(i%3==0)PCM.arenafps._paint(.05)}};run(40)}"""
-MAPS=['blacksite']
+MAPS=['blacksite','skyhook','tidecore','linezero','swarmworks','atoll','terrace61']
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg=go(b,1280,720);pg.evaluate("afST().opt.q='mid'")

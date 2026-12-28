@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.29)
+# REALISM operations archive (v4.23)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -364,6 +364,23 @@ Blacksite 09 has not answered for forty minutes. The roof over its hall stands o
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 SECOND DIG | `blacksite` | 2061-03-09 1015 | UTC+8 | KUALA SELANGOR, MALAYSIA (3°20′N 101°15′E) | Control the excavation hall and the roofs of both old houses |
+
+### OP-350 OPEN CIRCUIT
+
+Six places on the NEXUS plan are attacked within three weeks. All of them still run, because nobody knows how to stop one without the others.
+
+- **WESTERN COALITION:** The Western Coalition has to keep all six running. Millions live on what these places make and do not know that they exist.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate wants to blow up nothing. It only wants all of them to stop on the same night.
+- **If it fails:** If three are lost, the rest of the network shuts itself down to be safe.
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 SLACK WATER | `tidecore` | 2061-04-02 1120 | UTC+0 | STROMNESS, UNITED KINGDOM (58°58′N 3°18′W) | Hold the turbine pool and both control rooms |
+| 02 NO SERVICE | `linezero` | 2061-04-05 1440 | UTC+9 | NAGOYA, JAPAN (35°10′N 136°53′E) | Take both platforms before the trains leave |
+| 03 NIGHT SHIFT | `swarmworks` | 2061-04-09 0915 | UTC+2 | TAMPERE, FINLAND (61°30′N 23°47′E) | Close the launch ring and both launch towers |
+| 04 HARVEST | `terrace61` | 2061-04-13 1705 | UTC+8 | SINGAPORE, SINGAPORE (1°21′N 103°49′E) | Hold the garden square and the streets in the air |
+| 05 COOLANT | `atoll` | 2061-04-17 1330 | UTC+5 | ADDU ATOLL, MALDIVES (0°38′S 73°06′E) | Keep the reactor pool and both dock houses |
+| 06 LAST METRE | `skyhook` | 2061-04-21 1210 | UTC+0 | SÃO TOMÉ, SÃO TOMÉ AND PRÍNCIPE (0°01′N 6°31′E) | Take the anchor deck before the last climber goes up |
 
 ### TR-049 OPEN GATE
 

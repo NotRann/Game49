@@ -127,3 +127,24 @@ Costly parts to watch: the minimap (36 pictures a second), full-screen passes, s
 BLACKSITE 09 needs about 60 draw calls more than its neighbours, mostly armour and the platform doors; it is near Times Square, which is the heaviest so far. Rules cost 0.058 ms a step (site09 0.088).
 
 Untouched throughout: weapons, Gunsmith, movement, damage, match rules, every other map.
+
+**Stage 8, weapons (v4.33).** Sixteen guns of the NEXUS programme (`fiction_data.js` batch 4, models in `fiction_models4.js`), only on maps of the era: `era: 'nexus'` on the entry, asked in one place (`banned` in `arena_kit.js`) for lists, saved choices and computer players. Seven change their shape. How that is written, so an eighth needs no code: `trf` in the model (which parts travel where), `change` (seconds), and `hyb` in `fiction.js` (what the second mode does: `as`, `use`, `steps`, `hd` handling, `own` store, `fly`). While the parts travel there is no shot and no second change; the shape stays through a reload and a change of weapon. KX-40 Breacher has a store of its own, two grenades a life, and nothing refills it but a new life. Cold and electric guns do ordinary damage; nothing slows or stuns. Every second shape has a sound of its own.
+
+| gun | class | what it changes into |
+|---|---|---|
+| VXR-12 Manticore | submachine gun | shotgun (4 rounds a shot) |
+| ARX-9 Splinter | rifle | precision, single shots |
+| Helix Paradox | battle rifle | one charged heavy shot (5 parts of the cell) |
+| KX-40 Breacher | rifle | grenade tube |
+| Raven Shift | rifle | short |
+| Nova-12 Afterburn | shotgun | one joined bolt |
+| Horizon-40 Vector | submachine gun | steady bursts |
+| Astral-7 Nightfall, Vantage-88 Longsight, Orbit-5 Swarm, Cryox-3 Frostline, Volt-22 Arc, Phantom-6 Echo, Titan-90 Anvil, Sable-4 Wraith, Omega-9 Singularity | | one shape |
+
+Test: `frontend/tests/arena_nxw_test.py`.
+
+**Stage 9, places (v4.34).** Six maps in `maps21.js`: SKYHOOK and TIDE CORE (small), LINE ZERO and SWARMWORKS (medium), ATOLL 9 and TERRACE 61 (large). SKYHOOK, SWARMWORKS and TERRACE 61 have thruster packs, TIDE CORE and ATOLL 9 deep water. Operation OP-350 OPEN CIRCUIT, April 2061 (a proposal like OP-349).
+
+What breaks: doors, panes, weak walls, crates and barrels as on other maps, and on each map something big that comes down (`fall` in `pieces.js`): shoot its legs or its coils, it creaks for 1.1 s, drops, and lies there as cover. It hurts and never kills. Check: `node arsenal/tools/arena_falls_check.mjs`.
+
+No stair beside a door: `node arsenal/tools/arena_stairs_check.mjs`. Doors of older maps that stood beside one were moved, made a window or closed (`doorshift.js`).

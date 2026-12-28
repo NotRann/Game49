@@ -13,7 +13,7 @@
    change  seconds the parts travel. No shot, no second change until they have arrived */
 export const MECH = {
   /* the NEXUS programme */
-  'smg|VXR-12 Manticore': { hyb: { mode: 'shell', as: 'semi', use: 4, pel: 9, pat: .055, rpm: 95, steps: [[6, 16, 1], [11, 11, 1], [17, 5, 1], [1e9, 1.5, 1]], hd: [1.12, 1, 1.9] }, change: .75, flip: 1, tf: 1.07 },
+  'smg|VXR-12 Manticore': { hyb: { mode: 'shell', as: 'semi', use: 4, pel: 9, pat: .055, rpm: 95, steps: [[4, 17, 1], [8, 14, 1], [11, 10, 1], [17, 5, 1], [1e9, 1.5, 1]], hd: [1.12, 1, 1.9] }, change: .75, flip: 1, tf: 1.07 },
   'ar|ARX-9 Splinter': { hyb: { mode: 'prec', as: 'semi', use: 1, rpm: 300, steps: [[40, 52, 1], [70, 44, 1], [1e9, 36, 1]], hd: [1.18, 1.4, 1.25] }, change: .8, tf: 1.05 },
   'br|Helix Paradox': { hyb: { mode: 'heavy', as: 'semi', use: 5, chg: .42, rpm: 100, steps: [[40, 88, 1], [70, 70, 1], [1e9, 52, 1]], hd: [1.1, 1.2, 2] }, change: .7, col: 0x9fd8ff, tf: 1.04 },
   'ar|KX-40 Breacher': { hyb: { mode: 'tube', as: 'semi', use: 0, own: 2, fly: { k: 'g40', v: 46, g: 9.8, r: 4.4, dmg: 150, arm: 6, hit: 1, rings: [[.4, 1], [.7, .55], [1, .25]] }, rpm: 60, steps: [[1e9, 1, 1]], hd: [1.1, 1, 2.2] }, change: .85, tf: 1.05 },

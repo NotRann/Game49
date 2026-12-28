@@ -1,7 +1,7 @@
 """The nine arenas around the world (maps16.js, maps17.js) and ORBITAL in the real page: they open, are drawn, are fought in; screens change and go dark with the power; suits, visor, sun and the war below. arena_regions_test.py [http://localhost:8797]"""
 import sys,re,os
 s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_load_test.py')).read();exec(s[:s.index("OVER=")]);n=bad=0
-NEW='sandhouse tulou icebound ashfall whiteout rotunda crosstown timessquare piccadilly cinder etoile calder vesper vesperx laurels archive blacksite'.split()
+NEW='sandhouse tulou icebound ashfall whiteout rotunda crosstown timessquare piccadilly cinder etoile calder vesper vesperx laurels archive blacksite skyhook tidecore linezero swarmworks atoll terrace61'.split()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=go(b,960,540);pg.evaluate("afST().opt.q='low'")
     r=pg.evaluate("async()=>{const o=[];for(const k of %s)for(const s of ['','_night'])if(!(await fetch('img/map/arena/'+k+s+'.jpg')).ok)o.push(k+s);return o}"%NEW);ck('pictures by day and night',not r,r)
