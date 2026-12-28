@@ -23,7 +23,7 @@ const L = {
   cargo: { wear: 0.9, hemC: ['b0b2c2', '6c6158'], dir: [-.8, .3, .4], haze: .012, hazeH: 5, cloud: .6, wet: .35, pud: .9, grade: { lift: [.014, .008, .022], gain: [1.02, 1, .97], sat: .86, con: .16 } },
   metro: { wear: .7, wet: .3, dirt: '34362f', ex: 1.3, haze: .004, grade: { lift: [.004, .01, .012], gain: [1.02, 1, .96], sat: .97, con: .14 } },
   waterworks: { wear: .6, wet: .12, pud: .5, dir: [-.5, .62, .4], haze: .006, hazeH: 6, cloud: .4, grade: { lift: [.004, .01, .012], gain: [1.02, 1.01, .97], sat: 1, con: .13 } },
-  resort: { wear: .2, dir: [.42, .74, .36], haze: .004, hazeH: 8, cloud: .22, grade: { lift: [.004, .008, .012], gain: [1.04, 1.01, .95], sat: 1.08, con: .1 } },
+  resort: { wear: .2, ex: .9, dir: [.42, .74, .36], haze: .004, hazeH: 8, cloud: .22, grade: { lift: [.004, .008, .012], gain: [1.04, 1.01, .95], sat: 1.08, con: .1 } },
   subsea: { wear: .35, wet: .2, ex: 1.3, haze: .005, grade: { lift: [.002, .012, .02], gain: [.95, 1.01, 1.05], sat: 1, con: .13 } },
   floodtown: { wear: .85, wet: .35, pud: .6, dirt: '3a3a2c', dir: [-.46, .6, .5], haze: .007, hazeH: 8, cloud: .8, grade: { lift: [.008, .012, .01], gain: [1.03, 1.01, .94], sat: .97, con: .12 } },
   lowtide: { wear: .9, wet: .35, ex: 1.32, dir: [.34, .86, .28], haze: .0035, hazeH: 14, cloud: .85, grade: { lift: [.004, .014, .014], gain: [.98, 1.01, 1], sat: .94, con: .1 } },

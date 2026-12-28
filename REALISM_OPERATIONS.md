@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.14)
+# REALISM operations archive (v4.16)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -168,6 +168,16 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 02 THIRD BELL | `B:apt` | 2026-12-20 0530 | UTC+1 | BRUSSELS, BELGIUM (50°51′N 4°21′E) | Enter the flat before dawn |
 | 03 NIGHT CLEANER | `B:ofc` | 2026-12-21 0215 | UTC+1 | LIÈGE, BELGIUM (50°38′N 5°34′E) | Search the office while it stands empty |
 | 04 SPARE KEY | `B:hse` | 2026-12-22 2305 | UTC+1 | LEIDEN, NETHERLANDS (52°10′N 4°29′E) | The last house on the list |
+
+### OP-276 TIDE TABLE
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 LAST TRAIN | `floodline` | 2026-12-20 1115 | UTC+1 | HAMBURG, GERMANY (53°33′N 9°59′E) | Search the sunken train before the other side does |
+| 02 FOUR BASINS | `pressure` | 2026-12-22 0930 | UTC+1 | GOTHENBURG, SWEDEN (57°43′N 11°58′E) | Keep the pumps running for the city |
+| 03 LATE CHECK-IN | `undertow` | 2026-12-24 1420 | UTC+0 | LAGOS, PORTUGAL (37°06′N 8°40′W) | Find the one guest who has not left the resort |
+| 04 OPEN CHANNEL | `deepsignal` | 2026-12-27 0805 | UTC+1 | BERGEN, NORWAY (60°23′N 5°19′E) | Find out who has tapped the sea cable |
+| 05 SECOND FLOOR | `highwater` | 2026-12-29 1540 | UTC+7 | NAKHON SI THAMMARAT, THAILAND (8°26′N 99°58′E) | Reach the last address before the water falls |
 
 ### TR-049 OPEN GATE
 
