@@ -4,6 +4,7 @@ export const CTRL = { scout: 'ctrl', boomc: 'rctx', mule: 'case', bombk: 'pad', 
 /* seconds. up: out of the pocket · boot: the screen starts and looks for the machine · lean: toward the glass · out: away again */
 export const LINK = { up: .3, boot: .26, lean: .19, out: .36 };
 /* x: { M, me, hands: { kind(), up(k, y, sec) → bool, near(on, sec), down(sec), drop(soft) }, tell(what, extra) } */
+/* NEXUS steers everything from the wrist */ export const ctrlOf = (k, nx) => (nx ? 'nxt' : CTRL[k] || 'ctrl');
 export function createRemote(x) {
   const { me } = x; let r = null; const go = (ph) => { r.ph = ph; r.t = 0; };
   return {
@@ -11,7 +12,7 @@ export function createRemote(x) {
     /* fire or aim on the way back: at once */ cut() { if (r && r.ph === 'down') { x.hands.drop(true); r = null; } },
     /* what the match said about the end: shot down, disturbed, he has let go */ hear(e) { if (r && e.k === 'skctl' && e.i === 0 && e.off) r.why = e.died ? 'lost' : 'closed'; },
     step(dt) { const e = me.ctl;
-      if (!r) { if (!e) { me.feed = null; return; } r = { e, k: e.k, y: CTRL[e.k] || 'ctrl', ph: 'up', t: 0, why: '', dev: 1 }; me.feed = false; x.tell('link', { s: e.k }); if (x.hands.kind() === r.y) { x.hands.near(1, LINK.lean); go('in'); } else if (!x.hands.up(r.k, r.y, LINK.up)) { r.dev = 0; go('in'); } }
+      if (!r) { if (!e) { me.feed = null; return; } r = { e, k: e.k, y: ctrlOf(e.k, x.nx), ph: 'up', t: 0, why: '', dev: 1 }; me.feed = false; x.tell('link', { s: e.k }); if (x.hands.kind() === r.y) { x.hands.near(1, LINK.lean); go('in'); } else if (!x.hands.up(r.k, r.y, LINK.up)) { r.dev = 0; go('in'); } }
       r.t += dt; if (e && e !== r.e) { r.e = e; r.k = e.k; }
       if (!e) { if (r.ph !== 'down') { const seen = r.ph === 'on'; me.feed = null; if (me.dead > 0 || x.M.over || !r.dev) { x.hands.drop(false); x.tell('end', { why: me.dead > 0 ? 'dead' : r.why, s: r.k, seen }); r = null; return; } go('down'); x.hands.down(LINK.out); x.tell('end', { why: r.why || 'closed', s: r.k, seen }); } else if (r.t >= LINK.out || me.dead > 0) { x.hands.drop(me.dead <= 0); r = null; } return; }
       if (r.ph === 'up' && r.t >= LINK.up + LINK.boot) { x.hands.near(1, LINK.lean); go('in'); }
