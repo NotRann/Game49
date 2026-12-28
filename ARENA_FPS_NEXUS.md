@@ -72,6 +72,35 @@ Costly parts to watch: the minimap (36 pictures a second), full-screen passes, s
 - The field of view does not change.
 - Sounds: `nx.click`, `nx.tx`, `nx.ack`, `nx.visor`, `nx.sweep`, `nx.mark`, `nx.auth`, `nx.no`, `nx.link`, `nx.cut`, `nx.close`. All made in code.
 
+**Stage 7, a connected era (v4.32).**
+
+*Operations network* (`nexus_hud.js`, `net` and `hear`). At the right edge: what belongs to the own side and is running, how long it will, whether it still answers. Two lines above the rewards: news of the base, relays in place, own machines lost or finished. Of the enemy only that the net is jammed. When jamming begins the panels tear for 0.4 s; nothing is switched off, and reduced motion leaves it out.
+
+*The base at work* (`base_state.js`, `base_view.js`). One state for the whole place: normal, research, security, power, containment, emergency. Lamps, displays, shutters, carriers, arms, drones and sounds read it, so they cannot contradict each other. It follows the clock of the match, the same for everybody. The alarm (events) comes before everything, then a power cut, then the last 45 seconds. The places are found in the finished map with the rays of the rules, so new maps get them by themselves: displays and roller shutters on free walls, lamps, tool arms, carriers on rails, inspection drones, and aircraft over open ground. Nothing of it can be touched, stops a bullet, attacks or reports anybody; nothing hangs where a head could be (tested).
+
+*Ten rewards of the era* (`streaks3.js`; Grid Scan and Triad Lance are from v4.29). Costs were set beside the older reward with the nearest effect.
+
+| reward | role | eliminations / points | called by | lasts | how to stop it |
+|---|---|---|---|---|---|
+| Spectre Link | flown by hand, marks what its camera sees within 20 m, no weapon | 4 / 450 | headset, remote | 32 s | shoot it (130), EMP, Veil |
+| Veil Array | own side within 16 m is not reported or marked | 5 / 550 | set down | 25 s | shoot it (270), EMP, eyes |
+| Grid Scan | everybody once, held 4 s | 5 / 600 | headset | once | jamming, camouflage |
+| Ghostline | three drones watch three places, 14 m, clear view | 6 / 750 | headset | 24 s | shoot them (95 each), EMP |
+| Sentinel Node | shoots all round, 15 m, loads 0.85 s in sight first | 6 / 800 | set down | 45 s | cover while it loads, distance, EMP |
+| Breaker | small warhead flown through rooms | 6 / 750 | headset, remote | 9 s | shoot it (60), EMP |
+| Triad Lance | three rods, three places | 7 / 900 | visor, three marks | once | roof, leave the ring |
+| Orbital Lance | beam along 8 m, 2.8 s of warning | 8 / 1050 | visor | once | step aside, roof |
+| Overwatch | one exact shot at a time, 1.5 s of warning, a thread of light shows it | 10 / 1350 | headset | 30 s | roof, launcher, Skyguard |
+| Hammerfall | capsule from above that opens into a heavy gun, cannot move | 11 / 1550 | visor | 36 s | behind it, explosives, EMP |
+
+`era: 'nexus'` on the entry keeps them out everywhere else: choosing (`skFit`), replacing, packages, computer players, calling (`M.skCan`) and spending (`M.skUse`) all ask it, and a list from another map is replaced by allowed ones when a match starts. The 38 older rewards did not change.
+
+*Electronic warfare* is what already had rules, made visible: jamming, Veil, scans, relays, being tracked. Nothing new takes a display or a radar away.
+
+*Research programme.* **New with this version, a part of the NEXUS proposal:** PROJECT GHOSTLINE, VEIL, SENTINEL and HAMMERFALL, a materials laboratory, incidents 0419 and 0422, NET 09. They stand on the displays, and their results are the rewards of the same name. What happened in the incidents is left open on purpose.
+
+**Not done in this stage:** no blast doors on ways through (they would change routes), no robots on the floor (they would be in the way or need collision), no recorded announcements, no own arrival by air yet.
+
 ## Report
 
 **New files:** `arsenal/nexus_hud.js`, `arsenal/src/arena/maps20.js`, `arsenal/src/arena/nx_models.js`, `arsenal/src/arena/armor.js`, `frontend/tests/arena_nexus_test.py`, two pictures of the map.
@@ -82,7 +111,7 @@ Costly parts to watch: the minimap (36 pictures a second), full-screen passes, s
 
 - The announcer has no recorded lines for GRID SCAN, TRIAD LANCE and the containment alarm. They are written on the screen; the voice pack needs its speech model, which is not available here.
 - No online play exists, so synchronisation, late joining and disconnects cannot be built or tested. All decisions go through `sim.js`.
-- One map of the era. The door gunner keeps the old helicopter with new colours.
+- The door gunner keeps the old helicopter with new colours.
 - No door lockdown during the alarm: it would change ways, and that was not approved.
 - The future setting (OP-349, 2061) is a proposal until the owner agrees.
 - Tested in an emulated browser with a software renderer only. **Not on a real phone and not on a graphics card**, so there is no frame rate here.
