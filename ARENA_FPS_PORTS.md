@@ -1,0 +1,90 @@
+# Openings, bolts and handles
+
+What changed in version 4.11: every firearm that throws out empties has an opening that is really cut into it, a bolt that lies and moves behind it, and a handle that the hand takes hold of.
+
+## How it is built
+
+- `arsenal/src/ports.js` says which weapon has which kind of opening (`OF`, first line that fits) and how each kind is made (`FAM`): side, size, cut corners, cover, deflector, bolt, and where the case goes.
+- `opening()` in `arsenal/src/forge.js` clips the walls of the receiver or slide against the outline, lines the hole, and puts the bolt, the mouth of the barrel, the cover and, if the model had none, the handle in place. The dark plates that used to stand for an opening are taken away. Far from the eye (weapons of other players) a dark plate is still enough.
+- `arsenal/src/range.js` moves it: the bolt runs back by the length of the opening, the round is held by the bolt, a dust cover springs open the first time and stays open, only handles that are fixed to the bolt carrier run along while the gun fires.
+- The hand: thumb and first finger are solved onto the two sides of the handle itself, measured from the model, and the hand is where the handle is for as long as it holds on. Handles on the right are worked with the right hand while the left one carries the gun; all others with the left. Rifles with a bolt release still use the release after an empty magazine.
+- Kits that change the action change the opening: the shotgun upper gets a shell-sized one, Heavy Monster a large one, Overcharge fires no cases and closes it.
+
+## Limits
+
+- The families follow the general build of each real weapon. They are drawn from general knowledge, not measured from the guns.
+- Eleven belt guns really throw their cases straight down, but on the models the box hangs exactly there. Their cases leave low on the right, over the box.
+- Desert Eagle: its slide is open in the model already and was left as it was.
+- Seen in an emulated Chromium only, no real phone.
+
+Check: `python3 frontend/tests/gunsmith_handle_test.py` · table: `sh arsenal/tools/ports_table.sh`
+
+<!-- table -->
+
+437 firearms in the catalogue.
+
+### Openings
+
+| Family | Guns | Which |
+|---|---|---|
+| none | 59 | HK G11 (mk), Crossbow (mk), Striker-12 (sg), Citori 725 (MWII) (sg), Citori 725 (MW19) (sg), S&W Model 500 (hg), Python (BOCW) (hg), Python (MW19) (hg), RSh-12 (hg), TP-82 (hg), RPG-7 (ln), RPG-7 family (ln), Milkor MGL (ln), FGM-148 Javelin (ln), X9 Maverick (ar), Warden 308 (mk), Torque 35 (mk), XR-3 Ion (sn), MORS (sn), Astaroth .57 (hg), Mojave .357 (hg), CIGMA 2B (ln), Cigma 2 (ln), A.R.C. M1 (ln), AAROW 109 (ln), Stormender (ln), PILA (ln), Strela-P (ln), FT300 (mk), Coilgun (smg), Stevens DB (sg), Beretta DT11 (sg), MP-412 REX (hg), Mateba 6 Unica (hg), 1858 New Army (hg), Redhawk 44 (hg), Taurus Judge (hg), MTs-569 (hg), SASS 308 (hg), Thunder 50 (hg), M79 (ln), Hornbill KR6 (ar), Stormcell V (smg), Longwave X9 (sn), Ionfall C11 (ar), Gecko PD5 (smg), Lodestone G7 (br), Sunder L20 (lmg), Mekong H9 (lmg), Fathom G3 (mk), Arcspread E6 (sg), Sparrow P9 (hg), Lantern E2 (hg), Stubb 50 (hg), Tidewall W1 (ln), Switchyard G3 (ln), Swarm M6 (ln), Static M3 (smg), Undertow G1 (ln) |
+| ak | 33 | AN-94 (MW19) (ar), AN-94 (MWIII) (ar), IWI Galil ACE (ar), Galil ACE (ar), AK-105 (ar), AKS-74U (ar), AS Val (ar), AK-12K (ar), AK-74N (ar), AK-103 (ar), AK-47 (ar), RPK (lmg), Dragunov (mk), Dragunov (MW19) (sn), Dragunov (BO6) (sn), AEK-971 (mk), PU-21 (lmg), Sokol 545 (lmg), Kastov LSW (lmg), Longbow (sn), Type 88 (ar), RPK-16 (lmg), RPK-12 (lmg), AK-15 (ar), AK-19 (ar), RPK-74 (lmg), VSS Vintorez (mk), AK-104 (ar), Sleeper 47 (ar), Banyan BR8 (br), Estuary R4 (br), Shuttle K2 (ar), Taphan B7 (ar) |
+| bolt | 27 | Mosin–Nagant (mk), Mauser Kar98k (mk), Remington 700 (mk), Remington 700 (sn), Barrett MRAD (sn), Karabiner 31 (sn), Zastava M93 (sn), Oris 8.6 (mk), KG-7 Vulcan (sn), VS Recon (sn), Hawker HX (sn), Strider 300 (sn), LW3A1 Frostline (sn), LW3 - Tundra (sn), LR 7.62 (sn), LA-B 330 (sn), Victus XMR (sn), Q Mini Fix (mk), JG-90 (sn), AI AWM (sn), Sako TRG-42 (sn), FN Ballista (sn), Obrez (mk), AI AWS (sn), R700 Chassis (sn), Mosin AA9130 (mk), Kestrel LR1 (sn) |
+| pist | 27 | Glock 18 (hg), Beretta 93R (BOCW) (hg), Beretta 93R (MW19) (hg), Makarov PM (MW19) (hg), Makarov PM (BO6) (hg), Deagle (MWII) (hg), Deagle (MW19) (hg), Glock 21 (MWIII) (hg), Glock 21 (MW19) (hg), SIG Sauer P220 (hg), Glock 17 (hg), Colt M1911A1 (hg), SIG Sauer P320 (hg), Sang 9mm (hg), Velox 5.7 (hg), Jäger 45 (hg), Krait P68 (hg), PM-40 Anvil (hg), CODA 9 (hg), GS45 (hg), FN Five-seveN (hg), USFA ZiP 22 (hg), AMT Automag III (hg), LAR Grizzly (hg), GSh-18 (hg), MBA Gyrojet (hg), AF2011-A1 (hg) |
+| ar | 24 | M16A3 (ar), SIG MCX (BO7) (ar), SIG MCX (MWII) (ar), SIG MCX (MW19) (ar), M4A1 Block III (ar), AAC Honey Badger (ar), Colt Model 723 (ar), Colt M4A1 (ar), FightLite MCR (lmg), M16A1 (mk), Cronen Osprey (ar), Peacekeeper Mk1 (ar), M13C (ar), HK HK416 (ar), C8A3 (ar), M231 (ar), M27 IAR (lmg), HK M38A7 (ar), MCR STANAG (lmg), MK18 CQBR (ar), MK12 SPR (mk), M16A4 (ar), C7A2 (ar), SIG MCX Rattler (ar) |
+| bp | 23 | FAMAS Valorisé (ar), OTs-14 Groza (ar), QBZ-95 (ar), FAMAS F1 (ar), ShAK-12 (ar), IWI Tavor CTAR-21 (ar), FAMAS G2 FELIN (ar), TKB-022PM (ar), QBZ-97 (ar), HS Produkt VHS-K2 (ar), QBZ-97 LSW (lmg), TR-76 Geist (ar), Hyeon Burst (ar), BAL-27 (ar), Cronen Squall (br), XM325 (lmg), Swordfish A1 (mk), Carrack .300 (sn), QBU-88 (mk), SVU (mk), Walther WA2000 (mk), VHS-D2 (ar), Whisperline S4 (ar) |
+| shot | 18 | Mossberg 590M (sg), SPAS-12 (BOCW) (sg), SPAS-12 (MWIII) (sg), Mossberg 500 (sg), Remington 870 (sg), Mossberg 590 (sg), Remington 870 MCS (sg), Warlord (sg), Rezi 12 (sg), M10 Breacher (sg), Expedite 12 (sg), MX Guardian (sg), Echo 12 (sg), VLK Rogue (sg), KS-23M (sg), Serbu Super-Shorty (sg), Remington 870 DM (sg), Coupler 12 (sg) |
+| mod | 17 | Remington ACR (ar), FN SCAR-L (ar), B&T APC556 (ar), HK HK433 (ar), CZ 805 BREN A2 (ar), ACR .450 (br), ACR DMR (mk), DS20 Mirage (ar), Axion (ar), MXR-17 (ar), EGRT-17 (ar), VX Compact (ar), KRS-7.62 (mk), FN HAMR (lmg), Needlework S7 (mk), Monsoon A3 (ar), Twinrail H2 (ar) |
+| smg | 17 | Beretta PMX (smg), B&T APC45 (smg), B&T APC9 (smg), CZ EVO 3 (MWIII) (smg), CZ EVO 3 (MW19) (smg), CZ EVO 3 (smg), B&T MP9-N (smg), Dravec 45 (smg), Ryden 45K (smg), REV-46 (smg), Sturmwolf 45 (smg), KSP 45 (smg), ISO Nightshade (smg), ISO 9mm (smg), SMX-9 (smg), Tuktuk 9R (smg), Mantis S2 (smg) |
+| boltL | 14 | CheyTac M200 (sn), AI AX50 (MWIII) (sn), AI AX50 (MWII) (sn), AI AX50 (MW19) (sn), SA-B 50 (mk), ZRG 20mm (sn), HDR (sn), FJX Imperium (sn), Serbu BFG-50 (sn), PGM Hecate II (sn), DSR-50 (sn), VKS Vykhlop (sn), SFG 50 (sn), Signalman 12 (sn) |
+| modL | 12 | FN SCAR-H (ar), FN SCAR-H (br), CZ BREN 2 BR (br), Beretta ARX200 (br), CZ BREN 2 DMR (mk), Patriot XMR (br), DM56 (mk), TAQ-M (mk), Shadow SK (sn), FN Mk 20 SSR (mk), Heron DM4 (mk), Relay L5 (sn) |
+| ar10 | 12 | SIG MCX-SPEAR (br), HCAR (br), KAC SR-25 (BO6) (mk), KAC SR-25 (MWII) (mk), SIG Sauer 716 (mk), MK35 ISR (ar), FTAC Recon (br), MAR-9 (mk), M110A1 CSASS (mk), Mjolnir ASR (sn), C25 (ar), M28 GDMR (mk) |
+| uzi | 11 | Ingram MAC-10 (smg), OTs-9 (smg), IMI Uzi (MW19) (smg), IMI Uzi (MWIII) (smg), IWI Uzi Pro (smg), Gremlin (smg), X-58 Nyx (smg), OTs-126 (smg), RAMA 1130 (smg), FIVE-0 (smg), Mini Uzi (smg) |
+| downR | 11 | RPD (lmg), CETME Ameli (lmg), Rheinmetall MG5 (lmg), MG 34 (lmg), MK.78 (lmg), GPMG-7 (lmg), RAPP H (lmg), MG3 KWS (lmg), HK MG4 (lmg), MG80 (lmg), MG 42 (lmg) |
+| mg | 9 | FN Minimi / M249 (lmg), Stoner 63 (lmg), Mammoth (lmg), TAQ Eradicator (lmg), TAQ Evolvere (lmg), FiNN LMG (lmg), XMG (lmg), KAC ChainSAW (lmg), M249 STANAG (lmg) |
+| shotA | 9 | USAS-12 (sg), Fostech Origin-12 (sg), AA-12 (sg), Akita (sg), Riveter (sg), SG-12 (sg), SCX-12 (sg), Akita Akimbo (sg), Flock S3 (sg) |
+| garand | 8 | M14 (br), M14 (mk), Mk 14 EBR (mk), SKS (mk), Type 63 (mk), M34 Novaline (mk), M21 (mk), SKS-M (mk) |
+| g36 | 7 | HK G36 (ar), HK MG36 (MWIII) (lmg), HK MG36 (MW19) (lmg), M8A1 (mk), PL8 (mk), HK G36K (ar), HK G36C (ar) |
+| aug | 6 | Steyr AUG A3 (ar), Steyr AUG A3 (smg), Steyr AUG HBAR (lmg), Steyr AUG A1 (mk), MX9 (smg), EF88 (ar) |
+| arP | 6 | CMMG Four Six (smg), LWRC SMG-45 (smg), CMMG MkG (smg), SIG Sauer MPX (smg), RK-9 (smg), Colt 633 (smg) |
+| mgR | 6 | IWI Negev NG7 (lmg), M60 (lmg), APOC-338 (lmg), RAAL MG (lmg), M60E6 (lmg), Buffalo 80 (lmg) |
+| akS | 5 | AKS-74U (smg), Bizon (MWII) (smg), Bizon (BOCW) (smg), Bizon (MW19) (smg), PP-19 Vityaz (smg) |
+| bpS | 5 | Kel-Tec P50 (smg), LAPA SM Modelo 3 (smg), Tavor 9mm (smg), Razor 9mm (smg), Arm Pistol (smg) |
+| mp5 | 5 | HK MP5A3 (smg), HK MP5 (BO6) (smg), HK MP5 (MWII) (smg), Lachmann Shroud (smg), HK MP5K (smg) |
+| mp7 | 5 | HK MP7 (MWII) (smg), HK MP7 (MW19) (smg), Kogot-7 (smg), MPC-25 (smg), LC10 (smg) |
+| big | 5 | GM6 Lynx (sn), Barrett M82 (sn), Barrett XM109 (sn), Signal .50 (sn), KORD-R (lmg) |
+| sig | 4 | SIG SG 550 (ar), SIG SG 551 (ar), SWAT 5.56 (mk), Stoner 63A (ar) |
+| ar18 | 4 | ArmaLite AR-18 (ar), Daewoo K2 (ar), Daewoo K1A (ar), LSV M-04 (lmg) |
+| fal | 4 | FN FAL (ar), Han 86 (ar), FALO 50.41 (lmg), SA58 SPR (br) |
+| pk | 4 | PKM (lmg), PKP Pecheneg (lmg), Type 73 (lmg), Feng 82 (lmg) |
+| lever | 4 | Marlin Model 336 (mk), MK2 Carbine (mk), .410 Ironhide (sg), SSG-410 (sg) |
+| downS | 4 | DP-12 (sg), Ithaca 37 (sg), Kel-Tec KSG (sg), Ithaca Stakeout (sg) |
+| hk | 3 | HK HK93A2 / HK33 (ar), CETME Model L (ar), HK HK91A2 (br) |
+| tube | 3 | PPSh-41 (smg), Intratec TEC-9 (smg), Wz. 55 Striga (smg) |
+| smgR | 3 | HK UMP45 (smg), HK UMP9 (smg), PDC-45 (smg) |
+| p90 | 3 | FN P90 (MWII) (smg), FN P90 (MW19) (smg), Carbon 57 (smg) |
+| sa80 | 3 | L86A2 (lmg), L85A2 (ar), L22A2 (ar) |
+| pistT | 3 | IWI Uzi Pro (hg), Škorpion vz. 61 (hg), FTAC Siege (hg) |
+| front | 2 | FN F2000 Tactical (ar), Maddox RFB (ar) |
+| stg | 2 | FG 42 (ar), STG44 (ar) |
+| vec | 2 | Vector (MWII) (smg), Vector (MW19) (smg) |
+| shotM | 2 | Saiga-12 (sg), Vepr-12 (sg) |
+| grease | 2 | Milano 821 (smg), M3A1 (smg) |
+| rim | 2 | Ruger 10-22 (mk), MGV-176 (smg) |
+| p57 | 1 | AR-57 (smg) |
+| bar | 1 | M1918A2 BAR (lmg) |
+
+### What the hand works
+
+| Control | Guns | Which |
+|---|---|---|
+| on the left, left hand | 131 | FN F2000 Tactical (ar), ShAK-12 (ar), IWI Tavor CTAR-21 (ar), Remington ACR (ar), FN SCAR-L (ar), HK HK93A2 / HK33 (ar), Steyr AUG A3 (ar), B&T APC556 (ar), HK HK433 (ar), HS Produkt VHS-K2 (ar), CETME Model L (ar), CZ 805 BREN A2 (ar), STG44 (ar), FN FAL (ar), FN SCAR-H (ar), FN SCAR-H (br), ACR .450 (br), CZ BREN 2 BR (br), Beretta ARX200 (br), HK HK91A2 (br), HK UMP45 (smg), HK UMP9 (smg), Beretta PMX (smg), B&T APC45 (smg), B&T APC9 (smg), Kel-Tec P50 (smg), Vector (MWII) (smg), Vector (MW19) (smg), OTs-9 (smg), LAPA SM Modelo 3 (smg), Intratec TEC-9 (smg), HK MP5A3 (smg), HK MP5 (BO6) (smg), HK MP5 (MWII) (smg), IWI Uzi Pro (smg), CZ EVO 3 (MWIII) (smg), CZ EVO 3 (MW19) (smg), CZ EVO 3 (smg), Tavor 9mm (smg), FN P90 (MWII) (smg), FN P90 (MW19) (smg), Steyr AUG A3 (smg), Steyr AUG HBAR (lmg), L86A2 (lmg), ACR DMR (mk), CZ BREN 2 DMR (mk), Steyr AUG A1 (mk), HK G11 (mk), GM6 Lynx (sn), TR-76 Geist (ar), DS20 Mirage (ar), Axion (ar), MXR-17 (ar), Peacekeeper Mk1 (ar), EGRT-17 (ar), Maddox RFB (ar), BAL-27 (ar), VX Compact (ar), Han 86 (ar), Patriot XMR (br), Cronen Squall (br), Dravec 45 (smg), Ryden 45K (smg), REV-46 (smg), Sturmwolf 45 (smg), Lachmann Shroud (smg), Milano 821 (smg), KSP 45 (smg), Gremlin (smg), Kogot-7 (smg), ISO Nightshade (smg), MPC-25 (smg), Razor 9mm (smg), MX9 (smg), ISO 9mm (smg), LC10 (smg), X-58 Nyx (smg), XM325 (lmg), RAPP H (lmg), Swordfish A1 (mk), TAQ-M (mk), M8A1 (mk), Signal .50 (sn), Carrack .300 (sn), Shadow SK (sn), Akita (sg), MX Guardian (sg), QBU-88 (mk), SVU (mk), Walther WA2000 (mk), M1918A2 BAR (lmg), KORD-R (lmg), MG80 (lmg), MGV-176 (smg), OTs-126 (smg), SMX-9 (smg), RAMA 1130 (smg), SCX-12 (sg), PDC-45 (smg), L85A2 (ar), L22A2 (ar), EF88 (ar), VHS-D2 (ar), FN HAMR (lmg), FALO 50.41 (lmg), SA58 SPR (br), HK MP5K (smg), FN Mk 20 SSR (mk), Stormcell V (smg), Needlework S7 (mk), Longwave X9 (sn), Monsoon A3 (ar), Ionfall C11 (ar), Whisperline S4 (ar), Gecko PD5 (smg), Mantis S2 (smg), Banyan BR8 (br), Lodestone G7 (br), Sunder L20 (lmg), Mekong H9 (lmg), Heron DM4 (mk), Fathom G3 (mk), Arcspread E6 (sg), Flock S3 (sg), Tidewall W1 (ln), Twinrail H2 (ar), Estuary R4 (br), Taphan B7 (ar), Static M3 (smg), Relay L5 (sn), Undertow G1 (ln) |
+| fixed to the bolt on the right, right hand | 57 | SIG SG 550 (ar), AN-94 (MW19) (ar), AN-94 (MWIII) (ar), TKB-022PM (ar), IWI Galil ACE (ar), Galil ACE (ar), SIG SG 551 (ar), AK-105 (ar), AKS-74U (ar), AKS-74U (smg), AS Val (ar), AK-12K (ar), AK-74N (ar), FG 42 (ar), AK-103 (ar), AK-47 (ar), M14 (br), M14 (mk), PPSh-41 (smg), Bizon (MWII) (smg), Bizon (BOCW) (smg), Bizon (MW19) (smg), PP-19 Vityaz (smg), RPK (lmg), Dragunov (mk), Dragunov (MW19) (sn), Dragunov (BO6) (sn), Mk 14 EBR (mk), SKS (mk), AEK-971 (mk), Type 63 (mk), Saiga-12 (sg), Vepr-12 (sg), Carbon 57 (smg), PU-21 (lmg), Sokol 545 (lmg), Kastov LSW (lmg), SWAT 5.56 (mk), M34 Novaline (mk), Longbow (sn), SG-12 (sg), Type 88 (ar), Ruger 10-22 (mk), RPK-16 (lmg), RPK-12 (lmg), M3A1 (smg), AK-15 (ar), AK-19 (ar), RPK-74 (lmg), VSS Vintorez (mk), M21 (mk), SKS-M (mk), AK-104 (ar), Akita Akimbo (sg), Sleeper 47 (ar), Tuktuk 9R (smg), Shuttle K2 (ar) |
+| at the rear, left hand | 51 | ArmaLite AR-18 (ar), M16A3 (ar), SIG MCX (BO7) (ar), SIG MCX (MWII) (ar), SIG MCX (MW19) (ar), M4A1 Block III (ar), AAC Honey Badger (ar), Colt Model 723 (ar), Colt M4A1 (ar), SIG MCX-SPEAR (br), HCAR (br), CMMG Four Six (smg), LWRC SMG-45 (smg), CMMG MkG (smg), HK MP7 (MWII) (smg), HK MP7 (MW19) (smg), AR-57 (smg), SIG Sauer MPX (smg), B&T MP9-N (smg), FightLite MCR (lmg), KAC SR-25 (BO6) (mk), KAC SR-25 (MWII) (mk), SIG Sauer 716 (mk), M16A1 (mk), USAS-12 (sg), Hyeon Burst (ar), Cronen Osprey (ar), MK35 ISR (ar), M13C (ar), FTAC Recon (br), RK-9 (smg), MAR-9 (mk), Riveter (sg), HK HK416 (ar), M110A1 CSASS (mk), Mjolnir ASR (sn), FIVE-0 (smg), C8A3 (ar), C25 (ar), M231 (ar), LSV M-04 (lmg), Colt 633 (smg), M27 IAR (lmg), HK M38A7 (ar), M28 GDMR (mk), MCR STANAG (lmg), MK18 CQBR (ar), MK12 SPR (mk), M16A4 (ar), C7A2 (ar), SIG MCX Rattler (ar) |
+| bolt handle, right hand | 44 | Mosin–Nagant (mk), Mauser Kar98k (mk), Remington 700 (mk), Remington 700 (sn), CheyTac M200 (sn), AI AX50 (MWIII) (sn), AI AX50 (MWII) (sn), AI AX50 (MW19) (sn), Barrett MRAD (sn), Karabiner 31 (sn), Zastava M93 (sn), Oris 8.6 (mk), SA-B 50 (mk), XR-3 Ion (sn), ZRG 20mm (sn), HDR (sn), KG-7 Vulcan (sn), VS Recon (sn), Hawker HX (sn), Strider 300 (sn), LW3A1 Frostline (sn), LW3 - Tundra (sn), MORS (sn), FJX Imperium (sn), LR 7.62 (sn), LA-B 330 (sn), Victus XMR (sn), Q Mini Fix (mk), FT300 (mk), JG-90 (sn), AI AWM (sn), Serbu BFG-50 (sn), Sako TRG-42 (sn), PGM Hecate II (sn), FN Ballista (sn), DSR-50 (sn), VKS Vykhlop (sn), Obrez (mk), AI AWS (sn), SFG 50 (sn), R700 Chassis (sn), Mosin AA9130 (mk), Kestrel LR1 (sn), Signalman 12 (sn) |
+| none | 40 | Crossbow (mk), Striker-12 (sg), Citori 725 (MWII) (sg), Citori 725 (MW19) (sg), S&W Model 500 (hg), Python (BOCW) (hg), Python (MW19) (hg), RSh-12 (hg), TP-82 (hg), RPG-7 (ln), RPG-7 family (ln), Milkor MGL (ln), FGM-148 Javelin (ln), X9 Maverick (ar), Warden 308 (mk), Torque 35 (mk), Astaroth .57 (hg), Mojave .357 (hg), CIGMA 2B (ln), Cigma 2 (ln), A.R.C. M1 (ln), AAROW 109 (ln), Stormender (ln), PILA (ln), Strela-P (ln), Coilgun (smg), Stevens DB (sg), Beretta DT11 (sg), MP-412 REX (hg), Mateba 6 Unica (hg), 1858 New Army (hg), Redhawk 44 (hg), Taurus Judge (hg), MTs-569 (hg), SASS 308 (hg), Thunder 50 (hg), M79 (ln), Hornbill KR6 (ar), Stubb 50 (hg), Swarm M6 (ln) |
+| on the right, right hand | 38 | OTs-14 Groza (ar), PKM (lmg), PKP Pecheneg (lmg), IWI Negev NG7 (lmg), RPD (lmg), M60 (lmg), CETME Ameli (lmg), Rheinmetall MG5 (lmg), MG 34 (lmg), FN Minimi / M249 (lmg), Stoner 63 (lmg), Barrett M82 (sn), Barrett XM109 (sn), Fostech Origin-12 (sg), APOC-338 (lmg), MK.78 (lmg), Type 73 (lmg), Mammoth (lmg), GPMG-7 (lmg), Feng 82 (lmg), TAQ Eradicator (lmg), TAQ Evolvere (lmg), FiNN LMG (lmg), RAAL MG (lmg), XMG (lmg), Rezi 12 (sg), Expedite 12 (sg), Daewoo K2 (ar), Daewoo K1A (ar), MG3 KWS (lmg), HK MG4 (lmg), KAC ChainSAW (lmg), M60E6 (lmg), MG 42 (lmg), M249 STANAG (lmg), Stoner 63A (ar), Buffalo 80 (lmg), Switchyard G3 (ln) |
+| slide, left hand over the top | 32 | IWI Uzi Pro (hg), Glock 18 (hg), Beretta 93R (BOCW) (hg), Beretta 93R (MW19) (hg), Škorpion vz. 61 (hg), Makarov PM (MW19) (hg), Makarov PM (BO6) (hg), Deagle (MWII) (hg), Deagle (MW19) (hg), Glock 21 (MWIII) (hg), Glock 21 (MW19) (hg), SIG Sauer P220 (hg), Glock 17 (hg), Colt M1911A1 (hg), SIG Sauer P320 (hg), Sang 9mm (hg), Velox 5.7 (hg), Jäger 45 (hg), Krait P68 (hg), PM-40 Anvil (hg), CODA 9 (hg), GS45 (hg), FTAC Siege (hg), FN Five-seveN (hg), USFA ZiP 22 (hg), AMT Automag III (hg), LAR Grizzly (hg), GSh-18 (hg), MBA Gyrojet (hg), AF2011-A1 (hg), Sparrow P9 (hg), Lantern E2 (hg) |
+| on top, left hand | 21 | FAMAS Valorisé (ar), QBZ-95 (ar), FAMAS F1 (ar), FAMAS G2 FELIN (ar), HK G36 (ar), QBZ-97 (ar), Ingram MAC-10 (smg), IMI Uzi (MW19) (smg), IMI Uzi (MWIII) (smg), QBZ-97 LSW (lmg), HK MG36 (MWIII) (lmg), HK MG36 (MW19) (lmg), AA-12 (sg), Wz. 55 Striga (smg), KRS-7.62 (mk), DM56 (mk), Arm Pistol (smg), PL8 (mk), HK G36K (ar), HK G36C (ar), Mini Uzi (smg) |
+| pump, left hand | 19 | Mossberg 590M (sg), SPAS-12 (BOCW) (sg), SPAS-12 (MWIII) (sg), DP-12 (sg), Mossberg 500 (sg), Remington 870 (sg), Mossberg 590 (sg), Ithaca 37 (sg), Remington 870 MCS (sg), Warlord (sg), M10 Breacher (sg), Echo 12 (sg), VLK Rogue (sg), Kel-Tec KSG (sg), KS-23M (sg), Serbu Super-Shorty (sg), Ithaca Stakeout (sg), Remington 870 DM (sg), Coupler 12 (sg) |
+| lever, right hand | 4 | Marlin Model 336 (mk), MK2 Carbine (mk), .410 Ironhide (sg), SSG-410 (sg) |

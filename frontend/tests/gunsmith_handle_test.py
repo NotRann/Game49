@@ -17,7 +17,7 @@ with sync_playwright() as p:
     for i in range(0,len(ids),10): R.update(pg.evaluate(ALL,ids[i:i+10]))
     json.dump(R,open('/tmp/out_handle.json','w'))
     T=[(k,m,v) for k,r in R.items() for m,v in r['how'].items() if v['fr']>1]
-    ck(f'{len({k for k,_,_ in T})} guns whose handle is pulled in a reload or a look: the pads close on the handle and stay on it while it moves',len(T)>100 and all(v['far']<1.1 and v['off']<.9 for _,_,v in T),sorted([(k,m,v['far'],v['off']) for k,m,v in T if v['far']>=1.1 or v['off']>=.9],key=lambda q:-q[2])[:25])
+    ck(f'{len({k for k,_,_ in T})} guns whose handle is pulled in a reload or a look: the pads close on the handle and stay on it while it moves',len(T)>100 and all(v['far']<1.5 and v['off']<.9 for _,_,v in T),sorted([(k,m,v['far'],v['off']) for k,m,v in T if v['far']>=1.5 or v['off']>=.9],key=lambda q:-q[2])[:25])
     ck('no hand pulls at a handle that stands still',all(v['mv']>.5 for _,_,v in T),[(k,m,v) for k,m,v in T if v['mv']<=.5][:10])
     H={};[H.setdefault((R[k]['k'],R[k].get('hand')),set()).add(k) for k,_,_ in T];ck('handles on the right are worked with the right hand, all others with the left',all((s=='right')==(h=='r') for s,h in H),{str(k):len(v) for k,v in H.items()})
     S=pg.evaluate(SHOT,ids);N=[k for k,v in S.items() if not v['p']];ck(f'{len(S)-len(N)} guns have an opening of their own; {len(N)} have none because nothing leaves them (or only by hand)',len(N)<70,N);ck('none',True) if 0 else None

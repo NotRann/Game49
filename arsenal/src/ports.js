@@ -53,6 +53,7 @@ export const FAM = {
   bolt: { side: 'R', len: 8, h: 1.5, cut: c4(q(.5), q(.3), q(.3), q(.5)), bolt: 'own', ej: [1.1, 1.2, -.25] },
   boltL: { side: 'R', len: 10.5, h: 1.9, cut: c4(q(.5), q(.4), q(.4), q(.5)), bolt: 'own', ej: [1.2, 1.2, -.25] },
   pist: { side: 'S', ej: [1.3, 1.2, -.3] },
+  pistT: { side: 'R', len: 4, h: 1.3, cut: c4(q(.2), q(.2), q(.2), q(.2)), bolt: 'round', hdl: 0, ej: [1.2, 1.4, .1] },
   none: { side: 0 }
 };
 /* [class or *, name, family] */
