@@ -3,7 +3,7 @@
    t = fictional weapon with no real counterpart: an original stand-in, reported as a temporary placeholder */
 import { blades } from './blades.js'; import { refs } from './ref_models.js';
 import { conversions } from './conv_models.js';
-import { famas, f2000, tavor, qbz, aug, vector, g11, aa12, spas12, fg42, ump as umpb, mp7 as mp7b, mp9, mac10, tec9, evo3, g36 as g36b, acrb, fal, groza, GLOCK, M1911, DEAGLE, B93R, SKORP, MAKAROV, m60, m249, pk as pkb, mg34, m82b, m200, asval } from './ref.js';
+import { famas, f2000, tavor, qbz, qbz97, aug, vector, g11, aa12, spas12, fg42, ump as umpb, mp7 as mp7b, mp9, mac10, tec9, evo3, g36 as g36b, acrb, fal, groza, GLOCK, M1911, DEAGLE, B93R, SKORP, MAKAROV, m60, m249, pk as pkb, mg34, m82b, m200, asval } from './ref.js';
 import { tray, lid, K, SE, SB, HG, SI, bipod, beltbox, SCP, BIG } from './weapons.js';
 import { inspired } from './inspired.js';
 import { phantom } from './pf_models.js';
@@ -31,7 +31,7 @@ const mcx = (x = {}) => K.ar({ hl: 28, bl: 32, hm: x.m, m: x.m || 'blk', p: x.p,
 o('ar|SIG MCX (BO7)', () => mcx()); s('ar|SIG MCX (MWII)', 'ar|SIG MCX (BO7)'); s('ar|SIG MCX (MW19)', 'ar|SIG MCX (BO7)');
 o('ar|TKB-022PM', () => ({ rh: [-13, -7], minBl: 16, fixedStock: 1, gripFixed: 1, rc(g) { g.ex([-38, -7.6, -35.5, -8, -30, -5.4, -21, -5, -18, -3, -9, -3, -5, -2.4, 14, -2.2, 15, -1, 15, 2, 0, 3, -30, 3, -37.4, 1], 4.4, 'bak', { b: 1.3 }); g.bx(-39, -37.8, -7.6, 1, 4.2, 'rub'); g.sd(-6, 10, .4, 1.2, 4.4, 'hole'); g.ex([-20, 2.8, 6, 2.8, 4, 4.8, -4, 5.4, -14, 5.4, -20, 4], 2, 'bak', { b: .5, h: [[-15, 3.2, 0, 3.2, -4, 4.6, -13, 4.6]] }); g.push(-12, -2.6); GRP.ak(g, 'bak'); g.pop(); }, tr: [-8, -2.8], bl: { n: 22, r: .85 }, mz: 'crown', hg: null, mg: { x: -27, y: -4.8, w: 2.5, d: 6.2, n: 17, c: 6, l: 1.6, m: 'bak' }, op: { x: -8, y: 6, base: (g) => g.rail(-13, -4, 5.3) }, fix: 1, si: SI.open(-14, 13, 5.4, 2.4), un: { x: 6, y: -2.2 }, la: { x: 6, y: 0, z: 2.2 }, am: [-26, .4], rw: 4.4 }));
 o('ar|HK G36', () => g36b(K.g36()));
-o('ar|QBZ-97', () => qbz(K.bp({ L: 43, mx: -27, gx: -9, F: 17, h: 2, top: 'carry', ca: -26, cb: 10, bl: 30, m: 'pol', mg: { n: 13.5, c: 2.4, m: 'gun' }, rx: (g) => g.bx(-32, -22, -6.4, -4.8, 3.2, 'blk') }), { nato: 1 }), 'QBZ-95 with a STANAG magazine well');
+o('ar|QBZ-97', () => qbz97(K.bp({ L: 43, mx: -27, gx: -9, F: 17, h: 2, top: 'carry', ca: -26, cb: 10, bl: 30, m: 'pol', mg: { n: 13.5, c: 2.4, m: 'gun' }, rx: (g) => g.bx(-32, -22, -6.4, -4.8, 3.2, 'blk') })), 'measured from a side photograph of a Type 97A');
 const acr = (x = {}) => K.mod({ u: x.c || 'tan', l: x.c || 'tan', f: 20, bl: 41, h: 3, sk: { k: 'scar', m: x.c || 'tan' }, ch: 5, ...x });
 o('ar|Remington ACR', () => acrb(acr()));
 o('ar|M4A1 Block III', () => K.ar({ hl: 33, bl: 37, sk: { k: 'ctr' }, ps: 1, hm: 'tan', mz: 'prong' }));
