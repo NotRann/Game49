@@ -4,7 +4,7 @@ export const CTRL = { scout: 'ctrl', boomc: 'rctx', mule: 'case', bombk: 'pad', 
 /* seconds. up: out of the pocket · boot: the screen starts and looks for the machine · lean: toward the glass · out: away again */
 export const LINK = { up: .3, boot: .26, lean: .19, out: .36 };
 /* x: { M, me, hands: { kind(), up(k, y, sec) → bool, near(on, sec), down(sec), drop(soft) }, tell(what, extra) } */
-/* NEXUS steers everything from the wrist */ export const ctrlOf = (k, nx) => (nx ? 'nxt' : CTRL[k] || 'ctrl');
+/* NEXUS: a hand to the headset, then the picture is in the visor. Nothing is taken out */ export const ctrlOf = (k, nx) => (nx ? 'head' : CTRL[k] || 'ctrl');
 export function createRemote(x) {
   const { me } = x; let r = null; const go = (ph) => { r.ph = ph; r.t = 0; };
   return {
