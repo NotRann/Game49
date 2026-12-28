@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.22)
+# REALISM operations archive (v4.24)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -18,9 +18,18 @@ Checks: `python3 frontend/tests/rlm_ops_test.py` · `python3 frontend/tests/univ
 
 Limits: the archive tells, it does not change a match. Weather in the file describes the map and does not start weather events.
 
+## Briefings (`js/rlm_brief.js`)
+Every operation: the situation, what each side wants, what failure costs. Every mission: what is going on. Thai and English. `RLMBRIEF.audit()` lists what is missing.
+
 ## Missions
 
 ### EN-272 COLD CHAIN
+
+The cold store at Liège keeps medicine and food for the whole region. Its owner has had a threatening letter and hires guards for one shift.
+
+- **VANGUARD PMC:** Watch four doors until the shift changes.
+- **SHADOW COMPANY:** Somebody pays Shadow Company to switch the cooling off for a single hour.
+- **If it fails:** One hour is enough to spoil all the medicine.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -28,11 +37,23 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### EN-273 TOPPING OUT
 
+One of the buyers in the Paper Lantern ledger owns an unfinished tower in Osaka. A light is on in the top room, though no workers are there.
+
+- **VANGUARD PMC:** Go up and see who is there before the workers return.
+- **ECLIPSE DIRECTORATE:** Guard that room for one more morning.
+- **If it fails:** Once the top floor is poured, the evidence will be in the concrete.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 TOPPING OUT | `steelframe` | 2026-12-22 1130 | UTC+9 | OSAKA, JAPAN (34°40′N 135°30′E) | Take both scaffolds before the workers return |
 
 ### EN-274 SILENT BELL
+
+Both sides agreed to a truce of one night for the Christmas market at Sighișoara. Everybody kept their word until somebody fired.
+
+- **WESTERN COALITION:** Hold the square while people leave through the town gate.
+- **IRON DIRECTORATE:** The Iron Directorate believes the other side fired first, and has come to answer.
+- **If it fails:** Nobody knows who fired, and nobody ever will if the market burns.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -40,11 +61,23 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### EN-275 CAPTAIN’S TABLE
 
+A passenger on the M/S Aurelia called for help by radio and then fell silent. The ship is six hours from land.
+
+- **VANGUARD PMC:** Bring that passenger to the boat deck alive.
+- **SHADOW COMPANY:** Shadow Company came aboard dressed as crew, and wants the same person.
+- **If it fails:** At sea there is no relief. There is only who is on board.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 CAPTAIN’S TABLE | `aurelia` | 2026-12-27 1245 | UTC+1 | M/S AURELIA, MEDITERRANEAN SEA (39°18′N 6°12′E) | Bring the passenger to the boat deck |
 
 ### OP-258 MERIDIAN
+
+The only road out of the valley is closed by Directorate posts. Several thousand villagers are trapped, food will last less than a week, and snow will shut the pass in five days.
+
+- **WESTERN COALITION:** Open the road stretch by stretch from the village to the town, then hold it until the last civilian truck is through.
+- **IRON DIRECTORATE:** Play for time until the snow arrives. If the road closes by itself, the valley is theirs without a shot.
+- **If it fails:** If this fails there is no way out before spring.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -60,6 +93,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### OP-259 LOW CURRENT
 
+A coastal radar went dark for a night. By morning the explosives of a quarry were gone, and then the lights of Lisbon began to flicker. Somebody is using the dark to hide three trucks on their way to the border.
+
+- **WESTERN COALITION:** Follow the blackouts back to whoever ordered them, and stop the three trucks before they leave the country.
+- **SHADOW COMPANY:** Shadow Company is paid to get a cargo to a harbour. The dark city is a curtain, not the target.
+- **If it fails:** If the trucks pass the border, nobody will know what was in them.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 DARK SCREEN | `L:night` | 2026-11-24 2240 | UTC+0 | PENICHE, PORTUGAL (39°22′N 9°23′W) | Go and see why the radar went dark |
@@ -70,6 +109,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 06 LAST LANE | `L:checkpoint` | 2026-11-28 0710 | UTC+0 | ELVAS, PORTUGAL (38°53′N 7°10′W) | Stop three trucks before they cross the border |
 
 ### OP-261 OPEN MANIFEST
+
+The trucks that got past Elvas unloaded at Rotterdam. One container is on no ship’s list. The insurer does not want it in the news and has hired Vanguard.
+
+- **VANGUARD PMC:** Find the number, find the box, and open it before anybody lifts it aboard.
+- **SHADOW COMPANY:** Shadow Company has to get the cargo out in time for the ship, and has already sent the most important part ahead in a parcel van.
+- **If it fails:** Inside is a waybill that says who the buyers are. If the ship sails, it goes too.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -82,6 +127,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### OP-262 PAPER LANTERN
 
+The waybill points to buyers in Japan. A clerk in Kobe keeps the real ledger and wants to sell it, but the Eclipse Directorate reached the city a day earlier.
+
+- **VANGUARD PMC:** Pay, take the ledger, and bring the clerk safely to the harbour.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate does not want the ledger. It wants nobody to read it.
+- **If it fails:** The ledger holds four addresses in Europe. Several later operations begin on that page.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 WET INK | `inkrain` | 2026-12-06 1650 | UTC+9 | KOBE, JAPAN (34°41′N 135°11′E) | Buy the ledger from a clerk before the rain stops |
@@ -89,6 +140,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 03 RED LANTERN | `lanternline` | 2026-12-07 1855 | UTC+9 | OSAKA, JAPAN (34°40′N 135°30′E) | Clear the way below the tracks to the harbour |
 
 ### OP-263 HARD WATER
+
+The box at Rotterdam has been opened, and what was in it is gone. Shadow Company is moving it out along the coast a little at a time. The Coalition takes over and shuts one harbour after another.
+
+- **WESTERN COALITION:** Close harbours, works and small landings until there is no way left to the North Sea.
+- **SHADOW COMPANY:** Find the gaps in the line, and strike back at the naval base so that the Coalition has to pull its ships.
+- **If it fails:** One gap is enough for everything to vanish at sea.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -98,6 +155,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 04 SEA WALL | `breakwater` | 2026-12-10 0820 | UTC+1 | DEN HELDER, NETHERLANDS (52°58′N 4°46′E) | Hold the naval base against the counter-attack |
 
 ### OP-264 SAND LEDGER
+
+A Coalition transport helicopter came down near Nizwa. The crew survived and is hiding in the town. Nobody has found the code book yet.
+
+- **WESTERN COALITION:** Bring the crew home, then run down the convoy that carries the code book into the desert.
+- **IRON DIRECTORATE:** The Iron Directorate has to send the codes from the antenna field, or drive them out by hand.
+- **If it fails:** If the codes get out, every order along the northern line can be read.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -109,11 +172,23 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### OP-265 HIGH WATERSHED
 
+This morning the desert needs a sky without Directorate aircraft, so Vanguard has been hired to make trouble on the other side of the continent.
+
+- **VANGUARD PMC:** Silence four guns on the ridge, loudly enough for the aircraft to come this way.
+- **IRON DIRECTORATE:** Keep the guns. They are the only strongpoint on the plateau.
+- **If it fails:** If nobody falls for it, the teams in the desert will be seen from the air.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 UNDER HILL | `flakridge` | 2026-12-11 0905 | UTC+7 | BOLAVEN PLATEAU, LAOS (15°12′N 106°24′E) | Silence four guns |
 
 ### OP-266 WINTER ARCHIVE
+
+Below the mountain at Andermatt lie research records about time that does not run evenly, kept as two separate sets. Cameras show somebody walking in and out of the lowest level every night. The book has no name for him.
+
+- **WESTERN COALITION:** Find that person, move both sets of records, and shut the chamber for good.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate needs a copy of both sets. One alone cannot be read.
+- **If it fails:** With both, anybody could build the same chamber.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -123,6 +198,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 04 SECOND CLOCK | `parallax` | 2026-12-28 0830 | UTC+1 | ANDERMATT, SWITZERLAND (46°38′N 8°35′E) | Shut down the chamber where time runs slow |
 
 ### OP-267 WHITE LINE
+
+The code book is lost and the Iron Directorate knows its plans are being read. It has moved into the Carpathians and tries one border post after another.
+
+- **WESTERN COALITION:** Hold the passes until Christmas, then cut the railway at Iași that feeds the whole line.
+- **IRON DIRECTORATE:** Find the weakest post, then send tanks across at Giurgiu while everybody looks at the mountains.
+- **If it fails:** If the passes break, there is no other line between the mountains and the capital.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -135,12 +216,24 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### OP-268 STORM GLASS
 
+A great storm is coming to a coast that has only just been closed. Patrol boats have to run for harbour. One radar at Hanstholm still sees the sea.
+
+- **WESTERN COALITION:** Keep the radar alive until the storm is over, then dive into the drowned mall whose wall the waves have broken open.
+- **SHADOW COMPANY:** Shadow Company has waited for this night. The mall under water is where the last of the cargo is hidden.
+- **If it fails:** If the radar dies, nobody will know who came or went tonight.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 BROKEN MAST | `tempest` | 2026-12-15 1450 | UTC+1 | HANSTHOLM, DENMARK (57°07′N 8°37′E) | Keep the radar alive through the storm |
 | 02 DROWNED FLOOR | `lowtide` | 2026-12-17 1320 | UTC+1 | HVIDE SANDE, DENMARK (56°00′N 8°08′E) | Dive into the floors the storm has opened |
 
 ### OP-269 BRIGHT ROOM
+
+The ledger from Osaka holds four addresses in Europe. Three are buildings. The fourth is only a time, 23:59, with no date and no name.
+
+- **WESTERN COALITION:** Follow the addresses one by one, protect the only witness who will talk, and find out where 23:59 is.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate is closing its own network ahead of everybody else. Only the last appointment stays.
+- **If it fails:** Whoever keeps that appointment on New Year’s Eve will be standing among ten thousand people.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -151,6 +244,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 05 FINAL MINUTE | `midnight` | 2026-12-31 2320 | UTC+1 | BRUSSELS, BELGIUM (50°51′N 4°21′E) | Stop the appointment at 23:59 in the middle of the crowd |
 
 ### OP-270 HOLLOW PROOF
+
+An old test range is on no map. Its parts turn up in a factory, in an aircraft graveyard, and then in a capsule that falls from the sky. The whole trail points up into orbit.
+
+- **SHADOW COMPANY:** Shadow Company is hired to collect every part on a list. Nobody says what for.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate is ordered to erase the same trail before anybody can put it together.
+- **If it fails:** Both sides may have the same employer. Whoever knows is on a station that is about to be lost.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -164,6 +263,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### OP-271 DOOR LIST
 
+The Coalition wants no news before the year is out, so searching the buildings on the Fiesole list falls to Vanguard. Quietly in and out, one a night.
+
+- **VANGUARD PMC:** Reach the papers before they burn, and let the neighbours sleep.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate has left a few guards in each. Their orders are to burn everything if a door opens.
+- **If it fails:** Each house keeps one page of the answer. With one missing it cannot be read.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 KITCHEN DOOR | `B:rst` | 2026-12-19 2140 | UTC+1 | BRUSSELS, BELGIUM (50°51′N 4°21′E) | Clear the restaurant used as a letter box |
@@ -172,6 +277,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 04 SPARE KEY | `B:hse` | 2026-12-22 2305 | UTC+1 | LEIDEN, NETHERLANDS (52°10′N 4°29′E) | The last house on the list |
 
 ### OP-276 TIDE TABLE
+
+Divers have found a timetable in the drowned mall at Hvide Sande: the tides of five places, four in Europe and one in Thailand, each hour with the same mark beside it.
+
+- **WESTERN COALITION:** Be at every place on time and pick up what was left there before the water changes.
+- **SHADOW COMPANY:** Shadow Company has a copy, and it was they who left the things there.
+- **If it fails:** Each thing is carried off by the water a few minutes after its hour.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
@@ -183,11 +294,23 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 
 ### OP-277 AFTERSHOCK
 
+An earthquake has stopped São Paulo. The Aurora tower is cracked from its base. On its upper floors is an Eclipse record room that nobody knew about.
+
+- **WESTERN COALITION:** The Coalition comes at the request of civil defence and has to get the record drives out before the tower falls.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate only has to keep everybody out. The tower will destroy the evidence for them.
+- **If it fails:** The tower has only minutes left. Both sides will hear the siren at the same time.
+
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 LAST FLOOR | `aftershock` | 2026-12-28 1035 | UTC−3 | SÃO PAULO, BRAZIL (23°33′S 46°38′W) | Take the tower before the sirens start |
 
 ### TR-049 OPEN GATE
+
+Two forces that work together more and more often share their training grounds. Everything in this calendar is practice. Nobody is shot at.
+
+- **WESTERN COALITION:** Get new soldiers through the examination before the front, and try equipment before it is issued.
+- **VANGUARD PMC:** Try the thrust pack and the simulator that customers want to buy.
+- **If it fails:** Mistakes are allowed here and nowhere else.
 
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|

@@ -23,7 +23,7 @@ with sync_playwright() as p:
         b.close()
     N={k:v for k,v in R.items() if v['ms']};print(json.dumps({k:[v['near'],v['tris'],v['ms']] for k,v in N.items()}))
     ck('43 arenas or more have a land of their own',len(N)>=43,[k for k in R if k not in N])
-    ck('indoor arenas and LOWTIDE have none',sorted(k for k in R if k not in N)==sorted(['bunker','lab','ward','parallax','lowtide','floodline','deepsignal']),[k for k in R if k not in N])
+    ck('indoor arenas and LOWTIDE have none',sorted(k for k in R if k not in N)==sorted(['bunker','lab','ward','parallax','lowtide','floodline','deepsignal','laststation','graveside']),[k for k in R if k not in N])
     ck('nothing stands closer to the line than 8 m (4 m below a roof top)',all(v['near']>=(4 if k in('roofs','canyon','orbit') else 8) for k,v in N.items()),[(k,v['near'],v['at']) for k,v in N.items() if v['near']<8])
     ck('no broken points',not any(v['nan'] for v in N.values()))
     ck('at most 90,000 triangles and 20 meshes',all(v['tris']<90000 and v['ms']<=20 for v in N.values()),[(k,v['tris'],v['ms']) for k,v in N.items() if v['tris']>=90000 or v['ms']>20])
