@@ -8,6 +8,8 @@
 | Ordinary weather | `arsenal/src/arena/front.js`, `events_view.js` | Between the announced events: cloud, drizzle, shower, mist / thicker and thinner snow / breeze and dust. Always to a neighbour, over 22 seconds, fog at most .27. Wet ground, puddles and snow build up and go. From one seed. |
 | Ground and wetness | `arsenal/src/arena/soak.js` | Dust, snow, mud, wet and grass each in their own way for steps, crawling, slides and falls. Prints in snow, sand, mud, and wet ones after water; at most 90 (40 on phones), one draw. Clothes, sleeves and gun get wet from swimming, wading and rain, drip and dry. Falling walls give off dust that drifts with the wind. |
 
+| Wounds | `forge.js` (uCond.w), `arena_near.js`, `gfx/post.js` | Every hit leaves blood on the gun and the sleeves; water washes it off, a new life starts clean. Below 36 % health: colours fade, a faint red in time with the heart, dark from the edges, dull sound; close to the end the eyes nearly close for a moment every five seconds. The sights and the controls stay as they are. Settings: crit, blood. The blood is one value for all guns in the picture, so a gun somebody else holds shows it too. |
+
 ## What was there already
 Doors, glass, crates, barrels and walls of five materials that break and open ways, also for computer players; marks for each surface; announced storms, fog, sandstorms, blizzards; smoke that drifts; lamps that can be shot; water, dust and snow on the gun from a map's own weather.
 
