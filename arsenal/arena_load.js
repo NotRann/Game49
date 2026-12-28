@@ -6,6 +6,8 @@
 export const warnings = (q, c) => { const L = [], w = (on, th, en) => { if (on) L.push([th, en]); };
   w(q.ruin, 'โครงสร้างกลางสนามไม่มั่นคง จะพังระหว่างแข่งและเปลี่ยนเส้นทางถาวร', 'The centre is unstable. It comes down during the match and changes the ways for good');
   w(q.zg, 'ไม่มีแรงโน้มถ่วง เคลื่อนที่ได้ทุกทิศ ศัตรูอาจมาจากเหนือหรือใต้', 'No gravity. You can move in every direction, and so can they, from above and below');
+  w(q.sun, 'ดวงอาทิตย์อยู่ต่ำทางด้านข้างสนาม มองตรงๆ จะตาบอดและเสียเลือด', 'The sun stands low beside the arena. Looking into it blinds and burns you');
+  w(q.lowg, 'แรงโน้มถ่วงต่ำ กระโดดสูงและลอยนาน ชุดมีไอพ่นใช้กลางอากาศ', 'Low gravity: you jump high and hang long. The suit has thrusters for the air');
   w(q.water === 2, 'ชั้นล่างจมน้ำ ในน้ำใช้ได้แค่ปืนพกและอาวุธประชิด', 'The lower floors are flooded. In the water only pistols and close combat weapons work');
   w(q.water === 1, 'มีทางน้ำลอดสนาม ในน้ำใช้ได้แค่ปืนพกและอาวุธประชิด', 'Ways lead through the water. In it only pistols and close combat weapons work');
   w(q.deep, 'น้ำนอกแนวฝั่งลึกเกินว่าย ตกแล้วไม่รอด', 'The water beyond the edge is too deep to swim. Falling in is fatal');
@@ -27,6 +29,8 @@ export const tips = (q, c) => { const k = c.key || (() => ''), pc = !c.touch, fo
   a('mv', q.zg, 'แรงถีบของปืนผลักตัวคุณถอย ปืนซุ่มยิงกับลูกซองผลักแรงที่สุด', 'In zero gravity a shot pushes you back. Sniper rifles and shotguns push hardest');
   a('mv', q.water, 'อยู่ในน้ำ ย่อเพื่อดำลง กระโดดเพื่อโผล่ขึ้น หรือมองลงแล้วว่ายไปข้างหน้า', 'In the water crouch to dive and jump to rise, or look down and swim forward');
   a('wp', q.water, 'ปืนหลักสะพายหลังเองตอนว่ายน้ำ และกลับมาอยู่ในมือเมื่อขึ้นฝั่ง', 'Your rifle goes on your back while you swim and returns to your hands on land');
+  a('mv', q.lowg, 'กระโดดซ้ำกลางอากาศเพื่อจุดไอพ่น เก็บไว้ใช้ตอนพลาดขอบแพลตฟอร์ม', 'Jump again in the air to fire the thrusters. Save them for a ledge you missed');
+  a('cb', q.sun, 'ยืนให้ดวงอาทิตย์อยู่ข้างหลังคุณ ศัตรูที่เล็งมาจะตาพร่าเอง', 'Keep the sun at your back: whoever aims at you is dazzled');
   a('mv', q.panels || q.aero, 'วิ่งเข้าหาแผงบนกำแพงแล้วกระโดด จะวิ่งต่อไปบนกำแพงได้ กระโดดอีกครั้งเพื่อดีดออก', 'Run at a wall panel and jump to run along it. Jump again to push off');
   a('mv', foot && pc, `กด ${k('tac')} เพื่อวิ่งเร็ว การเล็ง ยิง หรือบรรจุจะหยุดมัน`, `${k('tac')} is the tactical sprint. Aiming, firing or reloading ends it`);
   a('mv', foot, 'กระโดดใส่ขอบที่สูงระดับอกเพื่อข้าม ขอบที่สูงกว่านั้นจะปีนขึ้นไป', 'Jump at an edge as high as your chest to vault it. Higher ones are climbed');
@@ -57,7 +61,7 @@ export const LOADCSS = `.sh{position:absolute;inset:0;z-index:40;background:#090
 @media(max-height:560px){.sh{font-size:13px;line-height:1.36}.sh-c{padding-top:calc(9px + env(safe-area-inset-top));font-size:12px}.sh-c b{font-size:13px}.sh-t{padding-bottom:8px;padding-right:18px}.sh-t .mt-c{font-size:clamp(26px,5.4vw,46px)}.sh-t dl{margin-top:7px;gap:4px 18px}.sh-t dt{font-size:12px}.sh-t .ds,.sh-f .lo,.sh-f .src{display:none}.sh-f{padding:9px 13px 10px;margin-bottom:8px;width:clamp(250px,38vw,350px)}.sh-f h2{font-size:16px;margin-bottom:3px}.sh-f h3{margin-top:6px;font-size:12px}.sh-f .hd{font-size:12px}.sh-f li:nth-child(n+3){display:none}.sh-p{gap:5px 14px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.sh-tip{min-height:2.7em}.sh-w{font-size:12.5px}}
 @media(max-height:380px){.sh-f .mo{display:none}.sh-f h3{margin-top:4px}}
 @media(min-height:1000px) and (min-width:1500px){.sh{zoom:1.22}}body:has(.sh:not(.out)) :is(#a49p,#bpXP,#a49b){visibility:hidden!important}
-@media(max-aspect-ratio:1/1){.sh{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr)}.sh-t{padding-right:var(--pr)}.sh-t .mt-c{font-size:clamp(32px,10.5vw,64px)}.sh-t .ds,.sh-f .lo,.sh-f .src{display:none}.sh-f{width:auto;margin:0 var(--pr) 12px var(--px)}.sh-c .rf,.sh-c .st,.sh-t dl>:nth-child(2){display:none}}
+@media(max-aspect-ratio:1/1){.sh{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr)}.sh-t{padding-right:var(--pr)}.sh-t .mt-c{font-size:clamp(32px,10.5vw,64px)}.sh-t .ds,.sh-f .lo,.sh-f .src{display:none}.sh-f{width:auto;margin:0 var(--pr) 12px var(--px)}.sh-c .rf,.sh-c .st,.sh-t dl>:nth-child(2),.sh-f li:nth-child(n+3){display:none}}
 @media(min-aspect-ratio:21/9) and (min-height:561px){.sh{--px:max(6vw,calc((100vw - 200vh)/2));--pr:max(6vw,calc((100vw - 200vh)/2))}.sh-t .mt-c{font-size:clamp(34px,9.4vh,96px)}}`;
 /* x: { E, art(key, night), plan(canvas, key), calm(), snd } */
 export function createLoading(x) {

@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.24)
+# REALISM operations archive (v4.25)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -303,6 +303,26 @@ An earthquake has stopped São Paulo. The Aurora tower is cracked from its base.
 | Mission | Map key | Local time | Zone | Place | Objective |
 |---|---|---|---|---|---|
 | 01 LAST FLOOR | `aftershock` | 2026-12-28 1035 | UTC−3 | SÃO PAULO, BRAZIL (23°33′S 46°38′W) | Take the tower before the sirens start |
+
+### OP-278 LONG LEASE
+
+The Aurora drives hold nine leases, in six countries and in Antarctica. Every room is rented for a hundred years and paid in full. Nobody knows what is in them.
+
+- **WESTERN COALITION:** Reach one room after another, take what is there, and find out who signed.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate knows that the list is out and is clearing the rooms from both ends of it.
+- **If it fails:** What lies in the rooms belongs together. With one piece missing nobody will know what it was.
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 DEEP SAND | `sandhouse` | 2027-01-03 0940 | UTC+2 | KOLMANSKOP, NAMIBIA (26°42′S 15°14′E) | Find the attic the sand has not reached |
+| 02 ONE ROOF | `tulou` | 2027-01-05 1530 | UTC+8 | TIANLUOKENG, CHINA (24°35′N 117°04′E) | Search the store rooms upstairs before the others do |
+| 03 COLD ENGINE | `icebound` | 2027-01-07 1210 | UTC+7 | DIKSON, RUSSIA (73°31′N 80°33′E) | Board the ship and take the log from the bridge |
+| 04 GREY SUGAR | `ashfall` | 2027-01-09 0720 | UTC+7 | LUMAJANG, INDONESIA (8°08′S 113°13′E) | Hold the mill until the lorry is out of the ash |
+| 05 LAST FLIGHT | `whiteout` | 2027-01-12 1400 | UTC+13 | POLAR PLATEAU, ANTARCTICA (88°12′S 0°30′E) | Go down the core tunnel and bring up the box that is not ice |
+| 06 READING ROOM | `rotunda` | 2027-01-14 1030 | UTC−5 | WASHINGTON, D.C., UNITED STATES (38°53′N 77°01′W) | Reach the gallery of the west reading room before the file is moved |
+| 07 THREE LEVELS | `crosstown` | 2027-01-16 0815 | UTC−5 | NEW YORK CITY, UNITED STATES (40°43′N 74°00′W) | Close all three levels of the crossing |
+| 08 EVERY SCREEN | `timessquare` | 2027-01-17 1850 | UTC−5 | NEW YORK CITY, UNITED STATES (40°46′N 73°59′W) | Take the control room below the news tower in time |
+| 09 ROUND TABLE | `piccadilly` | 2027-01-20 1620 | UTC+0 | LONDON, UNITED KINGDOM (51°31′N 0°08′W) | Hold the circus and the station hall until the signatory is caught |
 
 ### TR-049 OPEN GATE
 
