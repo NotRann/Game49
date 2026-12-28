@@ -17,6 +17,7 @@ export const PLACES = {
   snow: { z: 'alpine', keep: [] }, coldfront: { z: 'alpine', keep: [], radar: 1 }, yule: { z: 'alpine', keep: [], town: 1, lit: 1 },
   killhouse: { z: 'forest', keep: [], tree: 'fir', hill: 12 }, pineline: { z: 'forest', keep: [], tree: 'fir', hill: 16, thick: 1.6 }, ivyworks: { z: 'forest', keep: [], stacks: 1, tree: 'broad', hill: 6, f: ['mill', 'ruin'], town: 1 }, site09: { z: 'jungle', keep: ['stilts', 'masts'], hill: 14 }, flakridge: { z: 'jungle', keep: [], hill: 24, thick: 1.4 },
   movingday: { z: 'suburb', keep: [], hill: 6 }, vernissage: { z: 'country', keep: [], hill: 20 }, highterrace: { z: 'country', keep: [], hill: 26, mill: 1 },
+  pressure: { z: 'works', keep: [], f: ['mill', 'ware'], smoke: 1 }, undertow: { z: 'country', keep: [], hill: 12 }, highwater: { z: 'city', keep: [], f: ['shop', 'flat'], h: [3, 6], up: .05 },
   aurelia: { z: 'sea', keep: ['ocean'] }, orbit: { z: 'space', keep: ['planet'] }
 };
 export const placeOf = (m, gfx) => (gfx && gfx.out && !m.town && PLACES[m.k]) || null;

@@ -1,7 +1,7 @@
 /* front.js — the weather a match has anyway, between the great events of events.js: clouds that come and go, a drizzle that grows into a shower, mist that lifts, snow that falls thicker, wind that carries dust. Rules only. It changes slowly, over some twenty seconds, always to a neighbour of what it was, and stays light: nobody is blinded by it, and it is the same for everybody.
    Which arena has which: by its theme. Rooms, space and the simulation have none. A map can say otherwise: m.front = 'wet' | 'rainy' | 'snow' | 'dry' | 0.
    All of it comes from one number (seed), so everybody who has it sees the same weather at the same second. */
-const KINDS = { wet: 'port dusk cargo city mill gale depot lantern plant ivy jungle pines terrace freight gallery station suburb midnight kiln proving border liner ember ruin', rainy: 'neon tide shade lowtide', snow: 'snow yule', dry: 'sand canyon dust bore adobe redrock scrap frame site drill' };
+const KINDS = { wet: 'port dusk cargo city mill gale depot lantern plant ivy jungle pines terrace freight gallery station suburb midnight kiln proving border liner ember ruin waterworks resort floodtown', rainy: 'neon tide shade lowtide', snow: 'snow yule', dry: 'sand canyon dust bore adobe redrock scrap frame site drill' };
 const BY = {}; for (const k in KINDS) for (const t of KINDS[k].split(' ')) BY[t] = k;
 /* next: where it can go from here · fall: how much of the map's own rain or snow comes down · the rest as in events.js */
 export const FRONTS = {
