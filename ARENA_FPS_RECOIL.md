@@ -36,6 +36,31 @@ Recoil page: every string of shots on the board with its rise after 3 and 10 rou
 - `frontend/tests/arena_recoil_test.py`: 10 checks in the real page, including one shot from each of the 388 guns.
 - Emulated Chromium only. Nobody has played it yet, so whether it feels right is open.
 
+## The gun itself (v4.20)
+Two systems that work together but never mix. **View** (`recoil.js`, above): small, learnable, the bullet follows it. **Gun** (`arsenal/src/kick.js`): what is seen in the hands; it cannot change a hit.
+
+Before, the gun moved about 6 mm from the hip and 2 mm at the eye, one size for a whole class. Now, mean of one shot, measured by the check below:
+
+| Kind | Back, hip cm | Muzzle up, hip ° | Back, aiming cm | Up, aiming ° |
+|---|---|---|---|---|
+| SMG | 1.6 | 1.2 | 0.9 | 0.26 |
+| Assault rifle | 2.6 | 2.0 | 1.3 | 0.37 |
+| Battle rifle | 3.5 | 3.0 | 2.1 | 0.67 |
+| Machine gun | 2.4 | 1.3 | 1.5 | 0.32 |
+| Marksman rifle | 3.5 | 3.0 | 2.1 | 0.75 |
+| Sniper rifle | 5.9 | 4.6 | 3.3 | 1.34 |
+| Shotgun | 5.7 | 5.9 | 3.5 | 1.97 |
+| Pistol / automatic pistol / revolver | 2.2 / 2.2 / 2.9 | 6.9 / 4.5 / 9.7 | 1.5 / 1.4 / 1.9 | 1.8 / 1.0 / 2.8 |
+
+- Strength of the single gun comes from its profile above (round, rate, parts fitted, what it is known for); speed of settling from its recovery and weight.
+- Each shot is a push of its own on a damped movement solved exactly for the time passed: within 2 % at 30, 60 and 144 pictures a second. Swings past rest by less than 4 %. No chance in it: shot n of a gun is always the same.
+- Long fire also builds up a push into the shoulder; it lets go in 0.2–0.6 s after the trigger is released.
+- At the eye the muzzle is back on the line before the next round leaves (worst automatic gun 0.04°), so the sight does not point past the place that is hit. The gun is held softly off the eye and never comes closer than 60 % of its normal distance.
+- Crouching and lying less, in the air and without gravity more. "Less motion" cuts it to 35 %.
+- Moving parts: bolts, slides, cylinders, pumps, bolt handles were there already. New: barrel and brake of the Barrett M82, XM109 and GM6 come back into the frame. Handles that stand still on the real gun stand still.
+- Tests: `node arsenal/tools/arena_kick_check.mjs` (16, all 401 guns), `frontend/tests/arena_kick_test.py` (16, twelve guns in a match). Emulated browser, not judged by a player on a phone.
+- There is no online play in the game, so nothing was tested for latency. Hits never read this file, so a remote gun's movement could not affect them.
+
 ## All weapons
 
 ### Assault rifles
