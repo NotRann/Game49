@@ -165,3 +165,18 @@ No stair beside a door: `node arsenal/tools/arena_stairs_check.mjs`. Doors of ol
 One store for all of it, the one the sprint already had. A jump takes 7 % and a slide 10 %; with an empty store the jump is the common one. No second jump, no hovering. The same keys as before. Small motors are heard under the steps; soldiers wear struts and drives on their legs, inside the draw calls of their armour. Hit areas did not change.
 
 There is no network play in this game, so nothing about synchronisation was built or tested.
+
+**Stage 11, great events and the visor screen (v4.36).** `calamity.js` holds the rules, `calamity_view.js` the picture. A map lists an event in its pool with `hit.sites`; `events.js` decides when and warns.
+
+| Event | Where | What stays |
+|---|---|---|
+| Orbital debris | BLACKSITE 09 (through the roof), open NEXUS maps | the wreck, as cover |
+| Aircraft out of control | TERRACE 61 | the wreck |
+| Dropship going down | SKYHOOK | the hull |
+| Pressure failure | BLACKSITE 09 | nothing, but four laboratory walls are open |
+
+Eight or nine seconds of warning with a red ring, then the flight, then the impact. Whoever stands in the ring is thrown out badly hurt and never killed by it. Each happens at most once in a match, and none when battlefield events are switched off. Wrecks wait as solid pieces of the map, so shots, steps and computer players treat them like any other cover.
+
+*Choosing a place.* In this era nobody aims at the ground by hand any more. The left hand swipes across the visor and the map slides in; dragging moves it, pinch or wheel changes between the whole map and about 26 m, a tap or click marks. The cruise missile uses the same screen before its camera. Modern maps keep the tablet.
+
+Checks: `arena_falls_check.mjs`, `arena_calam_test.py`, `arena_nexus_test.py`. No network play exists, so nothing about synchronisation was built or tested, and nobody has tried the pinch on a real phone.
