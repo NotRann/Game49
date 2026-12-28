@@ -6,7 +6,7 @@ const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 /* +1: more is better, −1: less is better */
 export const STAT = { ads: -1, hip: -1, inc: -1, up: -1, side: -1, rec: 1, first: -1, imp: -1, mv: 1, stf: -1, rng: 1, rl: -1, stab: -1, noise: -1, rpm: 1, pat: -1, lock: -1, reach: 1, heat: -1, chg: -1, cone: 1, cap: 1 };
 /* no build goes past these, whatever is put together */
-import { SLOTS as RAILS, fit as railFit, isRail, loose } from '../rails.js'; export { isRail, loose }; import { SLOTS as OPTICS, fits as optFit, orphans, isMark } from '../optics.js'; export { orphans, isMark }; import { AMK, AMS, amOf, amBlocks, amClean, amFits, amArc, amFire } from '../aftermarket.js'; export { amBlocks, amOf, AMK }; import { shellKind } from './balance.js'; import { AM, BODY, SHARED, takes } from './cartridge.js'; export { AM, BODY, takes };
+import { SLOTS as RAILS, fit as railFit, isRail, loose } from '../rails.js'; export { isRail, loose }; import { SLOTS as OPTICS, fits as optFit, orphans, isMark, carry, freeVal } from '../optics.js'; export { orphans, isMark, carry }; import { AMK, AMS, amOf, amBlocks, amClean, amFits, amArc, amFire } from '../aftermarket.js'; export { amBlocks, amOf, AMK }; import { shellKind } from './balance.js'; import { AM, BODY, SHARED, takes } from './cartridge.js'; export { AM, BODY, takes };
 export const LIM = { ads: [-26, 60], hip: [-30, 55], inc: [-28, 45], up: [-31, 34], side: [-32, 38], rec: [-30, 28], first: [-26, 30], imp: [-30, 30], mv: [-15, 9], stf: [-32, 55], rng: [-30, 26], rl: [-26, 45], stab: [-42, 70], noise: [-72, 70], rpm: [-12, 8], pat: [-34, 45], lock: [-30, 40], reach: [-12, 14], heat: [-30, 45], chg: [-26, 35], cone: [-35, 45], cap: [-30, 34] };
 const S = (t) => t.split('|').map((s) => s.trim());
 /* the shared parts, in the order of OPX_DATA.A. What the shared data already does here (rate, magazine, reload) is not repeated */
@@ -65,9 +65,9 @@ export const XS = {
 /* a whole kit that makes another gun of it: aftermarket.js */ XS.xam = { n: 'ชุดแปลงปืน', en: 'Aftermarket', am: 1, c: NOME, p: AMS.map((k) => [k, AMK[k].n, AMK[k].d, AMK[k].ln]) };
 /* no limit: a gun takes a part in every place it has. What keeps builds in bounds are the limits above (LIM) and the price of every part */ export const XMAX = 99;
 /* weapon level that opens the first, second… kind of a slot */
-export const XLV = [2, 9, 17, 25, 5, 13, 21, 28, 24, 27], lvX = (s, id) => (XS[s].am ? (AMK[id] || { lv: 1 }).lv : XS[s].free ? 0 : s === 'xopt' ? Math.min(30, 1 + XS[s].p.findIndex((p) => p[0] === id)) : XLV[Math.max(0, XS[s].p.findIndex((p) => p[0] === id))]);
+export const XLV = [2, 9, 17, 25, 5, 13, 21, 28, 24, 27], lvX = (s, id) => (XS[s].am ? (AMK[id] || { lv: 1 }).lv : XS[s].free ? 0 : s === 'xopt' ? (xpart(s, id) || [])[4] || Math.min(30, 1 + XS[s].p.findIndex((p) => p[0] === id)) : XLV[Math.max(0, XS[s].p.findIndex((p) => p[0] === id))]);
 const memo = new Map(); export const read = (t) => { if (memo.has(t)) return memo.get(t); const o = {}; for (const q of String(t || '').split(/\s+/)) { const m = /^([a-z]+)([+-]?[\d.]+)?$/.exec(q); if (m) o[m[1]] = m[2] == null ? 1 : +m[2]; } memo.set(t, o); return o; };
-export const xpart = (s, id) => (XS[s] ? XS[s].p.find((p) => p[0] === id) : null);
+export const xpart = (s, id) => (XS[s] ? XS[s].p.find((p) => p[0] === id) || freeVal(s, id) : null);
 /* the line of one fitted part */
 export const lineOf = (s, i) => (XS[s] ? (xpart(s, i) || [])[3] : (FX[s] || [])[i]) || '';
 /* does an extra part belong on this gun? feed: what ammo_data says. '' or the reason in Thai */
