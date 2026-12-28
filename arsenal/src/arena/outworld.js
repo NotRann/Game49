@@ -20,6 +20,7 @@ export const PLACES = {
   pressure: { z: 'works', keep: [], f: ['mill', 'ware'], smoke: 1 }, undertow: { z: 'country', keep: [], hill: 12 }, highwater: { z: 'city', keep: [], f: ['shop', 'flat'], h: [3, 6], up: .05 }, aftershock: { z: 'city', keep: [], stacks: 1, f: ['flat', 'glass'], h: [4, 10], up: .12, smoke: 1 },
   sandhouse: { z: 'desert', keep: [], rock: 'c39a66' }, tulou: { z: 'country', keep: [], hill: 34, tree: 'broad' }, icebound: { z: 'works', keep: ['cranes'], f: ['ware', 'flat'], smoke: 1, p: .55 }, ashfall: { z: 'jungle', keep: [], hill: 30 }, whiteout: { z: 'alpine', keep: [], radar: 1, bare: 1 }, rotunda: { z: 'city', keep: [], f: ['shop', 'flat'], h: [3, 5], up: .03 }, crosstown: { z: 'city', keep: [], f: ['shop', 'glass'], h: [4, 12], up: .22, sign: 1 },
   timessquare: { z: 'city', keep: [], f: ['glass', 'shop'], h: [7, 14], up: .3, lit: .45, sign: 1 }, piccadilly: { z: 'city', keep: [], f: ['shop', 'flat'], h: [4, 6], up: .03, sign: 1 },
+  etoile: { z: 'city', keep: [], f: ['shop', 'flat'], h: [4, 6], up: .02 }, cinder: { z: 'forest', keep: [], tree: 'fir', hill: 10, thick: 1.3, fire: 9, burnt: 1 },
   aurelia: { z: 'sea', keep: ['ocean'] }, orbit: { z: 'space', keep: ['planet'] }
 };
 export const placeOf = (m, gfx) => (gfx && gfx.out && !m.town && PLACES[m.k]) || null;
