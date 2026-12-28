@@ -84,7 +84,7 @@ engines.register({id:'realism',displayName:'REALISM',tape:'BETA',accent:'#9db39c
  actions:[
   {id:'qm',label:'Quick Match',sub:'บุคคลที่หนึ่ง · เลือกโหมด สนาม ปืน',run:()=>PCM.openArena()},
   {id:'legacy',label:'Legacy Mode',sub:'Quick Match แบบเดิม · มุมบน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
-  {id:'archive',label:'แฟ้มปฏิบัติการ',sub:'แผนที่โลกและไทม์ไลน์ของทุกภารกิจ',run:()=>{if(!window.RLMARC)throw new Error('RLMARC');RLMARC.open({play:(k,n)=>PCM.openArena(k,n)})}},
+  {id:'archive',label:'แฟ้มปฏิบัติการ',sub:'แคมเปญ แผนที่โลก และไทม์ไลน์ของทุกภารกิจ',run:()=>{if(!window.RLMARC)throw new Error('RLMARC');RLMARC.open({play:(k,n)=>PCM.openArena(k,n)})}},
   {id:'cp',label:'Operation MERIDIAN',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
   {id:'arsenal',label:'ชุดลงสนาม',sub:'เพิร์ก · อุปกรณ์ · คาโม ของแต่ละคน',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
   {id:'breach',label:'Realism: Breach',sub:'เคลียร์อาคารหลายชั้น',run:()=>{if(!window.BXU)throw new Error('BXU');BXU.open()}}]});
