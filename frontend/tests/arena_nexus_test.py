@@ -1,0 +1,20 @@
+"""NEXUS era: its display and states exist on maps with era 'nexus' only, follow the match and are never left hanging. arena_nexus_test.py [http://localhost:8797]"""
+import sys;U0=sys.argv[1:];s=open(__file__.replace('arena_nexus_test','arena_load_test')).read();exec(s[:s.index("OVER=")])
+JS="""()=>{const G=window.GG9=afST().G,A=G.A,M=A.M;window.requestAnimationFrame=()=>0;M.cd=0;M.think=()=>{};A.me.prot=1e9;window.D=()=>document.getElementById('pcmAF').dataset;window.run=(n)=>{for(let i=0;i<n;i++){A.step(1/60);if(i%3==0)PCM.arenafps._paint(.05)}};window.sk=(k)=>{A.me.sk.L=[k,'uav','care'];A.me.sk.have=[1,0,0];A.me.sk.got=[0,0,0]};run(200)}"""
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    for name,(w,h,o) in {'desktop':(1280,720,{}),'phone':(844,390,dict(has_touch=True,is_mobile=True))}.items():
+        pg=go(b,w,h,**o);pg.evaluate("afST().opt.q='low'");begin(pg,'blacksite','tdm');pg.wait_for_function("afST().G&&afST().G.A.M.cd<2.95");pg.evaluate(JS)
+        r=pg.evaluate("[D().era,D().nx,document.querySelectorAll('.nx-sq span').length,GG9.A.M.P.filter(q=>q.i&&q.team===GG9.A.me.team).length]");ck(name+': on a NEXUS map the display is there, in combat, with the squad',r[0]=='nexus' and r[1]=='combat' and r[2]==r[3]>0,r)
+        r=pg.evaluate("""()=>{const o=[],B=[...document.querySelectorAll('.hu-hp,.hu-st span,.hu-wp,.af-map,.af-top,.nx-sq')].map(e=>[e.className,e.getBoundingClientRect()]);for(const [n,q] of B)if(q.left<-1||q.top<-1||q.right>innerWidth+1||q.bottom>innerHeight+1)o.push(n);const hit=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++)if(hit(B[i][1],B[j][1]))o.push(B[i][0]+' x '+B[j][0]);return o}""");ck(name+': panels inside the picture, none over another',r==[],r)
+        r=pg.evaluate("()=>{const A=GG9.A;A.ads(true);run(60);const a=document.querySelector('.nx-rg').textContent;A.ads(false);run(60);return [a,document.querySelector('.nx-rg').textContent]}");ck(name+': the distance shows while aiming only',r[0].endswith('m') and r[1]=='',r)
+        r=pg.evaluate("()=>{const A=GG9.A,o=[];sk('airstrike');A.streak(0);run(60);o.push(D().nx);A.streak(0);run(60);o.push(D().nx);return o}");ck(name+': a device up is COMMAND, put away it is COMBAT',r==['command','combat'],r)
+        r=pg.evaluate("()=>{const A=GG9.A,o=[];sk('airstrike');A.streak(0);run(60);o.push(D().nx);A.me.dead=2;run(3);o.push(D().nx||'');return o}");ck(name+': killed with the device up: the state ends at once',r==['command',''],r)
+        r=pg.evaluate("()=>{const A=GG9.A,M=A.M;run(400);const a=A.me.dead,b=D().nx;return [a,b]}");ck(name+': after the respawn COMBAT again',r[0]<=0 and r[1]=='combat',r)
+        r=pg.evaluate("()=>{const A=GG9.A,M=A.M,o=[];sk('gunship');A.streak(0);run(200);o.push(D().nx,!!A.me.ctl);const e=A.me.ctl;if(e)e.hp=0,e.t=1e9;run(200);o.push(D().nx,!!A.me.ctl);return o}");ck(name+': a machine steered is REMOTE, lost it is COMBAT',r==['remote',True,'combat',False],r)
+        r=pg.evaluate("()=>{GG9.A.me.emp=2;run(6);const a=D().nxe;GG9.A.me.emp=0;run(6);return [a,D().nxe||'']}");ck(name+': without power the display is almost dark, and comes back',r==['1',''],r)
+        ck(name+': no page error',not pg.er,pg.er[:3]);pg.context.close()
+    pg=go(b,1280,720);pg.evaluate("afST().opt.q='low'")
+    for k in ['yard','site09','orbit','archive']:
+        begin(pg,k,'tdm');pg.wait_for_function("afST().G&&afST().G.A.M.cd<2.95");pg.evaluate("window.R9=window.R9||requestAnimationFrame;0");pg.evaluate(JS);r=pg.evaluate("[D().era||'',D().nx||'',document.querySelectorAll('.nx').length,GG9.A.M.w.m.era||'']");ck(k+': nothing of NEXUS',r==['','',0,''],r);pg.evaluate("()=>{window.requestAnimationFrame=R9;PCM.arenafps._state().view==='play'&&PCM.arenafps.back();document.querySelector('[data-a=menu]').click()}");pg.wait_for_timeout(500)
+print(n,'checks',bad,'failed');sys.exit(bad>0)

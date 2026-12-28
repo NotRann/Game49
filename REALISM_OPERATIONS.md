@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.27)
+# REALISM operations archive (v4.28)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -352,6 +352,18 @@ The training camp was sent five floor plans without a sender. Each one is exact 
 | 03 AFTER CLOSING | `vesperx` | 2027-02-06 0940 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Search the same building in the state the second plan describes |
 | 04 THE CLIMB | `laurels` | 2027-02-09 1610 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Reach the upper hall before the other side |
 | 05 LOOSE PAGES | `archive` | 2027-02-11 1120 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Find the page that says who drew the plans |
+
+### OP-349 GLASS VILLAGE
+
+Blacksite 09 has not answered for forty minutes. The roof over its hall stands open, and nobody ever pulled down the old village inside.
+
+- **WESTERN COALITION:** The Western Coalition has to take the base back with every prototype before anybody learns that it exists.
+- **ECLIPSE DIRECTORATE:** The Eclipse Directorate received its order of 2026 once more, not one word changed.
+- **If it fails:** The containment system of the base has begun to count by itself, and neither side knows what it contains.
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 SECOND DIG | `blacksite` | 2061-03-09 1015 | UTC+8 | KUALA SELANGOR, MALAYSIA (3°20′N 101°15′E) | Control the excavation hall and the roofs of both old houses |
 
 ### TR-049 OPEN GATE
 

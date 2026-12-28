@@ -1,7 +1,7 @@
 """The nine arenas around the world (maps16.js, maps17.js) and ORBITAL in the real page: they open, are drawn, are fought in; screens change and go dark with the power; suits, visor, sun and the war below. arena_regions_test.py [http://localhost:8797]"""
 import sys,re,os
 s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_load_test.py')).read();exec(s[:s.index("OVER=")]);n=bad=0
-NEW='sandhouse tulou icebound ashfall whiteout rotunda crosstown timessquare piccadilly cinder etoile calder vesper vesperx laurels archive'.split()
+NEW='sandhouse tulou icebound ashfall whiteout rotunda crosstown timessquare piccadilly cinder etoile calder vesper vesperx laurels archive blacksite'.split()
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=go(b,960,540);pg.evaluate("afST().opt.q='low'")
     r=pg.evaluate("async()=>{const o=[];for(const k of %s)for(const s of ['','_night'])if(!(await fetch('img/map/arena/'+k+s+'.jpg')).ok)o.push(k+s);return o}"%NEW);ck('pictures by day and night',not r,r)
@@ -19,5 +19,5 @@ with sync_playwright() as p:
         leave(pg)
     begin(pg,'orbit');pg.wait_for_function("afST().G&&afST().G.A.M.cd<2.95")
     r=pg.evaluate("""()=>{const G9=afST().G,A=G9.A,M=A.M,me=M.P[0],S=A.range.scene();window.requestAnimationFrame=()=>0;M.cd=0;me.prot=0;for(const b of M.P.slice(1))b.dummy=1;const o={};let suits=0;for(let i=0;i<4;i++)G9.frame(1/60);S.traverse(e=>{if(e.name==='suit')suits++});o.suits=suits;const W=S.getObjectByName('orbit-war');o.war=!!W&&W.children.length;Object.assign(me,{x:-20,y:0,z:-3,vx:0,vy:0,vz:0});const d=M.sunDir;me.hp=150;for(let i=0;i<100;i++){me.yaw=Math.atan2(d[2],d[0]);me.pitch=Math.asin(d[1]);A.step(1/60);AF9._paint(1/60)}o.hp=me.hp;o.warn=!document.querySelector('.or-w').hidden;o.white=+document.querySelector('.or-v')!==null;me.pitch=0;me.yaw=0;for(let i=0;i<20;i++){me.pitch=0;me.yaw=0;A.step(1/60);AF9._paint(1/60)}o.after=document.querySelector('.or-w').hidden&&+document.querySelector('.or-b').style.opacity>.1;return o}""")
-    ck('ORBITAL: everybody wears a suit, the war is there, the sun burns and the helmet says so, a spot stays in the eye',r['suits']>=50 and r['war']==4 and r['hp']<150 and r['warn'] and r['after'],r);ck('no errors',not pg.er,pg.er);b.close()
+    ck('ORBITAL: everybody wears a suit, the war is there, the sun burns and the helmet says so, a spot stays in the eye',r['suits']>=50 and r['war']==5 and r['hp']<150 and r['warn'] and r['after'],r);ck('no errors',not pg.er,pg.er);b.close()
 print(f'{n} checks {bad} failed');sys.exit(bad>0)

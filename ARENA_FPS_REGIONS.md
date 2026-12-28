@@ -41,3 +41,7 @@ Five arenas take the place, never the story, of campaign locations. The owner ch
 | THE ARCHIVE `archive` | Kardia 5 | 66 × 45 m | balconies, a bridge, exam hall and grader's office as starting rooms |
 
 Not taken over: the basement of the club. All five are mirrored left to right.
+
+## NEXUS (v4.28)
+
+BLACKSITE 09 `blacksite`, 78 × 54 m: a laboratory round the old TEST SITE 09. See ARENA_FPS_NEXUS.md.

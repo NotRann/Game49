@@ -1,0 +1,47 @@
+/* nexus_hud.js — the screen of the NEXUS era: one helmet display with three states. Only on maps with era: 'nexus'; everywhere else nothing of this file runs or is drawn.
+   COMBAT the fight itself · COMMAND a device is in the hands and something is being called · REMOTE a machine is steered. The state is not kept anywhere: it is read from the match every frame (nexusState), so it cannot be left hanging when a device is put away, a machine is shot down or the player dies.
+   It shows only what the rest of the screen may show: friends, reports of the match, and the distance to the surface that is being looked at. */
+export const nexusOn = (M) => !!(M && M.w && M.w.m.era === 'nexus');
+export const nexusState = (M, me, op) => (!M || M.over || !me || me.dead > 0 ? 'off' : me.ctl ? 'remote' : op && op.ph !== 'wait' && op.ph !== 'down' ? 'command' : 'combat');
+const NAME = { command: ['TACTICAL COMMAND', 'โหมดสั่งการ'], remote: ['REMOTE CONTROL', 'โหมดบังคับเครื่อง'], combat: ['COMBAT', 'โหมดรบ'] };
+/* x: { root(), host(), E, tone, hush, touch, calm } */
+export function createNexusHud(x) {
+  let E = null, st = '', sq = '', t = 0, hp = 0, hit = 0, boot = 0, lab = 0, rg = '';
+  const set = (k, v) => { const r = x.root(); if (r && r.dataset[k] !== v) { if (v) r.dataset[k] = v; else delete r.dataset[k]; } };
+  const off = () => { for (const k of ['era', 'nx', 'nxb', 'nxh', 'nxe']) set(k, ''); if (E) E.b.remove(); E = null; st = ''; };
+  function begin(A) { off(); if (!nexusOn(A.M)) return; const h = x.host(), b = document.createElement('div'); b.className = 'nx'; b.innerHTML = '<i class="nx-a"></i><i class="nx-z"></i><div class="nx-sq"></div><div class="nx-rg"></div><div class="nx-st" role="status"></div><div class="nx-bt"></div>'; h.insertBefore(b, h.firstChild); const q = (c) => b.querySelector('.nx-' + c); E = { b, sq: q('sq'), rg: q('rg'), st: q('st'), bt: q('bt') }; set('era', 'nexus'); hp = A.me.hp; sq = rg = ''; hit = lab = t = 0; boot = 1.9; set('nxb', x.calm ? '' : '1'); E.bt.innerHTML = ['NEXUS LINK', 'SQUAD NET', 'WEAPON', 'VISION'].map((n, i) => `<span style="--i:${i}">${n}<b>OK</b></span>`).join(''); if (!x.calm) for (let i = 0; i < 4; i++) setTimeout(() => E && x.tone(1250 + i * 130, .03, .025, 'sine'), 160 + i * 190); }
+  /* one line for a change of state; it goes by itself and never stands over the middle */
+  function change(n) { const was = st; st = n; set('nx', n === 'off' ? '' : n); if (n === 'off' || !was || was === 'off' && n === 'combat') { E.st.innerHTML = ''; lab = 0; return; } if (n === 'combat') { E.st.innerHTML = ''; lab = 0; x.tone(720, .05, .035, 'sine', 520); return; } E.st.innerHTML = `<b>${NAME[n][0]}</b><small>${x.E(NAME[n][1])}</small>`; lab = 1.3; x.tone(520, .07, .04, 'sine', 900); x.hush(.09, 2600, .05, 'bandpass', 1400, 2); }
+  function tick(A, M, me, dt) {
+    if (!nexusOn(M)) { if (E) off(); return; } if (!E || !E.b.isConnected) begin(A);
+    const n = nexusState(M, me, A.op); if (n !== st) change(n); if (boot > 0 && (boot -= dt) <= 0) { set('nxb', ''); E.bt.innerHTML = ''; } if (lab > 0 && (lab -= dt) <= 0) E.st.innerHTML = '';
+    if (me.hp < hp - 4 && n !== 'off') hit = .16; hp = me.hp; if (hit > 0) hit -= dt; set('nxh', hit > 0 && !x.calm ? '1' : ''); set('nxe', me.emp > 0 ? '1' : '');
+    if ((t -= dt) > 0) return; t = .2;
+    /* the squad: who is up, who is down. Nothing about where the enemy is */ let s = ''; if (!M.M.solo && n !== 'off') { const S = M.sideOf(me); for (const p of M.P) if (p.i && M.sideOf(p) === S) s += `<span class="${p.dead > 0 ? 'd' : p.hp < 60 ? 'w' : ''}"><i></i>${x.E(p.name)}</span>`; } if (s !== sq) E.sq.innerHTML = sq = s;
+    /* aiming: how far the surface under the sight is */ let r = ''; if (n === 'combat' && A.inp.ads && !(me.emp > 0)) { const c = Math.cos(me.pitch || 0), h = M.w.ray(((p) => [p.x, p.y, p.z])(A.range.cam.position), [Math.cos(me.yaw) * c, Math.sin(me.pitch || 0), Math.sin(me.yaw) * c], 90); r = h ? Math.round(h[0]) + ' m' : '— m'; } if (r !== rg) E.rg.textContent = rg = r;
+  }
+  return { begin, tick, off, get state() { return st; } };
+}
+const R = '#pcmAF[data-era="nexus"]', P = `${R}[data-touch="1"]`;
+export const NXCSS = `.nx{position:absolute;inset:0;pointer-events:none;--ic:#d9eef1;--am:#ffb35a;color:var(--ic);font-family:"Oswald","Kanit",sans-serif}
+/* the edge of the display: two thin curved lines at the sides, nothing in the middle */
+.nx-a,.nx-z{position:absolute;top:19%;bottom:19%;width:46px;border:solid #d9eef138;border-width:0 0 0 1px;border-radius:100%/50%;left:calc(4px + env(safe-area-inset-left))}.nx-z{left:auto;right:calc(4px + env(safe-area-inset-right));border-width:0 1px 0 0}
+.nx-sq{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;font-size:13px;transform:perspective(620px) rotateY(12deg);transform-origin:0 50%;opacity:var(--ho,1)}.nx-sq span{display:flex;gap:7px;align-items:center}.nx-sq i{width:5px;height:12px;background:#7fd0ff}.nx-sq .w i{background:var(--am)}.nx-sq .d{opacity:.5;text-decoration:line-through}.nx-sq .d i{background:#ff5340;height:3px}
+.nx-rg{position:absolute;left:50%;top:50%;transform:translate(74px,30px);font-size:14px;letter-spacing:.3px;opacity:.9}
+.nx-st{position:absolute;left:50%;top:calc(104px + env(safe-area-inset-top));transform:translateX(-50%);text-align:center;white-space:nowrap}.nx-st b{display:block;font-weight:600;font-size:18px;padding:1px 26px;background:linear-gradient(90deg,#0c161a00,#0c161ad0 22% 78%,#0c161a00)}.nx-st small{font-size:12.500px;color:#b9d3d8}
+.nx-bt{position:absolute;left:50%;top:68%;transform:translateX(-50%);display:flex;gap:18px;font-size:12px}.nx-bt span{opacity:0;animation:nxBt 1.5s calc(var(--i)*.19s) both}.nx-bt b{color:var(--am);margin-left:6px;font-weight:600}@keyframes nxBt{0%{opacity:0}12%,74%{opacity:1}100%{opacity:0}}
+/* the same panels as everywhere, worn on the inside of a visor: thin, cut at one corner, turned a little to the middle */
+${R} .af-hud .hu-hp{background:linear-gradient(90deg,#0c161ac0,#0c161a50);border-left:0;clip-path:polygon(0 0,100% 0,100% 64%,95% 100%,0 100%);box-shadow:inset 0 1px 0 #d9eef166}${R} .hu-me{transform:perspective(620px) rotateY(12deg);transform-origin:0 100%}${R} .hu-bar{background:#d9eef126;-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,#0000 5px 7px);mask:repeating-linear-gradient(90deg,#000 0 5px,#0000 5px 7px)}${R} .hu-bar i{background:#d9eef1;-webkit-mask:none}${R} .hu-hp.lo .hu-bar i{background:#ff5340}
+${R} .hu-wp{background:linear-gradient(270deg,#0c161ac0,#0c161a00);border-right:0;box-shadow:inset 0 -1px 0 #d9eef166;clip-path:polygon(0 0,95% 0,100% 18%,100% 100%,0 100%);transform:perspective(620px) rotateY(-12deg);transform-origin:100% 100%}${R} .hu-am sup,${R} .hu-am .fm{color:var(--nxa,#ffb35a)}
+${R} .af-hud .af-map{border:0;border-radius:50%;box-shadow:0 0 0 1px #d9eef170,0 0 0 5px #0c161a70;background:#0c161aa8}${R} .af-hud .af-map.big{border-radius:6px}
+${R} .af-hud .af-top{background:linear-gradient(90deg,#0c161a00,#0c161ac8 18% 82%,#0c161a00);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);padding:0 14px}${R} .af-hud .af-top .t{border-color:#d9eef130}${R} .af-hud .af-top .a{box-shadow:inset 0 -2px 0 #7fd0ff}${R} .af-hud .af-top .b{box-shadow:inset 0 -2px 0 #ff5340}
+${R} .af-hud .af-kf div{background:linear-gradient(270deg,#0c161ac0,#0c161a00);border-right:1px solid #d9eef180}
+${R} .hu-s{background:#0c161ab0;border-bottom:0;clip-path:polygon(0 0,82% 0,100% 18%,100% 100%,18% 100%,0 82%);color:#a9c4ca}${R} .hu-s u{background:#d9eef130}${R} .hu-s.on{background:#ffb35a;color:#1b1105}${R} .hu-s.ac{outline:0;background:#d9eef1;color:#0c161a}${R} .hu-ml b{background:#0c161ab0}
+/* what a state needs, and what it can do without */
+${R}:is([data-nx="command"],[data-nx="remote"]) .nx-sq,${R}:is([data-nx="command"],[data-nx="remote"]) .nx-rg,${R}:not([data-nx]) .nx-sq{opacity:0}${R}[data-nx="command"] .af-hud .af-kf{opacity:.25}${R}[data-nx="remote"] :is(.nx-a,.nx-z){border-color:#ffb35a70}${R}[data-nx="command"] :is(.nx-a,.nx-z){border-color:#7fd0ff80}
+/* struck, and without power */ ${R}[data-nxh="1"] :is(.hu-me,.hu-wp,.af-map,.nx-sq){filter:drop-shadow(2px 0 0 #ff534070) drop-shadow(-2px 0 0 #7fd0ff60);translate:2px 0}${R}[data-nxe="1"] :is(.hu-wp,.af-map,.nx-sq,.hu-ml,.nx-a,.nx-z){opacity:.12!important}
+${R}[data-nxb="1"] :is(.hu-me,.hu-wp,.af-map,.nx-sq){animation:nxOn .7s ease-out both}${R}[data-nxb="1"] .hu-wp{animation-delay:.25s}${R}[data-nxb="1"] .nx-sq{animation-delay:.45s}@keyframes nxOn{0%{opacity:0;clip-path:inset(48% 0)}60%{opacity:1;clip-path:inset(0)}100%{clip-path:inset(0)}}
+@media(max-width:1180px){#pcmAF[data-era="nexus"][data-touch="0"] .nx-sq{bottom:calc(152px + env(safe-area-inset-bottom))}}
+/* phone: the panels stay flat, the squad is a row of small bars beside the map */
+${P} :is(.hu-me,.hu-wp){transform:none}${P} .nx-sq{left:calc(126px + env(safe-area-inset-left) + 104px*(var(--ms,1) - 1));top:calc(51px + env(safe-area-inset-top));bottom:auto;transform:none;flex-direction:row;gap:4px;font-size:0}${P} .nx-sq i{width:16px;height:4px}${P} .nx-sq .d i{height:2px}${P} .nx-st{top:calc(74px + env(safe-area-inset-top))}${P} .nx-st b{font-size:15px}${P} :is(.nx-a,.nx-z){display:none}${P} .nx-bt{top:58%;gap:12px;font-size:11px}
+@media(prefers-reduced-motion:reduce){.nx-bt span{animation:none;opacity:1}#pcmAF[data-era="nexus"][data-nxb="1"] :is(.hu-me,.hu-wp,.af-map,.nx-sq){animation:none}}`;
