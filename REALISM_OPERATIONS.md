@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.17)
+# REALISM operations archive (v4.18)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -160,6 +160,7 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 04 SPLASHDOWN | `touchdown` | 2026-12-30 1510 | UTC+10:30 | WOOMERA, AUSTRALIA (31°12′S 136°49′E) | Reach the capsule before the others |
 | 05 HIGH GROUND | `orbit` | 2027-01-18 1200 | UTC+0 | STATION AURIGA, LOW ORBIT (412 KM ALT) | Go up to the station that sent the capsule |
 | 06 LAST STATION | `laststation` | 2027-01-19 0610 | UTC+0 | STATION AURIGA, LOW ORBIT (412 KM ALT) | Take the command centre before the station is lost |
+| 07 DEAD ORBIT | `graveside` | 2027-01-22 0940 | UTC+0 | KEEL YARD, LOW ORBIT (412 KM ALT) | Find out who ordered the ship without a name |
 
 ### OP-271 DOOR LIST
 

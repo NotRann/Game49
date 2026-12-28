@@ -24,6 +24,14 @@
 - `python3 frontend/tests/arena_zero_test.py`: 40 checks, 0 failed, with keys and with stick and buttons of an emulated phone: flying, rolling, braking, cases, eleven reloads (rifle empty, half full and while rolling, AK, submachine gun, pistol, pump shotgun, machine gun, bolt rifle, bullpup, revolver), change of weapon in the middle, grenade, breach, dark section, English, and that the next map has gravity again.
 - Speed on a computer without a graphics card, same run: low 49.9 ms a picture (LOWTIDE 51.2), mid 62.4 (68.3), high 73.8 (151.8).
 
+## GRAVESIDE: DEAD ORBIT (v4.18)
+- `arsenal/src/arena/maps14.js`, map key `graveside`. 99 × 63 × 38 m, ten areas on three layers: Dry Dock in the middle, Command Bridge above it, Wreckage Corridor below; Ship Assembly, Crew Modules and Cargo Processing in the west; Reactor Core, Cryo Storage and Emergency Section in the east; the Maintenance Spine and ducts round everything. No new rules: it uses all of the above.
+- Size: 12,379 places on the computer players' net against 4,157 in ORBITAL, 2.98 times as many (counted in the first layout; a few pieces of cover were added after that).
+- `arsenal/src/arena/sections.js`: which rooms can be seen from which, worked out with the same lines a shot uses, in the first seconds of a match. What cannot be seen is not drawn, people included. Of 6,408 random pairs of places that see each other none was called hidden here, 11 of 7,773 in ORBITAL.
+- Starting to a point in the middle takes 47 m for one side and 49 m for the other.
+- Tested: `arena_zero_check.mjs graveside` 42 checks, 0 failed; `arena_zero_test.py --map graveside` 40 checks, 0 failed.
+- Speed, same run, milliseconds a picture on a computer without a graphics card: low 52.1 (LOWTIDE 49.7), mid 65.6 (71.5), high 81.0 (151.1). Typical view on mid: 224 draw calls, 268 thousand triangles.
+
 ## Limits
 - There is no online play in this game, so nothing is synchronized over a network. Everybody else in a match is a computer player.
 - Not held in the hand on a real phone. How it feels is not tested.
