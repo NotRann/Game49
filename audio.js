@@ -17,7 +17,8 @@ let OFF=[];try{OFF=JSON.parse(LSa('a49off')||'[]')}catch(e){}const LOCK=()=>{try
 let shuf=LSa('a49shuf')!=='0',rep=LSa('a49rep')==='1',favs=[];try{favs=JSON.parse(LSa('a49fav')||'[]')}catch(e){}
 /* waveform analyser (only on http/https: same-origin audio; file:// would be silenced by the browser) */
 let AC=null,AN=null,AD=null;
-function hook(a){if(!/^https?:$/.test(location.protocol))return;try{const X=window.AudioContext||window.webkitAudioContext;if(!X)return;if(!AC){AC=new X();AN=AC.createAnalyser();AN.fftSize=128;AN.smoothingTimeConstant=.8;AN.connect(AC.destination);AD=new Uint8Array(AN.frequencyBinCount)}if(AC.state==='suspended')AC.resume().catch(()=>{});AC.createMediaElementSource(a).connect(AN)}catch(e){}}
+/* a match may ask the music to step back (arena_sound.js). A gain of its own: on an iPhone the volume of an audio element cannot be changed */let DG=null,DK=1;function duck(v){DK=v==null?1:Math.max(0,Math.min(1.5,v));if(DG)DG.gain.setTargetAtTime(DK,AC.currentTime,.35);else if(cur)cur.volume=Math.min(1,MV*DK)}
+function hook(a){if(!/^https?:$/.test(location.protocol))return;try{const X=window.AudioContext||window.webkitAudioContext;if(!X)return;if(!AC){AC=new X();AN=AC.createAnalyser();AN.fftSize=128;AN.smoothingTimeConstant=.8;DG=AC.createGain();DG.gain.value=DK;AN.connect(DG);DG.connect(AC.destination);AD=new Uint8Array(AN.frequencyBinCount)}if(AC.state==='suspended')AC.resume().catch(()=>{});AC.createMediaElementSource(a).connect(AN)}catch(e){}}
 const fade=(a,to,ms,done)=>{const from=a.volume,t0=performance.now();const step=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(step);else done&&done()};step()};
 const poolOf=c=>((c==='arcade'||c==='battle')?POOL.battle.concat(POOL.arcade):POOL[c]).filter(k=>AV(k)&&!BAD.has(k));
 const pick=c=>{let P=poolOf(c);if(!P.length)P=poolOf('menu');let k;
@@ -32,7 +33,7 @@ const PG=(location.pathname.match(/(dungeon|lanewar|lastink|xmas)\.html/)||[])[1
 const now=()=>{if(PGC)return PGC;if(document.body.classList.contains('tcg-open'))return 'xmas';/* ARENA FPS, menu and matches: the battle mix */if(document.getElementById('pcmAF'))return 'battle';const ar=document.getElementById('arena');if(!ar||ar.hidden)return 'menu';if(document.querySelector('#arena .nh-story'))return 'story';return 'battle'};
 setInterval(()=>{if(!started)return;const c=now();if(c!==ctx)playCtx(c)},600);
 const cache={};function sfx(k){try{if(LSa('g49hap')==='1'&&navigator.vibrate)navigator.vibrate(k==='locked'?[20,40,20]:8)}catch(e){}if(!sfxOn||!started||!BLOB[k])return;try{const b=cache[k]||(cache[k]=new Audio(src(k)));const a=b.cloneNode();a.volume=SV;a.play().catch(()=>{})}catch(e){}}
-window.A49={sfx,get ok(){return started&&sfxOn},
+window.A49={sfx,duck,get ok(){return started&&sfxOn},
  get st(){return {mv:MV,sv:SV,sfx:sfxOn,muted,off:OFF.slice(),lock:LOCK(),bg:LSa('a49bg')==='1',cur:curK,ctx:ctx||now()}},
  pools(){const o={};['menu','battle','story','arcade','xmas'].forEach(c=>o[c]=poolOf(c));return o},name:k=>NM(k),
  set(k,v){if(k==='mv'){MV=v;LSa('a49vol',v);if(cur)cur.volume=v}else if(k==='sv'){SV=v;LSa('a49sfxv',v)}else if(k==='sfx'){sfxOn=v;LSa('a49sfx',v?'1':'0');LSa('a49mute','0')}

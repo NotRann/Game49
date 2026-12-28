@@ -1,0 +1,3 @@
+/* sound_worker.js — draws sounds away from the picture, so that no frame is lost to it. In: { n: number of the order, k: 'world', name, v } or { n, k: 'shot', p: profile, v, o }. Out: { n, d: Float32Array, sr } */
+import { world } from './world.js'; import { shot, draw, SR } from './synth.js';
+self.onmessage = (e) => { const q = e.data; let r = null; try { r = q.k === 'world' ? world(q.name, q.v) : { d: q.k === 'shot' ? shot(q.p, q.v, q.o || {}) : draw(q.p, q.name, q.v), sr: SR }; } catch (x) { r = null; } if (!r || !r.d) return self.postMessage({ n: q.n, d: null }); const d = r.d.byteOffset || r.d.byteLength !== r.d.buffer.byteLength ? r.d.slice() : r.d; self.postMessage({ n: q.n, d, sr: r.sr }, [d.buffer]); };
