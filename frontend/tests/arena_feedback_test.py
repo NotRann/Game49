@@ -49,7 +49,7 @@ with sync_playwright() as p:
     fb.clear();F(0,1);F(1.571,2);F(3.14,3);F(-1.571,4);PT();o.four=L9().src.map(ang);F(0,1,60);PT();o.same=[L9().src.length,L9().src.find(s=>s.a===FO(1).i).v>L9().src.find(s=>s.a===FO(2).i).v];me.yaw+=1;PT();o.turn=ang(L9().src.find(s=>s.a===FO(1).i));me.yaw-=1;
     M.hurt(me,M.P[1],10,'gear|gas',0,null);PT();o.none=[!!L9().neutral,L9().src.length];for(let i=0;i<9;i++)F(i*.7,1+i);PT();o.many=L9().src.length;for(let i=0;i<120;i++){PT()}o.gone=[L9().src.length,L9().neutral];
     /* armour of the player */me.hp=150;me.vest=75;fb.clear();F(0,1,20);PT();o.vest=[L9().src[0].arm,document.querySelector('.fb-scr').classList.contains('ar'),+me.vest.toFixed(0),+me.hp.toFixed(0)];F(0,1,130);PT();o.brk=[me.vest,document.querySelector('.fb-a').textContent];
-    fb.clear();me.hp=30;me.hurt=M.t;SOUND.length=0;for(let i=0;i<900;i++){me.hp=Math.min(me.hp,30);PT()}o.low=[L9().low,L9().lowN];me.hp=150;PT();o.ok=L9().low;return o}""")
+    fb.clear();PCM.arenafps._state().opt.crit=0;for(let i=0;i<240;i++)PT();me.hp=30;me.hurt=M.t;SOUND.length=0;for(let i=0;i<900;i++){me.hp=Math.min(me.hp,30);PT()}o.low=[L9().low,L9().lowN];me.hp=150;PT();o.ok=L9().low;PCM.arenafps._state().opt.crit=1;return o}""")
     ck('directions are those of the attackers: ahead, right, behind, left, and turn with the view',[round(x,1) for x in r['four']]==[0,1.6,3.1,-1.6] and r['turn']==-1,r)
     ck('one attacker is one line that grows; at most six; all fade',r['same']==[4,True] and r['many']==6 and r['gone']==[0,None],r)
     ck('harm from nowhere has its own ring and no direction',r['none'][0] and r['none'][1]==4,r['none'])
