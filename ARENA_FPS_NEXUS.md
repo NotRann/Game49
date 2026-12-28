@@ -1,6 +1,6 @@
-# ARENA FPS — NEXUS (future era): audit and plan
+# ARENA FPS — NEXUS (future era): audit, plan and report
 
-State on 28 December 2026: **stage 1 of 5 is built (v4.28); stages 2 to 5 are not.** The owner's specification has twelve phases; this file says what exists, what is reused and in which order it is built.
+State on 29 December 2026: **all five stages are built (v4.28 and v4.29).** What is missing or not tested stands at the end of this file. The owner's specification has twelve phases; this file says what exists, what is reused and in which order it is built.
 
 ## Audit
 
@@ -46,5 +46,38 @@ Costly parts to watch: the minimap (36 pictures a second), full-screen passes, s
 - `lid` on a map: height of a roof that closes the whole place. Plans, small map and tablet leave it out, and a strike cannot be set on top of it. Also set on THE ARCHIVE, whose small map showed only its roof.
 - Operation OP-349 GLASS VILLAGE, 9 March 2061 (a proposal, see Story).
 - Test: `frontend/tests/arena_nexus_test.py`.
+
+**Stage 2, command (v4.29).** Every reward says what kind of call it is (`callOf` in `ops.js`): quick, one target, several targets, direct control. On NEXUS maps the wrist device replaces tablet, radio, controller, switch and designator (`nxt`, `nxs`, `nxd` in `ops_models.js`); steps, times, checks and ways out are those of `ops.js`, quick calls are shorter. The picture on the wrist (`ops_view.js`) is shown large as Tactical Command Vision; a finger on it chooses the place on a phone. Closed ground under a roof is drawn dark, by asking the rules. Several targets: up to three marks, never two on one spot, aim takes the last one back, nothing is sent before all are confirmed, and `M.skUse` looks at every place again.
+
+**Stage 3, machines (v4.29).** Machines are steered from the wrist, with the same visor over the picture. New shapes for UAV, Counter-UAV, Advanced UAV, High Watch, attack and escort aircraft, gunship, strike aircraft, missile, sentry, four drones, Mule, Hammerhead and package (`nx_models.js`); sizes, weak points and behaviour are the old ones. Two rewards of this era only: GRID SCAN (5 eliminations, quick) and TRIAD LANCE (7 eliminations, three targets). They are refused everywhere else, and shown for choosing on NEXUS maps only.
+
+**Stage 4, soldiers and arrival (v4.29).** Armour over the ordinary figure in three fits (`armor.js`), three draw calls a soldier, strips in the colour of the side. No names, persons or abilities; hit areas are decided in `sim.js` and did not change. The squad comes by transit platform (`lifts.js`, `lift_models.js`, sequence of `lift.js`): it waits inside, takes its weapons, the doors open, all walk to their places.
+
+**Stage 5, presentation (v4.29).** Loading file, title, ending and results in the look of the era (`data-es`). Containment failure as an event of the base: amber lamps, a little of it in the light, two low notes. It changes no number of the match (tested).
+
+## Report
+
+**New files:** `arsenal/nexus_hud.js`, `arsenal/src/arena/maps20.js`, `arsenal/src/arena/nx_models.js`, `arsenal/src/arena/armor.js`, `frontend/tests/arena_nexus_test.py`, two pictures of the map.
+
+**Extended:** `arena.js`, `arena_hud.js`, `arena_load.js`, `announcer.js`, `ops.js`, `ops_models.js`, `ops_view.js`, `remote.js`, `play.js`, `streaks.js`, `streaks2.js`, `streak_view.js`, `threats.js`, `events.js`, `events_view.js`, `lifts.js`, `lift.js`, `lift_models.js`, `props_view.js`, `view.js`, `outworld.js`, `look.js`, `decals.js`, `operator.js`, `rlm_ops.js`, `rlm_brief.js`, `lang/en.js`.
+
+**Not done, or done smaller than asked:**
+
+- The announcer has no recorded lines for GRID SCAN, TRIAD LANCE and the containment alarm. They are written on the screen; the voice pack needs its speech model, which is not available here.
+- No online play exists, so synchronisation, late joining and disconnects cannot be built or tested. All decisions go through `sim.js`.
+- One map of the era. The door gunner keeps the old helicopter with new colours.
+- No door lockdown during the alarm: it would change ways, and that was not approved.
+- The future setting (OP-349, 2061) is a proposal until the owner agrees.
+- Tested in an emulated browser with a software renderer only. **Not on a real phone and not on a graphics card**, so there is no frame rate here.
+
+**Drawing cost** (method as in `ARENA_FPS_PERFORMANCE_REPORT.md`, same run):
+
+| Map | Medium: draws, middle / most | triangles | High: draws, middle / most | triangles |
+|---|---|---|---|---|
+| site09 | 214 / 252 | 309 k | 308 / 404 | 533 k |
+| archive | 201 / 234 | 371 k | 262 / 322 | 576 k |
+| blacksite | 272 / 283 | 314 k | 354 / 409 | 483 k |
+
+BLACKSITE 09 needs about 60 draw calls more than its neighbours, mostly armour and the platform doors; it is near Times Square, which is the heaviest so far. Rules cost 0.058 ms a step (site09 0.088).
 
 Untouched throughout: weapons, Gunsmith, movement, damage, match rules, every other map.

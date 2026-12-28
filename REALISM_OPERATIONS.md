@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.28)
+# REALISM operations archive (v4.29)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
