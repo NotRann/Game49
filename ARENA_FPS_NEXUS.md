@@ -170,10 +170,10 @@ There is no network play in this game, so nothing about synchronisation was buil
 
 | Event | Where | What stays |
 |---|---|---|
-| Orbital debris | BLACKSITE 09 (through the roof), open NEXUS maps | the wreck, as cover |
-| Aircraft out of control | TERRACE 61 | the wreck |
-| Dropship going down | SKYHOOK | the hull |
-| Pressure failure | BLACKSITE 09 | nothing, but four laboratory walls are open |
+| Orbital debris | BLACKSITE 09 (through the roof), TIDE CORE, SWARMWORKS, ATOLL 9, TERRACE 61 | the wreck, as cover |
+| Aircraft out of control | LINE ZERO, SWARMWORKS, TERRACE 61 | the wreck |
+| Dropship going down | SKYHOOK, ATOLL 9 | the hull |
+| Pressure failure | BLACKSITE 09, SKYHOOK, TIDE CORE, LINE ZERO | nothing; in BLACKSITE 09 four laboratory walls are open afterwards |
 
 Eight or nine seconds of warning with a red ring, then the flight, then the impact. Whoever stands in the ring is thrown out badly hurt and never killed by it. Each happens at most once in a match, and none when battlefield events are switched off. Wrecks wait as solid pieces of the map, so shots, steps and computer players treat them like any other cover.
 
