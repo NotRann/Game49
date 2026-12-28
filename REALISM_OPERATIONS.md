@@ -353,6 +353,18 @@ The training camp was sent five floor plans without a sender. Each one is exact 
 | 04 THE CLIMB | `laurels` | 2027-02-09 1610 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Reach the upper hall before the other side |
 | 05 LOOSE PAGES | `archive` | 2027-02-11 1120 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Find the page that says who drew the plans |
 
+### OP-281 RUNNING BULLET
+
+The chest in Paris was empty. What was in it is aboard an express that does not stop on the way. A squad has been sitting among the passengers since the first station, its weapons in the bags at their feet.
+
+- **WESTERN COALITION:** Take the train carriage by carriage, from the back to the front, before the last tunnel.
+- **SHADOW COMPANY:** Shadow Company holds the locomotive. All they need is that it does not stop before the end of the line.
+- **If it fails:** If the train arrives, the goods change hands once more and nobody will know where they went.
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 EXPRESS | `bullet` | 2027-02-18 0740 | UTC+1 | UELZEN, GERMANY (52°58′N 10°34′E) | Take the train before it reaches the end of the line, and find what was in the chest |
+
 ### OP-349 GLASS VILLAGE
 
 Blacksite 09 has not answered for forty minutes. The roof over its hall stands open, and nobody ever pulled down the old village inside.
