@@ -38,7 +38,7 @@ Graphics → Environment → *Surroundings* (`out`), from the next match on:
 ## Not done
 
 - BUNKER, LAB 49, WARD 49 and PARALLAX: closed rooms, nothing outside can be seen. Unchanged.
-- LOWTIDE keeps the drowned city it got in 4.05 (`tide_town.js`).
+- LOWTIDE keeps the drowned city it got in 4.09 (`tide_town.js`).
 - Tracks (FIRST STEPS, SKYLINE), VERTICAL ASCENT, the training facility and CAMPAIGN keep what they had.
 - Parked and passing cars are simple shapes. They are never nearer than 13 m.
 - Seen in an emulated Chromium without a graphics card only, no real phone or PC.
