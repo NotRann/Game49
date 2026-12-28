@@ -47,3 +47,5 @@ The hub, the profile, the pass and the card collection are the frame round both 
 * A record exists once. Somebody who can be met in both is one record with a note, not two.
 * What is not known is entered as open, with its question. Nothing is filled in by guessing.
 * One universe does not quote people, places or events of the other in player-facing text.
+
+**Exception, 28 December 2026, decided by the owner:** Arena FPS may show places of the campaign as places (OP-280 RECALL: Calder Street, Vesper Club, Tower of Laurels, The Archive). No characters, documents, events or endings go with them.

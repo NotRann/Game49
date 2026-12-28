@@ -27,3 +27,17 @@ Limits: emulated browser only, never on a real phone. A picture has 205–300 dr
 CINDER LINE has a sight limit (`sight: 48` in the map): computer players do not see an enemy beyond it, because the smoke hides him from the player too. It can carry several kinds of air at once (`wx2` in look.js).
 
 ÉTOILE: the walk from a spawn up the scaffold to the roof was run in the simulation (57 nodes, 16.9 s).
+
+## Operation Recall (v4.27)
+
+Five arenas take the place, never the story, of campaign locations. The owner chose them on 28 December 2026 from the candidate report. In the world of Arena FPS they are full-size copies built in the training camp (OP-280), so nothing of Q6 or Kardia is retold.
+
+| Arena | From | Size | What was changed for play |
+|---|---|---|---|
+| 17 CALDER STREET `calder` | Q6 01, 02 | 75 × 48 m | a second stair, two fire escapes, the lobby opened to the upper floor |
+| THE VESPER CLUB `vesper` | Q6 04, 07 | 69 × 48 m | a gallery all round, a stair in each corner, the plan made even on both sides |
+| VESPER, CLOSED `vesperx` | Q6 05 | 69 × 48 m | the same plan; hole in the ceiling, rubble as a way up |
+| TOWER OF LAURELS `laurels` | Kardia 3 | 81 × 66 m | halls stacked in three levels, stairs outside and inside; the spire above is only seen |
+| THE ARCHIVE `archive` | Kardia 5 | 66 × 45 m | balconies, a bridge, exam hall and grader's office as starting rooms |
+
+Not taken over: the basement of the club. All five are mirrored left to right.

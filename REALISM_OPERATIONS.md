@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.26)
+# REALISM operations archive (v4.27)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -336,6 +336,22 @@ A fire has burnt in the old forbidden zone near Verdun for three days. It laid b
 |---|---|---|---|---|---|
 | 01 OLD GROUND | `cinder` | 2027-01-22 1640 | UTC+1 | VERDUN, FRANCE (49°13′N 5°26′E) | Search the pillbox and keep everybody else out of the trenches |
 | 02 EIGHT AVENUES | `etoile` | 2027-01-25 1110 | UTC+1 | PARIS, FRANCE (48°52′N 2°18′E) | Close all eight avenues until the chest is found |
+
+### OP-280 RECALL
+
+The training camp was sent five floor plans without a sender. Each one is exact down to the desk drawers. The engineers have built them all, and no town in the world has such buildings.
+
+- **WESTERN COALITION:** Go in first, write down everything that differs from the plan, and let nobody carry anything out.
+- **SHADOW COMPANY:** Shadow Company wants the original drawings, because the paper is the same as in the Paris chest.
+- **If it fails:** Three soldiers say they have been here before. The buildings were finished yesterday.
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 SEVENTEEN | `calder` | 2027-02-02 1730 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Clear the building room by room and learn what the plan was drawn from |
+| 02 LAST ORDERS | `vesper` | 2027-02-04 1815 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Hold the floor and both sides of the gallery |
+| 03 AFTER CLOSING | `vesperx` | 2027-02-06 0940 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Search the same building in the state the second plan describes |
+| 04 THE CLIMB | `laurels` | 2027-02-09 1610 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Reach the upper hall before the other side |
+| 05 LOOSE PAGES | `archive` | 2027-02-11 1120 | UTC+1 | THUN, SWITZERLAND (46°45′N 7°37′E) | Find the page that says who drew the plans |
 
 ### TR-049 OPEN GATE
 
