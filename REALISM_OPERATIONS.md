@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.25)
+# REALISM operations archive (v4.26)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -323,6 +323,19 @@ The Aurora drives hold nine leases, in six countries and in Antarctica. Every ro
 | 07 THREE LEVELS | `crosstown` | 2027-01-16 0815 | UTC−5 | NEW YORK CITY, UNITED STATES (40°43′N 74°00′W) | Close all three levels of the crossing |
 | 08 EVERY SCREEN | `timessquare` | 2027-01-17 1850 | UTC−5 | NEW YORK CITY, UNITED STATES (40°46′N 73°59′W) | Take the control room below the news tower in time |
 | 09 ROUND TABLE | `piccadilly` | 2027-01-20 1620 | UTC+0 | LONDON, UNITED KINGDOM (51°31′N 0°08′W) | Hold the circus and the station hall until the signatory is caught |
+
+### OP-279 RED ZONE
+
+A fire has burnt in the old forbidden zone near Verdun for three days. It laid bare trenches, a pillbox and a cellar that is on no map. In the first night a chest vanished from it.
+
+- **WESTERN COALITION:** Search the wood before the rain comes, then catch the chest before it leaves the capital.
+- **SHADOW COMPANY:** Shadow Company is paid to carry the chest. All they were told is not to open it.
+- **If it fails:** The seal on the chest is the one on the nine leases. If it is lost, everything ends here.
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 OLD GROUND | `cinder` | 2027-01-22 1640 | UTC+1 | VERDUN, FRANCE (49°13′N 5°26′E) | Search the pillbox and keep everybody else out of the trenches |
+| 02 EIGHT AVENUES | `etoile` | 2027-01-25 1110 | UTC+1 | PARIS, FRANCE (48°52′N 2°18′E) | Close all eight avenues until the chest is found |
 
 ### TR-049 OPEN GATE
 

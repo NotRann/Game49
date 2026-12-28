@@ -11,8 +11,10 @@
 | CROSSTOWN `crosstown` | Lower Manhattan, New York | 69 × 57 m | subway, street, upper floors, roofs |
 | TIMES SQUARE `timessquare` | New York | 90 × 72 m | subway, plaza, canopies and red steps |
 | PICCADILLY CIRCUS `piccadilly` | London | 114 × 90 m | station, circus, curved balconies |
+| CINDER LINE `cinder` (v4.26) | near Verdun, France | 96 × 66 m | trenches, ground |
+| ÉTOILE `etoile` (v4.26) | Paris | 120 × 105 m | shops and avenues, scaffold, roof of the arch at 14 m |
 
-Layouts: `arsenal/src/arena/maps16.js`, `maps17.js`, mirrored left to right. Places are real; buildings, shops, advertisements and events are made up. They are inspired by the places, not copies to scale. Operation OP-278 LONG LEASE.
+Layouts: `arsenal/src/arena/maps16.js`, `maps17.js`, `maps18.js`, mirrored left to right. Places are real; buildings, shops, advertisements and events are made up. They are inspired by the places, not copies to scale. Operation OP-278 LONG LEASE.
 
 **Screens** (`signs_view.js`): every large one holds two pictures and changes in its own time; all go dark with the power event. From time to time one shows a fighter of PCM GAME as WANTED: portrait and callsign only, chosen from the fighters with numbers of their own. Women of class 49 and class 50 are left out, as everywhere outside the cards.
 
@@ -21,3 +23,7 @@ Layouts: `arsenal/src/arena/maps16.js`, `maps17.js`, mirrored left to right. Pla
 Checks: `arena_maps_check.mjs` (per map), `arena_orbit_check.mjs` 9/0, `frontend/tests/arena_regions_test.py`.
 
 Limits: emulated browser only, never on a real phone. A picture has 205–300 draw calls in a running match, which is more than the older compact arenas; not measured on a phone. Computer players do not use the thrusters on ORBITAL on purpose.
+
+CINDER LINE has a sight limit (`sight: 48` in the map): computer players do not see an enemy beyond it, because the smoke hides him from the player too. It can carry several kinds of air at once (`wx2` in look.js).
+
+ÉTOILE: the walk from a spawn up the scaffold to the roof was run in the simulation (57 nodes, 16.9 s).

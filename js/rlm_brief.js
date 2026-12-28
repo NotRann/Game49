@@ -86,7 +86,11 @@ OP-277|risk|ตึกอยู่ได้อีกไม่กี่นาท�
 OP-278|now|ข้อมูลจากตึก AURORA คือสัญญาเช่าห้องเก้าฉบับ ในหกประเทศและทวีปแอนตาร์กติกา ทุกห้องเช่าไว้ร้อยปีและจ่ายครบแล้ว ไม่มีใครรู้ว่าในห้องมีอะไร|The Aurora drives hold nine leases, in six countries and in Antarctica. Every room is rented for a hundred years and paid in full. Nobody knows what is in them
 OP-278|a|ไปให้ถึงทีละห้อง เก็บของในห้อง และหาว่าใครเป็นคนเซ็น|Reach one room after another, take what is there, and find out who signed
 OP-278|b|สำนักคราสรู้แล้วว่ารายชื่อหลุด และกำลังเก็บกวาดห้องจากปลายทั้งสองด้านของรายการ|The Eclipse Directorate knows that the list is out and is clearing the rooms from both ends of it
-OP-278|risk|ของในแต่ละห้องเป็นชิ้นส่วนของสิ่งเดียวกัน ขาดไปชิ้นเดียวก็ไม่มีใครรู้ว่ามันคืออะไร|What lies in the rooms belongs together. With one piece missing nobody will know what it was`;
+OP-278|risk|ของในแต่ละห้องเป็นชิ้นส่วนของสิ่งเดียวกัน ขาดไปชิ้นเดียวก็ไม่มีใครรู้ว่ามันคืออะไร|What lies in the rooms belongs together. With one piece missing nobody will know what it was
+OP-279|now|ไฟป่าไหม้เขตหวงห้ามเก่าใกล้ VERDUN สามวัน เปิดให้เห็นคู บังเกอร์ และห้องใต้ดินที่ไม่มีในแผนที่ไหน หีบใบหนึ่งหายไปจากห้องนั้นคืนแรก|A fire has burnt in the old forbidden zone near Verdun for three days. It laid bare trenches, a pillbox and a cellar that is on no map. In the first night a chest vanished from it
+OP-279|a|ค้นป่าก่อนฝนลง แล้วตามหีบไปให้ทันก่อนมันออกจากเมืองหลวง|Search the wood before the rain comes, then catch the chest before it leaves the capital
+OP-279|b|SHADOW COMPANY รับจ้างขนหีบ คนจ้างบอกแค่ว่าห้ามเปิด|Shadow Company is paid to carry the chest. All they were told is not to open it
+OP-279|risk|ตราบนหีบตรงกับสัญญาเช่าเก้าฉบับ ถ้าหีบหาย เรื่องทั้งหมดจบตรงนี้|The seal on the chest is the one on the nine leases. If it is lost, everything ends here`;
   const MIS = `
 M:m1|หมู่บ้านปากหุบเขาว่างเปล่า แต่ควันยังขึ้นจากปล่องไฟสองหลัง กองบัญชาการเหล็กใช้บ้านไม้เก็บกระสุนของด่านทั้งหมด|The village at the mouth of the valley is empty, yet two chimneys still smoke. The Directorate keeps the ammunition of all its posts in the timber houses
 M:m2|ลานซ่อมรถคือที่เดียวที่กองบัญชาการเหล็กเติมน้ำมันได้ ต้องคุมสามจุดพร้อมกันไม่ให้รถเกราะออกไปปิดถนนอีก|The repair yard is the only place where the Directorate can refuel. All three points have to be held at once, or its armour goes back to the road
@@ -165,6 +169,8 @@ steelframe|วันหยุดยาวทำให้ไซต์ก่อส
 yule|ร้านค้ายังเปิดไฟอยู่ คนหลบหลังซุ้มขนม ประตูเมืองแคบและต้องใช้เวลากว่าทุกคนจะออกหมด|The stalls are still lit and people hide behind them. The town gate is narrow, and it takes time to get everybody out
 aurelia|เสียงวิทยุมาจากห้องอาหารกัปตัน โต๊ะยังจัดไว้สำหรับหกคน แต่ไม่มีใครอยู่|The call came from the captain’s dining room. The table is still laid for six, and nobody is there
 aftershock|เครื่องเก็บข้อมูลอยู่ชั้นสามของตึก บันไดยังใช้ได้ อาฟเตอร์ช็อกครั้งต่อไปจะเป็นครั้งสุดท้ายของตึกนี้|The drives are on the third floor. The stairs still hold. The next aftershock will be this tower’s last
+cinder|ไฟยังลามอยู่รอบป่า ซากรถถังกับเครื่องบินมาจากพิพิธภัณฑ์กลางแจ้งที่ไหม้ไปแล้ว รอยเท้าใหม่ลงไปในคูที่ไม่มีใครเดินมาร้อยปี|The fire still runs round the wood. The tank and the aircraft belong to an open-air museum that has burnt down. Fresh footprints lead into a trench where nobody has walked for a hundred years
+etoile|ตำรวจกั้นวงเวียนตั้งแต่เช้า รถที่ขนหีบยังอยู่ข้างใน จอดปนอยู่กับรถอีกหลายสิบคัน และมีคนอยู่บนนั่งร้านของประตูชัย|The police closed the circus this morning. The car with the chest is still inside, among dozens of others, and somebody is up on the scaffold of the arch
 sandhouse|เมืองนี้ไม่มีใครอยู่มาเจ็ดสิบปี แต่มีรอยรถใหม่บนเนินทราย และหน้าต่างชั้นสองบานหนึ่งเพิ่งถูกกวาดทรายออก|Nobody has lived here for seventy years, yet there are fresh tyre marks on the dune, and one upper window has just been swept clear
 tulou|บ้านหลังนี้เคยมีแปดสิบครอบครัว ตอนนี้เหลือไว้ให้นักท่องเที่ยวดู วันนี้ปิดซ่อม แต่ไม่มีช่างมาสักคน|Eighty families once lived in this house. Now it is kept for visitors. Today it is closed for repairs, and not one workman has come
 icebound|เรือตัดน้ำแข็งลำนี้ติดอยู่ที่ท่าตั้งแต่เดือนตุลาคม ลูกเรือกลับบ้านไปแล้ว แต่ปล่องยังมีควัน|The icebreaker has been stuck at its berth since October. Its crew went home, yet the funnel still smokes
