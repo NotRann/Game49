@@ -20,5 +20,5 @@ export function createRemote(x) {
   };
 }
 /* how good the connection is, 0…1. Radio of small machines on the ground and drones: distance, walls and a jammer of the enemy count; the big ones hang on a satellite and are not touched by it. Shown, never taken off the steering: what cuts it is an EMP, as before */
-export const RADIO = { scout: 1, boomc: 1, mule: 1, bombk: 1 };
+export const RADIO = { scout: 1, boomc: 1, mule: 1, bombk: 1, spect: 1, brk: 1 };
 export function signal(M, me, e) { if (e.off > 0) return 0; if (!RADIO[e.k]) return 1; const d = Math.hypot(e.x - me.x, e.y - me.y, e.z - me.z); let s = 1 - Math.min(.45, d / 170); if (!M.w.sees(M.eyeOf(me), [e.x, e.y + .5, e.z])) s -= .14; if (M.jammed && M.jammed(me)) s -= .42; return Math.max(.08, s); }
