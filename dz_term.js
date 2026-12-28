@@ -5,8 +5,9 @@
 (function(){'use strict';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G=n=>{try{return(0,eval)(n)}catch(e){}};
-const EN={'ประจำตัว':'IDENTITY','ชีวประวัติ':'BIOGRAPHY','ผลประเมิน':'ASSESSMENT','อุปกรณ์':'EQUIPMENT','บันทึกภาคสนาม':'FIELD RECORDS','ร่าง':'VARIANTS','แฟ้มคดีค้าง':'UNRESOLVED CASE','ข่าวกรองความสัมพันธ์':'ASSOCIATES','ประวัติทางจิตวิทยา':'OBSERVER FILE'};
-const KIND={'ประจำตัว':'id','ชีวประวัติ':'bio','ผลประเมิน':'eval','อุปกรณ์':'kit','บันทึกภาคสนาม':'field','ร่าง':'forms','แฟ้มคดีค้าง':'case','ข่าวกรองความสัมพันธ์':'net','ประวัติทางจิตวิทยา':'psy'};
+const EN={id:'IDENTITY',bio:'BIOGRAPHY',eval:'ASSESSMENT',kit:'EQUIPMENT',field:'FIELD RECORDS',forms:'VARIANTS',case:'UNRESOLVED CASE',net:'ASSOCIATES',psy:'OBSERVER FILE'},TAG={CASE:'case',NET:'net',OBS:'psy'},ROW={case:'CASE BOARD',net:'ASSOCIATES',psy:'OBSERVER LOG'};
+/* which document a page is: by what is on it, not by its heading, which may stand in English */
+function kinds(el,arts){const tags=[...el.querySelectorAll('.dz2-tray .dz2-stamp2')].map(x=>TAG[x.textContent.trim()]);let k=0;return arts.map((a,i)=>a.classList.contains('dz2-tray')?'tray':a.querySelector('.dz-h .dz2-bk')?tags[k++]||'case':i===0?'id':i===1?'bio':a.querySelector('.dz-forms')?'forms':a.querySelector('.dz-rec')?'field':a.querySelector('.dz-ld')||a.querySelector('.dzx-ids')?'kit':i===2?'eval':'kit')}
 const name=a=>{const s=a.querySelector('.dz-h span');return s?s.textContent.trim():''};
 const PLACE=new Map(); /* where each reader was: "person|page" → scroll */
 function build(el){
@@ -16,14 +17,16 @@ function build(el){
  const arts=[...el.querySelectorAll('.dz-p')],nav=el.querySelector('.dz-tabs'),btns=[...nav.querySelectorAll('button')],fold=el.querySelector('.dz-fold'),stack=el.querySelector('.dz-stack');
  const file=((arts[0].querySelector('.dz-h small')||{}).textContent||'').replace(/\s*·.*$/,'').replace('แฟ้ม ','');
  /* the index: every open document by its whole name */
- btns.forEach((b,i)=>{const a=arts[i];if(!a)return;const n=name(a);if(b.classList.contains('dz2-intel')){const c=b.querySelector('i');b.innerHTML='<small>INTEL</small><span>เอกสารลับ'+(c?' <i>'+esc(c.textContent)+'</i>':'')+'</span>'}
-  else if(EN[n])b.innerHTML='<small>'+EN[n]+'</small><span>'+esc(n)+'</span>';if(KIND[n])a.dataset.kind=KIND[n];else if(a.classList.contains('dz2-tray'))a.dataset.kind='tray'});
+ const KD=kinds(el,arts);arts.forEach((a,i)=>{a.dataset.kind=KD[i]});
+ btns.forEach((b,i)=>{const a=arts[i];if(!a)return;if(b.classList.contains('dz2-intel')){const c=b.querySelector('i');b.innerHTML='<small>INTEL</small><span>เอกสารลับ'+(c?' <i>'+esc(c.textContent)+'</i>':'')+'</span>'}
+  else if(EN[KD[i]])b.innerHTML='<small>'+EN[KD[i]]+'</small><span>'+esc(name(a))+'</span>'});
  /* left: who this is. The photograph itself moves here, so whatever happens to it (59, the grader) still happens */
  const L=document.createElement('aside');L.className='t-l';const dl=arts[0].querySelector('.dz-id dl'),row={};
  if(dl)dl.querySelectorAll('dt').forEach(dt=>{if(dt.nextElementSibling)row[dt.textContent.trim()]=dt.nextElementSibling});
  const un=row.CALLSIGN&&row.CALLSIGN.querySelector('.dz-un'),tab=el.querySelector('.dz-tab');
  L.innerHTML='<div class="t-ref"><span>PERSONNEL FILE</span><b>'+esc(file)+'</b></div><div class="t-ph"></div><div class="t-who"><div class="t-cs">'+(tab?tab.innerHTML:'')+'</div><div class="t-nm">'+esc(p.pcm&&p.real?p.real:p.name||'')+'</div>'+(un?'<div class="t-un">'+esc(un.textContent.replace(/[()]/g,''))+'</div>':'')+'</div><dl class="t-dl">'+
   ['รุ่น','สังกัด','สายงาน','ความชำนาญ'].filter(k=>row[k]).map(k=>'<dt>'+k+'</dt><dd>'+row[k].innerHTML+'</dd>').join('')+'</dl>';
+ { /* the longest word of the callsign stays on one line beside the badge */ const c=L.querySelector('.t-cs'),n=Math.max(...(c.textContent.trim().split(/\s+/).map(w=>[...w].length)),1);c.style.setProperty('--cs',Math.max(14,Math.min(23,Math.floor(162/(n*.655))))+'px')}
  const ph=arts[0].querySelector('.dz-ph'),sq=arts[0].querySelector('.dz-sqA');if(ph)L.querySelector('.t-ph').appendChild(ph);if(sq)L.querySelector('.t-who').appendChild(sq);
  /* right: what may be read */
  const R=document.createElement('aside');R.className='t-r';const rows=[...el.querySelectorAll('.dz2-tray .dz2-row')],open=rows.filter(r=>r.classList.contains('open')).length;
@@ -45,9 +48,8 @@ function build(el){
  const acts=el.querySelector('.dz-acts');if(acts)fold.appendChild(acts);
  /* the place in each document is kept, also after looking at somebody else */
  const key=()=>{const a=arts.find(x=>x.hasAttribute('data-on'));return a?(p.name+'|'+a.dataset.i):''};let was='';
- const mark=()=>{const k=key();if(k===was)return;was=k;const a=arts.find(x=>x.hasAttribute('data-on'));if(!a)return;const n=name(a);bar.querySelector('.t-pg').textContent=EN[n]||'INTEL';stack.scrollTop=PLACE.get(k)||0;
-  R.querySelectorAll('.t-doc').forEach(b=>b.classList.toggle('on',!!EN[n]&&b.querySelector('b').textContent===({case:'CASE BOARD',net:'ASSOCIATES',psy:'OBSERVER LOG'})[KIND[n]]))
-;const b=nav.querySelector('button.on');if(b&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2})};
+ const mark=()=>{const k=key();if(k===was)return;was=k;const a=arts.find(x=>x.hasAttribute('data-on'));if(!a)return;const n=a.dataset.kind;bar.querySelector('.t-pg').textContent=EN[n]||'INTEL';stack.scrollTop=PLACE.get(k)||0;
+  R.querySelectorAll('.t-doc').forEach(b=>b.classList.toggle('on',!!ROW[n]&&b.querySelector('b').textContent===ROW[n]));const b=nav.querySelector('button.on');if(b&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:b.offsetLeft-nav.clientWidth/2+b.offsetWidth/2})};
  stack.addEventListener('scroll',()=>{if(was)PLACE.set(was,stack.scrollTop)},{passive:true});
  new MutationObserver(mark).observe(stack,{subtree:true,attributes:true,attributeFilter:['data-on']});mark();return true}
 const stage=document.getElementById('stage');
@@ -65,12 +67,12 @@ function notices(){const hq=document.getElementById('pcmHQ'),L=BARS.map(i=>docum
 notices();setInterval(notices,400);
 
 const s=document.createElement('style');s.id='dzTm';s.textContent=`
-#hqNews{position:absolute;z-index:6;left:58px;top:92px;width:min(440px,calc(100vw - 48px));display:grid;gap:8px}#hqNews[hidden]{display:none}
+#pcmHQ:has(.hq-play.on) #hqNews{visibility:hidden}#hqNews{position:absolute;z-index:2;left:58px;top:92px;width:min(440px,calc(100vw - 48px));display:grid;gap:8px}#hqNews[hidden]{display:none}
 #pcmHQ #hqNews>*{margin:0!important;width:100%!important;max-width:none;box-sizing:border-box;border-radius:0!important;border:1px solid #ffffff24!important;border-left:3px solid #f2a93b!important;background:#0a0d11e0!important;box-shadow:none!important;padding:9px 12px!important;color:#eef1f3!important;min-height:52px;font-size:13px}
 #pcmHQ #hqNews #xmBan{border-left-color:#3fa45c!important}
 #pcmHQ #hqNews b{font-size:14.5px;color:#fff}#pcmHQ #hqNews small{color:#b6bfc6;font-size:12px}#pcmHQ #hqNews .i{font-size:22px}
-@media(max-width:760px){#hqNews{left:24px;top:124px;width:calc(100vw - 48px)}}
-@media(max-height:560px){#hqNews{display:none}}
+@media(max-width:760px),(orientation:portrait){#hqNews{left:32px;top:126px;width:min(560px,calc(100vw - 64px))}}@media(max-width:560px){#hqNews{left:24px;width:calc(100vw - 48px)}}
+@media(max-height:560px) and (orientation:landscape){#hqNews{left:auto;right:38px;top:60px;width:min(304px,38vw);gap:6px}#pcmHQ #hqNews>*{min-height:44px;padding:5px 9px!important;gap:8px!important}#pcmHQ #hqNews b{font-size:13px;line-height:1.35}#pcmHQ #hqNews small{display:none}#pcmHQ #hqNews .i{font-size:18px}}
 
 body.dz-term{--t0:#0a0e12;--t1:#0f151a;--t2:#151d24;--t3:#1c2730;--ln:#2b3a45;--cy:#6fd3e8;--cy2:#6fd3e826;--tx:#d6e0e5;--dm:#8c9ca6;--am:#eaa83c;--rd:#ff7367;--gn:#79d49f;--mo:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,"Sarabun",monospace;--hd:"Chakra Petch","Sarabun",sans-serif}
 body.dz-term #xmSnow{opacity:.12}
@@ -99,7 +101,7 @@ body.dz-term #xmSnow{opacity:.12}
 .dz.dzt.dz2 .t-ph::after{content:"";position:absolute;left:7px;right:7px;top:7px;height:34%;pointer-events:none;background:linear-gradient(transparent,#6fd3e81c 92%,#6fd3e8b0);animation:tScan 1.5s cubic-bezier(.4,.1,.5,1) 1 both}@keyframes tScan{from{transform:translateY(-100%);opacity:1}to{transform:translateY(200%);opacity:0}}
 .dz.dzt.dz2 .dz-ph{transform:none;background:none;padding:0;box-shadow:none;overflow:hidden}.dz.dzt.dz2 .dz-ph img{filter:saturate(.82) contrast(1.05);aspect-ratio:4/5}
 .dz.dzt.dz2 .t-who{position:relative;padding-right:56px}.dz.dzt.dz2 .t-who .dz-sqA{position:absolute;right:0;top:0;width:50px!important;height:50px!important;font-size:24px!important;opacity:1;margin:0;transform:none}
-.dz.dzt.dz2 .t-cs{font:700 23px/1.12 var(--hd);color:#fff;overflow-wrap:anywhere}.dz.dzt.dz2 .t-nm{font:600 14.5px/1.4 "Sarabun",sans-serif;margin-top:4px}.dz.dzt.dz2 .t-un{font:500 12px var(--mo);color:var(--cy);margin-top:3px}
+.dz.dzt.dz2 .t-cs{font:700 var(--cs,23px)/1.15 var(--hd);color:#fff;overflow-wrap:anywhere}.dz.dzt.dz2 .t-nm{font:600 14.5px/1.4 "Sarabun",sans-serif;margin-top:4px}.dz.dzt.dz2 .t-un{font:500 12px var(--mo);color:var(--cy);margin-top:3px}
 .dz.dzt.dz2 .t-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px;border-top:1px solid var(--ln);padding-top:10px}.dz.dzt.dz2 .t-dl dt{color:var(--dm);font-size:12px}.dz.dzt.dz2 .t-dl dd{margin:0;font-weight:600;text-align:right}
 .dz.dzt.dz2 .t-r{border-left:1px solid var(--ln);background:var(--t0);padding:14px;min-width:0}
 .dz.dzt.dz2 .t-r h6{margin:0 0 8px;font:600 12px var(--hd);color:var(--dm)}.dz.dzt.dz2 .t-r h6:not(:first-child){margin-top:20px}
@@ -180,7 +182,7 @@ body.dz-term #xmSnow{opacity:.12}
 /* those who are not like the others */
 .dz.dzt.dz2-r-sth{--cy:#8fd6b1;--cy2:#8fd6b120}.dz.dzt.dz2-r-fem{--cy:#d8a9d0;--cy2:#d8a9d020}.dz.dzt.dz2-r-sec{--cy:#b9a6ea;--cy2:#b9a6ea20}.dz.dzt.dz2-59{--cy:#c9ced1;--cy2:#c9ced11c}.dz.dzt.dz2-59 .t-m{background:#0d0f10}.dz.dzt.dz2-tally{--cy:#d9c48e;--cy2:#d9c48e20}.dz.dzt.dz2-grader{--cy:#ff8f86;--cy2:#ff8f8620}.dz.dzt.dz2 .t-cs .dzx-mk{display:block;letter-spacing:0}.dz.dzt.dz2 .t-cs .dzx-mk .bb{display:block;margin-bottom:4px}.dz.dzt.dz2 .t-cs .dzx-mk .tx{white-space:nowrap;letter-spacing:.02em}.dz.dzt.dz2 .dz-classified-stamp{position:static!important;float:right;transform:none!important;margin:2px 0 10px 16px;background:none!important;mix-blend-mode:normal;box-shadow:none}
 .dz.dzt.dz2 .dz2-tl path{stroke:var(--tx)}
-@media(max-width:1180px){.dz.dzt.dz2 .t-m{grid-template-columns:220px minmax(0,1fr)}.dz.dzt.dz2 .t-r{grid-column:1/-1;border-left:0;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;align-items:start}.dz.dzt.dz2 .t-r h6,.dz.dzt.dz2 .t-lv,.dz.dzt.dz2 .t-code,.dz.dzt.dz2 .t-st{grid-column:1/-1}}
+@media(max-width:1180px){.dz.dzt.dz2 .t-m{grid-template-columns:220px minmax(0,1fr)}.dz.dzt.dz2 .t-cs{font-size:calc(var(--cs,23px)*.82)}.dz.dzt.dz2 .t-r{grid-column:1/-1;border-left:0;border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;align-items:start}.dz.dzt.dz2 .t-r h6,.dz.dzt.dz2 .t-lv,.dz.dzt.dz2 .t-code,.dz.dzt.dz2 .t-st{grid-column:1/-1}}
 @media(max-width:760px){.dz.dzt.dz2 .t-m{display:block}.dz.dzt.dz2 .dz-stack{height:auto;min-height:0;overflow:visible}.dz.dzt.dz2 .t-l{border-right:0;border-bottom:1px solid var(--ln);display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px 14px}.dz.dzt.dz2 .t-ref{grid-column:1/-1}.dz.dzt.dz2 .t-ph{grid-row:2/4}.dz.dzt.dz2 .t-who{padding-right:0}.dz.dzt.dz2 .t-who .dz-sqA{position:static;margin-top:8px;width:38px!important;height:38px!important}.dz.dzt.dz2 .t-cs{font-size:20px}.dz.dzt.dz2 .t-dl{grid-column:1/-1}.dz.dzt.dz2 .dz-p,.dz.dzt.dz2 .dz-p{padding:16px 14px 24px}.dz.dzt.dz2 .dz-tabs button,.dz.dzt.dz2 .dz-tabs button.dz2-intel{flex:0 0 auto;padding:8px 13px}.dz.dzt.dz2 .t-r{display:block}.dz.dzt.dz2 .dz2-ln{width:88px;font-size:12px}.dz.dzt.dz2 .dz-id dl{grid-template-columns:92px 1fr}.dz.dzt.dz2 .dz2-par{font-size:16px;line-height:1.95}.dz.dzt.dz2 .dz-acts button{flex:1 1 40%}}
 @media(prefers-reduced-motion:reduce){.dz.dzt.dz2 *,.dz.dzt.dz2 *::before,.dz.dzt.dz2 *::after{animation:none!important}}body.perf .dz.dzt.dz2 *,body.perf .dz.dzt.dz2 *::after{animation:none!important}
 `;document.head.appendChild(s);
