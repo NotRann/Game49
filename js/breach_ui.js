@@ -52,7 +52,7 @@ function setup(){U.team=U.team.filter(p=>RLMID.fits(p,0));const sh=pool().filter
 const atH=a=>`<div class="at">${BX.ATT.map(([k,n])=>`<span>${n}<i><b style="width:${a[k]*20}%"></b></i></span>`).join('')}</div>`;
 function brief(){M=BX.mk(U.mode,U.seed,U.team,U.gear);U.view='brief';const m=D.MODES[U.mode];top0();
  root.innerHTML=`<div class="w"><div class="top"><button class="bk" data-a="setup" aria-label="กลับ">‹</button><div><h1>${m.ic} ${m.n}</h1><div class="sub">อาคาร: ${D.TEMPLATES[M.tk].n}${D.TEMPLATES[M.tk].fl?' · '+D.TEMPLATES[M.tk].fl+' ชั้น':''} · SEED ${M.seed} · เวลา ${Math.round(M.lim/60)} นาที</div></div></div>
- <p>${m.d}</p><h3>วัตถุประสงค์</h3>${m.goal.map(g=>`<div class="intel">▪ ${g}</div>`).join('')}
+ <p>${m.d}</p>${window.RLMARC&&RLMOPS.mission('B:'+M.tk)?`<button class="pill" data-a="file" style="text-align:left"><b>แฟ้มภารกิจ</b> <span data-i18n="off">${E(RLMARC.line('B:'+M.tk))}</span></button>`:''}<h3>วัตถุประสงค์</h3>${m.goal.map(g=>`<div class="intel">▪ ${g}</div>`).join('')}
  <h3>ข่าวกรองที่ได้รับ <span style="font-weight:400">· ระดับความเชื่อถือ A สูง · B ปานกลาง · C ต่ำ — ข้อมูลอาจคลาดเคลื่อน</span></h3>${M.intel.map(i=>`<div class="intel"><span class="rel">${i.rel}</span>${E(i.txt)}</div>`).join('')}
  <h3>อุปกรณ์ <span style="font-weight:400">· NVG มีจำกัด 2 ชุด</span></h3><div class="row">${M.mem.map((x,i)=>`<div class="mb" style="min-width:150px;border-color:${MC[i]}"><b>${E(x.name)}</b>${atH(x.att)}<div class="row" style="margin-top:6px;gap:4px">${[['nvg','🌙 NVG'],['fl','🔦 ไฟฉาย'],['lz','🔴 เลเซอร์']].map(([k,l])=>`<button class="pill${U.gear[i][k]?' on':''}" style="padding:5px 8px;font-size:11px" data-a="g" data-v="${i}:${k}">${l}</button>`).join('')}</div></div>`).join('')}</div><div class="sub" style="margin-top:6px">NVG: มองเห็นในห้องมืดแม่นยำ แต่ห้องสว่างแสบตาเล็กน้อย · ไฟฉาย: ลดผลห้องมืดครึ่งหนึ่ง แต่เข้าเงียบยากขึ้น ช่วยให้ประกาศเตือนได้ผลขึ้น · เลเซอร์: ช่วยให้เตือนและควบคุมเป้าหมายได้ผลขึ้น</div>
  <button class="go" data-a="start">เข้าสู่พื้นที่</button></div>`}
@@ -122,6 +122,7 @@ function click(e){const t=e.target;let b;
  if((b=t.closest('[data-pk]'))){const p=RGP[+b.dataset.pk],i=U.team.indexOf(p);if(i>=0)U.team.splice(i,1);else if(U.team.length<4)U.team.push(p);return setup()}
  if(!(b=t.closest('[data-a]')))return;const a=b.dataset.a,v=b.dataset.v;
  if(a==='fac'){RLMID.setSide(0,v);return setup()}
+ if(a==='file')return void(window.RLMARC&&RLMARC.open({key:'B:'+M.tk}));
  if(a==='x')return close();if(a==='mode'){U.mode=v;return setup()}if(a==='rs'){U.seed=(Math.random()*1e6|0)+1;return setup()}
  if(a==='auto'){const P=pool().filter(p=>!U.team.includes(p));while(U.team.length<4)U.team.push(P.splice(Math.random()*P.length|0,1)[0]);return setup()}if(a==='clr'){U.team=[];return setup()}
  if(a==='g'){const[i,k]=v.split(':');if(k==='nvg'&&!U.gear[i].nvg&&U.gear.filter(g=>g.nvg).length>=2){return}U.gear[+i][k]=U.gear[+i][k]?0:1;M.mem[+i].gear=Object.assign({},U.gear[+i]);return brief()}if(a==='brief')return brief();if(a==='setup')return setup();if(a==='start')return start();

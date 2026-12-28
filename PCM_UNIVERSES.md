@@ -33,6 +33,8 @@ Nothing was moved, renamed, merged or written new. No story text was touched.
 4. **Mini games** belong to PCM_ORIGINAL.
 5. **Q6 THE DEAD FREQUENCY** is canon to the timeline of PCM_ORIGINAL. Its story text is unchanged.
 
+6. **REALISM belongs to the timeline of PCM** (28 December 2026). It is another window into the same world, told through its own soldiers and units. It never follows class 49 or the player, retells nothing of Brawl or the campaign and quotes neither. Its operations stand in `js/rlm_ops.js`, see `REALISM_OPERATIONS.md`. The two registers stay, to keep content apart.
+
 ## Still open
 
 

@@ -17,12 +17,13 @@
     'soldier': [R, 'the soldiers of REALISM, one for each place of the roster', () => (window.RLMID ? RLMID.all().map((q) => q.no + ' ' + q.call + ' ' + q.kit) : []), 'js/rlm_ident.js'],
     'attachment': [R, 'groups of attachments', () => keys((G('OPX_DATA') || {}).A), 'arsenal data'],
     'realism-map': [R, 'maps of REALISM, legacy view from above', () => (G('RLM_MAPLIST') || []).slice(), 'realism_maps.js'],
+    'operation': [R, 'operations and their missions, with place and time', () => (window.RLMOPS ? RLMOPS.ids() : []), 'js/rlm_ops.js'],
     'arena-map': [R, 'maps of ARENA FPS', () => (U.arena ? U.arena.maps : []), 'arsenal/src/arena/maps*.js'],
     'arena-gear': [R, 'equipment of ARENA FPS', () => (U.arena ? U.arena.gear : []), 'arsenal/src/arena/gear.js'],
     'arena-streak': [R, 'streak rewards of ARENA FPS', () => (U.arena ? U.arena.streaks : []), 'arsenal/src/arena/streaks*.js'],
   };
   /* what can be started, by engine|action of the launcher */
-  const PLAY = { 'realism|qm': R, 'realism|legacy': R, 'realism|cp': R, 'realism|arsenal': R, 'realism|breach': R, 'arenafps|play': R, 'brawl|hub': O, 'brawl|smash': O, 'brawl|tact': O, 'campaign|story': O, 'campaign|q6': O, 'more|modes': O, 'more|mini': O };
+  const PLAY = { 'realism|qm': R, 'realism|legacy': R, 'realism|cp': R, 'realism|archive': R, 'realism|arsenal': R, 'realism|breach': R, 'arenafps|play': R, 'brawl|hub': O, 'brawl|smash': O, 'brawl|tact': O, 'campaign|story': O, 'campaign|q6': O, 'more|modes': O, 'more|mini': O };
   /* answered by the makers on 26 December 2026 */
   const DECIDED = {
     people: ['The people of class 49 belong to PCM_ORIGINAL, not to REALISM.', O],
@@ -30,6 +31,7 @@
     cards: ['Card battles, Tower, Roguelite, Commander 49, Attack on Thos belong to PCM_ORIGINAL.', O],
     mini: ['The mini games belong to PCM_ORIGINAL.', O],
     operators: ['REALISM has soldiers of its own names and pictures (js/rlm_ident.js). Class 49 is not in it, not even as guests. ARENA FPS shows plain soldiers with call signs.', R],
+    realism: ['REALISM belongs to the timeline of PCM since 28 December 2026: another window into the same world, told through its soldiers and units. It never follows class 49 or the player, retells no event of Brawl or the campaign, and its people stay its own. The two registers below stay, to keep content apart.', R],
     q6: ['Q6 THE DEAD FREQUENCY is canon to the timeline of PCM_ORIGINAL.', O],
   };
   const OPEN = {
