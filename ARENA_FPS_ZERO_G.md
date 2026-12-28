@@ -38,3 +38,13 @@
 - The pouch and hand movements of a reload are those of the other maps. There is no separate retention movement for zero gravity.
 - Loose equipment does not stop bullets. Computer players do not go round a breach; the pull moves them like everybody.
 - Rewards that need ground or sky are not offered here. Computer players do not pick rolls on purpose.
+
+## Docking (v4.19)
+
+Before v4.19 the film before a match looked for a place on the ground to land, drive or walk to. A station has no ground, so it put people on places meant for floors and the starts looked scattered.
+
+- **Starts** (`port.js`, numbers only): a station names its two ports (`m.ports`). A side begins as a loose bunch in front of its own port, every place free of walls and at least 1.1 m from the next. Later in a match people come back alone, as before.
+- **Film** (`dock.js`): seated in the craft → the approach from outside → contact, clamps, hatch → through the tunnel, the player last. 17–21 s, can be skipped. On stations no other way is ever chosen.
+- **Port** (`station_view.js`): flange, lamps and a door of two leaves. The door is a picture; its solid is part of the hull and stays closed for everybody in the match.
+- Tests: `frontend/tests/arena_dock_test.py` (61 checks: both stations, both sides, 3 and 9 computer players, skip, phone size). Emulated browser only, not a real phone.
+- `arena_zero_check.mjs`: the check of the longest view used to pass by luck of its sample. The view exists (59 m, also before this version), so it now measures how rare such a view is.
