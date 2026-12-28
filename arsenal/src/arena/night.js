@@ -1,5 +1,6 @@
 /* night.js — every arena after dark. The map, its places and its walls are the same; what changes is the light, the lamps, and how far the computer players see. No page access; the lamps are drawn by night_view.js.
    Out of doors: a thin moon and stars, so dark that night vision is worth wearing. In buildings the power is off and only some lamps run. A lamp can be shot out. */
+import { gridFor, GRID } from './grid.js';
 const hyp = Math.hypot; export const DIM = { far: 24, run: 9, lit: 6.2 };
 const mix = (h, k, b) => { const n = parseInt(h, 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v, i) => Math.round(Math.max(0, Math.min(255, v * k + b[i])))); return c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
 /* the colours of a theme at night */ export const nightOf = (T) => ({ ...T, sky: [mix(T.sky[0], .03, [1, 3, 8]), mix(T.sky[1], .04, [4, 7, 14])], fog: [T.fog[0] * .7, T.fog[1] * .8], sun: T.in ? .04 : .13, sunC: T.in ? 'ff9a7a' : 'a9c2f2', hemi: T.in ? .055 : .075, stars: T.in ? 0 : 1, night: 1 });
@@ -14,8 +15,8 @@ export function lampsOf(m, w) { const [W, D] = m.size, L = [], X = W / 2, Z = D 
   if (!m.floor || m.k === 'orbit') for (const b of m.boxes) if (b.w > 6 && b.d > 6 && b.r < 0) for (const s of [1, -1]) L.push({ i: L.length, x: b.x + s * (b.w / 2 - .4), y: b.y1 + 2.6, z: b.z + s * (b.d / 2 - .4), nx: -s * .7, nz: -s * .7, gx: b.x + s * (b.w / 2 - 1.4), gz: b.z + s * (b.d / 2 - 1.4), gy: b.y1, on: 1, post: 1 }); return L.slice(0, 44).map((q, i) => ({ ...q, i })); }
 export function nightFor(M) {
   const L = M.lamps = lampsOf(M.w.m, M.w); M.night = 1; let round = M.sd ? M.sd.no : 0;
-  /* in the light of a lamp that still burns */ M.litAt = (x, y, z) => L.some((q) => q.on && Math.abs(q.gy - y) < 3 && hyp(q.gx - x, q.gz - z) < DIM.lit);
+  /* in the light of a lamp that still burns */ M.litAt = (x, y, z) => L.some((q) => q.on && Math.abs(q.gy - y) < 3 && hyp(q.gx - x, q.gz - z) < (q.on === 2 ? GRID.lit : DIM.lit));
   /* from how far somebody can be made out: in the light, just after a shot or with a lamp on as by day; else near, a little further when he runs */ M.nightFar = (p) => (M.t - (p.shotAt == null ? -9 : p.shotAt) < 1.1 || p.torch || M.litAt(p.x, p.y, p.z) ? 60 : DIM.far + (hyp(p.vx, p.vz) > 5 ? DIM.run : 0) - (p.cr > .5 ? 8 : 0));
-  /* a bullet that passes a lamp puts it out */ M.lampHit = (o, d, D) => { for (const q of L) { if (!q.on) continue; const x = q.x + q.nx * .15 - o[0], y = q.y - o[1], z = q.z + q.nz * .15 - o[2], t = x * d[0] + y * d[1] + z * d[2]; if (t < .3 || t > D + .3) continue; if (x * x + y * y + z * z - t * t < .055) { q.on = 0; M.say('lamp', { i: q.i, p: [q.x, q.y, q.z] }); return q; } } return null; };
-  M.stepNight = () => { if (M.sd && M.sd.no !== round) { round = M.sd.no; for (const q of L) q.on = 1; } }; return L;
+  /* a bullet that passes a lamp puts it out */ M.lampHit = (o, d, D) => { for (const q of L) { if (!q.on) continue; const x = q.x + q.nx * .15 - o[0], y = q.y - o[1], z = q.z + q.nz * .15 - o[2], t = x * d[0] + y * d[1] + z * d[2]; if (t < .3 || t > D + .3) continue; if (x * x + y * y + z * z - t * t < .055) { M.lampOut(q); return q; } } return null; };
+  M.stepNight = (dt) => { if (M.sd && M.sd.no !== round) { round = M.sd.no; if (M.grid) M.gridReset(); else for (const q of L) { q.on = 1; q.sh = 0; } } if (M.grid) M.stepGrid(dt || 0); }; M.lampOut = (l) => { l.on = 0; l.sh = 1; M.say('lamp', { i: l.i, p: [l.x, l.y, l.z] }); }; gridFor(M); return L;
 }

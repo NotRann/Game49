@@ -1,0 +1,3 @@
+/* kinds.js — which surface pictures belong to which kind of stuff. Read by the marks (marks.js) and by the rules for bullets (arena/through.js). */
+export const KIN = { panel: 'metal', corr: 'metal', grate: 'metal', hazard: 'metal', painted: 'metal', crate: 'wood', plank: 'wood', brick: 'stone', block: 'stone', concrete: 'stone', rock: 'stone', tile: 'stone', asphalt: 'stone', plaster: 'stone', sand: 'soft', snow: 'snow' };
+/* letter → kind, for one arena */ export const matsOf = (T) => { const o = {}; for (const k of ['f', 'w', 'a', 'b', 'c', 'g', 'v', 'r', 's', 't', 'e', 'h', 'i', 'd', 'l', 'm', 'n', 'o', 'q', 'u', 'x', 'y', 'z']) if (T && Array.isArray(T[k])) o[k] = KIN[T[k][1]] || 'stone'; if (!o.a) o.a = 'stone'; return o; };
