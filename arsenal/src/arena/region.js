@@ -8,7 +8,7 @@
    Heights: an outline counts for every floor above and below it; a pit is always inside. */
 const seg = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - a[0] - dx * u, z - a[1] - dz * u); };
 export const inPoly = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
-/* metres to the outline: positive inside */ export const depth = (P, x, z) => { let d = 1e9; for (let i = 0, j = P.length - 1; i < P.length; j = i++) d = Math.min(d, seg(x, z, P[j], P[i])); return inPoly(P, x, z) ? d : -d; };
+/* metres to the outline: positive inside */ export const depth = (P, x, z) => { /* asked several times a picture for every bot: distance and side in one walk round the outline, no call and no new object */ let d = 1e18, c = false; for (let i = 0, n = P.length, a = P[n - 1]; i < n; i++) { const b = P[i], ax = a[0], az = a[1], dx = b[0] - ax, dz = b[1] - az; let u = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1); u = u < 0 ? 0 : u > 1 ? 1 : u; const ex = x - ax - dx * u, ez = z - az - dz * u, q = ex * ex + ez * ez; if (q < d) d = q; if ((b[1] > z) !== (az > z) && x < (ax - b[0]) * (z - b[1]) / (az - b[1]) + b[0]) c = !c; a = b; } d = Math.sqrt(d); return c ? d : -d; };
 export const area = (P) => { let s = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) s += P[j][0] * P[i][1] - P[i][0] * P[j][1]; return Math.abs(s / 2); };
 /* pencils for outlines */
 export const rect = (x0, x1, z0, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
