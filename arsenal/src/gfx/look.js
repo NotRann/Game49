@@ -25,6 +25,7 @@ const L = {
   waterworks: { wear: .6, wet: .12, pud: .5, dir: [-.5, .62, .4], haze: .006, hazeH: 6, cloud: .4, grade: { lift: [.004, .01, .012], gain: [1.02, 1.01, .97], sat: 1, con: .13 } },
   resort: { wear: .2, ex: .9, dir: [.42, .74, .36], haze: .004, hazeH: 8, cloud: .22, grade: { lift: [.004, .008, .012], gain: [1.04, 1.01, .95], sat: 1.08, con: .1 } },
   subsea: { wear: .35, wet: .2, ex: 1.3, haze: .005, grade: { lift: [.002, .012, .02], gain: [.95, 1.01, 1.05], sat: 1, con: .13 } },
+  rupture: { wear: .95, wet: .1, pud: .15, dirt: '4a4032', dir: [-.5, .66, .42], haze: .008, hazeH: 10, cloud: .5, grade: { lift: [.008, .008, .008], gain: [1.05, 1.0, .93], sat: .94, con: .13 } },
   floodtown: { wear: .85, wet: .35, pud: .6, dirt: '3a3a2c', dir: [-.46, .6, .5], haze: .007, hazeH: 8, cloud: .8, grade: { lift: [.008, .012, .01], gain: [1.03, 1.01, .94], sat: .97, con: .12 } },
   orbital: { dark: 1, hemC: ['d3dbe0', '9aa2a6'], wear: .4, dirt: '2a2f33', dir: [-.58, .5, -.42], ex: 1.02, haze: .0003, grade: { lift: [0, .001, .003], gain: [1.02, 1, .98], sat: 1.02, con: .15 } },
   derelict: { dark: 1, hemC: ['b9bfc2', '7e7a74'], wear: .95, dirt: '2b211a', dir: [-.5, .45, -.5], ex: 1.3, haze: .0012, grade: { lift: [.001, .001, .003], gain: [1.03, 1, .96], sat: .96, con: .17 } },

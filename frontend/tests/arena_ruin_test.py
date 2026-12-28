@@ -1,0 +1,20 @@
+"""COLLAPSE in the real page: the warning, the tower in pieces from standing to lying, the other four parts, lamps after a transformer, a second match that begins whole again, phone and desktop, day and night. Emulated Chromium. arena_ruin_test.py [http://localhost:8797]"""
+import sys,os
+F0=os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_streaks_test.py')
+s=open(F0).read();exec(s[s.index('import sys'):s.index("    pg=go(1280,720,False")]+'''
+    T="""()=>{window.RV=()=>A9().ruin;window.TOP=()=>{let y=-9,lo=9,c=0;RV().G.traverse(e=>{if(!e.isMesh||e.isInstancedMesh||!e.geometry.attributes.color||e.parent!==RV().G.children.find(g=>g.children.includes(e)))return});const L=[];RV().G.children.forEach(g=>g.children&&g.children.forEach(e=>{if(e.isMesh&&e.frustumCulled===false&&e.geometry.attributes.color)L.push(e)}));for(const e of L){const a=e.geometry.attributes.position.array;for(let i=1;i<a.length;i+=3){if(!isFinite(a[i]))return 'nan';y=Math.max(y,a[i]);lo=Math.min(lo,a[i])}c++}return [+y.toFixed(1),+lo.toFixed(1),c]};window.HUDT=()=>{const e=document.querySelector('.rn-b');PCM.arenafps._paint();return e&&!e.hidden?e.textContent:''};window.RUN=(s)=>{for(let i=0;i<s*60;i++)A9().step(1/60);PCM.arenafps._paint()};0}"""
+    for w,h,t,nt in ((1000,562,False,False),(844,390,True,True)):
+        pg=go(w,h,t,{'map':'aftershock','intro':0,'bots':7,'q':'low','night':nt});hw=f'{w}{" night" if nt else ""}: ';pg.evaluate("document.querySelector('.af-m [data-a=go]').click();afHalt();0");pg.evaluate(T);pg.evaluate("RUN(.2);A9().M.cd=0;A9().M.think=()=>{};A9().me.prot=1e9;Object.assign(A9().me,{x:-31,y:0,z:0});RUN(.3)")
+        r=pg.evaluate("TOP()");ck(hw+'the tower stands, 27 m high, in one piece for each surface',r!='nan' and 26<r[0]<30.5 and r[2]<=8,r)
+        pg.evaluate("A9().M.rnStart('T');RUN(1)");a=pg.evaluate("HUDT()");ck(hw+'warning with name, what to do and seconds','ตึกกลาง' in a and any(c.isdigit() for c in a),a)
+        HH=[];pg.evaluate("RUN(9.1)")
+        for i in range(10): HH.append(pg.evaluate("(RUN(.45),TOP())"))
+        ck(hw+'it comes down without a leap: lower with every picture, on the heap after four seconds',all(x!='nan' for x in HH) and all(HH[i+1][0]<=HH[i][0]+.35 for i in range(9)) and max(HH[i][0]-HH[i+1][0] for i in range(9))<11.5 and HH[-1][0]<4.3,HH)
+        r=pg.evaluate("()=>{RUN(6);const M=A9().M;return [M.rn.p.T.ph,M.rn.p.W.ph,HUDT(),TOP(),M.w.B.filter(b=>b.ru==='T'&&b.live).every(b=>b.y+b.h<4)]}");ck(hw+'down for good, the bridge with it',r[0]=='down' and r[1]=='down' and r[3][0]<4.3 and r[4],r)
+        r=pg.evaluate("()=>{const M=A9().M;for(const k of ['C','K','G'])M.rnStart(k);RUN(20);return [['C','K','G'].map(k=>M.rn.p[k].ph),M.w.water.S,A9().tide.top.position.y,A9().tide.top.visible]}");ck(hw+'crane, chimney and floodgate; the water stands where the rules have it',r[0]==['down']*3 and abs(r[1]+.7)<.01 and abs(r[2]+.7)<.05 and r[3],r)
+        r=pg.evaluate("()=>{const A=A9(),M=A.M,me=A.me;Object.assign(me,{x:0,y:-1.2,z:-22,vx:0,vz:0});A.inp.mz=0;RUN(1.5);return [!!me.sw,me.y]}") if False else pg.evaluate("()=>{const A=A9(),me=A.me;Object.assign(me,{x:-5,y:-2,z:-21.5,vx:0,vy:0,vz:0});RUN(1.5);return [me.sw||me.uw?1:0,me.y]}");ck(hw+'one swims in the channel',r[0]==1 and -2.6<r[1]<-.9,r)
+        r=pg.evaluate("()=>{const M=A9().M,me=A9().me,p=M.w.m.ruin.power[1];for(let i=0;i<12;i++)M.rnHit(null,30,me,[p[0],1,p[2]]);RUN(1.5);return [M.rn.pow,+M.env.power.toFixed(2),M.evm.list.map(q=>q.id)]}");ck(hw+'a shot transformer puts the lamps of the block out',r[0]==[0,1] and (r[1]>.4 or 'power' in r[2]),r)
+        ck(hw+'no errors',not pg.er,pg.er[:3])
+        r=pg.evaluate("()=>{PCM.arenafps._start&&PCM.arenafps._start();afHalt();RUN(.5);const M=A9().M;return [M.rn.p.T.ph,M.w.water.S,TOP(),M.nav.live.length]}");ck(hw+'the next match begins with everything standing and dry',r[0]=='up' and r[1]==-99 and r[2][0]>26 and not pg.er,(r,pg.er[:2]));pg.c9.close()
+    b.close();print(n,'checks',bad,'failed');sys.exit(1 if bad else 0)
+''')

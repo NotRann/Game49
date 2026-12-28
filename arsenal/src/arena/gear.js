@@ -26,7 +26,7 @@ export const GEAR = {
   jammer: { s: 't', nm: 'Jammer', th: 'เครื่องรบกวนสัญญาณ', d: 'ตั้งพื้นไว้ 14 วินาที ศัตรูในระยะ 8 เมตรใช้เรดาร์กับช่วยเล็งไม่ได้', n: 1, re: 34, style: 'set', v: 4, e: .05, rest: 1, zone: 'jam', zr: 8, zt: 14 }
 };
 Object.assign(GEAR, MORE);
-export const SMOKES = { white: 0xd9dee2, orange: 0xe88a3a, green: 0x5cab5f, violet: 0x9a6fd0 };
+export const SMOKES = { dust: 0xa8977c, white: 0xd9dee2, orange: 0xe88a3a, green: 0x5cab5f, violet: 0x9a6fd0 };
 /* what a launcher throws. v: speed at the muzzle, g: gravity, acc, top: motor, turn: how fast it can follow a target (radians a second), loft: climbs first, arm: metres before it is live (closer it only bounces), drill: goes in and goes off a moment later */
 /* rings: the blast in steps [share of the radius, share of the damage], from the middle outwards. kill: a round that hits somebody straight on kills, whatever the blast would do */
 const R40 = [[.4, 1], [.7, .55], [1, .25]], RHE = [[.42, 1], [.72, .58], [1, .27]], RAT = [[.4, 1], [.65, .45], [1, .18]], RBIG = [[.46, 1], [.75, .6], [1, .3]], REN = [[.5, 1], [1, .45]];

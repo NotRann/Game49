@@ -1,4 +1,4 @@
-# REALISM operations archive (v4.18)
+# REALISM operations archive (v4.22)
 
 Every arena, legacy map, MERIDIAN stage and breach map of REALISM belongs to one operation, with a date, a local hour, a time zone, a place, a duration and an objective. All of it stands in `js/rlm_ops.js`; nothing about a mission is written anywhere else.
 
@@ -180,6 +180,12 @@ Limits: the archive tells, it does not change a match. Weather in the file descr
 | 03 LATE CHECK-IN | `undertow` | 2026-12-24 1420 | UTC+0 | LAGOS, PORTUGAL (37°06′N 8°40′W) | Find the one guest who has not left the resort |
 | 04 OPEN CHANNEL | `deepsignal` | 2026-12-27 0805 | UTC+1 | BERGEN, NORWAY (60°23′N 5°19′E) | Find out who has tapped the sea cable |
 | 05 SECOND FLOOR | `highwater` | 2026-12-29 1540 | UTC+7 | NAKHON SI THAMMARAT, THAILAND (8°26′N 99°58′E) | Reach the last address before the water falls |
+
+### OP-277 AFTERSHOCK
+
+| Mission | Map key | Local time | Zone | Place | Objective |
+|---|---|---|---|---|---|
+| 01 LAST FLOOR | `aftershock` | 2026-12-28 1035 | UTC−3 | SÃO PAULO, BRAZIL (23°33′S 46°38′W) | Take the tower before the sirens start |
 
 ### TR-049 OPEN GATE
 
