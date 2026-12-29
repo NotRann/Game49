@@ -91,7 +91,7 @@ function grow(st, c) {
 const CACHE = {}, skin = (st, c) => CACHE[st + '|' + c] || (CACHE[st + '|' + c] = grow(st, c));
 /* ---------- look: fabric, leather, stitching, skin, nails; everything follows the hand's own coordinates ---------- */
 export const TONES = [0xe0b294, 0xc68f6a, 0x9a6a48, 0x66432f], GLOVE = { st: 0, tone: 1 };
-const HU = { uSt: { value: 0 }, uTone: { value: new Color(TONES[1]) } }; let HM = null;
+/* glove or bare, for all hands at once: whoever draws some of another kind puts it back */ export const HU = { uSt: { value: 0 }, uTone: { value: new Color(TONES[1]) } }; let HM = null;
 export function handMat() {
   if (HM) return HM; const m = new MeshStandardMaterial({ color: 0xffffff, roughness: .8, metalness: 0 }); m.name = 'hand'; patch(m, 0); const f0 = m.onBeforeCompile;
   m.onBeforeCompile = (sh, r) => { f0(sh, r); Object.assign(sh.uniforms, HU); sh.vertexShader = 'attribute vec3 bp; attribute vec4 fa; varying vec3 vB; varying vec4 vF;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vB = bp; vF = fa;');

@@ -11,7 +11,7 @@ with sync_playwright() as p:
     def go(w,h,touch=True,opt=None,start=True):
         c=b.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,service_workers='block');pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:'textContent' in str(e) or pg.er.append(str(e)[:250]));pg.set_default_timeout(180000);pg.add_init_script(INIT)
         if opt: pg.add_init_script("if(!localStorage.getItem('pcmArena'))localStorage.setItem('pcmArena',JSON.stringify({opt:%s}))"%json.dumps(opt))
-        pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go');pg.evaluate(STEP)
+        pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go',state='attached');pg.evaluate(STEP)
         if start: pg.evaluate("()=>{document.querySelector('[data-a=go]').click();halt()}");pg.evaluate("()=>{tR(230);const A=tS().G.A;A.M.edgeStep=null;A.M.P.forEach(b=>{if(b.i){b.dead=99;b.hp=0}});A.me.hp=150;tR(5)}")
         pg.cdp=c.new_cdp_session(pg);return pg
     F={}

@@ -7,7 +7,7 @@ def ck(t,ok,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg=b.new_context(viewport={'width':1100,'height':620},service_workers='block').new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:250]));pg.set_default_timeout(120000);pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')")
-    pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go')
+    pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go',state='attached')
     pg.evaluate("()=>{document.querySelector('.af-go').click();window.requestAnimationFrame=()=>0;window.A9=PCM.arenafps._state().G.A;A9.M.think=()=>{};A9.M.cd=0;window.S9=n=>{for(let i=0;i<n;i++)A9.step(1/240)};S9(400)}")
     r=pg.evaluate("""()=>{const me=A9.me,M=A9.M,o={},c0=[me.x,me.z];const back=()=>{me.x=c0[0];me.z=c0[1];me.vx=me.vz=0};
       const up=()=>{let k=0;A9.ads(true);while(k<600&&A9.aim<.999){S9(1);k++}return k/240},down=()=>{let k=0;A9.ads(false);while(k<600&&A9.aim>.001){S9(1);k++}return k/240};

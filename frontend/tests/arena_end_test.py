@@ -12,7 +12,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def go(opt='',calm=False):
         pg=b.new_context(viewport={'width':900,'height':500},service_workers='block',reduced_motion='reduce' if calm else 'no-preference').new_page();pg.er=[];pg.on('pageerror',lambda e:'textContent' in str(e) or pg.er.append(str(e)[:300]));pg.on('console',lambda m:'outro' in m.text and pg.er.append(m.text[:300]));pg.set_default_timeout(120000);pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9');Element.prototype.requestPointerLock=()=>Promise.resolve();")
-        pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go');pg.evaluate("()=>{"+opt+";document.querySelector('.af-go').click();window.requestAnimationFrame=()=>0}");r=pg.evaluate(FIGHT);return pg,r
+        pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go',state='attached');pg.evaluate("()=>{"+opt+";document.querySelector('.af-go').click();window.requestAnimationFrame=()=>0}");r=pg.evaluate(FIGHT);return pg,r
     pg,r=go();ck('the match can be won',r[0],r)
     pg.evaluate("window.ARENA_SHOW=1");pg.wait_for_selector('.ou');S=[]
     for i in range(80):
