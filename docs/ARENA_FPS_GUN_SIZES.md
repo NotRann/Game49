@@ -26,3 +26,6 @@ Wooden stocks and grips that are drawn as part of the receiver get the same roun
 - Real guns without a published row (many modern variants, conversions, prototypes) were only checked for a believable distance from trigger to butt.
 - Models that are PCM's own designs have no original and were left alone. Those only inspired by a real gun were not resized.
 - Stats, recoil, handling and unlocks are unchanged.
+
+## v4.46: finer parts
+Belt boxes: lid with rolled rim, latch, pressed frame and ribs. Pressed steel magazines end in a thin sliding plate. Butt pads are round all the way to the shoulder.
