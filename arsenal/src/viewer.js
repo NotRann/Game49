@@ -5,7 +5,7 @@ import { resolve, viaBuffer, PRE as GFX_PRE, SET as GFX_SET, GROUPS as GFX_GROUP
 import { Raycaster, Vector2, WebGLRenderer, WebGLRenderTarget, Scene, PerspectiveCamera, Group, Box3, Vector3, DirectionalLight, HemisphereLight, ShadowMaterial, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture, RingGeometry, ACESFilmicToneMapping, SRGBColorSpace } from 'three';
 import { assemble, freeMaterials, purge, setDetail, dup, FX } from './forge.js';
 import { createLight, keyLight, studioEnv, TIERS } from './light.js';
-import { CAT } from './catalog.js'; import { PLACES as PLACES9 } from './arena/outworld.js';
+import { CAT } from './catalog.js'; export { trace as recoilTrace } from './arena/reclab.js'; import { PLACES as PLACES9 } from './arena/outworld.js';
 import { createRange } from './range.js';
 import { arenaSteps } from './arena/play.js';
 import { createBench } from './arena/bench.js'; export { benchHas } from './arena/bench.js';

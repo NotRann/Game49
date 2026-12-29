@@ -1,0 +1,17 @@
+/* shotcam.js — the third part of a shot: what the head of the man feels. arena/recoil.js turns the view and the bullet with it, kick.js moves the gun in the hands; this only leans the picture about its own middle and lets it give a few millimetres along the line of sight. Both leave the middle of the picture where it is, so what stands in the sight stays in the sight and no hit can change.
+   One damped swing for each of the two, solved exactly for the time passed, as in kick.js. No chance, no objects while firing. */
+import { sign } from './arena/recoil.js'; const D = Math.PI / 180, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+/* one shot of an ordinary gun of its kind: r lean in degrees, b back in millimetres, w how fast it goes over, z how much it is held */
+export const HEAD = { smg: [.1, 1.3, 30, .82], ar: [.17, 2.2, 27, .8], br: [.3, 3.6, 23, .8], lmg: [.2, 3, 21, .86], mk: [.38, 4.4, 20, .82], sn: [.7, 9, 14, .86], sg: [.75, 9, 15, .84], hg: [.2, 1.8, 28, .82], mp: [.18, 1.8, 30, .8], rv: [.55, 4.6, 18, .84], ln: [.8, 11, 12, .9] };
+/* never more, however long somebody fires */ export const MAX = { r: 1.5 * D, b: .02 };
+const top = (w, z) => { const s = Math.sqrt(1 - z * z); return Math.exp(-z / s * Math.atan2(s, z)) / w; };
+/* R: the profile from recoil.js. E: strength of the single gun, from the same profile, a heavy gun (hm, 1 = four kilograms) less */
+export function headOf(R, hm = 1) { const H = HEAD[R.k] || HEAD.ar, M = { hg: .3, mp: .3, rv: .5, smg: .7, br: 1.25, mk: 1.25, sg: 1.05, sn: 1.65, lmg: 2.3, ln: 2.1 }[R.k] || 1, E = cl(R.imp * Math.pow(R.ph9 || 1, .8) * Math.pow(hm / M, -.35), .6, 1.6), w = H[2] * cl(Math.pow(hm / M, -.2), .85, 1.15); return { id: R.id, r: H[0] * D * E, b: H[1] * .001 * E, w, z: H[3], g: 1 / top(w, H[3]), S: sign(R.id) }; }
+export class ShotCam {
+  constructor() { this.B = null; this.R9 = null; this.rest(); }
+  rest() { this.r = this.vr = this.b = this.vb = 0; this.i = 0; this.at = 9; }
+  /* lean −1…1: to which side the view is pushed · f: how he stands and moves · e: how far the sight is up (less then: it has to stay readable) */
+  shot(R, hm, lean, f, e) { if (this.R9 !== R) { this.R9 = R; const B = headOf(R, hm); if (!this.B || this.B.id !== B.id) this.rest(); this.B = B; } const B = this.B; if (this.at > .5) this.i = 0; const i = this.i++, k = f * (1 - .45 * e), s9 = cl(lean * .6 + B.S[2] * .3 + .35 * Math.sin(i * 1.9 + B.S[5] * 3), -1, 1), s = (s9 < 0 ? -1 : 1) * Math.max(.22, Math.abs(s9)); /* never quite straight */ this.vr -= B.r * s * k * B.g; this.vb += B.b * k * B.g * (i ? .85 : 1); this.at = 0; }
+  step(dt) { const B = this.B; if (!B || !(dt > 0)) return; this.at += dt; if (!this.r && !this.vr && !this.b && !this.vb) return; const a = B.z * B.w, d = B.w * Math.sqrt(1 - B.z * B.z), x = Math.exp(-a * dt), c = Math.cos(d * dt), s = Math.sin(d * dt), w2 = B.w * B.w; let p = this.r, v = this.vr, q = (v + a * p) / d; this.r = x * (p * c + q * s); this.vr = x * (v * c - (a * v + w2 * p) / d * s); p = this.b; v = this.vb; q = (v + a * p) / d; this.b = x * (p * c + q * s); this.vb = x * (v * c - (a * v + w2 * p) / d * s); if (Math.abs(this.r) < 1e-6 && Math.abs(this.vr) < 1e-5) this.r = this.vr = 0; if (Math.abs(this.b) < 1e-6 && Math.abs(this.vb) < 1e-5) this.b = this.vb = 0; }
+  /* lean of the picture, radians */ get lean() { return cl(this.r, -MAX.r, MAX.r); } /* back along the line of sight, metres */ get back() { return cl(this.b, 0, MAX.b); }
+}

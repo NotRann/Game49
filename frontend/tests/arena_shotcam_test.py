@@ -1,0 +1,26 @@
+"""The camera's part of a shot (src/shotcam.js) in a real match, the aim kept exact, less motion, and the developer's recoil lab. Emulated Chromium. arena_shotcam_test.py [http://localhost:8797]"""
+import sys,os
+F0=os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_streaks_test.py')
+s=open(F0).read();exec(s[s.index('import sys'):s.index("    pg=go(1280,720,False")]+'''
+    TOOL="""()=>{window.GUN9=(id,ads)=>{const A=A9();GET(id);A.trigger(false);A.ads(false);afRun(110);A.range.setAmmo(30);let k=0;while(A.range.state().modes.includes('auto')&&A.range.state().mode!=='auto'&&k++<4)A.range.mode();Object.assign(A.me,{pitch:0,vx:0,vz:0,heat:0});A.rcoil.reset();A.shotcam.rest();A.ads(!!ads);afRun(80);return A.me.gun};
+      /* picture by picture: lean and give of the camera, and how far the eye's direction is from the aim */ window.CAM9=(n,m)=>{const A=A9(),c=A.range.cam,o=[],V=c.position.constructor;for(let i=0;i<n+m;i++){A.trigger(i<n);A.step(1/60);const d=c.getWorldDirection(new V()),e=Math.atan2(d.y,Math.hypot(d.x,d.z))-(A.me.pitch+A.rcoil.p);o.push([A.shotcam.lean*57.3,A.shotcam.back*1000,Math.abs(e)*57.3,A.rcoil.p*57.3])}A.trigger(false);return o};0}"""
+    mx=lambda L,k:max(abs(q[k]) for q in L)
+    G=['hg|Glock 17','smg|HK MP5A3','ar|Colt M4A1','br|FN SCAR-H','lmg|M60','sg|Remington 870','mk|SKS','sn|AI AWM']
+    pg=go(640,360,False,{'map':'yard','intro':0,'bots':3,'q':'low'});ck('without the developer console there is no recoil lab in the settings',pg.evaluate("!document.querySelector('[data-reclab]')"));pg.evaluate("document.querySelector('.af-m [data-a=go]').click();afHalt();0");pg.evaluate("afRun(20);CALM();afRun(40);LK()");pg.evaluate(TOOL);R={}
+    for g in G:
+        ok=pg.evaluate("g=>GUN9(g,1)",g);R[g]=pg.evaluate("CAM9(3,100)");assert ok==g,(ok,g)
+    print('      camera at the eye, lean degrees / back mm / aim degrees:',{g:(round(mx(R[g],0),3),round(mx(R[g],1),2),round(mx(R[g],3),2)) for g in G})
+    ck('eight kinds: the camera answers, less than the aim, and is at rest again',all(mx(R[g],1)>.2 and mx(R[g],0)<1.5 and mx(R[g],1)<=20 and abs(R[g][-1][0])<.002 and abs(R[g][-1][1])<.02 for g in G) and all(mx(R[g],0)<mx(R[g],3) for g in G))
+    ck('the middle of the picture stays the aim',all(mx(R[g],2)<.35 for g in G),{g:round(mx(R[g],2),4) for g in G})
+    r=pg.evaluate("""()=>{const A=A9();GUN9('ar|Colt M4A1',1);const f0=A.range.cam.fov,L=CAM9(40,1);const f1=A.range.cam.fov;return[f0,f1,A.me.pitch]}""");ck('long fire at the eye does not zoom',abs(r[0]-r[1])<.01,r)
+    r=pg.evaluate("""()=>{const A=A9(),T=(f)=>{GUN9('ar|Colt M4A1',1);let m=0;for(let i=0;i<50;i++){f&&f();A.trigger(true);A.step(1/60);m=Math.max(m,A.rcoil.p)}A.trigger(false);return +(m*57.3).toFixed(2)};const o={still:T(),land:T(()=>{A.me.land=1}),crouch:T(()=>{A.me.cr=1})};A.me.cr=0;afRun(30);return o}""");ck('in the match: landing costs, crouching helps',r['land']>r['still']*1.1 and r['crouch']<r['still'],r)
+    r=pg.evaluate("""()=>{const A=A9();GUN9('lmg|M60',0);CAM9(20,0);const g=A.me.gun,b=A.shotcam.back;A.swap(A.me.cur===1?0:1);let i=0;while(A.me.gun===g&&i++<120){A.swap(i%2);if(A.me.gun!==g)break;A.step(1/60)}let j=0,p=A.shotcam.back;for(let k=0;k<60;k++){A.step(1/60);j=Math.max(j,Math.abs(A.shotcam.back-p));p=A.shotcam.back}return[b,A.shotcam.back,A.shotcam.lean,g,A.me.gun,i,j]}""");ck('another weapon in the hands: the camera settles without a jump',r[0]>0 and abs(r[1])<1e-5 and abs(r[2])<1e-4 and r[6]<.004 and r[3]!=r[4],r)
+    ck('no page errors',not pg.er,pg.er[:3]);pg.c9.close()
+    # the lab
+    for w,h,t in ((1200,720,False),(740,360,True)):
+        pg=go(w,h,t,{'map':'yard','q':'low'});pg.evaluate("(async()=>{window.DEV=window.DEV||{};DEV.on=true;const V=[...document.scripts].map(q=>q.src).join();window.M9=await import(performance.getEntriesByType('resource').map(q=>q.name).find(q=>q.includes('/arsenal/arena.js')));M9._rcl().start();return 1})()");pg.wait_for_selector('.rcl canvas')
+        c=pg.evaluate("[...document.querySelectorAll('.rcl canvas')].map(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i]>0;return n})");ck(f'{w}: both pictures are drawn, table has its rows',min(c)>500 and pg.evaluate("document.querySelectorAll('.rcl tr').length")==10,c)
+        a=pg.evaluate("document.querySelector('.rcl table').innerText");pg.evaluate("document.querySelector('[data-rc$=air]').click()");b9=pg.evaluate("document.querySelector('.rcl table').innerText");pg.evaluate("document.querySelector('[data-rc=e]').click()");c9=pg.evaluate("document.querySelector('.rcl table').innerText");ck(f'{w}: posture and hip change the numbers',a!=b9 and b9!=c9)
+        pg.evaluate("(()=>{const i=document.querySelector('[data-ri=a]');i.value='sn|AI AWM';i.dispatchEvent(new Event('change',{bubbles:true}))})()");ck(f'{w}: another weapon',pg.evaluate("M9._rcl().state.a")=='sn|AI AWM');pg.screenshot(path=f'/tmp/rcl_{w}.png');ck(f'{w}: nothing wider than the screen',pg.evaluate("document.querySelector('.rcl').scrollWidth<=innerWidth+1"));pg.evaluate("M9.back()");ck(f'{w}: back closes it, the menu is still there',pg.evaluate("!document.querySelector('.rcl')&&!!document.querySelector('.af-m')") and not pg.er,pg.er[:3]);pg.c9.close()
+    b.close();print(n,'checks',bad,'failed');sys.exit(1 if bad else 0)
+''')
