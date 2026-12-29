@@ -25,7 +25,7 @@ with sync_playwright() as p:
         info.append((id,r['rl'],r['full']))
         if r['gun']!=id or r['used']<3 or r['q']<3 or r['rl']<20 or r['full']<r['cap'] or r['aim']<.98:miss.append((id,r))
     ck(f'all {len(W)}: taken, fired three times, rounds used, reloaded to the full, sight raised',not miss,miss or info)
-    r=pg.evaluate("""()=>{const S=PCM.arenafps._eng9().ARENA_STREAKS;OPEN();while(DV()!=='main')LC('[data-lx=back]');const E=PCM.arenafps._eng9().ERA;return [Object.keys(S).filter(k=>E.skOk(k,'ww2')),['uav','heli','sentry','emp'].filter(k=>S[k]&&E.skOk(k,'ww2'))]}""");ck('support: only what a field telephone, a radio and an aircraft could bring',len(r[0])>=5 and not r[1],r)
+    r=pg.evaluate("""()=>{const S=PCM.arenafps._eng9().ARENA_STREAKS;OPEN();while(DV()!=='main')LC('[data-lx=back]');const E=PCM.arenafps._eng9().ERA;return [Object.keys(S).filter(k=>E.skOk(k,'ww2')),['cuav','heli','sentry','drone','cruise','gunship'].filter(k=>S[k]&&E.skOk(k,'ww2'))]}""");ck('support: only what a field telephone, a radio and an aircraft could bring',len(r[0])>=5 and not r[1],r)
     r=pg.evaluate("""()=>{const T=()=>document.querySelector('.af-lo').innerText;LC('[data-ls=p]');LC('[data-lx=pick]');const al=LQ('[data-lc=""]');if(al)al.click();[...document.querySelectorAll('.af-lo [data-lg]')].find(x=>x.dataset.lg==='br|M1 Garand').click();const a=T();return [a.includes('1936'),a.includes('.30-06'),document.querySelector('.af-lo').dataset.era]}""");ck('a weapon shows year and cartridge',r==[True,True,'ww2'],r)
     ck('no errors',not pg.er,pg.er[:5]);pg.c9.close()
     pg=go(1280,720,opt={'map':'yard','q':'low','ww':{'p':'br|M1 Garand'}});start(pg);pg.evaluate(F);L=pg.evaluate("LISTS()");new=set(pg.evaluate("Object.keys(OPX_DATA.WW)"))
