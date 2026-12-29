@@ -7,7 +7,7 @@ import { famas, f2000, tavor, qbz, qbz97, aug, vector, g11, aa12, spas12, fg42, 
 import { tray, lid, K, SE, SB, HG, SI, bipod, beltbox, SCP, BIG } from './weapons.js';
 import { inspired } from './inspired.js';
 import { phantom } from './pf_models.js';
-import { fiction } from './fiction_models.js';
+import { fiction } from './fiction_models.js'; import { legacy } from './legacy_models.js';
 import { STK, GRP, PSO, UND, POPM, scope } from './forge.js';
 export const CAT = {}; const o = (id, f, n) => { CAT[id] = { st: 'own', f, n }; }, s = (id, ref, n) => { CAT[id] = { st: 'same', ref, f: () => CAT[ref].f(), n }; };
 /* spm: which magazine attachments a weapon with an unusual magazine can take */ const spm = (a, w) => { w.spm = a; return w; };
@@ -267,6 +267,7 @@ import { SphereGeometry } from 'three'; function sph(r, x, y, z) { const g = new
 blades({ M, wrap });
 /* weapons that used to share a stand-in model: see inspired.js */
 inspired({ tray, lid, CAT, K, HG, SI, SE, SB, STK, GRP, bipod, beltbox, SCP, BIG, P, RV, M, S762, S9, sgm, handle, wrap, blade, cog, sig550, rpk, autoSG, pkm, mcx, bren }); phantom({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod, beltbox, tray, lid, P, RV, S762, S9, sgm, M1911, POPM }); conversions({ CAT, K, SI, SCP, SE, bipod, S762 }); refs({ CAT, K, SI, SE, GRP, P });
+legacy({ CAT, K, HG, SI, SE, STK, GRP, bipod, P, RV, M1911, SCP });
 fiction({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod });
 /* every specification knows which weapon it is: sights are chosen per weapon (sights.js) */
 for (const id in CAT) { const f = CAT[id].f; CAT[id].f = () => { const s = f(); s.id = id; return s; }; }

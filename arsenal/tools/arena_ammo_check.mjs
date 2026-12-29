@@ -1,7 +1,7 @@
 /* what the kinds of ammunition do in ARENA FPS, through the real match code. sh arsenal/tools/arena_parts_check.sh ammo [--doc file] */
 import { readFileSync, writeFileSync } from 'fs';
 globalThis.window = globalThis; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA, A = window.AMMO, W = (id) => D.WP.find((w) => w[2] + '|' + w[0] === id);
+const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA, A = window.AMMO, W = (id) => D.WP.find((w) => w[2] + '|' + w[0] === id);
 const P = await import('../src/arena/parts.js'), { Match, HP } = await import('../src/arena/sim.js'), { AM, BODY } = await import('../src/arena/cartridge.js'), { CAT } = await import('../src/catalog.js'), { calOf } = await import('../src/audio/profiles.js');
 let n = 0, bad = 0; const ck = (t, ok, x) => { n++; if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', t, x === undefined ? '' : JSON.stringify(x).slice(0, 900)); };
 const spec = (w) => { const c = CAT[w[2] + '|' + w[0]]; return c ? c.f() : null; }, kinds = (w) => [...P.XS.xrd.p, ...P.XS.xmod.p].map((p) => p[0]).filter((k) => P.takes(w, k, spec(w)));

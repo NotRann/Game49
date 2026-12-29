@@ -1,5 +1,5 @@
 // Rewards of ARENA FPS without a browser: node arsenal/tools/arena_streaks_check.mjs [$PWD]
-import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,W=id=>D.WP.find(w=>w[2]+'|'+w[0]===id);
+import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js', 'fiction_data.js', 'legacy_data.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,W=id=>D.WP.find(w=>w[2]+'|'+w[0]===id);
 const S=await import(R+'/arsenal/src/arena/sim.js'),K=await import(R+'/arsenal/src/arena/streaks.js'),{ROUNDS,GEAR}=await import(R+'/arsenal/src/arena/gear.js'),{MAPS}=await import(R+'/arsenal/src/arena/maps.js');let bad=0,n=0;const ck=(t,ok,x)=>{n++;bad+=!ok;console.log(ok?'PASS':'FAIL',t,ok?'':JSON.stringify(x).slice(0,900))};
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const mk=(mode='tdm',map='yard',o={})=>{const M=new S.Match({map,mode,skill:'mid',bots:5,W,guns:{p:'ar|Colt M4A1',s:'hg|Glock 17'},botGuns:['ar|Colt M4A1'],names:[],rnd,ladder:['ar|Colt M4A1','me|Combat Knife'],gear:{l:'frag',t:'smoke'},rules:o.rules,streaks:o.st||{L:['uav','care','sentry'],by:'kill'}});M.cd=0;return M};

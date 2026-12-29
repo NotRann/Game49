@@ -3,7 +3,7 @@
    options: --write (lists to /tmp/nv.json)  --docs (GUNSMITH_NIGHT_VISION.md) */
 import { readFileSync, writeFileSync } from 'fs';
 globalThis.window = {}; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-const root = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js']) (0, eval)(readFileSync(root + '/' + f, 'utf8'));
+const root = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(readFileSync(root + '/' + f, 'utf8'));
 const D = window.OPX_DATA, A = window.AMMO, { CAT } = await import('../src/catalog.js'), { assemble } = await import('../src/forge.js'), SC = [], LOW = [], bad = [], M = [];
 const look = (id, att) => { const s = CAT[id].f(); return { s, E: assemble(s, att, { hi: 0 }).userData.sockets.eye }; };
 const kind = ({ s, E }) => !E ? 'none' : E.k === 'iron' ? (!s.pistol && !s.launcher && E.a[1] < 4.2 ? 'low' : 'iron') : E.fx ? 'device' : E.k === 'scope' && (E.mag || 1) > 1.5 ? 'scope' : E.k === 'scope' ? 'prism' : 'window';

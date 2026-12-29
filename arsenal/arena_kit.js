@@ -8,7 +8,7 @@ export function createKit(x) {
   /* saved with the other options of this mode. Older saves have none of it */
   const ru = () => { const o = x.opt(), r = o.ru && typeof o.ru === 'object' ? o.ru : {}; o.ru = { ...RU(), ...r, lim: { ...(r.lim || {}) }, t: { ...(r.t || {}) }, ban: Array.isArray(r.ban) ? r.ban : [] }; return o.ru; };
   const rules = (mode) => { const r = ru(); return { ...r, lim: r.lim[mode] || 0, t: r.t[mode] || 0 }; };
-  /* a weapon of another era is not to be had here, whatever was chosen elsewhere */ const banned = (id) => ru().ban.includes(id.split('|')[0]) || !eraOk(id), eraOk = (id) => { const f = (window.OPX_DATA.FI || {})[id], e = f && f.era || ''; return !e || e === (x.era ? x.era() : ''); }, noGear = () => ru().ban.includes('gear');
+  /* a weapon of another era is not to be had here, whatever was chosen elsewhere */ const banned = (id) => ru().ban.includes(id.split('|')[0]) || !eraOk(id), eraOk = (id) => x.eng().ERA.gunOk(id, x.era ? x.era() : ''), noGear = () => ru().ban.includes('gear');
   const S = (k, n, L, v) => `<label class="af-o"><span>${n}</span><select data-ru="${k}" class="af-q">${L.map(([a, b]) => `<option value="${a}"${String(a) === String(v) ? ' selected' : ''}>${b}</option>`).join('')}</select></label>`, C = (k, n, v) => `<label class="af-o"><span>${n}</span><input type="checkbox" data-ru="${k}"${v ? ' checked' : ''} style="width:26px;height:26px;accent-color:var(--ac)"></label>`;
   /* only for a map that has events */ const evOf = () => { const e = x.eng && x.eng(), o = x.opt && x.opt(), m = e && o && e.ARENA_MAPS.find((q) => q.k === o.map); return !!(m && m.events); };
   function rulesUI(mode) {

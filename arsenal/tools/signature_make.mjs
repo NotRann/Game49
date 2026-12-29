@@ -2,7 +2,7 @@
    How strong is worked out like in arena_aftermarket_check: every shot hits the body, at a near and at a far distance. No two guns may have the same trick with the same numbers and the same feel, and no two guns of a class the same set of parts */
 import { readFileSync, writeFileSync } from 'fs';
 globalThis.window = globalThis; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
+const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
 const P = await import('../src/arena/parts.js'), S = await import('../src/arena/sim.js'), { CAT } = await import('../src/catalog.js'), { TEMPER, trick, PIECE } = await import('../src/signature.js'), { AMK } = await import('../src/aftermarket.js'), { simple } = await import('../src/am_models.js');
 const HP = 150, W = new Map(D.WP.map((w) => [w[2] + '|' + w[0], w])), out = [], errs = [], tricks = new Set(), shapes = new Set(), hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h; };
 const at = (G, d) => (G.steps.find((q) => d <= q[0]) || G.steps[G.steps.length - 1])[1];

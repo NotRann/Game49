@@ -1,5 +1,5 @@
 // aiming times and the price of parts for every weapon of ARENA FPS, without a browser: node arsenal/tools/arena_aim_check.mjs [folder] [--doc]
-import fs from 'fs';globalThis.window={};const R=process.argv[2]&&process.argv[2][0]!=='-'?process.argv[2]:process.cwd();for(const f of['opx_data.js','ammo_data.js','fiction_data.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA;
+import fs from 'fs';globalThis.window={};const R=process.argv[2]&&process.argv[2][0]!=='-'?process.argv[2]:process.cwd();for(const f of['opx_data.js','ammo_data.js','fiction_data.js', 'legacy_data.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA;
 const {handling}=await import(R+'/arsenal/src/arena/gunplay.js'),P=await import(R+'/arsenal/src/arena/parts.js'),{aimOf}=await import(R+'/arsenal/src/arena/aim.js');let n=0,bad=0;const ck=(t,ok,x='')=>{n++;bad+=!ok;console.log(ok?'ok  ':'FAIL',t,ok?'':JSON.stringify(x).slice(0,900))};
 const G=D.WP.filter(w=>w[2]!=='me'),A=(w,a={})=>aimOf(w,handling(w,a).t,P.tune(w,a)),K=['in','out','run','tac','slide','dive','swap','stf','aw'];
 const B=G.map(w=>[w,A(w)]);ck(G.length+' firearms: every time is a sensible number',B.every(([,a])=>K.every(k=>isFinite(a[k])&&a[k]>.03&&a[k]<1.2)),B.filter(([,a])=>!K.every(k=>a[k]>.03&&a[k]<1.2)).map(b=>[b[0][0],b[1]]));

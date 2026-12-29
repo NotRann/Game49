@@ -9,5 +9,8 @@
    A later thing (magnetic soles, a burst to the side) would be one more block here and one more state in move(); nothing of it is in the game. */
 export const eras = (TUNE) => ({
   /* NEXUS: a powered frame round legs and arms. It lends strength, not wings: gravity is the same, there is one jump, and the sprint has an end */
-  nexus: Object.assign(Object.create(TUNE), { era: 'nexus', accel: 13.5, tac: 1.34, tacUp: .32, tacT: 4.6, tacW: .5, tacR: 3.2, jump: 7.6, jumpLo: 6.7, air: 3.1, airCap: 1.3, slideT: .82, slideFric: 1.6, slideCd: .6, slideV: 11.4, slideK: [2.2, 9.4, 11.8], slideTire: [.16, 2.4], tacUse: [.07, .1], reach: 2.7, climbK: .8, supCd: 1.1 })
+  nexus: Object.assign(Object.create(TUNE), { era: 'nexus', accel: 13.5, tac: 1.34, tacUp: .32, tacT: 4.6, tacW: .5, tacR: 3.2, jump: 7.6, jumpLo: 6.7, air: 3.1, airCap: 1.3, slideT: .82, slideFric: 1.6, slideCd: .6, slideV: 11.4, slideK: [2.2, 9.4, 11.8], slideTire: [.16, 2.4], tacUse: [.07, .1], reach: 2.7, climbK: .8, supCd: 1.1 }),
+  /* 1939 to 1945: boots, wool, webbing and a rifle of four kilograms. He gets going a little later, sprints for a shorter time and jumps as a man jumps; throwing himself down replaces the long slide. The ordinary walk is only a trifle slower: this is an arena, not a march.
+     load: what he carries counts (class of weight of the weapon, legacy_data.js): share of start-up, length of the sprint, recovery */
+  ww2: Object.assign(Object.create(TUNE), { era: 'ww2', walk: 6.95, crouch: 3.2, prone: 1.5, accel: 9.4, fric: 8.6, tac: 1.2, tacUp: .5, tacT: 3.2, tacW: .8, tacR: 3.6, jump: 6.45, jumpLo: 5.7, air: 2.1, airCap: 1.05, slideV: 8.6, slideT: .42, slideFric: 2.6, slideCd: .9, slideK: [.9, 6.8, 8.8], slideTire: [.2, 2.6], tacUse: [.1, .12], reach: 2.2, climbK: 1.08, supCd: 2, load: { 1: [1.06, 1.15, 1.1], 2: [1, 1, 1], 3: [.92, .85, .92], 4: [.84, .7, .84] } })
 });

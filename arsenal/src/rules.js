@@ -1,9 +1,12 @@
 /* rules.js — which attachments physically fit which weapon, derived from the weapon's own specification (not from its class alone).
    why(spec, weaponRow, slot, index) → 0 when it fits, else a reason code of WHY. Used at build time (tools/build_gunsmith_data.mjs) and by the tests. */
+/* what those years had, by place and number: none of the shared parts so far */ const LEG = { opt: [15] };
 export const WHY = {
   sup: 'มีท่อเก็บเสียงติดตายตัวจากโรงงาน', two: 'ลำกล้องคู่ ใส่อุปกรณ์ปากลำกล้องเดี่ยวไม่ได้', noz: 'ไม่มีเกลียวปากลำกล้อง', gap: 'ปืนลูกโม่มีช่องว่างที่ลูกโม่ จึงเก็บเสียงไม่ได้',
   shrt: 'ลำกล้องสั้นกว่าประกับหรือหลอดกระสุนของปืนนี้', und: 'ไม่มีรางใต้ลำกล้อง หรือมีด้ามจับหน้าในตัวแล้ว', gl: 'ประกับสั้นหรือปืนเบาเกินไปสำหรับเครื่องยิงลูกระเบิด', las: 'ไม่มีรางสำหรับติดเลเซอร์',
   tubm: 'บรรจุทีละนัดหรือใช้แม็กในตัว ถอดเปลี่ยนไม่ได้', uniq: 'แม็กกาซีนแบบเฉพาะของรุ่นนี้ ไม่มีแบบอื่น', belt: 'ปืนสายพานใช้แม็กแบบนี้ไม่ได้', cal: 'ชุดแปลงขนาดกระสุนไม่ตรงกับปืนนี้', nomg: 'ไม่มีแม็กขนาดนี้สำหรับปืนรุ่นนี้', drum: 'ปืนนี้ใช้กับแม็กดรัมไม่ได้', pair: 'แม็กทรงนี้ประกบคู่กันไม่ได้',
+  old: 'กล้องเล็งยุคสงครามโลก ใส่ได้เฉพาะปืนยุคนั้น',
+  leg: 'ปืนยุคสงครามโลก ใส่ชิ้นส่วนสมัยใหม่ไม่ได้',
   fic: 'ชิ้นส่วนนี้ทำมาสำหรับปืนจริง ระบบของปืนสมมติกระบอกนี้ไม่รองรับ',
   grip: 'ด้ามจับเป็นชิ้นเดียวกับตัวปืน', stk: 'พานท้ายเป็นชิ้นเดียวกับตัวปืน', shot: 'ใช้กับลูกซองเท่านั้น', slug: 'ลูกซองใช้กระสุนชนิดนี้ไม่ได้', s556: 'ใช้กับปืน 5.56 เท่านั้น', man: 'ปืนขึ้นลำด้วยมือ ใส่ชุดเร่งกลไกหรือสปริงไม่ได้', cyl: 'ปืนลูกโม่และปืนหักลำไม่มีแม็กกาซีน', bow: 'หน้าไม้ใส่ชิ้นส่วนนี้ไม่ได้', none: 'อาวุธนี้ปรับแต่งไม่ได้'
 };
@@ -14,6 +17,7 @@ const nomg = (w, slot, i) => { const A = globalThis.window && window.AMMO; retur
 export function why(s, w, slot, i) {
   const c = w[2], S = slot[0] === 'p' && slot !== 'p' ? slot.slice(1) : slot; if (['me', 'ln'].includes(c)) return 'none';
   /* PCM's own weapons say themselves what fits: 1 all that the shape allows, a list, or nothing. spr: only the recoil springs */
+  /* rifles of 1939 to 1945: nothing of a later time fits them */ if (s.leg) { const q = LEG[S]; if (!q || !q.includes(+i) || S === 'opt' && !s.glass) return 'leg'; return 0; } if (S === 'opt' && +i === 15) return 'old';
   if (s.fic) { const q = S === 'ammo' || S === 'amm' ? (s.fic.ammo ? s.fic.ammo : s.fic.spr && S === 'ammo' ? [7] : 0) : s.fic[S]; if (!q || Array.isArray(q) && !q.includes(+i)) return 'fic'; if (S === 'ammo' || S === 'amm') return 0; }
   if (s.pistol) {
     if (slot[0] !== 'p') return 'none'; if (S === 'muz') return s.dbl && (i === 1 || i === 2) ? 'two' : s.rev && i === 1 ? 'gap' : 0; if (S === 'las') return s.norail ? 'las' : 0;

@@ -1,6 +1,6 @@
 /* writes GUNSMITH_FEED_CONVERSIONS.md: every conversion, how base and conversion are fed, which magazines fit, what the change rests on.  node arsenal/tools/feed_docs.mjs */
 import { readFileSync, writeFileSync } from 'fs'; import vm from 'vm'; import { fileURLToPath } from 'url';
-const ROOT = fileURLToPath(new URL('../..', import.meta.url)); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js']) vm.runInThisContext(readFileSync(ROOT + f, 'utf8'));
+const ROOT = fileURLToPath(new URL('../..', import.meta.url)); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) vm.runInThisContext(readFileSync(ROOT + f, 'utf8'));
 const D = window.OPX_DATA, A = window.AMMO, W = (id) => D.WP.find((w) => w[2] + '|' + w[0] === id), nm = (id) => id.split('|')[1];
 const FEED = { mag: 'magazine', belt: 'belt', tube: 'tube', internal: 'internal magazine', single: 'single shot', cyl: 'cylinder', twin: 'twin tube', break: 'break action' };
 const E = {

@@ -1,7 +1,7 @@
 /* the rails of the Gunsmith on every weapon: which guns have them and how many places, no two things in one place, what is needed first, what comes off with it. sh arsenal/tools/arena_rails_check.sh */
 import { readFileSync } from 'fs';
 globalThis.window = globalThis; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
+const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
 const { CAT } = await import('../src/catalog.js'), { assemble } = await import('../src/forge.js'), L = await import('../src/rails.js'), P = await import('../src/arena/parts.js');
 let n = 0, bad = 0; const ck = (t, ok, x) => { n++; if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', t, x === undefined ? '' : JSON.stringify(x).slice(0, 1200)); };
 const G = D.WP.map((w) => [w[2] + '|' + w[0], w]).filter(([id, w]) => CAT[id] && !['me', 'ln', 'eq'].includes(w[2])), S = new Map(G.map(([id]) => [id, CAT[id].f()])), has = (id, a = {}) => L.KEYS.filter((k) => L.noOf(k) <= L.count(S.get(id), a) && !L.side(S.get(id), L.sideOf(k), a));
