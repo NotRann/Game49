@@ -14,10 +14,10 @@
   "ui"
  ],
  "counts": {
-  "weapons": 444,
-  "firing": 401,
+  "weapons": 529,
+  "firing": 486,
   "parts": 68,
-  "world": 152,
+  "world": 155,
   "recordings": 39,
   "voicePacks": 3
  },
@@ -9359,6 +9359,1876 @@
    "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
    "group": "weapons",
    "final": false
+  },
+  {
+   "id": "ar|Hornbill KR6",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "6mm caseless",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Hornbill KR6",
+    "others": "synth:shot/ar|Hornbill KR6",
+    "far": "synth:shot/ar|Hornbill KR6#far",
+    "suppressed": "synth:shot/ar|Hornbill KR6#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Stormcell V",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "pulse",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Stormcell V",
+    "others": "synth:shot/smg|Stormcell V",
+    "far": "synth:shot/smg|Stormcell V#far",
+    "suppressed": "synth:shot/smg|Stormcell V#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Needlework S7",
+   "name": "FIC",
+   "class": "mk",
+   "cartridge": "guided 7mm",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Needlework S7",
+    "others": "synth:shot/mk|Needlework S7",
+    "far": "synth:shot/mk|Needlework S7#far",
+    "suppressed": "synth:shot/mk|Needlework S7#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sn|Longwave X9",
+   "name": "FIC",
+   "class": "sn",
+   "cartridge": "gauss",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sn|Longwave X9",
+    "others": "synth:shot/sn|Longwave X9",
+    "far": "synth:shot/sn|Longwave X9#far",
+    "suppressed": "synth:shot/sn|Longwave X9#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sg|Coupler 12",
+   "name": "FIC",
+   "class": "sg",
+   "cartridge": "12 ga",
+   "action": "pump",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sg|Coupler 12",
+    "others": "synth:shot/sg|Coupler 12",
+    "far": "synth:shot/sg|Coupler 12#far",
+    "suppressed": "synth:shot/sg|Coupler 12#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Monsoon A3",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "5.56x45",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Monsoon A3",
+    "others": "synth:shot/ar|Monsoon A3",
+    "far": "synth:shot/ar|Monsoon A3#far",
+    "suppressed": "synth:shot/ar|Monsoon A3#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Ionfall C11",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "pulse",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Ionfall C11",
+    "others": "synth:shot/ar|Ionfall C11",
+    "far": "synth:shot/ar|Ionfall C11#far",
+    "suppressed": "synth:shot/ar|Ionfall C11#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Whisperline S4",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": ".300 BLK",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Whisperline S4",
+    "others": "synth:shot/ar|Whisperline S4",
+    "far": "synth:shot/ar|Whisperline S4#far",
+    "suppressed": "synth:shot/ar|Whisperline S4#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Sleeper 47",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "7.62x39",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Sleeper 47",
+    "others": "synth:shot/ar|Sleeper 47",
+    "far": "synth:shot/ar|Sleeper 47#far",
+    "suppressed": "synth:shot/ar|Sleeper 47#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Tuktuk 9R",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "9x19",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Tuktuk 9R",
+    "others": "synth:shot/smg|Tuktuk 9R",
+    "far": "synth:shot/smg|Tuktuk 9R#far",
+    "suppressed": "synth:shot/smg|Tuktuk 9R#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Gecko PD5",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "5.7x28",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Gecko PD5",
+    "others": "synth:shot/smg|Gecko PD5",
+    "far": "synth:shot/smg|Gecko PD5#far",
+    "suppressed": "synth:shot/smg|Gecko PD5#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Mantis S2",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "9mm hot",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Mantis S2",
+    "others": "synth:shot/smg|Mantis S2",
+    "far": "synth:shot/smg|Mantis S2#far",
+    "suppressed": "synth:shot/smg|Mantis S2#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "br|Banyan BR8",
+   "name": "FIC",
+   "class": "br",
+   "cartridge": "7.62x51",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/br|Banyan BR8",
+    "others": "synth:shot/br|Banyan BR8",
+    "far": "synth:shot/br|Banyan BR8#far",
+    "suppressed": "synth:shot/br|Banyan BR8#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "br|Lodestone G7",
+   "name": "FIC",
+   "class": "br",
+   "cartridge": "gauss",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/br|Lodestone G7",
+    "others": "synth:shot/br|Lodestone G7",
+    "far": "synth:shot/br|Lodestone G7#far",
+    "suppressed": "synth:shot/br|Lodestone G7#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|Buffalo 80",
+   "name": "FIC",
+   "class": "lmg",
+   "cartridge": "7.62x51",
+   "action": "belt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|Buffalo 80",
+    "others": "synth:shot/lmg|Buffalo 80",
+    "far": "synth:shot/lmg|Buffalo 80#far",
+    "suppressed": "synth:shot/lmg|Buffalo 80#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|Sunder L20",
+   "name": "FIC",
+   "class": "lmg",
+   "cartridge": "pulse",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|Sunder L20",
+    "others": "synth:shot/lmg|Sunder L20",
+    "far": "synth:shot/lmg|Sunder L20#far",
+    "suppressed": "synth:shot/lmg|Sunder L20#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|Mekong H9",
+   "name": "FIC",
+   "class": "lmg",
+   "cartridge": "6mm caseless",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|Mekong H9",
+    "others": "synth:shot/lmg|Mekong H9",
+    "far": "synth:shot/lmg|Mekong H9#far",
+    "suppressed": "synth:shot/lmg|Mekong H9#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Heron DM4",
+   "name": "FIC",
+   "class": "mk",
+   "cartridge": "6.5 CM",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Heron DM4",
+    "others": "synth:shot/mk|Heron DM4",
+    "far": "synth:shot/mk|Heron DM4#far",
+    "suppressed": "synth:shot/mk|Heron DM4#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Fathom G3",
+   "name": "FIC",
+   "class": "mk",
+   "cartridge": "gauss",
+   "action": "delayed",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Fathom G3",
+    "others": "synth:shot/mk|Fathom G3",
+    "far": "synth:shot/mk|Fathom G3#far",
+    "suppressed": "synth:shot/mk|Fathom G3#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sn|Kestrel LR1",
+   "name": "FIC",
+   "class": "sn",
+   "cartridge": ".300 WM",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sn|Kestrel LR1",
+    "others": "synth:shot/sn|Kestrel LR1",
+    "far": "synth:shot/sn|Kestrel LR1#far",
+    "suppressed": "synth:shot/sn|Kestrel LR1#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sn|Signalman 12",
+   "name": "FIC",
+   "class": "sn",
+   "cartridge": ".50 BMG",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sn|Signalman 12",
+    "others": "synth:shot/sn|Signalman 12",
+    "far": "synth:shot/sn|Signalman 12#far",
+    "suppressed": "synth:shot/sn|Signalman 12#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sg|Arcspread E6",
+   "name": "FIC",
+   "class": "sg",
+   "cartridge": "pulse",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sg|Arcspread E6",
+    "others": "synth:shot/sg|Arcspread E6",
+    "far": "synth:shot/sg|Arcspread E6#far",
+    "suppressed": "synth:shot/sg|Arcspread E6#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sg|Flock S3",
+   "name": "FIC",
+   "class": "sg",
+   "cartridge": "20 ga",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sg|Flock S3",
+    "others": "synth:shot/sg|Flock S3",
+    "far": "synth:shot/sg|Flock S3#far",
+    "suppressed": "synth:shot/sg|Flock S3#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Sparrow P9",
+   "name": "FIC",
+   "class": "hg",
+   "cartridge": "5.7x28",
+   "action": "slide",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Sparrow P9",
+    "others": "synth:shot/hg|Sparrow P9",
+    "far": "synth:shot/hg|Sparrow P9#far",
+    "suppressed": "synth:shot/hg|Sparrow P9#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Lantern E2",
+   "name": "FIC",
+   "class": "hg",
+   "cartridge": "pulse",
+   "action": "slide",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Lantern E2",
+    "others": "synth:shot/hg|Lantern E2",
+    "far": "synth:shot/hg|Lantern E2#far",
+    "suppressed": "synth:shot/hg|Lantern E2#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Stubb 50",
+   "name": "FIC",
+   "class": "hg",
+   "cartridge": ".500 S&W",
+   "action": "revolver",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Stubb 50",
+    "others": "synth:shot/hg|Stubb 50",
+    "far": "synth:shot/hg|Stubb 50#far",
+    "suppressed": "synth:shot/hg|Stubb 50#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ln|Tidewall W1",
+   "name": "FIC",
+   "class": "ln",
+   "cartridge": "pulse",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ln|Tidewall W1",
+    "others": "synth:shot/ln|Tidewall W1",
+    "far": "synth:shot/ln|Tidewall W1#far",
+    "suppressed": "synth:shot/ln|Tidewall W1#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ln|Switchyard G3",
+   "name": "FIC",
+   "class": "ln",
+   "cartridge": "40mm",
+   "action": "delayed",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ln|Switchyard G3",
+    "others": "synth:shot/ln|Switchyard G3",
+    "far": "synth:shot/ln|Switchyard G3#far",
+    "suppressed": "synth:shot/ln|Switchyard G3#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ln|Swarm M6",
+   "name": "FIC",
+   "class": "ln",
+   "cartridge": "40mm",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ln|Swarm M6",
+    "others": "synth:shot/ln|Swarm M6",
+    "far": "synth:shot/ln|Swarm M6#far",
+    "suppressed": "synth:shot/ln|Swarm M6#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Twinrail H2",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "5.56x45",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Twinrail H2",
+    "others": "synth:shot/ar|Twinrail H2",
+    "far": "synth:shot/ar|Twinrail H2#far",
+    "suppressed": "synth:shot/ar|Twinrail H2#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "br|Estuary R4",
+   "name": "FIC",
+   "class": "br",
+   "cartridge": "7.62x51",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/br|Estuary R4",
+    "others": "synth:shot/br|Estuary R4",
+    "far": "synth:shot/br|Estuary R4#far",
+    "suppressed": "synth:shot/br|Estuary R4#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Shuttle K2",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "5.56x45",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Shuttle K2",
+    "others": "synth:shot/ar|Shuttle K2",
+    "far": "synth:shot/ar|Shuttle K2#far",
+    "suppressed": "synth:shot/ar|Shuttle K2#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Taphan B7",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "7.62x39",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Taphan B7",
+    "others": "synth:shot/ar|Taphan B7",
+    "far": "synth:shot/ar|Taphan B7#far",
+    "suppressed": "synth:shot/ar|Taphan B7#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Static M3",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "pulse",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Static M3",
+    "others": "synth:shot/smg|Static M3",
+    "far": "synth:shot/smg|Static M3#far",
+    "suppressed": "synth:shot/smg|Static M3#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sn|Relay L5",
+   "name": "FIC",
+   "class": "sn",
+   "cartridge": "7.62x51",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sn|Relay L5",
+    "others": "synth:shot/sn|Relay L5",
+    "far": "synth:shot/sn|Relay L5#far",
+    "suppressed": "synth:shot/sn|Relay L5#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ln|Undertow G1",
+   "name": "FIC",
+   "class": "ln",
+   "cartridge": "rocket",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ln|Undertow G1",
+    "others": "synth:shot/ln|Undertow G1",
+    "far": "synth:shot/ln|Undertow G1#far",
+    "suppressed": "synth:shot/ln|Undertow G1#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|VXR-12 Manticore",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "5.7x28",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|VXR-12 Manticore",
+    "others": "synth:shot/smg|VXR-12 Manticore",
+    "far": "synth:shot/smg|VXR-12 Manticore#far",
+    "suppressed": "synth:shot/smg|VXR-12 Manticore#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|ARX-9 Splinter",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "6mm caseless",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|ARX-9 Splinter",
+    "others": "synth:shot/ar|ARX-9 Splinter",
+    "far": "synth:shot/ar|ARX-9 Splinter#far",
+    "suppressed": "synth:shot/ar|ARX-9 Splinter#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "br|Helix Paradox",
+   "name": "FIC",
+   "class": "br",
+   "cartridge": "gauss",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/br|Helix Paradox",
+    "others": "synth:shot/br|Helix Paradox",
+    "far": "synth:shot/br|Helix Paradox#far",
+    "suppressed": "synth:shot/br|Helix Paradox#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|KX-40 Breacher",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "5.8x42",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|KX-40 Breacher",
+    "others": "synth:shot/ar|KX-40 Breacher",
+    "far": "synth:shot/ar|KX-40 Breacher#far",
+    "suppressed": "synth:shot/ar|KX-40 Breacher#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Raven Shift",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "5.56x45",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Raven Shift",
+    "others": "synth:shot/ar|Raven Shift",
+    "far": "synth:shot/ar|Raven Shift#far",
+    "suppressed": "synth:shot/ar|Raven Shift#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Astral-7 Nightfall",
+   "name": "FIC",
+   "class": "mk",
+   "cartridge": "6.5 CM",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Astral-7 Nightfall",
+    "others": "synth:shot/mk|Astral-7 Nightfall",
+    "far": "synth:shot/mk|Astral-7 Nightfall#far",
+    "suppressed": "synth:shot/mk|Astral-7 Nightfall#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sn|Vantage-88 Longsight",
+   "name": "FIC",
+   "class": "sn",
+   "cartridge": ".338 LM",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sn|Vantage-88 Longsight",
+    "others": "synth:shot/sn|Vantage-88 Longsight",
+    "far": "synth:shot/sn|Vantage-88 Longsight#far",
+    "suppressed": "synth:shot/sn|Vantage-88 Longsight#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|Orbit-5 Swarm",
+   "name": "FIC",
+   "class": "lmg",
+   "cartridge": "guided 7mm",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|Orbit-5 Swarm",
+    "others": "synth:shot/lmg|Orbit-5 Swarm",
+    "far": "synth:shot/lmg|Orbit-5 Swarm#far",
+    "suppressed": "synth:shot/lmg|Orbit-5 Swarm#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Cryox-3 Frostline",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "pulse",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Cryox-3 Frostline",
+    "others": "synth:shot/ar|Cryox-3 Frostline",
+    "far": "synth:shot/ar|Cryox-3 Frostline#far",
+    "suppressed": "synth:shot/ar|Cryox-3 Frostline#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Volt-22 Arc",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "pulse",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Volt-22 Arc",
+    "others": "synth:shot/smg|Volt-22 Arc",
+    "far": "synth:shot/smg|Volt-22 Arc#far",
+    "suppressed": "synth:shot/smg|Volt-22 Arc#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Phantom-6 Echo",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": ".300 BLK",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Phantom-6 Echo",
+    "others": "synth:shot/ar|Phantom-6 Echo",
+    "far": "synth:shot/ar|Phantom-6 Echo#far",
+    "suppressed": "synth:shot/ar|Phantom-6 Echo#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|Titan-90 Anvil",
+   "name": "FIC",
+   "class": "lmg",
+   "cartridge": ".50 BMG",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|Titan-90 Anvil",
+    "others": "synth:shot/lmg|Titan-90 Anvil",
+    "far": "synth:shot/lmg|Titan-90 Anvil#far",
+    "suppressed": "synth:shot/lmg|Titan-90 Anvil#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|Sable-4 Wraith",
+   "name": "FIC",
+   "class": "ar",
+   "cartridge": "5.45x39",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|Sable-4 Wraith",
+    "others": "synth:shot/ar|Sable-4 Wraith",
+    "far": "synth:shot/ar|Sable-4 Wraith#far",
+    "suppressed": "synth:shot/ar|Sable-4 Wraith#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sg|Nova-12 Afterburn",
+   "name": "FIC",
+   "class": "sg",
+   "cartridge": "pulse",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sg|Nova-12 Afterburn",
+    "others": "synth:shot/sg|Nova-12 Afterburn",
+    "far": "synth:shot/sg|Nova-12 Afterburn#far",
+    "suppressed": "synth:shot/sg|Nova-12 Afterburn#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Horizon-40 Vector",
+   "name": "FIC",
+   "class": "smg",
+   "cartridge": "9mm hot",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Horizon-40 Vector",
+    "others": "synth:shot/smg|Horizon-40 Vector",
+    "far": "synth:shot/smg|Horizon-40 Vector#far",
+    "suppressed": "synth:shot/smg|Horizon-40 Vector#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sn|Omega-9 Singularity",
+   "name": "FIC",
+   "class": "sn",
+   "cartridge": "gauss",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sn|Omega-9 Singularity",
+    "others": "synth:shot/sn|Omega-9 Singularity",
+    "far": "synth:shot/sn|Omega-9 Singularity#far",
+    "suppressed": "synth:shot/sn|Omega-9 Singularity#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Lee-Enfield Mk III",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": ".303",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Lee-Enfield Mk III",
+    "others": "synth:shot/mk|Lee-Enfield Mk III",
+    "far": "synth:shot/mk|Lee-Enfield Mk III#far",
+    "suppressed": "synth:shot/mk|Lee-Enfield Mk III#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Lee-Enfield No.4",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": ".303",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Lee-Enfield No.4",
+    "others": "synth:shot/mk|Lee-Enfield No.4",
+    "far": "synth:shot/mk|Lee-Enfield No.4#far",
+    "suppressed": "synth:shot/mk|Lee-Enfield No.4#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Springfield M1903",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": ".30-06",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Springfield M1903",
+    "others": "synth:shot/mk|Springfield M1903",
+    "far": "synth:shot/mk|Springfield M1903#far",
+    "suppressed": "synth:shot/mk|Springfield M1903#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Type 99 Arisaka",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": "7.7x58",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Type 99 Arisaka",
+    "others": "synth:shot/mk|Type 99 Arisaka",
+    "far": "synth:shot/mk|Type 99 Arisaka#far",
+    "suppressed": "synth:shot/mk|Type 99 Arisaka#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Type 38 Arisaka",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": "6.5x50",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Type 38 Arisaka",
+    "others": "synth:shot/mk|Type 38 Arisaka",
+    "far": "synth:shot/mk|Type 38 Arisaka#far",
+    "suppressed": "synth:shot/mk|Type 38 Arisaka#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|MAS-36",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": "7.5x54",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|MAS-36",
+    "others": "synth:shot/mk|MAS-36",
+    "far": "synth:shot/mk|MAS-36#far",
+    "suppressed": "synth:shot/mk|MAS-36#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Carcano M1938",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": "7.35x51",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Carcano M1938",
+    "others": "synth:shot/mk|Carcano M1938",
+    "far": "synth:shot/mk|Carcano M1938#far",
+    "suppressed": "synth:shot/mk|Carcano M1938#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Mannlicher M1895",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": "8x50R",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Mannlicher M1895",
+    "others": "synth:shot/mk|Mannlicher M1895",
+    "far": "synth:shot/mk|Mannlicher M1895#far",
+    "suppressed": "synth:shot/mk|Mannlicher M1895#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|M1917 Enfield",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": ".30-06",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|M1917 Enfield",
+    "others": "synth:shot/mk|M1917 Enfield",
+    "far": "synth:shot/mk|M1917 Enfield#far",
+    "suppressed": "synth:shot/mk|M1917 Enfield#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "mk|Lebel M1886",
+   "name": "WW2",
+   "class": "mk",
+   "cartridge": "8x50R",
+   "action": "bolt",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/mk|Lebel M1886",
+    "others": "synth:shot/mk|Lebel M1886",
+    "far": "synth:shot/mk|Lebel M1886#far",
+    "suppressed": "synth:shot/mk|Lebel M1886#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "br|M1 Garand",
+   "name": "WW2",
+   "class": "br",
+   "cartridge": ".30-06",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/br|M1 Garand",
+    "others": "synth:shot/br|M1 Garand",
+    "far": "synth:shot/br|M1 Garand#far",
+    "suppressed": "synth:shot/br|M1 Garand#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "br|Gewehr 43",
+   "name": "WW2",
+   "class": "br",
+   "cartridge": "7.92x57",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/br|Gewehr 43",
+    "others": "synth:shot/br|Gewehr 43",
+    "far": "synth:shot/br|Gewehr 43#far",
+    "suppressed": "synth:shot/br|Gewehr 43#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "br|SVT-40",
+   "name": "WW2",
+   "class": "br",
+   "cartridge": "7.62x54R",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/br|SVT-40",
+    "others": "synth:shot/br|SVT-40",
+    "far": "synth:shot/br|SVT-40#far",
+    "suppressed": "synth:shot/br|SVT-40#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "ar|M1 Carbine",
+   "name": "WW2",
+   "class": "ar",
+   "cartridge": ".30 Carbine",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/ar|M1 Carbine",
+    "others": "synth:shot/ar|M1 Carbine",
+    "far": "synth:shot/ar|M1 Carbine#far",
+    "suppressed": "synth:shot/ar|M1 Carbine#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Thompson M1A1",
+   "name": "WW2",
+   "class": "smg",
+   "cartridge": ".45 ACP",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Thompson M1A1",
+    "others": "synth:shot/smg|Thompson M1A1",
+    "far": "synth:shot/smg|Thompson M1A1#far",
+    "suppressed": "synth:shot/smg|Thompson M1A1#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|MP 40",
+   "name": "WW2",
+   "class": "smg",
+   "cartridge": "9x19",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|MP 40",
+    "others": "synth:shot/smg|MP 40",
+    "far": "synth:shot/smg|MP 40#far",
+    "suppressed": "synth:shot/smg|MP 40#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Sten Mk II",
+   "name": "WW2",
+   "class": "smg",
+   "cartridge": "9x19",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Sten Mk II",
+    "others": "synth:shot/smg|Sten Mk II",
+    "far": "synth:shot/smg|Sten Mk II#far",
+    "suppressed": "synth:shot/smg|Sten Mk II#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Type 100",
+   "name": "WW2",
+   "class": "smg",
+   "cartridge": "8x22",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Type 100",
+    "others": "synth:shot/smg|Type 100",
+    "far": "synth:shot/smg|Type 100#far",
+    "suppressed": "synth:shot/smg|Type 100#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Beretta MAB 38A",
+   "name": "WW2",
+   "class": "smg",
+   "cartridge": "9x19",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Beretta MAB 38A",
+    "others": "synth:shot/smg|Beretta MAB 38A",
+    "far": "synth:shot/smg|Beretta MAB 38A#far",
+    "suppressed": "synth:shot/smg|Beretta MAB 38A#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|PPS-43",
+   "name": "WW2",
+   "class": "smg",
+   "cartridge": "7.62x25",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|PPS-43",
+    "others": "synth:shot/smg|PPS-43",
+    "far": "synth:shot/smg|PPS-43#far",
+    "suppressed": "synth:shot/smg|PPS-43#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "smg|Suomi KP-31",
+   "name": "WW2",
+   "class": "smg",
+   "cartridge": "9x19",
+   "action": "blowback",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/smg|Suomi KP-31",
+    "others": "synth:shot/smg|Suomi KP-31",
+    "far": "synth:shot/smg|Suomi KP-31#far",
+    "suppressed": "synth:shot/smg|Suomi KP-31#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|Bren Mk II",
+   "name": "WW2",
+   "class": "lmg",
+   "cartridge": ".303",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|Bren Mk II",
+    "others": "synth:shot/lmg|Bren Mk II",
+    "far": "synth:shot/lmg|Bren Mk II#far",
+    "suppressed": "synth:shot/lmg|Bren Mk II#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|DP-27",
+   "name": "WW2",
+   "class": "lmg",
+   "cartridge": "7.62x54R",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|DP-27",
+    "others": "synth:shot/lmg|DP-27",
+    "far": "synth:shot/lmg|DP-27#far",
+    "suppressed": "synth:shot/lmg|DP-27#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "lmg|Type 96",
+   "name": "WW2",
+   "class": "lmg",
+   "cartridge": "6.5x50",
+   "action": "gas",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/lmg|Type 96",
+    "others": "synth:shot/lmg|Type 96",
+    "far": "synth:shot/lmg|Type 96#far",
+    "suppressed": "synth:shot/lmg|Type 96#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sg|Winchester M1897",
+   "name": "WW2",
+   "class": "sg",
+   "cartridge": "12 ga",
+   "action": "pump",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sg|Winchester M1897",
+    "others": "synth:shot/sg|Winchester M1897",
+    "far": "synth:shot/sg|Winchester M1897#far",
+    "suppressed": "synth:shot/sg|Winchester M1897#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "sg|Winchester M12",
+   "name": "WW2",
+   "class": "sg",
+   "cartridge": "12 ga",
+   "action": "pump",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/sg|Winchester M12",
+    "others": "synth:shot/sg|Winchester M12",
+    "far": "synth:shot/sg|Winchester M12#far",
+    "suppressed": "synth:shot/sg|Winchester M12#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Luger P08",
+   "name": "WW2",
+   "class": "hg",
+   "cartridge": "9x19",
+   "action": "slide",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Luger P08",
+    "others": "synth:shot/hg|Luger P08",
+    "far": "synth:shot/hg|Luger P08#far",
+    "suppressed": "synth:shot/hg|Luger P08#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Walther P38",
+   "name": "WW2",
+   "class": "hg",
+   "cartridge": "9x19",
+   "action": "slide",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Walther P38",
+    "others": "synth:shot/hg|Walther P38",
+    "far": "synth:shot/hg|Walther P38#far",
+    "suppressed": "synth:shot/hg|Walther P38#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Tokarev TT-33",
+   "name": "WW2",
+   "class": "hg",
+   "cartridge": "7.62x25",
+   "action": "slide",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Tokarev TT-33",
+    "others": "synth:shot/hg|Tokarev TT-33",
+    "far": "synth:shot/hg|Tokarev TT-33#far",
+    "suppressed": "synth:shot/hg|Tokarev TT-33#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Browning Hi-Power",
+   "name": "WW2",
+   "class": "hg",
+   "cartridge": "9x19",
+   "action": "slide",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Browning Hi-Power",
+    "others": "synth:shot/hg|Browning Hi-Power",
+    "far": "synth:shot/hg|Browning Hi-Power#far",
+    "suppressed": "synth:shot/hg|Browning Hi-Power#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Type 14 Nambu",
+   "name": "WW2",
+   "class": "hg",
+   "cartridge": "8x22",
+   "action": "slide",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Type 14 Nambu",
+    "others": "synth:shot/hg|Type 14 Nambu",
+    "far": "synth:shot/hg|Type 14 Nambu#far",
+    "suppressed": "synth:shot/hg|Type 14 Nambu#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Webley Mk VI",
+   "name": "WW2",
+   "class": "hg",
+   "cartridge": ".455",
+   "action": "revolver",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Webley Mk VI",
+    "others": "synth:shot/hg|Webley Mk VI",
+    "far": "synth:shot/hg|Webley Mk VI#far",
+    "suppressed": "synth:shot/hg|Webley Mk VI#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
+  },
+  {
+   "id": "hg|Nagant M1895",
+   "name": "WW2",
+   "class": "hg",
+   "cartridge": "7.62x38R",
+   "action": "revolver",
+   "era": "both",
+   "fire": {
+    "firstPerson": "synth:shot/hg|Nagant M1895",
+    "others": "synth:shot/hg|Nagant M1895",
+    "far": "synth:shot/hg|Nagant M1895#far",
+    "suppressed": "synth:shot/hg|Nagant M1895#sup",
+    "variants": {
+     "firstPerson": 6,
+     "near": 3,
+     "far": 2
+    }
+   },
+   "reload": "synth:part/* on the frames of its reload clip, cut when it is interrupted",
+   "group": "weapons",
+   "final": false
   }
  ],
  "parts": [
@@ -11562,6 +13432,51 @@
    "final": false
   },
   {
+   "id": "synth:world/ww.guns",
+   "path": null,
+   "source": "arsenal/src/audio/world.js",
+   "kind": "synthesised",
+   "event": "",
+   "system": "other",
+   "era": "both",
+   "play": "one-shot",
+   "seconds": 5.6,
+   "variants": 3,
+   "group": "env",
+   "spatial": true,
+   "final": false
+  },
+  {
+   "id": "synth:world/ww.plane",
+   "path": null,
+   "source": "arsenal/src/audio/world.js",
+   "kind": "synthesised",
+   "event": "",
+   "system": "other",
+   "era": "both",
+   "play": "one-shot",
+   "seconds": 11,
+   "variants": 2,
+   "group": "env",
+   "spatial": true,
+   "final": false
+  },
+  {
+   "id": "synth:world/ww.set",
+   "path": null,
+   "source": "arsenal/src/audio/world.js",
+   "kind": "synthesised",
+   "event": "",
+   "system": "other",
+   "era": "both",
+   "play": "one-shot",
+   "seconds": 2.6,
+   "variants": 4,
+   "group": "env",
+   "spatial": true,
+   "final": false
+  },
+  {
    "id": "synth:world/amb.wind",
    "path": null,
    "source": "arsenal/src/audio/world.js",
@@ -13106,12 +15021,12 @@
   },
   {
    "what": "recorded gunfire",
-   "n": 401,
+   "n": 486,
    "note": "all gunfire is drawn from cartridge, barrel, action and build; no recording exists"
   },
   {
    "what": "recorded machines, footsteps, explosions, places",
-   "n": 102,
+   "n": 105,
    "note": "drawn by code"
   },
   {

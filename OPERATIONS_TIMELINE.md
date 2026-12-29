@@ -13,7 +13,7 @@ Audit: nothing contradicts itself.
 
 | Campaign | Era | Region | Days | Operations | Canon |
 |---|---|---|---|---|---|
-| THE DEEP SURVEY | WWII | North Africa, Europe and the Pacific | 26 October 1942–28 April 1945 | OP-011 SALT PAPERS, OP-012 COLD KILN, OP-014 CORAL DRIFT, OP-021 HEDGE GATE, OP-023 STILL WOOD, OP-027 TORN PAGE | Newly implemented canon |
+| THE DEEP SURVEY | WWII | North Africa, Europe and the Pacific | 26 October 1942–28 April 1945 | OP-011 SALT PAPERS, OP-012 COLD KILN, OP-014 CORAL DRIFT, OP-021 HEDGE GATE, OP-022 BURIED LINE, OP-023 STILL WOOD, OP-027 TORN PAGE | Newly implemented canon |
 | THE IRON FRONT | Modern | Eastern Europe and Oman | 18 November–26 December 2026 | OP-258 MERIDIAN, OP-264 SAND LEDGER, OP-265 HIGH WATERSHED, OP-267 WHITE LINE, EN-274 SILENT BELL | Established canon |
 | THE SHADOW CARGO | Modern | Western Europe and its coasts | 24 November–29 December 2026 | OP-259 LOW CURRENT, OP-261 OPEN MANIFEST, OP-263 HARD WATER, EN-272 COLD CHAIN, OP-268 STORM GLASS, OP-276 TIDE TABLE, EN-275 CAPTAIN’S TABLE | Established canon |
 | TRAINING CALENDAR | Modern | Switzerland, Spain and Belgium | 1 December 2026–11 February 2027 | TR-049 OPEN GATE, OP-280 RECALL | Established canon |
@@ -26,9 +26,10 @@ Audit: nothing contradicts itself.
 | Operation | Campaign | From | To | Places | Sides | Leads on from | Leads to | Canon |
 |---|---|---|---|---|---|---|---|---|
 | OP-011 SALT PAPERS | THE DEEP SURVEY | 26 October 1942 | 26 October 1942 | EL ALAMEIN, EGYPT | UK / DE | – | OP-012 | Newly implemented canon |
-| OP-012 COLD KILN | THE DEEP SURVEY | 5 December 1942 | 5 December 1942 | STALINGRAD, SOVIET UNION | SU / DE | OP-011 | OP-014, OP-021 | Newly implemented canon |
+| OP-012 COLD KILN | THE DEEP SURVEY | 5 December 1942 | 5 December 1942 | STALINGRAD, SOVIET UNION | SU / DE | OP-011 | OP-014, OP-021, OP-022 | Newly implemented canon |
 | OP-014 CORAL DRIFT | THE DEEP SURVEY | 14 March 1943 | 14 March 1943 | NEW GEORGIA, SOLOMON ISLANDS | US / JP | OP-012 | – | Newly implemented canon |
 | OP-021 HEDGE GATE | THE DEEP SURVEY | 19 June 1944 | 19 June 1944 | NORMANDY, FRANCE | US / DE | OP-012 | OP-023 | Newly implemented canon |
+| OP-022 BURIED LINE | THE DEEP SURVEY | 11 October 1944 | 11 October 1944 | LIMBURG, BELGIUM | UK / DE | OP-012 | – | Newly implemented canon |
 | OP-023 STILL WOOD | THE DEEP SURVEY | 20 December 1944 | 20 December 1944 | ARDENNES, BELGIUM | US / DE | OP-021 | OP-027 | Newly implemented canon |
 | OP-027 TORN PAGE | THE DEEP SURVEY | 28 April 1945 | 28 April 1945 | BERLIN, GERMANY | SU / DE | OP-023 | OP-282 | Newly implemented canon |
 | OP-258 MERIDIAN | THE IRON FRONT | 18 November 2026 | 22 November 2026 | MEDZILABORCE, SLOVAKIA; SNINA, SLOVAKIA; HUMENNÉ, SLOVAKIA | WESTERN COALITION / IRON DIRECTORATE | – | – | Established canon |

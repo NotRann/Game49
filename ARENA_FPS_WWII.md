@@ -12,7 +12,8 @@
 | uniforms | `arsenal/src/gfx/uniform.js` |
 | movement | `ww2` in `mobility.js` |
 | things that stand about | `props_ww.js` |
-| maps | `maps24.js`, `maps25.js` |
+| maps | `maps24.js`, `maps25.js`, `maps26.js` |
+| arrival, by era | `insert_era.js` |
 | screen, stamp at the end, look of the loading page | `arsenal/ww2_hud.js` |
 | the front beyond the map | `ww.guns`, `ww.plane`, `ww.set` in `audio/world.js`; `front()` in `arena_sound.js` |
 | story | `GAME49_LORE.md`, campaign THE DEEP SURVEY |
@@ -41,9 +42,16 @@ Helmet, belt, braces, pouches, pack, leggings, puttees or tall boots by army, wo
 | CORAL STRIP, Solomon Islands, March 1943 | 102 × 72 m | US, Japan | beach with landing craft, open runway, jungle with dugouts and a trench |
 | FROST ROAD, Ardennes, December 1944 | 90 × 66 m | US, Germany | a crossing in the woods, inn, saw mill, foxholes, fog |
 | LAST STREET, Berlin, April 1945 | 84 × 66 m | USSR, Germany | tram street, courtyards, an old office, an underpass |
+| BURIED LINE, Limburg, October 1944 | 96 × 63 m | UK, Germany | one long street. After 75 seconds of play comes a warning, eleven seconds later shells: two shop fronts fall and the street caves in over an old tramway tunnel |
+
+BURIED LINE: everything below is there from the beginning, closed. Nobody can shoot his way in before (`arena_falls_check.mjs`); afterwards there are four ways down, the same for both sides: two slopes in the hole and two cellar stairs.
+
+## Arrival
+
+Transport aircraft with a door in its side, landing craft (only where there is deep water: CORAL STRIP), canvas lorry. NEXUS has a VTOL, a dropship and a high-altitude jump. Today's maps keep what they had. Where none of the ways of an era has room, the squad comes as before.
 
 No stair stands beside a door (`arsenal/tools/arena_stairs_check.mjs`).
 
 ## Not there yet
 
-The town with the buried railway; arrival by transport aircraft and landing craft (all six maps use the lorry or go on foot for now); spoken lines for these maps (the announcer has general ones). No online play exists in the game, so nothing of it could be tested. Not tested: a real phone, a real graphics card; nobody has listened to the new sounds.
+Spoken lines for these maps (the announcer has general ones). No online play exists in the game, so nothing of it could be tested. Not tested: a real phone, a real graphics card; nobody has listened to the new sounds.

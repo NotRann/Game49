@@ -37,6 +37,7 @@ A small German survey party travels through occupied Europe and North Africa and
 | OP-012 COLD KILN | 5 December 1942 | Stalingrad | USSR / Germany | a cabinet in the drawing office of a foundry carries the same stamp | drawings of mines, incomplete |
 | OP-014 CORAL DRIFT | 14 March 1943 | Solomon Islands | US / Japan | a case of papers from Europe, landed by submarine, asks for plans of lava caves | copies of the plans |
 | OP-021 HEDGE GATE | 19 June 1944 | Normandy | US / Germany | the party lodged in this village and left for the east with four chests | the billeting book |
+| OP-022 BURIED LINE | 11 October 1944 | Limburg | UK / Germany | a town of one street; the drawings from the foundry say that it is hollow below, and the shells prove it | an old tramway tunnel, open again |
 | OP-023 STILL WOOD | 20 December 1944 | Ardennes | US / Germany | the lorry with the four chests is snowed in; two of them are empty | the labels of the other two |
 | OP-027 TORN PAGE | 28 April 1945 | Berlin | USSR / Germany | the office of the survey; its last man burns papers | an index of 49 pages, one torn out |
 
