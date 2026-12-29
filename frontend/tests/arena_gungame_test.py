@@ -1,0 +1,21 @@
+"""Gun Game: a new ladder of weapons and parts for every match, the same for everybody, right for the era; climbing, being thrown back, winning. Emulated Chromium. arena_gungame_test.py [http://localhost:8797]"""
+import sys,os
+F0=os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_streaks_test.py')
+s=open(F0).read();exec(s[s.index('import sys'):s.index("    pg=go(1280,720,False")]+'''
+    READ="""()=>{const M=A9().M,G=GSM,L=M.ladder,T=M.ladderAt;return{map:M.w.m.k,L,n:L.length,at:T.map(a=>a?Object.keys(a).length:0),T,uniq:new Set(L).size,why:L.map((id,i)=>Object.keys(T[i]||{}).map(s=>{const a={...T[i]};delete a[s];return s[0]==='x'?PCM.arenafps._eng9().ARENA_PARTS.fits(OPX_DATA.WP.find(w=>w[2]+'|'+w[0]===id),s,(AMMO.row(id)||{}).feed||'',a,T[i][s]):G.why(id,s,T[i][s],a)}).filter(Boolean)).flat(),cls:L.map(q=>q.split('|')[0]),same:M.P.every(p=>p.gun===L[0]),me:A9().config(0).att,era:M.w.m.era||'',yr:L.map(id=>(OPX_DATA.WW2||{})[id]?1:0),fic:L.map(id=>OPX_DATA.FI[id]?OPX_DATA.FI[id].era||'x':'')}}"""
+    R=[]
+    for m in ('yard','yard','bocage','linezero'):
+        pg=go(640,360,False,{'map':m,'mode':'gg','intro':0,'bots':5,'q':'low'});pg.evaluate("document.querySelector('.af-m [data-a=go]').click();afHalt();0");pg.evaluate("afRun(20);0");r=pg.evaluate(READ);R.append(r)
+        print('     ',m,[(a.split('|')[1],n) for a,n in zip(r['L'],r['at'])])
+        ck(f'{m}: sixteen steps, no weapon twice, pistol then blade at the end, parts that really fit, one start for all',r['map']==m and len({q.split('|')[1] for q in r['L']})==16 and r['n']==16 and r['uniq']==16 and r['cls'][-2:]==['hg','me'] and not r['why'] and sum(1 for q in r['at'][:15] if q)>=13 and r['same'] and len(set(r['cls']))>=6 and r['me']==r['T'][0],{k:r[k] for k in('n','uniq','cls','why','at','same','me')})
+        ck(f'{m}: the last step is a knife','nife' in r['L'][15],r['L'][15])
+        if m=='linezero': ck('2061: weapons of that time are among them',sum(1 for q in r['fic'] if q=='nexus')>=4,r['fic'])
+        if m=='bocage': ck('1944: only weapons and parts of those years',all(r['yr'][:15]) and pg.evaluate("A9().M.ladder.slice(0,15).every((id,i)=>Object.entries(A9().M.ladderAt[i]).every(([s,v])=>OPX_DATA.eraPart(id,s,v)))"),[r['L'],r['T']])
+        if m=='yard' and len(R)==1:
+            q=pg.evaluate("""()=>{const A=A9(),M=A.M,me=A.me,o={ok:1,ms:[],arc:0};M.think=()=>{};M.cd=0;me.prot=1e9;const V=M.P[1];for(let i=1;i<16;i++){V.dead=0;V.hp=150;V.prot=0;const t=performance.now();M.kill(V,me,me.gun,0);A.step(1/60);o.ms.push(Math.round(performance.now()-t));const c=A.config(0);if(me.lv!==i||me.gun!==M.ladder[i]||A.range.state().id!==me.gun&&!me.gun.startsWith('me|')||i<15&&JSON.stringify(c.att)!==JSON.stringify(M.ladderAt[i]))o.ok=[i,me.lv,me.gun,c.att,M.ladderAt[i]];afRun(30);if(i===3){me.dead=0;}}o.gun=me.gun;/* the last one with the blade */V.dead=0;V.hp=150;V.lv=2;M.kill(V,me,me.gun,0);o.over=M.over&&M.over.win;return o}""");ck('every elimination puts the next weapon with its parts into the hands; the blade ends it',q['ok']==1 and q['gun'].startswith('me|') and q['over'],q);print('      ms of a change of weapon here:',q['ms'])
+        if m=='yard' and len(R)==2:
+            q=pg.evaluate("""()=>{const A=A9(),M=A.M,me=A.me,B=M.P[1],C=M.P[2];M.think=()=>{};M.cd=0;const o={};const K=(v,a,id)=>{v.dead=0;v.hp=150;v.prot=0;M.kill(v,a,id||a.gun,0);afRun(3)};K(C,B);K(C,B);o.bot=[B.lv,B.gun===M.ladder[2],B.inv.p.id===B.gun&&JSON.stringify(B.inv.p.att)===JSON.stringify(M.ladderAt[2]),B.bot.mag>0];me.prot=0;K(C,me);K(C,me);o.up=[me.lv,me.gun===M.ladder[2]];K(me,B,'me|Knife');o.down=me.lv;afRun(260);o.back=[me.dead<=0,me.gun===M.ladder[1],A.range.state().id===M.ladder[1],JSON.stringify(A.config(0).att)===JSON.stringify(M.ladderAt[1])];return o}""");ck('computer players climb the same steps with the same parts; a blade throws back one step, and the weapon of that step is in the hands',q['bot']==[2,True,True,True] and q['up']==[2,True] and q['down']==1 and all(q['back']),q)
+        ck(f'{m}: no page errors',not pg.er,pg.er[:3]);pg.c9.close()
+    ck('two matches on the same map: other weapons, other parts',R[0]['L'][:15]!=R[1]['L'][:15] and len(set(R[0]['L'])&set(R[1]['L']))<9,len(set(R[0]['L'])&set(R[1]['L'])))
+    b.close();print(n,'checks',bad,'failed');sys.exit(1 if bad else 0)
+''')
