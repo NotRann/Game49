@@ -1,0 +1,618 @@
+{
+"hg|Luger P08": {
+"L": 22.2,
+"src": "https://en.wikipedia.org/wiki/Luger_pistol"
+},
+"hg|Walther P38": {
+"L": 21.6,
+"src": "https://en.wikipedia.org/wiki/Walther_P38"
+},
+"hg|Type 14 Nambu": {
+"L": 23,
+"src": "https://en.wikipedia.org/wiki/Nambu_pistol"
+},
+"hg|Nagant M1895": {
+"L": 23.5,
+"src": "https://en.wikipedia.org/wiki/Nagant_M1895"
+},
+"hg|Webley Mk VI": {
+"L": 28.6,
+"src": "https://en.wikipedia.org/wiki/Webley_Revolver"
+},
+"hg|Enfield No.2": {
+"L": 26,
+"src": "https://en.wikipedia.org/wiki/Enfield_No._2"
+},
+"hg|Browning Hi-Power": {
+"L": 19.9,
+"src": "https://en.wikipedia.org/wiki/Browning_Hi-Power"
+},
+"hg|Mauser C96": {
+"L": 31.2,
+"src": "https://en.wikipedia.org/wiki/Mauser_C96"
+},
+"hg|Tokarev TT-33": {
+"L": 19.5,
+"src": "https://en.wikipedia.org/wiki/TT_pistol"
+},
+"hg|Colt M1911A1": {
+"L": 21.6,
+"src": "https://en.wikipedia.org/wiki/M1911_pistol"
+},
+"hg|Makarov PM (MW19)": {
+"L": 16.15,
+"src": "https://en.wikipedia.org/wiki/Makarov_pistol"
+},
+"hg|Deagle (MWII)": {
+"L": 27.3,
+"src": "https://en.wikipedia.org/wiki/IMI_Desert_Eagle"
+},
+"hg|Beretta 93R (BOCW)": {
+"L": 24,
+"src": "https://en.wikipedia.org/wiki/Beretta_93R"
+},
+"hg|SIG Sauer P220": {
+"L": 19.6,
+"src": "https://en.wikipedia.org/wiki/SIG_Sauer_P220"
+},
+"hg|LAR Grizzly": {
+"L": 26.7,
+"src": "https://en.wikipedia.org/wiki/LAR_Grizzly_Win_Mag"
+},
+"hg|MP-412 REX": {
+"L": 28.2,
+"src": "https://en.wikipedia.org/wiki/MP-412_REX"
+},
+"hg|Mateba 6 Unica": {
+"L": 27.5,
+"src": "https://en.wikipedia.org/wiki/Mateba_Autorevolver"
+},
+"hg|1858 New Army": {
+"L": 33.7,
+"src": "https://en.wikipedia.org/wiki/Remington_Model_1858"
+},
+"hg|RSh-12": {
+"L": 35.7,
+"src": "https://en.wikipedia.org/wiki/RSh-12"
+},
+"hg|FN Five-seveN": {
+"L": 20.8,
+"src": "https://en.wikipedia.org/wiki/FN_Five-seven"
+},
+"smg|M3A1": {
+"L": 74,
+"src": "https://en.wikipedia.org/wiki/M3_submachine_gun"
+},
+"ar|Daewoo K1A": {
+"L": 83.8,
+"src": "https://en.wikipedia.org/wiki/Daewoo_Precision_Industries_K1"
+},
+"smg|B&T MP9-N": {
+"L": 52,
+"src": "https://en.wikipedia.org/wiki/Brügger_&_Thomet_MP9"
+},
+"smg|Type 100": {
+"L": 89,
+"src": "https://en.wikipedia.org/wiki/Type_100_submachine_gun"
+},
+"smg|MP 40": {
+"L": 83.3,
+"src": "https://en.wikipedia.org/wiki/MP_40"
+},
+"smg|PPS-43": {
+"L": 82,
+"src": "https://en.wikipedia.org/wiki/PPS_submachine_gun"
+},
+"smg|Owen Gun": {
+"L": 81.3,
+"src": "https://en.wikipedia.org/wiki/Owen_gun"
+},
+"smg|Lanchester Mk I": {
+"L": 85.1,
+"src": "https://en.wikipedia.org/wiki/Lanchester_submachine_gun"
+},
+"smg|PPD-40": {
+"L": 78.8,
+"src": "https://en.wikipedia.org/wiki/PPD-40"
+},
+"smg|PPSh-41": {
+"L": 84.3,
+"src": "https://en.wikipedia.org/wiki/PPSh-41"
+},
+"smg|Beretta MAB 38A": {
+"L": 94.6,
+"src": "https://en.wikipedia.org/wiki/Beretta_Model_38"
+},
+"smg|Sten Mk II": {
+"L": 76.2,
+"src": "https://en.wikipedia.org/wiki/Sten"
+},
+"smg|Suomi KP-31": {
+"L": 87,
+"src": "https://en.wikipedia.org/wiki/Suomi_KP/-31"
+},
+"smg|Thompson M1A1": {
+"L": 81,
+"src": "https://en.wikipedia.org/wiki/Thompson_submachine_gun"
+},
+"smg|IMI Uzi (MW19)": {
+"L": 64,
+"src": "https://en.wikipedia.org/wiki/Uzi"
+},
+"smg|Ingram MAC-10": {
+"L": 54.8,
+"src": "https://en.wikipedia.org/wiki/MAC-10"
+},
+"smg|HK MP5 (BO6)": {
+"L": 68,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_MP5"
+},
+"smg|HK MP5K": {
+"L": 32.5,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_MP5"
+},
+"smg|HK MP7 (MWII)": {
+"L": 63.8,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_MP7"
+},
+"smg|HK UMP45": {
+"L": 69,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_UMP"
+},
+"smg|FN P90 (MWII)": {
+"L": 50.5,
+"src": "https://en.wikipedia.org/wiki/FN_P90"
+},
+"smg|Bizon (MWII)": {
+"L": 66,
+"src": "https://en.wikipedia.org/wiki/PP-19_Bizon"
+},
+"smg|PP-19 Vityaz": {
+"L": 70.5,
+"src": "https://en.wikipedia.org/wiki/PP-19-01_Vityaz"
+},
+"smg|CZ EVO 3 (MWIII)": {
+"L": 67.5,
+"src": "https://en.wikipedia.org/wiki/CZ_Scorpion_Evo_3"
+},
+"br|VG 1-5": {
+"L": 88.5,
+"src": "https://en.wikipedia.org/wiki/Volkssturmgewehr"
+},
+"br|AVS-36": {
+"L": 123,
+"src": "https://en.wikipedia.org/wiki/AVS-36"
+},
+"br|SVT-40": {
+"L": 122.6,
+"src": "https://en.wikipedia.org/wiki/SVT-40"
+},
+"br|Gewehr 43": {
+"L": 111.5,
+"src": "https://en.wikipedia.org/wiki/Gewehr_43"
+},
+"ar|FG 42": {
+"L": 97.5,
+"src": "https://en.wikipedia.org/wiki/FG_42"
+},
+"ar|STG44": {
+"L": 94,
+"src": "https://en.wikipedia.org/wiki/StG_44"
+},
+"ar|M1 Carbine": {
+"L": 90,
+"src": "https://en.wikipedia.org/wiki/M1_carbine"
+},
+"br|M1 Garand": {
+"L": 110,
+"src": "https://en.wikipedia.org/wiki/M1_Garand"
+},
+"lmg|Lewis Mk I": {
+"L": 128.3,
+"src": "https://en.wikipedia.org/wiki/Lewis_gun"
+},
+"lmg|DP-27": {
+"L": 127,
+"src": "https://en.wikipedia.org/wiki/Degtyaryov_machine_gun"
+},
+"lmg|M1919A6": {
+"L": 134.6,
+"src": "https://en.wikipedia.org/wiki/M1919_Browning_machine_gun"
+},
+"lmg|M1941 Johnson": {
+"L": 107,
+"src": "https://en.wikipedia.org/wiki/M1941_Johnson_machine_gun"
+},
+"lmg|Bren Mk II": {
+"L": 116,
+"src": "https://en.wikipedia.org/wiki/Bren_light_machine_gun"
+},
+"lmg|Type 96": {
+"L": 107,
+"src": "https://en.wikipedia.org/wiki/Type_96_light_machine_gun"
+},
+"lmg|Type 99 LMG": {
+"L": 118.1,
+"src": "https://en.wikipedia.org/wiki/Type_99_light_machine_gun"
+},
+"lmg|MG 34": {
+"L": 121.9,
+"src": "https://en.wikipedia.org/wiki/MG_34"
+},
+"lmg|MG 42": {
+"L": 122,
+"src": "https://en.wikipedia.org/wiki/MG_42"
+},
+"lmg|M1918A2 BAR": {
+"L": 121.5,
+"src": "https://en.wikipedia.org/wiki/M1918_Browning_automatic_rifle"
+},
+"lmg|M60": {
+"L": 110.5,
+"src": "https://en.wikipedia.org/wiki/M60_machine_gun"
+},
+"lmg|PKM": {
+"L": 120.3,
+"src": "https://en.wikipedia.org/wiki/PK_machine_gun"
+},
+"lmg|PKP Pecheneg": {
+"L": 120,
+"src": "https://en.wikipedia.org/wiki/PKP_Pecheneg"
+},
+"lmg|RPK": {
+"L": 104,
+"src": "https://en.wikipedia.org/wiki/RPK"
+},
+"lmg|RPK-74": {
+"L": 106,
+"src": "https://en.wikipedia.org/wiki/RPK"
+},
+"lmg|RPD": {
+"L": 103.7,
+"src": "https://en.wikipedia.org/wiki/RPD_machine_gun"
+},
+"lmg|CETME Ameli": {
+"L": 97,
+"src": "https://en.wikipedia.org/wiki/CETME_Ameli"
+},
+"lmg|IWI Negev NG7": {
+"L": 110,
+"src": "https://en.wikipedia.org/wiki/IWI_Negev"
+},
+"lmg|FN Minimi / M249": {
+"L": 103.5,
+"src": "https://en.wikipedia.org/wiki/M249_light_machine_gun"
+},
+"lmg|HK MG4": {
+"L": 103,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_MG4"
+},
+"ar|Steyr AUG A3": {
+"L": 72.5,
+"src": "https://en.wikipedia.org/wiki/Steyr_AUG"
+},
+"mk|Steyr AUG A1": {
+"L": 79,
+"src": "https://en.wikipedia.org/wiki/Steyr_AUG"
+},
+"lmg|Steyr AUG HBAR": {
+"L": 90,
+"src": "https://en.wikipedia.org/wiki/Steyr_AUG"
+},
+"smg|Steyr AUG A3": {
+"L": 66.5,
+"src": "https://en.wikipedia.org/wiki/Steyr_AUG"
+},
+"ar|FAMAS F1": {
+"L": 75.7,
+"src": "https://en.wikipedia.org/wiki/FAMAS"
+},
+"ar|FAMAS G2 FELIN": {
+"L": 75.7,
+"src": "https://en.wikipedia.org/wiki/FAMAS"
+},
+"ar|FAMAS Valorisé": {
+"L": 75.7,
+"src": "https://en.wikipedia.org/wiki/FAMAS"
+},
+"ar|IWI Tavor CTAR-21": {
+"L": 64,
+"src": "https://en.wikipedia.org/wiki/IWI_Tavor"
+},
+"ar|FN F2000 Tactical": {
+"L": 68.8,
+"src": "https://en.wikipedia.org/wiki/FN_F2000"
+},
+"ar|SIG SG 550": {
+"L": 100,
+"src": "https://en.wikipedia.org/wiki/SIG_SG_550"
+},
+"ar|HK HK93A2 / HK33": {
+"L": 92,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_HK33"
+},
+"ar|HK G36": {
+"L": 99.9,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_G36"
+},
+"br|HK HK91A2": {
+"L": 102.5,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_G3"
+},
+"ar|HS Produkt VHS-K2": {
+"L": 66.5,
+"src": "https://en.wikipedia.org/wiki/HS_Produkt_VHS"
+},
+"ar|VHS-D2": {
+"L": 76.5,
+"src": "https://en.wikipedia.org/wiki/HS_Produkt_VHS"
+},
+"ar|QBZ-95": {
+"L": 76,
+"src": "https://en.wikipedia.org/wiki/QBZ-95"
+},
+"ar|OTs-14 Groza": {
+"L": 61,
+"src": "https://en.wikipedia.org/wiki/OTs-14_Groza"
+},
+"ar|AK-47": {
+"L": 88,
+"src": "https://en.wikipedia.org/wiki/AK-47"
+},
+"ar|AK-74N": {
+"L": 94.3,
+"src": "https://en.wikipedia.org/wiki/AK-74"
+},
+"ar|AK-103": {
+"L": 94.3,
+"src": "https://en.wikipedia.org/wiki/AK-103"
+},
+"ar|AK-105": {
+"L": 82.4,
+"src": "https://en.wikipedia.org/wiki/AK-105"
+},
+"ar|AS Val": {
+"L": 87.5,
+"src": "https://en.wikipedia.org/wiki/AS_Val"
+},
+"mk|VSS Vintorez": {
+"L": 89.4,
+"src": "https://en.wikipedia.org/wiki/AS_Val"
+},
+"ar|FN FAL": {
+"L": 109,
+"src": "https://en.wikipedia.org/wiki/FN_FAL"
+},
+"ar|FN SCAR-L": {
+"L": 88.9,
+"src": "https://en.wikipedia.org/wiki/FN_SCAR"
+},
+"ar|FN SCAR-H": {
+"L": 96.5,
+"src": "https://en.wikipedia.org/wiki/FN_SCAR"
+},
+"ar|L85A2": {
+"L": 78.5,
+"src": "https://en.wikipedia.org/wiki/SA80"
+},
+"ar|Daewoo K2": {
+"L": 98,
+"src": "https://en.wikipedia.org/wiki/Daewoo_Precision_Industries_K2"
+},
+"ar|ArmaLite AR-18": {
+"L": 97,
+"src": "https://en.wikipedia.org/wiki/ArmaLite_AR-18"
+},
+"mk|AEK-971": {
+"L": 96,
+"src": "https://en.wikipedia.org/wiki/AEK-971"
+},
+"br|M14": {
+"L": 112.6,
+"src": "https://en.wikipedia.org/wiki/M14_rifle"
+},
+"mk|HK G11": {
+"L": 75,
+"src": "https://en.wikipedia.org/wiki/Heckler_&_Koch_G11"
+},
+"mk|Type 63": {
+"L": 102.9,
+"src": "https://en.wikipedia.org/wiki/Type_63_assault_rifle"
+},
+"mk|M16A1": {
+"L": 98.6,
+"src": "https://en.wikipedia.org/wiki/M16_rifle"
+},
+"ar|M16A3": {
+"L": 100.7,
+"src": "https://en.wikipedia.org/wiki/M16_rifle"
+},
+"ar|M16A4": {
+"L": 100,
+"src": "https://en.wikipedia.org/wiki/M16_rifle"
+},
+"sg|KS-23M": {
+"L": 87.5,
+"src": "https://en.wikipedia.org/wiki/KS-23"
+},
+"sg|Saiga-12": {
+"L": 91,
+"src": "https://en.wikipedia.org/wiki/Saiga-12"
+},
+"sg|AA-12": {
+"L": 96.6,
+"src": "https://en.wikipedia.org/wiki/Atchisson_AA-12"
+},
+"sg|SPAS-12 (BOCW)": {
+"L": 104.1,
+"src": "https://en.wikipedia.org/wiki/Franchi_SPAS-12"
+},
+"sg|Kel-Tec KSG": {
+"L": 66.3,
+"src": "https://en.wikipedia.org/wiki/Kel-Tec_KSG"
+},
+"sg|Striker-12": {
+"L": 79.2,
+"src": "https://en.wikipedia.org/wiki/Armsel_Striker"
+},
+"sg|USAS-12": {
+"L": 96,
+"src": "https://en.wikipedia.org/wiki/USAS-12"
+},
+"sg|Browning Auto-5": {
+"L": 127,
+"src": "https://en.wikipedia.org/wiki/Browning_Auto-5"
+},
+"sg|Winchester M1897": {
+"L": 99.7,
+"src": "https://en.wikipedia.org/wiki/Winchester_Model_1897"
+},
+"ln|M79": {
+"L": 73.1,
+"src": "https://en.wikipedia.org/wiki/M79_grenade_launcher"
+},
+"ln|Milkor MGL": {
+"L": 77.8,
+"src": "https://en.wikipedia.org/wiki/Milkor_MGL"
+},
+"mk|De Lisle Carbine": {
+"L": 90.2,
+"src": "https://en.wikipedia.org/wiki/De_Lisle_carbine"
+},
+"mk|MAS-36": {
+"L": 102,
+"src": "https://en.wikipedia.org/wiki/MAS-36_rifle"
+},
+"mk|Springfield M1903": {
+"L": 109.7,
+"src": "https://en.wikipedia.org/wiki/M1903_Springfield"
+},
+"mk|Mannlicher M1895": {
+"L": 127.2,
+"src": "https://en.wikipedia.org/wiki/Mannlicher_M1895"
+},
+"mk|Ruger 10-22": {
+"L": 94,
+"src": "https://en.wikipedia.org/wiki/Ruger_10/22"
+},
+"mk|Mosin–Nagant": {
+"L": 123.2,
+"src": "https://en.wikipedia.org/wiki/Mosin–Nagant"
+},
+"mk|Mosin AA9130": {
+"L": 123.2,
+"src": "https://en.wikipedia.org/wiki/Mosin–Nagant"
+},
+"mk|Mauser Kar98k": {
+"L": 111,
+"src": "https://en.wikipedia.org/wiki/Karabiner_98k"
+},
+"mk|SKS": {
+"L": 102.1,
+"src": "https://en.wikipedia.org/wiki/SKS"
+},
+"mk|Lee-Enfield Mk III": {
+"L": 113.2,
+"src": "https://en.wikipedia.org/wiki/Lee–Enfield"
+},
+"mk|Lee-Enfield No.4": {
+"L": 112.9,
+"src": "https://en.wikipedia.org/wiki/Lee–Enfield"
+},
+"mk|Type 99 Arisaka": {
+"L": 111.8,
+"src": "https://en.wikipedia.org/wiki/Type_99_rifle"
+},
+"mk|Type 38 Arisaka": {
+"L": 127.5,
+"src": "https://en.wikipedia.org/wiki/Type_38_rifle"
+},
+"mk|M1917 Enfield": {
+"L": 118,
+"src": "https://en.wikipedia.org/wiki/M1917_Enfield"
+},
+"mk|Lebel M1886": {
+"L": 130,
+"src": "https://en.wikipedia.org/wiki/Lebel_Model_1886_rifle"
+},
+"mk|Walther WA2000": {
+"L": 90.5,
+"src": "https://en.wikipedia.org/wiki/Walther_WA_2000"
+},
+"mk|SVU": {
+"L": 87,
+"src": "https://en.wikipedia.org/wiki/Dragunov_SVU"
+},
+"mk|QBU-88": {
+"L": 92,
+"src": "https://en.wikipedia.org/wiki/QBU-88"
+},
+"mk|Dragunov": {
+"L": 122.5,
+"src": "https://en.wikipedia.org/wiki/Dragunov_sniper_rifle"
+},
+"sn|Karabiner 31": {
+"L": 110.5,
+"src": "https://en.wikipedia.org/wiki/K31"
+},
+"sn|Barrett M82": {
+"L": 145,
+"src": "https://en.wikipedia.org/wiki/Barrett_M82"
+},
+"sn|Barrett XM109": {
+"L": 116.8,
+"src": "https://en.wikipedia.org/wiki/Barrett_XM109"
+},
+"sn|CheyTac M200": {
+"L": 134.6,
+"src": "https://en.wikipedia.org/wiki/CheyTac_Intervention"
+},
+"sn|Zastava M93": {
+"L": 167,
+"src": "https://en.wikipedia.org/wiki/Zastava_M93_Black_Arrow"
+},
+"sn|AI AX50 (MWIII)": {
+"L": 137,
+"src": "https://en.wikipedia.org/wiki/Accuracy_International_AX50"
+},
+"sn|AI AWM": {
+"L": 127,
+"src": "https://en.wikipedia.org/wiki/Accuracy_International_AWM"
+},
+"sn|Barrett MRAD": {
+"L": 119.1,
+"src": "https://en.wikipedia.org/wiki/Barrett_MRAD"
+},
+"sn|PGM Hecate II": {
+"L": 138,
+"src": "https://en.wikipedia.org/wiki/PGM_Hécate_II"
+},
+"sn|DSR-50": {
+"L": 135,
+"src": "https://en.wikipedia.org/wiki/DSR-Precision_DSR-50"
+},
+"sn|VKS Vykhlop": {
+"L": 112,
+"src": "https://en.wikipedia.org/wiki/VKS_sniper_rifle"
+},
+"sn|Sako TRG-42": {
+"L": 120,
+"src": "https://en.wikipedia.org/wiki/Sako_TRG"
+},
+"ar|Stoner 63A": {
+"src": "Stoner 63",
+"L": 102.2
+},
+"lmg|Stoner 63": {
+"src": "Stoner 63",
+"L": 102.2
+},
+"lmg|Type 73": {
+"src": "Type 73 light machine gun",
+"L": 119
+},
+"smg|HK MP5A3": {
+"src": "Heckler & Koch MP5",
+"L": 70
+}
+}

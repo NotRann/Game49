@@ -10,4 +10,9 @@ for f in g('diff','--name-only',R).split():
     if not a: continue
     n+=1
     if a==b: bad+=1;print('FAIL',f,'changed, still ?v='+','.join(b))
+# the bundle has no number of its own: it is asked for with the number of the file that loads it
+if 'arsenal/viewer.min.js' in g('diff','--name-only',R).split():
+    for f in ('arsenal.js','proving.js','arena.js'):
+        n+=1
+        if num(was,f)==num(now,f): bad+=1;print('FAIL viewer.min.js changed, but',f,'still has ?v='+','.join(num(now,f)))
 print(n,'checks',bad,'failed');sys.exit(1 if bad else 0)
