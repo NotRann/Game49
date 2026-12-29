@@ -16,7 +16,7 @@ export const LIMB = .8, LEG = .44;
 export const roleOf = (w) => (w[2] !== 'sn' || w[3] === 'am' || SEMISN.has(w[0]) ? '' : ROLE.light.q.has(w[0]) ? 'light' : ROLE.heavy.q.has(w[0]) ? 'heavy' : 'std');
 export const boltOf = (w) => ROLE[roleOf(w)] || null;
 
-/* marksman rifles whose bolt or lever is worked by hand */ export const HANDMK = S('Mosin–Nagant|Oris 8.6|Mauser Kar98k|Remington 700|SA-B 50|Q Mini Fix|FT300|Obrez|Mosin AA9130|Marlin Model 336|MK2 Carbine');
+/* marksman rifles whose bolt or lever is worked by hand */ export const HANDMK = S('Mosin–Nagant|Oris 8.6|Mauser Kar98k|Remington 700|SA-B 50|Q Mini Fix|FT300|Obrez|Mosin AA9130|Marlin Model 336|MK2 Carbine|Lee-Enfield Mk III|Lee-Enfield No.4|Springfield M1903|Type 99 Arisaka|Type 38 Arisaka|MAS-36|Carcano M1938|Mannlicher M1895|M1917 Enfield|Lebel M1886');
 /* one careful shot at a time: every sniper rifle, and every marksman rifle worked by hand (bolt or lever). For the player only, not for the computer players:
    the help with aiming on a touch screen is stronger, reaches further, and stays on when it is switched off for everything else (own: at least this much of the usual, k: times what is set); the shot catches a body this much wider and a head this much larger, metres on each side */
 export const fineOf = (w) => !!w && (w[2] === 'sn' || w[2] === 'mk' && HANDMK.has(w[0]));

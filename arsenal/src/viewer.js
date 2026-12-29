@@ -1,5 +1,6 @@
 /* 3D weapon viewer (Three.js). Bundled into arsenal/viewer.min.js by arsenal/tools/build.sh and imported only when the Arsenal opens.
    Weapons are assembled from parts by forge.js. One weapon in memory at a time; draws only while something moves; everything is released on destroy(). */
+import { owned } from './gfx/owner.js';
 import { resolve, viaBuffer, PRE as GFX_PRE, SET as GFX_SET, GROUPS as GFX_GROUPS, ORDER as GFX_ORDER, autoOf as gfxAuto } from './gfx/tiers.js'; export { GX as GFX_X } from './gfx/gx.js'; export { FX as FX_9 } from './forge.js'; export { GFX_PRE, GFX_SET, GFX_GROUPS, GFX_ORDER, gfxAuto };
 import { Raycaster, Vector2, WebGLRenderer, WebGLRenderTarget, Scene, PerspectiveCamera, Group, Box3, Vector3, DirectionalLight, HemisphereLight, ShadowMaterial, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture, RingGeometry, ACESFilmicToneMapping, SRGBColorSpace } from 'three';
 import { assemble, freeMaterials, purge, setDetail, dup, FX } from './forge.js';
@@ -21,7 +22,7 @@ import { rgbOf, setRgb, isRgb, camoGfx, STYLES as RGB_STYLES, DIRS as RGB_DIRS, 
 import { user as IUSER, SETS, label as ironLabel } from './sights.js';
 /* arena: a renderer of its own, one weapon view, one map */
 /* asking after every shader whether it is in order makes the browser wait for each one before the next begins. Players get them all at once; the tests go on asking */
-const newGL = (o) => { const R = new WebGLRenderer(o); R.debug.checkShaderErrors = !!navigator.webdriver && !window.GLFAST; return R; };
+const newGL = (o) => { const R = owned(new WebGLRenderer(o)); R.debug.checkShaderErrors = !!navigator.webdriver && !window.GLFAST; return R; };
 /* openArenaSteps: the same in pieces, each named before it begins: gl (renderer and light), map (the place and the match), arms (weapons, hands and soldiers). Given up on the way (return()), it leaves nothing behind */
 export const openArena = (host, o) => { const g = openArenaSteps(host, o); let q; do q = g.next(); while (!q.done); return q.value; };
 export function* openArenaSteps(host, o) {

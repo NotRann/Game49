@@ -11,6 +11,8 @@ export const WW = {
 const D = () => (globalThis.window && window.OPX_DATA) || {};
 export const eraOf = (m) => (m && m.era) || '';
 export function gunOk(id, era) { if (!id) return true; const q = D(), f = q.FI && q.FI[id]; if (f && f.era) return f.era === era; const [c, n] = id.split('|'); if (era === 'ww2') return c === 'me' ? WW.me.includes(n) : !!(q.WW2 && q.WW2[id]); return !(q.WW && q.WW[id]); }
+/* the same thing as it was called then. The throwables work the same; only what is written on them is of the time */ const GN = { M67: 'Mk 2', Semtex: 'Sticky Bomb', C4: 'TNT', Thermite: 'AN-M14', Bounding: 'S-Mine', Stim: 'Morphine', 'Munitions Box': 'Ammunition Box' }; export const gearNm = (n, era) => (era === 'ww2' && GN[n]) || n; const GO = new Map(); export const gearOf = (G, era) => { if (era !== 'ww2') return G; if (!GO.has(G)) GO.set(G, Object.fromEntries(Object.entries(G).map(([k, e]) => [k, GN[e.nm] ? { ...e, nm: GN[e.nm] } : e]))); return GO.get(G); };
+/* the rewards one begins with there */ export const skFirst = (era) => (era === 'ww2' ? ['ammo', 'mortar', 'airdrop'] : ['uav', 'care', 'sentry']);
 export const skOk = (k, era) => era !== 'ww2' || WW.sk.includes(k), gearOk = (k, era) => !k || era !== 'ww2' || WW.gear.includes(k);
 /* who fought with it: 1 his own side, 0 the other */ export const ofNation = (id, n) => { const q = D().WW2, m = q && q[id]; return m ? (m.by.includes(n) ? 1 : 0) : 1; };
 /* was it there yet? The computer players of a map carry nothing that was made only later (yr: the year of the map). The player may, he has the whole war to choose from */ export const known = (id, k) => { const m = MAPS.find((q) => q.k === k), q = D().WW2, w = q && q[id]; return !m || !m.yr || !w || w.y <= m.yr; };

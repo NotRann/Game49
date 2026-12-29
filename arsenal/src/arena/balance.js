@@ -6,7 +6,7 @@ import { handling, CLASS, HP, HPK, hpk } from './gunplay.js'; import { MECH } fr
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), ln = Math.log, S = (s) => new Set(s.split('|'));
 /* worked by hand, as their models are */
 
-const PUMP = S('Coupler 12|M10 Breacher|Mossberg 590M|Mossberg 500|Remington 870|Mossberg 590|Ithaca 37|Remington 870 MCS|VLK Rogue|Kel-Tec KSG|KS-23M|Serbu Super-Shorty|Ithaca Stakeout|Remington 870 DM|.410 Ironhide|SSG-410'), TWIN = S('Warlord|DP-12|Echo 12'), BREAK = S('Citori 725 (MWII)|Citori 725 (MW19)|Stevens DB|Beretta DT11'), AUTOSG = S('USAS-12|Riveter|MX Guardian|AA-12|Akita Akimbo');
+const PUMP = S('Coupler 12|M10 Breacher|Mossberg 590M|Mossberg 500|Remington 870|Mossberg 590|Ithaca 37|Remington 870 MCS|VLK Rogue|Kel-Tec KSG|KS-23M|Serbu Super-Shorty|Ithaca Stakeout|Remington 870 DM|.410 Ironhide|SSG-410|Winchester M1897|Winchester M12'), TWIN = S('Warlord|DP-12|Echo 12'), BREAK = S('Citori 725 (MWII)|Citori 725 (MW19)|Stevens DB|Beretta DT11'), AUTOSG = S('USAS-12|Riveter|MX Guardian|AA-12|Akita Akimbo');
 /* two bullets for one pull: the table is worked out for the pull, each bullet does half of it */ export const PAIR = S('AF2011-A1');
 /* how a shotgun is worked: hand, semi or auto */ export const shellKind = (w) => (AUTOSG.has(w[0]) ? 'auto' : PUMP.has(w[0]) || TWIN.has(w[0]) || BREAK.has(w[0]) ? 'hand' : 'semi');
 /* seconds from the first to the last hit: near, middle, far, beyond */
