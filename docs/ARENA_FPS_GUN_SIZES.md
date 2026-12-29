@@ -29,3 +29,8 @@ Wooden stocks and grips that are drawn as part of the receiver get the same roun
 
 ## v4.46: finer parts
 Belt boxes: lid with rolled rim, latch, pressed frame and ribs. Pressed steel magazines end in a thin sliding plate. Butt pads are round all the way to the shoulder.
+
+## v4.47: how they work
+- Eleven WWII bolt rifles were not listed among the bolt actions in `ports.js` and were treated like a self-loader: the bolt moved 2 cm and did not turn, and the hand was 9 cm away from the handle. Whatever is worked by a bolt handle now opens like one.
+- Webley Mk VI and Enfield No.2 have a hinged frame (`hng` in the definition): barrel, strap, sights and cylinder tip forward to load; the hand's path follows (`byhand.js`).
+- Still simplified: Nagant M1895 (loaded one by one through a gate) and 1858 New Army (percussion) load like a swing-out revolver.
