@@ -4,6 +4,7 @@ import { gunMaker } from './view.js'; import { gearModel } from './gear_view.js'
 /* small pictures stay for the whole visit, whoever made them */ const done = new Map();
 /* rewards that have a machine of their own, and which model stands for them */
 const SKM = { uav: 'uav', cuav: 'cuav', adv: 'adv', care: 'crate', airdrop: 'crate', cruise: 'cruise', airstrike: 'jet', carpet: 'jet', sentry: 'sentry', trophy: 'trophy', ammo: 'ammo', cover: 'cover', heli: 'heli', gunship: 'gunship', kite: 'kite', sting: 'sting', owl: 'owl', watch: 'watch', mule: 'mule', shep: 'shep', hammer: 'hammer', bombk: 'bombk', ghost: 'ghost', veil: 'veil', node: 'node', spect: 'spect', hfall: 'hfall', overw: 'overw', brk: 'brk', post: 'post', scout: 'scout', skyg: 'skyg', humt: 'humt', bulw: 'bulw', boomc: 'boomc', hounds: 'hound', lifter: 'lifter', doorg: 'doorg', plates: 'plates' };
+/* two rifles look different on a map of another time */ const e9 = () => { const D = window.OPX_DATA; return D && D.eraNow ? D.eraNow() + '~' : ''; };
 export const benchHas = (k) => !!SKM[k];
 /* what stands behind the thing: a dim room of the era, painted once. No light, no geometry */
 const ROOM = { modern: ['#363c42', '#1a1e22', '#0c0e10', '#ffb45a'], nexus: ['#2c3f48', '#122029', '#080e12', '#9fe4f2'], ww2: ['#5a5039', '#2e2a1e', '#15130d', '#e8d9a8'] };
@@ -24,18 +25,18 @@ export function createBench(R, env) {
   }
   return {
     /* what is shown large, and where. The same weapon with the same parts is not built again */
-    show(id, att, canvas) { cv = canvas; const k = id + '|' + JSON.stringify(att || {}); if (k !== k9) { /* another thing turns in from the side; the same one with another part stays as it is */ if (ST && !calm && id !== (k9.split('|{')[0] || '')) { t0 = performance.now(); tw = 1; } k9 = k; want = [id, att]; } dirty = true; }, still() { tw = 0; },
+    show(id, att, canvas) { cv = canvas; const k = e9() + id + '|' + JSON.stringify(att || {}); if (k !== k9) { /* another thing turns in from the side; the same one with another part stays as it is */ if (ST && !calm && e9() + id !== (k9.split('|{')[0] || '')) { t0 = performance.now(); tw = 1; } k9 = k; want = [id, att]; } dirty = true; }, still() { tw = 0; },
     /* the large picture stands in a room: { era, room: share of the width, dx, dy }, or null for a plain ground */ stage(o) { const k = o ? o.era : ''; if (o && k !== rk) { if (RT) RT.dispose(); RT = roomTex(k); rk = k; } if (JSON.stringify(o) !== JSON.stringify(ST)) dirty = true; ST = o; if (!o) tw = 0; },
     /* what is seen through the sight: canvas, gun, parts, which step, what is behind; cb({ steps, at }) */ sight(c, id, att, n, bg, cb, near) { sq = c ? [c, id, att, n, bg, cb, near] : null; },
     turn(dx, dy) { yaw += dx; pitch = Math.max(-.9, Math.min(.9, pitch + dy)); dirty = true; }, zoom(f) { zoom = Math.max(.7, Math.min(3, zoom * f)); dirty = true; }, home() { yaw = -.32; pitch = .14; zoom = 1; dirty = true; }, get at() { return [yaw, pitch, zoom]; },
     /* small pictures, one every few frames, kept for the session. cb(url) */
-    thumb(id, cb) { if (done.has(id)) return cb(done.get(id)); if (!Q.some((q) => q[0] === id && q[1] === cb)) Q.push([id, cb]); }, forget() { Q.length = 0; }, has: (id) => done.has(id), get waiting() { return Q.length; },
+    thumb(id, cb) { if (done.has(e9() + id)) return cb(done.get(e9() + id)); if (!Q.some((q) => q[0] === id && q[1] === cb)) Q.push([id, cb]); }, forget() { Q.length = 0; }, has: (id) => done.has(e9() + id), get waiting() { return Q.length; },
     /* is there anything to draw? */ get busy() { return !!(sq || Q.length || cv && (dirty || want || tw)); },
     /* called once a frame before the match is drawn. every: frames between two small pictures */
     draw(every = 3) {
       if (sq) { const [c, id, att, n, b, cb, near] = sq; sq = null; try { SP = SP || createSightPic(R, env); const r = SP.draw(c, id, att, n, b, near); if (cb) cb(r); } catch (e) { console.warn('sight picture', e); } return; }
       if (cv && (dirty || want || tw)) { if (want) { const [id, att] = want; want = null; cur = make(main, id, att); } dirty = false; let sw = 0; if (tw) { const q = Math.min(1, (performance.now() - t0) / 520); sw = Math.pow(1 - q, 3); if (q >= 1) tw = 0; } const pr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * pr), h = Math.round(cv.clientHeight * pr); if (cur && w > 8 && h > 8) shoot(cur, w, h, yaw - sw * .75, pitch, zoom * (1 - sw * .12), '#27303a', cv, ST); else dirty = !!cur; }
-      else if (Q.length && (wait = (wait + 1) % every) === 0) { const [id] = Q[0], [gun, prt] = id.split('\n'); let u = ''; const gm = gunMaker(); try { const g = make(gm, gun, prt ? JSON.parse(prt) : {}), c = document.createElement('canvas'); if (g) { shoot(g, 224, 96, -.12, .06, 1, '#323c45', c); u = c.toDataURL('image/webp', .82); } } catch (e) { console.warn('arena thumb', id, e); } gm.free(); done.set(id, u); for (let i = Q.length - 1; i >= 0; i--) if (Q[i][0] === id) Q.splice(i, 1)[0][1](u); }
+      else if (Q.length && (wait = (wait + 1) % every) === 0) { const [id] = Q[0], [gun, prt] = id.split('\n'); let u = ''; const gm = gunMaker(); try { const g = make(gm, gun, prt ? JSON.parse(prt) : {}), c = document.createElement('canvas'); if (g) { shoot(g, 224, 96, -.12, .06, 1, '#323c45', c); u = c.toDataURL('image/webp', .82); } } catch (e) { console.warn('arena thumb', id, e); } gm.free(); done.set(e9() + id, u); for (let i = Q.length - 1; i >= 0; i--) if (Q[i][0] === id) Q.splice(i, 1)[0][1](u); }
     },
     hide() { cv = null; }, free() { for (const v of SV) if (v) v.own.forEach((o) => o.dispose && o.dispose()); SV = [null, null]; if (RT) RT.dispose(); if (FL) { FG.dispose(); FL.material.dispose(); FT.dispose(); FL = null; } RT = null; rk = ''; main.free(); if (SP) SP.free(); SP = null; sq = null; Q.length = 0; cur = null; } };
 }

@@ -13,8 +13,8 @@ const D = window.OPX_DATA, O = window.OPS, X = O && O._gs, G = window.GSM_DATA; 
 const KEY = 'g49gs', { ld, prof, mods, wOf, save, isRanged, roster, fmOf } = X, NO = ['me', 'ln'];
 const pick = (id) => G.p[(G.w[id] || [0, -1])[1]] || {};
 /* '' = fits; otherwise the reason in Thai. A part can be sold for a slot and still not fit this gun. */
-function why(id, slot, i) { const w = wOf(id); if (!w || NO.includes(w[2])) return G.why.none; if ((w[2] === 'hg') !== D.PSLOTS.includes(slot)) return G.why.none; if (slot === 'trg') return /^BURST×[3-9]/.test(fmOf(w)) ? '' : 'ใช้ได้กับปืนยิงชุดเท่านั้น'; const n = pick(id)[slot]; if (!n) return ''; if (typeof n === 'string') return G.why[n]; for (const k in n) if (n[k].includes(+i)) return G.why[k]; return ''; }
-const slots = (id) => { const w = wOf(id); return !w || NO.includes(w[2]) ? [] : w[2] === 'hg' ? D.PSLOTS.slice() : Object.keys(D.SLOTN).filter((s) => s !== 'trg' || /^BURST×[3-9]/.test(fmOf(w))); };
+function why(id, slot, i) { const w = wOf(id); if (!w || NO.includes(w[2])) return G.why.none; if ((w[2] === 'hg') !== D.PSLOTS.includes(slot)) return G.why.none; if (D.eraPart && !D.eraPart(id, slot, i)) return G.why.leg; if (D.WWG && D.WWG[id] && slot === 'opt' && +i === 15 && D.eraOf9(id)) return ''; if (slot === 'trg') return /^BURST×[3-9]/.test(fmOf(w)) ? '' : 'ใช้ได้กับปืนยิงชุดเท่านั้น'; const n = pick(id)[slot]; if (!n) return ''; if (typeof n === 'string') return G.why[n]; for (const k in n) if (n[k].includes(+i)) return G.why[k]; return ''; }
+const slots = (id) => { const w = wOf(id); return !w || NO.includes(w[2]) ? [] : w[2] === 'hg' ? D.PSLOTS.slice() : Object.keys(D.SLOTN).filter((s) => !(D.eraPart && D.WWO[id] && !D.eraPart(id, s))).filter((s) => s !== 'trg' || /^BURST×[3-9]/.test(fmOf(w))); };
 const slotN = (s) => D.SLOTN[s] || (D.PSLOTN || {})[s] || s, max = (id) => ((wOf(id) || [])[2] === 'hg' ? D.PMAX : D.MAXATT);
 const pid = (s, i) => (D.A[s] && D.A[s][i] ? D.A[s][i][0] : null), pix = (s, n) => (D.A[s] || []).findIndex((a) => a[0] === n);
 /* attachment set by stable names ↔ by index */
