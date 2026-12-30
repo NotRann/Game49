@@ -1,0 +1,19 @@
+/* flow.js — furniture of the arenas that stood in the way, put a little further on (v2.0). The maps themselves are as they were drawn: this is laid over them, and leaving an entry out gives the old place back.
+   Each entry: [x, z, y, dx, dz, turned]: the thing that stands there goes dx, dz metres further, turned 1: and a quarter round. The other half of the map follows, turned or mirrored like the map itself. Found and checked by arsenal/tools/arena_flow_fix.mjs, listed in docs/ARENA_FPS_MAP_FLOW.md. */
+import { FLOW } from './flow_data.js';
+/* by hand: [x, z, y, 'out'] is taken away, [x, z, y, 'y', to] stands on another height, else as above; ['add', x, z, y, w, d, h] is new */
+const HAND = { deadcity: [[-2.4, 1.2, 0, -.41, 0]], /* its corner stood in the chest beside it */
+  bullet: [[68.5, 0, 1.15, 'out'], [68.5, 0, 2.5, 'out']], /* the pane and the beam behind the driver: who fell in through the open nose was shut in */
+  /* the alley behind the shops: its open end lies outside the arena, so whoever dropped in stayed there. Two chests to climb out by */
+  highterrace: [['add', -46.5, -27.85, 0, 1.6, 1.6, 1.1], ['add', -44.85, -27.85, 0, 1.6, 1.6, 2.2], ['add', 45.9, -27.85, 0, 1.6, 1.6, 1.1], ['add', 44.25, -27.85, 0, 1.6, 1.6, 2.2]],
+  coral: [[0, 15, 3.6, 'y', 3.8]], laststreet: [[-10.4, -24.4, 3.6, 'y', 3.8]], /* sunk into the floor of the balcony */
+  nightfreight: [[-16.4, 14.4, .1, 'y', 0], [-12, 16.4, .1, 'y', 0]] /* a hand above the ground */ };
+const near = (a, b, e = .07) => Math.abs(a - b) < e;
+/* everything that belongs to the thing at a place: the box, what is stacked on it, the picture drawn for it */
+export function unit(B, PC, VS, x, z, y) {
+  const b0 = B.filter((b) => near(b.x, x) && near(b.z, z) && near(b.y, y) && b.r < 0).sort((p, q) => p.w * p.d - q.w * q.d)[0] || PC.find((p) => near(p.x, x) && near(p.z, z) && near(p.y || 0, y)); if (!b0) return null;
+  const x0 = b0.x - b0.w / 2, x1 = b0.x + b0.w / 2, z0 = b0.z - b0.d / 2, z1 = b0.z + b0.d / 2, inn = (q, e = .06) => q.x > x0 - e && q.x < x1 + e && q.z > z0 - e && q.z < z1 + e, small = (q) => q.w <= b0.w + .3 && q.d <= b0.d + .3 && q.h <= Math.max(b0.h + .3, .8) /* a post that runs through a chest is not part of it */, top = (b0.y || 0) + b0.h, L = [b0];
+  for (const q of [...B, ...PC]) if (q !== b0 && q.w && inn(q) && small(q) && !(q.r >= 0) && (q.y || 0) > (b0.y || 0) - .7 && (q.y || 0) < top + .06) { L.push(q); if (near(q.y || 0, top, .06)) for (const u of [...B, ...PC]) if (u.w && !L.includes(u) && inn(u) && small(u) && near(u.y || 0, (q.y || 0) + q.h, .06)) L.push(u); }
+  return { b0, L, V: VS.filter((v) => inn(v, .2) && Math.abs((v.y || 0) - (b0.y || 0)) < 1.2) }; }
+export function flow(def, B, PC, VS) { const F = [...(FLOW[def.k] || []), ...(HAND[def.k] || [])]; if (!F.length) return; const go = []; for (const q of F) if (q[0] === 'add') B.push({ x: q[1], z: q[2], y: q[3], w: q[4], d: q[5], h: q[6], m: q[7] || 'c', r: -1 });
+  for (const [x, z, y, dx, dz, t] of F) if (x === 'add') continue; else if (dx === 'out') { /* taken away for good */ for (const s of [1, -1]) for (const L of [B, PC]) for (let i = L.length - 1; i >= 0; i--) { const q = L[i]; if (near(q.x, x * s) && near(q.z, z * (def.mir ? 1 : s)) && near(q.y || 0, y)) L.splice(i, 1); } } else if (dx === 'y') { for (const s of Math.abs(x) < .07 && (def.mir || Math.abs(z) < .07) ? [1] : [1, -1]) { const u = unit(B, PC, VS, x * s, z * (def.mir ? 1 : s), y); if (u) for (const q of [...u.L, ...u.V]) q.y = (q.y || 0) + dz - y; } } else for (const s of [1, -1]) { const m = def.mir ? 1 : s, u = unit(B, PC, VS, x * s, z * m, y); if (u && !go.some((g) => g[0].b0 === u.b0)) go.push([u, dx * s, dz * m, t]); } for (const [u, dx, dz, t] of go) { const { x, z } = u.b0; for (const q of new Set([...u.L, ...u.V])) { if (t) { const ox = q.x - x, oz = q.z - z; q.x = x + oz; q.z = z - ox; if (q.w) [q.w, q.d] = [q.d, q.w]; } q.x += dx; q.z += dz; } } }

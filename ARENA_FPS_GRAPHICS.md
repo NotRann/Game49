@@ -122,3 +122,31 @@ Checks: `frontend/tests/arena_gfx_test.py` (every preset draws without shader er
 * Occlusion culling: only what is outside the view is skipped.
 * Clouds with depth are in the sky only: no flying through them, no moving cloud shadow on the ground.
 * Bounce light and screen reflections know only what is in the picture.
+
+## Surfaces, leaves and smoke (v2.0)
+Universe: PCM_REALISM_ARENA. Three.js r188 stays. No picture filter was added.
+
+**Found.** Light, shadows, reflections, fog and the last image step were in place (v3.81, v3.94, v4.54). What still looked like a toy: every edge equally clean and hard, hedges and trees of smooth balls, one roughness over a whole gun, smoke and blasts of flat discs. Some long walls were patchy because the shade at their foot was worked out per piece.
+
+**Changed.**
+| Part | File |
+|---|---|
+| Worn edges, chips to bare metal with rust, dirt in corners, rain streaks, an edge that catches light. Distances to the edges are kept with the mesh, no extra pictures | `gfx/edges_at.js`, `gfx/gx.js`, `arena/view.js` |
+| Leaves: hedges, trees and bushes of sprigs round a dark heart, bent light on them. As thick as before, so nobody is seen through one who was hidden | `gfx/leaves.js`, `arena/props_view.js`, `arena/props_ww.js` |
+| Grass ground, folds in cloth, small differences between things of one kind | `gfx/surface.js`, `gfx/gx.js` |
+| Guns: roughness that varies, hair scratches, dust, a light edge | `forge.js` |
+| Smoke lit by the sun with lumps, fading into the ground; blasts with a fire core, a dark column, ground dust and splinters | `arena/gear_view.js` |
+| Haze: less glow against the sun, people stay readable | `gfx/gx.js` |
+
+**Setting.** One new one, "Wear and grime": Off, Colour, Full. Very low, Low and Medium: off. High and above: full. The presets and the other settings are as they were.
+
+**Cost**, milliseconds for one picture, 960 × 540, software renderer on 2 cores (before → now). It says which side costs more, not how many frames your computer makes.
+| | Low | Medium | High | Ultra |
+|---|---|---|---|---|
+| BOXYARD | 248 → 216 | 286 → 301 | 650 → 554 | 1055 → 1153 |
+| BOCAGE | 267 → 246 | 389 → 343 | 664 → 576 | · |
+| BLACKSITE | · | · | 546 → 561 | · |
+
+Single runs differ by about a fifth. Programs the graphics card has to build: 75 → 71, 78 → 72, 82 → 77 on High. More draw calls on maps with plants (BOCAGE 256 → 347 on High).
+
+**Not done, and why.** Global light that follows moving things, and reflections of what is outside the picture: this renderer has no ray tracing. Not checked: a real graphics card, phones, Safari, Firefox.

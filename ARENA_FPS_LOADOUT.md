@@ -35,3 +35,13 @@ Head hits do 1.6 times the damage, as before. Computer players do not carry a se
 Drawn by the renderer of the match into a corner of its canvas before the match is drawn over it, then copied. No second WebGL context. The large picture is drawn only when something changes; small ones are made one at a time for what is on the screen.
 
 Test: `python3 frontend/tests/arena_loadout_test.py`.
+
+## Suggested builds and the light (v2.0)
+Universe: PCM_REALISM_ARENA. Suggestions are sorted in two groups. By range: close quarters, balanced, long range. By playstyle: mobile, quick aim, recoil control, support, stealth. Each picks the sight that belongs to it (close quarters: the ELO open sight, or a small open one while that is locked) and close quarters takes a light. Own builds are never changed by a suggestion until it is pressed.
+
+The light on a gun dazzles whoever looks into it (`arsenal/src/arena/torch.js`), the player and the computer players alike.
+| Gives | Costs |
+|---|---|
+| Up to 16 m, in its cone, if the other looks at you and nothing is between: aim and sight go within 0.28 s, back after 0.75 s | You are noticed from the side and chosen first within 34 m; more noise, slower to raise and to walk |
+| | Eyes get used to it after 1.6 s: from then on less than half |
+Checked by `arsenal/tools/arena_torch_check.mjs` (18). The numbers were not tried by people.

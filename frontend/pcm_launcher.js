@@ -67,8 +67,23 @@ const G=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
 const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++){const k='m'+(i<10?'0':'')+i;if(m[k]&&m[k].done)n++}return n};
 
 /* the first-person arena: REALISM's Quick Match, and the button of the Operations screen */
-PCM.openArena=(map,night)=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f';document.body.appendChild(ph);
-  import(new URL('arsenal/arena.js?v=155',document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open(map,night)}).catch(e=>console.warn('arena fps',e)).finally(()=>ph.remove())};
+/* everything the arena is made of. Its modules ask for one another in a row, so a slow line paid its delay more than forty times; asked for here they all travel at once.
+   Checked by frontend/tests/arena_loadtime_test.py: a module that is missing here fails the test. arena_touch.js and touch_layout.js are for phones only */
+const AV='arsenal/arena.js?v=156',AFILES='arena arena_kit arena_keys arena_loadout bench_rules optic_ui aftermarket_ui fic_hud mouse_in bot_kits arena_show arena_ops ww2_hud arena_load arena_feedback announcer voice/lines arena_hud arena_nav nexus_hud arena_orbit arena_rail arena_cave arena_aero arena_ascent arena_zero arena_ruin arena_tide arena_power arena_near arena_gfxlab arena_train arena_report arena_events arena_edge arena_remote arena_threat gear_sound sound.min arena_sound arena_reclab arena_lobby viewer.min'.split(' ');
+let AW=null;
+/* fetched and compiled, not run. Returns how many files there are and how many have come: real numbers, for the screen */
+PCM.arenaWarm=()=>{if(AW)return AW;const v=AV.split('?')[1],L=AFILES.concat(matchMedia('(pointer:coarse)').matches||'ontouchstart'in window&&innerWidth<900?['arena_touch','touch_layout']:[]);AW={n:L.length,got:0,on:null};let mp=false;try{mp=document.createElement('link').relList.supports('modulepreload')}catch(e){}
+  const one=()=>{AW.got++;if(AW.on)AW.on()};for(const f of L){const u=new URL('arsenal/'+f+'.js?'+v,document.baseURI).href;if(mp){const l=document.createElement('link');l.rel='modulepreload';l.href=u;l.onload=l.onerror=one;document.head.appendChild(l)}else fetch(u).then(r=>r.blob()).then(one,one)}return AW};
+PCM.arenaFiles=()=>AFILES.slice();
+/* who has played it before most likely wants it again: brought while the menu rests, never on a line the player wants to save */
+const slowLine=()=>{const c=navigator.connection;return!!c&&(c.saveData||/2g/.test(c.effectiveType||''))};
+if(!navigator.webdriver||window.ARENA_SHOW)setTimeout(()=>{let had=false;try{had=!!localStorage.getItem('pcmArena')}catch(e){}if(had&&!slowLine())(window.requestIdleCallback||setTimeout)(()=>PCM.arenaWarm(),{timeout:4000})},2500);
+/* a finger or the mouse on anything that leads there */
+document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('button,a,[data-v],[data-id]');if(b&&/quick match|arena fps|realism/i.test(b.textContent||''))PCM.arenaWarm()},{capture:true,passive:true});
+PCM.openArena=(map,night)=>{const ph=document.createElement('div');ph.dataset.pcmEngine='arenafps-load';ph.setAttribute('role','status');ph.style.cssText='position:fixed;inset:0;z-index:2147459000;background:#0a0c0f;color:#eef1f4;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 max(22px,4.4vw) calc(34px + env(safe-area-inset-bottom));font:400 15px/1.4 Kanit,system-ui,sans-serif';
+  ph.innerHTML='<b style="font:700 clamp(30px,6vw,64px)/1 Oswald,Kanit,sans-serif">ARENA FPS</b><span></span><i style="display:block;height:3px;background:#ffffff1f"><i style="display:block;height:100%;width:0;background:#ff8a3d"></i></i>';document.body.appendChild(ph);
+  const W=PCM.arenaWarm(),say=()=>{ph.children[1].textContent=W.got<W.n?`กำลังโหลดไฟล์ ${W.got} / ${W.n}`:'กำลังเปิด';ph.children[2].firstChild.style.width=W.got/W.n*100+'%'};W.on=say;say();
+  import(new URL(AV,document.baseURI).href).then(m=>{PCM.arenafps=m;return m.open(map,night)}).catch(e=>{console.warn('arena fps',e);AW=null}).finally(()=>{W.on=null;ph.remove()})};
 
 /* REALISM — launches through Operations (OPHUB), which owns loadout, rewards and the realism.html iframe contract.
    The Phaser runtime is not offered: it is non-production until the parity/real-device criteria in REALISM_PHASER_MIGRATION_REPORT.md are met. */

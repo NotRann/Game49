@@ -4,7 +4,7 @@
 export const PITCH = 4.8, MOST = 4, SIDES = { R: 'รางขวา', L: 'รางซ้าย', B: 'รางล่าง', T: 'รางบน' };
 /* what can be clamped on: [id, English name, note, line of effects, length, sides]. need: only together with one of these. one: a gun has use for one */
 export const ACC = [
-  ['lamp', 'Compact Weapon Light', 'ไฟฉายสั้น ส่องสว่างจริง ศัตรูเห็นแสง', 'hip-5 inc-2 noise+10 ads+3 mv-.4', 6, 'RLBT'],
+  ['lamp', 'Compact Weapon Light', 'ไฟฉายสั้น ทำให้ศัตรูใกล้ๆ ตาพร่า แต่เห็นคุณจากไกลและจากด้านข้าง', 'hip-4 inc-1 noise+22 ads+6 stf+4 mv-1', 6, 'RLBT'],
   ['dot', 'Offset Laser', 'เลเซอร์เล็กจุดเขียว ใส่คู่กับตัวหลักได้', 'hip-9 noise+8 ads+2 mv-.2', 4.6, 'RLT'],
   ['stop', 'Hand Stop', 'กันมือไถล จับที่เดิมทุกครั้ง', 'side-4 rec+2 stf+3', 2.6, 'B'],
   ['stub', 'Stub Grip', 'ด้ามสั้น กดปลายปืนลง', 'up-4 ads+3 mv-.3', 3.6, 'B'],
