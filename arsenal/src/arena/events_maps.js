@@ -1,6 +1,10 @@
 /* events_maps.js — which events belong to which arena. Every arena has a list of its own, with names of its own; on top of that every arena shares ANY. An arena in maps4.js and later says it itself (events). Nothing here is needed to win: everything is announced, the same for both sides, and can be switched off in the rules of a match.
    entry: { id (events.js), w weight, n, en, d words of its own, env { … } instead of the usual one, int strength } */
 export const ANY = [{ id: 'supply', w: 1.6 }, { id: 'jet', w: 1.1 }];
+/* and what an arena of this kind can have besides, without having to say so. A station without weight, the simulation, a moving train and the sea floor keep to what they list themselves */
+const NO = { zg: 1 }, SEA = 'floodline pressure undertow deepsignal highwater lowtide', MEMO = new Map(); void NO;
+export const FUTURE = (m) => m.era === 'nexus' || ['parallax', 'lab', 'glitch', 'site09'].includes(m.k);
+export const anyOf = (m) => { const k0 = m.k + (m.lay || 0); if (MEMO.has(k0)) return MEMO.get(k0); const L = [...ANY], ww = m.era === 'ww2', wet = SEA.includes(m.k); if (!m.zg && !m.course) { if (FUTURE(m)) L.push({ id: 'grav', w: 1.4 }); if (m.k !== 'glitch' && !m.train) { if (!m.roof && !FUTURE(m) && !['yule', 'midnight', 'killhouse', 'chaos'].includes(m.k)) L.push({ id: 'shells', w: ww ? 2 : .8 }); if (!ww) L.push({ id: 'emp', w: .9 }); if (!wet) L.push({ id: 'fire', w: ww ? 1.4 : 1 }); if ((m.pieces || []).filter((p) => p.k === 'door').length >= 6) L.push({ id: 'evac', w: 1 }); } } MEMO.set(k0, L); return L; };
 const C = (head, pool, more = {}) => ({ weather: 1, temporal: 1, architecture: 1, head, every: [48, 80], grace: 34, max: 1, pool, ...more });
 /* a container on the hook of a crane: hangs above, is set down across a lane, and is taken up again */ /* L: pairs of places, one pair for each arrangement */ const hook = (P, m) => Object.fromEntries(P.map((L, i) => ['hook' + (i + 1), { voice: 'crane', parts: L.map(([x, z, along, c]) => ({ x, z, w: along ? 2.5 : 6, d: along ? 6 : 2.5, h: 2.6, y: 9, m: c || m, carry: 0, to: [0, -9, 0] })) }]));
 export const OLD = {

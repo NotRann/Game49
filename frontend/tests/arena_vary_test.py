@@ -1,0 +1,27 @@
+"""Arrangements, conditions, weather of the day and the events of v2.3 in the page: what the menu offers, that the match and its small map get what was chosen, pictures, and that nothing stays behind. Rules: arsenal/tools/arena_variants_check.mjs, arena_events2_check.mjs. Emulated Chromium. arena_vary_test.py [http://localhost:8798] [-p DIR]"""
+import sys,os,re
+F0=os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_streaks_test.py')
+s=open(F0).read();exec(s[s.index('import sys'):s.index("    pg=go(1280,720,False")]+'''
+    PIC=sys.argv[sys.argv.index('-p')+1] if '-p' in sys.argv else '';R0="""()=>{window.P9=PCM.arenafps._paint;const A=A9(),M=A.M,me=A.me;M.think=()=>{};M.cd=0;me.prot=1e9;M.lim=1e9;M.tl=1e6;window.PUT=(x,z,yaw,p=0,y=3)=>{me.x=x;me.z=z;me.y=M.w.ground(x,z,y,.2);me.vx=me.vz=me.vy=0;me.yaw=yaw;me.pitch=p;A.look(0,0,0);S9(2)};window.TO=(st,n=2400)=>{for(let i=0;i<n;i++){const q=M.evm.list[0];if(!q||q.st===st)break;S9(1)}return M.evm.list[0]&&M.evm.list[0].st}}"""
+    def shot(k):
+        if PIC: pg.evaluate("()=>{P9(.05);A9().draw()}");pg.wait_for_timeout(120);pg.screenshot(path=PIC+'/va_'+k+'.png')
+    # the menu
+    pg=go(1280,720,False,{'map':'district'});r=pg.evaluate("""()=>{const K=PCM.arenafps._kit?PCM.arenafps._kit():null,V=PCM.arenafps._eng().ARENA_VARY,o=PCM.arenafps._state().opt,h=document.createElement('div');h.innerHTML=K?K.rulesUI('tdm'):'';const s=k=>[...h.querySelectorAll(`[data-ru=${k}] option`)].map(e=>e.value);return{k:!!K,ev:s('ev'),lay:s('lay'),cond:s('cond'),mood:s('mood'),lays:V.lays({k:'district'})}}""")
+    ck('the menu offers four settings for events and what this arena has',r['ev']==['0','4','1','3'] and r['lay']==['-1','0','1','2'] and r['cond']==['-1','0','1','2','3'] and 'dusk' in r['mood'] and 'rain' in r['mood'],r);pg.c9.close()
+    for k,mp,ru in (('fort','district',{'lay':1,'cond':2,'mood':'grey'}),('breach','district',{'lay':2,'cond':1,'mood':'dusk'}),('burn','bocage',{'lay':1,'cond':3,'mood':'rain'}),('nx','blacksite',{'lay':2,'cond':1}),('plain','district',{'lay':0,'cond':0,'mood':'std'})):
+        pg=go(1280,720,False,{'map':mp,'ru':ru,'q':'high' if PIC else 'low'});start(pg);pg.evaluate(R0);r=pg.evaluate("""()=>{const M=A9().M,m=M.w.m,e=PCM.arenafps._eng();return{lay:m.lay|0,cond:m.cond|0,mood:m.mood||'',n:M.w.B.length,vr:M.w.B.filter(b=>b.vr).length,plan:e.arenaPlan(m.k,M.o.vary).boxes.length,plan0:e.arenaPlan(m.k).boxes.length,rain:M.env?M.env.rain:0,front:M.front&&M.front.at}}""")
+        ck(f'{k}: the match is what was chosen',r['lay']==ru['lay'] and r['cond']==ru['cond'] and r['mood']==(ru.get('mood','') if ru.get('mood')!='std' else '') and (r['vr']>0)==(ru['lay']>0) and (r['plan']!=r['plan0'])==(ru['lay']>0) and (ru.get('mood')!='rain' or r['rain']>.5),r);ck(f'{k}: no errors',not pg.er,pg.er[:3])
+        if PIC:
+            v=pg.evaluate("""()=>{const M=A9().M,w=M.w,N=M.nav,L=[...w.B.filter(b=>b.vr&&b.h>.9&&b.y<1),...(w.m.vis||[]).slice(-14).map(v=>({x:v.x*v.sx,z:v.z*v.sz,y:v.y||0}))],o=[];for(const b of L){for(let a=0;a<6.28;a+=.6){const x=b.x+Math.cos(a)*5.5,z=b.z+Math.sin(a)*5.5,y=w.ground(x,z,(b.y||0)+1,.3);if(Math.abs(y-(b.y||0))>.6||!w.free(x,z,y+.1,.4,1.7)||!w.sees([x,y+1.6,z],[b.x+(x-b.x)*.25,(b.y||0)+1.4,b.z+(z-b.z)*.25]))continue;o.push([x,z,Math.atan2(b.z-z,b.x-x),-.12,(b.y||0)+1]);break}if(o.length>9)break}return o}""")
+            for i,p in enumerate((v[:1]+v[-2:]) if v else [[0,0,0,0,3]]): pg.evaluate("p=>PUT(...p)",p);shot(f'{k}{i}')
+        pg.c9.close()
+    # the events
+    for mp,ids in (('district',('shells','emp','fire','evac','jet')),('blacksite',('grav','evac','emp'))):
+        pg=go(1280,720,False,{'map':mp,'q':'high' if PIC else 'low'});start(pg);pg.evaluate(R0);n0=pg.evaluate("()=>{A9().M.evm.reset();P9(.1);return A9().M.w.B.length}")
+        for i in ids:
+            r=pg.evaluate("""(id)=>{const A=A9(),M=A.M,E=M.evm,o={};E.reset();o.r=E.start(id,{warn:3,dur:id==='jet'?7:14});S9(20);P9(.21);const l=PCM.arenafps._evs().look();o.t=l.h;TO('active');S9(id==='shells'?130:id==='jet'?95:60);P9(.21);const q=E.list[0];o.st=q&&q.st;const z=M.zones.find(z=>z.ev&&z.k==='fire'),s=q&&q.sh&&q.sh.find(h=>h.s>0&&h.s<3)||q&&q.sh&&q.sh[0],d=q&&q.doors&&q.doors[0],t=z?[z.x,z.y,z.z]:s?[s.at[0],s.at[2],s.at[1]]:d?[d.x,d.y,d.z]:null;if(t){for(let a=0;a<6.28;a+=.35)for(const R of[7,9,5]){const x=t[0]+Math.cos(a)*R,y=M.w.ground(x,t[2]+Math.sin(a)*R,t[1]+1,.3),zz=t[2]+Math.sin(a)*R;if(Math.abs(y-t[1])<.5&&M.w.free(x,zz,y+.1,.4,1.7)&&M.w.sees([x,y+1.6,zz],[t[0],t[1]+1.5,t[2]])){PUT(x,zz,Math.atan2(t[2]-zz,t[0]-x),-.05,t[1]+1);a=9;break}}}if(id==='jet'){const J=E.air;o.jet=!!(J&&J.visible);if(J){const a=A.me,d=[J.position.x-a.x,J.position.y-a.y-1.6,J.position.z-a.z];o.far=Math.hypot(...d);a.yaw=Math.atan2(d[2],d[0]);a.pitch=Math.asin(d[1]/o.far);A.look(0,0,0)}}S9(id==='jet'?1:6);return o}""",i);shot(mp[:4]+'_'+i)
+            ck(f'{mp} {i}: announced and there',r['r']=='' and len(r['t'])>4 and r['st']=='active' and r.get('jet',True),r)
+            e=pg.evaluate("()=>{const M=A9().M,E=M.evm;for(let i=0;i<60*30&&E.list.length;i++)S9(1);P9(.1);return[E.list.length,M.w.B.length,M.w.gk==null?1:M.w.gk,(M.pcs||[]).filter(p=>p.ev9).length,M.zones.filter(z=>z.ev).length]}");ck(f'{mp} {i}: gone again',e[0]==0 and e[2]==1 and e[3]==0 and e[4]==0,e)
+        ck(f'{mp}: no errors',not pg.er,pg.er[:3]);pg.c9.close()
+    b.close();print(n,'checks',bad,'failed')
+''')

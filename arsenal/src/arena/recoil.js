@@ -2,11 +2,11 @@
    gunplay.js says how wide a shot may stray (chance), this file says where the gun itself goes (a path that can be learnt). The bullet follows the view, so the path is real: what is seen is what hits.
    A profile comes from three things: the kind of gun as a starting point, its own numbers in the catalogue (damage, rate, magazine, reach), and its own signature: hand-set in OWN where the gun is known for something, otherwise drawn from its name, always the same.
    Angles in radians. +up is up, +side is to the right. */
-import { tune } from './parts.js'; import { AM } from './cartridge.js'; import { boltOf } from './bolt.js'; import { CAL, calOf } from '../audio/profiles.js';
+import { tune } from './parts.js'; import { AM } from './cartridge.js'; import { boltOf } from './bolt.js'; import { live, PACE } from './gunplay.js'; import { CAL, calOf } from '../audio/profiles.js';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 /* climb: radians a second the sight would rise in steady fire at the ordinary rate (automatic) · one: radians a shot (everything fired shot by shot) · side: sideways share · n: shots until the climb is at its strongest · hold: shots after which it flattens · rec: how fast the view comes back, per second · wait: seconds before it does · first: the first shot as a share · dev: chance in every step · m: ordinary damage, rate, magazine */
 export const KIND = {
-  ar: { climb: .062, side: .42, n: 4, hold: 9, rec: 7.5, wait: .1, first: .8, dev: .3, m: [30, 740, 32] }, smg: { climb: .056, side: .5, n: 5, hold: 11, rec: 9, wait: .08, first: .7, dev: .36, m: [23, 830, 34] }, br: { climb: .086, side: .34, n: 3, hold: 7, rec: 6, wait: .13, first: .95, dev: .26, m: [38, 560, 22] },
+  ar: { climb: .062, side: .42, n: 4, hold: 9, rec: 7.5, wait: .1, first: .8, dev: .3, m: [30, 740, 32] }, smg: { climb: .0505, side: .4, n: 5, hold: 11, rec: 10, wait: .07, first: .68, dev: .3, m: [23, 830, 34] }, br: { climb: .086, side: .34, n: 3, hold: 7, rec: 6, wait: .13, first: .95, dev: .26, m: [38, 560, 22] },
   lmg: { climb: .054, side: .46, n: 7, hold: 16, rec: 4.6, wait: .17, first: 1.1, dev: .32, m: [36, 720, 80] }, mk: { one: .017, side: .26, n: 3, hold: 6, rec: 6, wait: .12, first: 1, dev: .24, m: [55, 260, 12] }, sn: { one: .05, side: .2, n: 1, hold: 3, rec: 3.6, wait: .2, first: 1, dev: .2, m: [110, 48, 6] },
   sg: { one: .036, side: .24, n: 2, hold: 4, rec: 5, wait: .15, first: 1, dev: .28, m: [120, 110, 7] }, hg: { one: .0125, side: .34, n: 3, hold: 6, rec: 9.5, wait: .08, first: .9, dev: .32, m: [30, 330, 14] }, mp: { climb: .088, side: .52, n: 3, hold: 8, rec: 8, wait: .08, first: .8, dev: .42, m: [26, 900, 20] }, rv: { one: .03, side: .24, n: 2, hold: 4, rec: 5.5, wait: .14, first: 1, dev: .22, m: [60, 180, 6] }, ln: { one: .045, side: .2, n: 1, hold: 2, rec: 4, wait: .2, first: 1, dev: .2, m: [200, 25, 1] } };
 /* guns known for something. u climb, s sideways, b lean (−1 left … 1 right), r recovery, f first shot, d chance, n shots to full climb, h shots until flat, i push of the gun itself */
@@ -37,7 +37,7 @@ export const partsOf = (w, att) => { const T = tune(w, att); return { up: T.k('u
 const RV = /Stubb|Model 500|Python|RSh-12|Mateba|1858|Judge|Redhawk|Thunder|Gyrojet|TP-82/;
 export const kindOf = (w) => (w[2] === 'hg' ? (w[3] === 'au' ? 'mp' : RV.test(w[0]) ? 'rv' : 'hg') : KIND[w[2]] ? w[2] : null);
 /* the profile of one gun. w: row of the catalogue */
-export function recoilOf(w, att) {
+export function recoilOf(w, att) { w = live(w);
   const k = kindOf(w); if (!k) return null; const K = KIND[k], id = w[2] + '|' + w[0], O = OWN[id] || {}, Z = sign(id), P = partsOf(w, att), [mD, mR, mM] = K.m, D = cl(w[4] / mD, .5, 2), rpm = w[5] || mR, L = cl((w[6] || 1) / mM, .3, 3), hyper = w[3] === 'bu' || w[3] === 'hb' || w[3] === 'tb';
   /* a set gun keeps a trace of its signature too, so two guns under one entry are not the same */ const q = O.u ? .35 : 1, base = K.climb ? K.climb * 60 / rpm * Math.pow(rpm / mR, .25) : K.one, up = base * (O.u || 1) * (1 + .15 * Z[0] * q) * Math.pow(D, K.climb ? .4 : .5) * Math.pow(L, -.05), side = base * K.side * (O.s || 1) * (1 + .28 * Z[1] * q) * Math.pow(D, .25);
   /* bolt rifles: a hard push that comes back in time for the next shot */ const B = boltOf(w), F9 = roundOf(id, k), h9 = HIP[k];
@@ -47,7 +47,7 @@ export function recoilOf(w, att) {
 export function step(R, i) { const grow = i ? 1 + .22 * Math.min(1, i / R.n) : R.first, flat = i <= R.hold ? 1 : Math.max(.3, 1 - (i - R.hold) * .09), early = i < 3 ? R.burst : 1, sw = Math.min(1, (i + 1) / 4); return [R.up * grow * flat * early, R.side * sw * (R.bias * (i <= R.hold ? 1 : .35) + Math.sin(i * R.w + R.ph) * .85) * /* in long fire the gun wanders more and more, up to a third */ (1 + Math.min(.33, Math.max(0, i - R.hold) * .022))]; }
 /* standing and moving. e: how far the sight is up */
 export const planted = (b) => b.cr > .5 && b.on && !b.slide && !(b.su > .1) && Math.hypot(b.vx || 0, b.vz || 0) < .6;
-export const posture = (b, e, bi = 0) => { const v = Math.min(1.4, Math.hypot(b.vx || 0, b.vz || 0) / 7.2); return (bi && planted(b) ? 1 - bi : 1) * (b.on ? 1 : 1.25) * /* just landed, or the gun just up from a sprint: he does not stand firmly yet */ (1 + .3 * Math.min(1, b.land || 0) + .16 * (b.so || 0)) * (1 + .16 * v) * (b.pr > .8 ? .66 : b.su > .1 ? 1.12 : b.cr > .5 && b.on && !b.slide ? .84 : 1) * (.78 + .22 * e); };
+export const posture = (b, e, bi = 0) => { const v = Math.min(1.4, Math.hypot(b.vx || 0, b.vz || 0) / PACE); return (bi && planted(b) ? 1 - bi : 1) * (b.on ? 1 : 1.25) * /* just landed, or the gun just up from a sprint: he does not stand firmly yet */ (1 + .3 * Math.min(1, b.land || 0) + .16 * (b.so || 0)) * (1 + .16 * v) * (b.pr > .8 ? .66 : b.su > .1 ? 1.12 : b.cr > .5 && b.on && !b.slide ? .84 : 1) * (.78 + .22 * e); };
 export class Recoil {
   constructor() { this.s = 0; this.reset(); }
   reset() { this.p = this.y = this.tp = this.ty = 0; this.n = 0; this.t = -9; this.R = null; this.peak = 0; this.back = 0; }

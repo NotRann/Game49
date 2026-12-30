@@ -5,10 +5,14 @@ import { tune } from './parts.js'; import { own } from './aim.js'; import { bolt
 const cl = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (t) => t * t * (3 - 2 * t);
 /* health of a player. The fixed damage of grenades, launchers, blades, blows and machines was written down for 200: hpk() turns it into the health of today, rounded up, so that the number of hits stays what it was */
 export const HP = 150, HPK = HP / 200, hpk = (v) => Math.ceil(v * HPK - 1e-9);
+/* v2.3, submachine guns: they fire a little quicker here than the shared catalogue says, slow ones more than quick ones, so none is like another. live(): the row of the catalogue as ARENA FPS and the firing range use it; REALISM keeps the catalogue. A row that has been through it is marked and is not changed twice */
+const LIVE = new WeakMap(); export const rpmUp = (w) => { if (w[2] !== 'smg' || w.lv) return 1; const r = w[5] || 800; return 1 + cl((1080 - r) / 330, 0, 1) * .075 * (1 + .25 * own(w[2] + '|' + w[0] + 'r')); };
+export const live = (w) => { if (!w || w[2] !== 'smg' || w.lv) return w; let q = LIVE.get(w); if (!q || q.b5 !== w[5]) { q = w.slice(); q[5] = Math.round((w[5] || 800) * rpmUp(w)); q.lv = 1; q.b5 = w[5]; LIVE.set(w, q); } return q; };
+/* full pace of a man on foot (TUNE.walk in sim.js): what walking adds to spread and recoil is measured against it */ export const PACE = 6.5;
 /* class defaults. base: standing, first shots over. first: share of base for the first shot after a rest. min: share of base that is never undercut. max: widest, as a multiple of base. inc: growth per shot (share of the way to max). rec: recovery per second. wait: seconds after the last shot before it recovers. mv, air: added at full speed / in the air, in shares of base. cr: crouching. ads: aimed. adsUp: what sustained fire adds while aimed. t: seconds to bring the sight up. m: mean damage, rate, range of the class */
 export const CLASS = {
   hg: { base: .021, first: .72, min: .6, max: 2.7, inc: .17, rec: 2.5, wait: .16, mv: .3, air: 1, cr: .84, ads: .0024, adsUp: .009, t: .15, m: [30, 330, 20] },
-  smg: { base: .024, first: .78, min: .62, max: 2.3, inc: .066, rec: 2.1, wait: .13, mv: .16, air: .8, cr: .84, ads: .0032, adsUp: .009, t: .17, m: [23, 830, 24] },
+  smg: { base: .0212, first: .76, min: .62, max: 2.15, inc: .057, rec: 2.35, wait: .12, mv: .09, air: .62, cr: .84, ads: .0028, adsUp: .0076, t: .15, m: [23, 830, 24] },
   ar: { base: .032, first: .74, min: .6, max: 2.35, inc: .08, rec: 1.8, wait: .15, mv: .32, air: 1, cr: .8, ads: .0016, adsUp: .0075, t: .22, m: [30, 740, 36] },
   br: { base: .039, first: .74, min: .62, max: 2.4, inc: .11, rec: 1.65, wait: .18, mv: .4, air: 1.1, cr: .78, ads: .0014, adsUp: .0095, t: .25, m: [38, 560, 45] },
   lmg: { base: .046, first: .86, min: .56, max: 1.95, inc: .042, rec: 1.05, wait: .24, mv: .72, air: 1.4, cr: .66, ads: .0022, adsUp: .0062, t: .34, m: [36, 720, 45] },
@@ -31,7 +35,7 @@ export const OWN = {
 /* fitted parts: parts.js. A gun without parts is exactly the gun of the table */
 export const parts = (w, att) => { const T = tune(w, att); return { h: T.k('hip'), i: T.k('inc'), t: T.k('ads'), T }; };
 /* the numbers of one gun. w: row of the catalogue */
-export function handling(w, att) {
+export function handling(w, att) { w = live(w);
   const c = w[2], K = CLASS[c] || CLASS.ar, S = (SUB[c] || {})[w[3]] || {}, O = OWN[c + '|' + w[0]] || {}, P = parts(w, att), [mD, mR, mG] = K.m, D = cl(w[4] / mD, .5, 1.8), R = cl((w[5] || mR) / mR, .4, 1.8), G = cl(w[7] / mG, .5, 1.8), L = cl((w[6] || 1) / ({ hg: 14, smg: 34, ar: 32, br: 22, lmg: 80, mk: 12, sn: 6, sg: 7 }[c] || 5), .3, 3);
   /* a longer barrel (more range) is clumsier from the hip and tighter through the sight; power makes it climb; at a high rate each single shot adds less but there are more of them; a big magazine is weight */
   const h = (S.h || 1) * (O.h || 1) * P.h * Math.pow(G, .22) * Math.pow(D, .12), i = (S.i || 1) * (O.i || 1) * P.i * Math.pow(D, .55) * Math.pow(R, -.35), base = K.base * h, Q = boltOf(w), t = K.t * (S.t || 1) * (O.t || 1) * P.t * Math.pow(G, .18) * Math.pow(L, .07) * (1 + .045 * own(c + '|' + w[0])) * (Q ? Q.t : 1);
@@ -39,7 +43,7 @@ export function handling(w, att) {
 }
 /* b: body with vx, vz, on, cr, heat (0…1, grown by firing) and shotT (time of the last shot); e: how far the sight has really come up, 0…1 as drawn */
 export function cone(b, H, e, now) {
-  const v = Math.min(1.4, Math.hypot(b.vx, b.vz) / 7.2), q = b.heat || 0, still = now - (b.shotT == null ? -9 : b.shotT) > H.wait && q < .02 ? H.first : 1;
+  const v = Math.min(1.4, Math.hypot(b.vx, b.vz) / PACE), q = b.heat || 0, still = now - (b.shotT == null ? -9 : b.shotT) > H.wait && q < .02 ? H.first : 1;
   let hip = H.base * still + (H.max - H.base) * q + H.base * (v * H.mv + (b.on ? 0 : H.air)); if (b.cr > .5 && b.on && !b.slide && !(b.su > .1)) hip *= 1 + (H.cr - 1) * (1 - v * .6); /* on the back the gun is held over the chest with bent arms */ if (b.su > .1) hip *= 1 + .3 * b.su; hip = cl(hip, H.min, H.max * 1.35);
   /* a bolt rifle is exact as soon as its scope stands in line, not only when the movement has run out; steadier crouched and still, and walking costs a little from the first step */
   if (H.ready) { const aim = (H.ads + H.adsUp * q) * (b.cr > .5 && b.on && v < .1 ? .6 : 1) + (v > .2 ? .0052 * (v - .2) * H.mvA * (H.sm || 1) : 0) + (b.on ? 0 : .011); return hip + (aim - hip) * cl(e / H.ready, 0, 1); }
@@ -50,9 +54,9 @@ export function shotHeat(b, H, e, now) { b.heat = Math.min(1, (b.heat || 0) + H.
 export function cool(b, H, dt, now) { if (b.heat > 0 && now - (b.shotT || 0) > H.wait) b.heat = Math.max(0, b.heat - H.rec * dt * (.45 + .55 * b.heat)); }
 /* ---------- computer players ---------- react: seconds before the first shot (varies from sighting to sighting); acq: error when a target is first seen; settle: how quickly it is corrected; err: what never goes away; lag: how old the picture is that it follows; track: turning speed; lead: how much of the target's movement it allows for; mv: worse while moving; burst: patience, 1 fires in short bursts and waits for the gun to settle */
 export const SKILL = {
-  easy: { n: 'ง่าย', react: .72, acq: .15, settle: 1.5, err: .036, lag: .3, track: 3.4, lead: .25, mv: 1, heat: 1.2, burst: .25, hold: .5, jump: .1, far: .06 },
-  mid: { n: 'กลาง', react: .5, acq: .11, settle: 2.3, err: .027, lag: .21, track: 5, lead: .45, mv: .75, heat: .9, burst: .55, hold: .75, jump: .3, far: .055 },
-  hard: { n: 'ยาก', react: .34, acq: .085, settle: 3, err: .021, lag: .15, track: 6.8, lead: .58, mv: .5, heat: .6, burst: .9, hold: .95, jump: .5, far: .042 } };
+  easy: { n: 'ง่าย', react: .72, acq: .15, settle: 1.5, err: .046, lag: .3, track: 3.4, lead: .25, mv: 1, heat: 1.2, burst: .25, hold: .5, jump: .1, far: .06 },
+  mid: { n: 'กลาง', react: .5, acq: .11, settle: 2.3, err: .035, lag: .21, track: 5, lead: .45, mv: .75, heat: .9, burst: .55, hold: .75, jump: .3, far: .055 },
+  hard: { n: 'ยาก', react: .34, acq: .085, settle: 3, err: .027, lag: .15, track: 6.8, lead: .58, mv: .5, heat: .6, burst: .9, hold: .95, jump: .5, far: .042 } };
 /* ---------- help for thumbs. Touch only ---------- dist: metres; angle: how near the middle a target must be to count at all; near: extra angle around the body where it works; slow: how much the view slows on a target; follow: share of the target's own movement across the view that is taken over; pull: gentle turn toward it, radians a second at most; stick: a new target must be this much better; hip, ads: strength */
 export const ASSIST = { dist: 42, angle: .17, near: .035, slow: .42, follow: .5, pull: .32, stick: 1.5, hip: .75, ads: 1, every: .1, fade: .16 };
 export class Assist {

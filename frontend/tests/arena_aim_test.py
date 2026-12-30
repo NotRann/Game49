@@ -14,7 +14,7 @@ with sync_playwright() as p:
       const clear=()=>{let best=0,bv=0;for(let a=0;a<6.28;a+=.2){const h=M.w.ray([me.x,me.y+1,me.z],[Math.cos(a),0,Math.sin(a)],40),d=typeof h==='number'?h:h&&typeof h==='object'?(Object.values(h).find(v=>typeof v==='number')??40):40;if(d>bv){bv=d;best=a}}me.yaw=best;return bv};o.free=clear();
       for(let g=0;g<2;g++){S9(300);const A=A9.aims,q={gun:me.gun,A,t:{},f:{}};q.t.in=up();q.t.out=down();S9(60);
         for(const k of ['run','tac','slide']){back();clear();A9.inp.mz=1;if(k==='tac')A9.inp.tac=1;S9(200);if(k==='slide'){A9.inp.slide=1;A9.inp.crouch=true;S9(20)}q.v=me.slide;q.t[k]=up();q.f[k]=me.from9;A9.ads(false);A9.inp.crouch=false;A9.inp.slide=0;A9.inp.mz=0;A9.inp.tac=0;S9(400)}
-        back();A9.inp.mz=1;A9.ads(true);S9(160);q.walk=Math.hypot(me.vx,me.vz);q.full=7.2*M.arcFor(me,me.gun).mv;A9.inp.mz=0;A9.ads(false);S9(100);
+        back();A9.inp.mz=1;A9.ads(true);S9(160);q.walk=Math.hypot(me.vx,me.vz);q.full=6.5*M.arcFor(me,me.gun).mv;A9.inp.mz=0;A9.ads(false);S9(100);
         o['g'+g]=q;if(!g){A9.swap(1);let d9=0;while(d9<400&&A9.range.state().st==='swap'){S9(1);d9++}o.draw=d9/240;A9.ads(true);let z=0;while(z<900&&A9.aim<.999){S9(1);z++}o.sw=[z/240,A9.aims.swap,me.from9];A9.ads(false)}}return o}""")
     for g in ('g0','g1'):
         q=r[g];A=q['A'];near=lambda k:abs(q['t'][k]-A[k])<.02
