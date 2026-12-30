@@ -8,7 +8,7 @@ import { detach } from './mags.js';
 import { action, well, cover, barrels, S, P2 } from './inspect2.js';
 import { seg, pul } from './inspect.js';
 export const LEVELS = ['off', 'low', 'high'], RATE = { off: 0, low: 1 / 1800, high: 1 / 200 }, REST = { shots: 40, s: 12 };
-const AUTO = ['di', 'gas', 'tilt', 'roller', 'delay', 'blow', 'recoil', 'mgr'];
+const AUTO = ['di', 'gas', 'tilt', 'roller', 'delay', 'superv', 'blow', 'recoil', 'mgr'];
 export const NAME = { stove: 'ปลอกกระสุนคาช่องคัด', feed: 'กระสุนขัดลำ', dud: 'กระสุนด้าน', seat: 'แม็กเข้าไม่สุด', batt: 'ลูกเลื่อนปิดไม่สนิท', belt: 'สายกระสุนขัด', lift: 'ลูกค้างบนแผ่นป้อน', trig: 'ชุดลั่นไกไม่ทำงาน' };
 export const HOW = { stove: 'ดึงคันรั้งให้ปลอกหลุด', feed: 'ถอดแม็ก ดึงคันรั้งเอานัดที่ขัดออก แล้วใส่แม็กคืน', dud: 'คัดนัดที่ด้านทิ้ง', seat: 'ดันแม็กให้สุดแล้วดึงคันรั้ง', batt: 'ดันลูกเลื่อนให้ปิดสนิท', belt: 'เปิดฝา จัดสายใหม่ แล้วปิดฝา', lift: 'ถอยปั๊มแล้วดันลูกเข้าที่', trig: 'ขึ้นไกใหม่' };
 /* how far the action stands open while the fault is there */

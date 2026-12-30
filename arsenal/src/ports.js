@@ -30,7 +30,7 @@ export const FAM = {
   tube: { side: 'R', len: 4.6, h: 1.5, cut: c4(q(.45), q(.45), q(.45), q(.45)), bolt: 'round', ej: [1.4, 1.2, .1] },
   uzi: { side: 'R', len: 4.2, h: 1.7, cut: c4(q(.12), q(.12), q(.12), q(.12)), bolt: 'flat', ej: [1.3, 1.3, .1] },
   grease: { side: 'R', len: 5.2, h: 1.7, cut: c4(Z, Z, Z, Z), cover: 'lid', bolt: 'round', ej: [1.3, 1.2, .1] },
-  vec: { side: 'R', len: 3.4, h: 1.3, cut: c4(q(.35), q(.1), q(.35), q(.1)), bolt: 'flat', ej: [1.4, .7, .3] },
+  vec: { side: 'R', len: 5, h: 2.1, cut: c4(q(.35), q(.1), q(.35), q(.1)), bolt: 'flat', ej: [1.4, .7, .3] },
   mp7: { side: 'R', len: 3.6, h: 1.05, cut: c4(q(.3), q(.1), q(.1), q(.3)), bolt: 'round', ej: [1.4, .8, .2] },
   bp: { side: 'R', len: 6, h: 1.6, cut: c4(q(.35), q(.35), q(.35), q(.35)), defl: 'wedge', bolt: 'round', ej: [1.6, .5, .5] },
   aug: { side: 'R', len: 6.2, h: 1.7, cut: c4([.6, .6], [.3, .3], [.3, .3], [.6, .6]), defl: 'wedge', bolt: 'round', ej: [1.6, .5, .6] },
