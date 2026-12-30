@@ -16,7 +16,7 @@ Offline against computer players. There is no online play and nothing here prepa
 | Scoreboard, results | kills, deaths, assists, score | plus objective work, damage, weapons, equipment |
 | Spectating | missing | a team mate, over the shoulder, in rounds without respawn or with a respawn of 4 s and more |
 | Spawn protection, safe spawn choice | existed; protection already ended with the first shot | length is a rule now |
-| Perks | do not exist in the Arena | not added |
+| Perks | one of each of three kinds, no buttons | docs/ARENA_FPS_SPECIALIST.md |
 
 ## Rules worth knowing
 
