@@ -52,7 +52,7 @@ export const TUNE_P = {
   track: { step: 1.5, life: 7, r: 30, max: 160 },
   scav: { r: 1.7, life: 20 }, run: { fire: .45 } };
 /* what can be taken over, seconds. Not in here = cannot: what flies on its own, what somebody steers, what is no machine (a sheet of cover, a door wedge of steel stays with its door) */
-export const HACK = { mine: 2, bound: 2, incmine: 2, trip: 2.4, shock: 2, c4: 1.6, aps: 2.4, mbox: 1.6, motion: 1.6, radar: 2.4, sensor: 1.6, jam: 2, decoy: 1.6, noise: 1.6, /* rewards that stand on the ground */ sentry: 5, trophy: 3, ammo: 2, post: 3, plates: 2, skyg: 4, humt: 4, bulw: 5 };
+export const HACK = { fphone: 1.6, anchor: 2, tripg: 2, mine: 2, bound: 2, incmine: 2, trip: 2.4, shock: 2, c4: 1.6, aps: 2.4, mbox: 1.6, motion: 1.6, radar: 2.4, sensor: 1.6, jam: 2, decoy: 1.6, noise: 1.6, /* rewards that stand on the ground */ sentry: 5, trophy: 3, ammo: 2, post: 3, plates: 2, skyg: 4, humt: 4, bulw: 5 };
 /* ---------- choosing ---------- */
 export const inCat = (c) => Object.keys(PERKS).filter((k) => PERKS[k].c === c);
 /* whatever comes from a save, a page or another player: one of the right kind for each place, or nothing. Never throws */
