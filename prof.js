@@ -83,4 +83,6 @@ async function share(d){const W=600,H=820,c=document.createElement('canvas');c.w
  g.fillStyle='rgba(246,243,236,.6)';g.font='16px sans-serif';g.fillText(d.X.xp.toLocaleString()+' XP',W/2,H-22);
  c.toBlob(async b=>{if(!b)return;const file=new File([b],'game49-card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'บัตร นพท. 49'});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='game49-card.png';document.body.appendChild(a);a.click();a.remove()},'image/png')}
 window.profOpen=()=>open();window.PROF_DBG={stats,xpOf,lvOf};
+/* the same card in numbers, for other screens (frontend/pcm_career.js). Reading changes nothing; title() is what the select on the card does */
+window.PROF={read(){const S=stats(),X=xpOf(S),L=lvOf(X.xp),p=prof(),wit=S.argN>=7,titles=TITLES.filter(t=>L>=t[0]).map(t=>t[1]).concat(wit?['👁️ Witness']:[]).concat(window.COS?COS.titles():[]),cur=need(L),nxt=L>=49?cur:need(L+1);return{L,max:49,xp:X.xp,from:cur,to:nxt,pct:L>=49?100:Math.round((X.xp-cur)/(nxt-cur)*100),title:titles.includes(p.title)?p.title:titles[titles.length-1],titles,next:TITLES.find(t=>t[0]>L)||null,parts:X.parts,badges:BADGES.map(b=>({ic:b[1],n:b[2],ok:!!b[3](S)}))}},title(t){const p=prof();p.title=t;setProf(p)}};
 })();

@@ -14,11 +14,13 @@ const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!doc
 
 /* the Arsenal (3D viewer included) is imported on first use only. A placeholder keeps the launcher informed while the module downloads. */
 function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngine='arsenal-load';ph.style.cssText='position:fixed;inset:0;z-index:2147468990;background:#0a0c0f';document.body.appendChild(ph);
- import(new URL('arsenal/arsenal.js?v=156',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
+ import(new URL('arsenal/arsenal.js?v=157',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* the firing range, straight from the main menu */
-function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=156',document.baseURI).href;
+function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=157',document.baseURI).href;
  import(u).catch(()=>import(u+'&r='+Date.now())).then(m=>{PCM.range=m;return m.open()}).catch(e=>{console.warn('range',e);setTimeout(()=>toast('เปิดสนามยิงไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove())}
+/* CAREER: who he is and what he has done. Loaded when it is first asked for, lies over the main menu */
+function openCareer(){const go9=G('profLoad');if(!window.PROF&&go9)return go9(openCareer);pushAway();PCM.openArsenal=openArsenal;import(new URL('frontend/pcm_career.js?v=1',document.baseURI).href).then(m=>{PCM.career=Object.assign({},m,{onclose:()=>{drawProf();drawNav();/* its step in the history goes with it, unless it was that step that closed it */if(!crBack&&history.state&&history.state.away){rewinding=true;try{history.back()}catch(e){}setTimeout(()=>{rewinding=false},700)}}});return m.open()}).catch(e=>{console.warn('career',e);toast('เปิด Career ไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง')})}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
  {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
@@ -28,6 +30,7 @@ const SECS=[
  {k:'settings',n:'SETTINGS',th:'ตั้งค่า',d:'เสียง · ประสิทธิภาพ · การควบคุม · เซฟ · แพตช์โน้ต',ok:()=>!!(window.G49S&&G49S.open),run:()=>PCM.launcher.handoff('settings','SETTINGS',()=>G49S.open())}];
 /* secondary (restrained): features that existed on the old home and the ☰ sheet — kept reachable, not promoted */
 const SEC2=[
+ {k:'career',n:'Career',ok:()=>typeof G('profLoad')==='function',run:()=>openCareer()},
  {k:'range',n:'สนามยิงปืน',ok:()=>!!(window.GSM&&window.OPS&&window.OPX_DATA),run:()=>PCM.launcher.handoff('range','RANGE',()=>openRange())},
  {k:'cards',n:'การ์ดสะสม 49',ok:()=>!!(window.TCG&&TCG.open),run:()=>PCM.launcher.handoff('tcg','CARDS',()=>TCG.open('hub'))},
  {k:'mine',n:'ของฉัน · เควสต์',ok:()=>!!(window.NH&&NH.battle),run:()=>PCM.launcher.handoff('mine','MINE',()=>NH.battle('mine'),'battle')},
@@ -46,12 +49,13 @@ function applyRoute(){const k=routeOf();if(!R||!k)return false;const L=secs(),i=
    Opening anything from HQ adds one history step ("away"). Back then closes one level of whatever is open, exactly like its own ‹ / ✕ button,
    and lands on the main menu — never outside the site and never on the page underneath. A running match is not killed by a stray back swipe. */
 function pushAway(){try{history.pushState({pcm:1,away:1,d:depth()+1},'')}catch(e){}}
-let rewinding=false;
+let rewinding=false,crBack=false;
 function rewind(){const n=depth();if(n>0){rewinding=true;try{history.go(-n)}catch(e){}setTimeout(()=>{rewinding=false},700)}}
 const shown=e=>!!e&&e.getClientRects().length>0;
 function inMatch(){if(document.getElementById('rlm-fr'))return true;const b=G('BR'),f=G('FB');return !!(b&&!b.over&&!b.dead&&document.querySelector('#arena:not([hidden]) canvas'))||!!(f&&!f.over&&document.querySelector('#arena:not([hidden]) canvas'))}
-function stepBack(){if(PCM.range&&document.getElementById('pcmPG'))return PCM.range.back();if(window.RLMARC&&RLMARC.isOpen)return RLMARC.close();if(PCM.arenafps&&document.getElementById('pcmAF')&&!document.getElementById('pcmArs')&&PCM.arenafps.back())return true;for(const q of ['.nh-sheet:not([hidden]) .nh-shx','.v27m header [data-x]','#pfX','#mdX','#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#smRoot .sm-hd [data-act=back]','#smRoot .sm-hd .sm-x','#tbRoot .bk','#bxR:not(:has(#bxT)) .bk','#oph .o-bk','.csel .xb-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e&&q==='#arX'&&shown(document.getElementById('kd')))return false; /* Kardia lies over the hub and has its own way out */if(e){e.click();return true}}return false}
+function stepBack(){if(PCM.range&&document.getElementById('pcmPG'))return PCM.range.back();if(window.RLMARC&&RLMARC.isOpen)return RLMARC.close();if(PCM.arenafps&&document.getElementById('pcmAF')&&!document.getElementById('pcmArs')&&PCM.arenafps.back())return true;for(const q of ['#pf #pfX','#pcmCR .bk','.nh-sheet:not([hidden]) .nh-shx','.v27m header [data-x]','#pfX','#mdX','#pcmArs .ars-bk','#g49set .gs-bk','#g49bp .bp-bk','#tcg .tg-x','.tcg .tg-x','#smRoot .sm-hd [data-act=back]','#smRoot .sm-hd .sm-x','#tbRoot .bk','#bxR:not(:has(#bxT)) .bk','#oph .o-bk','.csel .xb-bk','#arX']){const e=[...document.querySelectorAll(q)].find(shown);if(e&&q==='#arX'&&shown(document.getElementById('kd')))return false; /* Kardia lies over the hub and has its own way out */if(e){e.click();return true}}return false}
 window.addEventListener('popstate',()=>{
+ if(!rewinding&&PCM.career&&PCM.career.isOpen&&PCM.career.isOpen()){crBack=true;PCM.career.close();crBack=false;return}
  if(rewinding){rewinding=false;if(R&&view==='menu'){const L=secs();L[sel]&&setRoute(L[sel].k)}return}
  if(!R){if(PCM.launcher.state==='idle'){show({quick:true});return}      /* character app → main menu */
   if(!inMatch())stepBack();if(PCM.launcher.inEngine())pushAway();return}
@@ -85,7 +89,7 @@ html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw
 .hq-brand{font-family:"Oswald","Kanit",sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,30px);letter-spacing:.04em;display:flex;align-items:stretch;gap:.14em;line-height:1}.hq-brand em{font-style:normal;background:var(--ac);color:#120d06;padding:0 .12em}
 .hq-brand small{display:block;font:500 10px "Kanit";letter-spacing:.5em;color:var(--mut);margin-top:6px}
 .hq-prof{display:flex;align-items:center;gap:12px;font-size:12.5px;color:#d6dbe0;background:#07080c99;border:1px solid var(--line);padding:7px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
-.hq-prof b{font-weight:600;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hq-prof .bar{display:block;width:84px;height:3px;background:#ffffff26;margin-top:5px}.hq-prof .bar i{display:block;height:100%;background:var(--ac)}
+.hq-prof:hover,.hq-prof:focus-visible{border-color:var(--ac)!important;outline:0}#pcmHQ button.hq-prof{background:#07080c99;border:1px solid var(--line);padding:7px 12px;min-height:44px;color:#d6dbe0;font-size:12.5px}.hq-prof b{font-weight:600;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hq-prof .bar{display:block;width:84px;height:3px;background:#ffffff26;margin-top:5px}.hq-prof .bar i{display:block;height:100%;background:var(--ac)}
 .hq-prof .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #f2a93b44;flex:none}
 /* nav */
 .hq-nav{z-index:2;position:absolute;left:max(24px,4.5vw);top:50%;transform:translateY(-46%);display:flex;flex-direction:column;gap:clamp(2px,.8vh,8px);width:min(440px,44vw)}
@@ -150,18 +154,18 @@ html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw
 @media (prefers-reduced-motion:reduce){#pcmHQ .brief dd::after{display:none}#pcmHQ *{animation:none!important;transition:none!important}}body.perf #pcmHQ .brief dd::after{display:none}body.perf #pcmHQ *{animation:none!important;transition-duration:.01s!important}
 `;document.head.appendChild(s)}
 
-function profHTML(){const p=S.profile();const nm=p.name?esc(p.name):'PCM';const pct=Math.max(0,Math.min(100,p.tierPct||0));
- return `${p.dot?'<i class="dot" title="มีของรอรับ"></i>':''}<div><b>${nm}</b>${p.tierMax?`<span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span>`:''}</div>`+
- (p.tierMax?`<div>Lv ${p.tier}<small style="color:var(--mut)"> / ${p.tierMax}</small></div>`:'')+(p.ops?`<div title="Operations rank">OPS ${p.ops.rank}</div>`:'')+`<div>✨ ${(p.dust||0).toLocaleString()}</div>`}
+function profHTML(){const p=S.profile();const nm=p.name?esc(p.name):'PCM';const pct=Math.max(0,Math.min(100,p.tierPct||0)),q=S.safe(()=>PROF.read(),null);
+ return `${p.dot?'<i class="dot" title="มีของรอรับ"></i>':''}<div><b>${nm}</b><span class="bar" aria-hidden="true"><i style="width:${q?q.pct:pct}%"></i></span></div>`+
+ (q?`<div>Lv ${q.L}</div>`:'')+(p.ops?`<div title="Operations rank">OPS ${p.ops.rank}</div>`:'')+`<div>✨ ${(p.dust||0).toLocaleString()}</div>`}
 
 function build(){css();R=document.createElement('div');R.id='pcmHQ';R.setAttribute('role','dialog');R.setAttribute('aria-label','PCM Game HQ');
  R.innerHTML=`<div class="pcm-stage" id="hmIntro"></div><div class="hq-bg" aria-hidden="true"></div><div class="hq-shade"></div>
- <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div style="display:flex;align-items:center;gap:10px"><button class="hq-lang" id="hqLang" data-i18n="off" aria-label="Language / ภาษา" style="min-width:52px;height:40px;border:1px solid #ffffff38;background:#0009;color:#eef1f4;font:600 13px/1 Kanit,sans-serif;pointer-events:auto;cursor:pointer">${window.PCM_LANG&&PCM_LANG.get()==='en'?'ไทย':'EN'}</button><div class="hq-prof" id="hqProf"></div></div></div>
+ <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div style="display:flex;align-items:center;gap:10px"><button class="hq-lang" id="hqLang" data-i18n="off" aria-label="Language / ภาษา" style="min-width:52px;height:40px;border:1px solid #ffffff38;background:#0009;color:#eef1f4;font:600 13px/1 Kanit,sans-serif;pointer-events:auto;cursor:pointer">${window.PCM_LANG&&PCM_LANG.get()==='en'?'ไทย':'EN'}</button><button class="hq-prof" id="hqProf" aria-label="Career · เลเวลและสถิติของคุณ" title="เปิด Career"></button></div></div>
  <nav class="hq-nav hq-ui" id="hqNav" aria-label="เมนูหลัก"></nav><aside class="hq-ctx hq-ui" id="hqCtx" aria-live="polite"></aside>
  <div class="hq-ft hq-ui">↑ ↓ เลือก · ENTER ยืนยัน · ESC ย้อนกลับ</div>
- <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();mountStage();S.safe(()=>PCM.intel&&PCM.intel.mount(R))}
+ <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();if(!window.PROF&&typeof G('profLoad')==='function')G('profLoad')(()=>drawProf());mountStage();S.safe(()=>PCM.intel&&PCM.intel.mount(R))}
 
-function drawProf(){const e=R&&R.querySelector('#hqProf');if(e)e.innerHTML=profHTML()}
+function drawProf(){const e=R&&R.querySelector('#hqProf');if(e){e.innerHTML=profHTML();e.onclick=()=>{S.audio.sfx('tap');openCareer()}}}
 function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length)sel=0;const n=S.notify();
  nav.innerHTML=L.map((s,i)=>`<button class="hq-n${i===sel?' on':''}" data-i="${i}" data-k="${s.k}" role="menuitem"><i>${String(i+1).padStart(2,'0')}</i><b>${s.n}</b><span>${esc(s.th)}</span></button>`).join('')+
  `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
