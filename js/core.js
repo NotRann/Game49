@@ -198,14 +198,14 @@ function show(i,animate=true){
   document.getElementById('pos').textContent=(k+1)+' / '+view.length;
   bgphoto.style.backgroundImage=`url(${p.img})`;syncActs();resetAuto();
 }
-function step(d){if(!view.length)return;const k=view.findIndex(p=>p.i===cur);show(view[(k+d+view.length)%view.length].i)}
+function step(d){if(!view.length||document.body.classList.contains('hub-off'))return;const k=view.findIndex(p=>p.i===cur);show(view[(k+d+view.length)%view.length].i)}
 /* belt: auto-moving, drag to scroll, tap to pick */
 let bx=0,half=0,last=0,hold=false,holdT,drag=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function measure(){half=belt.classList.contains('static')?0:track.scrollWidth/2}
 function wrap(){if(!half)return;while(bx<=-half)bx+=half;while(bx>0)bx-=half}
 let beltRun=true;
-function beltIdle(){const c=document.body.classList;return document.hidden||c.contains('ingame')||c.contains('ovl')||c.contains('perf')||!c.contains('started')}
+function beltIdle(){const c=document.body.classList;return document.hidden||c.contains('hub-off')||c.contains('ingame')||c.contains('ovl')||c.contains('perf')||!c.contains('started')}
 function beltWake(){if(!beltRun&&!beltIdle()){beltRun=true;last=0;requestAnimationFrame(tick)}}
 document.addEventListener('visibilitychange',beltWake);new MutationObserver(beltWake).observe(document.body,{attributes:true,attributeFilter:['class']});
 function tick(t){if(beltIdle()){beltRun=false;last=0;if(half)track.style.transform=`translate3d(${bx}px,0,0)`;return}const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
