@@ -25,15 +25,18 @@ const pick=c=>{let P=poolOf(c);if(!P.length)P=poolOf('menu');let k;
  if(shuf){const F=P.filter(x=>favs.includes(x));k=(F.length&&Math.random()<.4)?F[Math.floor(Math.random()*F.length)]:P[Math.floor(Math.random()*P.length)];if(P.length>1&&k===last[c])k=P[(P.indexOf(k)+1)%P.length]}
  else k=P[(P.indexOf(curK)+1)%P.length];
  last[c]=k;return k};
+/* a REALISM match is played without music. ARENA FPS says so itself (hold), the older REALISM is on while its frame is shown. a49rm = 1: the player wants music in the older one. The track stands still and goes on where it was */
+let HOLD=false,held=null;const quiet=()=>{if(HOLD)return true;const f=document.getElementById('rlm-fr');return !!f&&LSa('a49rm')!=='1'&&f.getClientRects().length>0};
+function still(){const q=quiet();if(q&&!held){held={a:cur};if(cur){const x=cur;fade(x,0,500,()=>{if(held)x.pause()})}UI()}else if(!q&&held){const x=held.a;held=null;if(x&&x===cur&&!muted&&started&&ctx===now()){x.play().then(()=>fade(x,MV,900)).catch(()=>{})}else if(started&&!muted)playCtx(now())}return q}
 let fails=0;
-function playCtx(c,force){ctx=c;const old=cur;if(old){fade(old,0,700,()=>{old.pause()})}if(muted||!started||OFF.includes(c)){cur=null;UI();return}
+function playCtx(c,force){if(quiet()&&!force){still();return}ctx=c;const old=cur;if(old){fade(old,0,700,()=>{old.pause()})}if(muted||!started||OFF.includes(c)){cur=null;UI();return}
  const lk=LOCK()[c],k=force||(lk&&poolOf(c).includes(lk)?lk:pick(c));if(curK&&!force)hist.push(curK);curK=k;const a=new Audio(src(k));a.volume=0;a.preload='auto';hook(a);a.onended=()=>{if(ctx===c&&cur===a)playCtx(c,rep?k:undefined)};a.play().then(()=>{fails=0;fade(a,MV,900)}).catch(e=>{if(cur!==a)return;cur=null;if(e&&e.name==='NotSupportedError'&&fails++<5){BAD.add(k);curK='';playCtx(c);return}ctx=null;UI()});cur=a;UI()}
 const PG=(location.pathname.match(/(dungeon|lanewar|lastink|xmas)\.html/)||[])[1],PGC={dungeon:'battle',lanewar:'battle',lastink:'story',xmas:'xmas'}[PG];
 /* one continuous battle mix: moving between the battle menu, its sub-hubs (Brawl, Card turn base, Mini Games) and the modes never switches the track */
 const now=()=>{if(PGC)return PGC;if(document.body.classList.contains('tcg-open'))return 'xmas';/* ARENA FPS, menu and matches: the battle mix */if(document.getElementById('pcmAF'))return 'battle';const ar=document.getElementById('arena');if(!ar||ar.hidden)return 'menu';if(document.querySelector('#arena .nh-story'))return 'story';return 'battle'};
-setInterval(()=>{if(!started)return;const c=now();if(c!==ctx)playCtx(c)},600);
+setInterval(()=>{if(!started)return;if(still())return;const c=now();if(c!==ctx)playCtx(c)},600);
 const cache={};function sfx(k){try{if(LSa('g49hap')==='1'&&navigator.vibrate)navigator.vibrate(k==='locked'?[20,40,20]:8)}catch(e){}if(!sfxOn||!started||!BLOB[k])return;try{const b=cache[k]||(cache[k]=new Audio(src(k)));const a=b.cloneNode();a.volume=SV;a.play().catch(()=>{})}catch(e){}}
-window.A49={sfx,duck,get ok(){return started&&sfxOn},
+window.A49={sfx,duck,hold(v){HOLD=!!v;if(started)still()},get held(){return !!held},get ok(){return started&&sfxOn},
  get st(){return {mv:MV,sv:SV,sfx:sfxOn,muted,off:OFF.slice(),lock:LOCK(),bg:LSa('a49bg')==='1',cur:curK,ctx:ctx||now()}},
  pools(){const o={};['menu','battle','story','arcade','xmas'].forEach(c=>o[c]=poolOf(c));return o},name:k=>NM(k),
  set(k,v){if(k==='mv'){MV=v;LSa('a49vol',v);if(cur)cur.volume=v}else if(k==='sv'){SV=v;LSa('a49sfxv',v)}else if(k==='sfx'){sfxOn=v;LSa('a49sfx',v?'1':'0');LSa('a49mute','0')}
@@ -41,7 +44,7 @@ window.A49={sfx,duck,get ok(){return started&&sfxOn},
   else if(k==='off'){OFF=v;LSa('a49off',JSON.stringify(v));if(v.includes(ctx||now())){if(cur){const x=cur;fade(x,0,300,()=>x.pause());cur=null}}else if(!cur&&started&&!muted)playCtx(now())}
   else if(k==='lock'){LSa('a49lock',JSON.stringify(v));if(started&&!muted)playCtx(now())}else if(k==='bg')LSa('a49bg',v?'1':'0');UI()},
  open(){if(!P)mk();const b=P.querySelector('[data-a=tg]');if(!P.classList.contains('open'))b.click()}};
-const start=e=>{if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(e&&e.target&&e.target.closest&&e.target.closest('#a49p'))return;if(!started){started=true;if(!muted)playCtx(now());UI();return}if(!muted&&(!cur||cur.paused))playCtx(now())};
+const start=e=>{if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});if(e&&e.target&&e.target.closest&&e.target.closest('#a49p'))return;if(!started){started=true;if(!muted)playCtx(now());UI();return}if(!muted&&!quiet()&&(!cur||cur.paused))playCtx(now())};
 ['pointerdown','pointerup','click','touchend','keydown'].forEach(t=>addEventListener(t,start,{capture:true,passive:true}));
 const CL='button,a,[role="button"],[onclick],.thumb,[data-pn],[data-pk],[data-a],[data-v],summary,label';
 document.addEventListener('click',e=>{if(e.target.closest('#a49p'))return;const t=e.target,el=t.closest(CL);if(!el)return;

@@ -37,6 +37,7 @@ const CATS=[
   SLD({en:'MUSIC VOLUME',th:'ระดับเสียงเพลง',d:'ความดังของเพลงทุกหน้า: เมนู แบทเทิล เนื้อเรื่อง',def:32,get:()=>Math.round((A()?A().st.mv:.32)*100),set:v=>A()&&A().set('mv',v/100)}),
   SLD({en:'EFFECTS VOLUME',th:'ระดับเสียงปุ่ม & เอฟเฟกต์',d:'เสียงกดปุ่ม เปิดซอง ปลดล็อก',def:55,get:()=>Math.round((A()?A().st.sv:.55)*100),set:v=>A()&&A().set('sv',v/100)}),
   T({en:'MUSIC',th:'เปิดเพลง',d:'ปิดเพื่อหยุดเพลงทั้งหมด (ปุ่มเล่นในเครื่องเล่นก็ใช้ได้)',def:true,get:()=>!(A()&&A().st.muted),set:v=>A()&&A().set('muted',!v)}),
+  T({en:'MUSIC IN REALISM MATCHES',th:'เพลงระหว่างแมตช์ REALISM LEGACY',d:'ปิดไว้ก่อน เพลงกลับมาเมื่อออกจากแมตช์ ส่วน ARENA FPS ปรับในเสียงในสนาม',def:false,get:()=>localStorage.getItem('a49rm')==='1',set:v=>localStorage.setItem('a49rm',v?'1':'0')}),
   T({en:'BUTTON SOUNDS',th:'เสียงปุ่ม',d:'เสียงตอนแตะปุ่ม ย้อนกลับ และของที่ล็อกอยู่',def:true,get:()=>!!(A()&&A().st.sfx),set:v=>A()&&A().set('sfx',v)}),
   T({en:'PLAY IN BACKGROUND',th:'เล่นต่อเมื่อสลับแอป',d:'ปิด = หยุดเพลงเมื่อออกไปแอปอื่น แล้วเล่นต่อเมื่อกลับมา',def:false,get:()=>!!(A()&&A().st.bg),set:v=>A()&&A().set('bg',v)}),
   {sub:'PLAYLISTS'},
