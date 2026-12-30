@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 U=next((a for a in sys.argv[1:] if a.startswith('http')),'http://localhost:8798');PIC=sys.argv[sys.argv.index('-p')+1] if '-p' in sys.argv else '';n=bad=0
 def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,'' if ok else str(x)[:700],flush=True)
-SAVE={'v':1,'n':12,'w':7,'k':180,'d':60,'hs':21,'best':{},'ca':{'since':2,'a':31,'t':4380,'dr':1,'sh':1000,'ht':312,'dmg':21000,'best':34},'hist':[{'at':1767000000000,'m':'district','mo':'tdm','r':1,'k':20,'d':6,'a':3,'s':2450,'t':412,'g':'ar|AK-47'},{'at':1766990000000,'m':'yard','mo':'ffa','r':-1,'k':9,'d':14,'a':0,'s':900,'t':300,'g':'smg|MP5'}],'opt':{}}
+SAVE={'v':1,'n':12,'w':7,'k':180,'d':60,'hs':21,'best':{},'ca':{'since':2,'a':31,'t':4380,'dr':1,'sh':1000,'ht':312,'dmg':21000,'best':34},'hist':[{'t':1767000000000,'m':'district','o':'tdm','r':1,'k':20,'d':6,'a':3,'s':2450,'pk':'','du':412,'g':'ar|AK-47'},{'t':1766990000000,'m':'yard','o':'ffa','r':-1,'k':9,'d':14,'a':0,'s':900,'du':300,'g':'smg|MP5'}],'opt':{}}
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def go(w=1280,h=720,touch=False,save=SAVE,stage=False):

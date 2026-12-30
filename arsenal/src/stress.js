@@ -4,8 +4,8 @@ import { seg, curve } from './reload.js';
 const cl = (x, a, b) => Math.max(a, Math.min(b, x)), LOAD = { hg: .8, smg: .75, ar: 1, br: 1.15, mk: 1.1, sg: 1.1, lmg: 1.05, sn: 1.2, ln: 1.6 };
 export const MODES = ['full', 'arms', 'off'];
 export function stress() {
-  const S = { v: 0, r: 0, last: -9, mode: 'full', left: 0, luck: 0, force: null };
-  S.shot = (w, now, ads) => { S.last = now; if (S.mode === 'off') return; S.v = Math.min(1, S.v + .024 * (LOAD[w.cls] || 1) * Math.sqrt(cl(w.feel.rec / 12, .4, 5)) * (ads > .7 ? .9 : 1)); };
+  const S = { v: 0, r: 0, last: -9, mode: 'full', left: 0, luck: 0, force: null, k: 1 }; /* k: how much of it he feels, by his equipment */
+  S.shot = (w, now, ads) => { S.last = now; if (S.mode === 'off') return; S.v = Math.min(1, S.v + .024 * S.k * (LOAD[w.cls] || 1) * Math.sqrt(cl(w.feel.rec / 12, .4, 5)) * (ads > .7 ? .9 : 1)); };
   S.step = (dt, now, moving) => { if (now - S.last > 1.4) S.v = Math.max(0, S.v - dt / (moving ? 13 : 9)); };
   /* small movements of the whole weapon */
   S.pose = (A, now, ads) => { if (S.mode === 'off' || S.v < .02) return; const f = S.v, t = f * f, k = 1 - .45 * ads; A.py += k * (f * .0042 * Math.sin(now * 5.2) + t * .0012 * Math.sin(now * 47)); A.px += k * t * .0012 * Math.sin(now * 41 + 1); A.rx += k * (f * .006 * Math.sin(now * 5.2 + .7) + t * .0032 * Math.sin(now * 53)); A.rz += k * t * .005 * Math.sin(now * 37 + 2); A.ry += k * t * .0025 * Math.sin(now * 44); };

@@ -16,7 +16,7 @@ The player's corner of the main menu (now a button), `Career` under the main ent
 | achievements | `js/core.js` |
 | cosmetics | `cos.js` |
 
-No second progress was made. New in the save `pcmArena`: `ca` (assists, time, shots and hits, damage, draws, best match) and `hist` (last 20 matches), both counted from v2.32 on. The page says from how many matches they come.
+No second progress was made. New in the save `pcmArena`: `ca` (assists, time, shots and hits, damage, draws, best match) and `du` and `g` (length and weapon) in the records of `hist`, counted from v2.32 on. `hist` itself, the last 20 matches, is that of the CAREER tab inside ARENA FPS (v2.3): one list, two readers. The page says from how many matches they come.
 
 ## Online
 None of it is. Everything is kept in this browser and nobody has checked it; the page says "profile kept on this device, not online yet" and "against computer players". There is no list of friends, no online rank, no party and no replay of old matches, so there are no buttons for them. In their place: his own best matches. Whoever adds a server replaces `read()` in `pcm_career.js`.

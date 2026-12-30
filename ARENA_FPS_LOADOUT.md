@@ -13,7 +13,7 @@ The match never pauses for this screen. Gun Game and parkour keep their own weap
 - Main guns by class, secondary guns (pistols, machine pistols, revolvers, launchers), close combat, lethal, tactical, colour of smoke. Rules of the match (forbidden classes, no equipment) and weapon level are respected.
 - Every slot the Gunsmith allows for that gun, at most five parts, and any saved Gunsmith build. Parts that do not fit are not listed.
 - The effect of a part is worked out by fitting it and comparing the numbers of this mode. Parts do not change damage here, and the screen says so.
-- There are no perks or field upgrades in this mode, so none are shown.
+- Perks have their own box under lethal and tactical (docs/ARENA_FPS_SPECIALIST.md). There are no field upgrades in this mode, so none are shown.
 
 ## Own loadouts
 Up to ten, in `pcmArena` → `opt.kits`. Parts are stored by name. Whatever is locked, forbidden or gone is left out and named when a loadout is opened. Gunsmith builds and the Operations loadout are never written.
