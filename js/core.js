@@ -3226,7 +3226,7 @@ function rgFoe(t){const F=F_(t),f=rgFx(F.p),sk=rgSkOf(F.p),hv=hvOf(F.p),tr=trump
    <div class="foe-c">${ch.map((c,k)=>`<button class="fc ${c.c}${RB.foeSel===k?' on':''}${c.used?' used':''}" data-f="${k}">${c.ic} ${esc(c.n)}${c.cd?` <em>⏳${c.cd}</em>`:''}</button>`).join('')}</div>
    ${sel?`<div class="foe-d"><b>${sel.ic} ${esc(sel.n)}</b> <span>${esc(sel.x)}</span><br>${esc(sel.d)}</div>`:'<div class="foe-d dim">แตะท่าเพื่อดูรายละเอียด</div>'}</div>`}
 function rgFoeBind(){arBody.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const k=+b.dataset.f;RB.foeSel=RB.foeSel===k?null:k;RB.mode==='auto'?acDraw():rgDraw()})}
-function rgDraw(){
+function rgDraw(){/* gone: the player left for a menu page while the other side was still thinking (nh.js). The fight stops there and does not draw over what is opened next */if(!RB||RB.gone)return;
   if(RB.mode==='auto')return acDraw();
   const t=RB.turn,F=F_(t),autoMe=RG_AUTO&&RB.mode!=='2p',human=(t===0||RB.mode==='2p')&&(!RB.net||t===RB.net.side),dis=!human||RB.busy||(autoMe&&t===0),sk=rgSkOf(F.p),q=rgFx(F.p).qk,ultOK=F.ult>=rgUltNeed(F);
   const bench=RB.R[t].map((x,k)=>({x,k})).filter(o=>o.k!==RB.idx[t]&&o.x.hp>0);
@@ -3380,7 +3380,7 @@ function rgApply(a,e,label){
   if(e.random){const r=Math.floor(rgR()*4);if(r===0)out.push(rgHitF(a,25));if(r===1){rgHeal(A,20);out.push('ฟื้น 20')}if(r===2){rgAddM(A,40);out.push('Mana +40')}if(r===3){A.st.stun=1;out.push('อารมณ์เสีย มึนตัวเอง')}}
   return out;
 }
-function rgBegin2(){if(RB&&!RB.bdOk){RB.bdOk=1;try{bdayTB()}catch(e){}}if(RB&&RB.mode!=='auto'&&rgRival()){RB.rivN=(RB.rivN||0)+1;if(RB.rivN===1)RB.log.push('⚠️ คู่ปรับเจอกัน! ดาเมจ ×1.5 · สกิลถูกลง 10 Mana · คูลดาวน์ −1')}if((RB.mode==='cpu'||RB.mode==='2p')&&qbEvTick())return;
+function rgBegin2(){if(RB&&RB.gone)return;if(RB&&!RB.bdOk){RB.bdOk=1;try{bdayTB()}catch(e){}}if(RB&&RB.mode!=='auto'&&rgRival()){RB.rivN=(RB.rivN||0)+1;if(RB.rivN===1)RB.log.push('⚠️ คู่ปรับเจอกัน! ดาเมจ ×1.5 · สกิลถูกลง 10 Mana · คูลดาวน์ −1')}if((RB.mode==='cpu'||RB.mode==='2p')&&qbEvTick())return;
   const t=RB.turn,F=F_(t),s=F.st,pa=rgFx(F.p).pa;
   if(F.cdH)F.cdH--;if(F.cdG)F.cdG--;if(s.untouch&&--s.untouch<=0)delete s.untouch;if(s.selfHit&&--s.selfHit<=0)delete s.selfHit;F.cdS=F.cdS.map(x=>x?x-1:0);
   ['shield','invuln','counter'].forEach(k=>delete s[k]);
@@ -3468,7 +3468,7 @@ async function rgCons(j){
   BG.splice(j,1);RB.usedCons=true;RB.msg=`🧪 ${esc(RG_CO[id].n)}: ${esc(msg)}`;RB.log.push(`ใช้ ${RG_CO[id].n}: ${msg}`);rgDraw();
   if(D.hp<=0){RB.busy=true;await sleep(700);rgEnd()}
 }
-function rgEnd(){
+function rgEnd(){if(RB&&RB.gone)return;
   for(const t of [0,1]){const F=F_(t);if(F.hp<=0){
     if(rgHas(F,'lizard')&&!F.lizUsed){F.lizUsed=true;F.hp=Math.round(fMax(F)*.5);RB.log.push(`💓 AED! ${F.p.name} ฟื้นคืนชีพ 50%`);continue}
     if(t===0&&(!RB.mode||RB.mode==='rogue'||RB.mode==='tower')&&rgBag().includes('fairy')){rgBag().splice(rgBag().indexOf('fairy'),1);F.hp=Math.round(fMax(F)*.3);RB.log.push(`🚑 รถพยาบาลมาทัน! ${F.p.name} ฟื้น 30%`);continue}
@@ -3480,7 +3480,7 @@ function rgEnd(){
 }
 function rgNext(){RB.busy=false;RB.turn=1-RB.turn;rgBegin2()}
 async function rgAI(t=1){
-  RB.busy=true;rgDraw();await sleep(850);if(!RB)return;const A=F_(t),D=F_(1-t),sk=rgSkOf(A.p);let a='q';
+  RB.busy=true;rgDraw();await sleep(850);if(!RB||RB.gone)return;const A=F_(t),D=F_(1-t),sk=rgSkOf(A.p);let a='q';
   const bench=RB.R[t].map((x,k)=>({x,k})).filter(o=>o.k!==RB.idx[t]&&o.x.hp>0).sort((p,q)=>q.x.hp/fMax(q.x)-p.x.hp/fMax(p.x));
   const ready=[0,1].filter(k=>!A.cdS[k]&&A.mp>=rgSkCost(A,k));
   if(A.ult>=rgUltNeed(A))a=(!A.trumpUsed&&rgTrumpOK(t,A)&&(A.hp<fMax(A)*.45||rgR()<.3))?'t':'u';

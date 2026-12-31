@@ -804,10 +804,10 @@ function recapHTML(k){const S=SS(),X=S.X,lock=t=>`<p class="rc-l">🔒 ${t}</p>`
   if(q.end)h+=sec('สิ่งที่คุณทิ้งไว้','"'+E(q.line)+'" — แล้วหกโมง คุณกดส่ง: เจอกันที่แถวพรุ่งนี้นะ');else h+=lock('ตอนจบจะเปิดเมื่อทุกโต๊ะตอบว่า มา พร้อมกัน และคุณส่งปากกามาแล้ว 3 ครั้ง');
   return h}
  return ''}
-function recapOpen(){const old=document.getElementById('v27rc');if(old)old.remove();let tab='kd';const ov=document.createElement('div');ov.id='v27rc';ov.className='v27m';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','เรื่องที่ผ่านมา');
+function recapOpen(t0){const old=document.getElementById('v27rc');if(old)old.remove();let tab=typeof t0==='string'?t0:'kd';const ov=document.createElement('div');ov.id='v27rc';ov.className='v27m';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','เรื่องที่ผ่านมา');
  const draw=()=>{ov.innerHTML=`<div class="v27m-in rc"><header><b>📖 เรื่องที่ผ่านมา</b><small>เฉพาะส่วนที่คุณเล่นถึงแล้ว</small><button type="button" data-x aria-label="ปิด">✕</button></header><nav>${[['kd','📜 Kardia'],['hx','👁️ he.exe'],['lt','🧵 ด้ายสุดท้าย'],['q5','🖋 หมึกสุดท้าย']].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${tab===k}">${l}</button>`).join('')}</nav><div class="rc-b">${recapHTML(tab)}</div></div>`};
  draw();document.body.appendChild(ov);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-x]')){ov.remove();return}const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw()}}}
-V27.recap=recapOpen;
+V27.recap=recapOpen;/* read only, for the STORY page (js/storyhub.js) */V27.story={q:()=>storyQ(),recap:k=>recapHTML(k)};
 try{const keep=MENU_GROUPS.story.ids.filter(x=>!x.startsWith('h:')&&!['mRecap','mLastInk','mQ1','mRPG','mHx','mHxS','mP2','mBetaLT'].includes(x));
  MENU_GROUPS.story.ids=['h:📖 เรื่องที่ผ่านมา','mRecap','h:Q1 · คุณมีค่าเท่าไร','mQ1','h:Q2 · คุณอยู่ที่นี่ไหม','mHx','mHxS','mP2','h:Q3 · ใครให้สิทธิ์คุณ','mRPG','h:Q4 · เขาเรียกคุณว่าอะไร','mBetaLT','h:Q5 · คุณทิ้งอะไรไว้','mLastInk'].concat(keep.length?['h:✨ อื่นๆ'].concat(keep):[]);
  MENU_GROUPS.story.d='Q1 → Q5 · ห้าคำถาม ห้าเกม';}catch(e){}
@@ -1415,6 +1415,13 @@ try{PN_LIST.unshift({v:'2.34',d:'31 ธ.ค. 2569',ic:'🗳️',t:'Brawl หน�
  '👥 FIGHTERS: ดูนักสู้และทุกร่าง ค้นหา กรอง ดูวิธีปลดล็อกและ Mastery แล้วเลือกคนลงสนามได้',
  '🎬 หน้าเลือกนักสู้ ชุดปฏิบัติการ และสนาม อ่านง่ายขึ้น หน้า VS บอกเป้าหมายและกฎของสนาม',
  '🔧 แก้แถบเตือนสีแดงที่ขึ้นเองเมื่อออกจากแมตช์เร็ว และสถานะห้องออนไลน์ที่ขึ้นว่ายังไม่เชื่อมต่อทั้งที่ต่ออยู่']})}catch(e){}
+try{PN_LIST.unshift({v:'2.35',d:'31 ธ.ค. 2569',ic:'🗂️',t:'More Games และแฟ้มเนื้อเรื่อง',tag:['ui'],u:'O',l:[
+ '🎲 More Modes เปลี่ยนเป็น More Games: 18 เกมในหน้าเดียว แยก 4 หมวด ค้นหาได้ เห็นสถิติ และกดเล่นต่อจากเซฟได้ทันที',
+ '🗂️ หน้าเนื้อเรื่องใหม่แบบแฟ้มลับ: เล่นต่อเรื่องที่ค้าง เส้นเวลา Q1–Q6 เรื่องที่ผ่านมา มุมมองตัวละคร และบันทึก',
+ '🔒 บท คืน ภารกิจ และฉากจบที่ยังไม่ถึงจะไม่บอกชื่อ',
+ '📼 Q6 บอกตรง ๆ ว่าตอนนี้เล่นได้ 8 จาก 15 ภารกิจ',
+ '💾 ทุกเรื่องและทุกเกมเปิดจากเซฟเดิม',
+ '🔧 แก้การ์ดเทิร์นเบสที่วาดทับหน้าถัดไป เมื่อออกตอนคอมกำลังเล่นตา']})}catch(e){}
  if(typeof MODE_NOTES!=='undefined'&&MODE_NOTES.gen){const P=PN_LIST[0];MODE_NOTES.gen.n='v'+P.v+' · '+P.t.split(' · ')[0];MODE_NOTES.gen.ic=P.ic;MODE_NOTES.gen.v='p'+P.v;MODE_NOTES.gen.l=P.l}}catch(e){}
 
 /* style */

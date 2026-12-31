@@ -64,6 +64,7 @@ const launcher=PCM.launcher={
 
 /* ---------- adapters ---------- */
 const G=n=>{try{return (0,eval)(n)}catch(e){return undefined}};
+/* 8 of the 15 missions can be played in the published build */const Q6_PLAY=8;
 const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++){const k='m'+(i<10?'0':'')+i;if(m[k]&&m[k].done)n++}return n};
 
 /* the first-person arena: REALISM's Quick Match, and the button of the Operations screen */
@@ -127,27 +128,27 @@ engines.register({id:'arenafps',hidden:true,displayName:'ARENA FPS',accent:'#ff8
  actions:[{id:'play',label:'ลงสนาม',sub:'เลือกโหมด · สนาม · ปืน',run:()=>PCM.openArena()}]});
 
 /* CAMPAIGN — Story hub (in-page) and Q6 (separate page, full navigation; progress stays in its own save) */
-engines.register({id:'campaign',displayName:'CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',
+engines.register({id:'campaign',displayName:'STORY · CAMPAIGN',accent:'#cdb98a',art:'img/menu/story.jpg',
  tagline:'Single-player narrative',description:'เนื้อเรื่องของรุ่น 49 เล่นต่อจากเซฟเดิม ทุกบทและทุกฉากจบอยู่ครบ',
  capabilities:['story hub','Q1–Q5','Q6'],
  featured:['Kardia · ด้ายสุดท้าย · หมึกสุดท้าย','เล่นต่อจากเซฟเดิม','Q6 (BETA) · เซฟแยกของตัวเอง'],
  entryPoint:'index.html (story hub) · q6/index.html',
- briefing:[{k:'STORY',v:'Kardia · ด้ายสุดท้าย · หมึกสุดท้าย'},{k:'SAVE',v:'เล่นต่อจากเซฟเดิม'},{k:'Q6',live:()=>q6Progress()+'/15 ภารกิจ · BETA · เซฟแยก'}],
+ briefing:[{k:'STORY',v:'Kardia · ด้ายสุดท้าย · หมึกสุดท้าย'},{k:'SAVE',v:'เล่นต่อจากเซฟเดิม'},{k:'Q6',live:()=>`ผ่าน ${q6Progress()} · เล่นได้ ${Q6_PLAY} จาก 15 ภารกิจ · BETA`}],
  available:()=>window.NH&&NH.story?{ok:true}:{ok:false,reason:'เมนูเนื้อเรื่องยังโหลดไม่เสร็จ'},
- summary:()=>{const n=q6Progress();return{line:n?'Q6 · '+n+'/15 ภารกิจ':''}},
+ summary:()=>{const n=q6Progress();return{line:n?`Q6 · ผ่าน ${n} ภารกิจ`:''}},
  actions:[
-  {id:'story',root:'story',label:'Story',sub:'ทุกเรื่อง · เล่นต่อ',run:()=>{NH.story()}},
-  {id:'q6',navigates:true,label:'Q6',sub:'BETA · เซฟแยก',live:()=>{const n=q6Progress();return n?n+'/15 ภารกิจ · เล่นต่อ':'BETA · เริ่มใหม่'},
+  {id:'story',root:'story',label:'Story',sub:'เล่นต่อ · เส้นเวลา · เรื่องที่ผ่านมา',run:()=>{NH.story()}},
+  {id:'q6',navigates:true,label:'Q6',sub:'BETA · เซฟแยก',live:()=>{const n=q6Progress();return n?`ผ่าน ${n} ภารกิจ · เล่นต่อ`:'BETA · เริ่มใหม่'},
    run:()=>{location.href='q6/index.html';return{navigates:true}}}]});
 
 /* MORE — everything else that is played: card battles, strategy, the BETA modes and the mini games. The old "all modes" page repeated Brawl, Smash, Breach and the patch notes; from here it lists only what has no entry of its own */
-engines.register({id:'more',displayName:'MORE MODES',accent:'#7fa8c9',art:'img/menu/b_turn.jpg',
- tagline:'Cards · strategy · mini games',description:'การ์ดเทิร์นเบส ออนไลน์ Tower Roguelite ผู้บังคับหมู่ ป้อมปราการ และมินิเกมทั้งหมด',
+engines.register({id:'more',displayName:'MORE GAMES',accent:'#e9dcbf',art:'img/menu/b_mini.jpg',
+ tagline:'Cards · strategy · mini games',description:'การ์ดเทิร์นเบส เกมวางแผน มินิเกม และเกมที่กำลังทดลอง รวม 18 เกม',
  capabilities:['card battles','online','strategy','mini games'],featured:['การ์ดเทิร์นเบส · ออนไลน์','Tower · Roguelite · Auto Battle','ผู้บังคับหมู่ 49 · Attack on Thos','มินิเกม 7 เกม'],
  entryPoint:'index.html (in-page)',
- briefing:[{k:'CARDS',v:'Versus Bot · Online · Tower · Roguelite · Auto Battle'},{k:'STRATEGY',v:'ผู้บังคับหมู่ 49 · Attack on Thos'},{k:'MINI',v:'เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm'}],
- available:()=>window.NH&&NH.battle?{ok:true}:{ok:false,reason:'เมนูโหมดอื่นยังโหลดไม่เสร็จ'},
+ briefing:[{k:'CARDS',v:'Versus Bot · Online · Tower · Roguelite · Auto Battle'},{k:'STRATEGY',v:'ผู้บังคับหมู่ 49 · Attack on Thos'},{k:'MINI',v:'เรียงแถว 49 · Candidate Cup · 49-dle · Hell Week · Dorm'},{k:'BETA',v:'ดันเจี้ยน · Lane War'}],
+ available:()=>window.NH&&NH.battle?{ok:true}:{ok:false,reason:'เมนู More Games ยังโหลดไม่เสร็จ'},
  actions:[
-  {id:'modes',root:'battle',label:'การ์ด · กลยุทธ์',sub:'เล่นต่อ · การ์ด · ผู้บังคับหมู่ · ป้อม · BETA',run:()=>{NH.battle('play')}},
+  {id:'modes',root:'battle',label:'More Games',sub:'การ์ด · กลยุทธ์ · มินิเกม · BETA',run:()=>{NH.more?NH.more():NH.battle('play')}},
   {id:'mini',root:'mini',label:'มินิเกม',sub:'จับคู่ 3 · กีฬา · Simulation',run:()=>{NH.mini()}}]});
 })();

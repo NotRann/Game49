@@ -25,8 +25,8 @@ const body=()=>document.getElementById('arBody');
 /* which hub a mode was opened from: 'bh' = Brawl. A mode that ends with menu('') then returns to Brawl and not to the page above it */let BK='';
 function fire(g,id,back){BK=back||'';RAW=1;try{window.menu(g)}finally{RAW=0}const b=document.getElementById(id);if(b){b.click();SET('MENU_G',back!==undefined?back:(ROOT==='story'?'story':''));return true}return false}
 /* open a mode by its button id from anywhere (quest board, reminders) without going through the retired list pages */
-function goId(id){if(id==='mClassic'){window.menu('classic');return true}const MG=G('MENU_GROUPS')||{};const k=Object.keys(MG).find(x=>(MG[x].ids||[]).includes(id));if(!k)return false;return fire(k,id,k==='classic'?(window.BHUB&&BHUB.tab('arcade'),'bh'):k==='mini'?'mini':k==='story'?'story':'')}
-function hubWrap(kind,inner,bgs){if(FROM&&FROM!=='battle')inner=inner.replace('‹ แบทเทิล','‹ เมนูหลัก');const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bgs||bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
+function goId(id){if(id==='mClassic'){window.menu('classic');return true}const MG=G('MENU_GROUPS')||{};const k=Object.keys(MG).find(x=>(MG[x].ids||[]).includes(id));if(!k)return false;return fire(k,id,k==='classic'?(window.BHUB&&BHUB.tab('arcade'),'bh'):k==='mini'?(window.MHUB?'more':'mini'):k==='story'?'story':'')}
+function hubWrap(kind,inner,bgs){try{const r=G('RB');if(r)r.gone=1}catch(e){}if(FROM&&FROM!=='battle')inner=inner.replace('‹ แบทเทิล','‹ เมนูหลัก');const B=body();B.innerHTML=`<div class="nh nh-${kind}" style="${bgs||bg(kind==='battle'?'bgbattle':'bgstory')}"><i class="nh-bg"></i><div class="nh-in">${inner}</div></div>`;B.scrollTop=0;const ar=document.getElementById('arena');ar&&ar.classList.add('nh-on');return B.firstChild}
 const OWNBG={prof:'local',ach:'tourn',med:'quest'};
 const tile=(k,t,en,sub,extra,cls)=>`<button class="nh-t ${cls||''}" data-k="${k}" style="${bg(k==='mission'?'cmd':k==='opx'?'ops':k==='skirm'?'brawl':OWNBG[k]||k)}"><i class="nh-img"></i><span class="nh-tx"><small>${en}</small><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span>${extra||''}<i class="nh-ar">›</i></button>`;
 const P2H=['มีใครบางคนแอบอยู่ในแถบรูปเพื่อน · ลองแตะเขาดู','โน้ตสามแผ่นซ่อนอยู่ในแถบรูปเพื่อน · ตามหาให้ครบ','หน้ากากแขวนอยู่บนรูปเพื่อน · แตะเพื่อคืนทีละใบ','มีโน้ตจากอิทธิพัทธ์ในแถบรูป · อ่านแล้วอยู่นิ่ง ๆ ฟังเสียงเคาะ','เมนูเริ่มเรียงแถว · นับใหม่อีกครั้ง'];
@@ -39,7 +39,7 @@ function p2Launch(a){try{localStorage.setItem('p2Play','1');sessionStorage.setIt
 try{const f0=G('p2Fast');if(typeof f0==='function'){const nf=function(){try{if(localStorage.getItem('p2Play')==='1')return true}catch(e){}return f0.apply(this,arguments)};window.p2Fast=nf;(0,eval)('p2Fast=window.p2Fast')}}catch(e){}
 /* opened from the HQ: only what has no entry of its own there. 'play' = modes, 'mine' = own characters, quests, collections; '' = everything (classic home) */
 const OWN={prof:'profBtn',ach:'achBtn',med:'medBtn'};let PART='',Q1=0;const viaHQ=()=>!!(window.PCM&&PCM.launcher&&PCM.launcher.state!=='idle');
-function battleHub(){BK='';/* Q1 is the game itself: opened from the story page it lists every mode, and back leads to the story page */const q1=Q1;Q1=0;if(!q1&&upFrom())return;const part=viaHQ()&&!q1?PART:'';HUB='battle';ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent=part==='mine'?'📚 ของฉัน':part?'🎲 โหมดอื่น ๆ':'⚔️ แบทเทิล';
+function battleHub(){BK='';/* Q1 is the game itself: opened from the story page it lists every mode, and back leads to the story page */const q1=Q1;Q1=0;if(!q1&&upFrom())return;const part=viaHQ()&&!q1?PART:'';if(part==='play'&&more())return;HUB='battle';ROOT='battle';SET('MENU_G','');const t=document.getElementById('arTitle');if(t)t.textContent=part==='mine'?'📚 ของฉัน':part?'🎲 โหมดอื่น ๆ':'⚔️ แบทเทิล';
  const sv=G('svList')?G('svList')():[],MG=G('MENU_GROUPS')||{},MN=G('MODE_NOTES')||{},mnNew=G('mnNew')||(()=>0);
  const idNew=id=>Object.keys(MN).some(k=>MN[k].id===id&&mnNew(k));
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
@@ -115,7 +115,11 @@ function brawlHub(){if(FROM==='none')return leave();BK='';HUB='brawl';ROOT='batt
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=e=>{const ch=e.target.closest('[data-go]');if(ch){const[g,id]=ch.dataset.go.split('|');fire(g,id,'bh');return}
   const k=b.dataset.k;if(k==='opx'){try{if(window.OPHUB)OPHUB();else window.OPS&&OPS.open()}catch(err){console.warn('ops',err)}return}const m=BRAWL[k];if(m&&!fire(m[0],m[1],'bh'))window.menu('battle')})}
 const CTB={vsbot:['battle','mCpu'],online:['battle','mNet'],tower:['adv','mTower'],rogue:['adv','mRogue'],auto:['adv','mAuto'],local:['battle','m2p']};
-function cardHub(){if(FROM==='none')return leave();BK='';HUB='card';ROOT='battle';SET('MENU_G','ctb');const t=document.getElementById('arTitle');if(t)t.textContent='🃏 Card turn base';
+/* MORE GAMES: js/moregames.js. The card page and the mini game page below are the old ones and stay for when that file is missing or fails. cat: a category to open on; none = as it was left */
+function moreHub(cat){if(FROM==='none')return leave();BK='';const own=FROM==='mini'||!viaHQ();HUB=own?'mini':'battle';ROOT='battle';SET('MENU_G','more');const t=document.getElementById('arTitle');if(t)t.textContent='🎲 More Games';
+ return MHUB.draw({fire,wrap:hubWrap,kind:own?'mini':'battle',body,again:()=>{moreHub();BK='more'},hold:()=>{BK='more';SET('MENU_G','more')}},cat)}
+const more=cat=>{if(!window.MHUB)return false;try{moreHub(cat);return true}catch(e){console.warn('more games',e);return false}};
+function cardHub(){if(FROM==='none')return leave();if(more('cards'))return;BK='';HUB='card';ROOT='battle';SET('MENU_G','ctb');const t=document.getElementById('arTitle');if(t)t.textContent='🃏 Card turn base';
  const sub=(f,d)=>{try{return f()}catch(e){return d}};
  const tw=sub(()=>G('towerBest')(),0),ab=sub(()=>G('acBest')(),0);
  const w=hubWrap('mini',`
@@ -130,7 +134,7 @@ function cardHub(){if(FROM==='none')return leave();BK='';HUB='card';ROOT='battle
   </div></section>`,bg('bgbattle'));
  w.querySelector('[data-act=back]').onclick=()=>battleHub();
  w.querySelectorAll('.nh-t').forEach(b=>b.onclick=()=>{const m=CTB[b.dataset.k];if(m&&!fire(m[0],m[1],'ctb'))window.menu('battle')})}
-function miniHub(){if(FROM==='none')return leave();BK='';HUB='mini';ROOT='battle';SET('MENU_G','mini');const t=document.getElementById('arTitle');if(t)t.textContent='🎮 มินิเกม';
+function miniHub(cat){if(FROM==='none')return leave();if(more(cat))return;BK='';HUB='mini';ROOT='battle';SET('MENU_G','mini');const t=document.getElementById('arTitle');if(t)t.textContent='🎮 มินิเกม';
  const sv=(()=>{try{return G('svList')()}catch(e){return[]}})(),has=k=>sv.some(x=>x[0]===k);
  const rs=k=>has(k)?`<span class="nm-rs" data-sv="${k}">▶ เล่นต่อ</span>`:'';
  const w=hubWrap('mini',`
@@ -158,8 +162,22 @@ function miniHub(){if(FROM==='none')return leave();BK='';HUB='mini';ROOT='battle
   if(r){RAW=1;try{window.menu('mini')}finally{RAW=0}const x=body().querySelector(`[data-sv="${r.dataset.sv}"]`);if(x){x.click();SET('MENU_G','mini')}return}
   const m=MINI[b.dataset.k];if(m)fire(m[0],m[1],'mini')})}
 
+const SD={1:'ห้องเรียนหนึ่งห้อง นักเรียนสี่สิบเก้าคน และเกมที่ไม่มีใครขอให้เล่น',2:'ไฟล์ที่ไม่ควรเปิด และกล้องที่ยังบันทึกอยู่ตอนไม่มีใครดู',3:'อีกด้านของการ์ดใบเดียวกัน ในโลกที่ทุกคนมีป้ายติดตัว',4:'พยานคนสุดท้าย และเรื่องที่ต้องมีคนพูดซ้ำให้ยังเป็นจริง',5:'บทสุดท้ายในห้องเรียน และสิ่งที่ยังเขียนไม่เสร็จ'},P2A=['Act 1 · Borrowed Face','Act 2 · Three Notes','Act 3 · The Storage Room','Act 4 · The Knock','Act 5 · Count Again'];
+/* Q6: 0 = Part I open, 1 = Part I complete with an ending, 2 = Part II complete too (same rule as q6-src/src/core/progress.js) */
+const q6State=()=>{try{const d=JSON.parse(localStorage.getItem('g49_q6')||'{}'),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++)if(m['m'+(i<10?'0':'')+i]&&m['m'+(i<10?'0':'')+i].done)n++;const p1=n===15&&['preserved_record','final_edit','dead_frequency','next_line'].includes(d.ending);return p1&&d.part2&&d.part2.done?2:p1?1:0}catch(e){return 0}};
+let OLDS=0;
+/* STORY: js/storyhub.js draws the page. The buttons of the old story list are kept, hidden, inside it: they open the stories as they always did */
+function storyNew(old){const g=id=>old.querySelector('#'+id),keep=document.createElement('div'),lab=b=>{const s=b.querySelector('span:not(.ic)')||b,sm=s.querySelector('small');return[[...s.childNodes].filter(x=>x!==sm).map(x=>x.textContent).join('').trim(),sm?sm.textContent.trim():'']},map={kardia:'mRPG',lt:'mBetaLT',li:'mLastInk',hexe:'mHx'};
+ const ids=['mRecap','mQ1','mHx','mHxS','mP2B','mRPG','mBetaLT','mLastInk'],rep=[...old.querySelectorAll('[data-hxr]')],all=[...old.querySelectorAll('.mv-g > button,.mv-g > a')],more=all.filter(b=>!ids.includes(b.id)&&!b.dataset.hxr);
+ const p2=(()=>{let s={};try{s=G('p2S')()||{}}catch(e){}let o=false;try{o=!!G('p2Eligible')()}catch(e){}return{act:s.act||0,open:o}})();
+ const press=e=>()=>e.click(),live=!!g('mHx');
+ return SHUB.draw({wrap:hubWrap,body,desc:SD,acts:P2A,live,p2,q6c:q6State(),hx:()=>G('hxProg')().n||0,
+  extra(k){if(k==='hexe'){const L=[];if(p2.open&&p2.act<=5&&g('mHx'))L.push(['Part 1 · 5 คืน','เปิดหน้าแรกของ he.exe',press(g('mHx'))]);if(g('mHxS'))L.push([...lab(g('mHxS')),press(g('mHxS'))]);rep.forEach(b=>L.push([lab(b)[0],'เล่นซ้ำ · '+lab(b)[1],press(b)]));if(g('mP2B'))L.push([...lab(g('mP2B')),press(g('mP2B'))]);return L}return[]},
+  go(k,act){if(k==='q'){if(viaHQ())Q1=1;battleHub();return}if(k==='q6'){location.href='q6/index.html';return}if(k==='hexe'&&act){p2Launch(act);return}const e=g(map[k]);if(e)e.click()},
+  keep(w){old.hidden=true;w.appendChild(old);if(more.length){const d=document.createElement('section');d.className='sx-mo';d.innerHTML='<h2 class="sx-h">เพิ่มเติม</h2>';keep.className='nh-more';more.forEach(b=>keep.appendChild(b));d.appendChild(keep);w.querySelector('.nh-in').appendChild(d)}}})}
 function storyHub(){BK='';if(FROM==='none')FROM='story';HUB='story';ROOT='story';RAW=1;try{orig('story')}finally{RAW=0}SET('MENU_G','story');const t=document.getElementById('arTitle');if(t)t.textContent='📖 เนื้อเรื่อง';
  const B=body(),old=B.querySelector('.ar-wrap');if(!old)return;
+ if(window.SHUB&&!OLDS){try{return storyNew(old)}catch(e){console.warn('story hub',e);OLDS=1;return storyHub()}}
  const heads=[...old.querySelectorAll('.mv-s')];const prog=i=>{const h=heads.find(x=>x.textContent.trim().startsWith('Q'+i));const p=h&&h.querySelector('.sq-p');return p?p.textContent:''};
  const qT=i=>{const h=heads.find(x=>x.textContent.trim().startsWith('Q'+i));if(!h)return'';const c=h.cloneNode(true);c.querySelectorAll('.sq-p').forEach(x=>x.remove());return c.textContent.replace(/^Q\d\s*·\s*/,'').trim()};
  const hx=!!document.getElementById('mHx');
@@ -168,17 +186,17 @@ function storyHub(){BK='';if(FROM==='none')FROM='story';HUB='story';ROOT='story'
  const hxS=document.createElement('div');hxS.className='nh-hxs';const p1=document.createElement('div'),p2=document.createElement('div');p1.className=p2.className='nh-hxg';
  ['mHx','mHxS'].forEach(id=>{const e=document.getElementById(id);if(e)p1.appendChild(e)});old.querySelectorAll('[data-hxr]').forEach(e=>p2.appendChild(e));const pb=document.getElementById('mP2B');if(pb)p2.appendChild(pb);
  if(p1.children.length){hxS.insertAdjacentHTML('beforeend','<p class="nh-hxh">PART 1 · 5 คืน</p>');hxS.appendChild(p1)}{const ps=(()=>{try{return G('p2S')()}catch(e){return{}}})(),el=(()=>{try{return G('p2Eligible')()}catch(e){return false}})(),a=ps.act||0;
-  const T=['Act 1 · Borrowed Face','Act 2 · Three Notes','Act 3 · The Storage Room','Act 4 · The Knock','Act 5 · Count Again'];
+  const T=P2A;
   const box=document.createElement('div');box.className='nh-p2';
   box.innerHTML=!el?'<p class="nh-p2n">🔒 จบ Part 1 ก่อนเพื่อเปิด Part 2</p>':(a<=5?`<button class="ar-btn pri nh-p2go" data-act="${Math.max(1,a)}"><span class="ic">▶️</span><span>เล่นต่อ · ${T[Math.max(1,a)-1]}<small>Part 2 · องก์ ${Math.max(1,a)}/5</small></span></button>`:'')+`<div class="nh-p2l">${T.map((t,i)=>{const n=i+1,ok=a>n,cur=a===n||(!a&&n===1);return `<span class="${ok?'ok':cur?'cur':''}">${ok?'✅':cur?'▶':'🔒'} ${t}</span>`}).join('')}</div>`;
   hxS.insertAdjacentHTML('beforeend','<p class="nh-hxh">PART 2 · องก์ 1–5</p>');hxS.appendChild(box);if(p2.children.length){hxS.insertAdjacentHTML('beforeend','<p class="nh-hxh">PART 2 · เล่นซ้ำ</p>');hxS.appendChild(p2)}
   const go=box.querySelector('.nh-p2go');if(go)go.onclick=()=>p2Launch(+go.dataset.act)}
  const ids=['mRecap','mQ1','mHx','mHxS','mP2','mP2B','mRPG','mBetaLT','mLastInk'];const other=[...old.querySelectorAll('.mv-g > button')].filter(b=>!ids.includes(b.id)&&!b.dataset.hxr);other.forEach(e=>keep.appendChild(e));
  const hidden=document.createElement('div');hidden.hidden=true;['mQ1','mRPG','mBetaLT','mLastInk'].forEach(id=>{const e=document.getElementById(id);if(e)hidden.appendChild(e)});
- const DESC={1:'ห้องเรียนหนึ่งห้อง นักเรียนสี่สิบเก้าคน และเกมที่ไม่มีใครขอให้เล่น',2:'ไฟล์ที่ไม่ควรเปิด และกล้องที่ยังบันทึกอยู่ตอนไม่มีใครดู',3:'อีกด้านของการ์ดใบเดียวกัน ในโลกที่ทุกคนมีป้ายติดตัว',4:'พยานคนสุดท้าย และเรื่องที่ต้องมีคนพูดซ้ำให้ยังเป็นจริง',5:'บทสุดท้ายในห้องเรียน และสิ่งที่ยังเขียนไม่เสร็จ'};
+ const DESC=SD;
  const st=(i,k,t,en,sub)=>tile(k,`<em class="nh-q">Q${i}</em> ${t}`,en,`${esc(DESC[i])}${sub?'<br>'+esc(sub):''}`,'');
  const tr=(lab,h,cls)=>`<div class="nh-tr ${cls||''}"><i class="nh-dot">${lab}</i>${h}</div>`;
- const q6c=(()=>{try{const d=JSON.parse(localStorage.getItem('g49_q6')||'{}'),m=(d.progress&&d.progress.missions)||{};let n=0;for(let i=1;i<=15;i++)if(m['m'+(i<10?'0':'')+i]&&m['m'+(i<10?'0':'')+i].done)n++;const p1=n===15&&['preserved_record','final_edit','dead_frequency','next_line'].includes(d.ending);return p1&&d.part2&&d.part2.done?2:p1?1:0}catch(e){return 0}})();
+ const q6c=q6State();
  const w=hubWrap('story',`<div class="nh-bar"></div>
   <div class="nh-tl">
    <p class="nh-tlh">TIMELINE</p>
@@ -225,11 +243,12 @@ window.menu=function(g){const ar=document.getElementById('arena');ar&&ar.classLi
  const MG_AL=G('MG_AL')||{};const tg=g!==undefined?(MG_AL[g]||g):G('MENU_G');
  const MN=G('MODE_NOTES');if(!tg&&MN&&MN.gen&&MN.gen.major&&G('mnNew')&&G('mnNew')('gen'))return orig.apply(this,arguments);
  if(tg==='story')return storyHub();
- if(tg==='mini'){if(FROM==='none'&&g!==undefined)FROM='mini';return miniHub()}
+ if(tg==='mini'){if(FROM==='none'&&g!==undefined)FROM='mini';return miniHub(g!==undefined?'mini':undefined)}
+ if(tg==='more')return miniHub();
  if(tg==='bh')return brawlHub();
  if(tg==='ctb')return cardHub();
  if(tg==='classic'){const r=orig.apply(this,arguments);const bk=document.getElementById('mBack');if(bk){bk.textContent='‹ Brawl';bk.onclick=()=>{window.BHUB&&BHUB.tab('arcade');brawlHub()}}return r}
- /* a mode opened from Brawl ends: back to the tab it came from */if(!tg&&BK==='bh')return brawlHub();
+ /* a mode opened from Brawl ends: back to the tab it came from */if(!tg&&BK==='bh')return brawlHub();if(!tg&&BK==='more')return miniHub();
  return battleHub()};
 try{menu=window.menu}catch(e){}
 /* exits: ‹ กลับ goes up one level; from a hub it closes */
@@ -241,7 +260,7 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
  e.stopImmediatePropagation();e.preventDefault();try{SET('G',null)}catch(_){}
  if(B.querySelector('#mBack')){ROOT==='story'?storyHub():battleHub();return}
  window.menu()},true);
-window.NH={get from(){return FROM},set from(v){FROM=v||'';const b=document.querySelector('#arBody .nm-back');if(b&&FROM&&FROM!=='battle')b.textContent='‹ เมนูหลัก'},curHub,/* tab: 'battle' unless another is named */brawl:tab=>{window.BHUB&&BHUB.tab(typeof tab==='string'?tab:'battle');if(FROM)FROM='brawl';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();brawlHub()},go:goId,mini:()=>{if(FROM)FROM='mini';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub()},battle:p=>{if(FROM)FROM='battle';PART=typeof p==='string'?p:'';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{if(FROM)FROM='story';G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
+window.NH={get from(){return FROM},set from(v){FROM=v||'';const b=document.querySelector('#arBody .nm-back');if(b&&FROM&&FROM!=='battle')b.textContent='‹ เมนูหลัก'},curHub,/* tab: 'battle' unless another is named */brawl:tab=>{window.BHUB&&BHUB.tab(typeof tab==='string'?tab:'battle');if(FROM)FROM='brawl';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();brawlHub()},go:goId,mini:()=>{if(FROM)FROM='mini';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub('mini')},/* the whole shelf */more:()=>{if(FROM)FROM='battle';PART='play';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();miniHub('')},battle:p=>{if(FROM)FROM='battle';PART=typeof p==='string'?p:'';document.getElementById('arena').hidden&&G('openArena')&&G('openArena')();battleHub()},story:()=>{if(FROM)FROM='story';G('openArena')&&document.getElementById('arena').hidden&&G('openArena')();storyHub()}};
 const s=document.createElement('style');s.textContent=`
 #arena.nh-on .ar-body{padding:0}
 .nh{position:relative;flex:none;align-self:stretch;width:100%;min-height:100%;color:#eef1f4;font-family:"Kanit",system-ui,sans-serif;background:#0b0d10}
