@@ -59,11 +59,8 @@ const DZSQ=p=>{try{if(isDev(p))return '';const s=sqBuild()[p.name];if(!s)return 
 const DZ_LO=p=>{let k;try{k=G('brKit')(p)}catch(e){}if(!k)return '<p class="dz-type">ไม่มีข้อมูลอุปกรณ์</p>';
  const K=window.DZ_KIT||{},tp=K[p.name]||K[p.name.split(' ')[0]]||[],WK=G('BR_WK')||{},C=(G('BR_CLS')||{})[G('brClassOf')(p)]||{},cs=(()=>{try{return nick(p)}catch(e){return p.name}})();
  const D=(f,a)=>{try{return f(a)}catch(e){return ''}},wpD=D(G('brWpD'),k.wp),abD=k.ab.d||D(G('brED'),k.ab.e),ulD=k.ul.d||D(G('brED'),k.ul.e);
- const gen=[`${esc(k.wp.n)} คืออาวุธประจำตัวของ ${esc(cs)} ทำงานแบบ${esc(WK[k.wp.k]||'เฉพาะตัว')} และใช้ได้ตลอดทั้งเกมโดยไม่ต้องรอ ในฐานะ${esc(C.n||'')} หน้าที่หลักของอาวุธนี้คือ${esc(C.d||'สร้างแรงกดดัน')} ให้สอดคล้องกับบทบาทของทีม`,
-  `${esc(k.ab.n)} ใช้ได้ทุก ${k.ab.cd||'?'} วินาที จึงเป็นเครื่องมือที่ต้องเลือกจังหวะมากกว่ากดทันทีที่พร้อม การใช้ทักษะให้ตรงเวลาคือสิ่งที่แยกผู้เล่นทั่วไปออกจากผู้เล่นที่เข้าใจ ${esc(cs)} จริง ๆ`,
-  `${esc(k.ul.n)} คืออัลติเมตที่ต้องชาร์จจากการต่อสู้ ใช้ได้ไม่บ่อยและมักเป็นตัวตัดสินช่วงสำคัญของเกม ผู้เล่นที่เก็บไว้ใช้ในจังหวะที่ถูกต้องจะได้ผลมากกว่าการใช้ทันทีหลายเท่า`];
- const slot=(lab,o,d,g,t)=>{const [u,a]=(t||'').split('|');return `<div class="dz-ld"><div class="dz-lh"><span>${o.ic||'•'}</span><div><small>${lab}</small><b>${esc(o.n)}</b></div></div><div class="dz-ls">${d||''}</div><p>${g}</p>${u?`<p><b>ใช้เมื่อ</b> ${esc(u)}</p>`:''}${a?`<p><b>ระวัง</b> ${esc(a)}</p>`:''}</div>`};
- return `<div class="dz-lc">${esc((C.ic||'')+' '+(C.n||''))} · <b>${esc(k.t||'')}</b>${C.syn?` · โบนัสคลาส ${esc(C.syn[0])} / ${esc(C.syn[1])}`:''}</div>`+slot('อาวุธหลัก',k.wp,wpD,gen[0],tp[0])+slot('ทักษะ · ทุก '+(k.ab.cd||'?')+' วิ',k.ab,abD,gen[1],tp[1])+slot('อัลติเมต',k.ul,ulD,gen[2],tp[2])};
+ const slot=(lab,o,d,t)=>{const [u,a]=(t||'').split('|');/* the description is left out where the two tips say the same */if(u&&d&&d.includes(esc(u))&&(!a||d.includes(esc(a))))d='';return `<div class="dz-ld"><div class="dz-lh"><span>${o.ic||'•'}</span><div><small>${lab}</small><b>${esc(o.n)}</b></div></div>${d?`<div class="dz-ls">${d}</div>`:''}${u?`<p><b>ใช้เมื่อ</b> ${esc(u)}</p>`:''}${a?`<p><b>ระวัง</b> ${esc(a)}</p>`:''}</div>`};
+ return `<div class="dz-lc">${esc((C.ic||'')+' '+(C.n||''))} · <b>${esc(k.t||'')}</b>${C.syn?` · โบนัสคลาส ${esc(C.syn[0])} / ${esc(C.syn[1])}`:''}</div>`+slot('อาวุธหลัก',k.wp,wpD,tp[0])+slot('ทักษะ · ทุก '+(k.ab.cd||'?')+' วิ',k.ab,abD,tp[1])+slot('อัลติเมต',k.ul,ulD,tp[2])};
 const DZA={'LGTV ปาลิน':'ปาลินธน์','ปาลิน X ภูมิพัฒน์':'ปาลินธน์'};
 const dzSeen=()=>{try{return JSON.parse(localStorage.getItem('dzSeen')||'[]')}catch(e){return[]}};
 const vxOf=fn=>{const V=window.DZ_VAR||{},F=G('FAM_OF')||{};return Object.keys(V).filter(k=>{const b=F[k]&&F[k]!==k?F[k].split(' ')[0]:DZA[k]||k.split(/[ ·]/).find(w=>w===fn);return b===fn})};
@@ -75,7 +72,8 @@ const bx=p=>{const V=window.DZ_VAR||{},B=window.DZ_BIO||{},B3=window.DZ_B3||{},f
  return o};
 const mx=p=>{const B3=window.DZ_B3||{},k=B3[p.name]?p.name:p.name.split(' ')[0];return (window.DZ_VAR||{})[p.name]?null:(B3[k]||[])[1]};
 const roster=p=>is48(p)?['PCM48','รุ่นพี่ PCM48 ที่กลับมาช่วยรุ่นน้อง','p48']:p.secret&&baseOf(p)===p.name?['แฟ้มลับ','แฟ้มที่ไม่อยู่ในทะเบียนปกติ','sec']:p.cat==='จ'?['ทุน สธ.','นักเรียนทุนกระทรวงสาธารณสุข','sth']:p.cat==='ญ'?['หญิงแห่ง 49','หนึ่งในหญิงแห่งรุ่น 49','fem']:['ทุน ทบ.','นักเรียนทุนกองทัพบก','army'];
-const classifiedAssessment=p=>{
+/* only #59, Tally and the observer have a sheet of their own; everybody else has his scores and one remark (js/dz_notes.js) */
+const classifiedAssessment=p=>{if(!isDev(p)&&p.name!=='#59'&&p.name!=='Tally')return '';
   const special=isDev(p),is59=p.name==='#59',isTally=p.name==='Tally';
   const [t,l]=idx(p.s||[]),r=roster(p),cl=cls(p),pr=pros(p),w=weak(p),sy=relOf(p,'SYN'),rv=relOf(p,'RIV'),has=!!(p.s&&p.s.length);
   const top=has?ST[t]:'ข้อมูลสมรรถนะยังไม่ครบ',low=has?ST[l]:'รอการประเมินเพิ่มเติม',role=cl.n||r[1];
@@ -89,40 +87,12 @@ const classifiedAssessment=p=>{
     const body='<p class="dz-type">แทลลี่ไม่ได้ถูกบันทึกในฐานะกำลังพลหรือผู้เข้ารับการฝึก แต่ปรากฏอยู่ในบันทึกประกอบการนับรายชื่อและความทรงจำของหน่วย ลักษณะการทำงานคล้ายผู้ดูแลบัญชีที่ไม่ยอมให้ชื่อใดหายไปจากทะเบียน</p><p class="dz-type">ข้อมูลที่ตรวจสอบได้เชื่อมโยงแทลลี่กับสมุดบันทึก รายชื่อทั้ง 49 คน และเหตุการณ์ที่มีชื่อหนึ่งหายไปจากบรรทัดถัดไป บทบาทของแทลลี่จึงไม่ใช่การประเมินกำลังรบ แต่เป็นการรักษาความต่อเนื่องของรายชื่อ</p>'+row('หน้าที่ที่พบ','ผู้ดูแลบัญชีรายชื่อ','สมุดบันทึก · ฉบับส่วนตัว',100)+row('รูปแบบการปฏิบัติ','นับซ้ำเพื่อยืนยันว่าทุกคนยังอยู่','บันทึกต่อเนื่อง',108)+row('ประเด็นที่ต้องติดตาม','รายชื่อที่หายไปจากบรรทัดถัดไป','เหตุการณ์ยังไม่คลี่คลาย',96)+'<p class="dz-intel-code"><b>สถานะ:</b> ผู้ดูแลบันทึก · <b>ข้อกำชับ:</b> อย่าปิดสมุดก่อนตรวจนับครบทุกชื่อ</p>';
     return '<section class="dz-intel anomaly-tally"><div class="dz-classified-stamp">เอกสารลับ<br><small>ห้ามปิดแฟ้ม · ๔๙/๔๙</small></div><div class="dz-intel-top"><b>บันทึกเฝ้าระวัง · แทลลี่</b><span>ระดับสิทธิ์: จำกัดพิเศษ</span></div>'+body+'<div class="dz-intel-warning">บันทึกเตือน: การนับยังไม่สิ้นสุด ตราบใดที่ยังมีชื่อหนึ่งชื่อไม่ถูกเรียก หากสมุดปิดเอง ให้เริ่มนับใหม่ตั้งแต่หน้าแรก</div></section>';
   }
-  const missionMode=h32(p.name+'|operational-assessment')%6;
-  const missionTypes=['การควบคุมพื้นที่และรักษาแนว','การเข้าตรวจสอบพื้นที่เสี่ยง','การสนับสนุนกำลังหลัก','การเฝ้าตรวจและรวบรวมข่าวสาร','การถอนกำลังและคุ้มกันหน่วย','การตอบสนองต่อเหตุฉุกเฉิน'];
-  const missionRisks=['การสื่อสารขาดช่วงระหว่างเปลี่ยนแนว','การเปิดเผยตำแหน่งจากการเคลื่อนที่ซ้ำ','การใช้ทรัพยากรเกินแผนเมื่อสถานการณ์ยืดเยื้อ','การประเมินภัยคุกคามจากข้อมูลไม่ครบ','การประสานงานกับหน่วยข้างเคียงล่าช้า','การตัดสินใจภายใต้แรงกดดันสูง'];
-  const missionOrders=['ยืนยันพิกัดและช่องทางสื่อสารก่อนเริ่มปฏิบัติ','กำหนดจุดรายงานตัวสำรองและเวลาตรวจสอบกำลังพล','รักษาทรัพยากรสำรองสำหรับภารกิจต่อเนื่อง','ห้ามขยายขอบเขตภารกิจโดยไม่มีคำสั่งยืนยัน','จัดผู้รับช่วงหน้าที่ให้ชัดเจนก่อนถอนกำลัง','รายงานความผิดปกติผ่านสายบังคับบัญชาทันที'];
-  const mission=missionTypes[missionMode],risk=missionRisks[(missionMode+h32(p.name+'risk'))%6],order=missionOrders[(missionMode+h32(p.name+'order'))%6];
-  const rows=special?[
+  const rows=[
     ['สถานะการเข้าถึงคลังข้อมูล','ตรวจพบสิทธิ์เรียกดูนอกเหนือรายการปกติ','บันทึกการเข้าถึง: ปิดผนึก'],
     ['ความสมบูรณ์ของหลักฐาน','ลำดับเอกสารบางชุดไม่ต่อเนื่อง','หมายเลขอ้างอิง: ปกปิด'],
-    ['การควบคุมสำเนา','ไม่สามารถยืนยันผู้ถือครองทุกฉบับ','บัญชีผู้รับมอบ: ปกปิด'],
-    ['ข้อยกเว้นด้านคำสั่ง','พบการอนุมัติที่ไม่ปรากฏในสายงานปกติ','ผู้มีอำนาจ: ปกปิด'],
-    ['คำสั่งปฏิบัติ','ระงับการทำสำเนาและการเคลื่อนย้ายเอกสาร','คำสั่งต้นฉบับ: ปิดผนึก']
-  ]:[
-    ['ภารกิจที่ใช้ประเมิน',mission,'บันทึกภารกิจ: จำกัด'],
-    ['ขีดความสามารถเด่น',has?'สมรรถนะสูงสุด: '+top:'ยังไม่มีข้อมูลสมรรถนะครบถ้วน','ผลทดสอบ: บางส่วน'],
-    ['ข้อจำกัดเชิงปฏิบัติการ',has?'สมรรถนะที่ต้องเฝ้าระวัง: '+low:'ต้องเก็บข้อมูลเพิ่มเติม','บันทึกผู้ควบคุม: ปิดผนึก'],
-    ['ความเสี่ยงประจำภารกิจ',risk,'การประเมินความเสี่ยง: จำกัด'],
-    ['คำสั่งสำหรับรอบถัดไป',order,'เผยแพร่เฉพาะผู้บังคับบัญชา']
+    ['การควบคุมสำเนา','ไม่สามารถยืนยันผู้ถือครองทุกฉบับ','บัญชีผู้รับมอบ: ปกปิด']
   ];
-  const intro=special?'เอกสารฉบับนี้เป็นรายงานตรวจสอบความมั่นคงของระบบจัดเก็บหลักฐาน ไม่ใช่การประเมินประวัติบุคคล พบความคลาดเคลื่อนของสิทธิ์เข้าถึงและสายการครอบครองเอกสาร ซึ่งยังไม่สามารถระบุผู้อนุมัติหรือช่วงเวลาที่เริ่มเกิดเหตุได้':'รายงานนี้จัดทำเพื่อประเมินความพร้อมใช้งานในภารกิจ โดยพิจารณาขีดความสามารถ ข้อจำกัด ความเสี่ยง และมาตรการควบคุม ไม่ใช้ข้อความจากประวัติส่วนบุคคลเป็นหลักฐานยืนยันผลการปฏิบัติ';
-  const detail=special?'ให้ถือว่าคลังข้อมูลดังกล่าวเป็นพื้นที่ควบคุมพิเศษ ห้ามแก้ไขต้นฉบับ ห้ามสร้างสำเนาเพิ่มเติม และต้องบันทึกผู้เข้าถึงทุกครั้ง':'ผลประเมินเบื้องต้น: '+(has?'ขีดความสามารถเด่นด้าน'+top+'; จุดที่ต้องติดตามด้าน'+low:'ข้อมูลไม่เพียงพอสำหรับรับรองความพร้อมเต็มรูปแบบ')+' · หน่วยรับผิดชอบ: '+esc(role||r[1])+' · รูปแบบภารกิจที่ใช้เทียบ: '+mission;
-  const html=rows.map((x,i)=>row(x[0],x[1],x[2],special?118:82)).join('');
-  const supplemental=(()=>{
-    const load=(()=>{try{return G('brKit')(p)||{}}catch(e){return {}}})();
-    const weapon=esc(load.wp&&load.wp.n||'อุปกรณ์ประจำตำแหน่ง'),ability=esc(load.ab&&load.ab.n||'ทักษะประจำตำแหน่ง'),ultimate=esc(load.ul&&load.ul.n||'ขีดความสามารถสนับสนุน');
-    const mode=h32(p.name+'|supp-case')%6;
-    const incidents=['รายงานหลังภารกิจระบุว่าการตอบสนองต่อคำสั่งเปลี่ยนไปเมื่อช่องทางหลักขัดข้อง','พบความต่างระหว่างบันทึกการใช้อุปกรณ์กับเวลารายงานผล','การประสานงานระหว่างจุดควบคุมมีช่วงเวลาที่ไม่สามารถยืนยันได้','ผลการฝึกจำลองแสดงข้อจำกัดเมื่อภารกิจยืดเยื้อเกินแผน','พบการตัดสินใจนอกลำดับขั้นที่ต้องตรวจสอบคำสั่งต้นทาง','รายงานผู้ควบคุมระบุว่าต้องทดสอบความพร้อมภายใต้เงื่อนไขกดดันเพิ่มเติม'];
-    const findings=['ยังไม่พบหลักฐานว่าความคลาดเคลื่อนดังกล่าวกระทบความสำเร็จของภารกิจ แต่ต้องตรวจสอบซ้ำ','อุปกรณ์ที่ระบุสอดคล้องกับภารกิจ อย่างไรก็ตามยังขาดบันทึกยืนยันการตรวจสภาพก่อนใช้งาน','ควรแยกผลการทดสอบออกจากผลการปฏิบัติจริงก่อนอนุมัติระดับความพร้อม','ความเสี่ยงหลักอยู่ที่การส่งต่อข้อมูล ไม่ใช่ขีดความสามารถเฉพาะบุคคล','ยังไม่สามารถสรุปสาเหตุได้จนกว่าจะได้รับบันทึกจากผู้ควบคุมครบทุกจุด','ให้คงสถานะพร้อมปฏิบัติแบบมีเงื่อนไข และประเมินซ้ำหลังการฝึกครั้งถัดไป'];
-    const actions=['จัดทำบันทึกหลังภารกิจและเทียบเวลาจากทุกช่องทาง','ตรวจสภาพอุปกรณ์และลงนามรับ-ส่งก่อนเริ่มงาน','ทดสอบแผนสื่อสารสำรองภายใต้สภาวะจำกัด','กำหนดผู้มีอำนาจอนุมัติการเปลี่ยนแผนให้ชัดเจน','เพิ่มผู้สังเกตการณ์อิสระในการฝึกครั้งถัดไป','ระงับการสรุปผลจนกว่าหลักฐานต้นฉบับจะครบถ้วน'];
-    const title=['รายงานประเมินความพร้อม','บันทึกความคลาดเคลื่อน','ผลตรวจสอบการใช้อุปกรณ์','รายงานการประสานงาน','บันทึกการตัดสินใจ','ข้อเสนอแนะหลังการฝึก'];
-    if(special)return '<div class="dz-intel-annex"><div class="dz-intel-top"><b>ภาคผนวกข่าวกรอง — การควบคุมหลักฐาน</b><span>ระดับสิทธิ์: '+redact(86)+'</span></div><p class="dz-type"><b>เรื่อง:</b> ความไม่สอดคล้องของสายการครอบครองเอกสารภาพและทะเบียนจัดเก็บ พบชุดข้อมูลที่ถูกเรียกดูโดยไม่มีรายการเบิกจ่ายตรงกัน และมีเอกสารบางส่วนที่ไม่ปรากฏในดัชนีค้นคืนมาตรฐาน</p><p class="dz-type"><b>ข้อค้นพบ:</b> '+incidents[mode]+' มีร่องรอยการเข้าถึงจากบัญชีที่ไม่สามารถผูกกับคำสั่งมอบหมายได้อย่างสมบูรณ์</p><p class="dz-type"><b>มาตรการควบคุม:</b> แยกต้นฉบับออกจากสำเนา จัดทำค่าอ้างอิงของเอกสารทุกชุด และเก็บบันทึกการเข้าถึงแบบอ่านอย่างเดียว ห้ามลบหรือเขียนทับรายการเดิม</p><p class="dz-type"><b>ข้อประเมิน:</b> ความเสี่ยงอยู่ที่ความสมบูรณ์ของหลักฐานและการกำกับสิทธิ์ ไม่ใช่เนื้อหาของภาพเพียงอย่างเดียว ยังไม่ควรระบุผู้รับผิดชอบจนกว่าจะตรวจสอบสายการอนุมัติครบถ้วน</p><p class="dz-intel-code"><b>คำสั่ง:</b> '+actions[mode]+'<br><b>สถานะ:</b> อยู่ระหว่างตรวจสอบ · ห้ามเผยแพร่ภายนอก</p></div>';
-    return '<div class="dz-intel-annex"><div class="dz-intel-top"><b>ภาคผนวกข่าวกรอง — รายงานหลังภารกิจ</b><span>ระดับสิทธิ์: '+redact(86)+'</span></div><p class="dz-type"><b>ประเภทเอกสาร:</b> '+title[mode]+' · <b>หน่วย:</b> '+esc(r[0])+' · <b>หน้าที่ประเมิน:</b> '+esc(role||r[1])+'</p><p class="dz-type"><b>เหตุที่ต้องทบทวน:</b> '+incidents[mode]+'</p><p class="dz-type"><b>การตรวจเทียบอุปกรณ์:</b> '+weapon+' · <b>ทักษะที่เกี่ยวข้อง:</b> '+ability+' · <b>ขีดความสามารถสนับสนุน:</b> '+ultimate+'. ให้ยืนยันการใช้งานจากบันทึกการฝึกและผู้ควบคุมภารกิจ ไม่ใช้ข้อมูลในแฟ้มประวัติแทนหลักฐาน</p><p class="dz-type"><b>ข้อวิเคราะห์:</b> '+findings[mode]+' จุดที่ต้องติดตามคือ '+esc(w[0]||low)+'.</p><p class="dz-type"><b>ข้อสั่งการ:</b> '+actions[(mode+h32(p.name+'action'))%6]+'</p><p class="dz-intel-code"><b>ผลประเมิน:</b> '+(has?'พร้อมปฏิบัติภายใต้ข้อจำกัดที่ระบุ':'รอข้อมูลยืนยันก่อนรับรองความพร้อม')+'<br><b>การเผยแพร่:</b> เฉพาะผู้บังคับบัญชาและผู้ประเมินที่ได้รับมอบหมาย</p></div>';
-  })();
-  const link=special?'':(sy?'บันทึกคู่หู: '+esc(nick(sy)):(rv?'บันทึกคู่ปรับ: '+esc(nick(rv)):'ความสัมพันธ์: ยังไม่มีข้อมูลยืนยัน'));
-  return '<section class="dz-intel '+(special?'root':'')+'"><div class="dz-intel-top"><b>'+(special?'การประเมินระดับสิทธิ์สูงสุด':'การประเมินลับ')+'</b><span>'+(special?'ระดับสิทธิ์: สูงสุด':'ระดับสิทธิ์: ระดับ ๒ · เฉพาะผู้ได้รับอนุญาต')+'</span></div><p class="dz-type">'+intro+'</p><p class="dz-type">'+esc(detail)+'</p>'+supplemental+(link?'<p class="dz-intel-code">'+link+'</p>':'')+html+(special?'<div class="dz-intel-warning">คำเตือน: การเข้าถึงถูกจำกัดตามคำสั่งระดับสิทธิ์สูงสุด เอกสารบางส่วนยังคงปิดผนึก</div>':'<div class="dz-intel-warning">สถานะการประเมิน: เบื้องต้น · เปิดเผยข้อมูลเพียงบางส่วน · โปรดตรวจสอบกับบันทึกภาคสนาม</div>')+'</section>';
+  return '<section class="dz-intel root"><div class="dz-intel-top"><b>การเข้าถึงคลังโดยผู้ดูแลแฟ้ม</b><span>ระดับสิทธิ์: สูงสุด</span></div><p class="dz-type">ไม่ใช่การประเมินประวัติบุคคล พบความคลาดเคลื่อนของสิทธิ์เข้าถึงและสายการครอบครองเอกสาร ซึ่งยังระบุผู้อนุมัติหรือช่วงเวลาที่เริ่มไม่ได้</p>'+rows.map(x=>row(x[0],x[1],x[2],118)).join('')+'</section>';
 };
 const pron=p=>p.cat==='ญ'?'เธอ':'เขา';
 const self=p=>p&&p.cat==='ญ'?'ฉัน':'ผม';
@@ -136,20 +106,17 @@ const isSpecial=p=>p.secret&&!p.pcm;
 function bio(p){if(isDev(p))return DEVBIO;if(p.betaS)return `${esc(nick(p))} เข้าร่วมทีม Beta รุ่น ${p.beta50?'PCM50':'PCM49'} ในฐานะตัวละครทดลองเล่น ขณะนี้อยู่ในช่วงประเมินผล เพื่อทดสอบความสมดุลของตัวละครและระบบความสัมพันธ์ในเกม`;{const L=window.DZ_LONG||{},t=(window.DZ_VAR||{})[p.name]?null:(L[p.name]||L[p.name.split(' ')[0]]);if(t)return t.map(esc).join('</p><p class="dz-type">')}const[t]=idx(p.s),r=roster(p),c=cls(p),k=kit(p),pr=pros(p),n=nick(p),DL=(window.DZ_LINES||{})[p.name.split(' ')[0]];
  if(isSpecial(p)){const b=baseOf(p)!==p.name?byName(baseOf(p)):null;return `${b?`แฟ้มนี้แนบอยู่ท้ายแฟ้มของ ${esc(nick(b))} — `:''}ไม่มีวันที่เข้าประจำการ ไม่มีเลขทะเบียนที่ตรวจสอบได้ ผู้ที่เคยพบ${pron(p)}ในสนามจำได้เพียงชื่อเรียก “${esc(k||n)}” ${esc(pk(TOP[t],p.name))}`}
  return `${DL?esc(n)+' — '+esc(DL[0])+' '+(p.cat==='ญ'?'เธอ':'เขา'):esc(n)} เข้าประจำการรุ่น ${is48(p)?'48':'49'} ในฐานะ${r[1]}${c.n?` สายงาน${esc(c.n)}`:''} ${esc(pk(TOP[t],p.name))}${k?` ในสนามรู้จักกันในชื่อ “${esc(k)}”`:''}${pr.length&&!DL?` · เพื่อนร่วมรุ่นบันทึกไว้ว่า “${esc(pr.join(' '))}”`:''}`}
-function memo(p){if(isDev(p))return{by:'R.',grader:1,txt:['แฟ้มนี้ไม่มีใครเขียนให้ เลยต้องเขียนเอง','','ถ้าคะแนนของใครดูไม่ยุติธรรม __อย่าโทษคนเขียนเกม__ เขาแค่บันทึกสิ่งที่เห็น']};const[t,l]=idx(p.s),n=nick(p),he=pron(p),pr=pros(p),w=weak(p);
- if(isSpecial(p))return{by:'R.',grader:1,txt:[`แฟ้มนี้ไม่ควรถูกเปิด`,`${esc(n)} __ไม่ได้อยู่ในรายชื่อเดิม__ แต่ทุกครั้งที่ฉันนับใหม่ ชื่อนี้กลับมาอยู่ในบรรทัดเดิมเสมอ`,`${ST[t]}อยู่ในเกณฑ์ที่ __ไม่ควรเป็นไปได้__ สำหรับคนที่ไม่มีวันเกิด`,`ให้เกรดไว้ก่อน แล้วค่อยถามว่าใครเป็นคนเขียน`]};
- let a=relOf(p,'SYN'),kind='syn';if(!a||a.name===p.name){a=relOf(p,'RIV');kind='riv'}
- if(!a||a.name===p.name){const L=(G('PEOPLE')||[]).filter(x=>x.name!==p.name);a=L.length?L[h32(p.name)%L.length]:null;kind='peer'}
- const I=self(a),pro=pr[0]||'';
- const S={syn:[`ถ้าต้องเลือกคู่ขึ้นวอร์ดตอนตีสาม ${I}เลือก${esc(n)} เพราะ${he} __${COMP[t].replace('ผม',I)}__`,`${ST[l]}อาจยังไม่ใช่จุดเด่นของ${he}ก็จริง แต่เวลาทุกอย่างพัง ${he}คือคนที่ __ยังยืนอยู่ข้าง ๆ__`,`${ST[t]}ของ${he}ทำให้งานของทั้งทีมเบาลงครึ่งหนึ่ง`,`อย่าบอก${he}ว่า${I}เขียนแบบนี้`],
-  riv:[`ยอมรับก็ได้ว่า${esc(n)} ${COMP[t].replace('ผม',I)} — แต่ __อย่าเอาไปบอก${he}__`,`เวลาเจอกันในสนาม ${I}รู้ว่าต้องระวัง${ST[t]}ของ${he}`,`ส่วน${ST[l]}... ${I}__เก็บไว้เป็นไพ่ใบสุดท้าย__`,w[0]?`ข้อมูลภาคสนาม: ${esc(w[0])} ${I}จดไว้แล้ว`:`รอบหน้า${I}ไม่แพ้แน่`],
-  peer:[`${I}ไม่ได้สนิทกับ${esc(n)}มาก แต่ทุกคนในรุ่นรู้ว่า${he} __${COMP[t].replace('ผม',I)}__`,`${ST[t]}คือสิ่งที่${I}จะยืมจาก${he}ถ้ายืมได้`,w[0]?`${esc(w[0])} — แต่ใครบ้างล่ะไม่มี`:`${he}ทำให้รุ่นนี้ดูดีขึ้นกว่าที่ควรเป็น`]};
- return{by:a?callOf(a):'—',byP:a,kind,txt:S[kind]}}
-function assess(p){const[t,l]=idx(p.s),c=cls(p),s=p.s||[];const g=i=>`${grade(s[i])} · ${(+s[i]).toFixed(1)}`;
- return `ผลรวม ${grade(p.ov)} (${(+p.ov).toFixed(1)}) จุดแข็งหลักคือ${ST[t]} (${g(t)})${s[l]<s[t]?` จุดที่ต้องพัฒนาคือ${ST[l]} (${g(l)})`:''} แนะนำให้วางใน${DEP[c.n]||'ตำแหน่งที่ใช้จุดแข็งนี้ได้เต็มที่'}`}
+function memo(p){if(isDev(p))return{by:'R.',grader:1,txt:['แฟ้มนี้ไม่มีใครเขียนให้ เลยต้องเขียนเอง','','ถ้าคะแนนของใครดูไม่ยุติธรรม __อย่าโทษคนเขียนเกม__ เขาแค่บันทึกสิ่งที่เห็น']};const[t]=idx(p.s),n=nick(p);
+ /* the note of R. lies only with the three that are not in the list at all */
+ if(['#59','Tally','Grader รัญชน์'].includes(p.name))return{by:'R.',grader:1,txt:[`แฟ้มนี้ไม่ควรถูกเปิด`,`${esc(n)} __ไม่ได้อยู่ในรายชื่อเดิม__ แต่ทุกครั้งที่ฉันนับใหม่ ชื่อนี้กลับมาอยู่ในบรรทัดเดิมเสมอ`,`${ST[t]}อยู่ในเกณฑ์ที่ __ไม่ควรเป็นไปได้__ สำหรับคนที่ไม่มีวันเกิด`,`ให้เกรดไว้ก่อน แล้วค่อยถามว่าใครเป็นคนเขียน`]};
+ const x=mx(p);return{by:'เพื่อนร่วมรุ่น',txt:x?[x]:[]}}
+function assess(p){{const N=(window.DZ_NOTES||{})[p.name.split(' ')[0]];if(N&&!(window.DZ_VAR||{})[p.name]&&baseOf(p)===p.name)return N}const[t,l]=idx(p.s),c=cls(p),s=p.s||[];const g=i=>`${grade(s[i])} · ${(+s[i]).toFixed(1)}`;
+ return `ผลรวม ${grade(p.ov)} (${(+p.ov).toFixed(1)}) จุดแข็งหลักคือ${ST[t]} (${g(t)})${s[l]<s[t]?` จุดที่ต้องพัฒนาคือ${ST[l]} (${g(l)})`:''}`}
 const ink=t=>esc(t).replace(/__(.+?)__/g,'<u>$1</u>');
 /* ── build ── */
-function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade(p.ov),m=memo(p),w=weak(p),pr=pros(p),special=isDev(p)||isSpecial(p),is59=p.name==='#59',isTally=p.name==='Tally';{const x=mx(p);if(x&&!m.grader)m.txt=m.txt.concat(['',x])}
+/* which paper it is, for js/archive_file.js; the heading may stand in English */
+const KDS={'ประจำตัว':'id','ชีวประวัติ':'bio','ผลประเมิน':'eval','อุปกรณ์':'kit','บันทึกภาคสนาม':'field','ร่าง':'forms'};
+function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade(p.ov),m=memo(p),w=weak(p),pr=pros(p),special=isDev(p)||isSpecial(p),is59=p.name==='#59',isTally=p.name==='Tally';
  const type=p.name==='Grader รัญชน์'?'grader':p.name==='Tally'?'tally':is48(p)?'p48':isSpecial(p)?'sec':'std';
  const fileNo=`049-${String((h32(p.name)%900)+100)}`;
  const cmd=(()=>{const t=orig&&orig.querySelector('.cmdb, .rk, [class*=win]');const tx=orig?orig.textContent:'';const mm=/ผู้บังคับบัญชา[^\n]{0,30}?อันดับ\s*\d{1,2}(?!\d)/.exec(tx);return mm?mm[0].replace(/\s+/g,' '):''})();
@@ -167,7 +134,7 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
     <dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}${DZU(p)?` <small class="dz-un">(${DZU(p)})</small>`:''}</dd><dt>ชื่อ</dt><dd>${esc(p.pcm&&p.real?p.real:p.name)}</dd><dt>สังกัด</dt><dd>${r[0]}</dd>
     <dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd>${k?`<dt>ความชำนาญ</dt><dd>${esc(k)}</dd>`:''}<dt>สถานะ</dt><dd>${cmd?esc(cmd):isSpecial(p)?'ไม่ทราบ':'ประจำการ'}</dd></dl></div>${DZSQ(p)}
     <div class="dz-row"><div class="dz-patch dz-${r[2]}"><span>${esc(c.ic||'★')}</span><small>${r[0]}</small></div><div class="dz-dialS"></div><div class="dz-grade"><small>OVERALL</small><b>${esc(g)}</b><span>${(+p.ov).toFixed(1)}</span></div></div>`],
-  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${tallyNote}<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
+  ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p>${tallyNote}${m.txt.length?`<div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}</div></div>`:''}`],
   ['ผลประเมิน',`${classifiedAssessment(p)}<div class="dz-dial"></div><table class="dz-st">${(p.s||[]).map((v,i)=>`<tr><td>${STE[i]}</td><td><u><i style="width:${Math.max(0,Math.min(100,v/5*100))}%"></i></u></td><td class="dz-hg">${esc(grade(v))}</td><td>${(+v).toFixed(1)}</td></tr>`).join('')}</table><p class="dz-type">${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: ${isDev(p)?'—':'R.'}</div>`],
   ['อุปกรณ์',DZ_LO(p)],
   ['บันทึกภาคสนาม',`${pr.length?`<h5>▸ จุดแข็ง</h5><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${w.length?`<h5>▾ ข้อสังเกต</h5><ul class="w">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
@@ -176,116 +143,17 @@ function folder(p,orig){const r=roster(p),c=cls(p),k=kit(p),cs=callOf(p),g=grade
   ...(fam.length?[['ร่าง',`<div class="dz-forms">${fam.map(f=>{const ok=un.includes(f.name);return ok?`<button class="dz-form" data-go="${esc(f.name)}"><img src="${f.img}" alt=""><b>${esc(f.name.replace(/^[^ ]+ /,''))||esc(f.name)}</b><small>${'⭐'.repeat((()=>{try{return V27.stars(f.name)}catch(e){return 0}})())}</small></button>`:`<div class="dz-form lk"><i>?</i><small>ยังไม่ปลดล็อก</small></div>`}).join('')}</div>`]]:[])];
  const draftPaper=papers.find(x=>x[0]==='ร่าง');
  if(p.betaS){papers.splice(0,papers.length,
- ['ประจำตัว',`<div class="dz-id"><div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div>${SQB(p,84,'dz-sqA')}${SQB(p,300,'dz-sqW')}<dl><dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.name)}</dd><dt>รุ่น</dt><dd>${p.beta50?'PCM50':'PCM49'}</dd><dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd><dt>CODE</dt><dd>${esc(DZU(p))}</dd><dt>สถานะ</dt><dd>🧪 BETA · อยู่ระหว่างประเมิน</dd></dl></div>${DZSQ(p)}<p class="dz-type" style="margin-top:14px;opacity:.75">ตัวละคร Beta อยู่ในช่วงประเมินผล · ข้อมูลชีวประวัติและผลประเมินฉบับเต็มจะเพิ่มเติมภายหลัง</p>`],
- ['ชีวประวัติ',`<p class="dz-type">${bio(p)}${bx(p)}</p><div class="dz-memo${m.grader?' r':''}"><i class="dz-clip"></i><p class="dz-hand">${m.txt.map(ink).join('<br>')}</p><div class="dz-sig">— ${esc(m.by)}${m.byP?` <button class="dz-mini sm" data-go="${esc(m.byP.name)}"><img src="${m.byP.img}" alt=""></button>`:''}</div></div>`],
- ['ผลประเมิน',`${classifiedAssessment(p)}<p class="dz-type">ผลประเมินเบื้องต้น · ${esc(assess(p))}</p><div class="dz-sig r">ผู้ประเมิน: R. · ตรวจสอบรุ่นทดลอง</div>`],
+ ['ประจำตัว',`<div class="dz-id"><div class="dz-ph"><i class="dz-clip"></i><img src="${p.img}" alt=""></div>${SQB(p,84,'dz-sqA')}${SQB(p,300,'dz-sqW')}<dl><dt>CALLSIGN</dt><dd class="dz-cs">${esc(cs)}</dd><dt>ชื่อ</dt><dd>${esc(p.name)}</dd><dt>รุ่น</dt><dd>${p.beta50?'PCM50':'PCM49'}</dd><dt>สายงาน</dt><dd>${esc((c.ic||'')+' '+(c.n||'—'))}</dd><dt>CODE</dt><dd>${esc(DZU(p))}</dd><dt>สถานะ</dt><dd>🧪 BETA · อยู่ระหว่างประเมิน</dd></dl></div>${DZSQ(p)}<p class="dz-type" style="margin-top:14px;opacity:.75">BETA · ไม่มีข้อมูล</p>`],
   ['อุปกรณ์',DZ_LO(p)])}
   if(p.betaS&&draftPaper)papers.push(draftPaper);
 
 
- /* Supplemental intelligence papers use a stable per-character roll:
-    the mix varies across the roster, but does not reroll on refresh. */
- const intelRoll=(key)=>h32(p.name+'|'+key)%100;
- const intelGate=(key)=>{try{const g=window.DZ2&&DZ2.gate&&DZ2.gate(key,dz2c);if(g)return g}catch(e){}const n=intelRoll(key);return n<57?{open:true,level:'OPEN / ROUTINE'}:n<82?{open:false,level:'LEVEL II'}:{open:false,level:'LEVEL III'}};
- const lockedPaper=(name,gate,code)=>`<section class="dz-intel sealed"><div class="dz-intel-top"><b>ACCESS DENIED</b><span>CLEARANCE: ${gate.level}</span></div><p class="dz-type">เอกสารนี้มีอยู่ในทะเบียน แต่สิทธิ์ของผู้เปิดแฟ้มปัจจุบันไม่ครอบคลุมข้อมูลชุดนี้</p><div class="dz-intel-row"><div><small>RECORD ${code}</small><b>CONTENT WITHHELD</b></div><span class="dz-redact long"></span><small class="dz-intel-code">AUTHORIZATION REQUIRED · ${gate.level}</small></div><div class="dz-intel-warning">NOTICE: REQUEST ROUTED TO PERSONNEL SECURITY. UNAUTHORIZED COPYING PROHIBITED.</div></section>`;
- const psychGate=intelGate('psych'),relGate=intelGate('relationship'),caseGate=intelGate('casefile');
- const psychText=()=>{
-  if(p.betaS)return '<p class="dz-type"><b>รูปแบบการตัดสินใจ:</b> อยู่ระหว่างเก็บข้อมูลเพื่อประเมินรูปแบบการตัดสินใจและการตอบสนองต่อแรงกดดัน</p><div class="dz-intel-row"><div><small>สถานะข้อมูล</small><b>PROVISIONAL · BETA PERSONNEL</b></div></div><p class="dz-intel-code">ยังไม่มีการรับรองผลวิเคราะห์รายบุคคล</p>';
-  const seed=h32(p.name+'|observer-file'),choose=(arr,key)=>arr[h32(seed+'|'+key)%arr.length];
-  const patterns=[
-   ['เว้นช่วงก่อนตอบ','เมื่อได้รับคำถามที่มีผลต่อผู้อื่น มักเว้นจังหวะก่อนแสดงท่าที','การเงียบอาจเป็นการประมวลผล ไม่ควรตีความว่าเห็นด้วย'],
-   ['ตอบสนองทันที','มักแสดงปฏิกิริยาในระยะแรกอย่างชัดเจน ก่อนปรับท่าทีเมื่อมีข้อมูลเพิ่ม','ควรแยกปฏิกิริยาแรกออกจากข้อสรุปสุดท้าย'],
-   ['ตรวจสอบคนรอบข้าง','ท่าทีเปลี่ยนตามปฏิกิริยาของบุคคลที่อยู่ร่วมเหตุการณ์','การอ่านบรรยากาศอาจมีอิทธิพลต่อการตัดสินใจมากกว่าคำสั่ง'],
-   ['ยึดรายละเอียด','ให้ความสำคัญกับถ้อยคำ ลำดับ และสิ่งที่ขาดหายจากบทสนทนา','รายละเอียดเล็กน้อยอาจมีน้ำหนักต่อการตีความเกินสัดส่วน'],
-   ['รักษาระยะห่าง','มักแยกตัวออกจากศูนย์กลางของเหตุการณ์ก่อนประเมินสถานการณ์','ระยะห่างช่วยให้สังเกตได้ แต่ลดโอกาสรับรู้ข้อมูลโดยตรง']
-  ];
-  const shifts=[
-   ['คำพูด / การกระทำ','คำอธิบายที่ให้ไว้ไม่สอดคล้องกับลำดับการกระทำในบันทึก','ยังไม่มีหลักฐานเพียงพอที่จะสรุปว่าเป็นการปกปิด'],
-   ['ความมั่นใจ / ความลังเล','แสดงความมั่นใจต่อหน้ากลุ่ม แต่มีการทบทวนการตัดสินใจภายหลัง','อาจเป็นการปรับตัวตามบริบท ไม่ใช่ความขัดแย้งถาวร'],
-   ['ความทรงจำ / บันทึก','รายละเอียดที่เจ้าตัวจดจำแตกต่างจากสำเนาบันทึกอีกชุด','ต้องตรวจสอบเวลาและผู้บันทึกก่อนให้น้ำหนัก'],
-   ['การอยู่ร่วม / การถอยห่าง','มีส่วนร่วมในช่วงเริ่มต้น แต่ลดการแสดงตัวเมื่อสถานการณ์ยืดเยื้อ','ยังไม่ทราบว่าเกิดจากความเหนื่อยล้าหรือการเลือกเว้นระยะ'],
-   ['การรับรู้ / การตอบสนอง','รับรู้สัญญาณบางอย่างได้เร็ว แต่ไม่ตอบสนองทันที','ความล่าช้าอาจเป็นการเลือก ไม่ใช่การไม่รับรู้']
-  ];
-  const questions=['เมื่อไม่มีผู้ใดเป็นผู้ตัดสินใจ เจ้าตัวจะเลือกยึดหลักใด?','พฤติกรรมนี้ยังคงเดิมหรือไม่เมื่อไม่มีผู้สังเกตการณ์?','ข้อมูลส่วนใดที่เจ้าตัวเลือกจะไม่กล่าวถึง และเพราะเหตุใด?','การเปลี่ยนท่าทีเกิดจากข้อมูลใหม่หรือจากบุคคลที่เข้ามา?','หากบันทึกสองชุดขัดแย้งกัน เจ้าตัวเชื่อถือแหล่งใดเป็นอันดับแรก?'];
-  const notes=['อย่าใช้ความเงียบแทนคำยืนยัน','บันทึกปฏิกิริยาแรกแยกจากการตัดสินใจสุดท้าย','ตรวจสอบผู้เห็นเหตุการณ์ก่อนสรุปเจตนา','อย่าตีความการไม่ตอบว่าเป็นการปฏิเสธ','เก็บต้นฉบับก่อนเรียบเรียงคำให้การ'];
-  const p1=choose(patterns,'pattern'),p2=choose(shifts,'shift'),question=choose(questions,'question'),note=choose(notes,'note'),id='OBS-'+String(seed%9000+1000);
-  let exception='';
-  if(is59)exception='<div class="dz-psy-file anomaly"><div class="dz-psy-red">SUBJECT ATTRIBUTION: WITHHELD</div><div class="dz-psy-marginalia">ลายมือไม่ใช่หลักฐานยืนยันผู้เขียน</div><div class="dz-psy-transcript"><small>TRANSCRIPT / FRAGMENT 059</small><p>ผู้ให้ข้อมูล: <span class="dz-redact long"></span></p><p>คำตอบ: “<span class="dz-redact"></span>”</p><p>ผู้ถอดความ: <span class="dz-redact"></span></p></div><p class="dz-type">ไม่สามารถผูกคำให้การเข้ากับบุคคลเดียวได้ เอกสารที่ใช้ใบหน้า เสียง หรือลายมือเป็นตัวระบุ ต้องแยกเก็บและห้ามนำมารวมเป็นประวัติของ #59</p><div class="dz-psy-warning">ห้ามสร้างข้อสรุปเชิงบุคลิกภาพจากข้อมูลที่ไม่สามารถยืนยันเจ้าของได้</div></div>';
-  else if(isTally)exception='<div class="dz-psy-file tally"><div class="dz-psy-red">REPEATED MARGIN NOTE</div><div class="dz-psy-count">๑ · ๒ · ๓ · ๔ · ๕ · ๖ · ๗ · ๘ · ๙ · ๑๐</div><div class="dz-psy-transcript"><small>TRANSCRIPT / REPEATED ENTRY</small><p>ผู้สัมภาษณ์: “จำได้ไหมว่าเริ่มนับตั้งแต่เมื่อไร”</p><p>คำตอบ: <span class="dz-redact"></span></p><p>หมายเหตุ: คำถามเดิมปรากฏซ้ำในสำเนาสามชุด</p></div><p class="dz-type">ไม่พบจุดเริ่มต้นที่ยืนยันได้ของลำดับการนับ ทุกฉบับต้องเก็บตามลำดับที่พบ ห้ามลบรายการซ้ำหรือรวมยอดเพื่อให้เอกสารดูสมบูรณ์</p><div class="dz-psy-warning">หากจำนวนเปลี่ยน ให้เก็บทั้งยอดเดิมและยอดใหม่ไว้พร้อมเวลา</div></div>';
-  else if(isDev(p))exception='<div class="dz-psy-file archive"><div class="dz-psy-red">OBSERVER / SUBJECT COLLISION</div><div class="dz-psy-photo-grid"><span>ภาพที่มีผู้ถูกบันทึก</span><b>████████</b><span>ภาพที่มีผู้บันทึก</span><b>NOT LOCATED</b></div><p class="dz-type">บันทึกส่วนใหญ่มีมุมมองจากหลังกล้อง แต่ไม่พบหลักฐานภาพที่ยืนยันตำแหน่งของผู้บันทึกในเหตุการณ์เดียวกัน ความไม่สมบูรณ์นี้อาจเกิดจากหน้าที่ ไม่ใช่เจตนาหลีกเลี่ยงการปรากฏตัว</p><div class="dz-psy-warning">ห้ามใช้ภาพที่ไม่มีผู้บันทึกเป็นหลักฐานว่าเจ้าตัวไม่ได้อยู่ในสถานที่</div></div>';
-  return '<div class="dz-psy-file"><div class="dz-psy-filehead"><div><small>PERSONNEL OBSERVATION / PRIVATE WORKING COPY</small><b>บันทึกพฤติกรรมรายบุคคล</b></div><span>'+id+'</span></div><div class="dz-psy-stamp">NOT A DIAGNOSIS</div>'+
-   '<div class="dz-psy-observation"><small>OBSERVATION 01 / รูปแบบที่พบ</small><b>'+p1[0]+'</b><p>'+p1[1]+'</p><em>ข้อควรระวัง: '+p1[2]+'</em></div>'+
-   '<div class="dz-psy-columns"><div class="dz-psy-slip"><small>OBSERVATION 02 / ความไม่สอดคล้อง</small><b>'+p2[0]+'</b><p>'+p2[1]+'</p><em>'+p2[2]+'</em></div><div class="dz-psy-slip note"><small>ANALYST MARGIN</small><b>“'+note+'”</b><p>บันทึกไว้เป็นข้อสังเกต ไม่ใช่ข้อสรุปเกี่ยวกับเจตนา</p></div></div>'+
-   '<div class="dz-psy-transcript"><small>INTERVIEW LOG / คำถามที่ยังไม่มีข้อยุติ</small><p class="dz-psy-question">'+question+'</p><p>คำตอบในสำเนาที่ตรวจสอบได้: <span class="dz-redact long"></span></p><p>ผู้บันทึก: <span class="dz-redact"></span>　วันที่: <span class="dz-redact"></span></p></div>'+
-   '<div class="dz-psy-timeline"><small>REVIEW SEQUENCE</small><div><i></i><span>พบรูปแบบ</span><i></i><span>ตรวจสอบซ้ำ</span><i></i><span>ยังไม่ยุติ</span></div></div>'+exception+
-   '<div class="dz-psy-warning">ขอบเขตเอกสาร: เป็นบันทึกสังเกตการณ์สมมติภายในโลกของเกม ไม่ใช่การวินิจฉัยทางการแพทย์ ไม่ใช่ผลทดสอบบุคลิกภาพ และไม่ควรใช้แทนคำให้การหรือหลักฐานต้นฉบับ</div></div>';
- };
- const relationshipText=()=>{
-  /* Beta dossiers keep the existing shared provisional relationship sheet. */
-  if(p.betaS)return '<p class="dz-type">เครือข่ายความสัมพันธ์อยู่ระหว่างรวบรวมข้อมูลสำหรับตัวละคร Beta โดยจะยังไม่สรุปความเชื่อมโยงจนกว่าจะยืนยันข้อมูลรุ่นทดลองครบถ้วน</p><div class="dz-intel-row"><div><small>NETWORK STATUS</small><b>PROVISIONAL · BETA GROUP</b></div></div>';
-  const nodes=[],seen=new Set();
-  const add=(other,kind,direction)=>{
-   if(!other||other.name===p.name)return;
-   if(kind==='SYN'){
-    /* A single personnel identity may have several roster variants.
-       Keep one SYN entry when either its canonical character or callsign matches. */
-    const identity=String(baseOf(other)||other.name).trim().toLocaleLowerCase();
-    const callsign=String(callOf(other)||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ');
-    const duplicate=nodes.some(x=>{
-     if(x.kind!=='SYN')return false;
-     const priorIdentity=String(baseOf(x.other)||x.other.name).trim().toLocaleLowerCase();
-     const priorCallsign=String(callOf(x.other)||'').trim().toLocaleLowerCase().replace(/\\s+/g,' ');
-     return identity===priorIdentity||(callsign&&priorCallsign&&callsign===priorCallsign);
-    });
-    if(duplicate)return;
-   }
-   const key=other.name+'|'+kind+'|'+direction;if(seen.has(key))return;seen.add(key);
-   nodes.push({other,kind,direction});
-  };
-  if(sy)add(sy,'SYN','OUT');
-  if(rv)add(rv,'RIV','OUT');
-  RGP().forEach(q=>{if(!q||q.name===p.name)return;const a=relOf(q,'SYN'),b=relOf(q,'RIV');if(a&&a.name===p.name)add(q,'SYN','IN');if(b&&b.name===p.name)add(q,'RIV','IN')});
-  const syn=nodes.filter(x=>x.kind==='SYN'),riv=nodes.filter(x=>x.kind==='RIV');
-  const card=x=>'<button class="dz-net-node '+(x.kind==='SYN'?'syn':'riv')+'" data-go="'+esc(x.other.name)+'"><span class="dz-net-code">'+(x.kind==='SYN'?'SYN':'RIV')+' · '+(x.direction==='OUT'?'OUTBOUND':'INBOUND')+'</span><b>'+esc(callOf(x.other))+'</b><small>'+esc(x.other.name)+'</small><em>'+(x.kind==='SYN'?'ประสานงาน / สนับสนุน':'แข่งขัน / แรงเสียดทาน')+'</em></button>';
-  const center='<div class="dz-net-center"><small>SUBJECT PERSONNEL</small><b>'+esc(cs)+'</b><span>'+esc(p.name)+'</span></div>';
-  const graph='<div class="dz-network"><div class="dz-network-count"><span><b>'+syn.length+'</b> SYN LINKS</span><span><b>'+riv.length+'</b> RIV LINKS</span><span><b>'+nodes.length+'</b> TOTAL RECORDS</span></div>'+center+'<div class="dz-network-groups"><section><h5>＋ COORDINATION / SYN</h5>'+(syn.length?syn.map(card).join(''):'<p class="dz-net-empty">ไม่มีคู่ประสานที่ลงทะเบียน</p>')+'</section><section><h5>× FRICTION / RIV</h5>'+(riv.length?riv.map(card).join(''):'<p class="dz-net-empty">ไม่มีคู่ขัดแย้งที่ลงทะเบียน</p>')+'</section></div></div>';
-  const observations=nodes.map(x=>'<div class="dz-net-analysis '+(x.kind==='SYN'?'syn':'riv')+'"><b>'+esc(callOf(x.other))+'</b><small>'+x.kind+' / '+(x.direction==='OUT'?'ระบุโดยบุคลากรเป้าหมาย':'บุคลากรอื่นระบุเป้าหมาย')+'</small><p>'+(x.kind==='SYN'?'ตรวจสอบการแบ่งหน้าที่และการส่งต่อข้อมูลร่วมกัน ความสัมพันธ์นี้เป็นข้อมูลการประสานงาน ไม่ใช่หลักฐานยืนยันความภักดี':'ตรวจสอบจุดที่อาจเกิดความเห็นต่างและกำหนดขอบเขตอำนาจให้ชัดเจน ความขัดแย้งไม่ใช่หลักฐานการไม่ปฏิบัติตามคำสั่ง')+'</p></div>').join('');
-  const conclusion=nodes.length?'เครือข่ายที่ตรวจพบมี '+syn.length+' รายการประสานงาน และ '+riv.length+' รายการขัดแย้ง ให้ใช้รายชื่อที่แสดงเป็นจุดเริ่มต้นในการตรวจสอบ ไม่ใช่คำสั่งจัดกำลัง':'ไม่พบคู่สัมพันธ์ SYN/RIV ที่ยืนยันได้ในทะเบียนปัจจุบัน จึงไม่สร้างรายชื่อหรือความเชื่อมโยงทดแทน';
-  const specialNote=is59?'<div class="dz-intel-warning">ANOMALY 059: ความเชื่อมโยงที่ปรากฏไม่สามารถใช้ยืนยันตัวตนหรือจำนวนสมาชิกในทะเบียนได้</div>':isTally?'<div class="dz-intel-warning">TALLY EXCEPTION: การบันทึกจำนวนไม่ถือเป็นความสัมพันธ์ระหว่างกำลังพล และไม่เพิ่มชื่อที่ไม่มีในทะเบียน</div>':isDev(p)?'<div class="dz-intel-warning">ARCHIVE EXCEPTION: การเข้าถึงภาพและเอกสารต้องตรวจสอบตามสายการครอบครอง ไม่ถือเป็นความสัมพันธ์ส่วนบุคคล</div>':'';
-  return '<p class="dz-type">แผนผังนี้สร้างจากทะเบียน SYN/RIV ที่เชื่อมโยงกับบุคลากรเป้าหมายโดยตรง รวมทั้งรายการที่บุคลากรอื่นระบุถึงเป้าหมาย แสดงเฉพาะความสัมพันธ์ที่มีข้อมูลลงทะเบียน</p>'+graph+'<h5>NETWORK INTERPRETATION / รายงานรายบุคคล</h5>'+(observations||'<p class="dz-net-empty">ไม่มีรายการเชื่อมโยงให้วิเคราะห์</p>')+'<div class="dz-intel-warning">'+conclusion+'</div>'+specialNote;
- };
- const caseText=()=>{
-  const mode=h32(p.name+'|case-detail')%6;
-  const titles=['บันทึกหลังภารกิจที่ไม่แนบเข้าระบบ','รายการปฏิบัติหน้าที่คลาดเคลื่อน','ข้อยกเว้นในทะเบียนอุปกรณ์','คำให้การผู้สังเกตการณ์','เอกสารอ้างอิงที่ไม่ตรงสารบัญ','ภาคผนวกที่ถูกระงับ'];
-  const leads=['สรุปภารกิจไม่สอดคล้องกับเวลารายงานตัวของกำลังพล','พบรายการปฏิบัติหน้าที่ซ้ำในช่วงเวลาเดียวกัน','ข้อมูลการตรวจรับอุปกรณ์ไม่ตรงกับสำเนาที่ส่งขึ้นหน่วย','คำให้การระบุการเปลี่ยนแผนที่ไม่มีในรายงานหลัก','พบรหัสประจำตัวในภาคผนวกซึ่งไม่ปรากฏในสารบัญกลาง','เอกสารฉบับแก้ไขอ้างถึงคำสั่งที่ยังตรวจสอบต้นทางไม่ได้'];
-  const actions=['เทียบเวลาจากสมุดเวรและบันทึกผู้ควบคุม','ตรวจสอบลายมือชื่อผู้รับ-ส่งกับต้นฉบับ','แยกคำให้การออกจากข้อเท็จจริงที่ยืนยันแล้ว','เรียกคืนสำเนาฉบับก่อนแก้ไขเพื่อเปรียบเทียบ','ตรวจสอบหมายเลขเอกสารกับทะเบียนกลาง','คงสถานะคดีไว้จนกว่าจะมีหลักฐานอิสระ'];
-  const load=(()=>{try{return G('brKit')(p)||{}}catch(e){return {}}})();
-  const weapon=load.wp&&load.wp.n||k||'อุปกรณ์ประจำตำแหน่ง',ability=load.ab&&load.ab.n||'ทักษะประจำตัว';
-  if(is59)return '<div class="dz-intel-row"><div><small>รหัสคดี</small><b>Q2 / STORAGE ROOM — UNCOUNTED</b></div></div><p class="dz-type">บันทึกการตรวจนับหลังเหตุการณ์ในห้องเก็บของไม่สามารถยืนยันได้ว่ามีการแจ้งบุคคลสูญหาย ณ เวลาที่เกิดเหตุ รายชื่อ #59 ปรากฏในสำเนาบางฉบับ แต่ไม่ปรากฏในทะเบียนหลัก</p><p class="dz-type"><b>แนวทางตรวจสอบ:</b> รักษาสำเนาทุกฉบับ ห้ามเติมชื่อหรือลบชื่อย้อนหลัง และเทียบจำนวนรายชื่อกับคำให้การโดยไม่สรุปว่ารหัสนี้เป็นบุคคลหรือสิ่งผิดปกติ</p><div class="dz-intel-warning">สถานะคดี: เปิดค้าง · ห้ามปิดยอดด้วยการตัดรายการที่ไม่สามารถอธิบายได้</div>';
-  if(isTally)return '<div class="dz-intel-row"><div><small>รหัสคดี</small><b>Q3 / SHEET 0001 — FIRST MARK</b></div></div><p class="dz-type">พบการอ้างอิงถึงการนับรายชื่อก่อนเริ่มใช้ทะเบียนประเมินอย่างเป็นทางการ สมุดบันทึกที่เกี่ยวข้องมีร่องรอยการตรวจนับซ้ำ แต่ไม่พบผู้รับรองฉบับแรก</p><p class="dz-type"><b>แนวทางตรวจสอบ:</b> เก็บต้นฉบับตามลำดับหน้า ห้ามเขียนทับรอยเดิม และตรวจสอบความต่อเนื่องของรายชื่อก่อนสรุปยอด</p><div class="dz-intel-warning">สถานะคดี: เก็บรักษาหลักฐาน · การนับจะถือว่าสิ้นสุดเมื่อยืนยันครบทุกชื่อเท่านั้น</div>';
-  if(special)return '<div class="dz-intel-row"><div><small>รหัสคดี</small><b>ARCHIVE / CHAIN-OF-CUSTODY EXCEPTION</b></div></div><p class="dz-type">พบเอกสารภาพและรายการเข้าถึงคลังที่ไม่สามารถจับคู่กับใบเบิกหรือผู้รับมอบได้ครบถ้วน ข้อมูลต้นฉบับบางส่วนไม่ปรากฏในดัชนีค้นคืนมาตรฐาน</p><p class="dz-type"><b>แนวทางตรวจสอบ:</b> แยกต้นฉบับออกจากสำเนา สร้างบัญชีค่าอ้างอิง และตรวจสอบผู้เข้าถึงตามลำดับเวลา ห้ามระบุผู้รับผิดชอบก่อนตรวจสอบสายอนุมัติครบถ้วน</p><div class="dz-intel-warning">สถานะคดี: จำกัดสิทธิ์ · ห้ามทำสำเนาหรือแก้ไขต้นฉบับ</div>';
-  const story=['พบรายการตรวจนับที่ไม่ตรงกับทะเบียนประจำวัน ต้องยืนยันจำนวนจากผู้ควบคุมอีกครั้ง','รายงานเหตุการณ์มีการอ้างถึงบุคคลที่ไม่มีชื่อในบัญชีฉบับส่งมอบ','มีบันทึกการเปลี่ยนแปลงเกรดซึ่งไม่พบผู้อนุมัติในสายบังคับบัญชา','พบร่องรอยการเรียกใช้ callsign ที่ไม่ตรงกับชื่อในทะเบียนฟื้นฟู','มีคำให้การว่าบุคคลดังกล่าวยังอยู่ในพื้นที่ แม้รายงานหลักระบุว่าถอนกำลังแล้ว','พบข้อมูลการส่งต่อหน้าที่ที่ไม่ระบุผู้รับช่วงอย่างชัดเจน'];
-  return '<div class="dz-intel-row"><div><small>CASE DESIGNATION</small><b>'+esc(titles[mode])+'</b></div></div><p class="dz-type"><b>ประเด็นตรวจสอบ:</b> '+story[(mode+h32(p.name+'|story-lead'))%story.length]+'</p><p class="dz-type">'+esc(leads[mode])+'. รายการอ้างอิงที่ต้องตรวจเทียบ: <b>'+esc(weapon)+'</b> และ <b>'+esc(ability)+'</b> โดยยังไม่ถือเป็นหลักฐานว่ามีการกระทำผิดหรือความบกพร่อง</p><div class="dz-intel-row"><div><small>แนวทางดำเนินการ</small><b>'+esc(actions[(mode+h32(p.name+'|next-action'))%actions.length])+'</b></div></div><div class="dz-intel-warning">สถานะคดี: เปิดตรวจสอบ · บันทึกสมมติภายในจักรวาลเกม · ยังไม่มีการระบุผู้รับผิด</div>';
- };
- const addIntel=(label,key,gate,code,body)=>{
-  let content='';
-  if(gate.open){
-   try{content=body()}catch(err){
-    console.warn('[Game49 dossier] supplemental page failed:',label,p.name,err);
-    content='<div class="dz-intel-warning">เอกสารฉบับนี้ไม่สามารถแสดงผลได้ในขณะนี้ · แฟ้มบุคลากรหลักยังใช้งานได้ · กรุณาตรวจสอบบันทึกข้อผิดพลาด</div>';
-   }
-  }
-  papers.push([label,gate.open?`<section class="dz-intel"><div class="dz-intel-top"><b>${code}</b><span>CLEARANCE: ${gate.level}</span></div>${content}</section>`:lockedPaper(label,gate,code)]);
- };
- addIntel('แฟ้มคดีค้าง', 'case',caseGate,'UNRESOLVED CASE FILE',caseText);
- addIntel('ข่าวกรองความสัมพันธ์','relationship',relGate,'RELATIONSHIP INTELLIGENCE',relationshipText);
- addIntel('ประวัติทางจิตวิทยา','psych',psychGate,'PSYCHOLOGICAL PROFILE',psychText);
   const draftIndex=papers.findIndex(([label])=>label==='ร่าง');
   if(draftIndex>=0){const [draft]=papers.splice(draftIndex,1);papers.push(draft)}
 
  const el=document.createElement('section');el.className='dz dz-t-'+type;el.setAttribute('aria-label','แฟ้มของ '+(p.pcm&&p.real?p.real:p.name));
  el.innerHTML=`<div class="dz-fold"><div class="dz-tab">${esc(cs)}</div><div class="dz-back"></div>
-  <div class="dz-stack">${papers.map(([t,h],i)=>`<article class="dz-p" data-i="${i}" ${i?'':'data-on'}><div class="dz-h"><span>${t}</span><small>แฟ้ม ${fileNo} · ${i+1}/${papers.length}</small></div>${h}</article>`).join('')}</div>
+  <div class="dz-stack">${papers.map(([t,h],i)=>`<article class="dz-p" data-i="${i}" data-kd="${KDS[t]||''}" ${i?'':'data-on'}><div class="dz-h"><span>${t}</span><small>แฟ้ม ${fileNo} · ${i+1}/${papers.length}</small></div>${h}</article>`).join('')}</div>
   <nav class="dz-tabs">${papers.map(([t],i)=>`<button data-p="${i}" class="${i?'':'on'}">${t}</button>`).join('')}</nav>
   <div class="dz-cover"><b>ลับ</b><small>${p.betaS?(p.beta50?'PCM50':'PCM49'):is48(p)?'PCM48':(p.cat==='50m'||p.cat==='50f')?'PCM50':'PCM49'} · ${esc(cs)}</small><span class="dz-stamp">CLASSIFIED</span></div></div>
   <div class="dz-acts"><button data-a="foil">✨ ฟอยล์</button><button data-a="cmp">🆚 เทียบ</button><button data-a="duel">⚔️ ท้าดวล</button><button data-a="fav">☆ ปักหมุด</button><button data-a="hide">ซ่อน</button></div>`;
@@ -312,7 +180,11 @@ function wire(el,p){const go=i=>{el.querySelectorAll('.dz-p').forEach(x=>x.toggl
  syncFav(el)}
 function syncFav(el){const f=document.getElementById('favBtn');const b=el.querySelector('[data-a=fav]');if(f&&b)b.textContent=f.getAttribute('aria-pressed')==='true'?'★ ปักแล้ว':'☆ ปักหมุด'}
 function stamp(b){b.classList.remove('thud');void b.offsetWidth;b.classList.add('thud')}
-let AC=null;function snd(){try{if(document.body.classList.contains('perf'))return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.08,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*.25;n.buffer=b;const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=1800;n.connect(f);f.connect(AC.destination);n.start()}catch(e){}}
+/* the sounds of paper. They follow the button sounds of the game (audio.js: on, off, volume) and a switch of their own on the first page of the archive */
+let AC=null;const sndOn=()=>{try{return localStorage.getItem('pcmDzSnd')!=='0'}catch(e){return true}};
+const SN={page:[.09,1800,'highpass',.16,3],folder:[.22,900,'bandpass',.3,1.6],stamp:[.12,320,'lowpass',.7,4],lock:[.05,2600,'bandpass',.28,5]};
+function snd(k){try{const A=window.A49;if(!A||!A.ok||!sndOn()||document.body.classList.contains('perf'))return false;const c=SN[k]||SN.page,v=A.st.sv;if(!(v>0))return false;AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ const n=AC.createBufferSource(),b=AC.createBuffer(1,Math.ceil(AC.sampleRate*c[0]),AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,c[4]);n.buffer=b;const f=AC.createBiquadFilter(),g=AC.createGain();f.type=c[2];f.frequency.value=c[1];g.gain.value=c[3]*v;n.connect(f);f.connect(g);g.connect(AC.destination);n.start();return true}catch(e){return false}}
 /* ── hook into the single view ── */
 const _show=window.show||G('show');if(typeof _show!=='function'){console.error('[Game49 dossier] show() was unavailable when dossier.js initialized; folder hook skipped');return;}
 /* js/archive.js says when a folder is wanted. While the page is still loading nobody asks for one; if that file is missing, the folder shows as before (see 'load' below) */
@@ -335,7 +207,9 @@ const ns=function(i){const y0=window.scrollY,stH=(document.getElementById('stage
  lastName=p.name;try{wire(el,p)}catch(wireErr){console.error('[Game49 dossier] folder interaction wiring failed:',p&&p.name,wireErr)}document.body.classList.add('dz-on')}catch(err){console.warn('dossier',err)}return r};
 try{window.show=ns;show=ns}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#favBtn')){const el=document.querySelector('#stage .dz');el&&setTimeout(()=>syncFav(el),30)}},true);
-window.DZ={off:v=>{try{localStorage.setItem('dzOff',v?'1':'0')}catch(e){}location.reload()}};try{DZ.call=callOf;DZ.unit=DZU;DZ.nick=nick;DZ.cls=cls;DZ.kit=kit;DZ.group=roster;DZ.dev=isDev;DZ.no=p=>`049-${String((h32(p.name)%900)+100)}`;
+window.DZ={off:v=>{try{localStorage.setItem('dzOff',v?'1':'0')}catch(e){}location.reload()}};try{DZ.call=callOf;DZ.unit=DZU;DZ.nick=nick;DZ.cls=cls;DZ.kit=kit;DZ.group=roster;DZ.dev=isDev;DZ.snd=snd;DZ.sndOn=sndOn;
+ /* the paragraphs of a biography as plain text, for the count of its sealed lines (DZ2.needs) */
+ DZ.paras=p=>{const o=document.createElement('template');o.innerHTML=`<p class="dz-type">${bio(p)}${bx(p)}</p>`;return[...o.content.children].filter(n=>n.matches('p.dz-type')&&n.style.display!=='none').map(n=>n.textContent)};DZ.no=p=>`049-${String((h32(p.name)%900)+100)}`;
  /* what a clearance is counted from: the same figures folder() hands to DZ2.gate. Wm: all wins, read once for many people */
  DZ.ctx=(p,Wm)=>{let W=Wm;if(!W)try{W=G('brWins')()||{}}catch(e){W={}}let st=0;try{st=V27.stars(p.name)}catch(e){}return{p,W:W[p.name]||0,Wm:W,st,rv:relOf(p,'RIV'),sy:relOf(p,'SYN'),q5:LSj('g49_q5',{}).end,special:!!(isDev(p)||isSpecial(p)||p.name==='#59'||p.name==='Tally')}};DZ.sq=p=>{try{return sqBuild()[p.name]||null}catch(e){return null}}}catch(e){};
 /* fonts + styles */

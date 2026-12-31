@@ -24,7 +24,7 @@ function openCareer(){const go9=G('profLoad');if(!window.PROF&&go9)return go9(op
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
  {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
- {k:'operators',n:'DOSSIER',th:'คลังข่าวกรอง',d:'แฟ้มเพื่อนรุ่น 49 · SYN-RIV · หน่วย · เอกสารลับ · หลักฐาน',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
+ {k:'operators',n:'DOSSIER',th:'คลังข่าวกรอง',d:'แฟ้มเพื่อนรุ่น 49 · SYN-RIV · หน่วย · เหตุการณ์ · เอกสาร · หลักฐาน',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
  {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ดูอาวุธทุกชิ้นแบบ 3D หมุนได้รอบตัว · ค่าพลัง · จัดชุดอาวุธ',ok:()=>!!(window.OPX_DATA&&OPX_DATA.WP),run:()=>PCM.launcher.handoff('arsenal','ARSENAL',()=>openArsenal())},
  {k:'progress',n:'PROGRESSION',th:'พาส · ภารกิจ',d:'เส้นทางรางวัลของซีซัน · ภารกิจรายวันและรายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
  {k:'settings',n:'SETTINGS',th:'ตั้งค่า',d:'เสียง · ประสิทธิภาพ · การควบคุม · เซฟ · แพตช์โน้ต',ok:()=>!!(window.G49S&&G49S.open),run:()=>PCM.launcher.handoff('settings','SETTINGS',()=>G49S.open())}];
