@@ -2,3 +2,7 @@ frontend/tests/out_fp.json
 frontend/tests/out_inspect.json
 frontend/tests/out_mech.json
 __pycache__/
+online/dev/node_modules
+online/dev/package-lock.json
+online/dev/*.log
+online/dev/.env

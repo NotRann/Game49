@@ -1,0 +1,140 @@
+{
+ "rules": {
+  "pcm": {
+   "meta": {
+    ".read": true
+   },
+   "identity": {
+    "$uid": {
+     ".read": "auth != null && auth.uid === $uid",
+     ".write": "auth != null && auth.uid === $uid && auth.token.email != null && (!data.exists() || (!newData.exists() && root.child('pcm/players/'+data.val()+'/status').val() === 'active' && !newData.parent().parent().child('players/'+data.val()).exists()))",
+     ".validate": "newData.isString() && newData.val().matches(/^p[a-z0-9]{20}$/) && newData.parent().parent().child('players/'+newData.val()+'/uid').val() === $uid"
+    }
+   },
+   "players": {
+    "$pid": {
+     ".read": "auth != null && data.child('uid').val() === auth.uid",
+     ".write": "auth != null && auth.token.email != null && ((!data.exists() && newData.child('uid').val() === auth.uid && !root.child('pcm/identity/'+auth.uid).exists()) || (data.child('uid').val() === auth.uid && data.child('status').val() === 'active' && !newData.exists() && !newData.parent().parent().child('identity/'+auth.uid).exists() && !newData.parent().parent().child('names/'+data.child('handle').val()).exists()))",
+     ".validate": "newData.hasChildren(['uid','handle','created','status','schema']) && newData.parent().parent().child('identity/'+auth.uid).val() === $pid && newData.parent().parent().child('names/'+newData.child('handle').val()).val() === $pid && newData.parent().parent().child('public/'+$pid).exists()",
+     "uid": {
+      ".validate": "newData.val() === auth.uid"
+     },
+     "handle": {
+      ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9_]{3,16}$/)"
+     },
+     "created": {
+      ".validate": "newData.val() === now"
+     },
+     "status": {
+      ".validate": "newData.val() === 'active'"
+     },
+     "schema": {
+      ".validate": "newData.val() === 1"
+     },
+     "$other": {
+      ".validate": false
+     }
+    }
+   },
+   "names": {
+    "$h": {
+     ".read": "auth != null",
+     ".write": "auth != null && auth.token.email != null && ((!data.exists() && newData.exists()) || (!newData.exists() && root.child('pcm/players/'+data.val()+'/uid').val() === auth.uid && root.child('pcm/players/'+data.val()+'/status').val() === 'active' && !newData.parent().parent().child('players/'+data.val()).exists()))",
+     ".validate": "newData.isString() && $h.matches(/^[a-z0-9_]{3,16}$/) && !$h.matches(/^(admin|administrator|moderator|pcm|pcmgame|system|support|official|bot|null|undefined)$/) && newData.parent().parent().child('players/'+newData.val()+'/uid').val() === auth.uid && newData.parent().parent().child('players/'+newData.val()+'/handle').val() === $h"
+    }
+   },
+   "public": {
+    "$pid": {
+     ".read": "auth != null",
+     ".write": "(auth != null && auth.token.email != null && !root.child('pcm/players/'+$pid).exists() && newData.parent().parent().child('players/'+$pid+'/uid').val() === auth.uid) || (auth != null && auth.token.email != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid && root.child('pcm/players/'+$pid+'/status').val() === 'active' && (newData.exists() || !newData.parent().parent().child('players/'+$pid).exists()))",
+     ".validate": "newData.hasChildren(['name','handle','since','changed'])",
+     "name": {
+      ".validate": "newData.isString() && newData.val().matches(/^[^<>\"\\/\\\\@]{2,20}$/)"
+     },
+     "handle": {
+      ".validate": "newData.val() === newData.parent().parent().parent().child('players/'+$pid+'/handle').val()"
+     },
+     "since": {
+      ".validate": "newData.val() === newData.parent().parent().parent().child('players/'+$pid+'/created').val()"
+     },
+     "changed": {
+      ".validate": "newData.val() === now && (!data.exists() || now - data.val() > 30000)"
+     },
+     "$other": {
+      ".validate": false
+     }
+    }
+   },
+   "savemeta": {
+    "$pid": {
+     ".read": "auth != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid",
+     "$dom": {
+      ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid && root.child('pcm/players/'+$pid+'/status').val() === 'active' && (newData.exists() || !newData.parent().parent().parent().child('players/'+$pid).exists())",
+      ".validate": "$dom.matches(/^(fps|brawl|story|more|shared)$/) && newData.hasChildren(['rev','at','dev','hash','size']) && newData.parent().parent().parent().child('savedata/'+$pid+'/'+$dom).isString()",
+      "rev": {
+       ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1)"
+      },
+      "at": {
+       ".validate": "newData.val() === now && (!data.exists() || now - data.val() > 10000)"
+      },
+      "dev": {
+       ".validate": "newData.isString() && newData.val().length <= 40"
+      },
+      "hash": {
+       ".validate": "newData.isString() && newData.val().length <= 40"
+      },
+      "size": {
+       ".validate": "newData.val() === newData.parent().parent().parent().parent().child('savedata/'+$pid+'/'+$dom).val().length"
+      },
+      "sum": {
+       ".validate": "newData.isString() && newData.val().length <= 200"
+      },
+      "$other": {
+       ".validate": false
+      }
+     }
+    }
+   },
+   "savedata": {
+    "$pid": {
+     ".read": "auth != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid",
+     "$dom": {
+      ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid && root.child('pcm/players/'+$pid+'/status').val() === 'active' && (newData.exists() || !newData.parent().parent().parent().child('players/'+$pid).exists())",
+      ".validate": "$dom.matches(/^(fps|brawl|story|more|shared)$/) && newData.isString() && newData.val().length <= 1500000 && newData.parent().parent().parent().child('savemeta/'+$pid+'/'+$dom+'/at').val() === now"
+     }
+    }
+   },
+   "backups": {
+    "$pid": {
+     ".read": "auth != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid",
+     "$dom": {
+      ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid && root.child('pcm/players/'+$pid+'/status').val() === 'active' && (newData.exists() || !newData.parent().parent().parent().child('players/'+$pid).exists())",
+      ".validate": "newData.hasChildren(['rev','at','data'])",
+      "rev": {
+       ".validate": "newData.val() === root.child('pcm/savemeta/'+$pid+'/'+$dom+'/rev').val()"
+      },
+      "at": {
+       ".validate": "newData.val() === root.child('pcm/savemeta/'+$pid+'/'+$dom+'/at').val()"
+      },
+      "data": {
+       ".validate": "newData.val() === root.child('pcm/savedata/'+$pid+'/'+$dom).val()"
+      },
+      "$other": {
+       ".validate": false
+      }
+     }
+    }
+   },
+   "stats": {
+    "$pid": {
+     ".read": "auth != null"
+    }
+   },
+   "grants": {
+    "$pid": {
+     ".read": "auth != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid"
+    }
+   }
+  }
+ }
+}

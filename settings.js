@@ -139,6 +139,7 @@ function act(a){
  if(a==='close'){close();return}
  if(a==='player'){close();setTimeout(()=>A()&&A().open(),60);return}
  if(a==='reset'){rowsOf().forEach(r=>{if(r.def!==undefined&&r.set)r.set(r.def)});tick();draw();return}
+ if(a==='online'){close();PCM_ONLINE.open();return}
  if(a==='pn'){close();try{G('openArena')();G('patchNotes')()}catch(e){}return}
  if(a==='inst'){modal('ติดตั้งเป็นแอป','<p><b>iPhone</b> · เปิดใน Safari → แชร์ → เพิ่มไปยังหน้าจอโฮม</p><p><b>Android</b> · Chrome → ⋮ → ติดตั้งแอป</p><p><b>PC</b> · Chrome / Edge → ไอคอนติดตั้งท้ายแถบที่อยู่</p>');return}
  if(a==='exp'){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}
@@ -156,7 +157,10 @@ function act(a){
 function modal(t,h,fn){const m=document.createElement('div');m.className='gs-mo';m.innerHTML=`<div class="gs-mi" role="dialog" aria-label="${esc(t)}"><div class="gs-mh"><b>${esc(t)}</b><button aria-label="ปิด" data-m="x">✕</button></div>${h}</div>`;el.appendChild(m);
  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-m=x]'))m.remove()});fn&&fn(m);const f=m.querySelector('textarea,input');f&&f.focus()}
 
-function open(c){if(el){close()}
+/* the online account: a row of its own while the service is switched on (online/account.js), asked each time the settings are opened */
+const ONL={type:'act',en:'ONLINE ACCOUNT',th:'บัญชีผู้เล่น',d:'เข้าสู่ระบบ สำรองเซฟออนไลน์ และเล่นต่อจากอีกเครื่อง',act:'online'};
+function online(){const R=CATS.find(x=>x.k==='acct').rows,i=R.indexOf(ONL);let on=false;try{const s=PCM_ONLINE.state().st;on=s!=='closed'&&s!=='loading'}catch(e){}if(on&&i<0)R.unshift(ONL);else if(!on&&i>=0)R.splice(i,1)}
+function open(c){if(el){close()}online();
  el=document.createElement('div');el.id='g49set';el.setAttribute('role','dialog');el.setAttribute('aria-label','ตั้งค่า');
  el.innerHTML=`<div class="gs-hd"><button class="gs-bk" data-act="close">‹ BACK</button><b>SETTINGS</b><span class="gs-ver">PCM GAME · ${esc(G('PATCH_V')||'')}</span><i class="gs-ok">✓ บันทึกแล้ว</i></div>
  <nav class="gs-cats" role="tablist"></nav><main class="gs-mid"><div class="gs-crumb"></div><div class="gs-rows"></div></main><aside class="gs-det"></aside>

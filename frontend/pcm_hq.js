@@ -90,6 +90,7 @@ html:has(#pcmHQ),html:has(#pcmHQ) body{overflow:hidden!important;max-width:100vw
 .hq-brand small{display:block;font:500 10px "Kanit";letter-spacing:.5em;color:var(--mut);margin-top:6px}
 .hq-prof{display:flex;align-items:center;gap:12px;font-size:12.5px;color:#d6dbe0;background:#07080c99;border:1px solid var(--line);padding:7px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
 .hq-prof:hover,.hq-prof:focus-visible{border-color:var(--ac)!important;outline:0}#pcmHQ button.hq-prof{background:#07080c99;border:1px solid var(--line);padding:7px 12px;min-height:44px;color:#d6dbe0;font-size:12.5px}.hq-prof b{font-weight:600;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hq-prof .bar{display:block;width:84px;height:3px;background:#ffffff26;margin-top:5px}.hq-prof .bar i{display:block;height:100%;background:var(--ac)}
+.hq-acc[hidden]{display:none!important}#pcmHQ .hq-acc .ad{width:8px;height:8px;border-radius:50%;background:#8a949d;flex:none}#pcmHQ .hq-acc .ad.k{background:#69c27a}#pcmHQ .hq-acc .ad.w{background:var(--ac)}#pcmHQ .hq-acc .ad.x{background:#e2604f}
 .hq-prof .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #f2a93b44;flex:none}
 /* nav */
 .hq-nav{z-index:2;position:absolute;left:max(24px,4.5vw);top:50%;transform:translateY(-46%);display:flex;flex-direction:column;gap:clamp(2px,.8vh,8px);width:min(440px,44vw)}
@@ -160,11 +161,15 @@ function profHTML(){const p=S.profile();const nm=p.name?esc(p.name):'PCM';const 
 
 function build(){css();R=document.createElement('div');R.id='pcmHQ';R.setAttribute('role','dialog');R.setAttribute('aria-label','PCM Game HQ');
  R.innerHTML=`<div class="pcm-stage" id="hmIntro"></div><div class="hq-bg" aria-hidden="true"></div><div class="hq-shade"></div>
- <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div style="display:flex;align-items:center;gap:10px"><button class="hq-lang" id="hqLang" data-i18n="off" aria-label="Language / ภาษา" style="min-width:52px;height:40px;border:1px solid #ffffff38;background:#0009;color:#eef1f4;font:600 13px/1 Kanit,sans-serif;pointer-events:auto;cursor:pointer">${window.PCM_LANG&&PCM_LANG.get()==='en'?'ไทย':'EN'}</button><button class="hq-prof" id="hqProf" aria-label="Career · เลเวลและสถิติของคุณ" title="เปิด Career"></button></div></div>
+ <div class="hq-top hq-ui"><div class="hq-brand"><div><span>PCM</span> <em>GAME</em><small>FOR PCM · BY PCM</small></div></div><div style="display:flex;align-items:center;gap:10px"><button class="hq-lang" id="hqLang" data-i18n="off" aria-label="Language / ภาษา" style="min-width:52px;height:40px;border:1px solid #ffffff38;background:#0009;color:#eef1f4;font:600 13px/1 Kanit,sans-serif;pointer-events:auto;cursor:pointer">${window.PCM_LANG&&PCM_LANG.get()==='en'?'ไทย':'EN'}</button><button class="hq-prof hq-acc" id="hqAcc" hidden></button><button class="hq-prof" id="hqProf" aria-label="Career · เลเวลและสถิติของคุณ" title="เปิด Career"></button></div></div>
  <nav class="hq-nav hq-ui" id="hqNav" aria-label="เมนูหลัก"></nav><aside class="hq-ctx hq-ui" id="hqCtx" aria-live="polite"></aside>
  <div class="hq-ft hq-ui">↑ ↓ เลือก · ENTER ยืนยัน · ESC ย้อนกลับ</div>
- <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();if(!window.PROF&&typeof G('profLoad')==='function')G('profLoad')(()=>drawProf());mountStage();S.safe(()=>PCM.intel&&PCM.intel.mount(R))}
+ <section class="hq-play" id="hqPlay" aria-label="PLAY"></section>`;document.body.appendChild(R);drawNav();drawProf();drawAcc();if(!window.PROF&&typeof G('profLoad')==='function')G('profLoad')(()=>drawProf());mountStage();S.safe(()=>PCM.intel&&PCM.intel.mount(R))}
 
+/* the player's account (online/account.js). While the service is not switched on there is no button */
+const ACC={guest:['บัญชี',''],loading:['บัญชี',''],setup:['ตั้งชื่อผู้เล่น','w'],authed:['ออนไลน์','k'],expired:['เข้าสู่ระบบอีกครั้ง','w'],failed:['บัญชี','x'],offline:['ออฟไลน์','x'],interrupted:['กำลังเชื่อมต่อ','w']};
+function drawAcc(){const e=R&&R.querySelector('#hqAcc');if(!e)return;const s=S.safe(()=>window.PCM_ONLINE.state(),null),a=s&&ACC[s.st];e.hidden=!a||s.st==='loading';if(e.hidden)return;const q=s.sync.ask?['เลือกเซฟ','w']:a;e.innerHTML=`<i class="ad ${q[1]}" aria-hidden="true"></i><span>${q[0]}</span>`;e.setAttribute('aria-label','บัญชีผู้เล่น · '+q[0]);e.onclick=()=>{S.audio.sfx('tap');PCM_ONLINE.open()}}
+addEventListener('pcm-online',()=>{if(R){drawAcc();drawProf()}});
 function drawProf(){const e=R&&R.querySelector('#hqProf');if(e){e.innerHTML=profHTML();e.onclick=()=>{S.audio.sfx('tap');openCareer()}}}
 function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length)sel=0;const n=S.notify();
  nav.innerHTML=L.map((s,i)=>`<button class="hq-n${i===sel?' on':''}" data-i="${i}" data-k="${s.k}" role="menuitem"><i>${String(i+1).padStart(2,'0')}</i><b>${s.n}</b><span>${esc(s.th)}</span></button>`).join('')+

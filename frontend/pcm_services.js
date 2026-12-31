@@ -12,7 +12,7 @@ const safe=(f,d)=>{try{const v=f();return v==null?d:v}catch(e){return d}};
 const profile=()=>{
  const me=J('g49me',null),t=safe(()=>TCG.home()||{},{}),bp=safe(()=>G49BP.strip(),null);
  const ops=safe(()=>{const S=OPS.state(),r=OPS.rankOf(S.xp||0);return{rank:r.r,pct:r.need?Math.round(100*r.cur/r.need):0}},null);
- return{name:me&&!me.anon&&me.name?me.name.split(' ')[0]:(LS('netNick')||''),
+ return{name:safe(()=>window.PCM_ONLINE.name(),'')||(me&&!me.anon&&me.name?me.name.split(' ')[0]:(LS('netNick')||'')),
   tier:bp?bp.tier:(t.tier||0),tierMax:bp?bp.max:(t.max||0),tierPct:bp?bp.pct:0,season:bp?(bp.th||bp.en):(t.name||''),
   dust:t.dust||0,ops,dot:!!t.dot,free:t.free||0}};
 
