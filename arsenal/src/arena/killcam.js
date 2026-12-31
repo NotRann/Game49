@@ -16,3 +16,18 @@ export function mvpHands(A, t, s, still) { const up = 1 - sm((t - .15) / .85), z
   else if (s === 'bold') { const q = sm((t - 1.1) / .28) * (1 - .55 * sm((t - 2.4) / .8)), k = Math.exp(-Math.max(0, t - 1.38) * 5) * (t > 1.38 ? 1 : 0); A.py += .11 * q * z; A.rz += .75 * q * z; A.rx += .22 * q * z; A.px -= .03 * q; A.py -= .03 * Math.sin(Math.max(0, t - 1.38) * 24) * k * z; }
   else if (s === 'calm') { const q = sm((t - 1.4) / 1.5); A.py -= .11 * q * z; A.rz -= .42 * q * z; A.rx += .24 * q * z; }
   if ((s === 'bold' || s === 'odd') && !A.lh) { /* the free hand: a fist held up; or it waves about for a moment as if it had been waiting for this */ const q = sm((t - (s === 'odd' ? 1.2 : 1.7)) / .35) * (1 - sm((t - 4.2) / .5)); if (q > .01) { const wv = s === 'odd' && !still ? Math.sin(t * 9) * .22 : 0; FP.set(-.17 + wv * .12, -.1 + (1 - q) * -.25, -.42); FQ.setFromEuler(FE.set(-.35, .25, .25 + wv)); A.lh = ['cam', q, FP, FQ]; A.lp = 'fist'; } } }
+/* ---- through the eyes of the one who did it, with his weapon in the hands ----
+   The hands of the player (range.js) take up the weapons that are on record, with the parts that were on them, and do what is on record: how far the sight was up, every shot, every blow, a reload from the moment it had got to, the change of weapons. What the player had himself is put away before and given back after. x: HANDS9 of play.js */
+export function eyesOf(x, c) {
+  const { rg } = x, L = [], at = c.f.reduce((b, f) => (Math.abs(f.t - c.k) < Math.abs(b.t - c.k) ? f : b), c.f[0]), add = (g, a) => { if (g && !L.some((q) => q.id === g)) L.push({ id: g, att: a || {} }); }; /* the one he did it with, and the one he had before or after that */ add(at.g[c.who], at.a[c.who]); for (const f of c.f) add(f.g[c.who], f.a[c.who]); L.length = Math.min(2, L.length); if (!L.length) return null; if (x.mel) x.sheathe();
+  const was = [0, 1].map((i) => ({ gun: x.guns[i], cfg: x.cfg9[i] && { ...x.cfg9[i] }, pack: rg.pack(i) })), sl = x.slot(); let ld = -1, n = -1, awake = 0, now9 = '', gn = 0; const G = (c.G || []).filter((g) => g.i === c.who), idx = (id) => L.findIndex((q) => q.id === id);
+  rg.stop(); L.forEach((q, i) => x.load(i, q.id, '', q.att, null)); rg.hide(true);
+  const E = { who: c.who, sight: 0, has: (g) => idx(g) >= 0, begin() { ld = -1; n = -1; gn = 0; now9 = ''; }, shot: () => rg.mime.shot(),
+    wake() { if (awake) return; awake = 1; rg.trigger(false); },
+    step(t, b) { const i = idx(b.gun); if (i < 0) return; if (now9 !== b.gun) { const first = !now9; now9 = b.gun; rg.show(i); if (first) { rg.mime.end(); rg.pose('hip'); } ld = -1; }
+      E.sight = b.aim9 || 0; const sp = hyp(b.vx, b.vz); rg.mime.sight(E.sight); if (E.sight <= .02) { const p = b.tac && sp > 6 ? 'tac' : sp > 6 && b.on && !(b.rlE >= 0) && !b.slide ? 'sprint' : 'hip'; if (E.p !== p) { E.p = p; rg.pose(p); } } else E.p = ''; rg.move(sp > 2 && b.on && E.p !== 'sprint');
+      if (b.rlE >= 0 && ld < 0) rg.mime.load(b.rlE); else if (!(b.rlE >= 0) && ld >= 0) rg.mime.end(); ld = b.rlE >= 0 ? b.rlE : -1;
+      if (b.swU >= 0 && b.swN !== n) { n = b.swN; rg.mime.blow(b.swE || 0); }
+      /* something thrown: the arm goes up a moment before it leaves the hand */ while (gn < G.length && G[gn].t - .55 <= t) { const g = G[gn++]; if (t - g.t < .1) try { rg.toss(g.k, { on() {}, quiet: 1 }); } catch (e) { void e; } } },
+    back() { rg.mime.sight(null); rg.slow(1); rg.noToss(); rg.stop(); was.forEach((q, i) => { if (q.gun && q.cfg) { x.load(i, q.cfg.id, q.cfg.cfg, q.cfg.att, q.cfg.camo); Object.assign(x.cfg9[i], q.cfg); if (q.pack) rg.unpack(i, q.pack); } else rg.set(i, null); x.guns[i] = q.gun; }); x.slot(sl); rg.show(sl); rg.pose('hip'); rg.hide(true); } };
+  return E; }

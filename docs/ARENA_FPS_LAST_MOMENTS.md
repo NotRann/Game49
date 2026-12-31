@@ -20,6 +20,9 @@ Starts .95 s after the fall and plays the record itself: the same places, the sa
 * Nobody did it (a fall, water, himself): the place where it happened, without a name. Two who put out each other both see it. Nothing on record: no killcam. Whatever goes wrong, it lets him go after 14 s at the latest.
 * Doors and broken things are shown as they are now, not as they were.
 
+### Since v2.43
+Through his eyes means his weapon in the hands: aimed or from the hip, reloading, changing weapon, throwing, striking, his sight and his attachments, until the one it hits is on the ground. A click ends it only after the hit. Online the server keeps the fallen one waiting while he looks, nine and a half seconds at most. Not used in zero gravity. Rockets and grenades in flight are not on record: the throw and the blast are.
+
 ## Best of the match
 At the end, after the last kill and the best run: his place, his view, his weapon in the hands. Five ways: held firm, inspected, raised, lowered calmly, and now and then a hand that waves about. Which one follows from the result. Beside it score, eliminations, losses, assists, what he did for the goal, his longest run. Switched off, the old podium comes back.
 

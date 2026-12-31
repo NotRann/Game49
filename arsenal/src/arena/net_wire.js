@@ -3,8 +3,8 @@
 import { MECH } from './fiction.js'; import { tune, arcWith } from './parts.js'; import { handling, cone, pattern, shotHeat } from './gunplay.js'; import { aimOf } from './aim.js'; import { ROUNDS } from './gear.js'; import { kitShot, sigShot, echoOf } from './kitfire.js'; import { arcade } from './sim.js';
 export const VER = 1, F = 1 / 120, /* packets a second */ HZ = 30, STEP = 4;
 /* what is asked of a step: one bit each. HOLD: his own device kept him still in it (countdown, end, dead), so the server does too */
-export const K = { jump: 1, crouch: 2, slide: 4, prone: 8, tac: 16, busy: 32, ads: 64, auto: 128, hold: 256, use: 512, load: 1024 };
-export const pack = (i) => (i.jump ? 1 : 0) | (i.crouch ? 2 : 0) | (i.slide ? 4 : 0) | (i.prone ? 8 : 0) | (i.tac ? 16 : 0) | (i.busy ? 32 : 0) | (i.ads ? 64 : 0) | (i.auto ? 128 : 0) | (i.hold ? 256 : 0) | (i.use ? 512 : 0) | (i.load ? 1024 : 0);
+export const K = { jump: 1, crouch: 2, slide: 4, prone: 8, tac: 16, busy: 32, ads: 64, auto: 128, hold: 256, use: 512, load: 1024, dark: 2048 };
+export const pack = (i) => (i.jump ? 1 : 0) | (i.crouch ? 2 : 0) | (i.slide ? 4 : 0) | (i.prone ? 8 : 0) | (i.tac ? 16 : 0) | (i.busy ? 32 : 0) | (i.ads ? 64 : 0) | (i.auto ? 128 : 0) | (i.hold ? 256 : 0) | (i.use ? 512 : 0) | (i.load ? 1024 : 0) | (i.dark ? 2048 : 0);
 export const unpack = (b, mx, mz, climb, aw) => ({ mx, mz, climb, aw, jump: !!(b & 1), crouch: !!(b & 2), slide: !!(b & 4), prone: !!(b & 8), tac: !!(b & 16), busy: !!(b & 32), ads: !!(b & 64), auto: !!(b & 128) });
 export const q2 = (v) => Math.round(v * 100) / 100, q3 = (v) => Math.round(v * 1000) / 1000, q4 = (v) => Math.round(v * 1e4) / 1e4;
 /* everything about a body that decides where it goes next */
@@ -18,7 +18,7 @@ export const seedOf = (match, seat, n) => Math.imul(match ^ seat * 7919, 2654435
 export function armsOf(W, id, att) {
   const w = W(id), a = att || {}, T = tune(w, a), H = handling(w, a), kit = T.kit, mc = kit && kit.mc, base = arcade(w); H.A = aimOf(w, H.t, T); H.adsUp *= .5;
   const mq = mc ? { heat: mc.heat, chg: mc.chg, quiet: !mc.heat && !mc.chg, kit: mc } : MECH[id] || null, arc = { ...arcWith(base, w, T) }, me = w[2] === 'me'; if ((MECH[id] || {}).quiet9) arc.hear = (arc.hear || 24) * .5;
-  return { id, w, att: a, T, H, arc, mq, me, /* shortest time between two shots, with some room for the clock of a phone */ gap: me ? Math.max(.16, (base.biv || .4) * .5) : Math.min(60 / Math.max(20, (base.rpm || 100) * 1.1), base.si || 9) * .93, /* a full reload takes at least this long */ rl: Math.max(.25, (base.rl || 1.5) * T.k('rl') * .36) };
+  return { id, w, att: a, T, H, arc, mq, me, /* shortest time between two shots, with some room for the clock of a phone */ gap: me ? Math.max(.16, (base.biv || .4) * .5) : Math.min(60 / Math.max(20, (base.rpm || 100) * 1.1 * Math.max(1, T.k('cyc'))), (base.si || 9) / Math.max(1, T.k('cyc'))) * .93, /* a full reload takes at least this long */ rl: Math.max(.25, (base.rl || 1.5) * T.k('rl') * .36) };
 }
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = (d) => { const l = Math.hypot(d[0], d[1], d[2]) || 1; return [d[0] / l, d[1] / l, d[2] / l]; };
 /* one pull of the trigger. a: who; q: { id, o, d, e (how far the sight is up), melee, alt (second shape of the gun), left (rounds in the gun before it), mp (muzzle) }; x: { H, mq, t (his own clock), rnd, put(arc), spend(n), top(n), L (what goes off later) }.
