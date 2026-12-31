@@ -7,7 +7,7 @@
    "identity": {
     "$uid": {
      ".read": "auth != null && auth.uid === $uid",
-     ".write": "auth != null && auth.uid === $uid && auth.token.email != null && (!data.exists() || (!newData.exists() && root.child('pcm/players/'+data.val()+'/status').val() === 'active' && !newData.parent().parent().child('players/'+data.val()).exists()))",
+     ".write": "auth != null && auth.token.email != null && auth.uid === $uid && (!data.exists() || (!newData.exists() && root.child('pcm/players/'+data.val()+'/status').val() === 'active' && !newData.parent().parent().child('players/'+data.val()).exists()))",
      ".validate": "newData.isString() && newData.val().matches(/^p[a-z0-9]{20}$/) && newData.parent().parent().child('players/'+newData.val()+'/uid').val() === $uid"
     }
    },
@@ -133,6 +133,253 @@
    "grants": {
     "$pid": {
      ".read": "auth != null && root.child('pcm/players/'+$pid+'/uid').val() === auth.uid"
+    }
+   },
+   "social": {
+    "requests": {
+     "$to": {
+      ".read": "auth != null && $to === root.child('pcm/identity/'+auth.uid).val()",
+      "$from": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && (($from === root.child('pcm/identity/'+auth.uid).val() && $to !== root.child('pcm/identity/'+auth.uid).val() && !data.exists() && newData.exists() && root.child('pcm/players/'+$to+'/status').val() === 'active' && !root.child('pcm/social/'+'friends/'+$to+'/'+$from).exists() && !root.child('pcm/social/'+'requests/'+$from+'/'+$to).exists() && !root.child('pcm/social/'+'blocks/'+$to+'/'+$from).exists() && !root.child('pcm/social/'+'blocks/'+$from+'/'+$to).exists() && root.child('pcm/social/'+'prefs/'+$to+'/req').val() !== 'none' && newData.parent().parent().parent().parent().child('social/'+'sent/'+$from+'/'+$to).exists() && newData.parent().parent().parent().parent().child('social/'+'limits/'+root.child('pcm/identity/'+auth.uid).val()+'/req/l').val() === now) || (!newData.exists() && ($to === root.child('pcm/identity/'+auth.uid).val() || $from === root.child('pcm/identity/'+auth.uid).val()) && !newData.parent().parent().parent().parent().child('social/'+'sent/'+$from+'/'+$to).exists()))",
+       ".validate": "newData.val() === now"
+      }
+     }
+    },
+    "sent": {
+     "$from": {
+      ".read": "auth != null && $from === root.child('pcm/identity/'+auth.uid).val()",
+      "$to": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && ($from === root.child('pcm/identity/'+auth.uid).val() || $to === root.child('pcm/identity/'+auth.uid).val()) && (!data.exists() || !newData.exists()) && newData.exists() === newData.parent().parent().parent().parent().child('social/'+'requests/'+$to+'/'+$from).exists()",
+       ".validate": "newData.val() === now"
+      }
+     }
+    },
+    "friends": {
+     "$a": {
+      ".read": "auth != null && $a === root.child('pcm/identity/'+auth.uid).val()",
+      "$b": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && ($a === root.child('pcm/identity/'+auth.uid).val() || $b === root.child('pcm/identity/'+auth.uid).val()) && ((!data.exists() && newData.exists() && newData.parent().parent().parent().parent().child('social/'+'friends/'+$b+'/'+$a).exists() && (($a === root.child('pcm/identity/'+auth.uid).val() && root.child('pcm/social/'+'requests/'+$a+'/'+$b).exists() && !newData.parent().parent().parent().parent().child('social/'+'requests/'+$a+'/'+$b).exists()) || ($b === root.child('pcm/identity/'+auth.uid).val() && root.child('pcm/social/'+'requests/'+$b+'/'+$a).exists() && !newData.parent().parent().parent().parent().child('social/'+'requests/'+$b+'/'+$a).exists()))) || (!newData.exists() && !newData.parent().parent().parent().parent().child('social/'+'friends/'+$b+'/'+$a).exists()))",
+       ".validate": "newData.val() === now"
+      }
+     }
+    },
+    "blocks": {
+     "$a": {
+      ".read": "auth != null && $a === root.child('pcm/identity/'+auth.uid).val()",
+      "$b": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $a === root.child('pcm/identity/'+auth.uid).val() && $b !== root.child('pcm/identity/'+auth.uid).val() && (!newData.exists() || (!newData.parent().parent().parent().parent().child('social/'+'friends/'+$a+'/'+$b).exists() && !newData.parent().parent().parent().parent().child('social/'+'requests/'+$a+'/'+$b).exists() && !newData.parent().parent().parent().parent().child('social/'+'requests/'+$b+'/'+$a).exists()))",
+       ".validate": "newData.val() === now && root.child('pcm/players/'+$b).exists()"
+      }
+     }
+    },
+    "prefs": {
+     "$pid": {
+      ".read": "auth != null && $pid === root.child('pcm/identity/'+auth.uid).val()",
+      ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $pid === root.child('pcm/identity/'+auth.uid).val()",
+      "req": {
+       ".validate": "newData.val().matches(/^(all|none)$/)"
+      },
+      "inv": {
+       ".validate": "newData.val().matches(/^(all|friends|none)$/)"
+      },
+      "pres": {
+       ".validate": "newData.val().matches(/^(friends|none)$/)"
+      },
+      "seen": {
+       ".validate": "newData.isNumber() && newData.val() <= now"
+      },
+      "$other": {
+       ".validate": false
+      }
+     }
+    },
+    "presence": {
+     "$pid": {
+      ".read": "auth != null && ($pid === root.child('pcm/identity/'+auth.uid).val() || (root.child('pcm/social/'+'friends/'+$pid+'/'+root.child('pcm/identity/'+auth.uid).val()).exists() && root.child('pcm/social/'+'prefs/'+$pid+'/pres').val() !== 'none'))",
+      "$c": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $pid === root.child('pcm/identity/'+auth.uid).val()",
+       ".validate": "$c.matches(/^c[a-z0-9]{10}$/) && newData.hasChildren(['st','at'])",
+       "st": {
+        ".validate": "newData.val().matches(/^(on|game|match|busy)$/)"
+       },
+       "at": {
+        ".validate": "newData.val() === now"
+       },
+       "in": {
+        ".validate": "newData.val().matches(/^(fps|brawl|coop|story|cards|more)$/)"
+       },
+       "$other": {
+        ".validate": false
+       }
+      }
+     }
+    },
+    "memberOf": {
+     "$pid": {
+      ".read": "auth != null && $pid === root.child('pcm/identity/'+auth.uid).val()",
+      ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $pid === root.child('pcm/identity/'+auth.uid).val() && (!data.exists() || !newData.parent().parent().parent().child('social/parties/'+data.val()+'/members/'+$pid).exists() || newData.val() === data.val())",
+      ".validate": "newData.isString() && newData.parent().parent().parent().child('social/parties/'+newData.val()+'/members/'+$pid).exists()"
+     }
+    },
+    "parties": {
+     "$id": {
+      ".read": "auth != null && (data.child('members/'+root.child('pcm/identity/'+auth.uid).val()).exists() || root.child('pcm/social/'+'invites/'+root.child('pcm/identity/'+auth.uid).val()+'/'+$id).exists())",
+      ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && ((!data.exists() && newData.child('leader').val() === root.child('pcm/identity/'+auth.uid).val() && newData.child('n').val() === 1 && newData.child('members/'+root.child('pcm/identity/'+auth.uid).val()).exists() && newData.parent().parent().parent().child('social/memberOf/'+root.child('pcm/identity/'+auth.uid).val()).val() === $id) || (!newData.exists() && data.child('leader').val() === root.child('pcm/identity/'+auth.uid).val()))",
+      ".validate": "$id.matches(/^y[a-z0-9]{14}$/) && newData.hasChildren(['leader','n','cap','created','mode','members','last'])",
+      "created": {
+       ".validate": "newData.val() === now || newData.val() === data.val()"
+      },
+      "leader": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && data.exists() && newData.exists() && newData.parent().child('members/'+newData.val()).exists() && (data.val() === root.child('pcm/identity/'+auth.uid).val() || (newData.val() === root.child('pcm/identity/'+auth.uid).val() && root.child('pcm/social/'+'parties/'+$id+'/members/'+root.child('pcm/identity/'+auth.uid).val()).exists() && root.child('pcm/social/'+'parties/'+$id+'/members/'+data.val()+'/off').isNumber() && now - root.child('pcm/social/'+'parties/'+$id+'/members/'+data.val()+'/off').val() > 60000))",
+       ".validate": "newData.isString()"
+      },
+      "cap": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && newData.exists() && root.child('pcm/social/'+'parties/'+$id+'/leader').val() === root.child('pcm/identity/'+auth.uid).val() && newData.val() >= root.child('pcm/social/'+'parties/'+$id+'/n').val()",
+       ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 8 && newData.val() % 1 === 0"
+      },
+      "mode": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && newData.exists() && root.child('pcm/social/'+'parties/'+$id+'/leader').val() === root.child('pcm/identity/'+auth.uid).val()",
+       ".validate": "newData.isString() && newData.val().matches(/^(fps|brawl|coop|story|cards|more)$/)"
+      },
+      "n": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && data.exists() && ((newData.val() === data.val() + 1 && newData.val() <= root.child('pcm/social/'+'parties/'+$id+'/cap').val() && newData.parent().child('last/at').val() === now && newData.parent().child('last/who').val() === root.child('pcm/identity/'+auth.uid).val() && newData.parent().child('last/op').val().matches(/^join$/) && !root.child('pcm/social/'+'parties/'+$id+'/members/'+root.child('pcm/identity/'+auth.uid).val()).exists() && newData.parent().child('members/'+root.child('pcm/identity/'+auth.uid).val()).exists()) || (newData.val() === data.val() - 1 && newData.val() >= 1 && newData.parent().child('last/at').val() === now && root.child('pcm/social/'+'parties/'+$id+'/members/'+newData.parent().child('last/who').val()).exists() && !newData.parent().child('members/'+newData.parent().child('last/who').val()).exists()))",
+       ".validate": "newData.isNumber()"
+      },
+      "last": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && newData.exists() && (root.child('pcm/social/'+'parties/'+$id+'/members/'+root.child('pcm/identity/'+auth.uid).val()).exists() || newData.parent().child('members/'+root.child('pcm/identity/'+auth.uid).val()).exists())",
+       ".validate": "newData.hasChildren(['op','who','by','at'])",
+       "op": {
+        ".validate": "newData.val().matches(/^(new|join|leave|kick|stale|lead)$/)"
+       },
+       "who": {
+        ".validate": "newData.isString() && newData.val().length < 24"
+       },
+       "by": {
+        ".validate": "newData.val() === root.child('pcm/identity/'+auth.uid).val()"
+       },
+       "at": {
+        ".validate": "newData.val() === now"
+       },
+       "$other": {
+        ".validate": false
+       }
+      },
+      "members": {
+       "$p": {
+        ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && ((!data.exists() && newData.exists() && $p === root.child('pcm/identity/'+auth.uid).val() && root.child('pcm/social/'+'parties/'+$id+'/n').exists() && now - root.child('pcm/social/'+'invites/'+root.child('pcm/identity/'+auth.uid).val()+'/'+$id+'/at').val() < 900000 && !root.child('pcm/social/'+'blocks/'+root.child('pcm/social/'+'parties/'+$id+'/leader').val()+'/'+root.child('pcm/identity/'+auth.uid).val()).exists() && newData.parent().parent().child('last/at').val() === now && newData.parent().parent().child('last/who').val() === $p && newData.parent().parent().child('last/op').val().matches(/^join$/) && newData.parent().parent().child('n').val() === root.child('pcm/social/'+'parties/'+$id+'/n').val() + 1 && newData.parent().parent().parent().parent().parent().child('social/memberOf/'+root.child('pcm/identity/'+auth.uid).val()).val() === $id) || (data.exists() && !newData.exists() && root.child('pcm/social/'+'parties/'+$id+'/members/'+root.child('pcm/identity/'+auth.uid).val()).exists() && newData.parent().parent().child('n').val() === root.child('pcm/social/'+'parties/'+$id+'/n').val() - 1 && newData.parent().parent().child('leader').val() !== $p && (($p === root.child('pcm/identity/'+auth.uid).val() && newData.parent().parent().child('last/at').val() === now && newData.parent().parent().child('last/who').val() === $p && newData.parent().parent().child('last/op').val().matches(/^leave$/)) || (root.child('pcm/social/'+'parties/'+$id+'/leader').val() === root.child('pcm/identity/'+auth.uid).val() && newData.parent().parent().child('last/at').val() === now && newData.parent().parent().child('last/who').val() === $p && newData.parent().parent().child('last/op').val().matches(/^kick$/)) || (data.child('off').isNumber() && now - data.child('off').val() > 600000 && newData.parent().parent().child('last/at').val() === now && newData.parent().parent().child('last/who').val() === $p && newData.parent().parent().child('last/op').val().matches(/^stale$/)))))",
+        ".validate": "newData.hasChildren(['at']) && (data.exists() || $p === root.child('pcm/identity/'+auth.uid).val())",
+        "at": {
+         ".validate": "newData.val() === now || newData.val() === data.val()"
+        },
+        "off": {
+         ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $p === root.child('pcm/identity/'+auth.uid).val() && data.parent().exists()",
+         ".validate": "newData.val() === now || newData.val() === data.val()"
+        },
+        "ready": {
+         ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $p === root.child('pcm/identity/'+auth.uid).val() && data.parent().exists()",
+         ".validate": "newData.val() === newData.parent().parent().parent().child('mode').val() || newData.val() === data.val()"
+        },
+        "$other": {
+         ".validate": false
+        }
+       }
+      },
+      "$other": {
+       ".validate": false
+      }
+     }
+    },
+    "invites": {
+     "$to": {
+      ".read": "auth != null && $to === root.child('pcm/identity/'+auth.uid).val()",
+      "$id": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && ((newData.exists() && root.child('pcm/social/'+'parties/'+$id+'/members/'+root.child('pcm/identity/'+auth.uid).val()).exists() && !root.child('pcm/social/'+'parties/'+$id+'/members/'+$to).exists() && root.child('pcm/players/'+$to+'/status').val() === 'active' && !root.child('pcm/social/'+'blocks/'+$to+'/'+root.child('pcm/identity/'+auth.uid).val()).exists() && !root.child('pcm/social/'+'blocks/'+root.child('pcm/identity/'+auth.uid).val()+'/'+$to).exists() && (root.child('pcm/social/'+'prefs/'+$to+'/inv').val() === 'all' || (root.child('pcm/social/'+'prefs/'+$to+'/inv').val() !== 'none' && root.child('pcm/social/'+'friends/'+$to+'/'+root.child('pcm/identity/'+auth.uid).val()).exists())) && (!data.exists() || now - data.child('at').val() > 60000) && newData.parent().parent().parent().parent().child('social/'+'limits/'+root.child('pcm/identity/'+auth.uid).val()+'/inv/l').val() === now) || (!newData.exists() && ($to === root.child('pcm/identity/'+auth.uid).val() || data.child('from').val() === root.child('pcm/identity/'+auth.uid).val())))",
+       ".validate": "newData.hasChildren(['from','at'])",
+       "from": {
+        ".validate": "newData.val() === root.child('pcm/identity/'+auth.uid).val()"
+       },
+       "at": {
+        ".validate": "newData.val() === now"
+       },
+       "$other": {
+        ".validate": false
+       }
+      }
+     }
+    },
+    "notes": {
+     "$to": {
+      ".read": "auth != null && $to === root.child('pcm/identity/'+auth.uid).val()",
+      "$n": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && ((!newData.exists() && $to === root.child('pcm/identity/'+auth.uid).val()) || (newData.exists() && $to !== root.child('pcm/identity/'+auth.uid).val() && newData.child('from').val() === root.child('pcm/identity/'+auth.uid).val() && $n === newData.child('k').val()+'_'+root.child('pcm/identity/'+auth.uid).val() && ((newData.child('k').val() === 'acc' && !root.child('pcm/social/'+'friends/'+$to+'/'+root.child('pcm/identity/'+auth.uid).val()).exists() && newData.parent().parent().parent().parent().child('social/'+'friends/'+$to+'/'+root.child('pcm/identity/'+auth.uid).val()).exists()) || (newData.child('k').val() === 'kick' && root.child('pcm/social/'+'parties/'+newData.child('x').val()+'/leader').val() === root.child('pcm/identity/'+auth.uid).val() && root.child('pcm/social/'+'parties/'+newData.child('x').val()+'/members/'+$to).exists() && !newData.parent().parent().parent().parent().child('social/'+'parties/'+newData.child('x').val()+'/members/'+$to).exists()) || (newData.child('k').val() === 'lead' && root.child('pcm/social/'+'parties/'+newData.child('x').val()+'/leader').val() === root.child('pcm/identity/'+auth.uid).val() && newData.parent().parent().parent().parent().child('social/'+'parties/'+newData.child('x').val()+'/leader').val() === $to))))",
+       ".validate": "newData.hasChildren(['k','from','at'])",
+       "k": {
+        ".validate": "newData.isString()"
+       },
+       "from": {
+        ".validate": "newData.isString()"
+       },
+       "at": {
+        ".validate": "newData.val() === now"
+       },
+       "x": {
+        ".validate": "newData.isString() && newData.val().length < 24"
+       },
+       "$other": {
+        ".validate": false
+       }
+      }
+     }
+    },
+    "recent": {
+     "$pid": {
+      ".read": "auth != null && $pid === root.child('pcm/identity/'+auth.uid).val()",
+      "$o": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $pid === root.child('pcm/identity/'+auth.uid).val() && (!newData.exists() || ($o !== root.child('pcm/identity/'+auth.uid).val() && root.child('pcm/social/'+'parties/'+newData.child('x').val()+'/members/'+root.child('pcm/identity/'+auth.uid).val()).exists() && root.child('pcm/social/'+'parties/'+newData.child('x').val()+'/members/'+$o).exists()))",
+       ".validate": "newData.hasChildren(['at','k','x'])",
+       "at": {
+        ".validate": "newData.val() === now"
+       },
+       "k": {
+        ".validate": "newData.val() === 'party'"
+       },
+       "x": {
+        ".validate": "newData.isString()"
+       },
+       "$other": {
+        ".validate": false
+       }
+      }
+     }
+    },
+    "reports": {
+     "$who": {
+      "$by": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $by === root.child('pcm/identity/'+auth.uid).val() && $who !== root.child('pcm/identity/'+auth.uid).val() && newData.exists() && root.child('pcm/players/'+$who).exists() && (!data.exists() || now - data.child('at').val() > 86400000) && newData.parent().parent().parent().parent().child('social/'+'limits/'+root.child('pcm/identity/'+auth.uid).val()+'/rep/l').val() === now",
+       ".validate": "newData.hasChildren(['cat','at'])",
+       "cat": {
+        ".validate": "newData.val().matches(/^(abuse|name|cheat|spam|other)$/)"
+       },
+       "text": {
+        ".validate": "newData.isString() && newData.val().length <= 300"
+       },
+       "at": {
+        ".validate": "newData.val() === now"
+       },
+       "$other": {
+        ".validate": false
+       }
+      }
+     }
+    },
+    "limits": {
+     "$pid": {
+      ".read": "auth != null && $pid === root.child('pcm/identity/'+auth.uid).val()",
+      "$k": {
+       ".write": "auth != null && auth.token.email != null && root.child('pcm/players/'+root.child('pcm/identity/'+auth.uid).val()+'/status').val() === 'active' && $pid === root.child('pcm/identity/'+auth.uid).val() && (newData.exists() || !newData.parent().parent().parent().parent().child('players/'+$pid).exists())",
+       ".validate": "$k.matches(/^(req|inv|rep)$/) && newData.hasChildren(['t','n','l']) && newData.child('l').val() === now && ((data.exists() && now - data.child('t').val() < 3600000 && newData.child('t').val() === data.child('t').val() && newData.child('n').val() === data.child('n').val() + 1) || ((!data.exists() || now - data.child('t').val() >= 3600000) && newData.child('t').val() === now && newData.child('n').val() === 1)) && (newData.child('n').val() <= 5 || ($k !== 'rep' && newData.child('n').val() <= 20) || ($k === 'inv' && newData.child('n').val() <= 40))"
+      }
+     }
     }
    }
   }

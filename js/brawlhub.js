@@ -98,7 +98,7 @@ function word(x,s,X,Y,z){let q=X;for(const ch of s){const g=PX[ch];if(g)for(let 
 /* ================= TOGETHER ================= */
 function netLine(){const N=G('NET')||{},can=!!(window.claude&&window.claude.use);if(N.room&&N.ph!=='off'){const on=T(()=>typeof N.room.connected==='function'?N.room.connected():!!N.room.connected,false),c=T(()=>N.room.peers().filter(p=>p.presence&&p.presence.code===N.code).length,1);return{room:1,on,c,code:String(N.code||'').toUpperCase(),role:N.role,st:on?'เชื่อมต่ออยู่':'การเชื่อมต่อหลุด',P:N.P}}
  return{can,st:can?(navigator.onLine===false?'เครื่องนี้ไม่มีอินเทอร์เน็ต':'พร้อมสร้างหรือเข้าห้อง'):'เปิดระบบห้องในหน้านี้ไม่ได้',ok:can&&navigator.onLine!==false}}
-function together(){const s=netLine(),nick=LS('netNick','');
+function together(){const s=netLine(),nick=LS('netNick',''),soc=T(()=>window.PCM_ONLINE.state().st!=='closed'?window.PCM_SOCIAL.state():null,null);
  return `<div class="bu-to"><section class="bu-bg1 on"><div class="bu-art">${pic('b_bnet','50% 45%')}</div><div class="bu-tx"><h2>ONLINE BRAWL</h2><p>สองเครื่อง คนละทีม แต่ละคนเลือกนักสู้ของตัวเอง แล้วดูไฟต์เดียวกันพร้อมกัน</p>
   <p class="bu-ns ${s.room?(s.on?'ok':'no'):s.ok?'ok':'no'}" role="status"><i></i><span>${E(s.st)}</span></p>
   ${s.room?`<div class="bu-rm"><div><small>โค้ดห้อง</small><b>${E(s.code)}</b></div><dl><div><dt>คุณเป็น</dt><dd>${s.role==='host'?'หัวห้อง':'ผู้เข้าร่วม'}</dd></div><div><dt>ในห้อง</dt><dd>${s.c}/2</dd></div><div><dt>อีกฝั่ง</dt><dd>${s.P?E(String(s.P.nick||'เพื่อน').slice(0,16)):'ยังไม่มา'}</dd></div></dl></div><div class="bu-gs"><button type="button" class="bu-go" data-net="back">BACK TO ROOM</button></div>`
@@ -107,7 +107,8 @@ function together(){const s=netLine(),nick=LS('netNick','');
  <div class="bu-ts"><section class="bu-p"><h4>ข้อมูลห้อง</h4><dl class="bu-dl"><div><dt>ขนาด</dt><dd>1v1 · 2v2 · 3v3</dd></div><div><dt>คนต่อห้อง</dt><dd>2 เครื่อง</dd></div><div><dt>กติกา</dt><dd>ปะทะ</dd></div><div><dt>การเชื่อมต่อ</dt><dd>ตรงถึงกันระหว่างสองเครื่อง</dd></div></dl></section>
  <section class="bu-p"><h4>เครื่องเดียวกัน</h4><p>เลือกทีมทั้งสองฝั่งแล้วดูด้วยกัน</p><div class="bu-bs2"><button type="button" class="bu-b" data-k="same">Brawl เครื่องเดียว</button><button type="button" class="bu-b" data-go="battle|m2p">การ์ด 2 คน</button></div></section>
  ${document.getElementById('g49chatBtn')?`<section class="bu-p"><h4>หาเพื่อนเล่น</h4><p>เกมยังไม่มีรายชื่อห้อง ส่งโค้ดให้กันในแชทโลกได้</p><button type="button" class="bu-b" data-k="chat">เปิดแชทโลก</button></section>`:''}
- <section class="bu-p bu-no"><h4>ยังไม่มีในเกม</h4><ul><li><b>ค้นหาห้อง</b> ต้องมีเซิร์ฟเวอร์เก็บรายชื่อห้องที่เปิดอยู่</li><li><b>เพื่อนและปาร์ตี้</b> ต้องมีบัญชีผู้เล่นและที่เก็บรายชื่อเพื่อน</li><li><b>จับคู่อัตโนมัติ</b> ต้องมีทั้งสองอย่างข้างบน</li></ul></section></div></div>`}
+ ${soc?`<section class="bu-p"><h4>เพื่อนและปาร์ตี้</h4><p>${soc.on?`<span>เพื่อนออนไลน์ ${soc.friends.filter(p=>p.st!=='off').length} คน</span>${soc.party?` <span>ปาร์ตี้ ${soc.party.n}/${soc.party.cap}</span>`:''}`:'เข้าสู่ระบบเพื่อเพิ่มเพื่อนและตั้งปาร์ตี้'}</p><button type="button" class="bu-b" data-k="social">เปิดรายชื่อเพื่อน</button></section>`:''}
+ <section class="bu-p bu-no"><h4>ยังไม่มีในเกม</h4><ul><li><b>ค้นหาห้อง</b> ต้องมีเซิร์ฟเวอร์เก็บรายชื่อห้องที่เปิดอยู่</li>${soc?'':'<li><b>เพื่อนและปาร์ตี้</b> ต้องมีบัญชีผู้เล่นและที่เก็บรายชื่อเพื่อน</li>'}<li><b>จับคู่อัตโนมัติ</b> ต้องมีทั้งสองอย่างข้างบน</li></ul></section></div></div>`}
 const until=(f,ms=6000)=>new Promise(res=>{const t0=Date.now(),k=()=>{let v;try{v=f()}catch(e){}if(v||Date.now()-t0>ms)res(v||null);else setTimeout(k,40)};k()});
 /* the room pages of js/online.js do the work: this fills in what was typed here and presses their own buttons */
 async function net(a){const nick=(document.getElementById('bhNick')||{}).value,code=((document.getElementById('bhCode')||{}).value||'').trim().toLowerCase();
@@ -158,6 +159,7 @@ function act(k){if(k==='skirm')return play();
  if(k==='smash'){window.SM&&SM.open();return}if(k==='tact'){if(window.TB){OV='tact';TB.open()}return}
  if(k==='opx'){try{if(window.OPHUB)OPHUB();else window.OPS&&OPS.open()}catch(e){console.warn('ops',e)}return}
  if(k==='same'){C.fire('battle','mBrawl','bh');return}
+ if(k==='social'){window.PCM_SOCIAL&&PCM_SOCIAL.open();return}
  if(k==='chat'){const b=document.getElementById('g49chatBtn');b&&b.click();return}
  if(k==='quest'){try{V27.qb()}catch(e){console.warn('quest',e)}return}
  if(k==='codex'){C.set('MENU_G','bh');try{G('codex')()}catch(e){console.warn('codex',e)}return}

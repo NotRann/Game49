@@ -40,7 +40,9 @@ Sources, read on 31 December 2026: firebase.google.com/pricing, supabase.com/pri
 | `online/account.js` | the state of the account; `window.PCM_ONLINE` |
 | `online/ui.js` | the window, loaded when opened |
 | `online/server/database.rules.pcm.json` | **the rules on the server. This is where the safety is** |
-| `online/dev/` | local stand-ins and the attack test of the rules |
+| `online/dev/` | local stand-ins and the attack tests of the rules |
+
+Friends, presence and party: `docs/ONLINE_SOCIAL.md`. **Switching it on in Firebase: the last section there.**
 
 ## Records (`/pcm`)
 

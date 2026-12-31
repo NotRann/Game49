@@ -195,4 +195,5 @@ let hT=0;function hud(){if(!M)return;const S=M.S[0];$('eBar').firstChild.style.w
 let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(M&&!M.over)step(dt);if(W===0)rs();draw();if((hT+=dt)>.1){hT=0;hud()}requestAnimationFrame(loop)}
 rs();menu();requestAnimationFrame(loop);
 </script><script src="audio.js?v=11"></script>
+<script type="module" src="online/page.js" data-mode="more"></script>
 </body></html>

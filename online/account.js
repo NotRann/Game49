@@ -55,7 +55,7 @@ async function logout(){if(X.st==='authed'&&!X.sync.ask)await sync().catch(()=>{
 async function rename(name){name=tidy(name);if(!NAME.test(name))need('name');const m=X.me;try{await D.patch({['public/'+m.pid]:{name,handle:m.handle,since:m.since,changed:D.NOW}})}catch(e){if(e.k==='denied')need('soon');throw e}link.name=name;keep();to('authed',{me:{...m,name}})}
 /* the account goes, the save on this device stays */
 async function erase(pw){await A.again(pw);const u=await A.user(),p=X.me.pid,o={['identity/'+u.id]:null,['players/'+p]:null,['names/'+X.me.handle]:null,['public/'+p]:null};S.DOMS.forEach(d=>['savemeta','savedata','backups'].forEach(k=>o[`${k}/${p}/${d}`]=null));
- await D.patch(o);link=null;keep();if(LS('pcmOnOwner')===p)SV('pcmOnOwner',null);await A.remove();to('guest',{me:null,email:''});again()}
+ /* somebody may answer a request in the very moment: once more with what the lists say then */for(let i=0;;i++)try{if(window.PCM_SOCIAL)Object.assign(o,await PCM_SOCIAL.wipe());await D.patch(o);break}catch(e){if(e.k!=='denied'||i)throw e;console.warn('online erase, second try');await new Promise(r=>setTimeout(r,900))}link=null;keep();if(LS('pcmOnOwner')===p)SV('pcmOnOwner',null);await A.remove();to('guest',{me:null,email:''});again()}
 
 /* ---------- saves ---------- */
 const today=()=>new Date().toISOString().slice(0,10);
@@ -105,6 +105,7 @@ window.PCM_ONLINE={state,on(f){H.push(f);return()=>{const i=H.indexOf(f);if(i>=0
  register:guard(register),login:guard(login),logout:guard(logout),create:guard(create),free:guard(free),rename:guard(rename),erase:guard(erase),reset:guard(m=>A.reset(m.trim())),verify:guard(()=>A.verify()),
  password:guard(async(a,b)=>{if(String(b).length<8)need('weak');await A.again(a);await A.password(b)}),check:guard(async()=>{const u=await A.refresh();if(u){X.verified=u.verified;say()}return X.verified}),
  sync:guard(async()=>{await sync()}),choose:guard(choose),snaps:guard(()=>S.snaps()),restore:guard(restore),backups:guard(backups),restoreOnline:guard(restoreOnline)};
+import('./social.js').catch(e=>console.warn('social',e));
 say();const start=()=>setTimeout(boot,1200);document.readyState==='complete'?start():addEventListener('load',start);
 /* a login that ends while the page is open (password changed elsewhere, account closed) */
 A.watch(u=>{if(X.st==='authed'&&(!u||u.guest)&&link&&!busy)to('expired')}).catch(()=>{});

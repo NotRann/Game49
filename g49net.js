@@ -1,7 +1,7 @@
 /* เกม 49 · shared online layer (Firebase): Christmas tree gifts + world chat
    Exposes window.G49NET once ready. Add ?mock=1 to a page URL to test without Firebase. */
-import {firebase,guest} from "./online/auth.js";
-import {SDK} from "./online/config.js";
+import {guest} from "./online/auth.js";
+import {database} from "./online/live.js";
 const ROSTER=[["ภารุจ ตั้งเทียนทอง","p01.jpg"],["ศิวัจน์ วัฒนะศรีพงษ์","p02.jpg"],["สิรภพ อัฒพันธ์","p03.jpg"],["คุณานนท์ เริงทรง","p04.jpg"],["ปวีร์ วิลาศชัยเจริญ","p05.jpg"],["ยศกร ชวรัตนานันท์","p06.jpg"],["จุฑาภัทร ดวงจินดา","p07.jpg"],["พีรณัฐ เดชสุทธาชีพ","p08.jpg"],["พีรภาพ เข็มทอง","p09.jpg"],["ปณิกต์ เกียรติยุทธชาติ","p10.jpg"],["พรหมพิริยะ อัครเศรษฐโชติ","p11.jpg"],["กัญจน์ กลินวิทยา","p12.jpg"],["ฐิรกร เณรยอด","p13.jpg"],["โชติพัฒน์ ศยามพรรณราย","p14.jpg"],["ณดณ บุญบุตตะ","p15.jpg"],["พร้อม สุขกิจบำรุง","p16.jpg"],["ภูมิพัฒน์ จิตการค้า","p17.jpg"],["ภูมิ แสงทอง","p18.jpg"],["รุ่งรดิศ บุญพงษ์","p19.jpg"],["วิศเวศ ตรีวิกรม","p20.jpg"],["อิทธิพัทธ์ ธีราวัฒนานนท์","p21.jpg"],["ภูดิศ แก้วภักดี","p22.jpg"],["หฤษฎ์ คงคาหลวง","p23.jpg"],["กันตพิชญ์ ศุภนุกูลสมัย","s01.jpg"],["พชร เพชรโชติ","s02.jpg"],["บูรพา อาชากุลวาณิช","s03.jpg"],["ภูชิสส์กานต์ ปานพรม","s04.jpg"],["ปรินทร์ นวลศิริ","s05.jpg"],["ภาสวุฒิ ณ นคร","s06.jpg"],["สิริกร ปิติเจริญกุล","s07.jpg"],["ปาลินธน์ โชคจินดาชัย","s08.jpg"],["นันทวัชร์ บุญเฮง","s09.jpg"],["ศตายุ ไพรจรุงสิทธิ์","s10.jpg"],["บุญกัญจน์ อร่ามรุ่งโรจน์","s11.jpg"],["ปณิธิ โกวานิชย์","s12.jpg"],["ธีระวิศว์ พันธ์มีเชาว์","s13.jpg"],["ปัณณธร ยุคันตพรพงษ์","s14.jpg"],["นที ศรีหิรัญพัลลภ","s15.jpg"],["ณัฐพล อุทรักษ์","s16.jpg"],["กิตติธาดา โสมรรค","s17.jpg"],["ดุลยวัต เสรีวัฒนา","s18.jpg"],["ศุภกฤต เนียมน้อม","s19.jpg"],["สมิทธิ์ ปทุมสูติ","s20.jpg"],["ทศธรรมรังสี รัตนเสถียร","s21.jpg"],["ขจรศักดิ์ ดาวเรือง","s22.jpg"],["รัญชน์ เทวาขลาอังกูร","s23.jpg"],["สรวิชญ์ เอื้อสุกิจวัฒนา","s24.jpg"],["ธิติพงศ์ เสถียรสัมฤทธิ์","s25.jpg"],["ภคณจิตต์ ทัศนประเสริฐ","s26.jpg"],["ชัยวัฒน์ แซ่ตั้ง","s27.jpg"],["อมลิน พิชญังกูร","s28.jpg"],["ศศิกานต์ แหวนสัมฤทธิ์","s29.jpg"],["นายเซมเบ้","s35.jpg"],["จิรรัตน์ พิสารวัฒนา","sd01.jpg"],["ภัทรวิชญ์ คุ้มเปลี่ยน","sd02.jpg"],["ปาณัสม์ หอมบุตร","sd03.jpg"],["ชัยวุฒิ เกียรติผดุงกุล","sd04.jpg"],["ทศพล แท่นหยู","sd05.jpg"],["ณัฐพจน์ จูฑะพันธุ์","k01.jpg"],["ธนาสิน เหล่าจารุวงศ์","k02.jpg"],["ณัฐภัทร ภักดีศุภผล","k03.jpg"],["ยุทโธปกรณ์ สมคำเพชร","k04.jpg"],["ปัณณวิชญ์ โล่ห์เลขา","k05.jpg"],["รุจน์สิริพล พุฒซ้อน","k06.jpg"],["อาชวิน เนียมสุวรรณ","k07.jpg"],["ธนันท์รัฐ นวศุภรัตน์","k08.jpg"],["เตชินท์ พุทธิจิตวิเศษ","kb01.jpg"],["รัชพล ทองเนื้อแข็ง","kb02.jpg"],["วรปรัชญ์ พึ่งพงษ์","kb03.jpg"],["รสัณฌพ รุ่งสิริเมธากุล","kb04.jpg"],["มิ่งวรัชญ์ อุดมศรี","kb05.jpg"]];
 const IMG={};ROSTER.forEach(([n,i])=>IMG[n]=i);
 const KEY="g49name";
@@ -41,7 +41,7 @@ function mockAdapter(){const bc=("BroadcastChannel" in self)?new BroadcastChanne
 /* ---------- Firebase adapter (Realtime Database) ---------- */
 async function fbAdapter(){
  /* one login for the whole game (online/auth.js): a player with an account speaks as himself, everybody else gets a guest login as before */
- const [{app},rt]=await Promise.all([firebase(),import(SDK+"firebase-database.js")]);const db=rt.getDatabase(app),user=await guest();
+ const {rt,db}=await database(),user=await guest();
  let admin=false;try{admin=(await rt.get(rt.ref(db,"config/admins/"+user.uid))).exists();}catch(e){}
  return{uid:user.uid,admin,raw:{set:(p,v)=>rt.set(rt.ref(db,p),v),remove:p=>rt.remove(rt.ref(db,p)),get:async p=>(await rt.get(rt.ref(db,p))).val()},
   watch:(c,cb,n)=>rt.onValue(rt.query(rt.ref(db,c),rt.orderByChild("at"),rt.limitToLast(n||300)),snap=>{const out=[];snap.forEach(ch=>{out.push(Object.assign({id:ch.key},ch.val()))});cb(out);},e=>console.warn("g49net",c,e)),
