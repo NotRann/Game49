@@ -8,6 +8,7 @@ Behind DOSSIER on the main menu (`?hq=operators`, the address did not change). U
 | `js/archive_data.js` (`ARCD`) | the index: people, papers with their clearance, pairs, units, photographs, search |
 | `js/archive.js` (`ARC`) | the pages, the way back, the doors older code uses |
 | `js/archive_file.js` (`ARCF`) | the frame of one open folder |
+| `js/unit_lore.js` (`UNIT_LORE`) | background and specialty of each unit, written on 31 December at the owner's wish. Units only, never a person; the page counts the roles itself |
 | `js/archive.css` | the look |
 | `js/dz_notes.js` | the assessor's remarks |
 | `js/hq_notices.js` | notice bars of the main menu (was part of `dz_term.js`, which is gone) |

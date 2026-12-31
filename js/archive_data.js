@@ -112,7 +112,7 @@ const album=r=>photos().filter(x=>x.r===r),scenes=()=>events().map(e=>({ev:e,img
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 const hay=r=>r._h||(r._h=norm([r.real,r.name,r.call,r.kit,r.no,r.unit,r.sq,r.catN,'pcm'+r.gen,r.beta?'beta':'',r.cmd?'ผู้บังคับบัญชา':'',(T(()=>G('BR_CLS')[r.cls].n,'')),...r.forms.map(f=>f.name)].join(' · ')));
 const match=(h,q)=>q.split(' ').every(w=>h.includes(w));
-function search(q){q=norm(q);if(!q)return null;const R=all().R.filter(r=>!r.hid),ppl=R.filter(r=>match(hay(r),q)),pr=pairs().filter(o=>!o.a.hid&&!o.b.hid&&match(norm([o.no,o.k,o.n,o.tag,o.a.call,o.b.call,o.a.real,o.b.real].join(' ')),q)),un=units().filter(u=>match(norm(u.w+' '+(u.lead?u.lead.call:'')),q));
+function search(q){q=norm(q);if(!q)return null;const R=all().R.filter(r=>!r.hid),ppl=R.filter(r=>match(hay(r),q)),pr=pairs().filter(o=>!o.a.hid&&!o.b.hid&&match(norm([o.no,o.k,o.n,o.tag,o.a.call,o.b.call,o.a.real,o.b.real].join(' ')),q)),un=units().filter(u=>match(norm([u.w,u.lead?u.lead.call:'',(G('UNIT_LORE')||{})[u.w]?[G('UNIT_LORE')[u.w].sp,G('UNIT_LORE')[u.w].en].join(' '):''].join(' ')),q));
  /* a paper answers to its kind, its number, or to the kind together with a name */
  const W=q.split(' '),kd=Object.keys(KIND).map(k=>[k,norm(KIND[k].en+' '+KIND[k].th+' '+KIND[k].code)]),dc=[];
  for(const r of R)for(const[k,h]of kd){const d=doc(r,k);if(!d)continue;const hs=h+' '+norm(d.no)+' '+(d.part?d.full?'ครบแล้ว':'ยังไม่ครบ':''),kw=W.filter(w=>hs.includes(w)&&!hay(r).includes(w));if(kw.length&&W.every(w=>hs.includes(w)||hay(r).includes(w)))dc.push(d)}

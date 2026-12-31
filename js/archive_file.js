@@ -33,7 +33,7 @@ function frame(el,x){
  if(ln.children.length>1)L.appendChild(ln);
  const acts=el.querySelector('.dz-acts');if(acts)L.appendChild(acts);
  const M=document.createElement('div');M.className='af-m0';fold.insertBefore(M,fold.firstChild);
- const S=document.createElement('div');S.className='af-s';S.appendChild(stack);const ft=document.createElement('div');ft.className='af-ft';S.appendChild(ft);M.append(L,S,nav);
+ const S=document.createElement('div');S.className='arf-s';S.appendChild(stack);const ft=document.createElement('div');ft.className='af-ft';S.appendChild(ft);M.append(L,S,nav);
  /* the biography in sheets: the history, what the class wrote, the statements of his variants. One sheet, no sheets to turn */
  {const a=arts[KD.indexOf('bio')],SH=a?[['.dz2-memo','ประวัติ'],['.dz-memo','จากเพื่อนร่วมรุ่น'],['.dz-vx','คำแถลงของร่าง']].map(q=>[a.querySelector(':scope>'+q[0]),q[1]]).filter(q=>q[0]):[];
   if(a&&SH.length>1&&!r.dev&&!r.uniq){const pg=document.createElement('nav');pg.className='af-pg';pg.setAttribute('aria-label','แผ่นในเอกสารนี้');pg.innerHTML=SH.map((q,i)=>'<button type="button" data-i="'+i+'"><b>'+(i+1)+'</b> <span>'+q[1]+'</span></button>').join('');a.querySelector('.dz-h').after(pg);

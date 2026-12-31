@@ -37,11 +37,11 @@ with sync_playwright() as p:
             r=pg.evaluate("""q=>{const A=A9(),me=A.me,M=A.M;PUT(q[0],q[1],q[2],{yaw:q[3],on:true});if(me.gun.startsWith('hg|'))A.swap(0);afRun(80);let w=0,gun='';const E9={},h=M.say;M.say=(k,o)=>{if(me.wr)E9[k]=(E9[k]||0)+1;return h(k,o)},FI=d=>{const z=document.querySelector('.af-tc'),f=z&&z.querySelector('[data-tb=f]');if(f){const r=f.getBoundingClientRect();f.dispatchEvent(new PointerEvent(d?'pointerdown':'pointerup',{pointerId:11,clientX:r.x+9,clientY:r.y+9,bubbles:true,cancelable:true,pointerType:'touch'}))}else (d?afST().G.R.domElement:document).dispatchEvent(new MouseEvent(d?'mousedown':'mouseup',{button:0,bubbles:true,cancelable:true}))};let dn=0;const am=()=>A.range.state().ammo,I0=am();let I1;STK(60);let was=0;for(let i=0;i<200;i++){if(me[q[4]]>q[5]&&!was&&me.on){BTN('jump',1);was=i+1}if(was&&i===was+5)BTN('jump',0);if(me.wr){w++;gun=me.gun;if(!dn){dn=1;FI(1)}}afRun(1);if(me.wr)I1=am();if(w&&!me.wr)break}FI(0);STK(0);M.say=h;return {w,gun,I0,I1}}""",RUN[k]);ck(nm+': the rifle fires from the panel',r['w']>10 and r['gun'].startswith('ar|') and r['I1']<r['I0'],r)
             if en:
                 pg.evaluate("PCM.arenafps._paint()");th+=pg.evaluate(TH,'.af-hud');ck(nm+': in English',not th,th[:6])
-            pg.evaluate("window.requestAnimationFrame=window.__raf;PCM.arenafps.back();document.querySelector('[data-a=menu]').click()")
+            pg.evaluate("window.requestAnimationFrame=window.__raf;PCM.arenafps.back();document.querySelector('#pcmAF [data-a=menu]').click()")
             if not t:
                 pg.evaluate(f"document.querySelector('[data-mp={k}]').click();document.querySelector('[data-a=go]').click();afHalt();afRun(200);HEAR();0")
                 r=pg.evaluate("""()=>{const M=A9().M;A9().me.prot=1e9;let sw=0;afRun(3600,(A,i)=>{if(i%60===0)sw+=M.P.filter(p=>p.bot&&p.sw).length});return {k:M.P.reduce((s,p)=>s+p.k,0),sw,dr:EV9.filter(e=>e[0]==='kill'&&e[3]==='water').length}}""");ck(nm+': a minute with computer players',r['k']>3 and r['dr']==0,r)
-                pg.evaluate("window.requestAnimationFrame=window.__raf;PCM.arenafps.back();document.querySelector('[data-a=menu]').click()")
+                pg.evaluate("window.requestAnimationFrame=window.__raf;PCM.arenafps.back();document.querySelector('#pcmAF [data-a=menu]').click()")
             ck(nm+': no errors',not er,er[:3]);er.clear()
         c.close()
     b.close()
