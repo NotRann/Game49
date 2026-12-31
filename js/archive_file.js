@@ -22,7 +22,7 @@ function frame(el,x){
  /* a paper that is locked: refused, with what opens it. The page itself holds nothing else */
  Object.keys(rowOf).forEach(k=>{const w=rowOf[k];if(w.classList.contains('open'))return;const a=arts[KD.indexOf(k)],d=D.doc(r,k)||{have:0,need:1,what:''};if(!a)return;
   const box=document.createElement('div');box.className='af-no';box.innerHTML='<b>ACCESS DENIED</b><p><span>ปิดผนึก</span> '+D.KIND[k].en+'</p><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>'+
-   '<div class="af-m" role="img" aria-label="'+d.have+'/'+d.need+'"><span>'+Array.from({length:d.need},(_,n)=>'<u class="'+(n<d.have?'on':'')+'"></u>').join('')+'</span><em>'+d.have+'/'+d.need+'</em></div>';
+   '<div class="arf-m" role="img" aria-label="'+d.have+'/'+d.need+'"><span>'+Array.from({length:d.need},(_,n)=>'<u class="'+(n<d.have?'on':'')+'"></u>').join('')+'</span><em>'+d.have+'/'+d.need+'</em></div>';
   a.querySelector('.dz-h').after(box)});
  /* the photograph itself moves, so whatever happens to it (59, the grader) still happens */
  const L=document.createElement('aside');L.className='af-l';const row={},dl=arts[0].querySelector('.dz-id dl');
@@ -40,7 +40,7 @@ function frame(el,x){
  if(ln.children.length>1)L.appendChild(ln);
  const acts=el.querySelector('.dz-acts');if(acts)L.appendChild(acts);
  const M=document.createElement('div');M.className='af-m0';fold.insertBefore(M,fold.firstChild);
- const S=document.createElement('div');S.className='af-s';S.appendChild(stack);const ft=document.createElement('div');ft.className='af-ft';S.appendChild(ft);M.append(L,S,nav);
+ const S=document.createElement('div');S.className='arf-s';S.appendChild(stack);const ft=document.createElement('div');ft.className='af-ft';S.appendChild(ft);M.append(L,S,nav);
  /* the five measures of the observer file as a figure, from the same five bars */
  el.querySelectorAll('.dz2-mts').forEach(m=>{const V=[...m.querySelectorAll('.dz2-mt')].map(q=>[q.querySelector('span').textContent,parseFloat(q.querySelector('u i').style.width)||0,q.classList.contains('top')?'top':q.classList.contains('low')?'low':'']);if(V.length!==5)return;
   const P=(i,q)=>{const t=(i*72-90)*Math.PI/180;return[(110+Math.cos(t)*q).toFixed(1),(92+Math.sin(t)*q).toFixed(1)]},ring=q=>'<polygon class="g" points="'+V.map((_,i)=>P(i,q)).join(' ')+'"/>',w=document.createElement('div');w.className='af-rad';

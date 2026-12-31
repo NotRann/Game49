@@ -21,6 +21,6 @@ s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_loadout_te
     for m,e in(('dustline','modern'),('blacksite','nexus')):
         pg=go(1280,720,opt={'map':m});pg.evaluate(LO);pg.wait_for_timeout(1800);E9.append((e,pg.evaluate("[document.querySelector('.af-lo').dataset.era,getComputedStyle(LQ('.lo-fo .ap')).backgroundColor]"),pg.evaluate(PXH)[0]));r=pg.evaluate("()=>{LC('[data-ls=sk]');LC('[data-lx=pick]');return !!LQ('[data-skp=node]')}");ck(e+': only its own rewards are offered',r==(e=='nexus'),r);ck(e+': no errors',not pg.er,pg.er);pg.c9.close()
     ck('each era has its own look and room',all(a==b[0] for a,b,_ in E9) and E9[0][1][1]!=E9[1][1][1] and E9[0][2]!=E9[1][2],E9)
-    pg=go(1000,640,mode='gg');pg.evaluate("document.querySelector('.af-nav [data-tb9=lo]').click()");ck('Gun Game: no loadout screen, and it says why',pg.evaluate("[document.querySelector('.af-lo').classList.contains('on'),document.querySelector('[data-pane=lo]').innerText.includes('Gun Game')]")==[False,True]);pg.c9.close();b.close()
+    pg=go(1000,640,mode='gg');pg.evaluate("document.querySelector('.af-nav [data-tb9=lo]').click()");ck('Gun Game: the loadouts open all the same, and it says that this mode has weapons of its own',pg.evaluate("[document.querySelector('.af-lo').classList.contains('on'),document.querySelector('.af-lo .lo-ti small').innerText.includes('ใช้อาวุธของโหมดเอง')]")==[True,True]);pg.c9.close();b.close()
 print(f'{n} checks {bad} failed');sys.exit(bad>0)
 """)

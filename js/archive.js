@@ -111,7 +111,7 @@ function openFile(q){const x=find(q.n);if(!x){body.innerHTML=none('แฟ้ม�
  window.show(x.p.i,true)}
 function dress(i){const el=stage.querySelector('.dz');if(!el||el.dataset.af)return;const q=cur(),p=(G('view')||[]).find(v=>v.i===i);if(!p)return;const x=find(p.name);if(!x)return;
  if(q.n!==p.name){q.n=p.name;q.y=0;scrollTo(0,0)}
- ctl=F.frame(el,{r:x.r,form:x.form,want:q.k,on:(k,first)=>{q.k=k;D.read(q.n,k);if(!first){const s=el.querySelector('.af-s'),h=R.querySelector('.a-bar').offsetHeight,t=s.getBoundingClientRect().top;if(t<h-4)scrollBy(0,t-h-6)}},
+ ctl=F.frame(el,{r:x.r,form:x.form,want:q.k,on:(k,first)=>{q.k=k;D.read(q.n,k);if(!first){const s=el.querySelector('.arf-s'),h=R.querySelector('.a-bar').offsetHeight,t=s.getBoundingClientRect().top;if(t<h-4)scrollBy(0,t-h-6)}},
   pair:id=>go({s:'pairf',id}),unit:w=>go({s:'unitf',w}),own:()=>go({s:'file',n:x.r.name})});crumbs();bar();T(()=>G('measure')());}
 
 /* ---- moving ---- */
