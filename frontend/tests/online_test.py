@@ -50,7 +50,7 @@ with sync_playwright() as p:
     ck('5b the token for our own servers names him and lives an hour',(lambda t:t['email']=='rann@x.test' and 3000<t['exp']-time.time()<3700)(A.evaluate("PCM_ONLINE.token().then(t=>JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))")))
     # ---- names
     B=device();ck('7 a user name that is taken, in capitals too',[call(B,"PCM_ONLINE.free('%s')"%h) for h in('rann49','RANN49','other1')]==[False,False,True] and call(B,"PCM_ONLINE.register({email:'b@x.test',handle:'Rann49',name:'BB',pw:'password9'})")=='ERR handleTaken')
-    ck('7b an e-mail that has an account',call(B,"PCM_ONLINE.register({email:'rann@x.test',handle:'bbb1',name:'BB',pw:'password9'})")=='ERR taken' and B.evaluate(S+'.st')=='guest')
+    ck('7b an e-mail that has an account',call(B,"PCM_ONLINE.register({email:'rann@x.test',handle:'bbb1',name:'BB',pw:'notmine99'})")=='ERR taken' and B.evaluate(S+'.st')=='guest')
     http('POST',DB+'/__set',{'path':f'pcm/public/{pid}/changed','value':1});ck('another display name: same id, same user name, same save',call(A,"PCM_ONLINE.rename('Zulu')")==True and A.evaluate(S+'.me')['pid']==pid and dump()['public'][pid]['name']=='Zulu' and dump()['savemeta'][pid]['brawl']['rev']>=1)
     ck('again at once: asked to wait',call(A,"PCM_ONLINE.rename('Yankee')")=='ERR soon')
     # ---- unauthorised access, straight at the server with a real login of somebody else

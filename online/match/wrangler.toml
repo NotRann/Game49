@@ -8,6 +8,8 @@ no_bundle = true
 PROJECT = "game49-b9e97"
 DB = "https://game49-b9e97-default-rtdb.asia-southeast1.firebasedatabase.app"
 ORIGIN = "https://notrann.github.io"
+# "0": only players with an account. "1": also guests, who are called Anon and a number
+GUESTS = "1"
 
 [[durable_objects.bindings]]
 name = "DESK"

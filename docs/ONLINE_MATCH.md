@@ -44,6 +44,12 @@ There is one set of rules, `arsenal/src/arena/sim.js` with everything it uses (w
 - **Friends' party is not kept twice.** The server reads it from Firebase with the token of each player.
 - **No service key anywhere.** The server cannot write to the database, so results are kept on the device like those of any other match, and there are no online rankings yet.
 
+## Without an account
+
+A guest may look for a match and use rooms with a code. The match server sees from the signed guest login of Firebase that he has no account and gives him a number and a name of its own, `Anon` and five digits, always the same for the same guest login. No friends, no party. A suspended player could come back as a guest; to let only accounts in, set `GUESTS = "0"` in `online/match/wrangler.toml` and push.
+
+The PRIVATE MATCH screen offers the rooms too (`friends` in `arena_online.js`). Test: `frontend/tests/online_guest_test.py`.
+
 ## What is checked
 
 Steps against time (no running faster), position, rate of fire, rounds in the gun, reload time, swap, how far the sight can be up, place of the muzzle, weapon in the hands, alive or not, equipment left and its pause, loadout against era and fit, size and rate of messages, room codes (8 wrong ones a minute), keys for a seat. What cannot be is left out and written into the log with player, match and ping.
