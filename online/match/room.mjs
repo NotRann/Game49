@@ -23,7 +23,7 @@ export class Room {
     /* too much talk */ if (now - s.nt > 1000) { s.nt = now; s.n = 0; s.by = 0; } s.by += text.length; if (++s.n > 120 || s.by > 9e4) { this.strange(s.seat, 'flood', { n: s.n, by: s.by }, 1); return c.conn.close(4008, 'flood'); }
     if (Array.isArray(m)) { if (s.in && this.st === 'live') this.host.hear(s.seat, m.filter((q) => { if (Array.isArray(q) && q[0] === 'k') { this.dressed(s, q[1]); return false; } return true; })); return; }
     if (m.k === 'ping') return c.conn.send(`{"k":"pong","t":${+m.t || 0},"s":${now}}`); if (m.k === 'rtt') { s.ping = Math.max(0, Math.min(9999, m.v | 0)); return; }
-    if (m.k === 'ready') { if (!s.ready) { s.ready = 1; s.t0 = now; if (this.st === 'live') this.sit(s); this.people(); } return; } if (m.k === 'leave') { this.S.delete(s.key); this.out(s, 'left'); c.s = null; c.conn.close(1000, 'bye'); return; }
+    if (m.k === 'ready') { if (!s.ready) { s.ready = 1; s.t0 = now; if (this.st === 'live') this.sit(s); this.people(); } return; } if (m.k === 'anew') { if (this.st === 'live' && s.in) this.host.M.anew(this.host.M.P[s.seat]); return; } if (m.k === 'leave') { this.S.delete(s.key); this.out(s, 'left'); c.s = null; c.conn.close(1000, 'bye'); return; }
   }
   /* what he wants to carry is looked at; what is wrong is taken off and he is told */
   dressed(s, k, now) { const q = look(k, this.spec.map, this.spec.ban || []); if (k && q.bad.length) { this.strange(s.seat, 'kit', q.bad.slice(0, 6).join(' · '), 1); this.to(s, { k: 'kit', kit: q.kit }); } s.kit = q.kit; const b = this.host.M.P[s.seat]; if (!now && s.in && !b.off9) this.host.hear(s.seat, [['k', q.kit]]); }

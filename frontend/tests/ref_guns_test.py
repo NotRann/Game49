@@ -5,7 +5,7 @@ SRC=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_loadout_
 exec(SRC[SRC.index('U=('):SRC.index('with sync_playwright')])
 b=None;s0=SRC.index('    def go(w,h');s1=SRC.index("    pg=go(1440,810);start(pg)");exec('\n'.join(l[4:] for l in SRC[s0:s1].split('\n')))
 F="""()=>{window.S9=n=>{for(let i=0;i<n;i++)A9().step(1/60)};window.DV=()=>document.querySelector('.af-lo').dataset.v;
-window.TAKE=(k,id)=>{OPEN();while(DV()!=='main')LC('[data-lx=back]');LC(`[data-ls=${k}]`);LC('[data-lx=pick]');const f=LQ(`[data-lfi="${OPX_DATA.FI[id]?1:0}"]`);if(f)f.click();const c=[...document.querySelectorAll('.af-lo [data-lg]')].find(x=>x.dataset.lg===id);if(!c)throw new Error('not listed '+id);c.click();const t=LQ('[data-lx=take]');if(t)t.click();const a=LQ('[data-lx=apply]');if(!a.disabled)a.click();else document.querySelector('.af-lo [data-a=lox]').click();LIFE();CALM();if(k==='s'){A9().swap(1);S9(70)}S9(60)};
+window.TAKE=(k,id)=>{OPEN();while(DV()!=='main')LC('[data-lx=back]');LC(`[data-ls=${k}]`);LC('[data-lx=pick]');const f=LQ(`[data-lfi="${OPX_DATA.FI[id]?1:0}"]`);if(f)f.click();const c=[...document.querySelectorAll('.af-lo [data-lg]')].find(x=>x.dataset.lg===id);if(!c)throw new Error('not listed '+id);c.click();const t=LQ('[data-lx=take]');if(t)t.click();document.querySelector('.af-lo [data-a=lox]').click();LIFE();CALM();if(k==='s'){A9().swap(1);S9(70)}S9(60)};
 window.MC=()=>window.__mc;0}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])

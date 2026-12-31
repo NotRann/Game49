@@ -35,7 +35,7 @@ export const sign = (id) => { let h = 2166136261; const o = []; for (let i = 0; 
 /* ---------- parts ---------- the changes come from parts.js, limits included; bi: a bipod, which only works crouched and standing still */
 export const partsOf = (w, att) => { const T = tune(w, att); return { up: T.k('up'), side: T.k('side'), rec: T.k('rec'), first: T.k('first'), dev: (AM[T.am] || {}).even || 1, imp: T.k('imp'), bi: T.bi }; };
 const RV = /Stubb|Model 500|Python|RSh-12|Mateba|1858|Judge|Redhawk|Thunder|Gyrojet|TP-82/;
-export const kindOf = (w) => (w[2] === 'hg' ? (w[3] === 'au' ? 'mp' : RV.test(w[0]) ? 'rv' : 'hg') : KIND[w[2]] ? w[2] : null);
+export const kindOf = (w) => (w[2] === 'hg' ? (['au', 'pb'].includes(live(w)[3]) ? 'mp' : RV.test(w[0]) ? 'rv' : 'hg') : KIND[w[2]] ? w[2] : null);
 /* the profile of one gun. w: row of the catalogue */
 export function recoilOf(w, att) { w = live(w);
   const k = kindOf(w); if (!k) return null; const K = KIND[k], id = w[2] + '|' + w[0], O = OWN[id] || {}, Z = sign(id), P = partsOf(w, att), [mD, mR, mM] = K.m, D = cl(w[4] / mD, .5, 2), rpm = w[5] || mR, L = cl((w[6] || 1) / mM, .3, 3), hyper = w[3] === 'bu' || w[3] === 'hb' || w[3] === 'tb';

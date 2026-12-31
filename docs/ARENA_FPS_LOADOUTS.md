@@ -25,6 +25,7 @@ Before, NEXUS shared weapons, rewards and saved classes with MODERN, and special
 Shared on purpose: weapon level and unlocks, camouflages, builds saved in the Gunsmith. A class that follows "the current Gunsmith build" keeps doing so.
 
 ## In a match
+Since v2.42 there is nothing to confirm: `docs/ARENA_FPS_GUNSMITH.md`.
 Key L (phone: the loadout button) opens a short list at one side. The match, the HUD and walking go on. One press on a class: it is used at the next start, as before. "แต่งละเอียด" or G opens the full screen, where the tabs of the other times work too; what is saved there does not touch the match.
 Menus over a match are translucent without blur (`--mb`). A pause still stops the match, as before.
 

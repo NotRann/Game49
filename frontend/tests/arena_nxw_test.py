@@ -3,7 +3,7 @@ import sys;U0=sys.argv[1:];s=open(__file__.replace('arena_nxw_test','arena_load_
 import os
 H=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'arena_loadout_test.py')).read();H=H[H.index('H="""')+5:];H=H[:H.index('"""')]
 F="""()=>{window.requestAnimationFrame=()=>0;window.DV=()=>document.querySelector('.af-lo').dataset.v;const M=A9().M;M.evm&&(M.evm.start=()=>'x');window.S9=n=>{for(let i=0;i<n;i++)A9().step(1/60)};
-window.TAKE=(id)=>{M.t=0;M.edgeStep=null;M.A=M.B=0;OPEN();while(DV()!=='main')LC('[data-lx=back]');LC('[data-ls=p]');LC('[data-lx=pick]');const f=LQ('[data-lfi="1"]');if(f)f.click();const c=[...document.querySelectorAll('.af-lo [data-lg]')].find(x=>x.dataset.lg===id);if(!c)throw new Error('not listed '+id);c.click();const t=LQ('[data-lx=take]');if(t)t.click();const a=LQ('[data-lx=apply]');if(!a.disabled)a.click();else document.querySelector('.af-lo [data-a=lox]').click();LIFE();CALM();S9(60)};
+window.TAKE=(id)=>{M.t=0;M.edgeStep=null;M.A=M.B=0;OPEN();while(DV()!=='main')LC('[data-lx=back]');LC('[data-ls=p]');LC('[data-lx=pick]');const f=LQ('[data-lfi="1"]');if(f)f.click();const c=[...document.querySelectorAll('.af-lo [data-lg]')].find(x=>x.dataset.lg===id);if(!c)throw new Error('not listed '+id);c.click();const t=LQ('[data-lx=take]');if(t)t.click();document.querySelector('.af-lo [data-a=lox]').click();LIFE();CALM();S9(60)};
 window.SHOTS=[];const s=M.shot,fl=M.fly;M.shot=function(...a){if(a[0].me)SHOTS.push('s');return s.apply(this,a)};M.fly=function(...a){if(a[0].me)SHOTS.push('f');return fl.apply(this,a)};window.MC=()=>PCM.arenafps._eng9().ARENA_PARTS.mech;0}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
