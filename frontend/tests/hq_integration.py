@@ -117,7 +117,7 @@ with sync_playwright() as p:
     check('no pre-existing key removed', not removed, removed)
     check('seeded saves untouched by HQ + engine hand-offs (g49me,g49ops,rlmNightVar,brVar:ward,brSpd,a49vol,g49_q6)', all(after.get(k) == SEED[k] for k in ('g49me','g49ops','rlmNightVar','brVar:ward','brSpd','a49vol','g49_q6')), 'changed by existing modules: %s' % changed)
     print('   info: g49_q6 after visiting the Q6 page (Q6 owns/normalises its own save):', 'unchanged' if q6after == SEED['g49_q6'] else 'rewritten by Q6')
-    check('only expected frontend keys added', set(new) <= {'pcmLast', 'pcmHqSeen', 'modeSeen'}, new)
+    check('only expected frontend keys added', set(new) <= {'pcmLast', 'pcmHqSeen', 'modeSeen', 'pcmDzLog'}, new)
     check('page errors during run', not [e for e in errs if 'q6' not in e.lower()], errs[:3])
     b.close()
 fails = [r for r in R if not r[1]]
