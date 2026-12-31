@@ -58,7 +58,7 @@ export function createKit(x) {
   const me9 = (M) => M.P[0];
   /* rounds in the gun, one in the chamber, what is in the pouches */
   function rounds(A, rs) {
-    const b = A.bag(), M = A.M, note = rs.st === 'reload' ? 'กำลังบรรจุ' : rs.fault ? 'ปืนขัดข้อง กดบรรจุ' : ''; if (!b || rs.kind === 'melee') return `<b></b><small>${E(nm(rs.id))}</small>`; const left = b.hand ? b.res : b.mags.reduce((a, n) => a + n, 0), over = Math.max(0, b.n - b.cap), dry = !M.endless && !left;
+    const g9 = A.me.ub && A.me.gl; if (g9) { const c = g9.n > 0 && !g9.load ? 1 : 0; return `<b class="${g9.n < 2 ? 'lo' : ''}">${c}</b><small>สำรอง ${g9.n - c} นัด</small><small>${E(nm(rs.id))} · 40 มม.${c ? '' : ' · กำลังบรรจุ'}</small>`; } const b = A.bag(), M = A.M, note = rs.st === 'reload' ? 'กำลังบรรจุ' : rs.fault ? 'ปืนขัดข้อง กดบรรจุ' : ''; if (!b || rs.kind === 'melee') return `<b></b><small>${E(nm(rs.id))}</small>`; const left = b.hand ? b.res : b.mags.reduce((a, n) => a + n, 0), over = Math.max(0, b.n - b.cap), dry = !M.endless && !left;
     const m = M.endless ? '<small>∞</small>' : me9(M).pk.pool && !b.hand ? `<small class="pl"><b>/${left}</b></small>` : b.hand ? `<small>สำรอง ${b.res} นัด</small>` : `<small class="mg">${b.mags.slice().sort((p, q) => q - p).slice(0, 8).map((n) => `<i style="--k:${Math.round(n / b.cap * 100)}%"></i>`).join('')}<span>${b.mags.length} แม็ก · ${left}</span></small>`;
     return `<b class="${b.n <= b.cap * .25 ? 'lo' : ''}">${b.n - over}${over ? `<sup>+${over}</sup>` : ''}</b>${m}<small>${E(nm(rs.id))}${note ? ' · ' + note : !b.n ? (dry ? ' · กระสุนหมด' : ' · กดบรรจุ') : dry ? ' · แม็กสุดท้าย' : ''}</small>`;
   }
