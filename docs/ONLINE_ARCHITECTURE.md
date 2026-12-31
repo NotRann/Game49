@@ -42,7 +42,7 @@ Sources, read on 31 December 2026: firebase.google.com/pricing, supabase.com/pri
 | `online/server/database.rules.pcm.json` | **the rules on the server. This is where the safety is** |
 | `online/dev/` | local stand-ins and the attack tests of the rules |
 
-Friends, presence and party: `docs/ONLINE_SOCIAL.md`. **Switching it on in Firebase: the last section there.**
+Friends, presence and party: `docs/ONLINE_SOCIAL.md`. Matches against real players and the match server: `docs/ONLINE_MATCH.md`. **Switching it on in Firebase: the last section there.**
 
 ## Records (`/pcm`)
 
