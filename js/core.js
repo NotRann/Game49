@@ -2148,8 +2148,8 @@ let MENU_G='';
 const MENU_GROUPS={
  battle:{ic:'⚔️',n:'แบทเทิล',d:'Quick match · Brawl · Tournament · 🌐 ออนไลน์',ids:['h:⚔️ Quick match','mCpu','m2p','mNet','h:🗳️ Brawl','mBrawl','mNetB','mTour','mRush','mSurv','mDaily','mMine'],sv:[]},
  adv:{ic:'🗺️',n:'ผจญภัย',d:'🧩 วอร์ดวน 49 · 🎖️ ผู้บังคับหมู่ · Roguelite · Tower · Auto Battle · 🏯 Attack on Thos',ids:['h:🧩 โรกไลก์','mWL','mRogue','h:🏗️ ไต่ด่าน & วางแผน','mCmd','mTower','mAuto','mTD'],sv:['rogue','tower','auto']},
- mini:{ic:'🎮',n:'มินิเกม',d:'🏃 เวรวุ่น 49 · 💎 เรียงแถว 49 · ⚽ Candidate Cup · Penalty · Boss Assault · Hell Week · Dorm',ids:['h:🕹️ Arcade','mM3','mClassic','h:⚽ กีฬา','mFB','h:🎮 Simulation','mDle','mWR','mHell','mDorm'],sv:['hell','dorm']},
- classic:{ic:'🎯',n:'Arcade คลาสสิก',d:'',ids:['mArcQ','mPen','mBrk'],sv:[],hide:1,back:'mini'},
+ mini:{ic:'🎮',n:'มินิเกม',d:'🏃 เวรวุ่น 49 · 💎 เรียงแถว 49 · ⚽ Candidate Cup · Hell Week · Dorm',ids:['h:🕹️ Arcade','mM3','h:⚽ กีฬา','mFB','h:🎮 Simulation','mDle','mWR','mHell','mDorm'],sv:['hell','dorm']},
+ classic:{ic:'🎯',n:'Arcade คลาสสิก',d:'',ids:['mArcQ','mPen','mBrk'],sv:[],hide:1,back:'bh'},
  story:{ic:'📖',n:'เนื้อเรื่อง',d:'📜 Kardia · บทที่ 1',ids:['h:📜 Kardia','mRPG','h:👁️ he.exe','mHx','mHxS','mP2'],sv:[]}};
 const MG_AL={quick:'battle',brawl:'battle',long:'adv',wl:'adv',td:'adv',sim:'mini',arc:'mini',fb:'mini',rpg:'story',hx:'story'};
 const MG_HX=['h:👁️ he.exe','mHx','mHxS','mP2'];

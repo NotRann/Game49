@@ -31,7 +31,7 @@ def main(out,W=390,H=844,url='http://localhost:8797/index.html?v=tr'):
                 r=dict(where=where,id=it['id'],name=it['n'],dest=s,stuck=s==a0,err=pg.er[:1]);R.append(r);print(where,'|',it['id'],'|',it['n'],'→',s,r['err'] or '',flush=True);pg.context.close()
             return items
         nav=run('menu',[],'.hq-n');s2=run('menu row 2',[],'.hq-sec2 button')
-        pa=run('PLAY',[('.hq-n',0)],'.pc .a');T='#arBody .nh-t[data-k],#arBody .nh-recap,#arBody [data-go]'
+        pa=run('PLAY',[('.hq-n',0)],'.pc .a');T='#arBody .nh-t[data-k],#arBody .nh-recap,#arBody [data-go],#arBody .bhub [data-k]'
         seen=set()
         for src,L,q,pre in (('menu',nav,'.hq-n',[]),('menu row 2',s2,'.hq-sec2 button',[]),('PLAY',pa,'.pc .a',[('.hq-n',0)])):
             for it in L:

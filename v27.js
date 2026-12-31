@@ -96,7 +96,7 @@ const _ALLP=ALLP,_draft=draftPool;
 let _avail=null,_availT=0;
 function availSet(){const now=Date.now();if(_avail&&now-_availT<800)return _avail;_avail=new Set(_ALLP().map(p=>p.name));_availT=now;return _avail}
 const isUn=n=>availSet().has(n);
-V27.isUn=isUn;
+V27.isUn=isUn;/* read only, for the FIGHTERS tab of the Brawl hub (js/brawlhub.js) */V27.fx={isUn,name:n=>byName(n),known:n=>!!(Q[n]||ACHF[n]),lock:n=>lockTxt(n),stars:n=>stars(n),wins:n=>+(QS.f[n]||0),trial:()=>trialForms()};
 
 /* ================= 3 · quest stats ================= */
 const QS=LSg('g49q',{b:{},f:{},used:[],days:[],dec:[],gifts:0,rivW:0});
@@ -1406,6 +1406,15 @@ try{PN_LIST.unshift({v:'2.33',d:'31 ธ.ค. 2569',ic:'🧨',t:'อุปกร�
  '🚫 ของยุคหนึ่งไม่ไปโผล่ในอีกยุค NEXUS จำอุปกรณ์ที่เลือกแยกจากสนามปัจจุบัน',
  '📋 หน้าเลือกอุปกรณ์เรียงตามหน้าที่ บอกเวลาก่อนพ้นมือ ระยะขว้าง สิ่งที่ใช้แก้ทาง และผลของ EMP',
  '🎯 สนามยิงปืน: เลือกยุคแล้วลองได้ทุกชิ้น']})}catch(e){}
+try{PN_LIST.unshift({v:'2.34',d:'31 ธ.ค. 2569',ic:'🗳️',t:'Brawl หน้าใหม่ · 6 แท็บ',tag:['ui'],u:'O',l:[
+ '🗳️ Brawl แบ่งเป็น 6 แท็บ: BATTLE · TEAM · CHALLENGES · ARCADE · TOGETHER · FIGHTERS ทุกโหมดเดิมยังอยู่ครบ กติกาและเซฟไม่เปลี่ยน',
+ '⚔️ BATTLE: เลือกกติกา Skirmish ทั้ง 12 แบบได้จากหน้าแรก เห็นนักสู้ เพิร์ก ยศ และผลแมตช์ล่าสุด',
+ '🏆 CHALLENGES: Daily, Survival, Boss Rush, Tournament และ Ranked พร้อมสถิติของคุณ',
+ '🕹️ ARCADE: Penalty Showdown กับ Boss Assault ย้ายมาจากหน้ามินิเกม',
+ '🌐 TOGETHER: สร้างห้องหรือเข้าห้อง Brawl ออนไลน์ด้วยโค้ดได้จากหน้านี้',
+ '👥 FIGHTERS: ดูนักสู้และทุกร่าง ค้นหา กรอง ดูวิธีปลดล็อกและ Mastery แล้วเลือกคนลงสนามได้',
+ '🎬 หน้าเลือกนักสู้ ชุดปฏิบัติการ และสนาม อ่านง่ายขึ้น หน้า VS บอกเป้าหมายและกฎของสนาม',
+ '🔧 แก้แถบเตือนสีแดงที่ขึ้นเองเมื่อออกจากแมตช์เร็ว และสถานะห้องออนไลน์ที่ขึ้นว่ายังไม่เชื่อมต่อทั้งที่ต่ออยู่']})}catch(e){}
  if(typeof MODE_NOTES!=='undefined'&&MODE_NOTES.gen){const P=PN_LIST[0];MODE_NOTES.gen.n='v'+P.v+' · '+P.t.split(' · ')[0];MODE_NOTES.gen.ic=P.ic;MODE_NOTES.gen.v='p'+P.v;MODE_NOTES.gen.l=P.l}}catch(e){}
 
 /* style */
