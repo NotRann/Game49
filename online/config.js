@@ -1,5 +1,5 @@
 /* online/config.js — where the online service is. Nothing here is a secret: a Firebase web key only names the project; what may be read or written is decided by the rules on the server (online/server).
-   Development: on localhost, localStorage.pcmOnEnv = '{"auth":"http://127.0.0.1:9099","db":"http://127.0.0.1:9000"}' uses the local stand-ins (online/dev). Anywhere else that key is ignored. */
+   Development: on localhost, localStorage.pcmOnEnv = '{"auth":"http://127.0.0.1:9099","db":"http://127.0.0.1:9000","match":"ws://127.0.0.1:8790"}' uses the local stand-ins (online/dev). Anywhere else that key is ignored. */
 export const PROD={apiKey:"AIzaSyAxaveLQl6qteCKCVlnABAFf9JYBxw2s6M",authDomain:"game49-b9e97.firebaseapp.com",databaseURL:"https://game49-b9e97-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"game49-b9e97",storageBucket:"game49-b9e97.firebasestorage.app",messagingSenderId:"1011950925820",appId:"1:1011950925820:web:daa83205692859bc0f2479"};
 const local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 export const ENV=(()=>{if(!local)return null;try{const e=JSON.parse(localStorage.getItem('pcmOnEnv')||'null');return e&&/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(e.auth)&&/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(e.db)?e:null}catch(e){return null}})();

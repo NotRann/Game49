@@ -1,11 +1,16 @@
 {
- "name": "pcm-online-dev",
- "private": true,
- "description": "Local stand-ins for the online service. Nothing here is loaded by the game.",
- "scripts": {
-  "auth": "firebase emulators:start --only auth --project demo-pcm",
-  "db": "node db_server.mjs",
-  "rules": "node rules_test.mjs && node social_rules_test.mjs"
- },
- "devDependencies": { "firebase": "10.12.2", "firebase-tools": "^13", "targaryen": "^3.1.0" }
+  "name": "pcm-online-dev",
+  "private": true,
+  "description": "Local stand-ins for the online service. Nothing here is loaded by the game.",
+  "scripts": {
+    "auth": "firebase emulators:start --only auth --project demo-pcm",
+    "db": "node db_server.mjs",
+    "rules": "node rules_test.mjs && node social_rules_test.mjs",
+    "match": "WS_FROM=$PWD/package.json PORT=8790 DEV=1 PROJECT=demo-pcm DB=http://127.0.0.1:9000 ADMIN=test node ../match/node.mjs"
+  },
+  "devDependencies": {
+    "firebase": "10.12.2",
+    "firebase-tools": "^13",
+    "targaryen": "^3.1.0"
+  }
 }

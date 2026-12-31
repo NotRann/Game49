@@ -13,7 +13,7 @@ export function createReplay(M) {
     final() { const k = kills.filter((q) => q.own).pop(); return k && k.t > M.t - 7 ? cut(k.a, k.t - 3.8, k.t + 1.3, { v: k.v, k: k.t, n: 1 }) : null; },
     get best() { if (want) { const q = cut(want.who, Math.max(want.a - 2, want.t - 7.5), M.t, { n: want.n, k: want.t }); if (q) { best = q; want = null; } } return best && best.n > 1 ? best : null; }, get home() { return home; },
     /* the best three of the side that won; in a match without sides the best three of all */
-    top() { const o = M.over || {}, L = M.P.filter((p) => (typeof o.w === 'string' ? 't' + (p.team || 0) === o.w : true)); return L.sort((a, b) => (M.mode === 'gg' ? b.lv - a.lv : 0) || b.score - a.score || b.k - a.k).slice(0, 3); }
+    top() { const o = M.over || {}, L = M.P.filter((p) => !p.off9 && (typeof o.w === 'string' ? 't' + (p.team || 0) === o.w : true)); return L.sort((a, b) => (M.mode === 'gg' ? b.lv - a.lv : 0) || b.score - a.score || b.k - a.k).slice(0, 3); }
   };
 }
 const ang = (a, b, u) => { let d = (b - a) % 6.28318; if (d > 3.14159) d -= 6.28318; if (d < -3.14159) d += 6.28318; return a + d * u; };

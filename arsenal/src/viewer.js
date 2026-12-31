@@ -23,6 +23,7 @@ import { user as IUSER, SETS, label as ironLabel } from './sights.js';
 /* arena: a renderer of its own, one weapon view, one map */
 /* asking after every shader whether it is in order makes the browser wait for each one before the next begins. Players get them all at once; the tests go on asking */
 const newGL = (o) => { const R = owned(new WebGLRenderer(o)); R.debug.checkShaderErrors = !!navigator.webdriver && !window.GLFAST; return R; };
+export { netMap } from './arena/net_maps.js';
 /* openArenaSteps: the same in pieces, each named before it begins: gl (renderer and light), map (the place and the match), arms (weapons, hands and soldiers). Given up on the way (return()), it leaves nothing behind */
 export const openArena = (host, o) => { const g = openArenaSteps(host, o); let q; do q = g.next(); while (!q.done); return q.value; };
 export function* openArenaSteps(host, o) {

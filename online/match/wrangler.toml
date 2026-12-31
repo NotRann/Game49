@@ -1,0 +1,25 @@
+# the match server of PCM GAME on Cloudflare: docs/ONLINE_MATCH.md. Nothing in here is secret
+name = "pcm-match"
+main = "dist/worker.js"
+compatibility_date = "2026-01-01"
+no_bundle = true
+
+[vars]
+PROJECT = "game49-b9e97"
+DB = "https://game49-b9e97-default-rtdb.asia-southeast1.firebasedatabase.app"
+ORIGIN = "https://notrann.github.io"
+
+[[durable_objects.bindings]]
+name = "DESK"
+class_name = "DeskObject"
+
+[[durable_objects.bindings]]
+name = "MATCH"
+class_name = "MatchObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DeskObject", "MatchObject"]
+
+[observability]
+enabled = true

@@ -1,7 +1,7 @@
 /* online/account.js — the player's account: one state for the whole game, his record, and the copy of his saves on the server.
    window.PCM_ONLINE is the door for everything else. The game never waits for it and never depends on it: without a connection, without an account or with the service switched off, everything plays as before.
    Rules of ownership (docs/ONLINE_ARCHITECTURE.md): the device's save is the player's until he registers; a save is sent on its own only if it follows from what the server has; anything else is a question to the player, never a decision of this file; before something is replaced, a copy is kept. */
-import {LOCAL_OFF} from './config.js';
+import {LOCAL_OFF,ENV} from './config.js';
 import * as A from './auth.js';
 import * as D from './db.js';
 import * as S from './saves.js';
@@ -101,7 +101,7 @@ const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){const x=e&&e.k?e:
 const ui=()=>import('./ui.js');/* a player with an account gets the window beforehand: without a connection it could not be fetched when it is needed to explain just that */if(link)addEventListener('load',()=>setTimeout(()=>idle(()=>ui().catch(()=>{})),6000));
 window.PCM_ONLINE={state,on(f){H.push(f);return()=>{const i=H.indexOf(f);if(i>=0)H.splice(i,1)}},ready:boot,
  /* for the rest of the game */id:()=>X.me&&X.me.pid||'',name:()=>X.me&&X.me.name||'',open:v=>ui().then(m=>m.open(v)).catch(e=>console.warn('online ui',e)),
- /* for our own servers: a signed proof of who this is (docs/ONLINE_ARCHITECTURE.md, "Phase 2") */token:()=>A.token(),
+ /* for our own servers: a signed proof of who this is (docs/ONLINE_ARCHITECTURE.md, "Phase 2") */token:()=>A.token(),/* where the match server is (pcm/meta/match in the database). '' as long as there is none */match:async()=>{const u=ENV&&ENV.match||await D.get('meta/match',{open:1}).catch(()=>'');return/^wss:\/\/[a-z0-9.-]+$/i.test(u||'')||ENV&&/^ws:\/\/(127\.0\.0\.1|localhost):\d+$/.test(u||'')?u:''},
  register:guard(register),login:guard(login),logout:guard(logout),create:guard(create),free:guard(free),rename:guard(rename),erase:guard(erase),reset:guard(m=>A.reset(m.trim())),verify:guard(()=>A.verify()),
  password:guard(async(a,b)=>{if(String(b).length<8)need('weak');await A.again(a);await A.password(b)}),check:guard(async()=>{const u=await A.refresh();if(u){X.verified=u.verified;say()}return X.verified}),
  sync:guard(async()=>{await sync()}),choose:guard(choose),snaps:guard(()=>S.snaps()),restore:guard(restore),backups:guard(backups),restoreOnline:guard(restoreOnline)};
