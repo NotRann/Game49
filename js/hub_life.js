@@ -2,7 +2,7 @@
    It is the ground the whole site stands on, always in the document. Until now it was only hidden when somebody wrote overflow:hidden on <body> itself (body.ovl);
    the match of REALISM locks scrolling by a rule on <html>, ARENA FPS and the main menu by none, so there it stayed drawn, turned its belt and answered the arrow keys underneath.
    Here: whatever covers the screen → body.hub-off: not laid out, not drawn, no focus, no belt (core.js, dossier.js look at the same class), no arrow keys.
-   A game mode closes the open folder as well. It is made again when the page itself is opened, never by leaving the mode. Loads after dz_term.js. */
+   A game mode closes the open folder as well. It is made again when the page itself is opened, never by leaving the mode. Loads after js/archive.js. */
 (function(){'use strict';
 const B=document.body,stage=document.getElementById('stage'),arena=document.getElementById('arena');if(!stage)return;
 const st=document.createElement('style');st.textContent='body.hub-off>header,body.hub-off #app,body.hub-off>.bgphoto,body.hub-off .cls-band,body.hub-off #betaFab{display:none!important}';document.head.appendChild(st);

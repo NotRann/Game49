@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 U=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8797';n=bad=0
 def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,'' if ok else str(x)[:600],flush=True)
-S="()=>({off:document.body.classList.contains('hub-off'),dz:!!document.querySelector('#stage .dz'),app:document.getElementById('app').getClientRects().length,bar:[...document.querySelectorAll('.t-bar')].filter(e=>e.getClientRects().length).length,hq:!!document.getElementById('pcmHQ'),fr:!!document.getElementById('rlm-fr'),of:getComputedStyle(document.body).overflowY,cur:(0,eval)('cur')})"
+S="()=>({off:document.body.classList.contains('hub-off'),dz:!!document.querySelector('#stage .dz'),app:document.getElementById('app').getClientRects().length,bar:[...document.querySelectorAll('.a-bar')].filter(e=>e.getClientRects().length).length,hq:!!document.getElementById('pcmHQ'),fr:!!document.getElementById('rlm-fr'),of:getComputedStyle(document.body).overflowY,cur:(0,eval)('cur')})"
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def go():
@@ -14,7 +14,7 @@ with sync_playwright() as p:
     def moves(pg): a=pg.evaluate(T);pg.wait_for_timeout(700);return a!=pg.evaluate(T)
     gone=lambda s:s['off'] and not s['app'] and not s['bar']
     pg=go();ck('main menu: the character page is not drawn and its belt stands still',gone(pg.evaluate(S)) and not moves(pg),pg.evaluate(S))
-    op=lambda:(pg.evaluate("document.querySelector('.hq-n[data-k=operators]').click()"),pg.wait_for_timeout(1600))
+    op=lambda:(pg.evaluate("document.querySelector('.hq-n[data-k=operators]').click()"),pg.wait_for_timeout(700),pg.evaluate("ARC.go('file',{n:PEOPLE[1].name,k:'id'})"),pg.wait_for_timeout(900))
     op();s=pg.evaluate(S);ck('A, B: the archive opens, a folder with it, the belt turns',not s['off'] and s['dz'] and s['app'] and s['bar'] and moves(pg),s)
     pg.evaluate("document.querySelectorAll('#track .thumb')[5].click()");pg.wait_for_timeout(900);who=pg.evaluate("(0,eval)('cur')")
     pg.evaluate("PCM.hq.show()");pg.wait_for_timeout(900);pg.evaluate("PCM.launcher.launch('realism','legacy');0");pg.wait_for_selector('#oph');pg.wait_for_timeout(900);s=pg.evaluate(S);ck('C: REALISM opens: page, folder and belt are gone',gone(s) and not s['dz'] and not moves(pg),s)
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         tb=pg.evaluate("()=>{const B=[...document.querySelectorAll('.dz-tabs button')];B[1].click();return document.querySelector('.dz-p[data-on]')?.dataset.kind}");ck('its pages turn',tb=='bio',tb)
     ck('no page errors',not pg.er,pg.er[:3]);pg.close()
     for name,js,sel in (('ARENA FPS',"PCM.openArena();0",'#pcmAF'),('BRAWL',"PCM.launcher.launch('brawl','hub');0",'#arena:not([hidden])'),('campaign',"PCM.launcher.launch('campaign','story');0",'#arena:not([hidden])')):
-        pg=go();pg.evaluate("document.querySelector('.hq-n[data-k=operators]').click()");pg.wait_for_timeout(1300);pg.evaluate("PCM.hq.show()");pg.wait_for_timeout(700);pg.evaluate(js);pg.wait_for_selector(sel);pg.wait_for_timeout(1500);s=pg.evaluate(S);ck(name+' straight from the menu: the archive is gone',gone(s) and not s['dz'] and not moves(pg) and not pg.er,[s,pg.er[:2]]);pg.close()
+        pg=go();pg.evaluate("document.querySelector('.hq-n[data-k=operators]').click()");pg.wait_for_timeout(700);pg.evaluate("ARC.go('file',{n:PEOPLE[1].name,k:'id'})");pg.wait_for_timeout(700);pg.evaluate("PCM.hq.show()");pg.wait_for_timeout(700);pg.evaluate(js);pg.wait_for_selector(sel);pg.wait_for_timeout(1500);s=pg.evaluate(S);ck(name+' straight from the menu: the archive is gone',gone(s) and not s['dz'] and not moves(pg) and not pg.er,[s,pg.er[:2]]);pg.close()
     # a phone
     c=b.new_context(viewport={'width':390,'height':780},has_touch=True,is_mobile=True);pg=c.new_page();pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patchSeen','9')");pg.goto(U+'/index.html?v=hl');pg.wait_for_selector('#pcmHQ.ui');s0=pg.evaluate(S);op();s=pg.evaluate(S);ck('phone: gone under the menu, there when opened',gone(s0) and s['dz'] and s['app'],[s0,s]);b.close()
 print(n,'checks',bad,'failed');sys.exit(bad>0)

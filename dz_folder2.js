@@ -473,7 +473,7 @@ function special(el,p,c){
   const gl=()=>{if(!alive())return;el.classList.add('gl');const ph=el.querySelector('.dz-ph');ph&&ph.classList.add('gl');T(()=>{el.classList.remove('gl');ph&&ph.classList.remove('gl')},500);T(gl,8000+Math.random()*9000)};
   T(gl,5500);
   const nav=el.querySelector('.dz-tabs');
-  const ghostTab=()=>{if(!alive()||!nav)return;const bs=[...nav.querySelectorAll('button:not(.dz2-hid)')],b=bs[1+Math.floor(Math.random()*(bs.length-1))];if(!b)return;const o=b.textContent;b.textContent='๕๙';b.classList.add('ph');T(()=>{b.textContent=o;b.classList.remove('ph')},420);T(ghostTab,12000+Math.random()*9000)};
+  const ghostTab=()=>{if(!alive()||!nav)return;const bs=[...nav.querySelectorAll('button:not(.dz2-hid)')],b=bs[1+Math.floor(Math.random()*(bs.length-1))];if(!b)return;const o=b.innerHTML;b.textContent='๕๙';b.classList.add('ph');T(()=>{b.innerHTML=o;b.classList.remove('ph')},420);T(ghostTab,12000+Math.random()*9000)};
   T(ghostTab,9000);
  }
  if(kind==='tally'){
@@ -534,5 +534,6 @@ function onGo(el,i){
  if(c.onTally)c.onTally();
  if(c.onGrader)c.onGrader(i);
 }
-window.DZ2={gate,enhance,onGo};
+/* read only, for the index of the archive (js/archive_data.js) */
+window.DZ2={gate,enhance,onGo,all:allOpen,paid,seals,intel:INTEL,art:ART.map(a=>({k:a.k,en:a.en,th:a.th}))};
 })();
