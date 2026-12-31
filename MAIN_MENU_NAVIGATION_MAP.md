@@ -7,7 +7,7 @@ MAIN MENU
 │   ├─ BRAWL                    Brawl hub (Skirmish · Team 2v2/3v3 · Survival · Daily · Tournament · Boss Rush) · Smash 49 · Tactical Brawl
 │   ├─ CAMPAIGN                 Story (Q1–Q5, Q6, recap) · Q6
 │   └─ MORE MODES               การ์ด · กลยุทธ์ (continue · card battles · Commander · Attack on Thos · BETA) · มินิเกม
-├─ 02 OPERATORS                 dossiers, values, comparison; ☰ study, commanders filter, achievements, ID card, settings
+├─ 02 DOSSIER                   the archive (docs/DOSSIER_ARCHIVE.md): personnel, SYN-RIV, units, documents, evidence; ☰ study, commanders filter, achievements, ID card, settings
 ├─ 03 ARSENAL                   weapons in 3D · Gunsmith · firing range
 ├─ 04 PROGRESSION               season track · daily and weekly challenges · bonus targets
 ├─ 05 SETTINGS
