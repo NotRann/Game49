@@ -31,3 +31,5 @@ def till(pg,js,ms=30000):
 def inmatch(pg,ms=180000):return till(pg,"!!G9()&&NT.match&&NT.match.ready&&GA().me.dead<=0&&GA().M.cd<=0",ms)
 def log():return http('GET','http://127.0.0.1:8790/log?key=test')
 def srv(**o):return http('POST','http://127.0.0.1:8790/dev',o)
+# the map of a room is chosen from pictures
+def setmap(pg,m):pg.evaluate("m=>{const e=(AF9._eng9().ARENA_MAPS.find(q=>q.k===m).era||'now');document.querySelector('[data-on=maps]').click();document.querySelector(`[data-on=\"mera:${e}\"]`).click();document.querySelector(`[data-on=\"mp:${m}\"]`).click()}",m);till(pg,f"NT.state.room.set.map==='{m}'",5000)
