@@ -308,7 +308,7 @@ function cxHead(top){try{const h=arBody.querySelector('.xb-cx .ar-h');if(!h)retu
 
 function homeBtn(){try{const top=document.querySelector('#arena .ar-top');if(!top)return;let b=top.querySelector('#arHome');if(!b){b=document.createElement('button');b.id='arHome';b.className='ar-home';b.type='button';b.innerHTML='☰ <span>เมนู</span>';b.setAttribute('aria-label','เมนู');const k=top.querySelector('#pwBtn');k?top.insertBefore(b,k):top.appendChild(b)}
  b.onclick=()=>{const mb=document.getElementById('hmMenuBtn'),sh=document.getElementById('hmSheet');if(sh){const g=sh.querySelector('.hs-g');if(g&&!g.querySelector('#hsHome')){const h=document.createElement('button');h.id='hsHome';h.className='gear';h.textContent='🏠 หน้าหลัก';h.onclick=()=>{try{if(BR){BR.dead=1;BR=null}}catch(e){}try{keyOff()}catch(e){}if(window.G49HOME&&G49HOME.show)G49HOME.show()};g.insertBefore(h,g.firstChild)}}if(mb)mb.click();else if(window.G49HOME)G49HOME.show()}}catch(e){}}
-homeBtn();addEventListener('load',homeBtn);
+homeBtn();(window.G49LATE||(f=>addEventListener('load',f)))(homeBtn);
 /* no text highlight / callout on long-press (mobile), inputs stay selectable */
 (function(){if(document.getElementById('g49-nosel'))return;const st=document.createElement('style');st.id='g49-nosel';
  st.textContent='html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,select,[contenteditable="true"],[contenteditable="true"] *{-webkit-user-select:text;user-select:text}';document.head.appendChild(st);

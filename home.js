@@ -123,7 +123,8 @@ const st=document.createElement('style');st.textContent=`
 .hi-sk{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#94a3b8}
 @media (prefers-reduced-motion:reduce){#g49home *{animation:none!important;transition:none!important}#hmIntro{display:none}}body.perf #g49home *{animation:none!important}body.perf #hmIntro{display:none}`;
 document.head.appendChild(st);
-draw();document.body.appendChild(H);
+/* the headquarters (frontend/pcm_hq.js) takes this screen over at once: painting it first meant every picture of it and a second title scene for nobody. If it does not come, the old screen does */
+const HQ9=(()=>{try{const q=new URLSearchParams(location.search);return !(q.has('nohome')||q.get('home')==='classic'||localStorage.getItem('pcmHome')==='classic')}catch(e){return true}})(),first=()=>{draw();document.body.appendChild(H)};if(HQ9)setTimeout(()=>{if(!(window.PCM&&PCM.hq))first()},6000);else first();
 try{const bb=document.getElementById('battleBtn');if(bb&&!document.getElementById('homeBtn')){const b=document.createElement('button');b.id='homeBtn';b.className='gear';b.setAttribute('aria-label','หน้าหลัก');b.textContent='🏠';b.onclick=()=>G49HOME.show();bb.parentNode.insertBefore(b,bb)}}catch(e){}
 setTimeout(()=>{if(document.body.contains(H)&&!H.classList.contains('out')&&!H.classList.contains('full'))draw()},600);
 /* ── tidy header: 🏠 + ☰ menu sheet ── */

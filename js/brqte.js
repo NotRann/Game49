@@ -123,7 +123,7 @@ function dock(B){
     const em=b.querySelector('em');const html=lit&&window.LK?LK.linkIcon(f.qL.type,14):'';if(em.dataset.t!==(f.qL?f.qL.type:'')){em.dataset.t=f.qL?f.qL.type:'';em.innerHTML=html}})}
 
 /* slow motion skips whole steps. It has to be the outermost layer: when it sat further in, the layers around it still ran on skipped steps, so a replay of the same seed could end differently */
-addEventListener('load',()=>{const _o=window.brStep;window.brStep=function(dt){const B=typeof BR!=="undefined"?BR:null;if(B&&!B.over&&!B.sim&&!B.net){const nw=performance.now(),slow=B.cineUntil&&nw<B.cineUntil?.4:B._qlit&&CFG.qte&&B.f.length>2?.5:1;if(slow<1){B.qAcc=(B.qAcc||0)+slow;if(B.qAcc<1)return;B.qAcc-=1}}return _o.apply(this,arguments)}});
+(window.G49LATE||(f=>addEventListener('load',f)))(()=>{const _o=window.brStep;window.brStep=function(dt){const B=typeof BR!=="undefined"?BR:null;if(B&&!B.over&&!B.sim&&!B.net){const nw=performance.now(),slow=B.cineUntil&&nw<B.cineUntil?.4:B._qlit&&CFG.qte&&B.f.length>2?.5:1;if(slow<1){B.qAcc=(B.qAcc||0)+slow;if(B.qAcc<1)return;B.qAcc-=1}}return _o.apply(this,arguments)}});
 const _bs=window.brStep;
 window.brStep=function(dt){
   const B=typeof BR!=="undefined"?BR:null;

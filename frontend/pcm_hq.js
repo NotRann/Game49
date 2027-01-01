@@ -14,13 +14,13 @@ const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!doc
 
 /* the Arsenal (3D viewer included) is imported on first use only. A placeholder keeps the launcher informed while the module downloads. */
 function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngine='arsenal-load';ph.style.cssText='position:fixed;inset:0;z-index:2147468990;background:#0a0c0f';document.body.appendChild(ph);
- import(new URL('arsenal/arsenal.js?v=167',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
+ import(new URL('arsenal/arsenal.js?v=168',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* the firing range, straight from the main menu */
-function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=167',document.baseURI).href;
+function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=168',document.baseURI).href;
  import(u).catch(()=>import(u+'&r='+Date.now())).then(m=>{PCM.range=m;return m.open()}).catch(e=>{console.warn('range',e);setTimeout(()=>toast('เปิดสนามยิงไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove())}
 /* CAREER: who he is and what he has done. Loaded when it is first asked for, lies over the main menu */
-function openCareer(){const go9=G('profLoad');if(!window.PROF&&go9)return go9(openCareer);pushAway();PCM.openArsenal=openArsenal;import(new URL('frontend/pcm_career.js?v=1',document.baseURI).href).then(m=>{PCM.career=Object.assign({},m,{onclose:()=>{drawProf();drawNav();/* its step in the history goes with it, unless it was that step that closed it */if(!crBack&&history.state&&history.state.away){rewinding=true;try{history.back()}catch(e){}setTimeout(()=>{rewinding=false},700)}}});return m.open()}).catch(e=>{console.warn('career',e);toast('เปิด Career ไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง')})}
+function openCareer(){if(late())return after(openCareer);const go9=G('profLoad');if(!window.PROF&&go9)return go9(openCareer);pushAway();PCM.openArsenal=openArsenal;import(new URL('frontend/pcm_career.js?v=1',document.baseURI).href).then(m=>{PCM.career=Object.assign({},m,{onclose:()=>{drawProf();drawNav();/* its step in the history goes with it, unless it was that step that closed it */if(!crBack&&history.state&&history.state.away){rewinding=true;try{history.back()}catch(e){}setTimeout(()=>{rewinding=false},700)}}});return m.open()}).catch(e=>{console.warn('career',e);toast('เปิด Career ไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง')})}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
  {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
@@ -67,7 +67,8 @@ window.addEventListener('pageshow',e=>{if(e.persisted){PCM.launcher.returnToHQ()
 /* ---- DOM ---- */
 let R=null,stage=null,sel=0,view='menu',playFocus=null,introT=[],kd=null,busy=false,curtain=null;
 const reduced=()=>S.gfx.reduced();
-const secs=()=>SECS.filter(s=>{try{return s.ok()}catch(e){return false}});
+/* the game modes come a moment after the menu (index.html, PCM.late). What belongs to them is in the menu from the start and waits for them when it is pressed */const late=()=>!!(PCM.late&&!PCM.late.done),after=f=>{if(!late())return f();curtainOn('กำลังโหลด');PCM.late.ready.then(()=>{curtainOff();f()})};
+const secs=()=>SECS.filter(s=>{try{return s.ok()||late()&&s.k==='arsenal'}catch(e){return false}});
 
 function css(){if(document.getElementById('pcmHqCss'))return;const s=document.createElement('style');s.id='pcmHqCss';s.textContent=`
 #pcmHQ{--ac:#f2a93b;--ink:#eef1f4;--mut:#aab2ba;--line:#ffffff1f;position:fixed;inset:0;z-index:2147470000;background:#07080c;color:var(--ink);font-family:"Kanit",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -189,17 +190,18 @@ function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();
 
 /* ---- stage: the title.js still-life with the pictures of the sections over it; dispose it whenever HQ is hidden (frees canvas memory on iOS) ---- */
 /* one picture for a section, a narrower cut of it for upright phones. A picture is fetched once and its layer stays; the next and the previous section are fetched ahead */
+/* the desk of title.js stands still while a picture or the PLAY page lies over it: it was painted thirty times a second for nobody */let holdT=0;const rest=()=>{clearTimeout(holdT);const f=()=>{try{G49TITLE.hold&&G49TITLE.hold(!!R&&(view==='play'||!!R.querySelector('.hq-b.on')))}catch(e){}};if(R&&(view==='play'||R.querySelector('.hq-b.on')))holdT=setTimeout(f,850);else f()};
 let bgK='',bgOff=null;const pics=new Map(),shots=new Map(),held=[],slim=()=>matchMedia('(max-aspect-ratio:11/10),(max-width:720px)').matches;
 function pic(k){const u='img/hub/'+k+(slim()?'_m':'')+'.jpg?v=1';let p=pics.get(u);if(!p){p=new Promise((ok,no)=>{const m=new Image();m.decoding='async';m.onload=()=>{shots.set(k,u);held.push(m);ok(u)};m.onerror=()=>{pics.delete(u);no(new Error(u))};m.src=u});pics.set(u,p)}return p}
 let homeT=0;
-function scene(k,now){if(!R)return;const B=R.querySelector('.hq-bg');if(!B)return;clearTimeout(homeT);bgK=k;const box=R;if(!k){B.querySelectorAll('.hq-b').forEach(x=>x.classList.remove('on'));return}
+function scene(k,now){if(!R)return;const B=R.querySelector('.hq-bg');if(!B)return;clearTimeout(homeT);bgK=k;const box=R;if(!k){B.querySelectorAll('.hq-b').forEach(x=>x.classList.remove('on'));rest();return}
  pic(k).then(u=>{if(R!==box)return;let e=B.querySelector(`[data-b="${k}"]`);if(!e){e=document.createElement('div');e.className='hq-b';e.dataset.b=k;e.innerHTML='<i></i>';B.appendChild(e);void e.offsetWidth}const i=e.firstChild,q=`url("${u}")`;if(i.style.backgroundImage!==q)i.style.backgroundImage=q;
-  if(bgK!==k)return; /* another section was chosen while this one was on its way */ if(now)e.style.transition='none';B.querySelectorAll('.hq-b').forEach(x=>x.classList.toggle('on',x===e));if(now){void e.offsetWidth;e.style.transition=''}
-  const L=secs(),n=L.findIndex(x=>x.k===k);for(const d of[1,-1]){const s=L[(n+d+L.length)%L.length];if(s)pic(s.k).catch(()=>{})}}).catch(()=>{if(R!==box||bgK!==k)return;/* no picture: the hub's own one stays */B.querySelectorAll('.hq-b').forEach(x=>x.classList.remove('on'))})}
+  if(bgK!==k)return; /* another section was chosen while this one was on its way */ if(now)e.style.transition='none';B.querySelectorAll('.hq-b').forEach(x=>x.classList.toggle('on',x===e));if(now){void e.offsetWidth;e.style.transition=''}rest();
+  const L=secs(),n=L.findIndex(x=>x.k===k);for(const d of[1,-1]){const s=L[(n+d+L.length)%L.length];if(s)pic(s.k).catch(()=>{})}}).catch(()=>{if(R!==box||bgK!==k)return;/* no picture: the hub's own one stays */B.querySelectorAll('.hq-b').forEach(x=>x.classList.remove('on'));rest()})}
 /* the picture leans a little against the mouse. Not on touch, not with reduced motion or the low setting */
 function lean(){const B=R.querySelector('.hq-bg');if(!B||S.gfx.touch()||reduced()||document.body.classList.contains('perf'))return;let raf=0,x=0,y=0;const f=()=>{raf=0;B.style.setProperty('--px',(-x*9).toFixed(1)+'px');B.style.setProperty('--py',(-y*6).toFixed(1)+'px')},m=e=>{x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;B.classList.add('par');if(!raf)raf=requestAnimationFrame(f)};window.addEventListener('pointermove',m,{passive:true});bgOff=()=>{window.removeEventListener('pointermove',m);cancelAnimationFrame(raf)}}
 const turn=()=>{if(R&&bgK)scene(bgK)};try{matchMedia('(max-aspect-ratio:11/10),(max-width:720px)').addEventListener('change',turn)}catch(e){}
-function mountStage(){stage=R.querySelector('#hmIntro');if(bgOff){bgOff();bgOff=null}bgK='';R.classList.add('pics');oldStage();lean();/* the first pictures are fetched while nobody waits for them */setTimeout(()=>{if(R)secs().slice(0,2).forEach(s=>pic(s.k).catch(()=>{}))},900)}
+function mountStage(){stage=R.querySelector('#hmIntro');rest();if(bgOff){bgOff();bgOff=null}bgK='';R.classList.add('pics');oldStage();lean();/* the first pictures are fetched while nobody waits for them */setTimeout(()=>{if(R)secs().slice(0,2).forEach(s=>pic(s.k).catch(()=>{}))},900)}
 function oldStage(){
  const photos=S.safe(()=>{const pool=typeof ALLP==='function'?ALLP():(typeof PEOPLE!=='undefined'?PEOPLE:[]);return pool.filter(p=>p&&p.img).map(p=>p.img)},[]);
  let ok=false;try{ok=!!(window.G49TITLE&&G49TITLE.mount(stage,S.gfx.touch()||reduced()?{photos,top:'',dpr:1.25,fps:30,fallback:()=>stageFallback()}:{photos,top:'',fallback:()=>stageFallback()}))}catch(e){}
@@ -232,7 +234,7 @@ function cardHTML(e,i){const sm=S.safe(()=>e.summary(),{}),av=S.safe(()=>e.avail
  return `<article class="pc" data-e="${e.id}" style="--ac:${e.accent};--art:url('${e.art}')"><div class="art"></div>${e.tape?`<span class="tape">${esc(e.tape)}</span>`:''}<div class="in"><small>${esc(e.tagline.toUpperCase())}</small><h3>${esc(e.displayName)}</h3><p>${esc(e.description)}</p>
  ${briefHTML(e)}<div class="meta">${esc(sm.line||'')}</div>
  <div class="pc-acts">${e.actions.map((a,k)=>{const sub=a.live?S.safe(a.live,a.sub):a.sub;return `<button class="a${k===0?' pri':''}" data-a="${a.id}"><b>${esc(a.label)}</b><span>${esc(sub||'')}</span></button>`}).join('')}</div><div class="why" role="status"></div></div></article>`}
-function openPlay(focus,fromRoute){view='play';scene('play');if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
+function openPlay(focus,fromRoute){if(late())return after(()=>{if(R&&view!=='play')openPlay(focus,fromRoute)});view='play';scene('play');if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
  P.innerHTML=`<div class="hp-h"><button id="hpBack" aria-label="กลับ">‹</button><div><h2>PLAY</h2><span>เลือกประสบการณ์ · แต่ละอันมีเซฟและหน้าตาของตัวเอง</span></div></div><div class="hp-c">${L.map(cardHTML).join('')}</div>`;
  P.classList.add('on');R.querySelector('#hqNav').setAttribute('inert','');
  const last=S.LS('pcmLast');playFocus=focus||(L.find(e=>e.id===last)||L[0]).id;
@@ -243,7 +245,7 @@ function openPlay(focus,fromRoute){view='play';scene('play');if(!fromRoute)setRo
  /* availability is async (entry-file check): disable + explain, never silently fail */
  L.forEach(e=>Promise.resolve(S.safe(()=>e.available(),{ok:true})).then(av=>{if(av&&av.ok===false){const c=P.querySelector(`.pc[data-e="${e.id}"]`);if(!c)return;c.querySelectorAll('.a').forEach(b=>b.disabled=true);c.querySelector('.why').textContent=av.reason||''}}));
 }
-function closePlay(fromRoute){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');if(fromRoute!==true){const L=secs();setRoute(L[sel]?L[sel].k:'play')}S.audio.sfx('back');if(!R.querySelector('#hqNav').matches(':hover'))scene('')}
+function closePlay(fromRoute){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');if(fromRoute!==true){const L=secs();setRoute(L[sel]?L[sel].k:'play')}S.audio.sfx('back');if(!R.querySelector('#hqNav').matches(':hover'))scene('');rest()}
 
 /* ---- launch hand-off ---- */
 function curtainOn(label){if(!curtain){curtain=document.createElement('div');curtain.className='hq-cur';curtain.innerHTML='<span></span>';document.body.appendChild(curtain)}curtain.firstChild.textContent=label||'';/* the picture of the section stays behind the word while the section loads */{const k=(secs()[sel]||{}).k,u=k&&shots.get(k);curtain.style.background=u?`linear-gradient(#07080c8c,#07080cd9),#07080c url("${u}") 64% 50%/cover no-repeat`:''}requestAnimationFrame(()=>curtain.classList.add('on'))}
@@ -257,7 +259,8 @@ PCM.launcher.hooks.out=(e,a)=>new Promise(res=>{ensureStarted();S.audio.sfx('who
  if(!a.navigates)pushAway();hide();res();setTimeout(curtainOff,reduced()?60:380)},reduced()?40:300)});
 PCM.launcher.hooks.back=()=>{show({quick:true});setTimeout(()=>cover(false),60)};
 let cov=null;function cover(on){if(on){if(!cov){cov=document.createElement('div');cov.style.cssText='position:fixed;inset:0;z-index:2147469999;background:#07080c';document.documentElement.appendChild(cov)}}else if(cov){cov.remove();cov=null}}
-PCM.launcher.hooks.cover=cover;
+PCM.launcher.hooks.cover=cover;PCM.launcher.hooks.wait=e=>curtainOn(e&&e.displayName||'กำลังโหลด');
+if(PCM.late)PCM.late.ready.then(()=>{if(R&&view==='menu')drawNav()});
 PCM.launcher.hooks.error=(info)=>{curtainOff();cover(false);if(!R||!document.body.contains(R))show({quick:true});setTimeout(()=>toast((info&&info.msg)||'เปิดไม่สำเร็จ'),120)};
 
 /* ---- show / hide ---- */

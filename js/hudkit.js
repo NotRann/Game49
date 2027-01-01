@@ -74,7 +74,7 @@ window.HUDKIT={v:3};
 const SYM={'🫡':'🎖️','🫧':'💧','🫨':'😵','🫦':'💋','🛞':'⚙️','🫳':'✋','🪪':'📇','🪖':'⛑️','🪙':'💰','🪂':'☂️','🪡':'📌'};
 function lacks(){const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true}),d=s=>{x.clearRect(0,0,24,24);x.font='18px sans-serif';x.textBaseline='top';x.fillStyle='#000';x.fillText(s,1,2);return x.getImageData(0,0,24,24).data.join()};const no=d('\u{1FFFD}');return Object.keys(SYM).filter(s=>d(s)===no)}
 function symFix(L){L=L||lacks();if(!L.length||typeof BR_K==='undefined')return 0;let n=0;const f=s=>{let o=s;L.forEach(k=>{o=o.split(k).join(SYM[k])});if(o!==s)n++;return o};Object.values(BR_K).forEach(k=>['ab','ul','ps','wp'].forEach(q=>{if(k&&k[q]&&typeof k[q].ic==='string')k[q].ic=f(k[q].ic)}));return n}
-HUDKIT.symFix=symFix;addEventListener('load',()=>{try{HUDKIT.sym=symFix()}catch(e){}});
+HUDKIT.symFix=symFix;(window.G49LATE||(f=>addEventListener('load',f)))(()=>{try{HUDKIT.sym=symFix()}catch(e){}});
 function addInfo(){const w=document.querySelector('.ar-wrap.br'),bar=w&&w.querySelector('.br-bar');if(!bar||bar.querySelector('#brInfo'))return;
  const b=document.createElement('button');b.id='brInfo';b.type='button';b.textContent='ⓘ';b.setAttribute('aria-label','ดูสถานะนักสู้');b.setAttribute('aria-expanded','false');
  b.onclick=e=>{e.stopPropagation();const on=w.classList.toggle('br-info');b.setAttribute('aria-expanded',on)};

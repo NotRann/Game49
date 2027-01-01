@@ -67,7 +67,7 @@ export const INNER = {
   xifeed: { n: 'สปริงและแท่นป้อน', en: 'Follower Set', g: 'feed', k: [...AUTO, 'man', 'pump', 'lev', 'mag'], p: [['firm', 'Firm Follower Spring', 'นัดขึ้นมาไว อัดแม็กฝืดกว่า', 'rl-4 wear-5 stf+3', 5], ['slick', 'Low-Friction Follower', 'บรรจุลื่นมือ ยิงยาวไม่นิ่งเท่าเดิม', 'rl-6 inc+4 wear+6', 11]] },
   xisur: { n: 'ผิวราง', en: 'Rail Finish', g: 'house', k: [...AUTO, 'man', 'pump', 'lev', 'rev', 'brk'], p: [['hard', 'Hardened Rails', 'สึกช้าลงมาก หนักขึ้นนิดหนึ่ง', 'wear-25 ads+3', 3], ['slip', 'Polished Rails', 'ทุกอย่างลื่น พร้อมยิงไว สึกเร็วขึ้นเล็กน้อย', 'stf-4 rec+3 wear+8 noise+3', 17], ['dry', 'Dry-Film Coat', 'เงียบลงและไม่ต้องดูแลบ่อย รอบช้าลงนิดหนึ่ง', 'noise-4 wear-12 rpm-1', 22]] }
 };
-export const isIn = (s) => s in INNER;
+export const isIn = (s) => s in INNER; /* the parts one can see from outside: a spring is no reason to build the model again */ export const outer = (att) => { let n = 0; for (const s in att) if (isIn(s)) n = 1; if (!n) return att || {}; const o = {}; for (const s in att) if (!isIn(s)) o[s] = att[s]; return o; };
 /* '' or why this one is not for this weapon */
 export function whyIn(w, spec, s) { const o = innerOf(w, spec); if (!o) return 'อาวุธนี้ไม่มีกลไกภายในให้ปรับ'; if (spec && spec.fic && !AUTO.includes(o.k)) return 'ระบบของปืนสมมติกระบอกนี้ไม่รองรับ'; if (!INNER[s].k.includes(o.k)) return `ปืนนี้ทำงานแบบ${o.n} ไม่มีชิ้นนี้`; if (s === 'xifeed' && o.G.includes('belt')) return 'ปืนนี้ป้อนด้วยสายกระสุน'; return ''; }
 /* where else a group is changed: the places of the Gunsmith that belong to it */

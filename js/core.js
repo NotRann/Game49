@@ -3574,7 +3574,7 @@ const SUPER={i:RGP.length,name:'อัศวินทมิฬ พชร',s:[10,
 const FARM={i:RGP.length,name:'ชาวนา พชร',s:[4.2,5,4,4.5,4.6],rar:3,secret:true,farmS:1,cat:'ลับ',notes:{pros:['ขยันทำนา','แข็งแรง'],cons:['ตากแดดทั้งวัน']},img:'img/x02.jpg?v=2',ov:4.46};RGP.push(FARM);
 
 /* ---------- 💣 ระเบิดยักษ์: boss cameo + random map event ---------- */
-const GB_NAME='ระเบิดยักษ์';const GB_IMG=new Image();GB_IMG.src='img/ev01.jpg';
+const GB_NAME='ระเบิดยักษ์';const GB_IMG=new Image();addEventListener('load',()=>setTimeout(()=>{GB_IMG.src='img/ev01.jpg'},2500));
 function gbSpawn(B,o){B.gb=B.gb||[];B.gb.push(Object.assign({x:BR_W/2,y:BR_W/2,t:7,need:1.6,prog:0,dmg:90,r:140,drop:.7,done:0},o));B.shake=Math.max(B.shake||0,.5);try{snd('hz')}catch(e){}}
 function gbStep(B,dt,L){B.gb=B.gb||[];
   if(!B.sim&&!B.over){B.gbT=(B.gbT??(30+Math.random()*25))-dt;if(B.gbT<=0){B.gbT=40+Math.random()*30;if(!B.gb.some(g=>!g.done)){const m=70;gbSpawn(B,{x:m+Math.random()*(BR_W-2*m),y:m+Math.random()*(BR_W-2*m),t:7});brBan('💣 '+GB_NAME+'ตกลงมา! ยืนข้างๆ เพื่อตัดสาย','#fde68a')}}}

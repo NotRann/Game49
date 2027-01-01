@@ -64,7 +64,7 @@ function grit(){const c=document.createElement('canvas');c.width=c.height=220;co
 
 function mount(I,opts){if(!I||I.dataset.tt)return false;I.dataset.tt=1;css();I.classList.add('tt');const k=pickScene();load(k).then(()=>start(I,opts||{},k)).catch(()=>{I.dataset.tt='';opts&&opts.fallback&&opts.fallback()});return true}
 
-const NVQ=[],TQ=[];
+let held=false,wake=null;const NVQ=[],TQ=[];
 const TMP=document.createElement('canvas'),TX=TMP.getContext('2d');
 function blendWarp(x,img,q,N,op){const M=x.getTransform(),cw=x.canvas.width,ch=x.canvas.height;if(TMP.width!==cw||TMP.height!==ch){TMP.width=cw;TMP.height=ch}
  const P=q.map(([a,b])=>[M.a*a+M.c*b+M.e,M.b*a+M.d*b+M.f]),x0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[0])))-2),y0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[1])))-2),x1=Math.min(cw,Math.ceil(Math.max(...P.map(p=>p[0])))+2),y1=Math.min(ch,Math.ceil(Math.max(...P.map(p=>p[1])))+2);if(x1<=x0||y1<=y0)return;
@@ -137,7 +137,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  const mv=e=>{tx=(e.clientX/W-0.5)*2;ty=(e.clientY/H-0.5)*2};addEventListener('deviceorientation',ori);I.addEventListener('pointermove',mv);
  const t0=performance.now();let raf,last=t0,slow=0;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let lastDraw=0;function frame(now){if(!I.isConnected){stop();return}raf=requestAnimationFrame(frame);if(o.fps&&now-lastDraw<1000/o.fps-2)return;lastDraw=now;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+ let lastDraw=0;function frame(now){if(!I.isConnected){stop();return}if(held&&lastDraw){raf=0;return}raf=requestAnimationFrame(frame);if(o.fps&&now-lastDraw<1000/o.fps-2)return;lastDraw=now;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
   if(dt>0.04)slow++;else slow=Math.max(0,slow-1);
   if(t-cT>3.6||cT===0&&t>0.6){if(cT)ci++;cT=t;pic(people[(ci+1)%Math.max(1,people.length)]?.img)}
   if(t-pT>7){const nx=photos[(pi+1)%Math.max(1,photos.length)];if(!photos.length||pic(nx)){pi++;pT=t;pic(photos[(pi+1)%Math.max(1,photos.length)])}}
@@ -182,7 +182,8 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  function stop(){cancelAnimationFrame(raf);removeEventListener('resize',ro);removeEventListener('deviceorientation',ori);
   /* iOS caps total canvas memory per page: free everything the title used so later screens (the arena) can draw */
   try{[cv,TMP,sc,pc,cardL].forEach(c=>{if(c){c.width=c.height=0}});cardL=null;NVQ.forEach(q=>{if(q._nv){q._nv.width=q._nv.height=0;delete q._nv}});NVQ.length=0;Object.keys(TONE).forEach(k=>{TONE[k].width=TONE[k].height=0;delete TONE[k]});TQ.length=0}catch(e){}}
+ /* covered by another picture: the last frame stays, nothing is drawn until it can be seen again */wake=()=>{if(!raf&&I.isConnected){last=performance.now();raf=requestAnimationFrame(frame)}};
  raf=requestAnimationFrame(frame);people.slice(0,2).forEach(p=>pic(p.img));photos.slice(0,2).forEach(pic)}
-window.G49TITLE={mount,load};
+window.G49TITLE={mount,load,hold(x){held=!!x;if(!held&&wake)wake()},get held(){return held}};
 try{load()}catch(e){}
 })();
