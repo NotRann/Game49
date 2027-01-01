@@ -42,6 +42,26 @@ Size is the ground of all worlds of a battle. Extra large begins above 12,672 mÂ
 
 Fallen Sky begins in GRAVESIDE without gravity. `fallen_orbit.js` reads that map, closes its eastern airlock and adds the ejection port behind it; GRAVESIDE itself is not changed.
 
+## How heavy they are
+
+`tools/perf/arena_maps.py`, 1 January 2027: one page opens the maps one after the other, 16 bodies, picture quality "mid", 960 Ã— 540, software renderer on a small server. The numbers compare maps with each other. They are not the speed of a phone or of a graphics card.
+
+| Map | Open | Step of the match | Picture | Draw calls | Triangles | Geometries | Left after closing |
+|---|---|---|---|---|---|---|---|
+| Yard (small, old) | 5.7 s | 0.18 ms | 295 ms | 204 | 280k | 169 | 0 |
+| Glitch (large, old) | 4.8 s | 0.26 ms | 284 ms | 207 | 330k | 134 | 0 |
+| Piccadilly (large, old) | 5.6 s | 0.26 ms | 416 ms | 207 | 304k | 203 | 0 |
+| Sandstorm (L) | 5.1 s | 0.21 ms | 236 ms | 200 | 272k | 181 | 0 |
+| The Reserve (L) | 4.9 s | 0.24 ms | 348 ms | 202 | 334k | 198 | 0 |
+| Black Tide (L) | 5.9 s | 0.23 ms | 301 ms | 272 | 284k | 166 | 0 |
+| Sunstrike (L) | 4.6 s | 0.25 ms | 237 ms | 255 | 276k | 159 | 0 |
+| Crosswind (L) | 4.8 s | 0.23 ms | 258 ms | 210 | 322k | 199 | 0 |
+| Last Train: train / wreck / dustlands (XL) | 4.8 / 4.8 / 4.6 s | 0.28 / 0.18 / 0.16 ms | 463 / 258 / 255 ms | 192 / 258 / 203 | 249k / 365k / 286k | 135 / 198 / 171 | 0 |
+| Fallen Sky: orbit / ground (XL) | 5.7 / 5.3 s | 0.33 / 0.18 ms | 403 / 328 ms | 615 / 289 | 584k / 395k | 147 / 254 | 0 |
+| Skyfall: complex / ship (XL) | 4.7 / 4.5 s | 0.18 / 0.19 ms | 302 / 343 ms | 308 / 270 | 327k / 323k | 182 / 161 | 0 |
+
+An extra large battle costs about as much as a large map, because one world is open at a time. The orbit of Fallen Sky is the heaviest: twice the draw calls of the others.
+
 ## Checks
 
 * `node arsenal/tools/arena_op_check.mjs [map]`: every start is free and on the net of ways, every goal can be reached from every start, the way of the load is clear, the goals have room, the worlds exist. Prints the measured ground.
