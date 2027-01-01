@@ -40,6 +40,7 @@ Size is the ground of all worlds of a battle. Extra large begins above 12,672 m�
 | Sunstrike | NEXUS | L | 10,080 m² | cp |
 | Black Tide | NEXUS | L | 10,701 m² | pay, ad |
 | Dead End | 2027 | M | 4,680 m² (7,600 m² with its floors) | tdm, cp, ad |
+| Skyline | 2027 | L | 7,425 m² (13,300 m² with its floors) | tdm, cp, ad |
 
 Fallen Sky begins in GRAVESIDE without gravity. `fallen_orbit.js` reads that map, closes its eastern airlock and adds the ejection port behind it; GRAVESIDE itself is not changed.
 
@@ -96,3 +97,9 @@ The net of ways let computer players drop through a closed floor into any cellar
 Only the maps of `maps31.js` and later use them; stairs of older maps are unchanged. Each step is a solid 16.5 cm high and 30 cm deep, the same in the picture and in the rules. Two flights of ten steps and a landing make one storey (3.3 m) on 3 × 6 m. Kinds: `apt` (flats), `shop` (arcades), `exit` (fire stairs), `svc` (steel). No slope is used as a stair.
 `node arsenal/tools/arena_steps_check.mjs` walks every kind in every direction up and down, as a player and on the way the computer players find: 632 checks.
 Houses are laid out with `hk_kit.js`; what hangs on them and stands in them is drawn by `props_hk.js`. Furniture is drawn only within about 21 m (`cells`).
+
+## Lifts that work (`cabs.js`, v2.51)
+
+Six on SKYLINE: pairs A and D serve five floors, B and C leave out the first floor and go up to the roof. Every floor they serve can also be reached by stairs. Computer players do not use them.
+A lift is a state machine (`idle, closing, move, opening`) run by the match that counts: alone by the page, online by the server. Its place follows from the time it left, so guests work out the same place from eight small numbers, sent only when something changes. An idle lift stands open, doors open again when somebody is in the way, and a lift whose power is cut finishes its way and opens, so nobody is locked in. Power is cut or restored by holding "use" at a grey cabinet; it comes back after 30 s.
+Seen: `cabs_view.js`. Tests: `arsenal/tools/arena_cabs_check.mjs` (842 checks), `online/dev/net_cabs_test.mjs` (the real room, four devices at 40 to 170 ms: lift never more than 0.2 m from the server's, riding, pressing together, cut power, a cut line), `frontend/tests/arena_cabs_test.py` (the page, a phone).
