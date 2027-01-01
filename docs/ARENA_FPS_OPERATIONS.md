@@ -103,3 +103,38 @@ Houses are laid out with `hk_kit.js`; what hangs on them and stands in them is d
 Six on SKYLINE: pairs A and D serve five floors, B and C leave out the first floor and go up to the roof. Every floor they serve can also be reached by stairs. Computer players do not use them.
 A lift is a state machine (`idle, closing, move, opening`) run by the match that counts: alone by the page, online by the server. Its place follows from the time it left, so guests work out the same place from eight small numbers, sent only when something changes. An idle lift stands open, doors open again when somebody is in the way, and a lift whose power is cut finishes its way and opens, so nobody is locked in. Power is cut or restored by holding "use" at a grey cabinet; it comes back after 30 s.
 Seen: `cabs_view.js`. Tests: `arsenal/tools/arena_cabs_check.mjs` (842 checks), `online/dev/net_cabs_test.mjs` (the real room, four devices at 40 to 170 ms: lift never more than 0.2 m from the server's, riding, pressing together, cut power, a cut line), `frontend/tests/arena_cabs_test.py` (the page, a phone).
+
+## EXECUTIVE (v2.52)
+
+Small. All the original modes (Team Deathmatch, Free-for-All, Hardpoint, Domination, Kill Confirmed, Gun Game, Search & Destroy, Combat Training) and a three-point Control Point; no Payload, Attack / Defend, Breakthrough or Operation. In Search & Destroy nobody rides: when one side has half of the rounds it needs, the next round begins in the second aircraft. In Combat Training nothing happens to the aircraft. Aboard MERIDIAN ONE, an invented aircraft of state; its rooms are invented too and copy no real aircraft or its protection.
+
+Half-way through the match (half of the score or half of the time; in Control Point after 100 s) the aircraft is lost:
+
+| phase | length | what happens |
+|---|---|---|
+| alarm | 15 s | light, sound, a bar that counts down; the second aircraft comes alongside on the left |
+| lines | 24 s | both left doors open; the button at the door rides the line, 4.4 s. One person at a time on each line, .75 s apart. Whoever is still aboard at the end is fetched |
+| fall | | the first aircraft falls away, seen through the right windows. New starts, points and ways lie in the second aircraft |
+
+One light only, whatever time is chosen (`dark: 1`): night outside, lamps in the cabin, conference room, office and lounge; the hold, the galley and the upper deck are dark, and everybody has night vision. The lamps of this map cannot be shot out. On the lowest picture setting the dark rooms differ less, because the light grid is off there.
+
+Health, weapon, ammunition, equipment, side, score and the state of the points are kept. Team scores stand still while people are in two places. Nobody on a line can be hurt.
+
+- Rules: `arsenal/src/arena/jet.js`. Map: `maps33.js`. Picture: `props_jet.js`, `jet_view.js`. Opening scene: `jet_in.js`. Page: `arsenal/arena_jet.js`.
+- Both cabins exist for collision; the interior is drawn once and moved, so two full interiors are never drawn.
+- Online the server decides the moments, who hangs on which line and where he lands. A late or returning player gets the phase, its start and the riders with the first state.
+
+Checks: `arsenal/tools/arena_jet_check.mjs` (bots, whole matches), `online/dev/net_jet_test.mjs` (the real room, six devices, 40 to 170 ms, one cut off on the line), `frontend/tests/arena_jet_test.py` (the page on a phone screen), `tools/perf/jet_phases.py`.
+
+Drawing in each phase (software renderer, 960×540, only to compare the phases):
+
+| phase | calls | thousand triangles |
+|---|---|---|
+| before | 300 | 417 |
+| alarm | 275 | 418 |
+| lines open | 295 | 417 |
+| on the line | 108 | 184 |
+| falling | 133 | 204 |
+| after | 138 | 214 |
+
+Known limits: not tested on a real iPhone. Online matches begin without the opening scene. The second aircraft is the same interior, by design.

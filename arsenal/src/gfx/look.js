@@ -26,6 +26,7 @@ const L = {
   resort: { wear: .2, ex: .9, dir: [.42, .74, .36], haze: .004, hazeH: 8, cloud: .22, grade: { lift: [.004, .008, .012], gain: [1.04, 1.01, .95], sat: 1.08, con: .1 } },
   subsea: { wear: .35, wet: .2, ex: 1.3, haze: .005, grade: { lift: [.002, .012, .02], gain: [.95, 1.01, 1.05], sat: 1, con: .13 } },
   skyline: { wear: .06, wet: .1, pud: .1, dirt: '4a4842', dir: [-.5, .62, .48], haze: .004, hazeH: 20, cloud: .4, grade: { lift: [.006, .008, .012], gain: [1.02, 1.0, .98], sat: 1.02, con: .1 } },
+  jet: { wear: .03, wet: 0, pud: 0, dirt: '4a4842', dir: [-.42, .5, .76], haze: 0, hazeH: 20, cloud: 0, grade: { lift: [.006, .006, .008], gain: [1.02, 1.0, .98], sat: 1.0, con: .08 } },
   kowloon: { wear: .9, wet: .35, pud: .3, dirt: '3c382f', dir: [-.42, .78, .36], haze: .007, hazeH: 12, cloud: .7, grade: { lift: [.008, .01, .012], gain: [1.02, 1.0, .96], sat: 1.02, con: .1 } },
   rupture: { wear: .95, wet: .1, pud: .15, dirt: '4a4032', dir: [-.5, .66, .42], haze: .008, hazeH: 10, cloud: .5, grade: { lift: [.008, .008, .008], gain: [1.05, 1.0, .93], sat: .94, con: .13 } },
   drift: { wear: .8, dirt: 'a8824e', dir: [-.55, .5, .46], haze: .006, hazeH: 5, cloud: .08, wx: ['dust', .5], grade: { lift: [.014, .01, .004], gain: [1.03, 1, .94], sat: 1.02, con: .15 } },
