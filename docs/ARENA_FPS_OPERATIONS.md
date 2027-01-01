@@ -39,6 +39,7 @@ Size is the ground of all worlds of a battle. Extra large begins above 12,672 m�
 | Cold Protocol | NEXUS | L | 9,234 m² | ad |
 | Sunstrike | NEXUS | L | 10,080 m² | cp |
 | Black Tide | NEXUS | L | 10,701 m² | pay, ad |
+| Dead End | 2027 | M | 4,680 m² (7,600 m² with its floors) | tdm, cp, ad |
 
 Fallen Sky begins in GRAVESIDE without gravity. `fallen_orbit.js` reads that map, closes its eastern airlock and adds the ejection port behind it; GRAVESIDE itself is not changed.
 
@@ -89,3 +90,9 @@ The net of ways let computer players drop through a closed floor into any cellar
 
 * No test on a real telephone.
 * No events of the maps (weather, alarms, floods) in online matches, in any mode.
+
+## Stairs with real steps (`stairs.js`, v2.50)
+
+Only the maps of `maps31.js` and later use them; stairs of older maps are unchanged. Each step is a solid 16.5 cm high and 30 cm deep, the same in the picture and in the rules. Two flights of ten steps and a landing make one storey (3.3 m) on 3 × 6 m. Kinds: `apt` (flats), `shop` (arcades), `exit` (fire stairs), `svc` (steel). No slope is used as a stair.
+`node arsenal/tools/arena_steps_check.mjs` walks every kind in every direction up and down, as a player and on the way the computer players find: 632 checks.
+Houses are laid out with `hk_kit.js`; what hangs on them and stands in them is drawn by `props_hk.js`. Furniture is drawn only within about 21 m (`cells`).

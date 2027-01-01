@@ -2,7 +2,7 @@
    Everything stands on the grid of the computer players (sizes in steps of 1.5 or 3 m, doors at .75 + 1.5 n). No stair beside a door. Countries and years are real, the places are made up. Universe: PCM_REALISM_ARENA. */
 import { wall, slab } from './maps2.js'; import { bld, hall, S, P, GATE, trench } from './builder.js'; import { tree, pine, bags, drums, see, lamp, fire, tank, gun, log, lorry, lift, coach, palm } from './props.js'; import { EV, rail, put } from './maps16.js'; import { bit } from './maps21.js'; import { rect } from './region.js';
 import { armour, jeep, truck, half, plane, hedge, hog, tent, cart, well, beam9, radio, hay, rubble, gable, spire } from './props_ww.js';
-import { FL, row, W0, low, cover, sect, frame } from './op_kit.js'; import { MAPS28, STAGES28 } from './maps28.js'; import { MAPS29, STAGES29 } from './maps29.js'; import { MAPS30, STAGES30 } from './maps30.js';
+import { FL, row, W0, low, cover, sect, frame } from './op_kit.js'; import { MAPS28, STAGES28 } from './maps28.js'; import { MAPS29, STAGES29 } from './maps29.js'; import { MAPS30, STAGES30 } from './maps30.js'; import { MAPS31 } from './maps31.js';
 const ww = (head, pool) => EV(head, pool);
 export const MAPS27 = [
   /* ---------- a village that has been fought over for a week ---------- */
@@ -26,7 +26,7 @@ export const MAPS27 = [
       ad: [ { k: 'zones', n: 'ชานหมู่บ้าน', en: 'THE OUTSKIRTS', say: 'ยึดลานฟาร์มและโรงสี', t: 210, z: [[-21, -14, 5, 0, 'A'], [-24, 6, 4.6, 0, 'B']], a: row(-48, [-16, -9, -2, 3, 12, 20]), d: [[12, -9, W0], [6, 8, W0], [4, -2, W0], [14, 9, W0], [7, 1, W0], [20, 2, W0]], area: sect(-51, 26, -37.5, 37.5) },
         { k: 'zones', n: 'จัตุรัสโบสถ์', en: 'CHURCH SQUARE', say: 'ยึดจัตุรัสกลางหมู่บ้าน', t: 180, z: [[13.5, 0, 6, 0, 'C']], a: [[-22, -5, 0], [-21, 3, 0], [-27, 7, 0], [-14, -11, 0], [-20, 10, 0], [-30, 1, 0]], d: [[43, 6, W0], [37, 10, W0], [46, 4, W0], [30, -18, W0], [45, 15, W0], [29, 12, W0]], area: sect(-40, 51, -37.5, 37.5) },
         { k: 'zones', n: 'คฤหาสน์บัญชาการ', en: 'THE MANOR', say: 'บุกเข้าคฤหาสน์ ที่มั่นสุดท้าย', t: 180, z: [[36.6, -4.6, 5, 0, 'D']], a: [[6, -4, 0], [10, 6, 0], [3, 2, 0], [16, 10, 0], [6, 9, 0], [19, -8, 0]], d: [[48.4, 8, W0], [47, 20, W0], [48.6, -10, W0], [44.6, 26, W0], [49, 2, W0], [45, -24, W0]], area: sect(-12, 51, -37.5, 37.5) }] } },
-  ...MAPS28, ...MAPS29, ...MAPS30
+  ...MAPS28, ...MAPS29, ...MAPS30, ...MAPS31
 ];
 export const STAGES27 = [...STAGES28, ...STAGES29, ...STAGES30];
 void slab; void wall; void trench; void beam9; void tent; void plane; void tank; void gun; void log; void lorry; void lift; void coach; void palm; void pine; void see; void fire; void rail; void put;
