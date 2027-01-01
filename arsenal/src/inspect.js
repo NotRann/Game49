@@ -61,8 +61,15 @@ function meStep(x, w) {
 }
 let calmPower = false;
 /* the whole inspection of one weapon with the parts it is carrying now */
+/* a gun nobody has written an order for gets one of its own: how it is loaded, how it is worked, and two or three looks that go with its name */
+const h9 = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1274126177); return (h ^ (h >>> 16)) >>> 0; };
+export function ownLook(w) {
+  if (w.s.melee) return { seq: ['F', 'E'], d: 1 }; if (w.OL) return w.OL; let h = h9(w.id + (/Static M3|Cryox-3/.test(w.id) ? '|other look' : '|look')); const pick = (L) => { const i = h % L.length; h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; return L.splice(i, 1)[0]; }, k = w.kind, s = w.s, N = anchors(w);
+  const load = k === 'belt' ? (s.hatch ? 'e' : 'd') : k === 'mag' ? (w.top ? 't' : 'm') : k === 'shells' ? 'n' : k === 'cyl' ? 'y' : k === 'brk' ? 'o' : k === 'rocket' ? 'r' : '', work = s.man === 'bolt' ? 'b' : s.man === 'pump' ? 'u' : s.man === 'lever' ? 'v' : ['cyl', 'brk', 'mgl', 'rocket', 'tube', 'string'].includes(k) ? '' : s.pistol && w.P.slide ? 'p' : w.P.charge ? 'c' : w.P.bolt ? 'b' : '';
+  const first = pick(['L', 'R', 'T', 'M']), pool = ['L', 'R', 'T', 'M', 'f', 's'].filter((x) => x !== first && !(x === 's' && (s.pistol || s.launcher)) && !(x === 'f' && (s.launcher || s.rev))); if (N.hasBip) pool.push('j'); if (w.D.mb && ['drum', 'twin'].includes(w.D.mb.k)) pool.push('d'); const mid = [load, work].filter(Boolean); if (h & 1) mid.reverse(); h = h9(w.id + '|more'); const seq = [first, ...mid], n = 2 + (h >>> 7) % 2; for (let i = 0; i < n && pool.length; i++) { const x = pick(pool); seq.splice(1 + (h >>> 4) % seq.length, 0, x); }
+  return (w.OL = { seq: seq.filter((x, i) => x !== seq[i - 1]), d: .92 + (h >>> 11) % 18 / 100 }); }
 export function plan(w, o = {}) {
-  calmPower = !!o.calm; const I = INS[w.id] || { seq: ['L', 'R'], d: 1 }, me = !!w.s.melee, N = me ? null : anchors(w), q = (o.only || I.seq).slice(), a = w.att || {}, has = (...k) => k.some((x) => q.includes(x));
+  calmPower = !!o.calm; const I = INS[w.id] || ownLook(w), me = !!w.s.melee, N = me ? null : anchors(w), q = (o.only || I.seq).slice(), a = w.att || {}, has = (...k) => k.some((x) => q.includes(x));
   /* fitted parts get their own look: a suppressor or long muzzle device, an optic, an underbarrel part, a grenade launcher */
   if (!me && !o.only && !o.L) { if ((a.muz != null || a.pmuz != null) && w.P.muzzle && !has('M')) q.splice(Math.min(1, q.length), 0, 'M'); if ((a.opt != null || a.popt != null) && !has('a', 'T')) q.splice(Math.min(2, q.length), 0, 'a'); if ((a.ub != null || a.las != null) && w.P.underbarrel && !has('g')) q.push('g'); }
   const wt = o.wt || I.d, L = o.L || q.map((x) => (me ? meStep(x, w) : gunStep(x, w, N, q.length))), n1 = me ? 0 : ((N.len % 10) / 10 - .5), n2 = ((w.rpm % 70) / 70 - .5), big = me ? 1 : cl(N.len / 90, .35, 1.25), pist = !!w.s.pistol; let t = 0; const bl = o.wt ? .2 : (me ? .56 : .42) * Math.max(1, wt);

@@ -92,3 +92,15 @@ export function cartPlan(w, len) {
     A.lh = ['cart', Math.min(seg(u, 0, .11), 1 - seg(u, .88, 1)), up]; A.lp = 'pinch'; const b = seg(u, T[2] - .06, T[2] + .04) - seg(u, T[3] - .07, T[3] + .01); A.cart = [u > .1 && u < .885 ? 1 : 0, 6.283 * (.55 * seg(u, .28, .5) + .35 * b) + (h % 7) * .2, b, .12 * Math.sin((u - .3) * 14) * pul(u, .3, .36, .5, .56)]; A.look = 0; };
   return { D, f, ev: [[0, 'cloth'], [.1, 'shell'], [.2, 'cloth'], [.42, 'case'], [T[2], 'case'], [.87, 'cloth']], steps: [['b1', 0], ['b2', T[1] - .03], ['b3', T[2] - .05], ['b4', T[3]]].map(([x, u]) => ({ x, a: 'c', n: NAME2[x], u })), seq: 'b1 b2 b3 b4' };
 }
+
+/* an empty gun, looked at as an empty gun: first it is weighed, it has become light; then what holds the ammunition and the place where a round would lie, each kind in its own way; and a last gesture that differs from gun to gun. The action is only worked where there is nothing left to throw out, and everything is put back as it was: no round comes or goes */
+Object.assign(NAME2, { hf: 'ชั่งน้ำหนัก เบากว่าเดิม', pk: 'เอียงดูรังเพลิงว่าง', tp: 'ตบก้นแม็ก', tt: 'พลิกดูอีกด้าน', sh: 'เขย่าฟังเสียง', dn: 'ลดปืนลงแล้วส่ายหน้า' });
+export function emptySteps(w) {
+  const h = seed(w.id + '|e'), k = w.kind, N = anchors(w), base = magSteps(w).L, det = ['mag', 'belt'].includes(k) && w.D.mb && !w.noMag, pist = !!w.s.pistol, heavy = ['lmg', 'sn', 'ln'].includes(w.cls), T = heavy ? 1.15 : pist ? .85 : 1;
+  const heft = S('hf', 'f', h & 1 ? [.0, .05, -.06, .2, .34, .1] : [-.03, .03, -.05, .14, -.3, -.14], 1.15 * T, (v, A) => { const b = Math.sin((v - .2) * (heavy ? 13 : 17)) * pul(v, .2, .3, .62, .8); A.py += (heavy ? .012 : .02) * b; A.rx += .05 * b; A.rz += (h & 1 ? -.05 : .05) * b; }, [[.3, 'cloth'], [.58, 'cloth']]);
+  const peek = S('pk', 'c', pist ? P2.slide : w.chK === 'left' ? P2.portL : P2.portR, 1.25 * T, (v, A) => { A.rz += .2 * pul(v, .2, .42, .6, .85); A.ry -= .14 * Math.sin(v * 3.1); A.look = 1; });
+  const last = [S('tp', 'd', P2.show, 1.05 * T, (v, A) => { A.lh = ['under', pul(v, .06, .26, .84, 1)]; A.lp = 'open'; A.lq = 'under'; const q = Math.max(pul(v, .36, .42, .43, .52), pul(v, .58, .64, .65, .74)); A.py += .012 * q; A.rx += .02 * q; }, [[.41, 'in'], [.63, 'in']]), S('tt', 'f', P2.sel, 1 * T, (v, A) => { A.rz += .3 * Math.sin(v * 3.1); A.ry += .1 * Math.sin(v * 6.2); }, [[.2, 'cloth']]), S('sh', 'f', K.T, 1 * T, (v, A) => { const b = Math.sin(v * 46) * pul(v, .25, .34, .56, .7); A.px += .006 * b; A.rz += .05 * b; }, [[.3, 'cloth'], [.46, 'cloth']]), S('dn', 'f', [.02, -.07, -.06, -.26, .3, .1], 1.05 * T, (v, A) => { const b = Math.sin(v * 15) * pul(v, .25, .4, .6, .8); A.ry += .09 * b; }, [[.15, 'cloth']])];
+  const end = det ? last[h % 4] : last[1 + (h % 3)], L = []; void N;
+  /* slide or bolt caught open: one sees it at once, so that comes first */ if (w.open && !w.s.man) L.push(...base, heft, end); else if (['cyl', 'mgl', 'brk', 'shells'].includes(k)) L.push(heft, ...base, end); else if (k === 'rocket' || k === 'tube' || k === 'string') L.push(heft, ...base, last[1]); else L.push(heft, ...base, ...(h & 2 ? [peek] : []), end);
+  return L;
+}

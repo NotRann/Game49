@@ -97,7 +97,7 @@ export class Guest {
       case 'hack': if (e.i === 0) { me.hkQ = { k: e.g }; me.hkT = 0; } return say(); case 'hackno': case 'hacked': if (e.i === 0) me.hkQ = null; return say();
       case 'got': case 'gear': case 'skammo': case 'mark': case 'assist': case 'near': if (e.i !== 0) return; return say();
       case 'dmg': if (e.i === 0) me.hurt = M.t; return say();
-      case 'raillow': if (M.rail) M.rail.near = e.st === 0 ? M.rail.R.low[e.i] : null; return say();
+      case 'insp': if (p && p !== me) p.lk = e.q >= 0 ? { k: e.q, t: 0 } : null; return; case 'raillow': if (M.rail) M.rail.near = e.st === 0 ? M.rail.R.low[e.i] : null; return say();
       default: return say();
     }
   }
