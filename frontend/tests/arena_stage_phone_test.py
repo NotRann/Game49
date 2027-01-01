@@ -6,7 +6,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,'' if ok else str(x)[:900],flush=True)
 S="PCM.arenafps._state()"
 ST="()=>{const s=%s,M=s.G&&s.G.A.M,a=M&&M.as,r=document.getElementById('pcmAF');if(!a||r.dataset.play!=='1'||r.querySelector('.as-t'))return null;M.P.forEach(b=>{if(b.i){b.dead=999;b.hp=0}});M.P[0].hp=150;return [a.i,a.ph,a.stage().k,a.S.length,!!M.over,M.cd>0,M.w.m.k]}"%S
-WON="()=>{const a=%s.G.A.M.as,k=a.stage().k;if(k==='relay')return;a.Z.forEach(z=>{z.own=a.atk;z.k=0;z.by=-1});a.hold[a.atk]=999;if(a.kills)a.kills[a.atk]=999;if(a.cart)a.cart.s=a.cart.W.len-.5}"%S
+WON="()=>{const a=%s.G.A.M.as,k=a.stage().k;if(k==='relay')return;a.Z.forEach(z=>{z.own=a.atk;z.k=0;z.by=-1});a.hold[a.atk]=999;if(a.kills)a.kills[a.atk]=999;if(a.cart){a.cart.s=a.cart.W.len-.05;const b=a.cart,m=%s.G.A.me;m.x=b.x-Math.cos(b.a)*3;m.z=b.z-Math.sin(b.a)*3}}"%(S,S)
 LOOK="""()=>{const A=%s.G.A,z=document.querySelector('.af-tc'),B=[...z.querySelectorAll(':scope>button')].filter(b=>{const q=b.getBoundingClientRect(),c=getComputedStyle(b);return q.width&&c.visibility==='visible'&&c.opacity>.1&&!b.classList.contains('no')&&!b.classList.contains('hid')}).map(b=>b.dataset.tb);const e=document.querySelector('.af-gm');return {B,goal:e.innerText,t:document.querySelector('.af-top').innerText}}"""%S
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);todo=a
