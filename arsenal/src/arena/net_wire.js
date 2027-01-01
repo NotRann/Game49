@@ -4,11 +4,11 @@ import { MECH } from './fiction.js'; import { tune, arcWith } from './parts.js';
 export const VER = 1, F = 1 / 120, /* packets a second */ HZ = 30, STEP = 4;
 /* what is asked of a step: one bit each. HOLD: his own device kept him still in it (countdown, end, dead), so the server does too */
 export const K = { jump: 1, crouch: 2, slide: 4, prone: 8, tac: 16, busy: 32, ads: 64, auto: 128, hold: 256, use: 512, load: 1024, dark: 2048 };
-export const pack = (i) => (i.jump ? 1 : 0) | (i.crouch ? 2 : 0) | (i.slide ? 4 : 0) | (i.prone ? 8 : 0) | (i.tac ? 16 : 0) | (i.busy ? 32 : 0) | (i.ads ? 64 : 0) | (i.auto ? 128 : 0) | (i.hold ? 256 : 0) | (i.use ? 512 : 0) | (i.load ? 1024 : 0) | (i.dark ? 2048 : 0);
-export const unpack = (b, mx, mz, climb, aw) => ({ mx, mz, climb, aw, jump: !!(b & 1), crouch: !!(b & 2), slide: !!(b & 4), prone: !!(b & 8), tac: !!(b & 16), busy: !!(b & 32), ads: !!(b & 64), auto: !!(b & 128) });
+export const pack = (i) => (i.jump ? 1 : 0) | (i.crouch ? 2 : 0) | (i.slide ? 4 : 0) | (i.prone ? 8 : 0) | (i.tac ? 16 : 0) | (i.busy ? 32 : 0) | (i.ads ? 64 : 0) | (i.auto ? 128 : 0) | (i.hold ? 256 : 0) | (i.use ? 512 : 0) | (i.load ? 1024 : 0) | (i.dark ? 2048 : 0) | (i.soft ? 4096 : 0);
+export const unpack = (b, mx, mz, climb, aw) => ({ mx, mz, climb, aw, jump: !!(b & 1), crouch: !!(b & 2), slide: !!(b & 4), prone: !!(b & 8), tac: !!(b & 16), busy: !!(b & 32), ads: !!(b & 64), auto: !!(b & 128), soft: !!(b & 4096) });
 export const q2 = (v) => Math.round(v * 100) / 100, q3 = (v) => Math.round(v * 1000) / 1000, q4 = (v) => Math.round(v * 1e4) / 1e4;
 /* everything about a body that decides where it goes next */
-export const MOVE = ['x', 'y', 'z', 'vx', 'vy', 'vz', 'on', 'cr', 'slide', 'scd', 'air', 'buf', 'land', 'sup', 'su', 'sy', 'supR', 'stk', 'prone', 'pr', 'pHold', 'pHeld', 'dive', 'dvF', 'dvS', 'dvCd', 'wasC', 'wasP', 'wasT', 'noJ', 'slT', 'slN', 'slF', 'rec', 'en', 'enX', 'enW', 'tac', 'tk', 'rn9', 'duck', 'trc', 'trl', 'trk', 'anch', 'stun', 'boost', 'chill', 'lgT', 'bsh', 'tr', 'lg'];
+export const MOVE = ['x', 'y', 'z', 'vx', 'vy', 'vz', 'on', 'cr', 'slide', 'scd', 'air', 'buf', 'land', 'sup', 'su', 'sy', 'supR', 'stk', 'prone', 'pr', 'pHold', 'pHeld', 'dive', 'dvF', 'dvS', 'dvCd', 'wasC', 'wasP', 'wasT', 'noJ', 'slT', 'slN', 'slF', 'rec', 'en', 'enX', 'enW', 'tac', 'tk', 'rn9', 'duck', 'trc', 'trl', 'trk', 'anch', 'stun', 'boost', 'chill', 'lgT', 'bsh', 'tr', 'lg', /* without gravity */ 'kc', 'nz', 'nzT'];
 export const stateOf = (b) => { const o = {}; for (const k of MOVE) { const v = b[k]; if (v === undefined) continue; o[k] = v && typeof v === 'object' ? { ...v, pane: null } : typeof v === 'number' ? Math.round(v * 1e5) / 1e5 : v; } return o; };
 export const putState = (b, s) => { for (const k of MOVE) { const v = s[k]; if (v === undefined) { if (k === 'tr' || k === 'lg') b[k] = null; else delete b[k]; } else b[k] = v && typeof v === 'object' ? { ...v } : v; } };
 /* the same row of chances on both ends: shot number n of a player */
@@ -33,6 +33,7 @@ export function volley(M, a, q, x) {
   const Z = Q && Q.zap; if (Z) for (const r of R) { const b = r.who >= 0 && M.P[r.who]; if (!b || b === a || b.dead > 0 || !M.foe(a, b)) continue; b.zp = (b.zp || []).filter((t) => t > M.t - Z[1]); b.zp.push(M.t); if (b.zp.length >= Z[0] && !(b.emp > 0)) { b.zp = []; b.emp = Z[2]; M.say('daze', { i: b.i, a: a.i, g: 'emp', s: Z[2], from: q.o }); } } return { R, wob };
 }
 /* whose number is what in the words of a match. The device of a player calls him 0 and his side 0 */
-const NOT = new Set(['brk', 'crack', 'door', 'cave', 'held', 'locked', 'lamp', 'spark', 'fuse', 'calam', 'zone', 'plant']);
+const NOT = new Set(['brk', 'crack', 'door', 'cave', 'held', 'locked', 'lamp', 'spark', 'fuse', 'calam', 'zone', 'plant', /* modes that move across a place: i is the number of a stage */ 'stage', 'stagewon', 'travel', 'overtime', 'tickets', 'checkpt', 'relay', 'culled', 'ztake', 'zsafe', 'raillow']);
+/* words that name a side: for him his own side is always 0 */ export const SIDED = { ztake: ['t'], zsafe: ['t'], culled: ['t'], zone: ['o', 't'] };
 export const eachWho = (e, f) => { if (!NOT.has(e.k)) for (const k of ['i', 'to']) if (typeof e[k] === 'number' && !(k === 'to' && e.k !== 'lunge')) e[k] = f(e[k]); for (const k of ['a', 'by']) if (typeof e[k] === 'number') e[k] = f(e[k]); if (e.k === 'hacked' && typeof e.was === 'number') e.was = f(e.was); if (Array.isArray(e.as)) e.as = e.as.map(f); const r = Array.isArray(e.r) ? e.r : e.r && typeof e.r === 'object' ? [e.r] : null; if (r) for (const q of r) if (q && typeof q.who === 'number') q.who = f(q.who); return e; };
 export const roundsOf = ROUNDS;

@@ -47,6 +47,7 @@ export const tasksOf = (d) => { let h = 7; for (const c of d) h = (h * 31 + c.ch
 /* ---------- the playlists ---------- f: which maps belong to the set (m: the map, z: its size s m l). big: larger teams. t: 'n' at night. Names are the game's own */
 const NOW = (m) => !m.era, STD = (m, z) => NOW(m) && z !== 'l';
 export const LISTS = [
+  { k: 'ops', c: 'f', i: 'peak', n: 'OPERATION', th: 'ศึกใหญ่หลายช่วงในแมตช์เดียว ย้ายจากที่หนึ่งไปอีกที่หนึ่ง', m: ['ops', 'pay', 'brk'], big: 1, f: (m, z) => z === 'xl' },
   { k: 'small', c: 'f', i: 'box', n: 'CLOSE QUARTERS', th: 'สนามเล็ก ปะทะกันตลอด', m: ['tdm', 'kc', 'hp'], f: (m, z) => NOW(m) && z === 's' },
   { k: 'front', c: 'f', i: 'helm', n: 'FRONT 1944', th: 'สนามและอาวุธยุค WWII', m: ['tdm', 'dom', 'kc'], f: (m) => m.era === 'ww2' },
   { k: 'nexus', c: 'f', i: 'hex', n: 'NEXUS 2061', th: 'สนามและอาวุธยุค NEXUS', m: ['tdm', 'dom', 'hp'], f: (m) => m.era === 'nexus' },
@@ -54,7 +55,6 @@ export const LISTS = [
   { k: 'wide', c: 'f', i: 'wide', n: 'OPEN FIELD', th: 'สนามใหญ่ คนเยอะกว่า', m: ['dom', 'tdm', 'hp'], big: 1, f: (m, z) => NOW(m) && z === 'l' },
   { k: 'tdm', c: 'm', i: 'tdm', m: ['tdm'], f: STD }, { k: 'dom', c: 'm', i: 'dom', m: ['dom'], f: STD }, { k: 'hp', c: 'm', i: 'hp', m: ['hp'], f: STD }, { k: 'kc', c: 'm', i: 'tag', m: ['kc'], f: STD }, { k: 'ffa', c: 'm', i: 'ffa', m: ['ffa'], f: STD }, { k: 'gg', c: 'm', i: 'gg', m: ['gg'], f: STD }, { k: 'snd', c: 'm', i: 'bomb', m: ['snd'], f: STD },
   /* modes that move across a place (arena_assault.js): on whatever map was made for them, of any year */
-  { k: 'ops', c: 'f', i: 'peak', n: 'OPERATION', th: 'ศึกใหญ่หลายช่วงในแมตช์เดียว ย้ายจากที่หนึ่งไปอีกที่หนึ่ง', m: ['ops', 'pay', 'brk'], big: 1, f: (m, z) => z === 'xl' },
   { k: 'cp', c: 'm', i: 'dom', m: ['cp'], big: 1, f: (m, z) => z !== 's' && (NOW(m) || !!(m.op && m.op.cp)) }, { k: 'pay', c: 'm', i: 'box', m: ['pay'], big: 1, f: () => true }, { k: 'ad', c: 'm', i: 'aim', m: ['ad'], big: 1, f: () => true }, { k: 'brk', c: 'm', i: 'run', m: ['brk'], big: 1, f: () => true }];
 const QF = ['tdm', 'dom', 'kc', 'hp', 'ffa'];
 const SV = { play: '<path d="M6 4l14 8-14 8z"/>', gun: '<path d="M2 9h17l3 2v2h-9l-2 2H9l-2 5H3l2-7H2zM11 15v3h3"/>', bench: '<path d="M4 20l9-9M14 4a5 5 0 0 0 6 6l-8 8-6-6z"/>', rec: '<path d="M5 20V11M12 20V4M19 20v-6"/>', set: '<circle cx="12" cy="12" r="3.4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>', out: '<path d="M10 5L3 12l7 7M3 12h18"/>', lock: '<path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v3"/>',

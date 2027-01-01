@@ -23,15 +23,15 @@ Size is the ground of all worlds of a battle. Extra large begins above 12,672 m�
 
 | Map | Year | Size | Ground | Modes |
 |---|---|---|---|---|
-| Iron Village | WWII | L | 7,650 m² | brk, ad |
+| Iron Village | WWII | L | 7,650 m² | cp, ad |
 | The Last Train | WWII | XL | 32,112 m² in three worlds | brk |
 | Sandstorm | WWII | L | 10,080 m² | brk, ad |
 | White Summit | WWII | L | 9,576 m² | brk, ad |
-| Steelworks | WWII | L | 9,576 m² | pay |
+| Steelworks | WWII | L | 9,576 m² | cp, pay |
 | Broken District | Modern | M | 5,040 m² | cp |
 | Dead Freight | Modern | L | 10,584 m² | pay |
 | High Ground | Modern | L | 9,828 m² | brk, ad |
-| Crosswind | Modern | L | 11,340 m² | ad |
+| Crosswind | Modern | L | 11,340 m² | cp, ad |
 | The Reserve | Modern | L | 10,530 m² | ad |
 | Fallen Sky | Modern | XL | 29,142 m² in two worlds | ops |
 | Neon Divide | NEXUS | M | 5,040 m² | cp |
@@ -48,11 +48,24 @@ Fallen Sky begins in GRAVESIDE without gravity. `fallen_orbit.js` reads that map
 * `node arsenal/tools/arena_op_sim.mjs <mode> <map|all> [matches] [bots]`: whole matches by computer players through the real match code; who wins, how far the attackers get, milliseconds a step.
 * `frontend/tests/arena_assault_test.py`: the same in the page: menu, side, goal line, apparatus, the way from world to world, report, phone.
 
+## Online (v2.48)
+
+Private rooms choose between team deathmatch and the five modes, up to 4 against 4. A public search is still team deathmatch only.
+The server runs the same rules. Ten times a second, and at once when a stage begins or ends, it sends how the objective stands (`as.state()`, `net_host.js`). The load is drawn a little ahead on each device, because the player's own body is ahead too.
+When a stage lies in another world the server builds it, hands over what everybody has done and sends `world`. The clock waits until everybody has loaded it, at most 50 seconds. Whoever was away comes back into the right world and stage.
+Weightless movement (Fallen Sky) sends the roll of the body as well. In a station online no window breaks.
+
+Tested:
+* `node online/dev/net_assault_test.mjs`: eight simulated people with lines of 40 to 170 ms play whole matches through the real room, the real device code and the real rules. Every screen shows the objective as the server has it, no stage begins twice, cut lines come back.
+* `frontend/tests/online_assault_test.py`: three browsers on one server, one over a slow line, Skyfall from the launch complex into the ship, one page loaded anew in the middle.
+
+Not tested: real telephones, a mobile network, eight browsers at once.
+
 ## A fault that was found on the way
 
 The net of ways let computer players drop through a closed floor into any cellar below. They went to the floor above a goal and stood there. A drop now ends where somebody would really land (`sim.js`, `Nav`). This helps every map with a cellar.
 
 ## Not there yet
 
-* Online: these modes are played against computer players only. The state for the line exists (`as.state()`), it is not connected and not tested.
 * No test on a real telephone.
+* No events of the maps (weather, alarms, floods) in online matches, in any mode.
