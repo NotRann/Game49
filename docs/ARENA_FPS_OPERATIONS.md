@@ -1,0 +1,58 @@
+# Arena FPS: objective modes and the maps made for them
+
+Written 1 January 2027 (v2.47). Everything here is in the game; what is missing stands at the end.
+
+## Modes (`arsenal/src/arena/assault.js`)
+
+| Key | Mode | Won by |
+|---|---|---|
+| `cp` | Control Point | all five places in a row, or the most of them after ten minutes |
+| `pay` | Payload | attackers: the load reaches its end. Defenders: time |
+| `ad` | Attack / Defend | attackers: one objective after the other in time |
+| `brk` | Breakthrough | attackers: hold every place of a sector together, before their people run out |
+| `ops` | Operation | a fixed chain of different stages (Fallen Sky) |
+
+One set of rules, no classes and no operators. A map describes its stages as data (`op: { ad: [stage, …] }`), the kinds of stage are `zones relay hold cart kills koth wait`. Nothing in a mode is decided by chance: events begin with a stage.
+A battle through several worlds opens one world at a time. The next one is a new match that is handed what everybody has done (`pack()`); a scene is shown while it is built.
+
+Control Point is also played on older maps of 2,200 m² and more; the five places are derived from the map's own.
+
+## Maps and measured size
+
+Size is the ground of all worlds of a battle. Extra large begins above 12,672 m², which was the largest map before.
+
+| Map | Year | Size | Ground | Modes |
+|---|---|---|---|---|
+| Iron Village | WWII | L | 7,650 m² | brk, ad |
+| The Last Train | WWII | XL | 32,112 m² in three worlds | brk |
+| Sandstorm | WWII | L | 10,080 m² | brk, ad |
+| White Summit | WWII | L | 9,576 m² | brk, ad |
+| Steelworks | WWII | L | 9,576 m² | pay |
+| Broken District | Modern | M | 5,040 m² | cp |
+| Dead Freight | Modern | L | 10,584 m² | pay |
+| High Ground | Modern | L | 9,828 m² | brk, ad |
+| Crosswind | Modern | L | 11,340 m² | ad |
+| The Reserve | Modern | L | 10,530 m² | ad |
+| Fallen Sky | Modern | XL | 29,142 m² in two worlds | ops |
+| Neon Divide | NEXUS | M | 5,040 m² | cp |
+| Skyfall | NEXUS | XL | 16,686 m² in two worlds | pay |
+| Cold Protocol | NEXUS | L | 9,234 m² | ad |
+| Sunstrike | NEXUS | L | 10,080 m² | cp |
+| Black Tide | NEXUS | L | 10,701 m² | pay, ad |
+
+Fallen Sky begins in GRAVESIDE without gravity. `fallen_orbit.js` reads that map, closes its eastern airlock and adds the ejection port behind it; GRAVESIDE itself is not changed.
+
+## Checks
+
+* `node arsenal/tools/arena_op_check.mjs [map]`: every start is free and on the net of ways, every goal can be reached from every start, the way of the load is clear, the goals have room, the worlds exist. Prints the measured ground.
+* `node arsenal/tools/arena_op_sim.mjs <mode> <map|all> [matches] [bots]`: whole matches by computer players through the real match code; who wins, how far the attackers get, milliseconds a step.
+* `frontend/tests/arena_assault_test.py`: the same in the page: menu, side, goal line, apparatus, the way from world to world, report, phone.
+
+## A fault that was found on the way
+
+The net of ways let computer players drop through a closed floor into any cellar below. They went to the floor above a goal and stood there. A drop now ends where somebody would really land (`sim.js`, `Nav`). This helps every map with a cellar.
+
+## Not there yet
+
+* Online: these modes are played against computer players only. The state for the line exists (`as.state()`), it is not connected and not tested.
+* No test on a real telephone.

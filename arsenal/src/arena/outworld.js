@@ -26,7 +26,7 @@ export const PLACES = {
   etoile: { z: 'city', keep: [], f: ['shop', 'flat'], h: [4, 6], up: .02 }, cinder: { z: 'forest', keep: [], tree: 'fir', hill: 10, thick: 1.3, fire: 9, burnt: 1 },
   aurelia: { z: 'sea', keep: ['ocean'] }, orbit: { z: 'space', keep: ['planet'] }
 };
-export const placeOf = (m, gfx) => (gfx && gfx.out && !m.town && PLACES[m.k]) || null;
+export const placeOf = (m, gfx) => (gfx && gfx.out && !m.town && (PLACES[m.k] || m.place)) || null;
 const seeded = (s) => (a = 1, b) => { s = s * 16807 % 2147483647; const u = s / 2147483647; return b == null ? u * a : a + u * (b - a); };
 /* value noise, two octaves: 0…1 */ const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }, noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b; }, fbm = (x, y) => noise(x, y) * .62 + noise(x * 2.3 + 7, y * 2.3 + 3) * .27 + noise(x * 5.1 + 1, y * 5.1 + 9) * .11, step = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /* ---- the fronts. Painted once for a match, 4 windows wide and 4 storeys high (13.2 m), light so that the colour of the house comes through. At night a second picture: which windows are lit ---- */
@@ -61,7 +61,7 @@ function leaves(snow) { const c = document.createElement('canvas'); c.width = c.
 const puff = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), R = seeded(77); for (let i = 0; i < 26; i++) { const a = R(TAU), r = R(34), x = 64 + Math.cos(a) * r, y = 64 + Math.sin(a) * r, q = R(12, 28), e = g.createRadialGradient(x, y, 0, x, y, q); e.addColorStop(0, 'rgba(255,255,255,.2)'); e.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = e; g.fillRect(0, 0, 128, 128); } return new CanvasTexture(c); };
 
 export function outworld(m, T, gfx) {
-  const O = PLACES[m.k], V9 = gfx.out, dens = V9 === 1 ? .55 : V9 === 3 ? 1.35 : 1, G = new Group(), MV = new Group(), own = [], keep = (x) => (own.push(x), x), Q = {}, R = seeded(977 + m.k.length * 389 + m.k.charCodeAt(0) * 53 + m.size[0]); G.name = 'out'; MV.name = 'out-mv';
+  const O = PLACES[m.k] || m.place, V9 = gfx.out, dens = V9 === 1 ? .55 : V9 === 3 ? 1.35 : 1, G = new Group(), MV = new Group(), own = [], keep = (x) => (own.push(x), x), Q = {}, R = seeded(977 + m.k.length * 389 + m.k.charCodeAt(0) * 53 + m.size[0]); G.name = 'out'; MV.name = 'out-mv';
   const [W, D] = m.size, X = W / 2, Z = D / 2, rg = m.rg || {}, BY = O.base ? rg.void : 0, lit = O.lit || 0, dark = !!T.night || lit > 0 || (parseInt(T.sky[1], 16) & 255) < 110, sunny = !dark && !T.night && ((T.look || {}).cloud == null ? .4 : T.look.cloud) < .8;
   /* how far beyond the line of the arena */ const out = (x, z) => { if (O.base) return Math.max(Math.abs(x) - X, Math.abs(z) - Z); let d = Math.min(X - Math.abs(x), Z - Math.abs(z)); for (const P of rg.A || []) d = Math.max(d, depth(P, x, z)); return -d; };
   const land = (x, z, r = 0) => O.base || !rg.water || !rg.onLand || [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([a, b]) => rg.onLand(x + a, z + b));

@@ -22,6 +22,11 @@ export const tips = (q, c) => { const k = c.key || (() => ''), pc = !c.touch, fo
   a('md', c.mode === 'hp', 'จุดยึดย้ายทุก 45 วินาที ออกไปก่อนเวลาเพื่อถึงจุดใหม่ก่อน', 'The point moves every 45 seconds. Leave early to be first at the next one');
   a('md', c.mode === 'dom', 'ถือสองจุดให้ได้ก็พอ จุดที่ถือได้แต้มทุก 5 วินาที', 'Two points are enough. Each one held scores every 5 seconds');
   a('md', c.mode === 'kc', 'การกำจัดยังไม่ได้แต้มจนกว่าจะเก็บป้าย เก็บป้ายของเพื่อนเพื่อกันแต้มศัตรู', 'No tag, no score. Take the tags of your own side to deny the enemy');
+  a('md', c.mode === 'cp', 'ยึดได้เฉพาะจุดหน้าสุดของแต่ละฝั่ง จุดที่อยู่หลังแนวล็อกไว้', 'Only the place at the front of each side can be taken. Those behind the line are locked');
+  a('md', c.mode === 'pay', 'ยืนข้างสัมภาระเพื่อดันไป ยิ่งหลายคนยิ่งเร็ว แต่ศัตรูคนเดียวก็หยุดมันได้', 'Stand beside the cart to push it. More people push faster, one enemy stops it');
+  a('md', c.mode === 'ad', 'จุดที่ยึดแล้วไม่เสียคืน เวลาที่เหลือยกไปช่วงต่อไป', 'What has been taken stays taken. Time that is left goes to the next part');
+  a('md', c.mode === 'brk', 'ฝ่ายบุกเกิดใหม่ได้จำกัด ต้องถือทุกจุดในเขตพร้อมกันแนวรบจึงขยับ', 'The attackers have a limited number of people. They must hold every place of a sector at the same time');
+  a('md', c.mode === 'ops', 'กติกาเปลี่ยนไปในแต่ละช่วง อ่านบรรทัดใต้เวลาเพื่อรู้ว่าต้องทำอะไร', 'The rules change from part to part. The line below the clock says what to do');
   a('md', c.mode === 'snd', 'ตายแล้วรอรอบหน้า ฟังเสียงก่อนเปิดมุมทุกครั้ง', 'Nobody comes back before the next round. Listen before every corner');
   a('md', c.mode === 'gg', 'กำจัดหนึ่งคนเลื่อนหนึ่งขั้น ขั้นสุดท้ายคือมีด', 'Every elimination brings the next weapon. The last one is the knife');
   a('md', c.mode === 'ffa', 'ทุกคนเป็นศัตรู อย่าหยุดนานหลังยิง เสียงปืนเรียกคนอื่นมา', 'Everybody is an enemy. Do not stay after a shot: it draws the others');
