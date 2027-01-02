@@ -1,0 +1,101 @@
+# id | what it looks like | how the hands and the gun move | why it deserves a place
+mk|Krag–Jørgensen M1894|flat loading gate lying across the right side, one-piece stock|gate opens, single rounds are dropped in, smooth short bolt|the only side-gate magazine in the game; can be topped up at any time
+mk|Berthier M1916|short carbine with a sheet-steel box below the stock|whole clip goes in, the empty one falls out below|a quick French bolt carbine for close maps
+mk|Ross Mk III|long straight barrel, stepped box ahead of the trigger|bolt straight back and forward without a turn|the fastest bolt cycle of its era
+br|Gewehr 41(W)|fat cone at the muzzle, fixed box|two five-round clips from above, nose-heavy swing|the German answer before the magazine-fed G43
+br|Ag m/42 Ljungman|ribbed top cover that is also the handle|cover is pushed forward and pulled back|lowest recoil of the self-loading rifles
+br|M1941 Johnson Rifle|round belly with the rotary drum, bare barrel|clips go in at the right port with the bolt closed, the barrel itself moves|can be filled in the middle of a fight
+br|ZH-29|ribbed aluminium collar round a slightly offset barrel|short magazine change, sideways bolt|detachable magazine among clip-fed rifles
+ar|Fedorov Avtomat|wooden rifle with a curved magazine and a front grip|short-recoil barrel, hand on the front grip|an assault rifle from 1916: weak round, full automatic
+ar|StG 45(M)|pressed body, straight stock, no gas tube|straight push, handle high on the left|lighter and steadier than the STG44, smaller damage
+smg|MAS-38|stock dropped below the line of the barrel|slides up with little jump|the light, controllable end of the SMG range
+smg|MP 35|magazine on the right, bolt handle at the very rear|left hand reaches across, handle worked like a rifle bolt|mirror image of the MP 28, heavy and steady
+smg|ZK-383|folding bipod on a submachine gun|side magazine, weight that settles on its legs|an SMG that holds a position
+smg|Reising M50|slim rifle stock, slot under the fore-end|cocked with a finger from below|closed bolt: accurate first shot, .45
+smg|UD M42|two magazines joined head to tail|the pair is turned over, then replaced|fast first reload, very fast fire
+lmg|FM 24/29|top magazine, two triggers, bipod|magazine from above, hand over the gun|a light, accurate French squad gun
+lmg|Breda 30|box that swings forward on the right|box opens, a strip of twenty is pushed in, box closes|slow filling against high accuracy
+lmg|Type 11|open hopper on the left, bent stock|six rifle clips are laid in the hopper|the only hopper-fed gun of the game
+lmg|AN/M2 Stinger|aircraft gun with a rifle stock and a carrying handle|cover up, belt in, hard shaking|fastest automatic weapon of the era
+lmg|Madsen|curved magazine leaning to the left on top|magazine from above, slow even beat|slow, accurate, easy to hold
+lmg|Browning M1917A1|thick water jacket, wooden belt box|belt through the closed body, very slow to carry|the heavy machine gun of the list: it holds a line
+sn|PTRD-41|two metres of bare barrel, one-legged stance|the barrel recoils and opens the bolt, round by hand|anti-materiel rifle: one round, highest damage
+sn|Boys Mk I|magazine on top, monopod, cradle|magazine from above, long heavy bolt|the repeating anti-materiel rifle
+sg|M30 Drilling|three barrels, hunting stock|breaks open, two shells and a bullet|a shotgun with a rifle barrel of its own
+hg|Welrod Mk II|a plain tube, the grip is the magazine|knob at the rear turned and pulled for every shot|the silent pistol of the era
+hg|FP-45 Liberator|crude pressed steel, no sights to speak of|cocked and loaded by hand, one round|last resort: one strong shot at arm's length
+hg|Vis wz. 35|triangular lines, lever on the slide|lever, slide and short magazine change|the steady service pistol
+hg|Type 94|small slide, exposed strip on the left|very quick, short movements|light and quick, six rounds
+hg|S&W M1917|large frame, lanyard ring, half-moon clips|cylinder out, all cases at once, two clips|a fast-loading heavy revolver
+ln|M1A1 Bazooka|long tube with a wooden stock and wire|rocket in at the rear, contact wire|direct anti-tank weapon of the Allies
+ln|PIAT Mk I|open trough in front, thick spring housing|bomb laid in the trough, heavy spring|no flash, a high arc: an indirect launcher
+ar|QBZ-191|one long top rail, curved window magazine|left handle, short strokes|a balanced newer standard rifle
+ar|Howa Type 20|drain holes, slim fore-end|both-sided handle, calm magazine change|the easy one to hold in long fire
+ar|SAR 21|sight cast into the carrying handle|bullpup magazine behind the grip|built-in magnification without a part
+ar|Beretta ARX160|folding stock, case ports on both sides|handle on either side, quick reload|fast handling in the middle class
+ar|Sa vz. 58|slim receiver, folding wire stock|bolt stays open, clips of the hand on top|an AK-calibre rifle that is quicker, not the same
+ar|FN FNC|pressed steel, tube stock, Swedish-like magazine|handle slot with a cover|three-round burst as its first mode
+ar|Kel-Tec RDB|bullpup with an empty space where cases drop|magazine forward of the chamber, cases downward|accurate single-shot bullpup
+ar|APS Underwater|huge sheet-steel magazine for darts|deep, slow magazine change|the only long gun for the water maps
+br|Stgw 57|steel tube with bipod and rubber stock|hand on the winter trigger line, rollers|heavy and calm battle rifle
+br|ArmaLite AR-10|brown furniture, trigger-like handle on top|handle inside the carrying handle|lightest battle rifle: quick, jumps more
+br|Beretta BM59|Garand lines with a twenty-round box, tri-compensator|operating rod, box in front of the trigger|Garand handling with a magazine and automatic fire
+br|MAS-49/56|short fore-end, grenade rings|knob on the right, clip-on magazine|rough and quick semi-automatic rifle
+smg|Sterling L2A3|perforated tube, curved side magazine|magazine from the left, grip under the tube|the reliable side-magazine SMG of the cold war
+smg|MAT-49|housing that folds under the barrel|housing swings down before the magazine seats|compact and slow-firing, strong per hit
+smg|Spectre M4|four-row magazine, short body with a front grip|no safety, double-action pull|large magazine in a small gun
+smg|Calico M960|spiral magazine lying on top|magazine from the rear on top|highest capacity of the SMGs
+smg|Jatimatic|receiver bent against the barrel|folding grip is also the handle|lowest muzzle climb by its shape
+smg|CBJ-MS|front grip that is a magazine|spare magazine is pulled from the front grip|fastest reload, armour-piercing small round
+smg|Star Z-84|stamped body, magazine in the grip, large drain slots|one-handed hold, short strokes|submachine gun that can be used wet
+lmg|Ultimax 100|drum under a slim body, front grip|drum change, almost no push|the machine gun that can be fired standing
+lmg|Vektor SS-77|fluted barrel, side-folding stock|cover, belt, sideways bolt|fastest belt gun below the miniguns
+lmg|FN MAG|riveted body, gas regulator, wooden stock|cover, belt, slow heavy handle|the heavy, accurate belt gun
+lmg|XM214 Microgun|six barrels, motor housing, top handle|motor turns before and after fire|the minigun: spin-up, no precise aiming
+mk|HK PSG-1|heavy free barrel, adjustable palm rest|slap of the handle, quiet bolt assist|steadiest marksman rifle, few rounds
+mk|SVCh Chukavin|all parts hang from one long rail|handle on the right, folding stock|quickest marksman rifle of the Russian line
+mk|Zastava M76|long AK with wooden stock|AK lever and rock-in magazine|strongest self-loading round
+sn|FR F2|sleeve over the barrel, bipod in the middle|short bolt, ten-round box|ten rounds against medium power
+sn|OSV-96|hinge in the middle of the gun, large brake|hinged body, heavy handle|self-loading anti-materiel rifle
+sn|Steyr SSG 69|green plastic stock, magazine that disappears|flush rotary magazine, short bolt|lightest and quickest to the eye
+sn|Blaser R93 Tactical|straight-pull bolt, aluminium chassis|bolt straight back and forward|fastest follow-up of the bolt rifles
+sg|MAG-7|boxy steel, magazine in the grip|pump under the barrel, magazine from below|shortest pump gun, magazine-fed
+sg|Pancor Jackhammer|bullpup with a ten-shell cassette|whole cassette is changed|automatic shotgun with a turning cassette
+sg|RMB-93|tube above the barrel|barrel pushed forward, cases downward|reversed pump movement, both-sided
+sg|SPAS-15|rifle-like body with box magazine|handle or pump, box magazine|fast magazine reload against weight
+hg|HK P7M13|squeeze lever along the grip|lever squeezed before the slide|most accurate compact pistol
+hg|Stechkin APS|long slide, wooden holster lines|twenty-round magazine, slow reducer|controllable automatic pistol
+hg|Laugo Alien|barrel below, fixed sight bridge|only the lower slide moves|quickest return to the target
+hg|PSS Silent|short, blunt, no silencer|small magazine, sealed cases|silent without a silencer
+ln|GM-94|pump launcher with the tube on top|pump stroke, grenades one by one|four light grenades for narrow places
+ln|Carl Gustaf M4|thin carbon tube, cone at the rear|cone swings open, shell in, cone closes|accurate long-range launcher, slow to load
+ar|Meridian C7|magazine lying on the barrel, counterweight in a window|magazine from above, weight runs against the bolt|lowest climb of the rifles through its mechanism
+ar|Halcyon T3|three narrow bores in one block|wide magazine, one strong push|a rifle whose shots write a line
+br|Bastion R9|steel plate in front of the hand, angular body|slow, heavy swing, deep magazine|goes through people in a row
+smg|Tandem-3 Wasp|two barrels above each other, double magazine|both magazines at once, two bolts|two bullets per stroke, short range
+smg|Kite Fold|grey box; barrel, grip and stock slide out|0.7 s of unfolding, magazine in the grip|one gun for two handling classes
+lmg|Harrow 120|three barrels on an axle, round drum|runs up in 0.9 s, drum from below|highest rate after spin-up
+hg|Tern 9|white frame with a fin below the muzzle|fin presses down, long magazine|fastest automatic pistol, still controllable
+sg|Gatehouse 8|large wheel of eight, sliding collar|whole wheel is changed, collar slides 0.5 s|pattern chosen by hand
+ar|Corona E9|copper rings, three ribs round a copper rod|cell from below, no cases, heat|punishes groups, nothing extra in a duel
+smg|Ember K2|brown shell, glowing bell mouth|cell in front of the trigger, slow beat|delayed damage; hits beside the man still count
+lmg|Solstice E40|orange bottle on the back, turning ring of six bars|ring speeds up, cell box below, bipod|energy support with two limits: speed and heat
+mk|Lumen P5|chain of lenses, lens as wide as a fist|no kick at all, flat cell|a beam through a row, visible to everybody
+sg|Flashover E3|flat horn mouth, copper fins|cell, hot after five shots|a level row of eight instead of a cloud
+hg|Pilot Light E1|brown body with a window on a flame|0.34 s of charging before each shot|heaviest pistol hit, by patience
+sn|Parallax E12|two parallel barrels with violet rings|two soft pushes, flat cell|repeats its own shot 0.38 s later
+mk|Cadence R3|wheel with three dots, marks in threes on the barrel jacket|steady beat, ordinary magazine|rhythm: the third shot counts
+mk|Plumbline G6|open keel with a brass bob, rails with coils|hand on the keel, slow rise|rewards standing still
+sn|Stillwater K1|long white body, thick silencer-like weight|hand-worked bolt, long settling|rewards waiting between shots
+sn|Drydock 30|thick barrel with rings and a square brake|breaks open, one large shell|one shot, the hardest one
+br|Triptych B3|three slanted windows, three rings at the muzzle|three shots felt as one, pause|burst battle rifle
+mk|Whisker N4|white silencer over the whole barrel, wires|quiet, little push|silent guided needles, needs a lock
+lmg|Breakwater S6|two plates and folding legs at the front|0.9 s to plant, belt with cover|a gun that turns into a fixed position
+ln|Lamplighter G2|brown lantern body, fire pots in the magazine|three-pot magazine from below|closes an area instead of killing
+ln|Stepstone M4|four tubes in a square|box with charges, three at a time|hopping charges for corners
+smg|Switchboard Z8|plug board with coloured wires, two copper horns|cell, light trembling|switches equipment off; weak in damage
+hg|Hairpin D2|bent steel tube below the barrel|ordinary slide, hot gas tube|bullets that come off walls
+sg|Nautilus 10|spiral wound round the barrel, shell on the side|box magazine, twisting push|a ring pattern: strong close, hollow far out
+ar|Hourglass Q5|sand glass in the body|small magazine|refills by success
+hg|Anchor R1|steel ball in front of the hand, violet coil|slow single shots, pulls forward|moves enemies out of cover
+sn|Pendulum X2|three rails with copper collars, pendulum|flat cell, straight push|one slug near, three pieces far
