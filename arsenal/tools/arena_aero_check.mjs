@@ -1,6 +1,6 @@
 /* wall running and the thruster pack, on the rules alone: what they do, what they must not do, and every way of the computer players through the air. node arsenal/tools/arena_aero_check.mjs [links] */
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
-const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), I = (f) => import(pathToFileURL(R + '/arsenal/src/arena/' + f).href); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js']) (0, eval)(fs.readFileSync(R + '/' + f, 'utf8'));
+const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), I = (f) => import(pathToFileURL(R + '/arsenal/src/arena/' + f).href); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_100.js', 'arsenal_merge.js']) (0, eval)(fs.readFileSync(R + '/' + f, 'utf8'));
 const { MAPS, mapOf } = await I('maps.js'), { Match, World, move, body, TUNE: T } = await I('sim.js'), { AERO: A, EV, aeroFor, aeroMove, freshAero, whyNot } = await I('aero.js'), hyp = Math.hypot, D = window.OPX_DATA, AM = window.AMMO, W9 = (id) => D.WP.find((w) => w[2] + '|' + w[0] === id);
 let n = 0, bad = 0; const ck = (t, ok, x) => { n++; if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', t, x === undefined ? '' : JSON.stringify(x)); }, dt = 1 / 120, r2 = (v) => +v.toFixed(2);
 /* a place made for measuring: floor, a deck 3 m high, panels at both sides of a lane 5.2 m wide, one plain wall */

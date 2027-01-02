@@ -3,6 +3,40 @@
 const T = `
 FN F2000 Tactical|FN Herstal|Belgium|gas, rotating bolt|5.56x45|bullpup that throws its cases out in front
 FAMAS Valorisé;FAMAS G2 FELIN|GIAT / Nexter|France|lever-delayed blowback|5.56x45|bullpup with a long carrying handle
+QBZ-191|Norinco|China|gas, rotating bolt|5.8x42|took the place of the bullpup QBZ-95 from 2019
+Howa Type 20|Howa|Japan|gas, rotating bolt|5.56x45|made to be wet with sea water
+SAR 21|ST Kinetics|Singapore|gas, rotating bolt|5.56x45|sight of 1.5 power in the carrying handle
+Beretta ARX160|Beretta|Italy|gas, rotating bolt|5.56x45|apart without tools, throws cases to either side
+Sa vz. 58|Česká zbrojovka|Czechoslovakia|gas, tilting block|7.62x39|shares no part with the Kalashnikov it looks like
+FN FNC|FN Herstal|Belgium|gas, rotating bolt|5.56x45|service rifle of Sweden and Indonesia in its own forms
+Kel-Tec RDB|Kel-Tec|United States|gas, rotating bolt|5.56x45|throws its cases straight down behind the magazine
+APS Underwater|TsNIITochMash|Soviet Union|gas, rotating bolt|5.66x39 darts|a rifle for divers, smooth barrel
+Stgw 57|SIG|Switzerland|roller-delayed blowback|7.5x55|known abroad as SIG 510
+ArmaLite AR-10|ArmaLite / Artillerie-Inrichtingen|United States / Netherlands|gas, rotating bolt (direct)|7.62x51|E. Stoner, 1956: what the M16 was made out of
+Beretta BM59|Beretta|Italy|gas, rotating bolt|7.62x51|M1 Garand with a magazine of twenty and automatic fire
+MAS-49/56|MAS|France|gas (direct), tilting bolt|7.5x54|no piston and nothing to adjust
+Sterling L2A3|Sterling Armaments|United Kingdom|blowback, open bolt|9x19|magazine on the left with two rollers as a follower
+MAT-49|MAT|France|blowback, open bolt|9x19|magazine well folds forward under the barrel
+Spectre M4|SITES|Italy|blowback, closed bolt|9x19|double action, fifty rounds in four rows
+Calico M960|Calico|United States|roller-delayed blowback|9x19|helical magazine on top, cases fall out below
+Jatimatic|Tampereen Asepaja|Finland|blowback, rising bolt|9x19|front grip is the cocking handle; about 400 made
+CBJ-MS|CBJ Tech|Sweden|blowback|6.5x25|the spare magazine is the front grip
+Star Z-84|Star Bonifacio Echeverría|Spain|blowback, open bolt|9x19|made for combat swimmers
+Ultimax 100|ST Kinetics|Singapore|gas, rotating bolt, constant recoil|5.56x45|the bolt never strikes the back of the receiver
+Vektor SS-77|Lyttelton / Denel|South Africa|gas, bolt swings sideways|7.62x51|slim, fluted barrel
+FN MAG|FN Herstal|Belgium|gas, tilting lever|7.62x51|M240, L7 and many more names in over eighty countries
+XM214 Microgun|General Electric|United States|six rotating barrels, electric|5.56x45|stayed a prototype
+HK PSG-1|Heckler & Koch|Germany|roller-delayed blowback|7.62x51|made after the Munich attack of 1972 for police marksmen
+SVCh Chukavin|Kalashnikov Concern|Russia|gas, rotating bolt|7.62x54R|takes the place of the Dragunov
+Zastava M76|Zastava|Yugoslavia|gas, rotating bolt|7.92x57|Kalashnikov action, lengthened
+FR F2|MAS / Nexter|France|bolt action|7.62x51|sleeve round the barrel against heat haze
+OSV-96|KBP|Russia|gas, rotating bolt|12.7x108|folds in front of the receiver
+Steyr SSG 69|Steyr|Austria|bolt action|7.62x51|first sniper rifle with a plastic stock, rotary magazine
+Blaser R93 Tactical|Blaser|Germany|straight-pull bolt|.300 Win Mag|the bolt grips the barrel with a ring that opens
+P7M13|Heckler & Koch|Germany|gas-delayed blowback|9x19|cocked by squeezing the grip
+Stechkin APS|Molot|Soviet Union|blowback|9x18|automatic, a weight in the grip slows it down
+Laugo Alien|Laugo Arms|Czechia|gas-delayed blowback|9x19|barrel below the hand, sights on a bar that stays still
+PSS Silent|TsNIITochMash|Soviet Union|blowback|7.62x41 SP-4|a piston in the case keeps the gas in
 FAMAS F1|MAS|France|lever-delayed blowback|5.56x45|bullpup, about 900 to 1,000 rounds a minute
 SIG SG 550;SIG SG 551|SIG|Switzerland|gas, rotating bolt|5.56x45|clear magazines that clip together
 OTs-14 Groza|TsKIB SOO|Russia|gas, rotating bolt|9x39 / 7.62x39|bullpup on a Kalashnikov action

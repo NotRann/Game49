@@ -10,7 +10,7 @@ export const WATER = { /* he swims from this depth on, and stands up again at th
   /* breath: seconds below, times as fast at a sprint, seconds until full again, damage a second without, warnings at */ air: 26, sprint: 2.1, fill: 3.2, hurt: 13, low: .34, last: .14,
   /* ladders */ lad: 2.7, reach: .62,
   /* bullets: metres of water after which one is spent, how much is left of the damage for each metre */ stop: 3.2, loss: .3 };
-/* what a swimmer can fight with: one hand keeps him up, so only a pistol or a blade */ export const wetGun = (id) => /^(hg|me)\|/.test(String(id));
+/* what a swimmer can fight with: one hand keeps him up, so only a pistol or a blade */ export const WETG = new Set(['ar|APS Underwater', 'smg|Star Z-84']); export const wetGun = (id) => /^(hg|me)\|/.test(String(id)) || /* made for divers */ WETG.has(String(id));
 /* height of the surface over a place, or −1e9 where it is dry */
 export function topOfWater(w, x, y, z) { const m = w.water; if (!m) return -1e9; const B = m.box; if (x < B[0] || x > B[1] || z < B[2] || z > B[3]) return -1e9; let S = m.S; for (const a of m.air || []) { if (x < a[0] || x > a[1] || z < a[2] || z > a[3]) continue; if (y >= a[4] - .001 && y < a[5]) return -1e9; if (y < a[4] && a[4] < S) S = a[4]; } return S; }
 /* how deep the feet are */ export const depthOf = (w, b) => topOfWater(w, b.x, b.y, b.z) - b.y;

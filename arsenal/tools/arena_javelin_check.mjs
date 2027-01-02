@@ -1,5 +1,5 @@
 // flight of the Javelin in the real match code, without a browser: node arsenal/tools/arena_javelin_check.mjs $PWD
-import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,W=id=>D.WP.find(w=>w[2]+'|'+w[0]===id);
+import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_100.js', 'arsenal_merge.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,W=id=>D.WP.find(w=>w[2]+'|'+w[0]===id);
 const S=await import(R+'/arsenal/src/arena/sim.js'),{ROUNDS}=await import(R+'/arsenal/src/arena/gear.js'),{MAPS}=await import(R+'/arsenal/src/arena/maps.js');let n=0,bad=0;const ck=(t,ok,x='')=>{n++;bad+=!ok;console.log(ok?'PASS':'FAIL',t,JSON.stringify(x).slice(0,1100))},ID='ln|FGM-148 Javelin',Z=ROUNDS[ID],deg=57.2958;
 const mk=(map='yard')=>{const M=new S.Match({map,mode:'ffa',skill:'mid',bots:2,W,guns:{p:'ar|Colt M4A1',s:'hg|Glock 17'},botGuns:['ar|Colt M4A1'],names:[],rnd:Math.random,ladder:[],gear:{l:'frag',t:'smoke'}});M.cd=0;M.think=()=>{};return M};
 /* boxes: extra walls and roofs far above the map, where nothing else is */

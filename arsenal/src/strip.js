@@ -4,7 +4,7 @@
    Times here are real seconds; range.js turns them into a clip. Offsets are measured from the loading well, in cm (forward, up, right). */
 import { Group, Mesh, CylinderGeometry, BoxGeometry } from 'three';
 import { curve, seg, pul, drive } from './reload.js';
-export const WELL = [-8.8, .35], PITCH = 1.08, /* block: the clip goes in with the rounds and stays (Mannlicher system) */ SIZE = (w) => (w.id === 'mk|SKS' ? 10 : w.s.block ? w.mag : 5);
+export const WELL = [-8.8, .35], PITCH = 1.08, /* block: the clip goes in with the rounds and stays (Mannlicher system) */ SIZE = (w) => (w.id === 'mk|SKS' ? 10 : w.s.block ? w.mag : w.s.clipn || 5);
 export const scoped = (w) => w.E.k === 'scope';
 const geo = () => { const c = new CylinderGeometry(.52, .54, 5, 10), t = new CylinderGeometry(.09, .4, 2, 10), r = new CylinderGeometry(.6, .6, .22, 10); for (const [g, x] of [[c, -.9], [t, 2.6], [r, -3.45]]) { g.rotateZ(-Math.PI / 2); g.translate(x, 0, 0); } return [[c, 'brs'], [t, 'cop'], [r, 'brs']]; };
 /* the clip with its rounds, and a loose round: one set for the range, moved to whichever weapon is in hand */
@@ -22,7 +22,7 @@ export function strip(w, left) {
   const hand1 = curve([[0, POUCH], [.4, [1, 2.4, 5.5]], [.56, [.4, 1.5, 1.4]], [.72, [0, .1, .1]], [.8, [0, .5, 1.6]], [1, POUCH]]);
   const clip = curve([[0, [-5, -25, 17, .4, .5]], [.26, [.6, 5.5, 5, .25, .25]], [.38, [0, 1.6, .4, .04, .03]], [.43, [0, 0, 0, 0, 0]], [.8, [0, 0, 0, 0, 0]], [.87, [-.4, 5, 1.6, -.1, -.15]], [1, [-5, -25, 17, .4, .5]]]);
   const f = (u, A) => {
-    const s = u * T, tilt = pul(s, .1, .45, tc + .3, T); A.rz += .2 * tilt; A.rx -= .13 * tilt; A.ry += .1 * tilt; A.py += .05 * tilt; A.px -= .07 * tilt; A.pz -= .03 * tilt;
+    const s = u * T, tilt = pul(s, .1, .45, tc + .3, T); A.rz += .2 * tilt; A.rx -= .13 * tilt; A.ry += .1 * tilt; A.py += .05 * tilt; A.px -= .07 * tilt; A.pz -= .03 * tilt; /* a butt in line with the barrel would stand in front of the eye */ if (w.s.big9) { A.py -= .075 * tilt; A.pz -= .16 * tilt; A.rx -= .06 * tilt; A.px += .03 * tilt; }
     /* open: handle up, straight back, and it stays there */
     if (man) { A.brot = pul(s, .16, .3, tc + .56, tc + .72); A.bolt = pul(s, .3, .5, tc + .3, tc + .55); } else { A.bolt = was || s > .5 ? 1 : seg(s, .26, .5); if (s > tc) { A.shutB = 1; A.bolt = drive(s, 0, .001, tc + .42, .035); } }
     if (!was && s < .56) A.rh = ['bolt', seg(s, 0, .17)];

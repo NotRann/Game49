@@ -2,7 +2,7 @@
    run: sh arsenal/tools/mech_docs.sh */
 import { readFileSync, writeFileSync } from 'fs';
 globalThis.window = {}; globalThis.localStorage = { getItem() {}, setItem() {} }; const ctx = new Proxy({}, { get: (t, k) => (k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} })), set: () => true }); globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
-const root = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js']) (0, eval)(readFileSync(root + '/' + f, 'utf8'));
+const root = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_100.js', 'arsenal_merge.js']) (0, eval)(readFileSync(root + '/' + f, 'utf8'));
 const { calOf } = await import('../src/audio/profiles.js'), { SPEC } = await import('../src/cart.js'); const D = window.OPX_DATA, R = JSON.parse(readFileSync(root + '/frontend/tests/out_mech.json', 'utf8')), bad = [];
 for (const k in D.CV) if (D.CV[k].cal !== calOf(k)) bad.push([k, D.CV[k].cal, calOf(k)]); if (bad.length) console.log('calibre differs from the conversion table', bad);
 const L = D.WP.map((w) => w[2] + '|' + w[0]).filter((k) => !k.startsWith('me|')), miss = L.filter((k) => !SPEC[calOf(k)] && calOf(k) !== 'rocket'); console.log('no cartridge drawing', miss);

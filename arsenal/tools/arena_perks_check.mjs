@@ -1,5 +1,5 @@
 // The 24 perks in the rules of a match, without a browser: node arsenal/tools/arena_perks_check.mjs [$PWD]. What the hands do (reload, change, throw, the common store of rounds) is in frontend/tests/arena_perks_test.py
-import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js','fiction_data.js','legacy_data.js', 'arsenal_merge.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,W=id=>D.WP.find(w=>w[2]+'|'+w[0]===id);
+import fs from 'fs';globalThis.window={};const R=process.argv[2]||process.cwd();for(const f of['opx_data.js','ammo_data.js','fiction_data.js','legacy_data.js', 'arsenal_100.js', 'arsenal_merge.js'])(0,eval)(fs.readFileSync(R+'/'+f,'utf8'));const D=window.OPX_DATA,W=id=>D.WP.find(w=>w[2]+'|'+w[0]===id);
 const S=await import(R+'/arsenal/src/arena/sim.js'),P=await import(R+'/arsenal/src/arena/perks.js'),K=await import(R+'/arsenal/src/arena/streaks.js'),{GEAR}=await import(R+'/arsenal/src/arena/gear.js'),G=await import(R+'/arsenal/src/arena/gunplay.js');
 let bad=0,n=0;const ck=(t,ok,x)=>{n++;bad+=!ok;console.log(ok?'PASS':'FAIL',t,ok?'':JSON.stringify(x===undefined?null:x).slice(0,700))},r2=v=>+v.toFixed(3);
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;

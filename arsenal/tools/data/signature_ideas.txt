@@ -383,3 +383,38 @@ hg|Taurus Judge|Gavel|fan5x|c
 hg|Thunder 50|Pocket Artillery|full1.4+pop1.6x20|s
 hg|SASS 308|Bottled Lightning|full1.55+arc4x.4|l
 hg|MTs-569|Tula Roulette|wild|r
+ar|QBZ-191|Long March|ramp4x.08|s
+ar|Howa Type 20|High Tide|open1.4x1.5|w
+ar|SAR 21|Lion City|still1.24|l
+ar|Beretta ARX160|Gardone|feed7|r
+ar|Sa vz. 58|Chipboard|nth5x1.9|c
+ar|FN FNC|Liege Triple|burst3+fin50x1.3|s
+ar|Kel-Tec RDB|Trapdoor|last6x1.5|a
+br|Stgw 57|Standing Army|ramp5x.08|h
+br|ArmaLite AR-10|First Draft|open1.5x1.5|w
+br|Beretta BM59|Twenty Reasons|pierce.7|b
+br|MAS-49/56|Djebel|full1.35|l
+smg|Sterling L2A3|Two Rollers|feed9|r
+smg|MAT-49|Under the Overcoat|slid1.34|w
+smg|Spectre M4|Four Abreast|last14x1.35|b
+smg|Jatimatic|Uphill|fin60x1.35|c
+smg|CBJ-MS|Other Hand|pierce.75|r
+smg|Star Z-84|Frogman|cloak1.1|q
+lmg|Ultimax 100|Nothing Hits Back|ramp6x.05|s
+lmg|Vektor SS-77|Highveld|spin.7x.7|f
+lmg|FN MAG|Eighty Flags|nth10x2|h
+mk|HK PSG-1|Nineteen Seventy-Two|still1.3|l
+mk|SVCh Chukavin|New Broom|open1.2x1.35|a
+mk|Zastava M76|Eight Hundred|pierce.82|h
+sn|FR F2|No Mirage|still1.2|l
+sn|OSV-96|Halfway House|pop1.4x18|h
+sn|Steyr SSG 69|Green Plastic|open1.8x1.25|a
+sn|Blaser R93 Tactical|Open Flower|feed2|f
+sg|MAG-7|Short Shell|slow.7|r
+sg|Pancor Jackhammer|Sealed Ten|burn4x2|b
+sg|RMB-93|Backwards|open1.1x1.35|c
+sg|SPAS-15|Both Ways|stun.36|s
+hg|HK P7M13|Squeeze|full1.4|a
+hg|Stechkin APS|Second Selector|last6x1.45|f
+hg|Laugo Alien|Below the Hand|nth3x1.5|s
+hg|PSS Silent|Kept Breath|open1.8x1.5|q

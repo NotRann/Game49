@@ -2,7 +2,7 @@
    Times to a kill are a model (every shot hits the trunk, as the mechanism allows), good for comparing a gun with itself, not for how it plays. */
 import { readFileSync, writeFileSync } from 'fs';
 globalThis.window = globalThis; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
+const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_100.js', 'arsenal_merge.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
 const P = await import('../src/arena/parts.js'), A = await import('../src/aftermarket.js'), S = await import('../src/arena/sim.js'), { CAT } = await import('../src/catalog.js'), F = await import('../src/forge.js'), AM = await import('../src/am_models.js'), { handling, HP } = await import('../src/arena/gunplay.js'), KF = await import('../src/arena/kitfire.js'), { rhythm } = await import('../src/arena/balance.js'), B = await import('../src/optics.js');
 let n = 0, bad = 0; const ck = (t, ok, x) => { n++; if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', t, x === undefined ? '' : JSON.stringify(x).slice(0, 1800)); };
 const W = D.WP, id = (w) => w[2] + '|' + w[0], K = A.AMK, KS = A.AMS, specs = new Map(W.map((w) => [id(w), CAT[id(w)] && CAT[id(w)].f()])), feed = (w) => (AMMO.row(id(w)) || {}).feed || '';

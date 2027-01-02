@@ -8,7 +8,7 @@ import { famas, f2000, tavor, qbz, qbz97, aug, vector, g11, aa12, spas12, fg42, 
 import { tray, lid, K, SE, SB, HG, SI, bipod, beltbox, SCP, BIG } from './weapons.js';
 import { inspired } from './inspired.js';
 import { phantom } from './pf_models.js';
-import { fiction } from './fiction_models.js'; import { legacy, telescope } from './legacy_models.js'; /* on a map of 1939 to 1945 these two are the rifles of that time: open sights, and the telescope of the snipers as a part */ const ww9 = () => { const D = globalThis.window && window.OPX_DATA; return !!(D && D.eraNow && D.eraNow() === 'ww2'); };
+import { fiction } from './fiction_models.js'; import { legacy, telescope } from './legacy_models.js'; import { ww2new } from './ww2_new.js'; import { modernNew } from './modern_new.js'; /* on a map of 1939 to 1945 these two are the rifles of that time: open sights, and the telescope of the snipers as a part */ const ww9 = () => { const D = globalThis.window && window.OPX_DATA; return !!(D && D.eraNow && D.eraNow() === 'ww2'); };
 import { STK, GRP, PSO, UND, POPM, scope } from './forge.js';
 export const CAT = {}; const o = (id, f, n) => { CAT[id] = { st: 'own', f, n }; }, s = (id, ref, n) => { CAT[id] = { st: 'same', ref, f: () => CAT[ref].f(), n }; };
 /* spm: which magazine attachments a weapon with an unusual magazine can take */ const spm = (a, w) => { w.spm = a; return w; };
@@ -273,7 +273,8 @@ import { SphereGeometry } from 'three'; function sph(r, x, y, z) { const g = new
 blades({ M, wrap });
 /* weapons that used to share a stand-in model: see inspired.js */
 inspired({ tray, lid, CAT, K, HG, SI, SE, SB, STK, GRP, bipod, beltbox, SCP, BIG, P, RV, M, S762, S9, sgm, handle, wrap, blade, cog, sig550, rpk, autoSG, pkm, mcx, bren }); phantom({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod, beltbox, tray, lid, P, RV, S762, S9, sgm, M1911, POPM }); conversions({ CAT, K, SI, SCP, SE, bipod, S762 }); refs({ CAT, K, SI, SE, GRP, P });
-legacy({ CAT, K, HG, SI, SE, STK, GRP, bipod, P, RV, M1911, SCP });
+ww2new(legacy({ CAT, K, HG, SI, SE, STK, GRP, bipod, P, RV, M1911, SCP }), { K, HG, SI, SE, STK, GRP, bipod, P, RV, M1911 });
+modernNew({ CAT, K, HG, SI, SE, SB, STK, GRP, bipod, P, SCP, BIG, M1911, MAKAROV });
 fiction({ CAT, K, HG, SI, SE, SB, SCP, BIG, STK, GRP, bipod });
 /* every specification knows which weapon it is: sights are chosen per weapon (sights.js) */
 for (const id in CAT) { const f = CAT[id].f; CAT[id].f = () => { const s = f(); s.id = id; if (id in FIT) s.fit = FIT[id]; return s; }; } /* a gun made out of another one keeps its correction, unless it has its own (0: none) */

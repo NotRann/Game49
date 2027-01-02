@@ -6,7 +6,7 @@ H=os.path.dirname(os.path.abspath(__file__));NM=os.environ.get('NM','/tmp/esb');
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page();pg.on('pageerror',lambda e:print('ERR',str(e)[:200]))
     pg.route('**/zz.html',lambda r:r.fulfill(body='<!doctype html><meta charset=utf-8><body></body>',content_type='text/html'));pg.goto('http://localhost:8798/zz.html')
-    for f in ('opx_data','ammo_data','fiction_data','legacy_data','arsenal_merge'): pg.add_script_tag(url='/'+f+'.js')
+    for f in ('opx_data','ammo_data','fiction_data','legacy_data','arsenal_100','arsenal_merge'): pg.add_script_tag(url='/'+f+'.js')
     pg.evaluate("()=>{OPX_DATA.eraNow=()=>'%s'}"%os.environ.get('ERA',''));pg.add_script_tag(path='/tmp/gun_side.min.js');ids=[k for k in sys.argv[2].split(';') if pg.evaluate('k=>k in window.CATK',k) or print('not in the catalogue',k)];N=int(sys.argv[3]) if len(sys.argv)>3 else 3
     w,h=1560//N,int(1560//N*.36);O=Image.new('RGB',(N*(w+4),(len(ids)+N-1)//N*(h+15)),'white');d=ImageDraw.Draw(O)
     for i,k in enumerate(ids):

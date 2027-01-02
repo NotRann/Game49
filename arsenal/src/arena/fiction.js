@@ -12,6 +12,7 @@
    flip    the drawn shape is the one of the second mode
    change  seconds the parts travel. No shot, no second change until they have arrived */
 export const MECH = {
+  /* three barrels: the one below is a rifle with cartridges of its own */ 'sg|M30 Drilling': { hyb: { mode: 'prec', as: 'semi', use: 0, own: 6, pel: 1, pat: .0006, rpm: 34, steps: [[45, 128, 1.25], [80, 104, 1.1], [1e9, 84, 1]], hd: [1.02, 1.5, 1.15] }, change: .25, tf: 1 },
   /* the NEXUS programme */
   'smg|VXR-12 Manticore': { hyb: { mode: 'shell', as: 'semi', use: 4, pel: 9, pat: .055, rpm: 95, steps: [[4, 17, 1], [8, 14, 1], [11, 10, 1], [17, 5, 1], [1e9, 1.5, 1]], hd: [1.12, 1, 1.9] }, change: .75, flip: 1, tf: 1.07 },
   'ar|ARX-9 Splinter': { hyb: { mode: 'prec', as: 'semi', use: 1, rpm: 300, steps: [[40, 52, 1], [70, 44, 1], [1e9, 36, 1]], hd: [1.18, 1.4, 1.25] }, change: .8, tf: 1.05 },

@@ -12,7 +12,7 @@ def dump(files):
         ids=[w[2]+'|'+w[0] for w in D['WP']];G=[]
         for i in range(0,len(ids),12):G+=g.evaluate("L=>AUDIT(L)",ids[i:i+12])
         b.close();D['G']=G;D['ids']=ids;return D
-A=dump(['opx_data','ammo_data','fiction_data','legacy_data']);B=dump(['opx_data','ammo_data','fiction_data','legacy_data','arsenal_merge'])
+A=dump(['opx_data','ammo_data','fiction_data','legacy_data']);B=dump(['opx_data','ammo_data','fiction_data','legacy_data','arsenal_100','arsenal_merge'])
 era=lambda D,i:'WWII' if i in D['WW'] else ('NEXUS' if D['FI'][i].get('era')=='nexus' else 'PCM design') if i in D['FI'] else 'WWII + Modern' if i in D['WWO'] else 'Modern'
 CN=dict(ar='Assault rifle',br='Battle rifle',smg='Submachine gun',lmg='Machine gun',mk='Marksman rifle',sn='Sniper rifle',sg='Shotgun',hg='Pistol, revolver',ln='Launcher',me='Close combat')
 def same(D):
