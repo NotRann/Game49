@@ -56,7 +56,7 @@ const TG=(k,t,d)=>`<button class="dv-b dv-tg ${FL[k]?'on':''}" data-t="${k}"><b>
 const H4=t=>`<h4>${t}</h4>`;
 function body(t){const T=window.TCG&&TCG.dev;
  switch(t){
- case 'mod':{const N=window.G49NET;if(!N||!N.uid)return `<p class="dv-n">ยังเชื่อมต่อออนไลน์ไม่ได้</p>`;
+ case 'mod':{const N=window.G49NET;if(!N&&window.PCM_NET)PCM_NET();if(!N||!N.uid)return `<p class="dv-n">ยังเชื่อมต่อออนไลน์ไม่ได้</p>`;
   return `${H4('รหัสผู้ดูแลของคุณ')}<div class="dv-id"><code>${esc(N.uid)}</code><button class="dv-b sm" data-a="cpId">คัดลอก</button></div>
   <p class="dv-n">${N.admin?'✅ บัญชีนี้เป็นผู้ดูแลแล้ว':'⚠️ ยังไม่ใช่ผู้ดูแล · วางรหัสนี้ใน Firebase → Realtime Database → config/admins/&lt;รหัส&gt; = true แล้วโหลดใหม่ · ถ้ายังไม่ใช่ ปุ่มด้านล่างจะไม่มีผล'}</p>
   ${H4('💬 แชทโลก (วันนี้)')}<div id="dvChat" class="dv-list">กำลังโหลด…</div>${B('clrChat','🧹 ล้างแชทวันนี้ทั้งหมด','','warn')}

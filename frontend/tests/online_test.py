@@ -15,7 +15,7 @@ with sync_playwright() as p:
     def device(ls=None,w=1280,h=800,env=True,path='/index.html',wait="guest",**k):
         c=b.new_context(viewport={'width':w,'height':h},**k);c.route('https://www.gstatic.com/firebasejs/**',lambda r:r.fulfill(path=SDK+r.request.url.split('/')[-1],content_type='text/javascript',headers={'access-control-allow-origin':'*'}))
         L={'patchSeen':'9','pcmHqSeen':'2026-12-23',**({'pcmOnEnv':json.dumps({'auth':AU,'db':DB})} if env else {}),**(ls or {})}
-        c.add_init_script("if(!localStorage.getItem('_seeded')){localStorage.setItem('_seeded','1');"+''.join(f"localStorage.setItem({json.dumps(a)},{json.dumps(v)});" for a,v in L.items())+"}")
+        c.add_init_script("window.PCM_NETREST=1;if(!localStorage.getItem('_seeded')){localStorage.setItem('_seeded','1');"+''.join(f"localStorage.setItem({json.dumps(a)},{json.dumps(v)});" for a,v in L.items())+"}")
         pg=c.new_page();pg.set_default_timeout(45000);pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:300]));pg.goto(U+path);ready(pg,wait);return pg
     def ready(pg,st):
         pg.wait_for_function("()=>document.querySelector('#pcmHQ.ui')&&window.PCM_ONLINE")
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     SAVE={'brWins':json.dumps({F:7}),'kd1':'{"ch":3}','pcmArena':json.dumps({'v':1,'n':5,'w':2,'opt':{'sens':1.7,'q':'low','p':'ar|M4A1'}}),'towerBest':'12','a49vol':'0.2','g49me':json.dumps({'name':'Somebody Real'}),'zzNew':'kept'}
     A=device(SAVE);snap="()=>Object.fromEntries(Object.keys(localStorage).filter(k=>!/^(pcmOn|firebase|_)/.test(k)).map(k=>[k,localStorage[k]]))"
     r=A.evaluate("[!document.querySelector('#hqAcc').hidden,JSON.parse(localStorage.brWins)['"+F+"'],localStorage.pcmOnLink||'']");ck('8 a guest: button there, save as it was, nothing sent',r==[True,7,''] and 'savemeta' not in dump(),r)
-    guest=http('POST',AU+'/identitytoolkit.googleapis.com/v1/projects/demo-pcm/accounts:query',{}).get('userInfo',[]);ck('one guest login for the whole page, not two',len(guest)==1,guest)
+    A.evaluate('G49NET_READY.then(()=>1)');guest=http('POST',AU+'/identitytoolkit.googleapis.com/v1/projects/demo-pcm/accounts:query',{}).get('userInfo',[]);ck('one guest login for the whole page, not two',len(guest)==1,guest)
     # ---- registration
     A.click('#hqAcc');A.wait_for_selector('#pcmAcc form');ck('6 wrong password or unknown address: one and the same answer',call(A,"PCM_ONLINE.login({email:'no@x.test',pw:'password9',keep:true})")=='ERR wrong' and A.evaluate(S+'.st')=='guest')
     ck('short password, bad name, bad user name, reserved user name: refused before anything is created',[call(A,"PCM_ONLINE.register({email:'q@x.test',handle:'%s',name:'%s',pw:'%s'})"%x) for x in(('qq1','Q Q','short'),('qq1','<b>','password9'),('q!','QQ','password9'),('admin','QQ','password9'))]==['ERR weak','ERR name','ERR handle','ERR handleTaken'] and len(http('POST',AU+'/identitytoolkit.googleapis.com/v1/projects/demo-pcm/accounts:query',{})['userInfo'])==1)

@@ -29,14 +29,18 @@ function warp(x,img,q,N=6){const W=img.width,H=img.height,M=homo(q),qp=(_,u,v)=>
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,v0=j/N,v1=(j+1)/N,s=[[u0*W,v0*H],[u1*W,v0*H],[u1*W,v1*H],[u0*W,v1*H]],d=[qp(q,u0,v0),qp(q,u1,v0),qp(q,u1,v1),qp(q,u0,v1)];
   /* exact corners: tri() grows only its clip, so neighbouring tiles overlap with identical pixels (no doubled or sheared text) */
   tri(x,img,[s[0],s[1],s[2]],[d[0],d[1],d[2]]);tri(x,img,[s[0],s[2],s[3]],[d[0],d[2],d[3]])}}
+/* into how many parts a side has to be cut until no point lies more than a third of a screen point from where it belongs. Eight for everything was far more than a tablet seen almost from the front needs */
+function cuts(q,px,max){const M=homo(q);for(let N=1;N<max;N++){let w=0;for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=M(i/N,j/N),b=M((i+1)/N,(j+1)/N),c=M((i+.5)/N,(j+.5)/N);w=Math.max(w,Math.hypot((a[0]+b[0])/2-c[0],(a[1]+b[1])/2-c[1]))}if(w*px<.34)return N}return max}
 function affine(x,img,q){const [a,b,,d]=q,w=img.width,h=img.height;x.save();x.transform((b[0]-a[0])/w,(b[1]-a[1])/w,(d[0]-a[0])/h,(d[1]-a[1])/h,a[0],a[1]);x.drawImage(img,0,0);x.restore()}
+/* night sight: one brightness gives one colour, so it is worked out 256 times and not once for every point; the grain comes from a list of its own */
+const NVL=new Float32Array(256);for(let i=0;i<256;i++)NVL[i]=255*Math.pow(Math.max(0,i-12)/243,.92)*1.04;const NVN=new Float32Array(4093);for(let i=0;i<4093;i++)NVN[i]=(Math.random()-.5)*7;
 /* colour work done per pixel: iOS Safari ignores CanvasRenderingContext2D.filter */
 function tone(img,w,h,mode,yb=.18){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
  const r=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*r,dh=img.naturalHeight*r;g.drawImage(img,(w-dw)/2,(h-dh)*yb,dw,dh);
  let d;try{d=g.getImageData(0,0,w,h)}catch(e){return c}const a=d.data;
+ if(mode==='nv'){let n=Math.random()*4093|0;for(let i=0;i<a.length;i+=4){const v=NVL[(a[i]*77+a[i+1]*150+a[i+2]*29)>>8]+NVN[n];if(++n===4093)n=0;/* a clamped list: below 0 and over 255 are cut off by themselves */a[i]=v*.56;a[i+1]=v*.97+6;a[i+2]=v*.5}g.putImageData(d,0,0);return c}
  for(let i=0;i<a.length;i+=4){let R=a[i],G=a[i+1],B=a[i+2];const L=.299*R+.587*G+.114*B;
-  if(mode==='nv'){const v=255*Math.pow(Math.max(0,L-12)/243,.92)*1.04+(Math.random()-.5)*7;a[i]=Math.max(0,v*.56);a[i+1]=Math.min(255,v*.97+6);a[i+2]=Math.max(0,v*.5)}
-  else if(mode==='sepia'){const s=.35;R=R*(1-s)+(L*1.07)*s;G=G*(1-s)+(L*.95)*s;B=B*(1-s)+(L*.78)*s;a[i]=R;a[i+1]=G;a[i+2]=B}
+  if(mode==='sepia'){const s=.35;R=R*(1-s)+(L*1.07)*s;G=G*(1-s)+(L*.95)*s;B=B*(1-s)+(L*.78)*s;a[i]=R;a[i+1]=G;a[i+2]=B}
   else if(mode==='grade'){const k=.4;R=L+(R-L)*k;G=L+(G-L)*k;B=L+(B-L)*k;a[i]=Math.min(255,R*.86+10);a[i+1]=G*.82+5;a[i+2]=B*.72}
   else if(mode==='lift'){a[i]=Math.min(255,R*2.2-20);a[i+1]=Math.min(255,G*2.2-20);a[i+2]=Math.min(255,B*2.2-20)}}
  g.putImageData(d,0,0);return c}
@@ -68,7 +72,7 @@ let held=false,wake=null;const NVQ=[],TQ=[];
 const TMP=document.createElement('canvas'),TX=TMP.getContext('2d');
 function blendWarp(x,img,q,N,op){const M=x.getTransform(),cw=x.canvas.width,ch=x.canvas.height;if(TMP.width!==cw||TMP.height!==ch){TMP.width=cw;TMP.height=ch}
  const P=q.map(([a,b])=>[M.a*a+M.c*b+M.e,M.b*a+M.d*b+M.f]),x0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[0])))-2),y0=Math.max(0,Math.floor(Math.min(...P.map(p=>p[1])))-2),x1=Math.min(cw,Math.ceil(Math.max(...P.map(p=>p[0])))+2),y1=Math.min(ch,Math.ceil(Math.max(...P.map(p=>p[1])))+2);if(x1<=x0||y1<=y0)return;
- TX.setTransform(1,0,0,1,0,0);TX.clearRect(x0,y0,x1-x0,y1-y0);TX.setTransform(M);if(N===1)affine(TX,img,q);else warp(TX,img,q,N);x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation=op;x.drawImage(TMP,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore()}
+ TX.setTransform(1,0,0,1,0,0);TX.clearRect(x0,y0,x1-x0,y1-y0);TX.setTransform(M);if(N===0)affine(TX,img,q);else warp(TX,img,q,N);x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation=op;x.drawImage(TMP,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);x.restore()}
 function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,IH,LAY,SCR,POL}=sc_;I.classList.add('tt');
  const cv=document.createElement('canvas');cv.className='tt-cv';I.appendChild(cv);const x=cv.getContext('2d');
  const ui=document.createElement('div');ui.className='tt-ui';ui.innerHTML=`<div class="tt-top">${E(o.top||'')}</div><div class="tt-logo"><b><i>PCM</i><em>GAME</em></b><span>For PCM, by PCM</span></div><div class="tt-go"><i>▷</i>แตะเพื่อเริ่ม<i>◁</i></div><div class="tt-ft">© 2026 PCM 49 · โปรเจกต์ของรุ่น</div>`;I.appendChild(ui);
@@ -83,7 +87,9 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  people=shuf(people);const photos=shuf((o.photos||[]).filter(Boolean));
 
- const cache={};const pic=u=>{if(!u)return null;if(cache[u])return cache[u].complete&&cache[u].naturalWidth?cache[u]:null;const i=new Image();i.decoding='async';i.src=u;cache[u]=i;return null};
+ /* the photos lie small in the picture. Where a card is not wider than the small version of a photo, the small one is fetched (7 KB and not 30 to 90) */
+ const small=()=>S*dpr<=1.75,thumb=u=>small()&&/^img\/(p|s|sd)\d[^/]*\.jpg/.test(u)?u.replace(/^img\//,'img/t/').replace(/\?.*/,''):u;
+ const cache={};const pic=u=>{if(!u)return null;if(cache[u])return cache[u].complete&&cache[u].naturalWidth?cache[u]:null;const i=new Image(),w=thumb(u);i.decoding='async';if(w!==u)i.onerror=()=>{i.onerror=null;i.src=u};i.src=w;cache[u]=i;return null};
  const call=p=>{try{return (typeof DZ!=='undefined'&&DZ.call&&DZ.call(p))||''}catch(e){return ''}};
  /* screen + polaroid offscreen */
  const SW=420,SH=300,SR=3,sc=document.createElement('canvas');sc.width=SW*SR;sc.height=SH*SR;const s=sc.getContext('2d');
@@ -137,7 +143,7 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
  const mv=e=>{tx=(e.clientX/W-0.5)*2;ty=(e.clientY/H-0.5)*2};addEventListener('deviceorientation',ori);I.addEventListener('pointermove',mv);
  const t0=performance.now();let raf,last=t0,slow=0;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let lastDraw=0;function frame(now){if(!I.isConnected){stop();return}if(held&&lastDraw){raf=0;return}raf=requestAnimationFrame(frame);if(o.fps&&now-lastDraw<1000/o.fps-2)return;lastDraw=now;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+ let cutK='',cutN=8;let lastDraw=0;function frame(now){if(!I.isConnected){stop();return}if(held&&lastDraw){raf=0;return}raf=requestAnimationFrame(frame);if(o.fps&&now-lastDraw<1000/o.fps-2)return;lastDraw=now;const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
   if(dt>0.04)slow++;else slow=Math.max(0,slow-1);
   if(t-cT>3.6||cT===0&&t>0.6){if(cT)ci++;cT=t;pic(people[(ci+1)%Math.max(1,people.length)]?.img)}
   if(t-pT>7){const nx=photos[(pi+1)%Math.max(1,photos.length)];if(!photos.length||pic(nx)){pi++;pT=t;pic(photos[(pi+1)%Math.max(1,photos.length)])}}
@@ -154,10 +160,10 @@ function start(I,o,K){if(!I.isConnected)return;let sc_=SCN[K],G=IMG[K];let {IW,I
   /* folder layer + polaroid */
   const [fx,fy]=L(G.folder,...LAY.folder,DEPTH.folder);drawPol(t);const fdx=fx-OX-LAY.folder[0]*S,fdy=fy-OY-LAY.folder[1]*S;
   const inner=[quadPt(POL,0.075,0.07),quadPt(POL,0.925,0.07),quadPt(POL,0.925,0.8),quadPt(POL,0.075,0.8)].map(([a,b])=>[OX+a*S+fdx,OY+b*S+fdy]);
-  blendWarp(x,pc,inner,1,'multiply');
+  blendWarp(x,pc,inner,0,'multiply');
   /* main layer + tablet screen (emissive) */
   const [mx,my]=L(G.main,...LAY.main,DEPTH.main),mdx=mx-OX-LAY.main[0]*S,mdy=my-OY-LAY.main[1]*S;if(cardL)x.drawImage(cardL,mx,my,G.main.width*S,G.main.height*S);drawScreen(t);
-  const sq=SCR.map(([a,b])=>[OX+a*S+mdx,OY+b*S+mdy]);blendWarp(x,sc,sq,slow>20?4:8,'screen');
+  const sq=SCR.map(([a,b])=>[OX+a*S+mdx,OY+b*S+mdy]);if(cutK!==S*dpr+K){cutK=S*dpr+K;cutN=cuts(sq,dpr,8)}blendWarp(x,sc,sq,slow>20?Math.min(4,cutN):cutN,'screen');
   /* glass: off-axis dimming toward the far edge, a lamp reflection and a sheen that slide with the camera */
   {const M2=homo(sq),gq=(u,v)=>M2(u,v);x.save();x.beginPath();const ed=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>gq(u,v));x.moveTo(...ed[0]);ed.slice(1).forEach(p=>x.lineTo(...p));x.closePath();x.clip();
    const a=gq(0,.5),b=gq(1,.5);let gg=x.createLinearGradient(a[0],a[1],b[0],b[1]);gg.addColorStop(0,'rgba(0,0,0,0)');gg.addColorStop(.7,'rgba(0,0,0,.10)');gg.addColorStop(1,'rgba(10,20,40,.32)');x.fillStyle=gg;x.fillRect(0,0,W,H);

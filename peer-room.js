@@ -11,6 +11,10 @@
   const ICE = [{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}];
   const PEER_OPTS = {debug:0, config:{iceServers:ICE}};
 
+  /* the library is fetched when somebody opens a room with a code, not at every visit */
+  let lib = null;
+  const peerjs = () => typeof Peer!=='undefined' ? Promise.resolve() : lib || (lib = new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'; s.onload=()=>typeof Peer==='undefined'?s.onerror():ok(); s.onerror=()=>{ lib=null; s.remove(); no({code:'nopeerjs'}) }; document.head.appendChild(s) }));
+
   function makeRoom(name){
     return new Promise((resolve,reject)=>{
       const hubId = PREFIX + name.replace(/[^A-Za-z0-9_-]/g,'_');
@@ -79,8 +83,7 @@
   const roomApi = {
     join(name){
       if (name==='g49-viewers') return Promise.reject({code:'off'});   // skip the "viewers online" counter
-      if (typeof Peer==='undefined') return Promise.reject({code:'nopeerjs'});
-      return makeRoom(name);
+      return peerjs().then(()=>makeRoom(name));
     }
   };
   window.claude = { use: async k => k==='room' ? roomApi : null };

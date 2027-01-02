@@ -12,7 +12,7 @@ window.__V=BAREN.maps().flatMap(m=>BAREN.ids(m).map(v=>[m,v]));0"""
 def boot(b,w=1100,h=800,touch=False,dpr=1,block=False,ls=''):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch,device_scale_factor=dpr);pg=c.new_page();pg.W=[];pg.on('pageerror',lambda e:pg.W.append('ERR '+str(e)[:250]))
     if block: pg.route('**/brarenas*.js*',lambda r:r.abort())
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.2');"+ls);pg.goto('http://localhost:8797/index.html?v=ar');pg.wait_for_function(("!!window.BVAR" if block else "!!window.BAREN")+"&&document.readyState==='complete'",timeout=60000);pg.wait_for_timeout(3500);pg.evaluate(LIB if not block else BASE);return pg
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.2');"+ls);pg.goto('http://localhost:8797/index.html?v=ar');pg.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pg.wait_for_function(("!!window.BVAR" if block else "!!window.BAREN")+"&&document.readyState==='complete'",timeout=60000);pg.wait_for_timeout(3500);pg.evaluate(LIB if not block else BASE);return pg
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader']);pg=boot(b)
     r=pg.evaluate("__V.length");ck('five new arenas, four variants each',r==20 and pg.evaluate("BAREN.maps().length")==5)

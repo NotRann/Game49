@@ -16,7 +16,7 @@ ROOM="""window.claude={use:async()=>({join:async name=>{const id=Math.random().t
 def page(b,w=1280,h=760,t=False,init='',ctx=None,q='',block=False):
     c=ctx or b.new_context(viewport={'width':w,'height':h},is_mobile=t,has_touch=t);pg=c.new_page();fonts(pg);pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:250]));pg.on('console',lambda m:pg.er.append(m.text[:200]) if m.type=='warning' and any(x in m.text for x in('brawl','briefing','quest','codex')) else None)
     if block:pg.route('**/js/brawlhub.js*',lambda r:r.abort())
-    pg.add_init_script(INIT+init);pg.goto(URL+q);pg.wait_for_function("!!window.BAREN&&!!window.PCM&&document.readyState==='complete'",timeout=60000);pg.wait_for_timeout(2500);pg.add_style_tag(content='#bpXP,.v27rv{display:none!important}');return pg
+    pg.add_init_script(INIT+init);pg.goto(URL+q);pg.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pg.wait_for_function("!!window.BAREN&&!!window.PCM&&document.readyState==='complete'",timeout=60000);pg.wait_for_timeout(2500);pg.add_style_tag(content='#bpXP,.v27rv{display:none!important}');return pg
 def enter(pg):pg.evaluate("PCM.launcher.launch('brawl','hub');0");pg.wait_for_selector('.bhub');pg.wait_for_timeout(200)
 tab=lambda pg:pg.evaluate("(document.querySelector('.bhub')||{dataset:{}}).dataset.tab||''")
 def go(pg,t):pg.click(f'.bu-tabs [data-tab={t}]');pg.wait_for_timeout(80)

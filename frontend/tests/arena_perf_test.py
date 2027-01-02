@@ -6,7 +6,7 @@ exec(s[s.index('import sys'):s.index("    OPEN=")].replace("pg.add_init_script(I
     for w,h,t in [(1280,720,False),(844,390,True)]:
         pg=go(w,h,t);seen="()=>[...document.querySelectorAll('body>:not(#pcmAF)')].filter(e=>!/SCRIPT|STYLE|LINK/.test(e.tagName)&&e.getClientRects().length&&getComputedStyle(e).visibility==='visible'&&e.getBoundingClientRect().width*e.getBoundingClientRect().height>9000).map(e=>e.id||e.tagName).filter(x=>x!=='bpXP'&&x!=='DIV')"
         a=pg.evaluate(seen);pg.evaluate(ST,['vlow','',{}]);pg.wait_for_timeout(1200);b9=pg.evaluate(seen);mv=pg.evaluate("()=>document.getAnimations().filter(x=>x.playState==='running'&&x.effect.target.closest('.af-bk')).length");tr=pg.evaluate("()=>{const t=document.getElementById('track');return t?t.style.transform:''}");pg.wait_for_timeout(1500);tr2=pg.evaluate("()=>{const t=document.getElementById('track');return t?t.style.transform:''}")
-        ck(('phone' if t else 'PC')+': the page behind is not drawn and does not move during a match',len(a)>2 and not b9 and mv==0 and tr==tr2,(a,b9,mv,tr==tr2))
+        ck(('phone' if t else 'PC')+': the page behind is not drawn and does not move during a match',len(a)>1 and not b9 and mv==0 and tr==tr2,(a,b9,mv,tr==tr2))
         pg.evaluate("PCM.arenafps.close?PCM.arenafps.close():0");pg.wait_for_timeout(400);c=pg.evaluate(seen);ck('and is back afterwards',set(a)<=set(c) and pg.evaluate("!document.body.classList.contains('ingame')&&!document.querySelector('.af-bk')"),(a,c));ck('no errors',not pg.er,pg.er);pg.c9.close()
     for q in ('low','high'):
         pg=go(480,270,False);pg.evaluate(ST,[q,'sn|AI AWM',{}]);pg.evaluate("()=>{afHalt();const A=A9(),M=A.M;M.cd=0;M.think=()=>{};A.me.prot=1e9;for(let i=0;i<90;i++)A.step(1/60);A.draw()}")

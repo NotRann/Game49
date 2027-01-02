@@ -3,6 +3,7 @@
    Rules of ownership (docs/ONLINE_ARCHITECTURE.md): the device's save is the player's until he registers; a save is sent on its own only if it follows from what the server has; anything else is a question to the player, never a decision of this file; before something is replaced, a copy is kept. */
 import {LOCAL_OFF,ENV} from './config.js';
 import * as A from './auth.js';
+import {rest,rested} from './rest.js';
 import * as D from './db.js';
 import * as S from './saves.js';
 const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SV=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},J=(k,d)=>{try{const v=JSON.parse(LS(k)||'null');return v==null?d:v}catch(e){return d}};
@@ -26,9 +27,10 @@ function lost(e){/* a request failed. Tell apart: no network at all, the network
 addEventListener('online',()=>{tries=0;clearTimeout(tm);tm=setTimeout(boot,600)});
 addEventListener('offline',()=>{if(X.st!=='closed'&&X.st!=='loading')to('offline')});
 
-let busy=null;const boot=()=>busy||(busy=go().finally(()=>{busy=null}));
+let again9=0,busy=null;const boot=()=>busy||(busy=go().finally(()=>{busy=null}));
 async function go(){if(LOCAL_OFF)return to('closed');if(!navigator.onLine)return link||LS('pcmOnOpen')==='1'?to('offline'):to('closed');
  try{let open=false;try{open=await D.get('meta/open',{open:1})===true}catch(e){if(e.k!=='denied')throw e}SV('pcmOnOpen',open?'1':null);if(!open)return to('closed');
+  /* never had an account here: nothing to look up before the page is at rest. Then once more, in case there is a login that was not finished */if(!link&&!rested()){if(!again9){again9=1;rest.then(()=>{if(X.st==='guest'&&!link)boot()})}return to('guest',{me:null})}
   const u=await A.user();if(!u||u.guest){if(link)return to('expired');return to('guest',{me:null})}
   await enter(u);tries=0}catch(e){if(!link&&(e.k==='net'||e.k==='busy')&&LS('pcmOnOpen')!=='1')return to('closed');lost(e)}}
 async function enter(u){X.email=u.email;X.verified=u.verified;const pid=await D.get('identity/'+u.id);if(!pid)return to('setup',{me:null});
@@ -108,4 +110,4 @@ window.PCM_ONLINE={state,on(f){H.push(f);return()=>{const i=H.indexOf(f);if(i>=0
 import('./social.js').catch(e=>console.warn('social',e));
 say();const start=()=>setTimeout(boot,1200);document.readyState==='complete'?start():addEventListener('load',start);
 /* a login that ends while the page is open (password changed elsewhere, account closed) */
-A.watch(u=>{if(X.st==='authed'&&(!u||u.guest)&&link&&!busy)to('expired')}).catch(()=>{});
+const held=()=>A.watch(u=>{if(X.st==='authed'&&(!u||u.guest)&&link&&!busy)to('expired')}).catch(()=>{});link?held():rest.then(held);

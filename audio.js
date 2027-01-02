@@ -9,7 +9,11 @@ const AV=k=>GH||!!BLOB[k];
    upload a real mp3 under that name, then delete 'story5' from this list. Tracks that fail to play are added here automatically. */
 const BAD=new Set(['story5']);
 /* pick up newly uploaded tracks: ask only for the NEXT number of each group (menu14, battle11 …) instead of 13 guesses per group */
-if(GH){['menu','battle','story','xmas','arcade'].forEach(g=>{let n=Math.max(0,...POOL[g].map(k=>+k.slice(g.length)||0))+1;const next=()=>{const k=g+n;if(BAD.has(k)||POOL[g].includes(k)){n++;return next()}fetch('audio/'+k+'.mp3',{method:'HEAD'}).then(r=>{if(r.ok){POOL[g].push(k);n++;if(n<80)next()}}).catch(()=>{})};next()})}
+if(GH){/* once a day and when the page is at rest: five questions for files that are not there. What was found is remembered */
+ const day=new Date().toDateString();let F={d:'',k:[]};try{F=JSON.parse(localStorage.getItem('a49new')||'0')||F}catch(e){}const add=k=>{const g=k.replace(/\d+$/,'');if(POOL[g]&&!POOL[g].includes(k)&&!BAD.has(k))POOL[g].push(k)};F.k.forEach(add);
+ const keep=()=>{F.d=day;try{localStorage.setItem('a49new',JSON.stringify(F))}catch(e){}};
+ const ask=()=>{Promise.all(['menu','battle','story','xmas','arcade'].map(g=>{let n=Math.max(0,...POOL[g].map(k=>+k.slice(g.length)||0))+1;const next=()=>{const k=g+n;if(BAD.has(k)||POOL[g].includes(k)){n++;return next()}return fetch('audio/'+k+'.mp3',{method:'HEAD'}).then(r=>{if(r.ok){F.k.push(k);add(k);n++;if(n<80)return next()}}).catch(()=>{})};return next()})).then(keep)};
+ if(F.d!==day){const go=()=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(ask,{timeout:6000}):ask(),9000);document.readyState==='complete'?go():addEventListener('load',go)}}
 const LSa=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 let MV=+(LSa('a49vol')||.32),SV=+(LSa('a49sfxv')||.55),muted=LSa('a49pause')==='1'||LSa('a49mute')==='1',sfxOn=LSa('a49sfx')!=='0'&&LSa('a49mute')!=='1',curK='',hist=[];
 let started=false,ctx=null,cur=null,last={};

@@ -6,7 +6,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,x,flush=True)
 Q=json.dumps({'b':{'กันตพิชญ์ ศุภนุกูลสมัย':{'n':20},'สิริกร ปิติเจริญกุล':{'fast':1},'ศิวัจน์ วัฒนะศรีพงษ์':{'w':8}},'f':{},'used':[],'days':[],'dec':[],'gifts':0,'rivW':0},ensure_ascii=False)
 def page(b,w,h,init='',t=False):
-    pg=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t).new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:160]));pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1.2');"+init);pg.goto('http://localhost:8797/index.html?v=v12');pg.wait_for_selector('#pcmHQ.ui',timeout=25000);pg.wait_for_timeout(1200);return pg
+    pg=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t).new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:160]));pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1.2');"+init);pg.goto('http://localhost:8797/index.html?v=v12');pg.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pg.wait_for_selector('#pcmHQ.ui',timeout=25000);pg.wait_for_timeout(1200);return pg
 def go(pg,md):
     if md=='realism':
         pg.evaluate("PCM.launcher.launch('realism','legacy');0");pg.wait_for_selector('#oph .o-maps')
@@ -25,7 +25,7 @@ with sync_playwright() as p:
                 r=pg.evaluate("n=>{const p=RGP.find(q=>q.name===n),e=document.querySelector(`.csel-g [data-v=\"f:${p.i}\"]`);if(!e)return 0;e.click();return 1}",nm);pg.wait_for_timeout(700)
                 img=pg.evaluate("n=>{const p=RGP.find(q=>q.name===n),R=document.querySelector('.cs-r');/* REALISM shows a soldier of its own in this place */return [...document.querySelectorAll('.cs-art .cur')].some(i=>i.complete&&(R?i.src===RLMID.of(p).img&&i.naturalWidth>100:i.src.endsWith(p.img)&&i.naturalWidth===640))}",nm);ck(f'{w}px {md}: {nm} can be tapped, portrait loads',r and img)
                 if i==1 or md=='realism' and i==2: pg.screenshot(path=f'/tmp/v_{md}_{w}_{i}.png')
-            if md=='realism': pg.goto('http://localhost:8797/index.html?v=v12');pg.wait_for_selector('#pcmHQ.ui');pg.wait_for_timeout(1200)
+            if md=='realism': pg.goto('http://localhost:8797/index.html?v=v12');pg.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pg.wait_for_selector('#pcmHQ.ui');pg.wait_for_timeout(1200)
         ck(f'{w}px: no page errors',not pg.er,pg.er[:2]);pg.context.close()
     pg=page(b,1100,800,init);pg.evaluate("PCM.launcher.launch('brawl','hub');0");pg.wait_for_timeout(900)
     for a,c in ((0,1),(2,0)):

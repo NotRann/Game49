@@ -6,7 +6,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,x if not ok or x else '',flush=True)
 def page(b,w=1366,h=768,t=False,init=''):
     pg=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t).new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:160]));pg.on('console',lambda m:pg.er.append(m.text[:160]) if 'charselect view' in m.text else None)
-    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1');"+init);pg.goto('http://localhost:8798/index.html?v=ct');pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.wait_for_timeout(400);return pg
+    pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.1');"+init);pg.goto('http://localhost:8798/index.html?v=ct');pg.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.wait_for_timeout(400);return pg
 def enter(pg,md,mode='tdm',size=None):
     if md=='realism':
         pg.evaluate("PCM.launcher.launch('realism','legacy');0");pg.wait_for_selector('#oph .o-maps')

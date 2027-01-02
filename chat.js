@@ -1,5 +1,6 @@
 /* PCM Game · world chat widget + name picker (needs g49net.js) */
 import ready from "./g49net.js";
+import {wake} from "./online/rest.js";
 const css=`
 #g49chatBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9000;width:52px;height:52px;border-radius:50%;border:0;background:#ffd75e;color:#1a1206;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
 #g49chatBtn i{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#ef4444;color:#fff;font:700 11px/18px system-ui;font-style:normal;padding:0 4px;display:none}
@@ -49,7 +50,7 @@ document.body.appendChild(box);
 const log=box.querySelector("#g49log"),stat=box.querySelector("#g49st"),inp=box.querySelector("input"),who=box.querySelector("#g49who");
 let open=false,seen=+localStorage.getItem("g49chatSeen")||0,msgs=[],gifters=new Set();
 const hidden=new Set(JSON.parse(localStorage.getItem("g49hide")||"[]"));
-btn.onclick=()=>{open=!open;box.classList.toggle("on",open);if(open){seen=Date.now();localStorage.setItem("g49chatSeen",seen);badge();log.scrollTop=1e9;inp.focus();}};
+btn.addEventListener('pointerdown',wake);btn.onclick=()=>{wake();open=!open;box.classList.toggle("on",open);if(open){seen=Date.now();localStorage.setItem("g49chatSeen",seen);badge();log.scrollTop=1e9;inp.focus();}};
 box.querySelector("header button").onclick=()=>btn.onclick();
 function badge(){const n=msgs.filter(m=>m.at>seen&&!hidden.has(m.id)).length;const i=btn.querySelector("i");i.style.display=n&&!open?"block":"none";i.textContent=n>99?"99+":n;}
 ready.then(api=>{

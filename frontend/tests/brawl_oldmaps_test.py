@@ -10,7 +10,7 @@ with sync_playwright() as p:
     N=30;new={}
     for i in range(0,len(K),8): new.update(pg.evaluate(RUN,[K[i:i+8],N]))
     old={};pb=boot(b,block=True) if False else None
-    c=b.new_context(viewport={'width':1100,'height':800});pb=c.new_page();pb.route('**/brclassics.js*',lambda r:r.abort());pb.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.2')");pb.goto('http://localhost:8797/index.html?v=old');pb.wait_for_function("!!window.BAREN&&document.readyState==='complete'",timeout=60000);pb.wait_for_timeout(3500);pb.evaluate(LIB)
+    c=b.new_context(viewport={'width':1100,'height':800});pb=c.new_page();pb.route('**/brclassics.js*',lambda r:r.abort());pb.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');localStorage.setItem('patchSeen','3.2')");pb.goto('http://localhost:8797/index.html?v=old');pb.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pb.wait_for_function("!!window.BAREN&&document.readyState==='complete'",timeout=60000);pb.wait_for_timeout(3500);pb.evaluate(LIB)
     for i in range(0,len(K),8): old.update(pb.evaluate(RUN,[K[i:i+8],N]))
     c.close();json.dump([old,new],open('/tmp/old_new.json','w'))
     ck('%d fights on 32 maps: every one finishes, none crashes'%(N*len(K)),all(not q['un'] and not q['err'] for q in new.values()),[(k,q['un'],q['err']) for k,q in new.items() if q['un'] or q['err']])

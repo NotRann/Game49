@@ -20,18 +20,18 @@ function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngi
 function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=176',document.baseURI).href;
  import(u).catch(()=>import(u+'&r='+Date.now())).then(m=>{PCM.range=m;return m.open()}).catch(e=>{console.warn('range',e);setTimeout(()=>toast('เปิดสนามยิงไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove())}
 /* CAREER: who he is and what he has done. Loaded when it is first asked for, lies over the main menu */
-function openCareer(){if(late())return after(openCareer);const go9=G('profLoad');if(!window.PROF&&go9)return go9(openCareer);pushAway();PCM.openArsenal=openArsenal;import(new URL('frontend/pcm_career.js?v=1',document.baseURI).href).then(m=>{PCM.career=Object.assign({},m,{onclose:()=>{drawProf();drawNav();/* its step in the history goes with it, unless it was that step that closed it */if(!crBack&&history.state&&history.state.away){rewinding=true;try{history.back()}catch(e){}setTimeout(()=>{rewinding=false},700)}}});return m.open()}).catch(e=>{console.warn('career',e);toast('เปิด Career ไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง')})}
+function openCareer(){if(late(1))return after(openCareer,1);const go9=G('profLoad');if(!window.PROF&&go9)return go9(openCareer);pushAway();PCM.openArsenal=openArsenal;import(new URL('frontend/pcm_career.js?v=1',document.baseURI).href).then(m=>{PCM.career=Object.assign({},m,{onclose:()=>{drawProf();drawNav();/* its step in the history goes with it, unless it was that step that closed it */if(!crBack&&history.state&&history.state.away){rewinding=true;try{history.back()}catch(e){}setTimeout(()=>{rewinding=false},700)}}});return m.open()}).catch(e=>{console.warn('career',e);toast('เปิด Career ไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง')})}
 /* ---- sections: every entry has a real destination (checked at run time; hidden when its module is missing) ---- */
 const SECS=[
  {k:'play',n:'PLAY',th:'เลือกประสบการณ์',d:'Realism · Brawl · Campaign · การ์ด · มินิเกม — ทุกอย่างที่เล่นได้อยู่ที่นี่',ok:()=>PCM.engines.list().length>0,run:()=>openPlay()},
- {k:'operators',n:'DOSSIER',th:'คลังข่าวกรอง',d:'แฟ้มเพื่อนรุ่น 49 · SYN-RIV · หน่วย · เหตุการณ์ · เอกสาร · หลักฐาน',ok:()=>true,run:()=>{ensureStarted();pushAway();hide(true)}},
- {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ดูอาวุธทุกชิ้นแบบ 3D หมุนได้รอบตัว · ค่าพลัง · จัดชุดอาวุธ',ok:()=>!!(window.OPX_DATA&&OPX_DATA.WP),run:()=>PCM.launcher.handoff('arsenal','ARSENAL',()=>openArsenal())},
- {k:'progress',n:'PROGRESSION',th:'พาส · ภารกิจ',d:'เส้นทางรางวัลของซีซัน · ภารกิจรายวันและรายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass())},
+ {k:'operators',n:'DOSSIER',th:'คลังข่าวกรอง',d:'แฟ้มเพื่อนรุ่น 49 · SYN-RIV · หน่วย · เหตุการณ์ · เอกสาร · หลักฐาน',ok:()=>true,run:()=>{const go=()=>{ensureStarted();pushAway();hide(true)};if(!PCM.late||PCM.late.read)return go();curtainOn('กำลังโหลด');PCM.late.texts().then(()=>{curtainOff();if(R)go()})}},
+ {k:'arsenal',n:'ARSENAL',th:'คลังอาวุธ',d:'ดูอาวุธทุกชิ้นแบบ 3D หมุนได้รอบตัว · ค่าพลัง · จัดชุดอาวุธ',ok:()=>!!(window.OPX_DATA&&OPX_DATA.WP),run:()=>PCM.launcher.handoff('arsenal','ARSENAL',()=>openArsenal(),'',1)},
+ {k:'progress',n:'PROGRESSION',th:'พาส · ภารกิจ',d:'เส้นทางรางวัลของซีซัน · ภารกิจรายวันและรายสัปดาห์ · เป้าหมายพิเศษ',ok:()=>!!(window.TCG&&TCG.pass),run:()=>PCM.launcher.handoff('pass','PASS',()=>TCG.pass(),'',0)},
  {k:'settings',n:'SETTINGS',th:'ตั้งค่า',d:'เสียง · ประสิทธิภาพ · การควบคุม · เซฟ · แพตช์โน้ต',ok:()=>!!(window.G49S&&G49S.open),run:()=>PCM.launcher.handoff('settings','SETTINGS',()=>G49S.open())}];
 /* secondary (restrained): features that existed on the old home and the ☰ sheet — kept reachable, not promoted */
 const SEC2=[
  {k:'career',n:'Career',ok:()=>typeof G('profLoad')==='function',run:()=>openCareer()},
- {k:'range',n:'สนามยิงปืน',ok:()=>!!(window.GSM&&window.OPS&&window.OPX_DATA),run:()=>PCM.launcher.handoff('range','RANGE',()=>openRange())},
+ {k:'range',n:'สนามยิงปืน',ok:()=>!!(window.GSM&&window.OPS&&window.OPX_DATA),run:()=>PCM.launcher.handoff('range','RANGE',()=>openRange(),'',1)},
  {k:'cards',n:'การ์ดสะสม 49',ok:()=>!!(window.TCG&&TCG.open),run:()=>PCM.launcher.handoff('tcg','CARDS',()=>TCG.open('hub'))},
  {k:'mine',n:'ของฉัน · เควสต์',ok:()=>!!(window.NH&&NH.battle),run:()=>PCM.launcher.handoff('mine','MINE',()=>NH.battle('mine'),'battle')},
  {k:'notes',n:'แพตช์โน้ต',ok:()=>!!(window.NH&&typeof G('mnAll')==='function'),run:()=>PCM.launcher.handoff('notes','NOTES',()=>{NH.battle('mine');G('mnAll')()})}];
@@ -67,10 +67,11 @@ window.addEventListener('pageshow',e=>{if(e.persisted){PCM.launcher.returnToHQ()
 /* ---- DOM ---- */
 let R=null,stage=null,sel=0,view='menu',playFocus=null,introT=[],kd=null,busy=false,curtain=null;
 const reduced=()=>S.gfx.reduced();
-/* the game modes come a moment after the menu (index.html, PCM.late). What belongs to them is in the menu from the start and waits for them when it is pressed */const late=()=>!!(PCM.late&&!PCM.late.done),after=f=>{if(!late())return f();curtainOn('กำลังโหลด');PCM.late.ready.then(()=>{curtainOff();f()})};
-const secs=()=>SECS.filter(s=>{try{return s.ok()||late()&&s.k==='arsenal'}catch(e){return false}});
+/* the game modes come a moment after the menu (index.html, PCM.late). What belongs to them is in the menu from the start and waits for them when it is pressed */const late=(n=2)=>!!(PCM.late&&!PCM.late.have(n)),after=(f,n=2)=>{if(!late(n))return f();curtainOn('กำลังโหลด');PCM.late.want(n).then(()=>{curtainOff();f()})};
+const secs=()=>SECS.filter(s=>{try{return s.ok()||late(1)&&s.k==='arsenal'}catch(e){return false}});
 
 function css(){if(document.getElementById('pcmHqCss'))return;const s=document.createElement('style');s.id='pcmHqCss';s.textContent=`
+/* the page under the menu is not worked out and fetches no pictures */body:has(>#pcmHQ) #app{content-visibility:hidden}
 #pcmHQ{--ac:#f2a93b;--ink:#eef1f4;--mut:#aab2ba;--line:#ffffff1f;position:fixed;inset:0;z-index:2147470000;background:#07080c;color:var(--ink);font-family:"Kanit",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #pcmHQ *{box-sizing:border-box}:where(#pcmHQ) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
 #pcmHQ #hmIntro.pcm-stage{position:absolute;inset:0;z-index:0;cursor:default;transform:none;background:#070605 center/cover no-repeat;opacity:0;transition:opacity .9s ease}#pcmHQ.on #hmIntro.pcm-stage{opacity:1}#pcmHQ.quick #hmIntro.pcm-stage{transition-duration:.5s}
@@ -176,7 +177,7 @@ addEventListener('pcm-online',()=>{if(R){drawAcc();drawSoc();drawProf()}});addEv
 function drawProf(){const e=R&&R.querySelector('#hqProf');if(e){e.innerHTML=profHTML();e.onclick=()=>{S.audio.sfx('tap');openCareer()}}}
 function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length)sel=0;const n=S.notify();
  nav.innerHTML=L.map((s,i)=>`<button class="hq-n${i===sel?' on':''}" data-i="${i}" data-k="${s.k}" role="menuitem"><i>${String(i+1).padStart(2,'0')}</i><b>${s.n}</b><span>${esc(s.th)}</span></button>`).join('')+
- `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
+ `<div class="hq-sec2">${SEC2.filter(s=>{try{return s.ok()||late(1)&&s.k==='range'}catch(e){return false}}).map(s=>`<button data-x="${s.k}">${esc(s.n)}${s.k==='cards'&&n.length?'<em></em>':''}</button>`).join('')}</div>`;
  nav.querySelectorAll('.hq-n').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{pick(i);S.audio.sfx('tap');L[i].run()};if(!S.gfx.touch())b.onmouseenter=()=>{if(view==='menu'){pick(i,true);scene(L[i].k)}};b.onfocus=()=>{pick(i,true);scene(L[i].k)}});
  /* no button under the mouse and none focused: back to the hub's own picture */if(!S.gfx.touch())nav.onmouseleave=()=>{clearTimeout(homeT);homeT=setTimeout(()=>{if(R&&view==='menu'&&!nav.matches(':hover')&&!nav.querySelector('.hq-n:focus-visible'))scene('')},260)};nav.onfocusout=()=>{clearTimeout(homeT);homeT=setTimeout(()=>{if(R&&view==='menu'&&!nav.matches(':hover')&&!nav.contains(document.activeElement))scene('')},260)};
  nav.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.audio.sfx('tap');SEC2.find(x=>x.k===b.dataset.x).run()});drawCtx()}
@@ -230,11 +231,11 @@ function runIntro(mode){
 /* ---- PLAY ---- */
 function briefHTML(e){const B=e.briefing||[];if(!B.length)return `<ul>${e.featured.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
  return `<div class="brief"><div class="pbh"><span>BRIEFING</span><em>PCM-INTERNAL</em></div><dl>${B.map((r,i)=>`<dt>${esc(r.k)}</dt><dd style="--d:${i*110}ms"><span>${esc(r.live?S.safe(r.live,''):r.v)}</span></dd>`).join('')}</dl></div>`}
-function cardHTML(e,i){const sm=S.safe(()=>e.summary(),{}),av=S.safe(()=>e.available(),{ok:true});
+function cardHTML(e,i){const sm=S.safe(()=>e.summary(),{}),av=late(e.need??2)?{ok:true}:S.safe(()=>e.available(),{ok:true});
  return `<article class="pc" data-e="${e.id}" style="--ac:${e.accent};--art:url('${e.art}')"><div class="art"></div>${e.tape?`<span class="tape">${esc(e.tape)}</span>`:''}<div class="in"><small>${esc(e.tagline.toUpperCase())}</small><h3>${esc(e.displayName)}</h3><p>${esc(e.description)}</p>
  ${briefHTML(e)}<div class="meta">${esc(sm.line||'')}</div>
  <div class="pc-acts">${e.actions.map((a,k)=>{const sub=a.live?S.safe(a.live,a.sub):a.sub;return `<button class="a${k===0?' pri':''}" data-a="${a.id}"><b>${esc(a.label)}</b><span>${esc(sub||'')}</span></button>`}).join('')}</div><div class="why" role="status"></div></div></article>`}
-function openPlay(focus,fromRoute){if(late())return after(()=>{if(R&&view!=='play')openPlay(focus,fromRoute)});view='play';scene('play');if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
+function openPlay(focus,fromRoute){/* only somebody with a rank has something on the cards that comes out of those files */if(late(1)&&S.LS('g49ops'))return after(()=>{if(R&&view!=='play')openPlay(focus,fromRoute)},1);if(PCM.late)PCM.late.want(1);view='play';scene('play');if(!fromRoute)setRoute(focus==='campaign'?'campaign':'play',true);S.nav.go('play');const P=R.querySelector('#hqPlay'),L=PCM.engines.list();
  P.innerHTML=`<div class="hp-h"><button id="hpBack" aria-label="กลับ">‹</button><div><h2>PLAY</h2><span>เลือกประสบการณ์ · แต่ละอันมีเซฟและหน้าตาของตัวเอง</span></div></div><div class="hp-c">${L.map(cardHTML).join('')}</div>`;
  P.classList.add('on');R.querySelector('#hqNav').setAttribute('inert','');
  const last=S.LS('pcmLast');playFocus=focus||(L.find(e=>e.id===last)||L[0]).id;
@@ -243,7 +244,7 @@ function openPlay(focus,fromRoute){if(late())return after(()=>{if(R&&view!=='pla
  P.querySelectorAll('.pc').forEach(c=>{c.addEventListener('mouseenter',()=>{if(!S.gfx.touch())set(c.dataset.e)});c.addEventListener('click',()=>set(c.dataset.e));c.addEventListener('focusin',()=>set(c.dataset.e))
   c.querySelectorAll('.a').forEach(b=>b.onclick=ev=>{ev.stopPropagation();set(c.dataset.e);S.audio.sfx('tap');go(c.dataset.e,b.dataset.a,c)})});
  /* availability is async (entry-file check): disable + explain, never silently fail */
- L.forEach(e=>Promise.resolve(S.safe(()=>e.available(),{ok:true})).then(av=>{if(av&&av.ok===false){const c=P.querySelector(`.pc[data-e="${e.id}"]`);if(!c)return;c.querySelectorAll('.a').forEach(b=>b.disabled=true);c.querySelector('.why').textContent=av.reason||''}}));
+ L.forEach(e=>Promise.resolve(/* its files are still on their way: the launcher waits for them and asks then */late(e.need??2)?{ok:true}:S.safe(()=>e.available(),{ok:true})).then(av=>{if(av&&av.ok===false){const c=P.querySelector(`.pc[data-e="${e.id}"]`);if(!c)return;c.querySelectorAll('.a').forEach(b=>b.disabled=true);c.querySelector('.why').textContent=av.reason||''}}));
 }
 function closePlay(fromRoute){const P=R.querySelector('#hqPlay');P.classList.remove('on');R.querySelector('#hqNav').removeAttribute('inert');view='menu';S.nav.go('hq');if(fromRoute!==true){const L=secs();setRoute(L[sel]?L[sel].k:'play')}S.audio.sfx('back');if(!R.querySelector('#hqNav').matches(':hover'))scene('');rest()}
 
@@ -260,7 +261,7 @@ PCM.launcher.hooks.out=(e,a)=>new Promise(res=>{ensureStarted();S.audio.sfx('who
 PCM.launcher.hooks.back=()=>{show({quick:true});setTimeout(()=>cover(false),60)};
 let cov=null;function cover(on){if(on){if(!cov){cov=document.createElement('div');cov.style.cssText='position:fixed;inset:0;z-index:2147469999;background:#07080c';document.documentElement.appendChild(cov)}}else if(cov){cov.remove();cov=null}}
 PCM.launcher.hooks.cover=cover;PCM.launcher.hooks.wait=e=>curtainOn(e&&e.displayName||'กำลังโหลด');
-if(PCM.late)PCM.late.ready.then(()=>{if(R&&view==='menu')drawNav()});
+window.addEventListener('pcm-late',e=>{if(R&&e.detail===1){drawProf();if(view==='menu')drawNav()}});
 PCM.launcher.hooks.error=(info)=>{curtainOff();cover(false);if(!R||!document.body.contains(R))show({quick:true});setTimeout(()=>toast((info&&info.msg)||'เปิดไม่สำเร็จ'),120)};
 
 /* ---- show / hide ---- */
@@ -274,7 +275,7 @@ function focusSel(){try{R.querySelectorAll('.hq-n')[sel].focus({preventScroll:tr
 function show(o){o=o||{};if(R&&document.body.contains(R)){R.style.display='';return}
  build();document.addEventListener('keydown',onKey);
  returning=!!o.quick;const mode=o.quick?'quick':introMode();runIntro(mode);S.nav.go('hq');if(o.quick&&depth()>0)rewind()}
-function hide(keepPage){if(!R)return;clearIntro();S.audio.ambience(false);document.removeEventListener('keydown',onKey);
+function hide(keepPage){if(!R)return;if(keepPage&&PCM.late)PCM.late.want(2);clearIntro();S.audio.ambience(false);document.removeEventListener('keydown',onKey);
  /* dispose the stage (stops its animation loop and frees its canvases) */
  if(bgOff){bgOff();bgOff=null}S.safe(()=>PCM.intel&&PCM.intel.unmount());R.remove();R=null;stage=null;view='menu';if(keepPage)S.nav.go('app')}
 
@@ -282,7 +283,7 @@ function hide(keepPage){if(!R)return;clearIntro();S.audio.ambience(false);docume
 (function(){const H=document.getElementById('g49home');if(H)H.remove();const x=document.getElementById('nhIntroHide');x&&x.remove();
  const prev=window.G49HOME;window.G49HOME={show:()=>show({quick:true}),redraw:()=>{if(R){drawProf();drawNav();S.safe(()=>PCM.intel&&PCM.intel.refresh())}},classic:prev,_hq:true};
  /* first paint: whatever the previous boot step hid stays hidden under HQ, which covers the screen */
- const boot=()=>show();
+ const boot=()=>{show();document.documentElement.classList.remove('pre-hq')};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()})();
 PCM.hq={show:()=>show({quick:true}),hide,state:()=>({visible:!!R,view,sel,intro:!!(R&&R.querySelector('.hq-int:not(.out)'))}),skip:()=>finishIntro(),introMode,sections:()=>secs().map(s=>s.k)};
 })();

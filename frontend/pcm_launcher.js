@@ -47,15 +47,16 @@ const launcher=PCM.launcher={
  inEngine,
  launch(id,actionId,cfg){const e=engines.get(id);return e?launcher._go(e,actionId,cfg):Promise.resolve({ok:false,reason:'unknown-engine'})},
  /* hand-off to an existing overlay that is not an engine (season pass, settings, collection…): same lifecycle, never registered */
- handoff(key,label,run,root){return launcher._go({id:'ui:'+key,displayName:label,available:()=>({ok:true}),actions:[{id:'open',run,root}]},'open')},
+ /* need: how much of PCM.late has to be there first (index.html). 0 nothing, 1 Realism, Arena and Gunsmith, 2 everything */
+ handoff(key,label,run,root,need){return launcher._go({need,id:'ui:'+key,displayName:label,available:()=>({ok:true}),actions:[{id:'open',run,root}]},'open')},
  async _go(e,actionId,cfg){const id=e.id;
   if(L.state!=='idle')return{ok:false,reason:'busy'};                                      /* duplicate-launch prevention */
   L.state='launching';L.cur={id,action:actionId||e.actions[0].id};
-  if(PCM.late&&!PCM.late.done){try{L.hooks.wait&&L.hooks.wait(e)}catch(x){}await PCM.late.ready}                         /* the files of the modes are still on their way */
+  const a9=e.actions.find(x=>x.id===L.cur.action)||e.actions[0],nd=a9.need??e.need??2;if(PCM.late&&!PCM.late.have(nd)){try{L.hooks.wait&&L.hooks.wait(e)}catch(x){}await PCM.late.want(nd)}                         /* the files of the modes are still on their way */
   let av;try{av=await e.available()}catch(x){av={ok:false,reason:String(x&&x.message||x)}}
   if(!av||!av.ok){const was=L.cur;L.state='idle';L.cur=null;L.hooks.error({reason:'unavailable',msg:av&&av.reason||'ไม่พร้อมใช้งาน'},was);return{ok:false,reason:'unavailable'}}
   const a=e.actions.find(x=>x.id===L.cur.action)||e.actions[0];
-  try{S.SS('pcmLast',id)}catch(x){}
+  try{S.SS('pcmLast',id);localStorage.setItem('pcmLastGo',id)}catch(x){}
   try{await L.hooks.out(e,a)}catch(x){}
   try{try{if(window.NH)NH.from=''}catch(x){}const r=a.run(cfg||{})||{};L.state='active';try{if(window.NH)NH.from=a.root||'none'}catch(x){}S.nav.go('engine:'+id);if(!r.navigates)watch();return{ok:true,navigates:!!r.navigates}}
   catch(x){console.warn('pcm launch failed',id,x);const was=L.cur;L.state='idle';L.cur=null;L.hooks.error({reason:'exception',msg:'เปิดไม่สำเร็จ: '+(x&&x.message||x)},was);return{ok:false,reason:'exception'}}},
@@ -71,7 +72,7 @@ const q6Progress=()=>{const d=S.J('g49_q6',{}),m=(d.progress&&d.progress.mission
 /* the first-person arena: REALISM's Quick Match, and the button of the Operations screen */
 /* everything the arena is made of. Its modules ask for one another in a row, so a slow line paid its delay more than forty times; asked for here they all travel at once.
    Checked by frontend/tests/arena_loadtime_test.py: a module that is missing here fails the test. arena_touch.js and touch_layout.js are for phones only */
-const AV='arsenal/arena.js?v=183'; PCM.arenaSrc=AV; const AFILES='arena arena_last arena_kit arena_keys arena_loadout arena_perks bench_rules optic_ui aftermarket_ui gunsmith_ui armory_ui armory_lab upkeep camo_ui fic_hud mouse_in bot_kits arena_show arena_ops ww2_hud arena_load arena_feedback announcer voice/lines arena_hud arena_nav nexus_hud arena_orbit arena_rail arena_cave arena_aero arena_ascent arena_zero arena_ruin arena_tide arena_power arena_near arena_gfxlab arena_train arena_report arena_events arena_edge arena_remote arena_threat gear_sound sound.min arena_sound arena_reclab arena_lobby arena_online viewer.min'.split(' ');
+const AV='arsenal/arena.js?v=183'; PCM.arenaSrc=AV; const AFILES='arena arena_last arena_kit arena_keys arena_loadout arena_perks bench_rules optic_ui aftermarket_ui gunsmith_ui armory_ui armory_lab upkeep camo_ui fic_hud mouse_in bot_kits arena_show arena_ops ww2_hud arena_load arena_feedback announcer voice/lines arena_hud arena_nav nexus_hud arena_orbit arena_rail arena_cave arena_aero arena_ascent arena_zero arena_ruin arena_tide arena_power arena_near arena_gfxlab arena_train arena_report arena_events arena_edge arena_remote arena_threat gear_sound sound.min arena_sound arena_reclab arena_lobby arena_online arena_assault arena_inspect arena_jet viewer.min'.split(' ');
 let AW=null;
 /* fetched and compiled, not run. Returns how many files there are and how many have come: real numbers, for the screen */
 PCM.arenaWarm=()=>{if(AW)return AW;const v=AV.split('?')[1],L=AFILES.concat(matchMedia('(pointer:coarse)').matches||'ontouchstart'in window&&innerWidth<900?['arena_touch','touch_layout']:[]);AW={n:L.length,got:0,on:null};let mp=false;try{mp=document.createElement('link').relList.supports('modulepreload')}catch(e){}
@@ -101,9 +102,9 @@ engines.register({id:'realism',displayName:'REALISM',tape:'BETA',accent:'#9db39c
   const h=await head('realism.html');return h.ok?{ok:true}:{ok:false,reason:'ไม่พบไฟล์ realism.html ('+h.status+')'}},
  summary:()=>{const o=S.safe(()=>OPS.state(),null);return o?{line:'Rank '+OPS.rankOf(o.xp||0).r}:{}},
  actions:[
-  {id:'qm',label:'Quick Match',sub:'บุคคลที่หนึ่ง · เลือกโหมด สนาม ปืน',run:()=>PCM.openArena()},
+  {id:'qm',need:1,label:'Quick Match',sub:'บุคคลที่หนึ่ง · เลือกโหมด สนาม ปืน',run:()=>PCM.openArena()},
   {id:'legacy',label:'Legacy Mode',sub:'Quick Match แบบเดิม · มุมบน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('qm')}},
-  {id:'archive',label:'แฟ้มปฏิบัติการ',sub:'แคมเปญ แผนที่โลก และไทม์ไลน์ของทุกภารกิจ',run:()=>{if(!window.RLMARC)throw new Error('RLMARC');RLMARC.open({play:(k,n)=>PCM.openArena(k,n)})}},
+  {id:'archive',need:1,label:'แฟ้มปฏิบัติการ',sub:'แคมเปญ แผนที่โลก และไทม์ไลน์ของทุกภารกิจ',run:()=>{if(!window.RLMARC)throw new Error('RLMARC');RLMARC.open({play:(k,n)=>PCM.openArena(k,n)})}},
   {id:'cp',label:'Operation MERIDIAN',sub:'ภารกิจต่อเนื่อง 5 ด่าน',run:()=>{S.safe(()=>NH.brawl()); OPHUB('cp')}},
   {id:'arsenal',label:'ชุดลงสนาม',sub:'เพิร์ก · อุปกรณ์ · คาโม ของแต่ละคน',run:()=>{S.safe(()=>NH.brawl()); if(!window.OPS||!OPS.open)throw new Error('OPS'); OPS.open()}},
   {id:'breach',label:'Realism: Breach',sub:'เคลียร์อาคารหลายชั้น',run:()=>{if(!window.BXU)throw new Error('BXU');BXU.open()}}]});
@@ -122,7 +123,7 @@ engines.register({id:'brawl',displayName:'BRAWL',accent:'#e0944a',art:'img/menu/
   {id:'tact',label:'Tactical Brawl',sub:'สั่งแผน PUSH / HOLD / FLANK',run:()=>{if(!window.TB)throw new Error('TB');S.safe(()=>NH.brawl());TB.open()}}]});
 
 /* ARENA FPS — first person, loaded on demand; offline against computer players. It has no card of its own any more (REALISM > Quick Match opens it); the entry stays so that it can be started by name */
-engines.register({id:'arenafps',hidden:true,displayName:'ARENA FPS',accent:'#ff8a3d',art:'img/menu/op_ffa.jpg',
+engines.register({id:'arenafps',need:1,hidden:true,displayName:'ARENA FPS',accent:'#ff8a3d',art:'img/menu/op_ffa.jpg',
  tagline:'Fast first-person arena',description:'ยิงมุมมองบุคคลที่หนึ่ง วิ่งเร็ว สไลด์ กระโดดต่อเนื่อง ใช้ปืนและชิ้นส่วนจาก Gunsmith',
  capabilities:['first person','21 arenas','8 modes','computer players'],featured:['Free For All · Team Deathmatch','Domination · Hardpoint · Search & Destroy','Kill Confirmed · Gun Game','Parkour จับเวลา','21 สนาม'],
  entryPoint:'arsenal/arena.js',

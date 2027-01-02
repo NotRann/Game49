@@ -281,7 +281,7 @@ const redesc=()=>{for(const n in DSC){const k=BR_K[n];if(DSC[n][0])k.ab.d=DSC[n]
 /* the hand-written dossier tips describe the old moves: replace exactly the slots that changed ("what it does|how to beat it") */
 const tip=t=>{const L=String(t||'').split(' · ');return L.length>1?L.slice(0,-1).join(' · ')+'|'+L[L.length-1]:t+'|ออกห่างหรือกดดันก่อนที่เขาจะได้ใช้'};
 const tips=()=>{const K=window.DZ_KIT;if(!K)return;for(const n of new Set([...Object.keys(C),...Object.keys(mv)])){const k=BR_K[n];if(!k)continue;const o=(K[n]||K[n.split(' ')[0]]||[]).slice();if(k.wp.md)o[0]=tip(k.wp.md);if(DSC[n]&&DSC[n][0])o[1]=tip(DSC[n][0]);if(DSC[n]&&DSC[n][1])o[2]=tip(DSC[n][1]);K[n]=o}};
-addEventListener('load',()=>setTimeout(()=>{redesc();tips()},0));
+addEventListener('load',()=>setTimeout(()=>{redesc();tips()},0));/* the tips come with the long texts (index.html, PCM.late.texts) */addEventListener('pcm-texts',tips);
 
 /* ---------- wiring ---------- */
 const _f0=brF0;brF0=function(p){const f=_f0.apply(this,arguments);if(f.k&&f.k.wp&&f.k.wp.m){f.m={t:.5};f.w=Object.assign({},f.k.wp,{k:'x',tn:TN[p.name]||(typeof N51!=='undefined'&&p===N51?TN['#59']:0)||1})}else if(TN[p.name])f.bDmg=(f.bDmg||1)*TN[p.name];return f};

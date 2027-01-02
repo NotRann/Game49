@@ -198,5 +198,8 @@ const show9=function(i,an){const r=show0.apply(this,arguments);if(mine)return r;
 const cat9=function(c){const r=cat0.apply(this,arguments);if(!mine&&visible()&&B.classList.contains('started')){if(cur().s==='per')set({cat:c});else go({s:'per',cat:c})}return r};
 const step9=function(d){if(cur().s==='file')return step0.apply(this,arguments)};
 try{window.show=show9;show=show9;window.setCat=cat9;setCat=cat9;window.step=step9;step=step9}catch(e){}
-draw();
+/* under the main menu nobody sees the archive: it is drawn when the menu goes away, and its twenty pictures are fetched then */
+{let done=false;const first=()=>{if(!done){done=true;const go=()=>{if(!body.firstElementChild)draw()};window.PCM&&PCM.late&&!PCM.late.read?PCM.late.texts().then(go):go()}};const hq=()=>document.getElementById('pcmHQ');
+ const look=()=>{if(!hq())return first();const o=new MutationObserver(()=>{if(!hq()){o.disconnect();first()}});o.observe(document.body,{childList:true})};
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>setTimeout(look,0)):setTimeout(look,0)}
 })();

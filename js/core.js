@@ -1245,11 +1245,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  b.innerHTML=`👁️ he.exe · <b>5 nights.</b><small>${left?`[LOADING] ${d}d ${h}h · `:'[READY] · หา he.exe ได้ในหมวด 👁️ ของเมนูแบทเทิล · '}there are ${hxN()+1} of you tonight. one of them isn't anyone.</small>`;b.classList.add('pn-open');try{p2Ctx()&&p2Knock()}catch(er){}});
 let PN_F='all';
 function pnCard(P,open){const go=P.go&&PN_GO[P.go];return `<details class="pn-s pn-v2"${open?' open':''}><summary><span class="pn-vv">v${P.v} · ${P.d}</span><b>${P.ic} ${esc(P.t)}</b><span class="pn-tags">${P.tag.map(t=>`<em>${PN_TAG[t]}</em>`).join('')}</span></summary><ul>${P.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${go?`<button class="ar-btn pri pn-go" data-go="${P.go}" style="justify-content:center">▶️ ลองเลย</button>`:''}</details>`}
-function mnAll(){arRound.textContent='📋 Patch Notes';const L=PN_LIST.filter(P=>PN_F==='all'||P.tag.includes(PN_F)),top=L.slice(0,5),old=L.slice(5);
+/* the older notes are in a file of their own, fetched the first time the list is open. base: the oldest ones, which are here */
+const PN_BASE=PN_LIST.length;let pnOld=0;
+function pnFetch(){if(pnOld)return;pnOld=1;const e=document.createElement('script');e.src='notes_old.js?v=1';const again=()=>{if(document.querySelector('#arBody .pn-wait')){const y=arBody.scrollTop;mnAll();arBody.scrollTop=y}};e.onload=()=>{PN_LIST.splice(PN_LIST.length-PN_BASE,0,...(window.PN_OLD||[]));pnOld=2;again()};e.onerror=()=>{e.remove();pnOld=0;const w=document.querySelector('#arBody .pn-wait');if(w)w.innerHTML='โหลดแพตช์เก่าไม่ได้ <button class="ar-btn" onclick="mnAll()">ลองอีกครั้ง</button>'};document.head.appendChild(e)}
+function mnAll(){pnFetch();arRound.textContent='📋 Patch Notes';const L=PN_LIST.filter(P=>PN_F==='all'||P.tag.includes(PN_F)),top=L.slice(0,5),old=L.slice(5);
  arBody.innerHTML=`<div class="ar-wrap pn"><p class="ar-h">📋 แพตช์โน้ต</p><div class="pn-chips">${[['all','ทั้งหมด']].concat(Object.entries(PN_TAG)).map(([k,n])=>`<button class="${PN_F===k?'on':''}" data-pf="${k}">${n}</button>`).join('')}</div>
   ${annOn()?`<div class="pn-s pn-ann" role="button" tabindex="0" style="cursor:pointer" onclick="kdLaunch()"><b>${ANN.t}</b><p style="margin:4px 0 0;font-size:13px">${ANN.d}</p></div>`:''}
   ${top.map((P,k)=>pnCard(P,k===0)).join('')}${old.length?`<details class="pn-s pn-old"><summary><b>🗄️ ย้อนหลัง (${old.length})</b></summary>${old.map(P=>pnCard(P,false)).join('')}</details>`:''}
-  ${L.length?'':'<p class="ar-sub">ยังไม่มีแพตช์ในหมวดนี้</p>'}
+  ${pnOld<2?'<p class="ar-sub pn-wait">กำลังโหลดแพตช์เก่า…</p>':''}${L.length||pnOld<2?'':'<p class="ar-sub">ยังไม่มีแพตช์ในหมวดนี้</p>'}
   <p class="pn-lock">🔒 ???</p>${pnSecret()}<button class="ar-btn" id="mnBack" style="justify-content:center;margin-top:8px">← กลับหน้าเลือกโหมด</button></div>`;arBody.scrollTop=0;Object.keys(MODE_NOTES).forEach(mnMark);
  arBody.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{PN_F=b.dataset.pf;mnAll()});arBody.querySelectorAll('.pn-go').forEach(b=>b.onclick=()=>PN_GO[b.dataset.go]());document.getElementById('mnBack').onclick=()=>menu()}
 function mnSeen(){try{return JSON.parse(localStorage.getItem('modeSeen')||'{}')}catch(e){return {}}}
@@ -3574,7 +3577,7 @@ const SUPER={i:RGP.length,name:'อัศวินทมิฬ พชร',s:[10,
 const FARM={i:RGP.length,name:'ชาวนา พชร',s:[4.2,5,4,4.5,4.6],rar:3,secret:true,farmS:1,cat:'ลับ',notes:{pros:['ขยันทำนา','แข็งแรง'],cons:['ตากแดดทั้งวัน']},img:'img/x02.jpg?v=2',ov:4.46};RGP.push(FARM);
 
 /* ---------- 💣 ระเบิดยักษ์: boss cameo + random map event ---------- */
-const GB_NAME='ระเบิดยักษ์';const GB_IMG=new Image();addEventListener('load',()=>setTimeout(()=>{GB_IMG.src='img/ev01.jpg'},2500));
+const GB_NAME='ระเบิดยักษ์';/* with the files of Brawl, not with the menu */const GB_IMG=new Image();addEventListener('pcm-late',e=>{if(e.detail===2)GB_IMG.src='img/ev01.jpg'});
 function gbSpawn(B,o){B.gb=B.gb||[];B.gb.push(Object.assign({x:BR_W/2,y:BR_W/2,t:7,need:1.6,prog:0,dmg:90,r:140,drop:.7,done:0},o));B.shake=Math.max(B.shake||0,.5);try{snd('hz')}catch(e){}}
 function gbStep(B,dt,L){B.gb=B.gb||[];
   if(!B.sim&&!B.over){B.gbT=(B.gbT??(30+Math.random()*25))-dt;if(B.gbT<=0){B.gbT=40+Math.random()*30;if(!B.gb.some(g=>!g.done)){const m=70;gbSpawn(B,{x:m+Math.random()*(BR_W-2*m),y:m+Math.random()*(BR_W-2*m),t:7});brBan('💣 '+GB_NAME+'ตกลงมา! ยืนข้างๆ เพื่อตัดสาย','#fde68a')}}}

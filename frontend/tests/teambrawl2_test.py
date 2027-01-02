@@ -8,7 +8,7 @@ INIT="localStorage.setItem('pcmHqSeen','2026-12-23');localStorage.setItem('patch
 def boot(b,w,h,t=False,d=1,ls='',block=False):
     c=b.new_context(viewport={'width':w,'height':h},is_mobile=t,has_touch=t,device_scale_factor=d);pg=c.new_page();pg.W=[];pg.on('pageerror',lambda e:pg.W.append(str(e)[:250]));pg.on('console',lambda m:pg.W.append(m.text[:200]) if m.type=='warning' and ('tb2' in m.text or 'manual' in m.text) else None)
     if block:pg.route('**/teambrawl2.js*',lambda r:r.abort())
-    pg.add_init_script(INIT+ls);pg.goto('http://localhost:8797/index.html?v=tb');pg.wait_for_function("!!window.BAREN&&document.readyState==='complete'",timeout=60000);pg.wait_for_timeout(3000)
+    pg.add_init_script(INIT+ls);pg.goto('http://localhost:8797/index.html?v=tb');pg.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pg.wait_for_function("!!window.BAREN&&document.readyState==='complete'",timeout=60000);pg.wait_for_timeout(3000)
     pg.evaluate("document.getElementById('pcmHQ')&&document.getElementById('pcmHQ').remove();arena.hidden=false;document.body.style.overflow='hidden';0");return pg
 START="""([ids,o])=>{const s=[4,50,20,70,33,61];V27.tb(ids.length/2);brFight(ids,o);document.querySelectorAll('.v27vs').forEach(e=>e.remove());BR.hold=0;return !!BR.tb2}"""
 I6=[4,50,20,70,33,61];I4=[4,50,20,70]

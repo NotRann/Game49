@@ -307,13 +307,14 @@ function claimT(t,quiet){const Z=seasonInfo(),r=passReward(t);if(S.pass.cl.inclu
 function meName(){try{const n=window.G49NET&&window.G49NET.me.get();return n&&!n.anon&&(n.name||null)||null}catch(e){return null}}
 const nk=n=>String(n||'').replace(/[.#$\[\]\/]/g,'_').slice(0,60);
 function callOf(name){build();const e=Object.values(POOL).find(p=>p.who===name&&p.set==='B49');return e?e.call:'ผู้เล่น'}
-function announce(c){try{if(localStorage.getItem('dev')==='1')return;const N=window.G49NET;if(!N||!N.postChat)return;const P=POOL[c.k],me=meName();
+function announce(c){try{if(localStorage.getItem('dev')==='1')return;const N=window.G49NET;if(!N&&window.PCM_NET){PCM_NET();G49NET_READY.then(x=>{if(x.postChat)announce(c)});return}if(!N||!N.postChat)return;const P=POOL[c.k],me=meName();
  const m=`🃏 ${me?callOf(me):'มีคน'} เปิดได้ ${RAR[c.r].ic} ${P.call}${c.v==='golden'?' · 🏆 Golden':c.v?' · '+VARS[c.v][0]:''}${c.g===10?' · 💎 Gem Mint 10':''}${c.fr==='bday'?' · 🎂 Birthday':''}${c.mis?' · พิมพ์ผิด!':''} · ${cond(c.w)[1]} #${String(c.sd).padStart(3,'0')}`;
  setTimeout(()=>N.postChat({msg:m.slice(0,200),name:me?callOf(me):'',anon:!me}).catch(()=>{}),800)}catch(e){}}
 const cardPub=c=>{const o={};['k','r','v','fr','fx','w','sd','e1','mis','g','slab','gb'].forEach(x=>{if(c[x]!==undefined&&c[x]!==''&&c[x]!==false)o[x]=c[x]});return o};
 const cardIn=o=>Object.assign({v:'',fr:'',fx:'',mis:'',g:0,e1:false},o,{id:S.nid++,t:now()});
 let netSub='inbox';
 function rNet(B){const N=window.G49NET,kv=N&&N.kv,me=meName();
+ if(!N&&window.PCM_NET){/* the line is opened when it is needed */PCM_NET();B.innerHTML=`<div class="tg-tile"><h5>🤝 ออนไลน์</h5><p>กำลังเชื่อมต่อ…</p></div>`;window.addEventListener('g49net',()=>{if(B.isConnected&&B.textContent.includes('กำลังเชื่อมต่อ'))rNet(B)},{once:true});return}
  if(!kv){B.innerHTML=`<div class="tg-tile"><h5>🤝 ออนไลน์</h5><p>ยังเชื่อมต่อออนไลน์ไม่ได้${N&&N.offline?' ('+H(N.error||'')+')':''} · ลองใหม่อีกครั้งเมื่อมีอินเทอร์เน็ต</p></div>`;return}
  if(!me){B.innerHTML=`<div class="tg-tile"><h5>🤝 ออนไลน์</h5><p>เลือกชื่อของคุณในแชทโลกก่อน (ปุ่ม 💬 มุมจอ) เพื่อรับของขวัญและเทรด</p></div>`;return}
  const subs=[['inbox','📬 กล่อง'],['gift','🎁 ของขวัญ'],['market','🛒 ตลาด'],['room','🔁 ห้องเทรด'],['battle','⚔️ ประลองซอง'],['show','🏆 โชว์เคส']];

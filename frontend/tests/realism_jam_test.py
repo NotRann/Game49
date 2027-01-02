@@ -9,7 +9,7 @@ SIG="""()=>{const G=(window.RLM_SIM?RLM_SIM.G:__rlm.G());return JSON.stringify([
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
     def start(tag,jam,rate=None):
-        c=b.new_context(viewport={'width':1100,'height':640});pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]));pg.add_init_script(INIT);pg.goto('http://localhost:8797/'+{'legacy':'realism.html','phaser':'realism/play.html'}[tag]+'?n=2');pg.wait_for_timeout(1500)
+        c=b.new_context(viewport={'width':1100,'height':640});pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:200]));pg.add_init_script(INIT);pg.goto('http://localhost:8797/'+{'legacy':'realism.html','phaser':'realism/play.html'}[tag]+'?n=2');pg.evaluate("void(window.PCM&&PCM.late&&PCM.late.ready)");pg.wait_for_timeout(1500)
         if tag=='phaser':pg.evaluate("__rlmPhaser.loop.sleep()")
         if rate:pg.evaluate("(r)=>{JAM.RATE[1]=r}",rate)
         pg.evaluate("()=>{__seed(777);const r=window.__rlm;r.start(Object.assign(r.demoCfg(2),{seed:11}))}");pg.evaluate('__seed(4242)')

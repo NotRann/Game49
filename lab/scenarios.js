@@ -3,7 +3,7 @@
 import { census } from './probe.js';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export const until = async (f, ms = 90000, what = '') => { const a = performance.now(); for (;;) { let v = null; try { v = f(); } catch (e) { /* not there yet */ } if (v) return v; if (performance.now() - a > ms) throw new Error('timed out: ' + what); await wait(60); } };
-const hub = async (c) => { await until(() => c.d.querySelector('#pcmHQ.ui'), 60000, 'menu'); await until(() => !c.w.PCM.late || c.w.PCM.late.done !== false, 60000, 'files'); await wait(400); };
+const hub = async (c) => { await until(() => c.d.querySelector('#pcmHQ.ui'), 60000, 'menu'); await wait(400); };
 const engine = async (c) => { if (c.w.PCM.late && c.w.PCM.late.ready) await c.w.PCM.late.ready; };
 /* ---- Arena FPS. The player cannot be killed in a test (his life is filled up before every picture), everything else is the real match */
 const arena = (o) => ({ draws: 1,
@@ -30,7 +30,7 @@ export function countArena(c) { try { const I = c.G.R.info; return { ...census(c
 const inHub = (id, act) => async (c) => { await hub(c); await engine(c); const r = await c.w.PCM.launcher.launch(id, act); if (r && r.ok === false) throw new Error(r.msg || r.reason); };
 const gl = (w, v) => w.eval(v);
 export const SCENES = [
-  { k: 'hub', n: 'Main menu', d: 'The menu, every section chosen in turn', sec: 20, async prep(c) { await hub(c); await engine(c); await wait(1500); }, tick(c, t) { const L = c.d.querySelectorAll('.hq-n'), n = Math.floor(t / 2.5); if (n !== c.n && L.length) { c.n = n; L[n % L.length].focus({ preventScroll: true }); } } },
+  { k: 'hub', n: 'Main menu', d: 'The menu, every section chosen in turn', sec: 20, async prep(c) { await hub(c); await wait(6000); }, tick(c, t) { const L = c.d.querySelectorAll('.hq-n'), n = Math.floor(t / 2.5); if (n !== c.n && L.length) { c.n = n; L[n % L.length].focus({ preventScroll: true }); } } },
   { k: 'arena_empty', n: 'Arena, empty', d: 'BOXYARD, one opponent standing still: what the map alone costs', sec: 30, ...arena({ map: 'yard', bots: 1, still: 1 }) },
   { k: 'arena_normal', n: 'Arena, normal match', d: 'BOXYARD, 12 players, the player runs and looks around', sec: 40, ...arena({ map: 'yard', bots: 11 }) },
   { k: 'arena_intense', n: 'Arena, heavy fight', d: 'BOXYARD, everybody within 14 metres, constant fire', sec: 40, ...arena({ map: 'yard', bots: 11, close: 14, fire: 1 }) },
