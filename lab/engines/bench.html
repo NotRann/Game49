@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>bench</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{width:100%;height:100%;display:block}</style><canvas id="c"></canvas>
+<script>try{parent!==window&&parent.G49ENG&&parent.G49ENG(window)}catch(e){}</script>
+<script type="module">
+/* one engine, one load. The page around it (index.html) measures */
+import{scene,LOADS}from'./data.js';const q=new URLSearchParams(location.search),e=q.get('e'),cv=document.getElementById('c'),L=LOADS[q.get('l')]||LOADS.small;cv.width=innerWidth;cv.height=innerHeight;
+try{const a=performance.now(),D=await scene(),b=performance.now(),[f,g]=e.split('-'),M=await import('./e_'+f+'.js'),G=await M.make(cv,D,L,g==='webgpu');window.G=G;window.SHOT=t=>{G.frame(t);return cv.toDataURL('image/jpeg',.9)};G.frame(0);const c=performance.now();window.READY={data:b-a,engine:c-b};const fix=q.get('t');let t0=0;const loop=t=>{requestAnimationFrame(loop);if(!t0)t0=t;G.frame(fix!=null?+fix:(t-t0)/1000)};requestAnimationFrame(loop)}catch(x){window.FAILED=String(x&&x.message||x);console.warn(x)}
+</script>

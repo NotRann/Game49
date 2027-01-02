@@ -10,7 +10,7 @@ GitHub Pages serves the repository as it is. There is no site build; only the 3D
 |---|---|---|
 | core: characters, old pages, Brawl fight engine | `js/core.js` (802 KB), 60 more classic scripts, inline scripts in `index.html` | in order, before the menu |
 | menu and hand-over between experiences | `frontend/pcm_hq.js`, `pcm_launcher.js`, `pcm_services.js` | before the menu |
-| Brawl, Realism data, Gunsmith data, Story, more games | 48 files in the list `PCM.late` | always, right after the menu |
+| Brawl, Realism data, Gunsmith data, Story, more games | 40 files in the list `PCM.late` | always, right after the menu |
 | Arena FPS, Gunsmith 3D, lobby | `arsenal/arena.js`, `arsenal/viewer.min.js` (three.js inside) | only when opened |
 | Campaign Q6, older Realism | pages of their own (`q6/`, `realism.html`) | only when opened |
 | online | `online/*.js`, Firebase from Google, match server on Cloudflare | at every start |
@@ -44,7 +44,7 @@ Arena FPS, 16 players fighting, Yard, high quality: rules 4.9 ms and drawing cal
 ## Bottlenecks at the start, in order
 
 1. **Two outside libraries for everybody.** PeerJS from a third server stops the page while it loads; Firebase (three files) is loaded for the world chat and presence even if nobody opens either. Not in the numbers above: the test network cannot reach them.
-2. **48 files of the modes on every visit**, 539 KB packed, also for somebody who never plays them.
+2. **40 files of the modes on every visit**, 539 KB packed, also for somebody who never plays them.
 3. **About 20 pictures of a closed page.** The dossier draws its front page behind the menu.
 4. **The title picture**: photos worked on pixel by pixel in single blocks; 14 photos of 30 – 90 KB for places the size of a stamp.
 5. **The patch notes of 205 versions**, 44 KB packed, read at every start.

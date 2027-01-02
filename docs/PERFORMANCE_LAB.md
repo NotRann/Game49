@@ -65,3 +65,7 @@ JSON, `format: "pcm-perf-lab"`, `formatVersion: 1`: version and commit, date, ma
 - A run in the cloud uses a software renderer. It proves that the tests work and compares draw calls and triangles, nothing else. The report says so in capitals.
 - The timer query costs a little by itself. Compare runs of the Lab with runs of the Lab.
 - Files: `lab/probe.js` (measuring), `scenarios.js`, `run.js`, `store.js` (own save), `compare.js`, `overlay.js`. Test: `frontend/tests/lab_test.py`.
+
+## Engine comparison
+
+`lab/engines/`: one scene in six ways, see [ENGINE_DECISION.md](ENGINE_DECISION.md). The engines are fetched from jsdelivr with fixed versions and are not part of the game. `tools/perf/engine_cpu.py <folder>` measures the processor side without a card.

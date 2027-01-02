@@ -27,6 +27,7 @@ details{margin:6px 0}summary{cursor:pointer;padding:8px 0;min-height:40px}.hist{
 <section id="out" aria-live="polite"></section>
 <h2>Compare two reports</h2><p>Choose the older file first. Keep the same quality, size and browser in both.</p>
 <div class="row"><label class="m">Before <input type="file" id="fa" accept=".json,application/json"></label><label class="m">After <input type="file" id="fb" accept=".json,application/json"></label><button id="useA">Use the last run as “after”</button></div><div id="cmp"></div>
+<h2>Compare engines</h2><p><a href="engines/index.html" style="color:#8dbdf2">The same scene in three.js, Babylon.js and PlayCanvas</a>, to see on this machine whether another engine would be faster.</p>
 <h2>What the browser cannot tell</h2><p>GPU load, video memory, temperature and clock are not available to a web page, so the report leaves them empty. Read them from a program such as HWiNFO, GPU-Z or the Windows Task Manager while the tests run, and add them here if you like. They are kept apart from the measured figures.</p>
 <div class="set"><label>Program used<input type="text" id="x0"></label><label>GPU load %<input type="text" id="x1" size="6"></label><label>Video memory MB<input type="text" id="x2" size="6"></label><label>GPU °C<input type="text" id="x3" size="6"></label><label>GPU clock MHz<input type="text" id="x4" size="6"></label><label>CPU load %<input type="text" id="x5" size="6"></label></div>
 </main><div id="stage" hidden></div><div id="say" hidden><span></span><button id="stop">Stop</button></div>
