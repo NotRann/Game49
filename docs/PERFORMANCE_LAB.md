@@ -23,6 +23,8 @@ Do each run two or three times. Differences under about 4 % are chance.
 | graphics card ms | `EXT_disjoint_timer_query_webgl2`. Chrome and Edge on a PC have it, Safari and most phones do not. Then it stays empty |
 | draw calls, triangles | counted at the WebGL calls |
 | objects, effects | counted once in the scene, before and after the test, never during it |
+| steps of a picture | only in "Graphics card, step by step": one clock after the other on the card, median of each step. Always runs without waiting for the screen. "depth first" and "as before" change every 20 pictures |
+| longest waits | the five longest times between two pictures, and when they came |
 | memory | JavaScript heap, Chrome and Edge only |
 
 Left empty because a web page cannot know it: GPU load, video memory, temperature, clock, processor load, system memory.

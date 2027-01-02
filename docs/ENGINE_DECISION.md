@@ -1,6 +1,6 @@
-# Which engine? Decision report (provisional)
+# Which engine? Decision report
 
-2 Jan 2027. **Provisional: nobody has run the comparison on a real graphics card yet.** What is still needed stands at the end. Nothing has been migrated.
+2 Jan 2027. **Decided for the PC by a run on a real graphics card (RTX 3070 Ti). Not measured on an iPhone yet.** Nothing has been migrated.
 
 ## Recommendation
 
@@ -8,7 +8,7 @@
 2. Second best: **PlayCanvas** (WebGPU, with its own fall back to WebGL 2). The only candidate that could pay for a move.
 3. Babylon.js. 4. three.js with WebGPU, for now.
 
-Why: for the same picture no engine asks less of the processor than what we have, except PlayCanvas by a hair. Ours has the smallest download. 102 source files and 23 files with shaders of our own hang on it. A move would cost months, and so far there is no measurement that says what it would bring.
+Why: no engine reaches the 25 % that would pay for a move. The best is 10 % ahead, and only in two of three scenes. For the same picture no engine asks less of the processor than what we have, except PlayCanvas by a hair. Ours has the smallest download. 102 source files and 23 files with shaders of our own hang on it. A move would cost months.
 
 ## What was measured
 
@@ -27,7 +27,18 @@ Why: for the same picture no engine asks less of the processor than what we have
 
 Downloads are whole libraries; Babylon.js and PlayCanvas get smaller when unused parts are left out at build time.
 
-**Frame rate and graphics card time: not measured.** This machine has no graphics card.
+**Average frames a second on the player's PC**: RTX 3070 Ti, Chrome 159, Windows, 1920 x 1080, without waiting for the screen, mean of two rounds:
+
+| | small | large | extreme |
+|---|---|---|---|
+| **three.js WebGL 2 (now)** | 900 | 608 | 503 |
+| PlayCanvas WebGL 2 | 738 (-18 %) | 668 (+10 %) | 544 (+8 %) |
+| PlayCanvas WebGPU | 977 (+8 %) | 628 (+3 %) | 487 (-3 %) |
+| Babylon.js WebGL 2 | 989 (+10 %) | 570 (-6 %) | 493 (-2 %) |
+| three.js WebGPU | 769 (-15 %) | 463 (-24 %) | 351 (-30 %) |
+| Babylon.js WebGPU | 592 (-34 %) | 280 (-54 %) | 218 (-57 %) |
+
+The scene is simpler than a match, so these are not frame rates of the game. On the card itself PlayCanvas WebGPU needs less in the large scene (0.83 instead of 1.39 ms), but the processor eats that up again.
 
 What others report fits: three.js users see about twice the processor cost for each object with WebGPURenderer ([three.js forum, r183](https://discourse.threejs.org/t/webgpurenderer-2x-slower-cpu-and-5-10x-slower-first-frame-than-webglrenderer-on-many-mesh-scenes-r183-same-on-both-backends/91904)).
 
@@ -62,10 +73,8 @@ Browser support: [web.dev](https://web.dev/blog/webgpu-supported-major-browsers)
 
 These are the gains people expect from a new engine, and they can be had here: fewer draw calls for soldiers and weapons (fused parts, done in part), clustered or baked lamps for night maps, less resolution for the costly passes. The Lab shows which one is worth it.
 
-## What is still needed
+## What is still open
 
-1. `lab/engines/` on the PC with the real graphics card: 1920 x 1080, all three scenes, without waiting for the screen. About ten minutes. Send the file.
-2. The same on a second machine if there is one, above all an iPhone with iOS 26.
-3. A report of the Lab itself, to see whether the processor or the graphics card is what holds the game back.
+`lab/engines/` on an iPhone with iOS 26. The recommendation for the PC stands either way.
 
-**The recommendation changes if** another engine has at least 25 % more frames a second than three.js WebGL 2 in the large and the extreme scene on the PC, and is not slower on the iPhone. Less than that does not pay for the move.
+**It changes if** another engine has at least 25 % more frames a second than three.js WebGL 2 in the large and the extreme scene, and is not slower on the iPhone. On the PC that is not the case.

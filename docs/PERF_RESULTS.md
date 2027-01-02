@@ -1,8 +1,43 @@
-# Performance project: results (v2.55 and v2.56, 2 Jan 2027)
+# Performance project: results (v2.55 to v2.57, 2 Jan 2027)
 
 Audit before it: [PERF_AUDIT.md](PERF_AUDIT.md). How to measure: [PERFORMANCE_LAB.md](PERFORMANCE_LAB.md). Engines: [ENGINE_DECISION.md](ENGINE_DECISION.md).
 
-All figures come from a machine without a graphics card. They are good for downloads, work of the processor and amounts. **No frame rate on real hardware has been measured, and none is claimed.**
+Unless it says otherwise, figures come from a machine without a graphics card. They are good for downloads, work of the processor and amounts. Real hardware: the next section.
+
+## On the player's PC, v2.56
+
+RTX 3070 Ti, 12 threads, Chrome 159, quality Extreme, 1905 x 957, screen 75 Hz (no result can be higher):
+
+| test | average | 1 % low | processor ms, median | card ms, median / slowest 1 % | longest wait |
+|---|---|---|---|---|---|
+| empty arena | 75.0 | 73.9 | 3.0 | 7.3 / 11.0 | 14 ms |
+| normal match | 72.9 | 21.1 | 7.1 | 12.4 / 19.5 | **520 ms** |
+| heavy fight | 73.8 | 35.6 | 7.4 | 12.4 / 19.3 | 53 ms |
+| large map | 73.3 | 23.1 | 7.0 | 10.9 / 17.4 | **534 ms** |
+| extra large map | 68.2 | 6.7 | 6.5 | 11.4 / 16.3 | **2,828 ms** |
+| many players | 71.9 | 36.7 | 7.4 | 11.9 / 22.0 | 40 ms |
+| weapon inspection | 72.8 | 18.0 | 3.7 | 6.8 / 11.2 | **707 ms** |
+| weather | 74.0 | 36.2 | 7.2 | 12.4 / 17.5 | 40 ms |
+| Gunsmith | 73.6 | 24.9 | 0.5 | 3.6 / 6.9 | 173 ms |
+
+Menu, Brawl and Story: 75. Reading: at Extreme the card is the limit, not the processor. A card may slow its clock when it waits for the screen, so 12 ms is not the least it can do. 144 frames a second have not been shown, and the screen could not show them.
+
+## v2.57
+
+**Long waits in a match.** 7 to 10 shaders of a map were built only when something first came into view: glass of sights, wood, clear plastic on other soldiers' weapons, the cut-open weapon. They are now built behind the loading screen (`arena/parade.js`). Counted after the start, with an inspection: ÉTOILE 0, FALLEN SKY 0, BOXYARD 1 small one. The building itself is not gone, it happens while loading, which may take a little longer.
+
+**Work of the card.** Every point of the picture was worked out about twice, the far wall first and the near one over it. Walls and ground now give their depth first (`gfx/first.js`, not on phones):
+
+| times each point is worked out | before | after |
+|---|---|---|
+| BOXYARD | 2.08 | 1.28 |
+| ÉTOILE | 1.89 | 1.27 |
+| FALLEN SKY | 1.85 | 1.21 |
+| TEMPEST | 1.93 | 1.16 |
+
+This counts solid surfaces. The picture is the same: at most 7 values in 230,400 points differ, by 1 of 255. In the software renderer a whole picture takes 10 – 13 % less at High and 1 – 2 % less at Extreme. **What a real card gains is not known yet.** The Lab has a new test for it, "Graphics card, step by step", which also shows what every step of a picture costs.
+
+**Not fixed:** 173 ms when another weapon is chosen in the Gunsmith. That is the model being built.
 
 ## Start
 
@@ -56,7 +91,7 @@ Processor time of one picture, ms, 16 players, high quality, 900 pictures, `tool
 
 The picture is the same: 0.04 and 0.62 of 255 mean difference where both versions had the same view.
 
-**Amount of work for the graphics card: not changed** (draw calls, triangles, passes). That waits for reports from a real card.
+Amount of work for the graphics card: not changed in v2.56, see v2.57 above.
 
 ## Tests
 
@@ -66,12 +101,14 @@ Still failing, and compared with v2.53, where they fail in the same way: 13 spec
 
 Failing and not compared to the end, because the old version ran out of time here: two in `brawl_hub`, two in `arena_load`, one each in `arena_gfx` and `arena_gfxset`. None of them touches something that was changed, as far as their texts say.
 
-Not tested: a real iPhone, a real graphics card, Safari, Firefox.
+v2.57: inspection, loading, rounds of maps, walls, ruins, Gun Game, NEXUS, tower, phone controls, language and all 13 tests of the Lab pass. `arena_gfx` (2), `arena_water` and `arena_fps` (1 each) fail in v2.56 in the same way.
+
+Not tested: a real iPhone, v2.57 on a real graphics card, Safari, Firefox.
 
 ## Limits and what is next
 
-1. Reports from the Lab on the player's PC decide the next step: processor or graphics card.
-2. If it is the card: fewer passes at high quality, lamps in clusters, parts of soldiers and weapons fused further.
+1. A second report from the same PC: are the long waits gone, and which step of a picture costs most.
+2. Then that step: fewer passes at high quality, lamps in clusters, parts of soldiers and weapons fused further.
 3. If it is the processor: the drawing side, now about 2 of 3.4 ms.
 4. Start: `js/core.js` is 315 KB packed and a quarter of it runs. To split it, Brawl would have to leave it. Large, and risky for balance.
 5. Opening the arena and the 3D Arsenal still blocks for 1 – 2 s on a slow phone while models and shaders are made.
