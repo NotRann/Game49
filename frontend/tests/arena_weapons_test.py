@@ -9,7 +9,7 @@ OPEN="""async([id,s,map,me])=>{if(window.G9)G9.destroy();const b=await(await fet
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg=b.new_context(viewport={'width':640,'height':360},service_workers='block').new_page();er=[];pg.on('pageerror',lambda e:'textContent' in str(e) or er.append(str(e)[:250]));pg.set_default_timeout(200000);pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')")
-    pg.goto(U);pg.wait_for_selector('#pcmHQ.ui')
+    pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}')
     pg.evaluate(OPEN,['lmg|PKM','','yard',''])
     r=pg.evaluate("""()=>{const o={};A9.swap(1);let k=0,low=0;const a0=A9.range.state();o.at=a0.st;const am=A9.range.state().ammo;A9.trigger(true);const g0=A9.me.gun;while(k<600&&A9.range.state().st==='swap'){S9(1);k++}o.t=k/120;o.gun=A9.range.state().id||A9.me.gun;A9.trigger(false);S9(60);A9.swap(0);k=0;while(k<600&&A9.range.state().st==='swap'){S9(1);k++}o.t2=k/120;o.back=A9.me.gun;return o}""")
     ck('changing guns takes a movement down and up, both ways',r['at']=='swap' and .15<r['t']<1.2 and .3<r['t2']<1.6,r);ck('the gun asked for is in the hands',r['back']=='lmg|PKM',r)

@@ -8,7 +8,7 @@ def go(b,w,h,t,init='',args=None,route=None):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,device_scale_factor=2 if t else 1);pg=c.new_page();pg.er=[];pg.rq=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:150]));pg.on('request',lambda r:pg.rq.append(r.url))
     pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-22');"+init)
     if route: pg.route(*route)
-    pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.wait_for_timeout(600);return pg
+    pg.goto(B);pg.wait_for_selector('#pcmHQ.ui',timeout=20000);pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}');pg.wait_for_timeout(600);return pg
 def op(pg): pg.evaluate("document.querySelector('.hq-n[data-k=arsenal]').click();0");pg.wait_for_function("window.PCM&&PCM.arsenal&&PCM.arsenal._state().open&&PCM.arsenal._state().cur",timeout=30000)
 def model(pg): pg.wait_for_function("(g=>g&&g.tris>400&&!document.querySelector('.ars-m.on'))("+GL+")",timeout=30000)
 with sync_playwright() as p:

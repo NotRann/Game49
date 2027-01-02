@@ -28,7 +28,7 @@ ONE_ROUND={'sn|MORS'};READY=.94
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg=b.new_context(viewport={'width':640,'height':360},service_workers='block').new_page();er=[];pg.on('pageerror',lambda e:'textContent' in str(e) or er.append(str(e)[:250]));pg.set_default_timeout(400000);pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')")
-    pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');line=pg.evaluate(OPEN,'sn|AI AWM');G=pg.evaluate(GUNS)
+    pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}');line=pg.evaluate(OPEN,'sn|AI AWM');G=pg.evaluate(GUNS)
     A=['sn|'+k for k in "KG-7 Vulcan|VS Recon|Hawker HX|Strider 300|LW3A1 Frostline|AI AX50 (MWIII)|MORS|Barrett MRAD|AI AX50 (MWII)|FJX Imperium|Remington 700|LW3 - Tundra|Karabiner 31|AI AX50 (MW19)|LR 7.62|Zastava M93|LA-B 330|Victus XMR|JG-90|AI AWM|Sako TRG-42|FN Ballista|VKS Vykhlop|AI AWS|R700 Chassis|Kestrel LR1".split('|')]
     R={}
     for g in A+['sn|Relay L5','sn|HDR','mk|Mauser Kar98k']:

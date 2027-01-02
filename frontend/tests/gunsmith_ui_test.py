@@ -14,7 +14,7 @@ with sync_playwright() as p:
     def go(w=1366,h=768,t=False,opt=None,all=True):
         c=b.new_context(viewport={'width':w,'height':h},has_touch=t,is_mobile=t,service_workers='block');pg=c.new_page();pg.c9=c;pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:400]));pg.on('console',lambda m:('arena' in m.text or 'camo' in m.text) and m.type in('warning','error') and pg.er.append(m.text[:300]));pg.set_default_timeout(60000);pg.add_init_script(INIT+";localStorage.setItem('pcmGsJam','off');if(!localStorage.pcmArena)localStorage.setItem('pcmArena',"+json.dumps(json.dumps({'opt':{'mode':'tdm','map':'yard','p':'ar|Colt M4A1','s':'hg|Glock 17','me':'me|Combat Knife','loQ':0,**(opt or {})}}))+")");pg.goto(U);boot(pg,all);return pg
     def boot(pg,all=True):
-        pg.wait_for_selector('#pcmHQ.ui');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go',state='attached');pg.evaluate(STEP);pg.evaluate(H)
+        pg.wait_for_selector('#pcmHQ.ui');pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}');pg.evaluate("PCM.launcher.launch('arenafps','play')");pg.wait_for_selector('.af-go',state='attached');pg.evaluate(STEP);pg.evaluate(H)
         if all:pg.evaluate("window.DEV={on:true,flags:{rlAll:true}};0")
     def lo(pg):pg.evaluate("document.querySelector('.qz-rail [data-tb9=lo]').click();0");pg.wait_for_selector('.af-lo.on')
     def pic(pg,k):

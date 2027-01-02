@@ -10,7 +10,7 @@ def ck(t,ok,x=''):
     global n,bad;n+=1;bad+=not ok;print('PASS' if ok else 'FAIL',t,str(x)[:900],flush=True)
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    c=b.new_context(viewport={'width':1000,'height':640},service_workers='block');pg=c.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.set_default_timeout(60000);pg.add_init_script(INIT+";localStorage.setItem('pcmGsJam','off')");pg.goto(U+'/index.html');pg.wait_for_selector('#pcmHQ.ui');pg.click('#pcmHQ [data-x=range]');pg.wait_for_function("PCM.range&&PCM.range._G()")
+    c=b.new_context(viewport={'width':1000,'height':640},service_workers='block');pg=c.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.set_default_timeout(60000);pg.add_init_script(INIT+";localStorage.setItem('pcmGsJam','off')");pg.goto(U+'/index.html');pg.wait_for_selector('#pcmHQ.ui');pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}');pg.click('#pcmHQ [data-x=range]');pg.wait_for_function("PCM.range&&PCM.range._G()")
     G=['sg|Remington 870','sg|Stevens DB','sg|IWI Tavor TS12','sg|M1887','mk|Winchester 1886','hg|Python (MW19)','mk|Mosin–Nagant','mk|Mauser Kar98k','sg|Olympia','ln|Milkor MGL','mk|SKS','sn|Remington 700']
     r=pg.evaluate("""([L])=>{window.requestAnimationFrame=()=>0;const D=OPX_DATA,A=PCM.range._G().A,R=A.range,out=[];
       for(const id of L){if(!D.WP.some(w=>w[2]+'|'+w[0]===id)){out.push([id,'missing']);continue}for(const att of id.startsWith('mk|M')||id.startsWith('sn')?[{},{opt:6}]:[{}]){

@@ -13,7 +13,7 @@ with sync_playwright() as p:
     A=None;R={};er=[]
     KS=None;i=0
     while KS is None or i<len(KS):
-        b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_context(viewport={'width':320,'height':180},service_workers='block').new_page();pg.set_default_timeout(600000);pg.on('pageerror',lambda e:'textContent' in str(e) or er.append(str(e)[:200]));pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')");pg.goto(U+'/index.html',wait_until='domcontentloaded');pg.wait_for_selector('#pcmHQ.ui')
+        b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_context(viewport={'width':320,'height':180},service_workers='block').new_page();pg.set_default_timeout(600000);pg.on('pageerror',lambda e:'textContent' in str(e) or er.append(str(e)[:200]));pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')");pg.goto(U+'/index.html',wait_until='domcontentloaded');pg.wait_for_selector('#pcmHQ.ui');pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}')
         ks=pg.evaluate("""async()=>{const b=await(await fetch('frontend/pcm_launcher.js')).text(),v=/arena\\.js\\?v=(\\d+)/.exec(b)[1];window.E9=await import(new URL('arsenal/viewer.min.js?v='+v,document.baseURI).href);document.body.innerHTML='<div id=h style="position:fixed;inset:0"></div>';return E9.ARENA_MAPS.map(m=>m.k||m[0])}""")
         if KS is None:
             KS=ks

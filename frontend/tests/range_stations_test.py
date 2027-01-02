@@ -7,7 +7,7 @@ def ck(t,ok,x=''):
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     def go(w,h,m=False):
-        c=b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m,service_workers='block');pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:300]));pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')");pg.goto(U+'/index.html?v=rs');pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.wait_for_timeout(600);pg.evaluate("document.querySelector('[data-x=range]').click();0");wait(pg);return pg
+        c=b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m,service_workers='block');pg=c.new_page();pg.er=[];pg.on('pageerror',lambda e:pg.er.append(str(e)[:300]));pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')");pg.goto(U+'/index.html?v=rs');pg.wait_for_selector('#pcmHQ.ui',timeout=30000);pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}');pg.wait_for_timeout(600);pg.evaluate("document.querySelector('[data-x=range]').click();0");wait(pg);return pg
     def wait(pg):
         pg.wait_for_function("()=>window.PCM&&PCM.range&&PCM.range._state&&PCM.range._state().G&&document.querySelector('#pcmPG .pg-ms')",timeout=90000);pg.wait_for_timeout(1500)
     A="PCM.range._state().G.A"

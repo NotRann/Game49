@@ -9,7 +9,7 @@ MATCH="""async([id,att])=>{if(window.G9)G9.destroy();const v=/arena\\.js\\?v=(\\
 LOOK="""()=>{const o={L:[]};O9.ads(true);Z9(50);const st=()=>{const p=O9.range.probe();return {m:O9.range.mag(),k:p.k,rear:p.rear,front:p.front,block:p.block&&p.block.m!=='lens'?p.block:null,no:p.noEye}};o.L.push(st());for(let i=1;i<O9.range.steps;i++){O9.power(0);Z9(45);o.L.push(st())}O9.draw();o.gl=G9.R.getContext().getError();O9.ads(false);Z9(40);return o}"""
 body=r'''
     SH=lambda pg,n:PICS and pg.screenshot(path=os.path.join(PICS,n+'.png'))
-    c=b.new_context(viewport={'width':480,'height':270},service_workers='block');pg=c.new_page();er=[];pg.on('pageerror',lambda e:'textContent' in str(e) or er.append(str(e)[:250]));pg.set_default_timeout(200000);pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')");pg.goto(U);pg.wait_for_selector('#pcmHQ.ui')
+    c=b.new_context(viewport={'width':480,'height':270},service_workers='block');pg=c.new_page();er=[];pg.on('pageerror',lambda e:'textContent' in str(e) or er.append(str(e)[:250]));pg.set_default_timeout(200000);pg.add_init_script("localStorage.setItem('pcmHqSeen','2026-12-25');localStorage.setItem('patchSeen','9')");pg.goto(U);pg.wait_for_selector('#pcmHQ.ui');pg.evaluate('async()=>{if(window.PCM&&PCM.late)await PCM.late.ready}')
     pg.evaluate(MATCH,['ar|Colt M4A1',{}]);K=pg.evaluate("()=>Object.entries(E9.ARENA_PARTS.optics.OX).map(([k,o])=>[k,o.cat,o.c,o.eye[3],o.mags||null,!!o.also])")
     def gun(q): return 'ln|RPG-7' if q[1]=='lau' else 'ar|Colt M4A1' if 'ar' in q[2] else 'sn|AI AWM' if 'sn' in q[2] else 'mk|SIG Sauer 716'
     bad9=[]
