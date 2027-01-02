@@ -30,7 +30,7 @@ export const MECH = {
   'ar|Meridian C7': { tf: 1.06 }, 'ar|Halcyon T3': { kit: { s: { fan: [3, 'h'] } }, tf: .98 }, 'br|Bastion R9': { kit: { s: { pierce: [.7] } }, tf: 1.02 }, 'smg|Tandem-3 Wasp': { kit: { s: { fan: [2, 'v'] } }, tf: 1 },
   'smg|Kite Fold': { hyb: { mode: 'short', as: 'auto', use: 1, rpm: 980, steps: [[8, 25, 1], [15, 18, 1], [1e9, 11, 1]], hd: [.74, .7, 1.25] }, change: .7, tf: 1.02 },
   'hg|Tern 9': { tf: 1 }, 'lmg|Harrow 120': { tf: 1.04 },
-  'sg|Gatehouse 8': { hyb: { mode: 'choke', as: 'semi', use: 1, pel: 8, pat: .02, rpm: 105, steps: [[10, 20, 1], [20, 14, 1], [32, 7, 1], [1e9, 3, 1]], hd: [1.12, 1.3, 1.1] }, change: .5, tf: 1 },
+  'sg|Gatehouse 8': { hyb: { mode: 'choke', as: 'semi', use: 1, pel: 8, pat: .02, rpm: 105, steps: [[10, 20, 1], [20, 14, 1], [32, 7, 1], [1e9, 3, 1]], hd: [1.12, 1.3, 1.1] }, change: .62, tf: 1 },
   'ar|Corona E9': { kit: { s: { arc: [3.2, .45] } }, heat: [.05, .5, 1.6], col: 0x8fd0ff, tf: 1.03 }, 'smg|Ember K2': { kit: { s: { stick: [.55, 1.5, 16] } }, heat: [.052, .55, 1.5], col: 0xff8a4a, tf: 1.1 },
   'lmg|Solstice E40': { heat: [.021, .36, 2.3], col: 0xffb45a, tf: 1.02 }, 'mk|Lumen P5': { kit: { s: { pierce: [.75] } }, col: 0xa8e4ff, tf: 1.04 }, 'sg|Flashover E3': { kit: { s: { fan: [8, 'h'] } }, heat: [.2, .34, 1.8], col: 0xffa860 },
   'hg|Pilot Light E1': { chg: .34, col: 0xff9a4a, steps: [[14, 78, 1.2], [26, 64, 1.2], [1e9, 50, 1]] }, 'sn|Parallax E12': { kit: { echo: [.38, .6] }, col: 0xc9a0ff, tf: 1 },

@@ -903,7 +903,7 @@ Chosen from what the audit ([ARSENAL_AUDIT.md](ARSENAL_AUDIT.md)) found missing:
 
 - **Looks**: thick barrel with rings and a square brake
 - **Role and why**: one shot, the hardest one
-- **Handling**: 24 rounds a minute, 1 in the gun, reach 98 m, reload 2.6 s, fires semi
+- **Handling**: 30 rounds a minute, 1 in the gun, reach 98 m, reload 2.6 s, fires semi
 - **Movement**: breaks open, one large shell
 - **Parts that fit** (number of choices): optic 15
 

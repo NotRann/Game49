@@ -3,7 +3,7 @@
 Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds a minute, magazine, reach, reload of the catalogue. Model: own = drawn for this weapon, insp = fictional name drawn after a real design, orig = own design.
 
 
-## Assault rifle (94)
+## Assault rifle (108)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -101,8 +101,22 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | Phantom-6 Echo | `ar\|Phantom-6 Echo` | NEXUS | 27 / 700 / 30 / 28 / 2.2 | mag 30 | orig | 3002 |  |
 | Sable-4 Wraith | `ar\|Sable-4 Wraith` | NEXUS | 30 / 900 / 36 / 35 / 2.2 | mag 36 | orig | 3162 |  |
 | M1 Carbine | `ar\|M1 Carbine` | WWII | 33 / 400 / 15 / 30 / 1.8 | mag 15 | own | 2738 | .30 Carbine |
+| Fedorov Avtomat | `ar\|Fedorov Avtomat` | WWII | 34 / 520 / 25 / 33 / 2.5 | mag 25 | own | 3750 | 6.5×50 mm SR Arisaka |
+| StG 45(M) | `ar\|StG 45(M)` | WWII | 33 / 470 / 30 / 34 / 2.3 | mag 30 | own | 3914 | 7.92×33 mm Kurz |
+| QBZ-191 | `ar\|QBZ-191` | Modern | 28 / 750 / 30 / 34 / 2.1 | mag 30 | own | 5146 | Norinco, China, 5.8x42 |
+| Howa Type 20 | `ar\|Howa Type 20` | Modern | 29 / 690 / 30 / 33 / 2.2 | mag 30 | own | 6874 | Howa, Japan, 5.56x45 |
+| SAR 21 | `ar\|SAR 21` | Modern | 28 / 620 / 30 / 37 / 2.4 | mag 30 | own | 2386 | ST Kinetics, Singapore, 5.56x45 |
+| Beretta ARX160 | `ar\|Beretta ARX160` | Modern | 27 / 720 / 30 / 31 / 1.9 | mag 30 | own | 5418 | Beretta, Italy, 5.56x45 |
+| Sa vz. 58 | `ar\|Sa vz. 58` | Modern | 33 / 800 / 30 / 30 / 2.2 | mag 30 | own | 3486 | Česká zbrojovka, Czechoslovakia, 7.62x39 |
+| FN FNC | `ar\|FN FNC` | Modern | 28 / 660 / 30 / 34 / 2.2 | mag 30 | own | 4272 | FN Herstal, Belgium, 5.56x45 |
+| Kel-Tec RDB | `ar\|Kel-Tec RDB` | Modern | 30 / 600 / 20 / 32 / 2 | mag 20 | own | 5204 | Kel-Tec, United States, 5.56x45 |
+| APS Underwater | `ar\|APS Underwater` | Modern | 27 / 560 / 26 / 17 / 2.9 | mag 26 | own | 3078 | TsNIITochMash, Soviet Union, 5.66x39 darts |
+| Meridian C7 | `ar\|Meridian C7` | NEXUS | 27 / 690 / 34 / 33 / 2.9 | mag 34 | orig | 3054 |  |
+| Halcyon T3 | `ar\|Halcyon T3` | NEXUS | 30 / 300 / 24 / 30 / 2.4 | mag 24 | orig | 3250 |  |
+| Corona E9 | `ar\|Corona E9` | NEXUS | 26 / 640 / 30 / 29 / 2.6 | mag 30 | orig | 3550 |  |
+| Hourglass Q5 | `ar\|Hourglass Q5` | NEXUS | 28 / 700 / 22 / 31 / 2.7 | mag 22 | orig | 3582 |  |
 
-## Battle rifle (21)
+## Battle rifle (31)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -127,8 +141,18 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | SVT-40 | `br\|SVT-40` | WWII | 43 / 320 / 10 / 46 / 2.2 | mag 10 | own | 3906 | 7.62×54 mm R |
 | VG 1-5 | `br\|VG 1-5` | WWII | 36 / 360 / 30 / 34 / 2.2 | mag 30 | own | 2610 | 7.92×33 mm Kurz |
 | AVS-36 | `br\|AVS-36` | WWII | 42 / 330 / 15 / 46 / 2.4 | mag 15 | own | 3402 | 7.62×54 mm R |
+| Gewehr 41(W) | `br\|Gewehr 41(W)` | WWII | 43 / 280 / 10 / 48 / 3.1 | internal 10 | own | 2434 | 7.92×57 mm Mauser |
+| Ag m/42 Ljungman | `br\|Ag m/42 Ljungman` | WWII | 40 / 340 / 10 / 50 / 3 | internal 10 | own | 2574 | 6.5×55 mm |
+| M1941 Johnson Rifle | `br\|M1941 Johnson Rifle` | WWII | 43 / 330 / 10 / 47 / 2.9 | internal 10 | own | 2806 | .30-06 Springfield |
+| ZH-29 | `br\|ZH-29` | WWII | 44 / 300 / 10 / 48 / 2.3 | mag 10 | own | 4074 | 7.92×57 mm Mauser |
+| Stgw 57 | `br\|Stgw 57` | Modern | 41 / 480 / 24 / 46 / 2.9 | mag 24 | own | 5986 | SIG, Switzerland, 7.5x55 |
+| ArmaLite AR-10 | `br\|ArmaLite AR-10` | Modern | 40 / 620 / 20 / 42 / 2.2 | mag 20 | own | 3002 | ArmaLite / Artillerie-Inrichtingen, United States / Netherlands, 7.62x51 |
+| Beretta BM59 | `br\|Beretta BM59` | Modern | 43 / 540 / 20 / 43 / 2.5 | mag 20 | own | 3484 | Beretta, Italy, 7.62x51 |
+| MAS-49/56 | `br\|MAS-49/56` | Modern | 46 / 360 / 10 / 45 / 2 | mag 10 | own | 3450 | MAS, France, 7.5x54 |
+| Bastion R9 | `br\|Bastion R9` | NEXUS | 41 / 500 / 20 / 40 / 3 | mag 20 | orig | 3436 |  |
+| Triptych B3 | `br\|Triptych B3` | NEXUS | 37 / 860 / 24 / 40 / 2.6 | mag 24 | orig | 3222 |  |
 
-## Submachine gun (79)
+## Submachine gun (95)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -211,8 +235,24 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | MP 28 | `smg\|MP 28` | WWII | 29 / 550 / 32 / 19 / 2.2 | mag 32 | own | 3658 | 9×19 mm Parabellum |
 | Lanchester Mk I | `smg\|Lanchester Mk I` | WWII | 30 / 600 / 50 / 19 / 2.6 | mag 50 | own | 3762 | 9×19 mm Parabellum |
 | PPD-40 | `smg\|PPD-40` | WWII | 27 / 800 / 71 / 18 / 2.9 | mag 71 | own | 4850 | 7.62×25 mm Tokarev |
+| MAS-38 | `smg\|MAS-38` | WWII | 23 / 620 / 32 / 16 / 2 | mag 32 | own | 2878 | 7.65×20 mm Longue |
+| MP 35 | `smg\|MP 35` | WWII | 29 / 550 / 32 / 20 / 2.2 | mag 32 | own | 3038 | 9×19 mm Parabellum |
+| ZK-383 | `smg\|ZK-383` | WWII | 28 / 700 / 30 / 21 / 2.4 | mag 30 | own | 4182 | 9×19 mm Parabellum |
+| Reising M50 | `smg\|Reising M50` | WWII | 32 / 550 / 20 / 19 / 2 | mag 20 | own | 3390 | .45 ACP |
+| UD M42 | `smg\|UD M42` | WWII | 28 / 850 / 20 / 18 / 1.8 | mag 20 | own | 1906 | 9×19 mm Parabellum |
+| Sterling L2A3 | `smg\|Sterling L2A3` | Modern | 26 / 550 / 34 / 18 / 2.2 | mag 34 | own | 4202 | Sterling Armaments, United Kingdom, 9x19 |
+| MAT-49 | `smg\|MAT-49` | Modern | 27 / 600 / 32 / 17 / 2.1 | mag 32 | own | 4850 | MAT, France, 9x19 |
+| Spectre M4 | `smg\|Spectre M4` | Modern | 23 / 860 / 50 / 16 / 2.4 | mag 50 | own | 3102 | SITES, Italy, 9x19 |
+| Calico M960 | `smg\|Calico M960` | Modern | 21 / 750 / 50 / 18 / 3 | mag 50 | own | 3526 | Calico, United States, 9x19 |
+| Jatimatic | `smg\|Jatimatic` | Modern | 24 / 620 / 40 / 17 / 1.9 | mag 40 | own | 3082 | Tampereen Asepaja, Finland, 9x19 |
+| CBJ-MS | `smg\|CBJ-MS` | Modern | 22 / 700 / 30 / 19 / 1.6 | mag 30 | own | 4758 | CBJ Tech, Sweden, 6.5x25 |
+| Star Z-84 | `smg\|Star Z-84` | Modern | 25 / 600 / 30 / 16 / 2 | mag 30 | own | 3690 | Star Bonifacio Echeverría, Spain, 9x19 |
+| Tandem-3 Wasp | `smg\|Tandem-3 Wasp` | NEXUS | 24 / 620 / 30 / 15 / 2.3 | mag 30 | orig | 3138 |  |
+| Kite Fold | `smg\|Kite Fold` | NEXUS | 23 / 780 / 26 / 15 / 1.9 | mag 26 | orig | 3370 |  |
+| Ember K2 | `smg\|Ember K2` | NEXUS | 22 / 560 / 26 / 14 / 2.3 | mag 26 | orig | 3122 |  |
+| Switchboard Z8 | `smg\|Switchboard Z8` | NEXUS | 21 / 720 / 32 / 15 / 2.2 | mag 32 | orig | 4248 |  |
 
-## Machine gun (61)
+## Machine gun (74)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -277,8 +317,21 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | M1941 Johnson | `lmg\|M1941 Johnson` | WWII | 35 / 600 / 20 / 42 / 2.3 | mag 20 | own | 2886 | .30-06 Springfield |
 | Type 99 LMG | `lmg\|Type 99 LMG` | WWII | 34 / 700 / 30 / 42 / 2.7 | mag 30 | own | 4192 | 7.7×58 mm Arisaka |
 | M1919A6 | `lmg\|M1919A6` | WWII | 35 / 500 / 100 / 44 / 5.2 | belt 100 | own | 8698 | .30-06 Springfield |
+| FM 24/29 | `lmg\|FM 24/29` | WWII | 34 / 480 / 25 / 42 / 2.5 | mag 25 | own | 3082 | 7.5×54 mm French |
+| Breda 30 | `lmg\|Breda 30` | WWII | 33 / 480 / 20 / 40 / 3.4 | internal 20 | own | 3518 | 6.5×52 mm Carcano |
+| Type 11 | `lmg\|Type 11` | WWII | 31 / 500 / 30 / 41 / 4.6 | internal 30 | own | 3166 | 6.5×50 mm SR Arisaka |
+| AN/M2 Stinger | `lmg\|AN/M2 Stinger` | WWII | 33 / 1200 / 100 / 40 / 5 | belt 100 | own | 8292 | .30-06 Springfield |
+| Madsen | `lmg\|Madsen` | WWII | 33 / 450 / 30 / 43 / 2.6 | mag 30 | own | 4102 | 8×58 mm R / 7.92×57 mm |
+| Browning M1917A1 | `lmg\|Browning M1917A1` | WWII | 35 / 560 / 250 / 46 / 6.4 | belt 250 | own | 7250 | .30-06 Springfield |
+| Ultimax 100 | `lmg\|Ultimax 100` | Modern | 27 / 560 / 100 / 38 / 3.3 | mag 100 | own | 5434 | ST Kinetics, Singapore, 5.56x45 |
+| Vektor SS-77 | `lmg\|Vektor SS-77` | Modern | 34 / 800 / 100 / 42 / 4.8 | belt 100 | own | 8414 | Lyttelton / Denel, South Africa, 7.62x51 |
+| FN MAG | `lmg\|FN MAG` | Modern | 36 / 700 / 100 / 46 / 5.4 | belt 100 | own | 7920 | FN Herstal, Belgium, 7.62x51 |
+| XM214 Microgun | `lmg\|XM214 Microgun` | Modern | 26 / 1500 / 300 / 36 / 6.6 | belt 300 | own | 7372 | General Electric, United States, 5.56x45 |
+| Harrow 120 | `lmg\|Harrow 120` | NEXUS | 24 / 1180 / 120 / 34 / 5.6 | mag 120 | orig | 4032 |  |
+| Solstice E40 | `lmg\|Solstice E40` | NEXUS | 29 / 700 / 80 / 38 / 4.6 | mag 80 | orig | 4286 |  |
+| Breakwater S6 | `lmg\|Breakwater S6` | NEXUS | 33 / 620 / 100 / 42 / 5.4 | belt 100 | orig | 3560 |  |
 
-## Marksman rifle (61)
+## Marksman rifle (71)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -343,8 +396,18 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | M1917 Enfield | `mk\|M1917 Enfield` | WWII | 62 / 49 / 6 / 58 / 2.8 | internal 6 | own | 2384 | .30-06 Springfield |
 | Lebel M1886 | `mk\|Lebel M1886` | WWII | 60 / 44 / 8 / 54 / 3.2 | tube 8 | own | 2124 | 8×50 mm R Lebel |
 | De Lisle Carbine | `mk\|De Lisle Carbine` | WWII | 52 / 58 / 7 / 34 / 2.3 | mag 7 | own | 3624 | .45 ACP |
+| Krag–Jørgensen M1894 | `mk\|Krag–Jørgensen M1894` | WWII | 56 / 52 / 5 / 58 / 3 | internal 5 | own | 2308 | 6.5×55 mm |
+| Berthier M1916 | `mk\|Berthier M1916` | WWII | 58 / 54 / 5 / 44 / 2.3 | internal 5 | own | 2364 | 8×50 mm R Lebel |
+| Ross Mk III | `mk\|Ross Mk III` | WWII | 62 / 66 / 5 / 62 / 2.7 | internal 5 | own | 2684 | .303 British |
+| HK PSG-1 | `mk\|HK PSG-1` | Modern | 58 / 290 / 10 / 62 / 2.5 | mag 10 | own | 4118 | Heckler & Koch, Germany, 7.62x51 |
+| SVCh Chukavin | `mk\|SVCh Chukavin` | Modern | 54 / 380 / 10 / 58 / 2.3 | mag 10 | own | 5570 | Kalashnikov Concern, Russia, 7.62x54R |
+| Zastava M76 | `mk\|Zastava M76` | Modern | 57 / 310 / 10 / 60 / 2.6 | mag 10 | own | 3994 | Zastava, Yugoslavia, 7.92x57 |
+| Lumen P5 | `mk\|Lumen P5` | NEXUS | 52 / 300 / 12 / 62 / 2.5 | mag 12 | orig | 3822 |  |
+| Cadence R3 | `mk\|Cadence R3` | NEXUS | 50 / 340 / 15 / 56 / 2.4 | mag 15 | orig | 3638 |  |
+| Plumbline G6 | `mk\|Plumbline G6` | NEXUS | 54 / 260 / 12 / 60 / 2.7 | mag 12 | orig | 3034 |  |
+| Whisker N4 | `mk\|Whisker N4` | NEXUS | 46 / 320 / 14 / 46 / 2.3 | mag 14 | orig | 4122 |  |
 
-## Sniper rifle (46)
+## Sniper rifle (56)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -394,8 +457,18 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | Relay L5 | `sn\|Relay L5` | PCM design | 88 / 230 / 10 / 72 / 3.1 | mag 10 | orig | 4934 |  |
 | Vantage-88 Longsight | `sn\|Vantage-88 Longsight` | NEXUS | 98 / 46 / 5 / 98 / 3.2 | mag 5 | orig | 5906 |  |
 | Omega-9 Singularity | `sn\|Omega-9 Singularity` | NEXUS | 92 / 55 / 4 / 92 / 3.6 | mag 4 | orig | 3954 |  |
+| PTRD-41 | `sn\|PTRD-41` | WWII | 150 / 30 / 1 / 110 / 3 | single 1 | own | 3006 | 14.5×114 mm |
+| Boys Mk I | `sn\|Boys Mk I` | WWII | 125 / 38 / 5 / 90 / 3.4 | mag 5 | own | 2898 | .55 Boys |
+| FR F2 | `sn\|FR F2` | Modern | 96 / 48 / 10 / 92 / 2.9 | mag 10 | own | 4454 | MAS / Nexter, France, 7.62x51 |
+| OSV-96 | `sn\|OSV-96` | Modern | 118 / 65 / 5 / 92 / 3.6 | mag 5 | own | 4738 | KBP, Russia, 12.7x108 |
+| Steyr SSG 69 | `sn\|Steyr SSG 69` | Modern | 92 / 52 / 5 / 90 / 2.5 | mag 5 | own | 3624 | Steyr, Austria, 7.62x51 |
+| Blaser R93 Tactical | `sn\|Blaser R93 Tactical` | Modern | 95 / 62 / 5 / 93 / 2.6 | mag 5 | own | 4396 | Blaser, Germany, .300 Win Mag |
+| Parallax E12 | `sn\|Parallax E12` | NEXUS | 90 / 58 / 6 / 94 / 3.3 | mag 6 | orig | 3980 |  |
+| Stillwater K1 | `sn\|Stillwater K1` | NEXUS | 94 / 48 / 6 / 96 / 2.9 | mag 6 | orig | 3474 |  |
+| Drydock 30 | `sn\|Drydock 30` | NEXUS | 130 / 30 / 1 / 98 / 2.6 | break 1 | orig | 3322 |  |
+| Pendulum X2 | `sn\|Pendulum X2` | NEXUS | 92 / 54 / 5 / 92 / 3.4 | mag 5 | orig | 4366 |  |
 
-## Shotgun (43)
+## Shotgun (51)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -442,8 +515,16 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | Winchester M1897 | `sg\|Winchester M1897` | WWII | 120 / 80 / 5 / 12 / 3.4 | tube 5 | own | 2886 | 12 gauge 2¾" |
 | Winchester M12 | `sg\|Winchester M12` | WWII | 116 / 86 / 6 / 13 / 3.4 | tube 6 | own | 2002 | 12 gauge 2¾" |
 | Browning Auto-5 | `sg\|Browning Auto-5` | WWII | 98 / 220 / 5 / 12 / 3.4 | tube 5 | own | 2514 | 12 gauge 2¾" |
+| M30 Drilling | `sg\|M30 Drilling` | WWII | 150 / 150 / 2 / 13 / 2.6 | break 2 | own | 1686 | 12 gauge 2¾" / 9.3×74 mm R |
+| MAG-7 | `sg\|MAG-7` | Modern | 126 / 100 / 5 / 8 / 2.2 | mag 5 | own | 2382 |  |
+| Pancor Jackhammer | `sg\|Pancor Jackhammer` | Modern | 118 / 210 / 10 / 9 / 3.4 | mag 10 | own | 2660 |  |
+| RMB-93 | `sg\|RMB-93` | Modern | 134 / 118 / 6 / 9 / 3 | tube 6 | own | 2114 |  |
+| SPAS-15 | `sg\|SPAS-15` | Modern | 128 / 165 / 6 / 10 / 2.3 | mag 6 | own | 3058 |  |
+| Gatehouse 8 | `sg\|Gatehouse 8` | NEXUS | 104 / 150 / 8 / 11 / 3.2 | mag 8 | orig | 3886 |  |
+| Flashover E3 | `sg\|Flashover E3` | NEXUS | 98 / 140 / 7 / 9 / 2.6 | mag 7 | orig | 2998 |  |
+| Nautilus 10 | `sg\|Nautilus 10` | NEXUS | 88 / 230 / 10 / 10 / 2.7 | mag 10 | orig | 11634 |  |
 
-## Pistol, revolver (52)
+## Pistol, revolver (65)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -499,8 +580,21 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | Nagant M1895 | `hg\|Nagant M1895` | WWII | 44 / 180 / 7 / 14 / 3.4 | cyl 7 | own | 2648 | 7.62×38 mm R |
 | Mauser M712 | `hg\|Mauser C96` | WWII | 32 / 390 / 10 / 17 / 1.9 | mag 10 | own | 1192 | 7.63×25 mm Mauser |
 | Enfield No.2 | `hg\|Enfield No.2` | WWII | 42 / 220 / 6 / 14 / 2.8 | cyl 6 | own | 2288 | .38/200 |
+| Welrod Mk II | `hg\|Welrod Mk II` | WWII | 46 / 48 / 8 / 16 / 1.9 | mag 8 | own | 2524 | .32 ACP |
+| FP-45 Liberator | `hg\|FP-45 Liberator` | WWII | 92 / 60 / 1 / 8 / 2.4 | single 1 | own | 1248 | .45 ACP |
+| Vis wz. 35 | `hg\|Vis wz. 35` | WWII | 33 / 400 / 8 / 16 / 1.6 | mag 8 | own | 3022 | 9×19 mm Parabellum |
+| Type 94 | `hg\|Type 94` | WWII | 27 / 400 / 6 / 13 / 1.5 | mag 6 | own | 1816 | 8×22 mm Nambu |
+| S&W M1917 | `hg\|S&W M1917` | WWII | 50 / 200 / 6 / 15 / 2.5 | cyl 6 | own | 2440 | .45 ACP |
+| HK P7M13 | `hg\|HK P7M13` | Modern | 30 / 430 / 13 / 16 / 1.5 | mag 13 | own | 2594 |  |
+| Stechkin APS | `hg\|Stechkin APS` | Modern | 26 / 720 / 20 / 16 / 1.8 | mag 20 | own | 2204 | Molot, Soviet Union, 9x18 |
+| Laugo Alien | `hg\|Laugo Alien` | Modern | 30 / 460 / 17 / 17 / 1.5 | mag 17 | own | 2442 | Laugo Arms, Czechia, 9x19 |
+| PSS Silent | `hg\|PSS Silent` | Modern | 36 / 300 / 6 / 14 / 1.6 | mag 6 | own | 1384 | TsNIITochMash, Soviet Union, 7.62x41 SP-4 |
+| Tern 9 | `hg\|Tern 9` | NEXUS | 20 / 1120 / 22 / 12 / 1.6 | mag 22 | orig | 2334 |  |
+| Pilot Light E1 | `hg\|Pilot Light E1` | NEXUS | 46 / 130 / 6 / 22 / 1.9 | mag 6 | orig | 2438 |  |
+| Hairpin D2 | `hg\|Hairpin D2` | NEXUS | 29 / 360 / 12 / 16 / 1.6 | mag 12 | orig | 3348 |  |
+| Anchor R1 | `hg\|Anchor R1` | NEXUS | 32 / 240 / 8 / 15 / 1.9 | mag 8 | orig | 2554 |  |
 
-## Launcher (16)
+## Launcher (22)
 
 | Shown as | Id | Era | Numbers | Feed | Model | Triangles | Identity |
 |---|---|---|---|---|---|---|---|
@@ -520,6 +614,12 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Numbers: damage, rounds 
 | Switchyard G3 | `ln\|Switchyard G3` | PCM design | 150 / 90 / 3 / 60 / 3.6 | mag 3 | orig | 4224 |  |
 | Swarm M6 | `ln\|Swarm M6` | PCM design | 45 / 300 / 12 / 70 / 3.4 | mag 12 | orig | 5466 |  |
 | Undertow G1 | `ln\|Undertow G1` | PCM design | 60 / 60 / 2 / 45 / 3.4 | mag 2 | orig | 3750 |  |
+| M1A1 Bazooka | `ln\|M1A1 Bazooka` | WWII | 190 / 25 / 1 / 80 / 3.6 | single 1 | own | 7408 | จรวด 60 มม. M6A3 |
+| PIAT Mk I | `ln\|PIAT Mk I` | WWII | 185 / 25 / 1 / 55 / 4.2 | single 1 | own | 2330 | ลูกระเบิดเจาะเกราะ 83 มม. |
+| GM-94 | `ln\|GM-94` | Modern | 150 / 70 / 4 / 60 / 4 | tube 4 | own | 2118 |  |
+| Carl Gustaf M4 | `ln\|Carl Gustaf M4` | Modern | 230 / 20 / 1 / 125 / 4.6 | single 1 | own | 4542 |  |
+| Lamplighter G2 | `ln\|Lamplighter G2` | NEXUS | 90 / 70 / 3 / 40 / 4.2 | mag 3 | orig | 3082 |  |
+| Stepstone M4 | `ln\|Stepstone M4` | NEXUS | 60 / 110 / 12 / 45 / 3.8 | mag 12 | orig | 3230 |  |
 
 ## Close combat (43)
 

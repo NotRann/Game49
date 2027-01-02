@@ -6,7 +6,8 @@ Made by `python3 arsenal/tools/arsenal_audit.py --doc`. Every entry was built as
 |---|---|
 | Entries before | 543 |
 | Genuine duplicates | 27 |
-| Entries now | 516 |
+| Entries after the merge | 516 |
+| With the hundred new weapons ([ARSENAL_EXPANSION_100.md](ARSENAL_EXPANSION_100.md)) | 616 |
 | Entries with the same id | 0 |
 | Entries without a model, magazine or feed | 0 |
 

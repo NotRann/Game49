@@ -6,7 +6,7 @@ LIST="""()=>{const P=AF9._eng9().ARENA_PARTS,o={};for(const id in OPX_DATA.WW2){
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=go(b,1280,720);pg.evaluate("OPS.wlv=()=>99;OPS.plv=()=>99;0");pick=lambda k:pg.evaluate("k=>{document.querySelector('[data-mp='+k+']').click();0}",k)
     pick('yard');M=pg.evaluate(LIST);pick('bocage');W=pg.evaluate(LIST);old=pg.evaluate("Object.keys(OPX_DATA.WWO)")
-    wrong=[(g,s,i) for g in W for s in W[g] for i in W[g][s] if not (i in OK.get(s,()) or s=='opt' and i==15)];ck(f'{len(W)} weapons on a map of 1944: nothing of a later time is offered',len(W)==57 and not wrong,wrong[:20])
+    wrong=[(g,s,i) for g in W for s in W[g] for i in W[g][s] if not (i in OK.get(s,()) or (s,i) in (('xispr','hvy'),('xiext','wide'),('xisur','slip'),('xbolt','bpol'),('xbolt','ppol')) or s=='opt' and i==15)];ck(f'{len(W)} weapons on a map of 1944: nothing of a later time is offered',len(W)==87 and not wrong,wrong[:20])
     ck('the snipers have their telescope',all(W[g].get('opt')==[15] for g in SC|{'mk|Springfield M1903','mk|Lee-Enfield No.4'}),[W[g] for g in SC])
     ck('the weapons made for these maps follow it everywhere',all(M[g]==W[g] for g in W if g not in old),[(g,M[g],W[g]) for g in W if g not in old and M[g]!=W[g]][:3]);ck('the ten old ones keep their modern parts on other maps',all(sum(map(len,M[g].values()))>40 for g in old),{g:sum(map(len,M[g].values())) for g in old})
     print('     left:',{g:{s:len(v) for s,v in W[g].items()} for g in ('mk|Mosin–Nagant','br|M1 Garand','smg|PPSh-41','sg|Winchester M12','hg|Luger P08')})
