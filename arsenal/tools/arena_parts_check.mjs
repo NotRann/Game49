@@ -2,7 +2,7 @@
    A build is scored in five situations with the same formulas the match uses (handling, recoil, damage steps). This is a model, not play: it compares builds of one gun with each other. */
 import { readFileSync, writeFileSync } from 'fs';
 globalThis.window = globalThis; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
+const R = process.argv[2]; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js']) (0, eval)(readFileSync(R + '/' + f, 'utf8')); const D = window.OPX_DATA;
 const P = await import('../src/arena/parts.js'), { handling } = await import('../src/arena/gunplay.js'), { recoilOf, step } = await import('../src/arena/recoil.js'), S = await import('../src/arena/sim.js'), { ROUNDS } = await import('../src/arena/gear.js'), { CAT } = await import('../src/catalog.js'), { why: WHY9 } = await import('../src/rules.js'), { rhythm } = await import('../src/arena/balance.js');
 let n = 0, bad = 0; const ck = (t, ok, x) => { n++; if (!ok) bad++; console.log(ok ? 'PASS' : 'FAIL', t, x === undefined ? '' : JSON.stringify(x).slice(0, 1500)); };
 const W = D.WP.filter((w) => !(D.CV || {})[w[2] + '|' + w[0]]), id = (w) => w[2] + '|' + w[0], feed = (w) => (AMMO.row(id(w)) || {}).feed || '', spec = (w) => { const c = CAT[id(w)]; return c ? c.f() : null; };

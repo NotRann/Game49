@@ -3,7 +3,7 @@
    Things the game does not have (bullet speed, flinch, sprint to fire) are left out. Nothing is saved.
    x: { root, D, M: GSM, E, eng(): Promise of the viewer module, id(), att(): parts shown now, base(): parts in use, sfx, V } */
 export function createDetails(x) {
-  const { root, D, M, E } = x, AM = window.AMMO, W = (id) => D.WP.find((w) => w[2] + '|' + w[0] === id), nm = (id) => id.split('|')[1], MQ = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1100px) and (min-height:600px)');
+  const { root, D, M, E } = x, AM = window.AMMO, W = (id) => D.WP.find((w) => w[2] + '|' + w[0] === id), nm = (id) => D.nmOf(id), MQ = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1100px) and (min-height:600px)');
   let eng = null, RT = null, on = false, dist = 10, cmp = '', job = 0, last = '', drag = false; const med = new Map();
   const can = (id) => { const w = W(id); return !!w && !['me', 'ln', 'eq'].includes(w[2]); }, isL = (id) => id.startsWith('ln|') && !!W(id);
   /* reload in seconds: [keeps the magazine, throws it away, empty]. ap: the parts are not the ones it was measured with */

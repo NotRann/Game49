@@ -6,7 +6,7 @@ H=os.path.dirname(os.path.abspath(__file__));NM=os.environ.get('NM','/tmp/esb');
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page();pg.on('pageerror',lambda e:print('ERR',str(e)[:200]))
     pg.route('**/zz.html',lambda r:r.fulfill(body='<!doctype html><meta charset=utf-8><body></body>',content_type='text/html'));pg.goto('http://localhost:8798/zz.html')
-    for f in ('opx_data','ammo_data','fiction_data','legacy_data'): pg.add_script_tag(url='/'+f+'.js')
+    for f in ('opx_data','ammo_data','fiction_data','legacy_data','arsenal_merge'): pg.add_script_tag(url='/'+f+'.js')
     pg.add_script_tag(path='/tmp/gun_side.min.js');F=pg.evaluate('window.fits()');ids=list(F) if sys.argv[2]=='ALL' else [k for k in sys.argv[2].split(';') if pg.evaluate('k=>k in window.CATK',k)];near=float(sys.argv[3]) if len(sys.argv)>3 else 16
     print(len(F),'changed');w,h=300,190;N=3;O=Image.new('RGB',(N*(2*w+8),(len(ids)+N-1)//N*(h+16)),'white');d=ImageDraw.Draw(O)
     for i,k in enumerate(ids):

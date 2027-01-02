@@ -15,7 +15,7 @@ with sync_playwright() as p:
     ck('changing guns takes a movement down and up, both ways',r['at']=='swap' and .15<r['t']<1.2 and .3<r['t2']<1.6,r);ck('the gun asked for is in the hands',r['back']=='lmg|PKM',r)
     r=pg.evaluate("""()=>{const o={};S9(60);o.r0=A9.range.trigA();A9.trigger(true);S9(12);o.r1=A9.range.trigA();for(let i=0;i<14&&A9.range.state().ammo>2;i++)S9(60);A9.trigger(false);o.h=A9.range.hotness();S9(60);o.r2=A9.range.trigA();S9(120*40);o.h2=A9.range.hotness();return o}""")
     ck('the trigger goes back with the finger and returns',abs(r['r0'])<.01 and r['r1']<-.18 and abs(r['r2'])<.01,r);ck('long fire warms the barrel, rest cools it',r['h']>.35 and r['h2']<.1*r['h'],r)
-    pg.evaluate(OPEN,['sn|AI AX50 (MWII)','','yard',''])
+    pg.evaluate(OPEN,['sn|AI AX50 (MWIII)','','yard',''])
     r=pg.evaluate("""()=>{const o={};o.hip=A9.power(0);A9.ads(true);S9(200);const R=A9.range;o.m=[R.mag()];for(let i=0;i<4;i++){A9.power(-1);o.m.push(R.mag())}A9.power(0);o.w=R.mag();A9.reticle(.3);A9.draw();A9.reticle(1.6);A9.draw();A9.reticle(1);A9.ads(false);S9(120);o.off=R.mag();return o}""")
     ck('three steps of magnification, the last one stays',r['m'][0]>r['m'][1]>r['m'][2]==r['m'][3]==r['m'][4]>1,r);ck('the next step after the last is the first; nothing from the hip',r['w']==r['m'][0] and not r['hip'] and r['off']==1,r)
     ids=pg.evaluate("OPX_DATA.WP.filter(w=>w[2]==='me').map(w=>'me|'+w[0])");wrong=[]

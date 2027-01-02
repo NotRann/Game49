@@ -2,7 +2,7 @@
    node arsenal/tools/arena_flow_audit.mjs [part of a key, or a,b,c] [--json file] [-v] */
 import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
 const A9 = process.argv.slice(2), only = (A9[0] || '')[0] === '-' ? '' : A9[0] || '', V = A9.includes('-v'), JF = A9.includes('--json') ? A9[A9.indexOf('--json') + 1] : '', SRC = process.env.SRC;
-const R = SRC || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(fs.readFileSync(R + '/' + f, 'utf8'));
+const R = SRC || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js']) (0, eval)(fs.readFileSync(R + '/' + f, 'utf8'));
 const U = (f) => import(pathToFileURL(R + '/arsenal/src/arena/' + f).href), { MAPS } = await U('maps.js'), { Match, TUNE: T } = await U('sim.js'), D = window.OPX_DATA, A = window.AMMO, W = (id) => D.WP.find((w) => w[2] + '|' + w[0] === id), hyp = Math.hypot, r1 = (v) => +v.toFixed(2);
 export const mk = (map) => { let s = 7; return new Match({ map, mode: 'tdm', skill: 'mid', bots: 1, W, ammo: (id, a) => { const r = A.row(id); return r ? { cap: A.cap(id, a), spare: r.spare, hand: r.hand, feed: r.feed } : { cap: 0, spare: 0, hand: 0 }; }, base: (i) => i, guns: { p: 'ar|Colt M4A1', s: 'hg|Glock 17' }, botGuns: ['ar|AK-47'], botSide: 'hg|Glock 17', knife: 'me|Knife', names: [], rnd: () => (s = s * 16807 % 2147483647) / 2147483647 }); };
 const RAD = T.r || .38, TALL = 1.7, S = .5, STEP = .52, JUMP = 1.25, door = (b) => b.pc && b.pc.k === 'door';

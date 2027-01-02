@@ -211,5 +211,6 @@ export const bare = (n) => n.replace(/ \((MW19|MWII|MWIII|BO6|BO7|BOCW)\)$/, '')
 /* who identified less certainly: the shape in the source game leaves room for more than one answer */
 const MID = new Set('SIG MCX (BO7)|CZ BREN 2 DMR|ACR .450|ACR DMR|Beretta ARX200|Beretta PMX|LWRC SMG-45|CMMG MkG|CMMG Four Six|Rheinmetall MG5|FightLite MCR|KAC SR-25 (BO6)|Zastava M93|CheyTac M200|Type 88|OTs-9|OTs-126|KORD-R|JG-90|Type 73|C25|M28 GDMR|HK M38A7|AR-57|IWI Uzi Pro'.split('|'));
 /* w: row of the catalogue. → { maker, country, action, cal, known, sure: 'high' | 'medium' } or null when nothing real is claimed */
-export const identity = (w) => { const o = M.get(w[0]) || M.get(bare(w[0])); return o ? { ...o, sure: MID.has(w[0]) || MID.has(bare(w[0])) || o.maker === '—' ? 'medium' : 'high' } : null; };
+/* the same name in two classes, but not the same weapon */ const BYID = { 'smg|Steyr AUG A3': { maker: 'Steyr', country: 'Austria', action: 'blowback, closed bolt', cal: '9x19', known: 'AUG Para: the 9 mm form, long barrel, straight magazine' }, 'mk|Dragunov': { maker: 'Izhmash', country: 'Soviet Union', action: 'gas, rotating bolt', cal: '7.62x54R', known: 'SVDS: folding stock and short barrel, for the airborne' } };
+export const identity = (w) => { const o = BYID[w[2] + '|' + w[0]] || M.get(w[0]) || M.get(bare(w[0])); return o ? { ...o, sure: MID.has(w[0]) || MID.has(bare(w[0])) || o.maker === '—' ? 'medium' : 'high' } : null; };
 export const count = M.size;

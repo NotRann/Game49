@@ -35,7 +35,7 @@ with sync_playwright() as p:
         pg.evaluate(OPEN,g);R[g]=pg.evaluate(ONE,g)
         if ME:print(json.dumps({k:v for k,v in R[g].items() if k!='path'}),flush=True)
     E={}
-    for g in ['sn|AI AWM','sn|Remington 700','sn|AI AX50 (MW19)']:
+    for g in ['sn|AI AWM','sn|Remington 700','sn|AI AX50 (MWIII)']:
         pg.evaluate(OPEN,g)
         for nm,q in (('early',[g,25,READY,24,0]),('half',[g,25,.5,24,0]),('hip',[g,25,0,24,0]),('walk',[g,25,READY,24,1]),('far',[g,60,READY,24,0])):E[g+' '+nm]=pg.evaluate(QS,q)
         E[g+' part']=pg.evaluate(PART,g);E[g+' swap']=pg.evaluate(SWAP)
@@ -53,7 +53,7 @@ with sync_playwright() as p:
     ck('broken off halfway and taken up again: goes on from where it was, no wait',all(r['again'] and r['againT']<r['up'] for r in B),[(r['id'],r['up'],r['againT']) for r in B])
     ck('the bolt: with a finger that never rests one shot in .85 to 1.25 s, every time the same, with the sight still up',all((len(r['gap'])>0 and .85<min(r['gap']) and max(r['gap'])<1.25 and max(r['gap'])-min(r['gap'])<.04 and min(r['eye'])>.99) or r['id'] in ONE_ROUND for r in B),[(r['id'],r['gap'],r['eye']) for r in B])
     ck('the view climbs and is back before the next shot',all(.02<r['kick']<.06 and 0<r['back']<.85 for r in B),[(r['id'],r['kick'],r['back']) for r in B])
-    for g in ['sn|AI AWM','sn|Remington 700','sn|AI AX50 (MW19)']:
+    for g in ['sn|AI AWM','sn|Remington 700','sn|AI AX50 (MWIII)']:
         q=E[g+' early'];ck(g+': fired the moment the scope stands, at the chest, 25 m: every shot hits and kills',q['hit']==q['kill']==24,q)
         q=E[g+' far'];ck(g+': the same at 60 m',q['hit']==q['kill']==24,q)
         q=E[g+' half'];ck(g+': halfway up it often misses',q['hit']<18,q);q=E[g+' hip'];ck(g+': from the hip at 25 m rarely more than chance',q['hit']<9,q)

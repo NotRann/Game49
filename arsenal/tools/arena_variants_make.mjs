@@ -2,7 +2,7 @@
    FORTIFIED: cover in open ground, a few doors boarded up. A door is boarded only where the room behind it keeps two ways that do not share a narrow place.
    BREACHED: some of the walls that can be shot down are down already, and openings go through plain walls where the way round is long and where nobody can look or walk straight into a start.
    node arsenal/tools/arena_variants_make.mjs [a,b,c]   without names: all, and writes the file */
-import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url'; const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(fs.readFileSync(R + '/' + f, 'utf8'));
+import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url'; const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); globalThis.window = {}; for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js']) (0, eval)(fs.readFileSync(R + '/' + f, 'utf8'));
 const U = (f) => import(pathToFileURL(R + '/arsenal/src/arena/' + f).href), { MAPS, mapOf } = await U('maps.js'), { World, Nav } = await U('sim.js'), { coverBoxes } = await U('variants.js'), hyp = Math.hypot, r2 = (v) => +v.toFixed(2);
 const seedOf = (k) => { let h = 7; for (const c of k) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return () => (h = h * 16807 % 2147483647) / 2147483647; };
 /* paths with some nodes and some boxes in the way */

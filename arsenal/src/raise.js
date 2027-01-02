@@ -1,0 +1,11 @@
+/* raise.js — how a weapon of 1939 to 1945 comes up to the eye. Where it ends is decided by its sights (sights.js), how long it takes by handling and aim.js; this is the way between, and only the picture of it.
+   A bolt rifle swings up with the muzzle first and the stock settles against the cheek. A self-loading rifle comes up level. A submachine gun is pushed forward out of the hip. A machine gun sinks under its weight and is heaved up. A pistol is stretched out with both arms.
+   p: cm to the right, up, forward at the middle of the way · r: nose up, to the left, rolled over (rad) · set: how hard it comes to rest · out: how much of it is left on the way down */
+const FAM = {
+  bolt: { p: [1.2, -2.4, -1.6], r: [.13, .05, -.16], set: .09, out: .6 }, semi: { p: [.5, -1.7, 1], r: [.06, .03, -.07], set: .12, out: .6 }, smg: { p: [-.4, -.8, 3.4], r: [.03, -.04, .08], set: .07, out: .8 },
+  lmg: { p: [.8, -4.6, -2.2], r: [-.11, .06, -.1], set: .26, out: .45 }, sg: { p: [1, -2.6, .8], r: [.1, .06, -.1], set: .15, out: .65 }, hg: { p: [-.6, -1.4, 4.6], r: [.1, 0, .05], set: .05, out: .8 }, rv: { p: [-.3, -2.2, 3.6], r: [.17, .02, .07], set: .08, out: .8 } };
+export const family = (id, s) => { const c = id.split('|')[0]; return s.rev ? 'rv' : c === 'hg' ? 'hg' : c === 'lmg' ? 'lmg' : c === 'sg' ? 'sg' : c === 'smg' ? 'smg' : s.man === 'bolt' ? 'bolt' : 'semi'; };
+/* m: what legacy_data.js knows of it (wt: class of weight 1 to 4). Heavier sinks deeper, lighter tips more; the last part differs from gun to gun and is always the same for the same gun */
+export function raiseOf(id, s, m) { const f = family(id, s), F = FAM[f], wt = (m && m.wt) || 2, k = .74 + .13 * wt, t = 1.24 - .1 * wt; let h = 2166136261; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 16777619); } const q = (n) => ((h >>> (n * 5)) & 31) / 31 - .5;
+  /* magazine on the left side or a round pan on top: the gun leans toward it */ const side = s.mg && s.mg.f && s.mg.y === 0 ? .07 : 0, top = s.mg && s.mg.y > 0 ? -.05 : 0;
+  return { f, p: [F.p[0] * (1 + .5 * q(0)), F.p[1] * k * (1 + .3 * q(1)), F.p[2] * (1 + .4 * q(2))], r: [F.r[0] * t * (1 + .4 * q(3)), F.r[1] * (1 + .5 * q(4)), F.r[2] * t + side + top + .03 * q(5)], set: F.set * k, out: F.out }; }

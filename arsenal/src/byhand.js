@@ -46,6 +46,18 @@ export function revolver(w, o) {
   if (all) ev.push([s(.6), 'dump'], [s(1), 'cloth'], [s(1.58), 'in'], [s(1.665), 'load'], [s(1.7), 'latch']); else { ev.push([s(.46), 'lift'], [s(.62), 'pick'], [s(1), 'cloth']); for (let i = 0; i < n; i++) ev.push([L0 + st * (i + .77), 'one']); f.one = true; f.at = (j) => L0 + st * j; f.tc = L0 + st * n; f.can = () => o.has(); }
   ev.push([sh1, 'shut']); f.keys = ev; void i0; return f;
 }
+/* ---------- a cylinder that stays where it is, loaded through a gate on its right side (Nagant): one case out with the rod, the next round in, one chamber on ---------- */
+export function gate(w, o) {
+  const n = Math.max(1, o.n), S = cl(w.rl / 3.4, .85, 1.2), st0 = .92, D = (.78 + st0 * n + .5) * S, s = (x) => x * S / D, L0 = s(.78), st = s(st0), X = -7.35, r = ringR(w), at = (x) => [x, .1 + r * .34, r * .94 + .1], bag = [w.tr[0] - 3, -25, -9];
+  const O = [-.05, .1, -.05, .3, .34, .5], path = curve([[0, [0, 0, 0, 0, 0, 0]], [s(.34), O], [s(.6), O.map((q, i) => q + [0, -.006, 0, -.03, 0, .02][i])], [1 - s(.42), O], [1, [0, 0, 0, 0, 0, 0]]]), side = [X + 3, -2.6, 1.2], rod = [3.4, -.9, r * .94];
+  const f = (u, A) => {
+    pose(A, path(u)); A.rth = pul(u, 0, s(.08), s(.14), s(.24)); if (u < L0) { A.lh = ['spot', seg(u, s(.06), s(.3)), lerp3(side, rod, seg(u, s(.42), s(.74)))]; A.lp = u < s(.44) ? 'rest' : 'pinch'; A.lq = 'load'; return; }
+    const q = (u - L0) / st, j = Math.min(n - 1, Math.floor(q)), v = q - j; A.spin = j + (q < n ? seg(v, .84, .98) : 1); if (q >= n) { A.lh = ['spot', 1 - seg(u, L0 + st * n + s(.1), 1 - s(.04)), side]; A.lp = 'rest'; return; }
+    /* the rod is pushed back through the chamber, the empty case falls; then the hand fetches a round */ const push = pul(v, .04, .16, .18, .28); if (v < .28) { A.lh = ['spot', 1, [rod[0] - 2.2 * push, rod[1], rod[2]]]; A.lp = 'pinch'; A.lq = 'load'; return; }
+    const g = seg(v, .36, .62) + seg(v, .64, .8), p = way(bag, at(X - 4.6), at(X), g); if (v > .36 && v < .82) A.item = { k: 'round', p, r: [0, 0, -.5 * (1 - cl(g, 0, 1))] }; const h = v < .36 ? lerp3(rod, bag, seg(v, .28, .36)) : v < .82 ? p : lerp3(at(X), rod, seg(v, .84, 1)); A.lh = ['spot', 1, [h[0] - .2, h[1], h[2] + (v < .82 ? .2 : 0)]]; A.lp = 'pinch'; A.lq = 'load';
+  };
+  f.T = D; f.free = 1; f.one = true; f.at = (j) => L0 + st * j; f.tc = L0 + st * n; f.can = () => o.has(); f.keys = [[s(.12), 'latch'], [s(.7), 'pick']]; for (let i = 0; i < n; i++) f.keys.push([L0 + st * (i + .17), 'case1'], [L0 + st * (i + .4), 'cloth'], [L0 + st * (i + .8), 'one'], [L0 + st * (i + .9), 'wind']); f.keys.push([1 - s(.3), 'latch']); return f;
+}
 /* ---------- six-shot grenade launcher: the cylinder swings out to the left, its spring is wound, one grenade at a time ---------- */
 export function launcher6(w, o) {
   const n = o.n, S = cl(w.rl / 3.7, .85, 1.2), step = .74, a0 = 1.5, D = (a0 + step * n + .95) * S, s = (x) => x * S / D, L0 = s(a0), stp = s(step), bag = [w.tr[0] - 4, -30, -14], X = -14.6;

@@ -33,7 +33,7 @@ body='''
     ck('every joke that fits, %d guns, half full and empty: rounds in, end of the reload and ammunition to the hundredth as without it (%d reloads)'%(len(GUNS),sum(tot.values())),not wrg,wrg[:4]);print('    without any:',list(none))
     ck('each of the %d kinds was played'%len(JK),all(tot.get(k) for k in JK),tot)
     ck('every realistic variant that fits: the same to the hundredth (%d reloads)'%sum(rtot.values()),not rw,rw[:4]);ck('each of the %d variants was played'%len(RL),all(rtot.get(k) for k in RL),rtot)
-    ck('magazine against magazine only on guns with a lever in front of the trigger guard',set(irq)>={'ar|AK-47'} and not set(irq)&{'ar|Colt M4A1','sn|Barrett M82','smg|FN P90 (MW19)','hg|Glock 17','mk|KAC SR-25 (BO6)','ar|Steyr AUG A3'},irq)
+    ck('magazine against magazine only on guns with a lever in front of the trigger guard',set(irq)>={'ar|AK-47'} and not set(irq)&{'ar|Colt M4A1','sn|Barrett M82','smg|FN P90 (MWII)','hg|Glock 17','mk|KAC SR-25 (BO6)','ar|Steyr AUG A3'},irq)
     pg=play('ar|Colt M4A1')
     r=pg.evaluate("""()=>{const o=[],R=(k,j,s)=>{R9.reset();for(let i=0;i<12;i++)A9().step(1/120);const nm=R9.tryAntic(j,k,s);let t=0,inn=0;const a=R9.state().ammo;while(R9.state().st==='reload'&&t<9){A9().step(1/120);t+=1/120;if(!inn&&R9.state().ammo>a)inn=+t.toFixed(3)}return [nm,+t.toFixed(3),inn,R9.state().ammo,R9.antic().fx]};R9.antics(CD9);const z=R('check','real');for(const s of ['clean','past','hard','two','slow'])o.push([s,...R('force','joke',s)]);return {z,o}}""")
     ck('the called magazine, all five endings: same time, same rounds, gun back in place',all(x[1] and abs(x[2]-r['z'][1])<.02 and abs(x[3]-r['z'][2])<.02 and x[4]==r['z'][3] and x[5]==0 for x in r['o']),r)
@@ -73,5 +73,5 @@ body='''
     ck('settings: nine, subtle and slips on at first, what is chosen is kept',nq==9 and r==['1',True,2,0],[nq,r]);b.close()
 print(n,'checks',bad,'failed');sys.exit(1 if bad else 0)
 '''
-G=['ar|Colt M4A1','ar|AK-47','ar|Steyr AUG A3','ar|FN FAL','smg|HK MP5A3','smg|FN P90 (MW19)','lmg|FN Minimi / M249','lmg|RPK','sn|Barrett M82','mk|KAC SR-25 (BO6)','sg|Remington 870','sg|Saiga-12','hg|Glock 17','hg|Python (MW19)','ln|RPG-7']
+G=['ar|Colt M4A1','ar|AK-47','ar|Steyr AUG A3','ar|FN FAL','smg|HK MP5A3','smg|FN P90 (MWII)','lmg|FN Minimi / M249','lmg|RPK','sn|Barrett M82','mk|KAC SR-25 (BO6)','sg|Remington 870','sg|Saiga-12','hg|Glock 17','hg|Python (MW19)','ln|RPG-7']
 exec(src+body.replace('GUNLIST',json.dumps(G)))

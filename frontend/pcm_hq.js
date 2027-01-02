@@ -14,10 +14,10 @@ const ensureStarted=()=>{try{const b=document.getElementById('start');if(b&&!doc
 
 /* the Arsenal (3D viewer included) is imported on first use only. A placeholder keeps the launcher informed while the module downloads. */
 function openArsenal(){const ph=document.createElement('div');ph.dataset.pcmEngine='arsenal-load';ph.style.cssText='position:fixed;inset:0;z-index:2147468990;background:#0a0c0f';document.body.appendChild(ph);
- import(new URL('arsenal/arsenal.js?v=178',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
+ import(new URL('arsenal/arsenal.js?v=179',document.baseURI).href).then(m=>{PCM.arsenal=m;return m.open()}).catch(e=>{console.warn('arsenal',e);setTimeout(()=>toast('เปิดคลังอาวุธไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove());
  const wait=()=>{if(document.getElementById('pcmArs'))ph.remove();else if(ph.isConnected)requestAnimationFrame(wait)};wait()}
 /* the firing range, straight from the main menu */
-function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=178',document.baseURI).href;
+function openRange(){const ph=document.createElement('div');ph.dataset.pcmEngine='range-load';ph.style.cssText='position:fixed;inset:0;z-index:2147459990;background:#0a0c0f';document.body.appendChild(ph);const u=new URL('arsenal/proving.js?v=179',document.baseURI).href;
  import(u).catch(()=>import(u+'&r='+Date.now())).then(m=>{PCM.range=m;return m.open()}).catch(e=>{console.warn('range',e);setTimeout(()=>toast('เปิดสนามยิงไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'),700)}).finally(()=>ph.remove())}
 /* CAREER: who he is and what he has done. Loaded when it is first asked for, lies over the main menu */
 function openCareer(){if(late(1))return after(openCareer,1);const go9=G('profLoad');if(!window.PROF&&go9)return go9(openCareer);pushAway();PCM.openArsenal=openArsenal;import(new URL('frontend/pcm_career.js?v=1',document.baseURI).href).then(m=>{PCM.career=Object.assign({},m,{onclose:()=>{drawProf();drawNav();/* its step in the history goes with it, unless it was that step that closed it */if(!crBack&&history.state&&history.state.away){rewinding=true;try{history.back()}catch(e){}setTimeout(()=>{rewinding=false},700)}}});return m.open()}).catch(e=>{console.warn('career',e);toast('เปิด Career ไม่สำเร็จ · ตรวจการเชื่อมต่อแล้วลองอีกครั้ง')})}
@@ -183,7 +183,7 @@ function drawNav(){const L=secs(),nav=R.querySelector('#hqNav');if(sel>=L.length
  nav.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.audio.sfx('tap');SEC2.find(x=>x.k===b.dataset.x).run()});drawCtx()}
 function pick(i,quiet){const L=secs();sel=(i+L.length)%L.length;if(view==='menu'&&L[sel])setRoute(L[sel].k);R.querySelectorAll('.hq-n').forEach((b,k)=>b.classList.toggle('on',k===sel));drawCtx();if(!quiet){if(L[sel]&&view==='menu')scene(L[sel].k);S.audio.sfx('tap')}}
 function drawCtx(){const L=secs(),s=L[sel];if(!s||!R)return;const p=S.profile();let meta='',last='';
- if(s.k==='arsenal'){const w=String(S.LS('pcmArsLast')||'').split('|')[1];if(w)last=w}
+ if(s.k==='arsenal'){const q9=String(S.LS('pcmArsLast')||''),w=window.OPX_DATA&&OPX_DATA.nmOf?OPX_DATA.nmOf(q9):q9.split('|')[1];if(w)last=w}
  if(s.k==='progress'&&p.tierMax)meta=`${esc(p.season)} · Lv ${p.tier}/${p.tierMax}`;
  else if(s.k==='arsenal'&&(p.ops||last))meta=[p.ops?`OPS RANK ${p.ops.rank} · ${p.ops.pct}%`:'',last?'เปิดดูล่าสุด: '+esc(last):''].filter(Boolean).join('<br>');
  else if(s.k==='play'){const l=S.LS('pcmLast'),e=l&&PCM.engines.get(l);meta=e?'ล่าสุด: '+e.displayName:''}

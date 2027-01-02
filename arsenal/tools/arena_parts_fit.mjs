@@ -1,6 +1,6 @@
 /* arena_parts_fit.mjs — are the drawn extra parts of ARENA FPS there and do they touch the gun? Every weapon with every extra part that it may have. Run: see arena_parts_check.sh fit */
 import { readFileSync } from 'fs'; globalThis.window = globalThis; globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (t, k) => k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : () => ({ addColorStop() {} }), set: () => true }) }) };
-for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js']) (0, eval)(readFileSync(process.argv[2] + '/' + f, 'utf8')); const D = window.OPX_DATA;
+for (const f of ['opx_data.js', 'ammo_data.js', 'fiction_data.js', 'legacy_data.js', 'arsenal_merge.js']) (0, eval)(readFileSync(process.argv[2] + '/' + f, 'utf8')); const D = window.OPX_DATA;
 const P = await import('../src/arena/parts.js'), { CAT } = await import('../src/catalog.js'), { assemble } = await import('../src/forge.js');
 const bb = (q) => { q.computeBoundingBox(); const b = q.boundingBox; return [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]; }, all = (g) => { const o = []; for (const p in g.B) for (const m in g.B[p]) for (const q of g.B[p][m]) o.push(q); return o; }, gap = (a, b) => Math.hypot(...[0, 1, 2].map((i) => Math.max(0, a[i] - b[i + 3], b[i] - a[i + 3])));
 let n = 0; const miss = [], off = [], big = [], per = {};
